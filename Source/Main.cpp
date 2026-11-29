@@ -44,9 +44,6 @@ static void writeHelp()
     assert (binary.exists());
     jam::TerminalPage page { { BinaryData::fetcher }, jam::Strings { files::styleSheet } };
     const auto columnWidth { page.getWidth() };
-    jam::BrailleComponent banner;
-    banner.setBounds (0, 0, columnWidth, bannerRows);
-    banner.setImage (getLogo());
 
     juce::MemoryOutputStream frame;
     jam::TerminalBuffer buffer;
@@ -55,7 +52,7 @@ static void writeHelp()
         buffer.prepare (columnWidth, bannerRows, bannerRows);
         jam::TerminalGraphicsContext context { buffer, *jam::Colours::getInstance() };
         juce::Graphics g { context };
-        banner.paintEntireComponent (g, false);
+        jam::Svg::drawBraille (g, { 0, 0, columnWidth, bannerRows }, getLogo());
     }
 
     buffer.process();

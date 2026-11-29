@@ -114,9 +114,9 @@
         <references refid="structjam_1_1Svg_1a6a983fbb2d658cd9250615bee4ef831a">jam::Svg::getDrawable</references>
         <references refid="_logo_8cpp_1a0b0ac4e99084daabf2827262f9719425" compoundref="_logo_8cpp" startline="3" endline="13">getLogo</references>
         <references refid="namespacefiles_1a76763968fcf29b7ba8cde9cfb6fc0686" compoundref="_generated_8cpp" startline="156" endline="156">files::titcLogo</references>
-        <referencedby refid="class_banner_view_1a9fd2c377786b14e75a928f852fda55ed" compoundref="_banner_view_8cpp" startline="3" endline="9">BannerView::BannerView</referencedby>
+        <referencedby refid="class_banner_view_1a9fd2c377786b14e75a928f852fda55ed" compoundref="_banner_view_8cpp" startline="3" endline="8">BannerView::BannerView</referencedby>
         <referencedby refid="_logo_8cpp_1a0b0ac4e99084daabf2827262f9719425" compoundref="_logo_8cpp" startline="3" endline="13">getLogo</referencedby>
-        <referencedby refid="_main_8cpp_1a25aaece57190448f6fa002b2a0ee1320" compoundref="_main_8cpp" startline="41" endline="67">writeHelp</referencedby>
+        <referencedby refid="_main_8cpp_1a25aaece57190448f6fa002b2a0ee1320" compoundref="_main_8cpp" startline="41" endline="64">writeHelp</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

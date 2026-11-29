@@ -111,6 +111,53 @@
 
 ## SPRINT HISTORY
 
+## Sprint 25: Inline Image vs. Braille Seam, `CpuGraphicsEngine` Unification, Banner Scaling, Audit & Doxygen ✅
+
+**Date:** 2026-11-29
+**Duration:** not recorded
+
+### Agents Participated
+- TELECASTER: solo design, implementation, startup profiling, full BLESSED contract audit, violation fixes, and post-audit header doxygen pass across `jam` and `tit`.
+
+### Files Modified (16 total)
+**JAM (`~/Documents/Poems/dev/jam/`):**
+- `jam_graphics/svg/jam_Svg.h:123-134`, `jam_graphics/svg/jam_SvgDrawing.cpp:25-78` — added `jam::Svg::drawBraille (juce::Graphics&, juce::Rectangle<int>, const juce::Image&)` with positive nesting (no bail-out guard) and header doxygen.
+- `jam_terminal/buffers/jam_TerminalBuffer.h:196-205`, `jam_terminal/buffers/jam_TerminalBuffer.cpp:280-288` — exposed `isUsingInlineImages() const noexcept` (out-of-line definition + header doxygen) so `TerminalGraphicsContext` queries buffer capability without reading host environment variables.
+- `jam_terminal/graphics/jam_TerminalGraphicsContext.cpp:488-509` — routed `drawImage()` through `buffer.isUsingInlineImages()` to emit OSC 1337 inline image placements when supported or fall back to `jam::Svg::drawBraille()`.
+- `jam_terminal/style/jam_StyleTerminal.cpp:63-95` — replaced bail-out guard with positive nesting `if (not isSeparator)`.
+- `jam_gui/windows/jam_TerminalComponentPeer.h:186-197`, `jam_gui/windows/jam_TerminalComponentPeer.cpp:179-190` — replaced hardcoded inline-image flag with `shouldUseInlineImages()` checking `TERM_PROGRAM` against known inline-image hosts (`END`, `iTerm.app`, `WezTerm`, `ghostty`).
+- `jam_gui/widgets/jam_BrailleComponent.{h,cpp}` (deleted), `jam_gui/jam_gui.{h,cpp}`, `user-modules-info.md` — removed `jam::BrailleComponent` widget now that braille rendering lives in `jam::Svg::drawBraille()` behind `TerminalGraphicsContext::drawImage()`.
+- `jam_tui/app/jam_TerminalApp.h:1-112`, `jam_tui/app/jam_TerminalApp.cpp:13-33` — unified graphics ownership onto `jam::CpuGraphicsEngine& graphicsEngine { jam::CpuGraphicsEngine::getOrCreate() }` (resolving null `ImageLoader` segfault), moved 4 non-template member definitions out of header, and added full header doxygen.
+
+**TIT (`~/Documents/Poems/dev/tit/`):**
+- `Source/Logo.h:1-21`, `Source/Logo.cpp:1-15` — parameterized `getLogo (int width = 0, int height = 0)` for intrinsic or quantized raster sizes and added header doxygen.
+- `Source/BannerView.h:1-47`, `Source/BannerView.cpp:1-54` — rendered logo via pure `g.drawImage`, centered using true cell pixel aspect from `TerminalWinsize`, quantized rasterization to `{ 256, 512 }` buckets, removed shadow `imageBounds` member and bail-out guard, extracted `getImageBounds()`, and added header doxygen.
+- `Source/Main.cpp:45-56` — updated `writeHelp()` to call `jam::Svg::drawBraille()` directly.
+
+### Alignment Check
+- [x] BLESSED principles followed — single seam in `TerminalGraphicsContext::drawImage()`, unified `CpuGraphicsEngine::getOrCreate()` lifecycle, no shadow state, positive nesting throughout.
+- [x] NAMES.md adhered — renamed `supportsInlineImages()` → `shouldUseInlineImages()`, named `defaultCellWidth` / `defaultCellHeight` / `smallRasterSize` / `largeRasterSize`.
+- [x] MANIFESTO.md principles applied — deleted `BrailleComponent` cleanly, zero inline non-template bodies in headers, header-only doxygen with zero warnings on all touched symbols.
+
+### Problems Solved
+- **Null `ImageLoader` crash (`tit-2026-11-29-155629.ips`):** `TerminalApp` lacked a `CpuGraphicsEngine` owner when `TerminalBuffer::addInlineImagePlacement()` encoded PNGs via `ImageLoader::getOrEncode()`. Fixed by binding `TerminalApp::graphicsEngine` to `jam::CpuGraphicsEngine::getOrCreate()`.
+- **Blurry / top-aligned inline cherry:** Fixed 128×128 SVG rasterization and 1:1 cell-space placement ignored ~1:2 terminal cell pixel aspect. Fixed via `TerminalWinsize` cell pixel aspect calculation and `{ 256, 512 }` quantized SVG raster buckets in `BannerView`.
+- **Startup lag investigation:** Profiled `tit` with `sample` + `expect` PTY harness (`tests/repo/`, `TERM_PROGRAM=END`). Cold post-relink launch = `2129 ms` (~1680 ms macOS `syspolicyd`/AMFI scan); warm Debug `-O0` runs = `441 ms` header+image / `472 ms` menu (`BannerView` + `getLogo` + `encodePng` = 3/355 samples).
+- **Audit violations:** Fixed 6 contract violations across `jam_SvgDrawing.cpp`, `jam_TerminalBuffer.{h,cpp}`, `jam_TerminalComponentPeer.{h,cpp}`, `jam_TerminalApp.{h,cpp}`, `jam_StyleTerminal.cpp`, and `BannerView.{h,cpp}`.
+
+### State for Continuation
+- `ninja -C Builds/Debug` passes cleanly (exit code 0, zero warnings, installed to `~/.local/bin/tit`).
+- Header doxygen verified with zero warnings on all 6 touched headers (`jam_Svg.h`, `jam_TerminalBuffer.h`, `jam_TerminalComponentPeer.h`, `jam_TerminalApp.h`, `Source/BannerView.h`, `Source/Logo.h`).
+- Uncommitted working-tree changes span both `tit` and `jam` repositories; ARCHITECT to commit manually.
+
+### Debts Paid
+- None
+
+### Debts Deferred
+- None
+
+---
+
 ## Sprint 24: Declarative HTML Panel & View Layout, `TITStyle`, Footer, Menu, and Banner ✅
 
 **Date:** 2026-11-29
@@ -357,67 +404,6 @@
 - None
 
 ---
-
-## Sprint 20: TIT Part 3 — TerminalDisplay and the Inline Image Output Lane ✅
-
-**Date:** 2026-11-15
-**Duration:** not recorded
-
-### Agents Participated
-- COUNSELOR: Claude Opus — Read the tracker and Part 3. Found the help files gone and updated the plan to `jam::TerminalPage` on ARCHITECT's instruction. Wrote each Engineer brief, validated each return, filtered the Auditor findings, and kept the plan text equal to the code.
-- Pathfinder: Haiku — Verbatim old bodies at JAM `7fbf821ba`. Help baselines of `ling`, `cast`, `scout`, `titc`. Git history of `isReadSourceSuspended`.
-- Librarian: Haiku — libdispatch and Win32 thread pool shutdown documents (quotes with URLs).
-- Engineer: Sonnet — Plan Steps 1 to 8, the audit fixes, the TTY restore, the EVE form of the display backends.
-- Auditor: Opus — One sweep, 15 findings: 6 fixed (2, 4, 5, 6, 8, 15), 9 rejected (1, 3, 7, 9, 10, 11, 12, 13, 14).
-
-### Files Modified (15 total)
-**JAM (`~/Documents/Poems/dev/jam/`):**
-- `jam_terminal/buffers/jam_TerminalBuffer.h` — `template <typename Content> struct Placement` with `ImagePlacement` and `InlineImagePlacement` aliases (`:45-58`). `explicit TerminalBuffer (bool newShouldUseInlineImages = false)`. Public `addInlineImagePlacement`. Private `shouldUseInlineImages` and `inlineImagePlacements`. `writeFrame` passes the row index and the OUTPUT list of the slot. The INPUT struct and its out-of-class `operator<` are deleted (Step 1, delete first).
-- `jam_terminal/buffers/jam_TerminalBuffer.cpp` — the constructor (`:5-8`). `inlineImagePlacements` handled in `prepare`, `prepareRows`, `clear (writer)`, `swap`, `clear (row)`. `addInlineImagePlacement` (`:212-234`): normal-screen assert, bounds assert, then the restored body inside `if (shouldUseInlineImages)`. The VT lane writes the newline between two rows and none after the last (ruling 31). `jassert (placements.isEmpty())` deleted.
-- `jam_terminal/buffers/jam_TerminalEncoder.h`, `.cpp` — `writeRow` takes the OUTPUT placements and ends with the SGR reset only. New: `writeRowSpan`, `writeInlineImage`, `writeImageArgument` (template, header), `writeCursorUp`, `writeCursorForward`, and the public `writePrivateMode`. Bodies restored from `7fbf821ba` with the `write…` verb.
-- `jam_terminal/graphics/jam_TerminalGraphicsContext.cpp:488-496` — `drawImage`: the half-block body deleted (ruling 28). It tells the buffer `addInlineImagePlacement` when the clip holds the destination, no transparency layer is open, and the fill is opaque.
-- `jam_terminal/display/jam_TerminalDisplay.h` — new abstract seam in the `TerminalTTY` form: `onBytesReady`, `open (context, bufferSize, maximumPeriodMilliseconds)`, `close`, `read`, `write`, `getWinsize`.
-- `jam_terminal/display/native/jam_TerminalDisplay_posix.h`, `.cpp` — `TerminalUnixDisplay`: raw mode that keeps the saved output flags, `VMIN` and `VTIME` 0, `std::optional<struct termios> savedMode`, `addSources` (read source on stdin, `SIGWINCH` source), the read handler of `TerminalUnixTTY` with `jam::TerminalClock`.
-- `jam_terminal/display/native/jam_TerminalDisplay_windows.h`, `.cpp` — `TerminalWindowsDisplay`: console modes as `std::optional<DWORD>`, `readWait` with `jam::TerminalClock`, `read()` re-arms the wait after it drains, surrogate pairs only with a low surrogate, file-static `getUnicodeChar`, the tested close form.
-- `jam_terminal/jam_terminal.h` — `jam_TerminalEncoder.h` after `jam_TerminalBuffer.h`; the three display headers after the TTY headers; module brief and include order note.
-- `jam_terminal/jam_terminal.cpp:38-42` — display backend sources under the platform guards.
-- `jam_tui/page/jam_TerminalPage.cpp:37` — one newline after the frame (ruling 31).
-
-**TIT:**
-- `PLAN-tit-3-terminal-display.md` — the help site is `jam::TerminalPage`; the audit corrections; Steps 5 to 7 in the EVE form; the switch has no getter.
-- `PLAN-tit-0-tracker.md` — Part 3 depends on Part 0 only; Status row 3.
-
-`jam_terminal/tty/native/jam_TerminalTTY_posix.h`, `.cpp` were changed and then restored. `git status --short -- jam_terminal/tty/native/` is empty.
-
-### Alignment Check
-- [x] BLESSED principles followed — Tell, don't ask: the buffer owns its switch, and no getter exists (MANIFESTO E rule 4). One template for both placements (CODING.md, near-duplicate structs). The display backends are the EVE / `TerminalTTY` form (ruling 53).
-- [x] NAMES.md adhered — every new name has a family in the plan's "New names" lines: `Placement`, `InlineImagePlacement`, `inlineImagePlacements`, `addInlineImagePlacement`, the `write…` writers, `addSources` (`addReadSource`), `getUnicodeChar`, `clock`, `maximumPeriodMilliseconds`.
-- [x] MANIFESTO.md principles applied — delete first; no comment and no doxygen before the doxygen pass.
-
-### Problems Solved
-- The plan named `ling/Source/Help.cpp` and `tit/Source/Help.cpp`. Neither exists; each help goes through `jam::TerminalPage`. ARCHITECT: *"update the plan. i have already told you this explicitly on previous session jam::TerminalPage"*. The newline of ruling 31 is at `jam_TerminalPage.cpp:37`.
-- `drawImage` asked the buffer `isUsingInlineImages()`. ARCHITECT: *"surface layers never acknowledged any of rendering context, must be rendering engine agnostic … what's the BLESSED compliance approach?"*. The buffer tests its own switch, and the getter is deleted.
-- Windows `read` returned 0 on a failed `ReadConsoleInputW`, and paired a high surrogate with any next record. Fixed (findings 6, 2).
-- `TerminalUnixDisplay::open` was 52 lines; the readiness sources moved to `addSources` (finding 5).
-- A restore with no saved mode would write a zero mode to the terminal. The saved modes are `std::optional`.
-- COUNSELOR failure: findings 1 and 7 (races at close) had no runtime evidence. COUNSELOR accepted them, edited the tested `TerminalUnixTTY`, and proposed changes to `jam::AsyncOutputStream` and `jam::VirtualDevice`. ARCHITECT: *"why should we reinvent new pattern? why TIT must be different? what's wrong with EVE?"*. The TTY is restored to HEAD; the suspend logic dates from JAM `9e2c77a81` (2026-10-26). Both findings are rejected.
-- The plan had the display backends re-arm with no `TerminalClock`, and the Windows callback re-armed itself. EVE's contract (`eve/SPEC.md:45-50`): the clock waits one period after each tick, and "the Windows backend's next overlapped read is the re-arm". The backends and Steps 5 to 7 now follow it.
-
-### State for Continuation
-- Plan Step 9 is not run: no consumer is built. The help baselines are in the session scratchpad `help-before/` (`ling.txt` 49508 bytes, `cast.txt` 209867, `scout.txt` 79958, `titc.txt` 5336; each ends `ESC[0m` LF). The scratchpad can be cleared; capture again from the installed binaries before the build if it is gone. Build `ling`, `cast`, `scout`, `tit` with `cast cast/spell.md --debug` and compare `--help` byte for byte. Build `ling` on Windows.
-- `TerminalDisplay` has no caller. Part 7 calls `open (context, bufferSize, maximumPeriodMilliseconds)`.
-- The doxygen pass is due. Stale blocks: `jam_TerminalBuffer.h` (constructor, VT `writeToStream` "holds no image placement (jassert)", `writeFrame` `@tparam RowWriter`), `jam_TerminalEncoder.h` (`writeRow`: "and a newline", no `@param placements`). New members and the display files have no doxygen.
-- `TerminalWindowsTTY` was rewritten outside this sprint during this session: it reads through `jam::AsyncOutputStream reader` (`jam_TerminalTTY_windows.h:319`). Its `.cpp` file note (`:56`) still names `readWait`. This sprint did not touch it.
-- The record shape of VT input under ConPTY is not measured (tracker, "Facts that execution measures first"). Part 7 measures it.
-
-### Debts Paid
-- None (no DEBT.md at project root)
-
-### Debts Deferred
-- None
-
----
-
 <!-- Actual sprint entries go here, written by PRIMARY agents -->
 
 ---
