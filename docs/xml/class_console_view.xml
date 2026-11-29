@@ -59,7 +59,7 @@
         <references refid="class_console_view_1a0662222c50a682851a12b13f92cc39e4" compoundref="_console_view_8h" startline="18">editor</references>
         <references refid="classjuce_1_1Component_1ab7ddcb4bf8a7c6534f6e1d9a22e6330b">juce::Component::setWantsKeyboardFocus</references>
         <references refid="namespaceId_1a7abb2524daa47080990f2c76b83d98ce" compoundref="_generated_8cpp" startline="28" endline="28">Id::terminalInput</references>
-        <references refid="namespaceId_1ac2f6f6cb6e2a73d24d6fb627e7c81aaf" compoundref="_generated_8cpp" startline="102" endline="102">Id::textEditor</references>
+        <references refid="namespaceId_1ac2f6f6cb6e2a73d24d6fb627e7c81aaf" compoundref="_generated_8cpp" startline="101" endline="101">Id::textEditor</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
         <references refid="namespaceId_1a17ad69c1be9cb5252e4f85157dc2b4db">Id::winsize</references>
         <referencedby refid="class_console_view_1a23c5dfea7ab78686d65777be5fd6ba74" compoundref="_console_view_8cpp" startline="3" endline="10">ConsoleView</referencedby>

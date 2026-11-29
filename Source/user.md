@@ -11,7 +11,6 @@ This file is written with the default values on the first run of titc. Edit a va
 +=================+========+=======+====================================================+
 | auto update     | bool   | true  | Refresh the state in the background.               |
 | update interval | int    | 5     | Minutes between two refreshes, from 1 to 60.       |
-| theme           | string | gfx   | The folder of the theme in ~/.config/tit/themes/.  |
 | history count   | int    | 100   | The count of commits in the history cache.         |
 +-----------------+--------+-------+----------------------------------------------------+
 
@@ -35,7 +34,7 @@ This file is written with the default values on the first run of titc. Edit a va
 | preferences decrement      | string | -        | Remove one minute from the interval.               |
 | preferences increment ten  | string | +        | Add ten minutes to the interval.                   |
 | preferences decrement ten  | string | _        | Remove ten minutes to the interval.                |
-| push                       | string | ]        | Push to remote.                                    |
+| push                       | string | p        | Push to remote.                                    |
 | finalize merge             | string | f        | Finalize merge.                                    |
 | abort merge                | string | a        | Abort merge.                                       |
 | rebase continue            | string | c        | Continue rebase.                                   |
@@ -43,7 +42,7 @@ This file is written with the default values on the first run of titc. Edit a va
 | commit                     | string | c        | Commit changes.                                    |
 | commit push                | string | p        | Commit and push.                                   |
 | reset discard changes      | string | ctrl+r   | Discard all changes.                               |
-| force push                 | string | }        | Force push.                                        |
+| force push                 | string | f        | Force push.                                        |
 | replace local              | string | x        | Replace local.                                     |
 | pull merge                 | string | [        | Pull.                                              |
 | dirty pull merge           | string | {        | Pull (save changes).                               |
@@ -52,7 +51,6 @@ This file is written with the default values on the first run of titc. Edit a va
 | view changes               | string | v        | View changes.                                      |
 | incoming outgoing          | string | o        | Incoming / outgoing.                               |
 | history                    | string | h        | History.                                           |
-| file history               | string | f        | File(s) history.                                   |
 | time travel return         | string | r        | Return.                                            |
 | dirty continue             | string | c        | Reapply changes.                                   |
 | dirty abort                | string | a        | Abort and restore.                                 |

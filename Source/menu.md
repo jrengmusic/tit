@@ -10,11 +10,11 @@ version: 0.0.1
 | commit                    | string | Commit changes        | c         | 📝    |
 | commit push               | string | Commit and push       | p         | 🚀    |
 | reset discard changes     | string | Discard all changes   | ctrl + r  | 💥    |
-| push                      | string | Push to remote        | ]         | 📤    |
-| push auto sync            | string | Push (auto sync)      | ]         | 📤    |
+| push                      | string | Push to remote        | p         | 📤    |
+| push auto sync            | string | Push (auto sync)      | p         | 📤    |
 | pull merge                | string | Pull (fetch + merge)  | [         | 📥    |
 | pull merge diverged       | string | Pull (merge)          | [         | 📥    |
-| force push                | string | Force push            | shift + ] | 💥    |
+| force push                | string | Force push            | f         | 💥    |
 | replace local             | string | Replace local         | x         | 💥    |
 | finalize merge            | string | Finalize merge        | f         | ✅    |
 | abort merge               | string | Abort merge           | a         | ↩️    |
@@ -24,13 +24,10 @@ version: 0.0.1
 | incoming outgoing         | string | Incoming / outgoing   | o         | 🔀    |
 | history                   | string | History               | h         | 📜    |
 | history loading           | string | History...            | h         | ⠋     |
-| file history              | string | File(s) history       | f         | 📄    |
-| file history loading      | string | Files...              | f         | ⠋     |
 | dirty pull merge          | string | Pull (save changes)   | shift + [ | 🔺    |
 | pull rebase               | string | Pull (rebase)         | r         | 📥    |
 | unpin                     | string | Unpin                 | u         | 📌    |
 | time travel history       | string | History               | h         | 🕒    |
-| time travel files history | string | File(s) history       | f         | 📄    |
 | time travel return        | string | Return                | r         | 🔙    |
 | dirty continue            | string | Reapply changes       | c         | ▶️    |
 | dirty abort               | string | Abort and restore     | a         | ↩️    |
@@ -49,6 +46,4 @@ version: 0.0.1
 | cancel                    | string | Back                  |           | 🔙    |
 | preferences auto update   | string | Auto-update           |           | 🔄    |
 | preferences interval      | string | Update Interval       |           | ⏱️    |
-| preferences theme         | string | Theme                 |           | 🎨    |
-| checking remote           | string | Checking Remote...    |           | ⠋     |
 +---------------------------+--------+-----------------------+-----------+-------+

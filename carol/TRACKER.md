@@ -1,8 +1,8 @@
 # TIT — Live Feature & Continuation Tracker
 
 **SSOT Priority:** Codebase > `ARCHITECTURE.md` > `SPEC.md`  
-**Last Audited:** 2026-11-29 (after Sprint 25)  
-**Build Status:** `ninja -C Builds/Debug` clean (exit `0`, zero warnings, installed to `~/.local/bin/tit`)
+**Last Audited:** 2026-11-30 (after Sprint 26)  
+**Build Status:** `cast cast/spell.md --debug` clean (exit `0`, zero warnings, installed to `~/.local/bin/tit`)
 
 This tracker replaces the retired multi-part `PLAN-tit-*` documents. The current implementation (`jam_gui` universal `ViewPanel` HTML/FlexBox + `jam_tui` + `TITStyle` + `TerminalGraphicsContext::drawImage` seam + `CpuGraphicsEngine`) **is the vision**. Every status below is audited directly against `Source/` and `../jam/`.
 
@@ -15,13 +15,9 @@ This tracker replaces the retired multi-part `PLAN-tit-*` documents. The current
 | **Stage 0** | Core Engine, Model, Config, 5-Axis Git, PTY Runner, Inline/Braille Seam | **Done** | `Source/Main.cpp`, `Source/TITModel.{h,cpp}`, `Source/TITGitProcessor.{h,cpp}`, `Source/TITRunProcessor.{h,cpp}`, `../jam/jam_tui/`, `../jam/jam_terminal/` |
 | **Stage 1** | Header, Footer, Chrome, Min-Size Gate, Live Config/Theme Reload | **Done** | `Source/layout/PanelLayout.html`, `Source/TITView.{h,cpp}`, `Source/TITStyle.{h,cpp}`, `Source/Separator.{h,cpp}`, `Source/Spinner.{h,cpp}` |
 | **Stage 2** | Menu & Banner Display, Responsive Split, Aspect-Correct SVG/Braille | **Done** | `Source/layout/ViewLayout.html`, `Source/MenuView.{h,cpp}`, `Source/BannerView.{h,cpp}`, `Source/Logo.{h,cpp}`, `Source/TITProcessor.cpp:setMenu` |
-| **Stage 3** | Menu Command Execution, Shortcuts, Quit/Clear Confirmations, Preferences Toggles | **Not Started** | `MenuView::keyPressed()` (`Source/MenuView.cpp:32-47`) handles `j`/`k`/arrows only; `Enter` and menu shortcut dispatch not wired |
-| **Stage 4** | Interactive Secondary Views (Migrate Legacy Views to `ViewPanel`/Mode Switching) | **Partial (Backend Done, Views Unwired)** | Legacy `ConsoleView`, `InputView`, `HistoryView`, `ConflictView`, `BranchView`, `TextView` compile in `Source/` but are not registered in `TITView` (`Source/TITView.cpp:6-14`) |
+| **Stage 3** | Menu Command Execution, Shortcuts, Quit/Modal Confirmations, Preferences Toggles | **Done** | `Source/MenuView.{h,cpp}`, `Source/TITView.{h,cpp}`, `Source/TITProcessor.{h,cpp}`, `Source/TITModel.{h,cpp}`, `Source/TITRunProcessor.cpp`, `../jam/jam_gui/windows/jam_MessageBox.{h,cpp}`, `../jam/jam_tui/processor/jam_TerminalAppProcessor.{h,cpp}` |
+| **Stage 4** | Interactive Secondary Views (Migrate Legacy Views to `ViewPanel`/Mode Switching; Single Hierarchical History Browser) | **Partial (Backend Done, Views Unwired)** | Legacy `ConsoleView`, `InputView`, `HistoryView`, `ConflictView`, `BranchView`, `TextView` compile in `Source/` but are not registered in `TITView` (`Source/TITView.cpp:6-14`) |
 | **Stage 5** | Runtime QC Coverage Matrix (`tests/QC-coverage-matrix.md`) | **Not Started (0 / 94)** | `tests/switch-state.sh` (34 states) + `tests/repo/` + `tests/remote/` ready; 0 rows marked `[x]` |
-
----
-
-## 2. Feature Completion Matrix (`SPEC.md` vs. Codebase)
 
 ### 2.1 CLI, Startup & Configuration (`SPEC.md` §5.2, §5.18, §7)
 

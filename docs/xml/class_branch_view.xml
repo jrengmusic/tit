@@ -197,7 +197,7 @@
         <references refid="class_branch_view_1a4dfe1c2444a87590847a3dac6f20ddba" compoundref="_branch_view_8h" startline="25">details</references>
         <references refid="namespaceId_1ae2fa470e662b7e61c0c36e56e37edacd">Id::focusedPane</references>
         <references refid="classjuce_1_1Component_1a5d3e328e9134d2a336d649b2657bb8d8">juce::Component::grabKeyboardFocus</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" compoundref="_identifiers_8h" startline="258">map::Pane::records</references>
+        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" compoundref="_identifiers_8h" startline="257">map::Pane::records</references>
         <referencedby refid="class_branch_view_1a2cd8529ced566c071b9fa436e6d9ebd6" compoundref="_branch_view_8cpp" startline="18" endline="21">focusGained</referencedby>
         <referencedby refid="class_branch_view_1a8a8bc77a53b3e5b3b47ee827eae7f245" compoundref="_branch_view_8cpp" startline="38" endline="47">valueTreePropertyChanged</referencedby>
       </memberdef>

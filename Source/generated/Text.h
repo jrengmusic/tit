@@ -123,127 +123,18 @@ struct Footer
     static constexpr const char* const remoteUrlUpdated      { "Remote URL updated successfully"                                                                                                                                                               };
     static constexpr const char* const remoteRemoved         { "Remote removed successfully"                                                                                                                                                                   };
     static constexpr const char* const repositoryInitialized { "Repository initialized with branch '%s'"                                                                                                                                                       };
-};
-/** @brief Texts of the confirmation dialogs. */
-struct Confirmation
-{
-    static constexpr const char* const forcePushTitle                        { "Force Push Confirmation"                                                                                                                                                                                                               };
-    static constexpr const char* const forcePushExplanation                  { "This will force push to remote, overwriting remote history.\n\nAny commits on the remote that you don't have locally will be permanently lost.\n\nContinue\?"                                                                          };
-    static constexpr const char* const forcePushYes                          { "Force push"                                                                                                                                                                                                                            };
-    static constexpr const char* const forcePushNo                           { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const hardResetTitle                        { "Replace Local Confirmation"                                                                                                                                                                                                            };
-    static constexpr const char* const hardResetExplanation                  { "This will discard all local changes and commits, resetting to match the remote exactly.\n\nAll uncommitted changes and untracked files will be permanently lost.\n\nContinue\?"                                                        };
-    static constexpr const char* const hardResetYes                          { "Reset to remote"                                                                                                                                                                                                                       };
-    static constexpr const char* const hardResetNo                           { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const pullMergeTitle                        { "Pull from remote\?"                                                                                                                                                                                                                    };
-    static constexpr const char* const pullMergeExplanation                  { "This will merge remote changes into your local branch.\n\nIf both branches modified the same files, conflicts may occur.\nYou'll be able to resolve them interactively."                                                               };
-    static constexpr const char* const pullMergeYes                          { "Proceed"                                                                                                                                                                                                                               };
-    static constexpr const char* const pullMergeNo                           { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const pullMergeDivergedTitle                { "Pull diverged branches\?"                                                                                                                                                                                                              };
-    static constexpr const char* const pullMergeDivergedExplanation          { "Your branches have diverged (both have new commits).\n\nThis will merge remote changes into your local branch.\n\nIf both branches modified the same files, conflicts may occur."                                                      };
-    static constexpr const char* const pullMergeDivergedYes                  { "Proceed"                                                                                                                                                                                                                               };
-    static constexpr const char* const pullMergeDivergedNo                   { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const discardChangesRemoteChoiceTitle       { "Discard Changes (Remote Available)"                                                                                                                                                                                                    };
-    static constexpr const char* const discardChangesRemoteChoiceExplanation { "You have uncommitted changes. How would you like to reset\?\n\n\xe2\x80\xa2 Reset to HEAD: Discards uncommitted changes, keeps local commits.\n\xe2\x80\xa2 Reset to Remote: Discards EVERYTHING (commits & changes) to match remote." };
-    static constexpr const char* const discardChangesRemoteChoiceYes         { "Reset to HEAD"                                                                                                                                                                                                                         };
-    static constexpr const char* const discardChangesRemoteChoiceNo          { "Reset to remote"                                                                                                                                                                                                                       };
-    static constexpr const char* const discardChangesLocalTitle              { "Discard Changes"                                                                                                                                                                                                                       };
-    static constexpr const char* const discardChangesLocalExplanation        { "This will discard all uncommitted changes and untracked files.\n\nYour local commits will be preserved.\n\nContinue\?"                                                                                                                 };
-    static constexpr const char* const discardChangesLocalYes                { "Discard changes"                                                                                                                                                                                                                       };
-    static constexpr const char* const discardChangesLocalNo                 { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const rewindTitle                           { "DESTRUCTIVE OPERATION"                                                                                                                                                                                                                 };
-    static constexpr const char* const rewindExplanation                     { "This will discard all commits after %s.\nAny uncommitted changes will be lost.\n\nAre you sure you want to continue\?"                                                                                                                 };
-    static constexpr const char* const rewindYes                             { "Rewind"                                                                                                                                                                                                                                };
-    static constexpr const char* const rewindNo                              { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const dirtyPullTitle                        { "Save your changes\?"                                                                                                                                                                                                                   };
-    static constexpr const char* const dirtyPullExplanation                  { "You have uncommitted changes. To pull, they must be temporarily saved.\n\nAfter the pull, we'll try to reapply them.\n(This may cause conflicts if the changes overlap.)"                                                              };
-    static constexpr const char* const dirtyPullYes                          { "Save changes"                                                                                                                                                                                                                          };
-    static constexpr const char* const dirtyPullNo                           { "Discard changes"                                                                                                                                                                                                                       };
-    static constexpr const char* const timeTravelTitle                       { "Time Travel Confirmation"                                                                                                                                                                                                              };
-    static constexpr const char* const timeTravelExplanation                 { "%s\n\n%s\n\nExplore in read-only mode\?"                                                                                                                                                                                               };
-    static constexpr const char* const timeTravelYes                         { "Time travel"                                                                                                                                                                                                                           };
-    static constexpr const char* const timeTravelNo                          { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const timeTravelReturnTitle                 { "Return to %s"                                                                                                                                                                                                                          };
-    static constexpr const char* const timeTravelReturnExplanation           { "Any changes you made while time traveling will be STASHED (not discarded).\n\nYour original work (if any) will be restored.\n\nUse 'git stash apply stash@{0}' later to restore time travel changes."                                  };
-    static constexpr const char* const timeTravelReturnYes                   { "Return"                                                                                                                                                                                                                                };
-    static constexpr const char* const timeTravelReturnNo                    { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const stashNotFoundTitle                    { "Stash Not Found"                                                                                                                                                                                                                       };
-    static constexpr const char* const stashNotFoundExplanation              { "Original stash %s was manually dropped. Continue without restoring stash\?"                                                                                                                                                            };
-    static constexpr const char* const stashNotFoundYes                      { "Continue"                                                                                                                                                                                                                              };
-    static constexpr const char* const stashNotFoundNo                       { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const timeTravelReturnDirtyTitle            { "Return to %s with uncommitted changes"                                                                                                                                                                                                 };
-    static constexpr const char* const timeTravelReturnDirtyExplanation      { "You have changes during time travel. Choose action:\n(Press ESC to cancel)"                                                                                                                                                            };
-    static constexpr const char* const timeTravelReturnDirtyYes              { "Merge changes"                                                                                                                                                                                                                         };
-    static constexpr const char* const timeTravelReturnDirtyNo               { "Discard changes"                                                                                                                                                                                                                       };
-    static constexpr const char* const timeTravelReturnDirtyStash            { "Stash changes"                                                                                                                                                                                                                         };
-    static constexpr const char* const branchSwitchDirtyTitle                { "Switch to %s with uncommitted changes\?"                                                                                                                                                                                               };
-    static constexpr const char* const branchSwitchDirtyExplanation          { "You have uncommitted changes. Choose action:\n(ESC to cancel)"                                                                                                                                                                         };
-    static constexpr const char* const branchSwitchDirtyYes                  { "Stash changes"                                                                                                                                                                                                                         };
-    static constexpr const char* const branchSwitchDirtyNo                   { "Discard changes"                                                                                                                                                                                                                       };
-    static constexpr const char* const branchDeleteTitle                     { "Delete branch %s\?"                                                                                                                                                                                                                    };
-    static constexpr const char* const branchDeleteExplanation               { "This cannot be undone. Force delete will drop unmerged commits on this branch."                                                                                                                                                        };
-    static constexpr const char* const branchDeleteYes                       { "Delete"                                                                                                                                                                                                                                };
-    static constexpr const char* const branchDeleteNo                        { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const mergeBranchTitle                      { "Merge branch\?"                                                                                                                                                                                                                        };
-    static constexpr const char* const mergeBranchExplanation                { "This will merge %s into %s.\n\nConflicts will be handled if they occur.\nBoth branches remain intact."                                                                                                                                 };
-    static constexpr const char* const mergeBranchYes                        { "Merge"                                                                                                                                                                                                                                 };
-    static constexpr const char* const mergeBranchNo                         { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const mergeBranchDirtyTitle                 { "Uncommitted changes"                                                                                                                                                                                                                   };
-    static constexpr const char* const mergeBranchDirtyExplanation           { "You have uncommitted changes.\n\nTo merge, they must be temporarily stashed.\nAfter the merge, they'll be reapplied.\n\n(This may cause conflicts if changes overlap.)"                                                                };
-    static constexpr const char* const mergeBranchDirtyYes                   { "Stash and merge"                                                                                                                                                                                                                       };
-    static constexpr const char* const mergeBranchDirtyNo                    { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const pinTitle                              { "Pin Confirmation"                                                                                                                                                                                                                      };
-    static constexpr const char* const pinExplanation                        { "This will move %s to commit %s.\n\nThe commits after it stay safe. Unpin returns the branch to where it is now.\n\nYou cannot commit while pinned.\n\nPin here\?"                                                                      };
-    static constexpr const char* const pinYes                                { "Pin"                                                                                                                                                                                                                                   };
-    static constexpr const char* const pinNo                                 { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const pinDirtyTitle                         { "Save your changes\?"                                                                                                                                                                                                                   };
-    static constexpr const char* const pinDirtyExplanation                   { "You have uncommitted changes. To pin, they must be temporarily saved.\n\nAfter the pin, we'll try to reapply them.\n(This may cause conflicts if the changes overlap.)"                                                                };
-    static constexpr const char* const pinDirtyYes                           { "Save changes"                                                                                                                                                                                                                          };
-    static constexpr const char* const pinDirtyNo                            { "Discard changes"                                                                                                                                                                                                                       };
-    static constexpr const char* const unpinTitle                            { "Unpin\?"                                                                                                                                                                                                                               };
-    static constexpr const char* const unpinExplanation                      { "This will return %s to commit %s, where it was before the pin.\n\nContinue\?"                                                                                                                                                          };
-    static constexpr const char* const unpinYes                              { "Unpin"                                                                                                                                                                                                                                 };
-    static constexpr const char* const unpinNo                               { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const unpinDirtyTitle                       { "Save your changes\?"                                                                                                                                                                                                                   };
-    static constexpr const char* const unpinDirtyExplanation                 { "You have uncommitted changes. To unpin, they must be temporarily saved.\n\nAfter the unpin, we'll try to reapply them.\n(This may cause conflicts if the changes overlap.)"                                                            };
-    static constexpr const char* const unpinDirtyYes                         { "Save changes"                                                                                                                                                                                                                          };
-    static constexpr const char* const unpinDirtyNo                          { "Discard changes"                                                                                                                                                                                                                       };
-    static constexpr const char* const pullRebaseTitle                       { "Pull with rebase\?"                                                                                                                                                                                                                    };
-    static constexpr const char* const pullRebaseExplanation                 { "This will replay your local commits on top of the remote changes.\n\nIf both modified the same files, conflicts may occur.\nYou'll be able to resolve them interactively."                                                             };
-    static constexpr const char* const pullRebaseYes                         { "Proceed"                                                                                                                                                                                                                               };
-    static constexpr const char* const pullRebaseNo                          { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const rebaseBranchTitle                     { "Rebase onto branch\?"                                                                                                                                                                                                                  };
-    static constexpr const char* const rebaseBranchExplanation               { "This will replay the commits of %s on top of %s.\n\nConflicts will be handled if they occur."                                                                                                                                          };
-    static constexpr const char* const rebaseBranchYes                       { "Rebase"                                                                                                                                                                                                                                };
-    static constexpr const char* const rebaseBranchNo                        { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const rebaseBranchDirtyTitle                { "Uncommitted changes"                                                                                                                                                                                                                   };
-    static constexpr const char* const rebaseBranchDirtyExplanation          { "You have uncommitted changes.\n\nTo rebase, they must be temporarily stashed.\nAfter the rebase, they'll be reapplied.\n\n(This may cause conflicts if changes overlap.)"                                                              };
-    static constexpr const char* const rebaseBranchDirtyYes                  { "Stash and rebase"                                                                                                                                                                                                                      };
-    static constexpr const char* const rebaseBranchDirtyNo                   { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const rebaseInteractiveTitle                { "Rewrite commits\?"                                                                                                                                                                                                                     };
-    static constexpr const char* const rebaseInteractiveExplanation          { "This will rewrite %s unpushed commits.\n\nConflicts will be handled if they occur.\n\nContinue\?"                                                                                                                                      };
-    static constexpr const char* const rebaseInteractiveYes                  { "Rewrite"                                                                                                                                                                                                                               };
-    static constexpr const char* const rebaseInteractiveNo                   { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const removeRemoteTitle                     { "Remove Remote"                                                                                                                                                                                                                         };
-    static constexpr const char* const removeRemoteExplanation               { "This will remove the origin remote from your repository.\n\nYou can add a new remote later.\n\nContinue\?"                                                                                                                             };
-    static constexpr const char* const removeRemoteYes                       { "Remove"                                                                                                                                                                                                                                };
-    static constexpr const char* const removeRemoteNo                        { "Cancel"                                                                                                                                                                                                                                };
-    static constexpr const char* const branchMismatchTitle                   { "\xe2\x9a\xa0\xef\xb8\x8f Branch name mismatch"                                                                                                                                                                                         };
-    static constexpr const char* const branchMismatchExplanation             { "Your local branch: %s\nRemote default branch: %s\n\nThis may cause confusion. Would you like to switch\?"                                                                                                                              };
-    static constexpr const char* const branchMismatchYes                     { "Switch to %s"                                                                                                                                                                                                                          };
-    static constexpr const char* const branchMismatchNo                      { "Stay on %s"                                                                                                                                                                                                                            };
+    static constexpr const char* const cancel                { "Cancel"                                                                                                                                                                                        };
 };
 /** @brief Texts of the history browser. */
 struct Reading
 {
-    static constexpr const char* const dateFormat          { "%d-%b %H:%M"                      };
-    static constexpr const char* const addedMark           { "+"                                };
-    static constexpr const char* const deletedMark         { "-"                                };
-    static constexpr const char* const copySuccess         { "\xe2\x9c\x93 Copied to clipboard" };
-    static constexpr const char* const noCommitMatches     { "No commit matches"                };
-    static constexpr const char* const hashPlaceholder     { "%s"                               };
-    static constexpr const char* const historyProgress     { "History %s/%s"                    };
-    static constexpr const char* const fileHistoryProgress { "Files %s/%s"                      };
+    static constexpr const char* const dateFormat      { "%d-%b %H:%M"                      };
+    static constexpr const char* const addedMark       { "+"                                };
+    static constexpr const char* const deletedMark     { "-"                                };
+    static constexpr const char* const copySuccess     { "\xe2\x9c\x93 Copied to clipboard" };
+    static constexpr const char* const noCommitMatches { "No commit matches"                };
+    static constexpr const char* const hashPlaceholder { "%s"                               };
+    static constexpr const char* const historyProgress { "History %s/%s"                    };
 };
 /** @brief Texts of the conflict resolver. */
 struct Conflict
@@ -261,20 +152,22 @@ struct Conflict
 /** @brief Texts of the branch picker. */
 struct Branch
 {
-    static constexpr const char* const currentMark   { "\xe2\x97\x8f"                 };
-    static constexpr const char* const synced        { "synced"                       };
-    static constexpr const char* const local         { "local"                        };
-    static constexpr const char* const heading       { "BRANCH"                       };
-    static constexpr const char* const name          { "Name: %s"                     };
-    static constexpr const char* const statusCurrent { "Status: \xe2\x97\x8f Current" };
-    static constexpr const char* const statusOther   { "Status: Not current"          };
-    static constexpr const char* const upstream      { "Upstream: %s (%s)"            };
-    static constexpr const char* const upstreamNone  { "Upstream: none (local only)"  };
-    static constexpr const char* const tipHeading    { "TIP COMMIT"                   };
-    static constexpr const char* const hash          { "Hash: %s"                     };
-    static constexpr const char* const author        { "Author: %s"                   };
-    static constexpr const char* const date          { "Date: %s"                     };
-    static constexpr const char* const newBranchName { "New branch name:"             };
+    static constexpr const char* const currentMark            { "\xe2\x97\x8f"                 };
+    static constexpr const char* const synced                 { "synced"                       };
+    static constexpr const char* const local                  { "local"                        };
+    static constexpr const char* const heading                { "BRANCH"                       };
+    static constexpr const char* const name                   { "Name: %s"                     };
+    static constexpr const char* const statusCurrent          { "Status: \xe2\x97\x8f Current" };
+    static constexpr const char* const statusOther            { "Status: Not current"          };
+    static constexpr const char* const upstream               { "Upstream: %s (%s)"            };
+    static constexpr const char* const upstreamNone           { "Upstream: none (local only)"  };
+    static constexpr const char* const tipHeading             { "TIP COMMIT"                   };
+    static constexpr const char* const hash                   { "Hash: %s"                     };
+    static constexpr const char* const author                 { "Author: %s"                   };
+    static constexpr const char* const date                   { "Date: %s"                     };
+    static constexpr const char* const newBranchName          { "New branch name:"             };
+    static constexpr const char* const returnToBranch         { "Return to %s"                 };
+    static constexpr const char* const returnToBranchFallback { "Return to branch"             };
 };
 /** @brief The words of the list of an interactive rebase. */
 struct Rebase
@@ -468,3 +361,130 @@ struct Git
 
 /**______________________________END OF NAMESPACE______________________________*/
 }// namespace text
+namespace map
+{
+/*_____________________________________________________________________________*/
+
+/** @brief Titles of the confirmation dialogs, in map::Confirmation order. */
+static constexpr jam::LookupTable<int, const char*, 27> confirmationTitle {
+        "Force Push Confirmation",
+        "Replace Local Confirmation",
+        "Pull from remote\?",
+        "Pull diverged branches\?",
+        "Discard Changes (Remote Available)",
+        "Discard Changes",
+        "DESTRUCTIVE OPERATION",
+        "Save your changes\?",
+        "Time Travel Confirmation",
+        "Return to %s",
+        "Stash Not Found",
+        "Return to %s with uncommitted changes",
+        "Return to %s with uncommitted changes",
+        "Switch to %s with uncommitted changes\?",
+        "Delete branch %s\?",
+        "Merge branch\?",
+        "Uncommitted changes",
+        "Pin Confirmation",
+        "Save your changes\?",
+        "Unpin\?",
+        "Save your changes\?",
+        "Pull with rebase\?",
+        "Rebase onto branch\?",
+        "Uncommitted changes",
+        "Rewrite commits\?",
+        "Remove Remote",
+        "\xe2\x9a\xa0\xef\xb8\x8f Branch name mismatch",
+};
+/** @brief Explanations of the confirmation dialogs, in map::Confirmation order. */
+static constexpr jam::LookupTable<int, const char*, 27> confirmationExplanation {
+        "This will force push to remote, overwriting remote history.\n\nAny commits on the remote that you don't have locally will be permanently lost.\n\nContinue\?",
+        "This will discard all local changes and commits, resetting to match the remote exactly.\n\nAll uncommitted changes and untracked files will be permanently lost.\n\nContinue\?",
+        "This will merge remote changes into your local branch.\n\nIf both branches modified the same files, conflicts may occur.\nYou'll be able to resolve them interactively.",
+        "Your branches have diverged (both have new commits).\n\nThis will merge remote changes into your local branch.\n\nIf both branches modified the same files, conflicts may occur.",
+        "You have uncommitted changes. How would you like to reset\?\n\n\xe2\x80\xa2 Reset to HEAD: Discards uncommitted changes, keeps local commits.\n\xe2\x80\xa2 Reset to Remote: Discards EVERYTHING (commits & changes) to match remote.",
+        "This will discard all uncommitted changes and untracked files.\n\nYour local commits will be preserved.\n\nContinue\?",
+        "This will discard all commits after %s.\nAny uncommitted changes will be lost.\n\nAre you sure you want to continue\?",
+        "You have uncommitted changes. To pull, they must be temporarily saved.\n\nAfter the pull, we'll try to reapply them.\n(This may cause conflicts if the changes overlap.)",
+        "%s\n\n%s\n\nExplore in read-only mode\?",
+        "Any changes you made while time traveling will be STASHED (not discarded).\n\nYour original work (if any) will be restored.\n\nUse 'git stash apply stash@{0}' later to restore time travel changes.",
+        "Original stash %s was manually dropped. Continue without restoring stash\?",
+        "You have changes during time travel. Choose action:\n(Press ESC to cancel)",
+        "You have changes during time travel. Choose action:\n(Press ESC to cancel)",
+        "You have uncommitted changes. Choose action:\n(ESC to cancel)",
+        "This cannot be undone. Force delete will drop unmerged commits on this branch.",
+        "This will merge %s into %s.\n\nConflicts will be handled if they occur.\nBoth branches remain intact.",
+        "You have uncommitted changes.\n\nTo merge, they must be temporarily stashed.\nAfter the merge, they'll be reapplied.\n\n(This may cause conflicts if changes overlap.)",
+        "This will move %s to commit %s.\n\nThe commits after it stay safe. Unpin returns the branch to where it is now.\n\nYou cannot commit while pinned.\n\nPin here\?",
+        "You have uncommitted changes. To pin, they must be temporarily saved.\n\nAfter the pin, we'll try to reapply them.\n(This may cause conflicts if the changes overlap.)",
+        "This will return %s to commit %s, where it was before the pin.\n\nContinue\?",
+        "You have uncommitted changes. To unpin, they must be temporarily saved.\n\nAfter the unpin, we'll try to reapply them.\n(This may cause conflicts if the changes overlap.)",
+        "This will replay your local commits on top of the remote changes.\n\nIf both modified the same files, conflicts may occur.\nYou'll be able to resolve them interactively.",
+        "This will replay the commits of %s on top of %s.\n\nConflicts will be handled if they occur.",
+        "You have uncommitted changes.\n\nTo rebase, they must be temporarily stashed.\nAfter the rebase, they'll be reapplied.\n\n(This may cause conflicts if changes overlap.)",
+        "This will rewrite %s unpushed commits.\n\nConflicts will be handled if they occur.\n\nContinue\?",
+        "This will remove the origin remote from your repository.\n\nYou can add a new remote later.\n\nContinue\?",
+        "Your local branch: %s\nRemote default branch: %s\n\nThis may cause confusion. Would you like to switch\?",
+};
+/** @brief Confirm button texts of the confirmation dialogs, in map::Confirmation order. */
+static constexpr jam::LookupTable<int, const char*, 27> confirmationYes {
+        "Force push",
+        "Reset to remote",
+        "Proceed",
+        "Proceed",
+        "Reset to HEAD",
+        "Discard changes",
+        "Rewind",
+        "Save changes",
+        "Time travel",
+        "Return",
+        "Continue",
+        "Merge changes",
+        "Stash changes",
+        "Stash changes",
+        "Delete",
+        "Merge",
+        "Stash and merge",
+        "Pin",
+        "Save changes",
+        "Unpin",
+        "Save changes",
+        "Proceed",
+        "Rebase",
+        "Stash and rebase",
+        "Rewrite",
+        "Remove",
+        "Switch to %s",
+};
+/** @brief Cancel or secondary button texts of the confirmation dialogs, in map::Confirmation order. */
+static constexpr jam::LookupTable<int, const char*, 27> confirmationNo {
+        "Cancel",
+        "Cancel",
+        "Cancel",
+        "Cancel",
+        "Reset to remote",
+        "Cancel",
+        "Cancel",
+        "Discard changes",
+        "Cancel",
+        "Cancel",
+        "Cancel",
+        "Discard changes",
+        "Discard changes",
+        "Discard changes",
+        "Cancel",
+        "Cancel",
+        "Cancel",
+        "Cancel",
+        "Discard changes",
+        "Cancel",
+        "Discard changes",
+        "Cancel",
+        "Cancel",
+        "Cancel",
+        "Cancel",
+        "Cancel",
+        "Stay on %s",
+};
+
+/**______________________________END OF NAMESPACE______________________________*/
+}// namespace map

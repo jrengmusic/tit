@@ -56,7 +56,6 @@
 | @id  | argumentPrefix         | `argumentPrefix`         |             |
 | @id  | argumentSuffix         | `argumentSuffix`         |             |
 | @id  | historyLoading         | `historyLoading`         |             |
-| @id  | fileHistoryLoading     | `fileHistoryLoading`     |             |
 | @id  | titStash               | `titStash`               |             |
 | @id  | originalBranch         | `originalBranch`         |             |
 | @id  | originalHead           | `originalHead`           |             |
@@ -80,7 +79,6 @@
 | @id  | preferences            | `preferences`            |             |
 | @id  | autoUpdate             | `autoUpdate`             |             |
 | @id  | updateInterval         | `updateInterval`         |             |
-| @id  | theme                  | `theme`                  |             |
 | @id  | historyCount           | `historyCount`           |             |
 | @id  | isUpdating             | `isUpdating`             |             |
 | @id  | isRemoteReachable      | `isRemoteReachable`      |             |
@@ -90,7 +88,6 @@
 | @id  | remoteHead             | `remoteHead`             |             |
 | @id  | isLfsBinaryAvailable   | `isLfsBinaryAvailable`   |             |
 | @id  | configAddRemote        | `configAddRemote`        |             |
-| @id  | checkingRemote         | `checkingRemote`         |             |
 | @id  | textEditor             | `textEditor`             |             |
 | @id  | minColumns             | `minColumns`             |             |
 | @id  | menuWidth              | `menuWidth`              |             |
@@ -107,6 +104,10 @@
 | @id  | footer                 | `footer`                 |             |
 | @id  | isEnabled              | `isEnabled`              |             |
 | @id  | banner                 | `banner`                 |             |
+| @id  | confirmation           | `confirmation`           |             |
+| @id  | yes                    | `yes`                    |             |
+| @id  | no                     | `no`                     |             |
+| @id  | cancel                 | `cancel`                 |             |
 +------+------------------------+--------------------------+-------------+
 
 ## GitEnvironment
@@ -256,7 +257,6 @@
 | cancel                  | 0x4a00013 | `cancel`                  |
 | inputSubmit             | 0x4a00014 | `inputSubmit`             |
 | history                 | 0x4a00015 | `history`                 |
-| fileHistory             | 0x4a00016 | `fileHistory`             |
 | viewChanges             | 0x4a00017 | `viewChanges`             |
 | incomingOutgoing        | 0x4a00018 | `incomingOutgoing`        |
 | historyTab              | 0x4a0001b | `historyTab`              |
@@ -311,9 +311,46 @@
 | setupWizardEnter        | 0x4a0004c | `setupWizardEnter`        |
 | preferencesAutoUpdate   | 0x4a0004d | `preferencesAutoUpdate`   |
 | preferencesInterval     | 0x4a0004e | `preferencesInterval`     |
-| preferencesTheme        | 0x4a0004f | `preferencesTheme`        |
 | preferencesIncrement    | 0x4a00050 | `preferencesIncrement`    |
 | preferencesDecrement    | 0x4a00051 | `preferencesDecrement`    |
 | preferencesIncrementTen | 0x4a00052 | `preferencesIncrementTen` |
 | preferencesDecrementTen | 0x4a00053 | `preferencesDecrementTen` |
 +-------------------------+-----------+---------------------------+
+
+## Confirmation
+
+```
+@brief Confirmation dialogs of TIT.
+```
+
++----------------------------+-----+
+| name                       | key |
++============================+=====+
+| forcePush                  | 0   |
+| hardReset                  | 1   |
+| pullMerge                  | 2   |
+| pullMergeDiverged          | 3   |
+| discardChangesRemoteChoice | 4   |
+| discardChangesLocal        | 5   |
+| rewind                     | 6   |
+| dirtyPull                  | 7   |
+| timeTravel                 | 8   |
+| timeTravelReturn           | 9   |
+| stashNotFound              | 10  |
+| timeTravelReturnDirty      | 11  |
+| timeTravelReturnDirtyStash | 12  |
+| branchSwitchDirty          | 13  |
+| branchDelete               | 14  |
+| mergeBranch                | 15  |
+| mergeBranchDirty           | 16  |
+| pin                        | 17  |
+| pinDirty                   | 18  |
+| unpin                      | 19  |
+| unpinDirty                 | 20  |
+| pullRebase                 | 21  |
+| rebaseBranch               | 22  |
+| rebaseBranchDirty          | 23  |
+| rebaseInteractive          | 24  |
+| removeRemote               | 25  |
+| branchMismatch             | 26  |
++----------------------------+-----+

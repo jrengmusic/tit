@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="139" column="5" bodyfile="generated/Identifiers.h" bodystart="140" bodyend="145"/>
+        <location file="generated/Identifiers.h" line="138" column="5" bodyfile="generated/Identifiers.h" bodystart="139" bodyend="144"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -63,14 +63,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="132" column="5" bodyfile="generated/Identifiers.h" bodystart="132" bodyend="137"/>
+        <location file="generated/Identifiers.h" line="131" column="5" bodyfile="generated/Identifiers.h" bodystart="131" bodyend="136"/>
         <references refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d">jam::Bimap&lt; int &gt;::Bimap</references>
         <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
-        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a980f54d4d328016293062c2e510c97d8" compoundref="_identifiers_8h" startline="143">missingGit</references>
-        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a257f9e9f997c1f7d492fb5f47f5efcc1" compoundref="_identifiers_8h" startline="144">missingSsh</references>
-        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a37a9fc7871b320c4a17b722beb8c61fe" compoundref="_identifiers_8h" startline="142">needsSetup</references>
-        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a0d1f3d4895fc9ede0cc690c1777b3571" compoundref="_identifiers_8h" startline="141">ready</references>
-        <referencedby refid="structmap_1_1_git_environment_1a2571e6cf79c3217e3238d2a8fe0374fa" compoundref="_identifiers_8h" startline="147" endline="150">getInstance</referencedby>
+        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a980f54d4d328016293062c2e510c97d8" compoundref="_identifiers_8h" startline="142">missingGit</references>
+        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a257f9e9f997c1f7d492fb5f47f5efcc1" compoundref="_identifiers_8h" startline="143">missingSsh</references>
+        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a37a9fc7871b320c4a17b722beb8c61fe" compoundref="_identifiers_8h" startline="141">needsSetup</references>
+        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a0d1f3d4895fc9ede0cc690c1777b3571" compoundref="_identifiers_8h" startline="140">ready</references>
+        <referencedby refid="structmap_1_1_git_environment_1a2571e6cf79c3217e3238d2a8fe0374fa" compoundref="_identifiers_8h" startline="146" endline="149">getInstance</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -86,9 +86,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="147" column="27" bodyfile="generated/Identifiers.h" bodystart="147" bodyend="150"/>
+        <location file="generated/Identifiers.h" line="146" column="27" bodyfile="generated/Identifiers.h" bodystart="146" bodyend="149"/>
         <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
-        <references refid="structmap_1_1_git_environment_1a46de84449205a9379a8c28cb0909ea47" compoundref="_identifiers_8h" startline="132" endline="137">GitEnvironment</references>
+        <references refid="structmap_1_1_git_environment_1a46de84449205a9379a8c28cb0909ea47" compoundref="_identifiers_8h" startline="131" endline="136">GitEnvironment</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -135,7 +135,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="generated/Identifiers.h" line="130" column="1" bodyfile="generated/Identifiers.h" bodystart="131" bodyend="151"/>
+    <location file="generated/Identifiers.h" line="129" column="1" bodyfile="generated/Identifiers.h" bodystart="130" bodyend="150"/>
     <listofallmembers>
       <member refid="classjam_1_1Bimap_1a7501b0f4d75ed7f108044179e60597fb" prot="public" virt="non-virtual"><scope>map::GitEnvironment</scope><name>add</name></member>
       <member refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d" prot="public" virt="non-virtual"><scope>map::GitEnvironment</scope><name>Bimap</name></member>

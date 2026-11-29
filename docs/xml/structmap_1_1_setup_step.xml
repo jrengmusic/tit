@@ -71,7 +71,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="303" column="5" bodyfile="generated/Identifiers.h" bodystart="304" bodyend="312"/>
+        <location file="generated/Identifiers.h" line="302" column="5" bodyfile="generated/Identifiers.h" bodystart="303" bodyend="311"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -87,17 +87,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="293" column="5" bodyfile="generated/Identifiers.h" bodystart="293" bodyend="301"/>
+        <location file="generated/Identifiers.h" line="292" column="5" bodyfile="generated/Identifiers.h" bodystart="292" bodyend="300"/>
         <references refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d">jam::Bimap&lt; int &gt;::Bimap</references>
-        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ea64ed96948a13fa20b1dc8305abcb9f2f" compoundref="_identifiers_8h" startline="310">complete</references>
-        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ea2a272a582e36a4d5982bc535e04e4566" compoundref="_identifiers_8h" startline="309">displayKey</references>
-        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41eac81fa1020426b0d497d059d33f0e9a45" compoundref="_identifiers_8h" startline="307">email</references>
-        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ea2fba76bab8fcd0f2aeead4801d3ce9de" compoundref="_identifiers_8h" startline="311">error</references>
+        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ea64ed96948a13fa20b1dc8305abcb9f2f" compoundref="_identifiers_8h" startline="309">complete</references>
+        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ea2a272a582e36a4d5982bc535e04e4566" compoundref="_identifiers_8h" startline="308">displayKey</references>
+        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41eac81fa1020426b0d497d059d33f0e9a45" compoundref="_identifiers_8h" startline="306">email</references>
+        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ea2fba76bab8fcd0f2aeead4801d3ce9de" compoundref="_identifiers_8h" startline="310">error</references>
         <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
-        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ead2e277ef142a4afcbdbd449fdc15bb79" compoundref="_identifiers_8h" startline="308">generate</references>
-        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ea088edf7fa82692dcd1242edc65427afd" compoundref="_identifiers_8h" startline="306">prerequisites</references>
-        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41eaa9ac1a090e55aacb530619f1a5f856e0" compoundref="_identifiers_8h" startline="305">welcome</references>
-        <referencedby refid="structmap_1_1_setup_step_1a6dea0c028f69e3e85b314449ef7b17fa" compoundref="_identifiers_8h" startline="314" endline="317">getInstance</referencedby>
+        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ead2e277ef142a4afcbdbd449fdc15bb79" compoundref="_identifiers_8h" startline="307">generate</references>
+        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ea088edf7fa82692dcd1242edc65427afd" compoundref="_identifiers_8h" startline="305">prerequisites</references>
+        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41eaa9ac1a090e55aacb530619f1a5f856e0" compoundref="_identifiers_8h" startline="304">welcome</references>
+        <referencedby refid="structmap_1_1_setup_step_1a6dea0c028f69e3e85b314449ef7b17fa" compoundref="_identifiers_8h" startline="313" endline="316">getInstance</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -113,9 +113,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="314" column="22" bodyfile="generated/Identifiers.h" bodystart="314" bodyend="317"/>
+        <location file="generated/Identifiers.h" line="313" column="22" bodyfile="generated/Identifiers.h" bodystart="313" bodyend="316"/>
         <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
-        <references refid="structmap_1_1_setup_step_1ab46dc9c6f219e0eec9cbb1ed90463314" compoundref="_identifiers_8h" startline="293" endline="301">SetupStep</references>
+        <references refid="structmap_1_1_setup_step_1ab46dc9c6f219e0eec9cbb1ed90463314" compoundref="_identifiers_8h" startline="292" endline="300">SetupStep</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -161,7 +161,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="generated/Identifiers.h" line="291" column="1" bodyfile="generated/Identifiers.h" bodystart="292" bodyend="318"/>
+    <location file="generated/Identifiers.h" line="290" column="1" bodyfile="generated/Identifiers.h" bodystart="291" bodyend="317"/>
     <listofallmembers>
       <member refid="classjam_1_1Bimap_1a7501b0f4d75ed7f108044179e60597fb" prot="public" virt="non-virtual"><scope>map::SetupStep</scope><name>add</name></member>
       <member refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d" prot="public" virt="non-virtual"><scope>map::SetupStep</scope><name>Bimap</name></member>

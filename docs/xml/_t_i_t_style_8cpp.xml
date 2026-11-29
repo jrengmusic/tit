@@ -103,7 +103,7 @@
         <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa4afc702e35550e951d0dd99657a2d758">map::ColourId::headerViewWarningColourId</references>
         <references refid="namespaceId_1ab508301ca0ffc0a075b726cb7ddcaf67" compoundref="_generated_8cpp" startline="32" endline="32">Id::operation</references>
         <references refid="namespaceId_1abc39e42a52aa0dd33b87d4f95911ee3c" compoundref="_generated_8cpp" startline="35" endline="35">Id::timeline</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a23f7286223cfcdf16647acf3981e3847" compoundref="_identifiers_8h" startline="218">map::Operation::timeTraveling</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a23f7286223cfcdf16647acf3981e3847" compoundref="_identifiers_8h" startline="217">map::Operation::timeTraveling</references>
         <referencedby refid="_t_i_t_style_8cpp_1a4681268bf864257af870e0dc88a6b45c" compoundref="_t_i_t_style_8cpp" startline="27" endline="86">getHeaderColourId</referencedby>
         <referencedby refid="_t_i_t_style_8cpp_1a984dc79a761b508920c04a6e04447a01" compoundref="_t_i_t_style_8cpp" startline="14" endline="25">getTimelineColourId</referencedby>
       </memberdef>
@@ -132,8 +132,8 @@
         </inbodydescription>
         <location file="TITStyle.cpp" line="27" column="12" bodyfile="TITStyle.cpp" bodystart="27" bodyend="86"/>
         <references refid="namespaceId_1a6669c6bd053caa80ea2d789eddc0de47">Id::directory</references>
-        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" compoundref="_identifiers_8h" startline="163">map::WorkingTree::dirty</references>
-        <references refid="namespaceId_1aa96de46dae264dd113ab610f346b83ed" compoundref="_generated_8cpp" startline="115" endline="115">Id::footer</references>
+        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" compoundref="_identifiers_8h" startline="162">map::WorkingTree::dirty</references>
+        <references refid="namespaceId_1aa96de46dae264dd113ab610f346b83ed" compoundref="_generated_8cpp" startline="114" endline="114">Id::footer</references>
         <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aaea64ea69e09adc225a6972732697b6df">map::ColourId::footerViewTextColourId</references>
         <references refid="_t_i_t_style_8cpp_1a4681268bf864257af870e0dc88a6b45c" compoundref="_t_i_t_style_8cpp" startline="27" endline="86">getHeaderColourId</references>
         <references refid="_t_i_t_style_8cpp_1accbfad66aa8c64592c8b2651ebf63d48" compoundref="_t_i_t_style_8cpp" startline="3" endline="12">getOperationColourId</references>
@@ -148,17 +148,17 @@
         <references refid="namespaceId_1a82c5e404231507c5fd341bb3133e45a0" compoundref="_generated_8cpp" startline="45" endline="45">Id::isLfsReady</references>
         <references refid="namespaceId_1a0c35260d5b090505b82f24e0e1e8a398" compoundref="_generated_8cpp" startline="43" endline="43">Id::isTitTimeTravel</references>
         <references refid="namespaceId_1a0c84211c41371a3f2528d41df91d8e2a" compoundref="_generated_8cpp" startline="44" endline="44">Id::isUsingLfs</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a461932d4d9be5693ea0fbc0848ab4352" compoundref="_identifiers_8h" startline="213">map::Operation::notRepo</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a461932d4d9be5693ea0fbc0848ab4352" compoundref="_identifiers_8h" startline="212">map::Operation::notRepo</references>
         <references refid="namespaceId_1ab508301ca0ffc0a075b726cb7ddcaf67" compoundref="_generated_8cpp" startline="32" endline="32">Id::operation</references>
         <references refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd">jam::Function::pointerCapacity</references>
         <references refid="namespaceId_1a3e26df02a5aae7ff15fa7d742dd6bf59" compoundref="_generated_8cpp" startline="38" endline="38">Id::remote</references>
         <references refid="namespaceId_1aed4dff1a44bdab9664c6b9638c5375e9" compoundref="_generated_8cpp" startline="53" endline="53">Id::remoteUrl</references>
         <references refid="classjuce_1_1Label_1a3514f3dd83f249e6e7f786c910b89657aaf2694fbfd052996da35e7c31910e6d5">juce::Label::textColourId</references>
         <references refid="namespaceId_1abc39e42a52aa0dd33b87d4f95911ee3c" compoundref="_generated_8cpp" startline="35" endline="35">Id::timeline</references>
-        <references refid="namespaceId_1ad9d30cbd13b57e07da81e373241c63fc" compoundref="_generated_8cpp" startline="114" endline="114">Id::timelineDescription</references>
+        <references refid="namespaceId_1ad9d30cbd13b57e07da81e373241c63fc" compoundref="_generated_8cpp" startline="113" endline="113">Id::timelineDescription</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
         <references refid="namespaceId_1acde70031fe3db5aea5f901cb658753a9" compoundref="_generated_8cpp" startline="33" endline="33">Id::workingTree</references>
-        <references refid="namespaceId_1a812975500fbb51b4946c139f358adf33" compoundref="_generated_8cpp" startline="113" endline="113">Id::workingTreeDescription</references>
+        <references refid="namespaceId_1a812975500fbb51b4946c139f358adf33" compoundref="_generated_8cpp" startline="112" endline="112">Id::workingTreeDescription</references>
         <referencedby refid="class_t_i_t_style_1a74b208845146b8c7c282d04ec2c077ef" compoundref="_t_i_t_style_8cpp" startline="93" endline="113">TITStyle::drawLabel</referencedby>
         <referencedby refid="_t_i_t_style_8cpp_1a4681268bf864257af870e0dc88a6b45c" compoundref="_t_i_t_style_8cpp" startline="27" endline="86">getHeaderColourId</referencedby>
       </memberdef>

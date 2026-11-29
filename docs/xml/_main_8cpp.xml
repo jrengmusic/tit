@@ -220,10 +220,10 @@
         <references refid="_main_8cpp_1a7acf77a34105a7f2515653c4864271fe" compoundref="_main_8cpp" startline="26" endline="26">bannerRows</references>
         <references refid="structjam_1_1Svg_1ae61cd5e016dfef170ca271f96902a89f">jam::Svg::drawBraille</references>
         <references refid="structjam_1_1Instance_1ad5d2bbb58e37d8d260b428b334823140">jam::Instance&lt; Colours &gt;::getInstance</references>
-        <references refid="_logo_8cpp_1a0b0ac4e99084daabf2827262f9719425" compoundref="_logo_8cpp" startline="3" endline="13">getLogo</references>
+        <references refid="_logo_8cpp_1aa4f64d5682262d98f401c260e40268ad" compoundref="_logo_8cpp" startline="3" endline="15">getLogo</references>
         <references refid="structChars_1a4691bc69052e757e7325970098922899">Chars::newline</references>
         <references refid="namespacefiles_1af9cee358b02a31fced5538c286eb56a1">files::styleSheet</references>
-        <references refid="namespacefiles_1a419118408a0417d17e9f3ea4aff4e8f4" compoundref="_generated_8cpp" startline="127" endline="127">files::titcHelp</references>
+        <references refid="namespacefiles_1a419118408a0417d17e9f3ea4aff4e8f4" compoundref="_generated_8cpp" startline="126" endline="126">files::titcHelp</references>
         <references refid="_main_8cpp_1a25aaece57190448f6fa002b2a0ee1320" compoundref="_main_8cpp" startline="41" endline="64">writeHelp</references>
         <referencedby refid="_main_8cpp_1ae9d877f9869f83faff0544aedad5fc64" compoundref="_main_8cpp" startline="84" endline="99">getFlags</referencedby>
         <referencedby refid="_main_8cpp_1afb02b5626c49184a9490e83715fd7d5c" compoundref="_main_8cpp" startline="111" endline="126">runArguments</referencedby>
@@ -391,7 +391,7 @@
 <codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>buffer.prepare<sp/>(columnWidth,<sp/><ref refid="_main_8cpp_1a7acf77a34105a7f2515653c4864271fe" kindref="member">bannerRows</ref>,<sp/><ref refid="_main_8cpp_1a7acf77a34105a7f2515653c4864271fe" kindref="member">bannerRows</ref>);</highlight></codeline>
 <codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjam_1_1TerminalGraphicsContext" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalGraphicsContext</ref><sp/>context<sp/>{<sp/>buffer,<sp/>*<ref refid="structjam_1_1Instance_1ad5d2bbb58e37d8d260b428b334823140" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Colours::getInstance</ref>()<sp/>};</highlight></codeline>
 <codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjuce_1_1Graphics" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Graphics</ref><sp/>g<sp/>{<sp/>context<sp/>};</highlight></codeline>
-<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1Svg_1ae61cd5e016dfef170ca271f96902a89f" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Svg::drawBraille</ref><sp/>(g,<sp/>{<sp/>0,<sp/>0,<sp/>columnWidth,<sp/><ref refid="_main_8cpp_1a7acf77a34105a7f2515653c4864271fe" kindref="member">bannerRows</ref><sp/>},<sp/><ref refid="_logo_8cpp_1a0b0ac4e99084daabf2827262f9719425" kindref="member">getLogo</ref>());</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1Svg_1ae61cd5e016dfef170ca271f96902a89f" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Svg::drawBraille</ref><sp/>(g,<sp/>{<sp/>0,<sp/>0,<sp/>columnWidth,<sp/><ref refid="_main_8cpp_1a7acf77a34105a7f2515653c4864271fe" kindref="member">bannerRows</ref><sp/>},<sp/><ref refid="_logo_8cpp_1aa4f64d5682262d98f401c260e40268ad" kindref="member">getLogo</ref>());</highlight></codeline>
 <codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="57"><highlight class="normal"></highlight></codeline>
 <codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>buffer.process();</highlight></codeline>

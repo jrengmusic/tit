@@ -517,6 +517,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="381" column="39" bodyfile="generated/Text.h" bodystart="381" bodyend="381"/>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_git_1ac86ea3f1910b526bed690d999e8d61fa" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -534,6 +535,7 @@
         </inbodydescription>
         <location file="generated/Text.h" line="382" column="39" bodyfile="generated/Text.h" bodystart="382" bodyend="382"/>
         <referencedby refid="class_t_i_t_git_processor_1a55b2b4287bf21de283d6e17a6905d6b9" compoundref="_t_i_t_git_processor_8cpp" startline="868" endline="884">TITGitProcessor::getConflictLines</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_git_1a2a4671349e745c98dc84b9dc2d68e636" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -570,6 +572,7 @@
         <referencedby refid="class_t_i_t_git_processor_1ae76326504252b76b6933b69c72477bb5" compoundref="_t_i_t_git_processor_8cpp" startline="847" endline="854">TITGitProcessor::getDirtyAbortLines</referencedby>
         <referencedby refid="class_t_i_t_git_processor_1a991cc5473500ae4ba4165b7d7e69dd98" compoundref="_t_i_t_git_processor_8cpp" startline="1085" endline="1091">TITGitProcessor::getMergeAbortLines</referencedby>
         <referencedby refid="class_t_i_t_git_processor_1aea7d591e864b253c13dcb3e4361b7698" compoundref="_t_i_t_git_processor_8cpp" startline="784" endline="793">TITGitProcessor::getRewindLines</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_git_1a04c5b5fdc97a61c5c884341ec68e3762" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -587,6 +590,7 @@
         </inbodydescription>
         <location file="generated/Text.h" line="385" column="39" bodyfile="generated/Text.h" bodystart="385" bodyend="385"/>
         <referencedby refid="class_t_i_t_git_processor_1a55b2b4287bf21de283d6e17a6905d6b9" compoundref="_t_i_t_git_processor_8cpp" startline="868" endline="884">TITGitProcessor::getConflictLines</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_git_1a9c4538fa42437ef4802a6047f13153e0" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -604,6 +608,7 @@
         </inbodydescription>
         <location file="generated/Text.h" line="386" column="39" bodyfile="generated/Text.h" bodystart="386" bodyend="386"/>
         <referencedby refid="class_t_i_t_git_processor_1a71688043d161e4e7b09113cee13e10e9" compoundref="_t_i_t_git_processor_8cpp" startline="886" endline="891">TITGitProcessor::getConflictAbortLines</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_git_1a1a8f85930259a72cdb5c14a0a0599e7a" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -1504,6 +1509,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="438" column="39" bodyfile="generated/Text.h" bodystart="438" bodyend="438"/>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_git_1a9eae5f76ecc81df285f65f3424322340" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -1756,6 +1762,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="453" column="39" bodyfile="generated/Text.h" bodystart="453" bodyend="453"/>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_git_1adb60503427c11f1f9918521cb7006cde" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>

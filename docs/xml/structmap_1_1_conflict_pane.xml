@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="277" column="5" bodyfile="generated/Identifiers.h" bodystart="278" bodyend="283"/>
+        <location file="generated/Identifiers.h" line="276" column="5" bodyfile="generated/Identifiers.h" bodystart="277" bodyend="282"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -63,13 +63,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="270" column="5" bodyfile="generated/Identifiers.h" bodystart="270" bodyend="275"/>
-        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fae069d706ab704fbac2e0b5520d03807a" compoundref="_identifiers_8h" startline="280">base</references>
+        <location file="generated/Identifiers.h" line="269" column="5" bodyfile="generated/Identifiers.h" bodystart="269" bodyend="274"/>
+        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fae069d706ab704fbac2e0b5520d03807a" compoundref="_identifiers_8h" startline="279">base</references>
         <references refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d">jam::Bimap&lt; int &gt;::Bimap</references>
         <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
-        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fada0bea4c149746377aaedd4abbe0c587" compoundref="_identifiers_8h" startline="281">ours</references>
-        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fafad98a05dd16697a9f7efb0dd0feedb1" compoundref="_identifiers_8h" startline="282">theirs</references>
-        <referencedby refid="structmap_1_1_conflict_pane_1a7ddeacedf0dccf14ff7b4ad5884090e6" compoundref="_identifiers_8h" startline="285" endline="288">getInstance</referencedby>
+        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fada0bea4c149746377aaedd4abbe0c587" compoundref="_identifiers_8h" startline="280">ours</references>
+        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fafad98a05dd16697a9f7efb0dd0feedb1" compoundref="_identifiers_8h" startline="281">theirs</references>
+        <referencedby refid="structmap_1_1_conflict_pane_1a7ddeacedf0dccf14ff7b4ad5884090e6" compoundref="_identifiers_8h" startline="284" endline="287">getInstance</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -85,8 +85,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="285" column="25" bodyfile="generated/Identifiers.h" bodystart="285" bodyend="288"/>
-        <references refid="structmap_1_1_conflict_pane_1a8839fc1c9957969424e8c325c10755c7" compoundref="_identifiers_8h" startline="270" endline="275">ConflictPane</references>
+        <location file="generated/Identifiers.h" line="284" column="25" bodyfile="generated/Identifiers.h" bodystart="284" bodyend="287"/>
+        <references refid="structmap_1_1_conflict_pane_1a8839fc1c9957969424e8c325c10755c7" compoundref="_identifiers_8h" startline="269" endline="274">ConflictPane</references>
         <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
       </memberdef>
     </sectiondef>
@@ -133,7 +133,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="generated/Identifiers.h" line="268" column="1" bodyfile="generated/Identifiers.h" bodystart="269" bodyend="289"/>
+    <location file="generated/Identifiers.h" line="267" column="1" bodyfile="generated/Identifiers.h" bodystart="268" bodyend="288"/>
     <listofallmembers>
       <member refid="classjam_1_1Bimap_1a7501b0f4d75ed7f108044179e60597fb" prot="public" virt="non-virtual"><scope>map::ConflictPane</scope><name>add</name></member>
       <member refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fae069d706ab704fbac2e0b5520d03807a" prot="public" virt="non-virtual"><scope>map::ConflictPane</scope><name>base</name></member>

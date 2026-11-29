@@ -111,7 +111,58 @@
 
 ## SPRINT HISTORY
 
-## Sprint 25: Inline Image vs. Braille Seam, `CpuGraphicsEngine` Unification, Banner Scaling, Audit & Doxygen ✅
+## Sprint 26: Stage 3 — Menu Execution, Shortcuts, Scoped `MessageBox`, Confirmations, Preferences, Audit & Doxygen ✅
+
+**Date:** 2026-11-30
+**Duration:** not recorded
+
+### Agents Participated
+- TELECASTER: Stage 3 design, implementation, JUCE-aligned naming refactor, separator polish, unbiased audit filtering, audit remediation, comprehensive header Doxygen pass, and `ARCHITECTURE.md`/`SPEC.md`/`TRACKER.md` updates.
+- Two unbiased read-only audit subagents (**TIT Stage 3 Auditor**, **JAM Stage 3 Auditor**): independent contract audits against `MANIFESTO.md`, `CODING.md`, `NAMES.md`, `ARCHITECTURE.md`, and `SPEC.md`.
+
+### Files Modified (26 total)
+**JAM (`~/Documents/Poems/dev/jam/`):**
+- `jam_gui/windows/jam_TerminalMessageBox.{h,cpp}` (deleted), `jam_gui/jam_gui.{h,cpp}`, `user-modules-info.md` — deleted redundant `TerminalMessageBox`; unified scoped `AlertWindow` APIs into `jam::MessageBox`.
+- `jam_gui/windows/jam_MessageBox.{h,cpp}` — added `showScopedAlert`, `showScopedYesNoBox`, and `showScopedYesNoCancelBox` taking `std::string_view` (converting once via `Strings::fromView()` at the JUCE boundary); fixed missing `buttonYes` in legacy `showYesNoBox()`; switched `#ifdef _WIN32` to `#if JUCE_WINDOWS`; updated header Doxygen.
+- `jam_tui/processor/jam_TerminalAppProcessor.{h,cpp}`, `jam_tui/app/jam_TerminalApp.cpp` — added virtual `systemRequestedQuit()` (default calls `JUCEApplicationBase::quit()`), guarded `window->getPeer()` with `jassert` + explicit `!= nullptr`, replaced `.inSeconds() * 1000.0` with `.inMilliseconds()`, deduplicated `readDisplay` lambda, named desktop/content constants, and added full header Doxygen.
+- `cast/core.md` (+ regenerated `generated/jam_Core.h`), `jam_terminal/style/jam_StyleTerminal.{h,cpp}` — added `Chars::boxHorizontal` (`U+2500`), painted menu separators in `juce::PopupMenu::headerTextColourId`, refactored `drawPopupMenuItem()` with `std::array<int, 4>` foreground LUT and named constants, and added Doxygen for all 11 LookAndFeel overrides.
+
+**TIT (`~/Documents/Poems/dev/tit/`):**
+- `Source/MenuView.{h,cpp}` — replaced `keyPressed` branch chain and magic `'j'`/`'k'` with `jam::Function::Map` LUT (`Chars::lowerJ`/`lowerK`, `juce::KeyPress::*`), aligned names to JUCE (`updateContent`, `selectNextRow`, `returnKeyPressed override`), narrowed `valueTreeChildAdded` to `Id::menu`, removed `dynamic_cast` and redundant `setOutlineThickness (0)`, and added full header Doxygen.
+- `Source/TITView.{h,cpp}` — implemented `juce::ApplicationCommandTarget` over `map::CommandId`, removed duplicate `quit` registration (fixing `juce_ApplicationCommandManager.cpp:75` assert), added focus forwarding via `createKeyboardFocusTraverser()`, reacted to `Id::mode == confirmation` via `ValueTree::Listener` (`showMessageBox()` calling `showScopedYesNoBox` / `showScopedYesNoCancelBox`), aligned names (`setHeaderRowsVisible`, `showMessageBox`, `messageBox`), and added full header Doxygen.
+- `Source/TITProcessor.{h,cpp}` — added `isCommandActive`, `perform`, `modalStateFinished`, `systemRequestedQuit` (2s `juce::Timer` + running-operation guard), `getCommandId` (overloaded `p`/`r`), `getGitTree`, split `registerCommands` into `registerModeCommands`/`registerConfirmations`/`registerConfirmedCommands`, added 3-way `secondaryResult` handling on all 5 dual-action confirmations, eliminated per-call `HashMap` in `getFooterHint()`, switched `addMenuItem` to `getTableValueView` + `std::string`, removed `File(s) history`, removed dead `getGit()` / `requestClearConfirm()`, and added full header Doxygen.
+- `Source/TITModel.{h,cpp}` — dropped multi-theme (`themes/<name>/`, `getThemeNames()`), loaded single `~/.config/tit/theme.md`, reloaded immediately in `setPreference()`, moved `getInstance()` out of header, promoted `setChild()` to public, renamed `mergeStyleTree` → `setStyleTree`, converted `commandModes` to `std::array`, and added full header Doxygen.
+- `Source/TITRunProcessor.{h,cpp}` — fixed `std::out_of_range` crash on Push by falling back to `Id::terminal` `Id::winsize` in `getWinsize()` and preparing `terminalBuffer` before `tty->open()`; replaced `.inSeconds() * 1000.0` with `.inMilliseconds()`; added full header Doxygen.
+- `Source/menu.md`, `Source/user.md`, `Source/style.css`, `cast/{files,identifiers,spell,text}.md` (+ regenerated `Source/generated/*`) — replaced 104 flat confirmation constants with 4 aligned `cast` LUTs (`map::Confirmation`, `@confirmationText`), updated shortcuts (`push` → `p`, `force push` → `f`), removed `File(s) history` and unused `checkingRemote`, aligned `--HeaderView--separatorColourId` to `var(--mediterranea)`.
+- `ARCHITECTURE.md`, `SPEC.md`, `carol/TRACKER.md` — documented Stage 3 completion, single `theme.md`, and the Single Hierarchical History Browser decision (Ruling 40).
+
+### Alignment Check
+- [x] BLESSED principles followed — unidirectional MVP confirmations, zero `juce::String` in transit on new paths, `cast` LUTs for confirmations and menu keys, single `jam::MessageBox` API.
+- [x] NAMES.md adhered — aligned `MenuView`, `TITView`, `TITProcessor`, `TerminalAppProcessor`, and `MessageBox` to JUCE native families (`returnKeyPressed`, `updateContent`, `perform`, `modalStateFinished`, `systemRequestedQuit`, `showScoped*`).
+- [x] MANIFESTO.md principles applied — unbiased dual-subagent audit executed, findings filtered against CONTRACT, all accepted CRITICAL/HIGH/MEDIUM/LOW items remediated, comprehensive header Doxygen pass completed.
+
+### Problems Solved
+- **`juce_ApplicationCommandManager.cpp:75` assertion:** Removed duplicate `StandardApplicationCommandIDs::quit` registration from `TITView`; routed quit through `TerminalAppProcessor::systemRequestedQuit()`.
+- **Push to remote `std::out_of_range` crash:** `TITRunProcessor` opened PTY with unallocated `terminalBuffer` when `ConsoleView` was unmounted (`winsize == 0x0`). Fixed via `Id::terminal` `winsize` fallback and lazy `prepare (winsize)`.
+- **Silent drop of secondary destructive confirmation actions:** Caught by unbiased audit; added `showScopedYesNoCancelBox` (`1` = primary, `2` = secondary, `0` = Cancel/Esc) and handled `secondaryResult` in `TITProcessor::registerConfirmedCommands()`.
+- **Missing Yes button in legacy `jam::MessageBox::showYesNoBox`:** Caught by unbiased audit; fixed with `juce::MessageBoxOptions::makeOptionsYesNo`.
+- **Barely visible header separator & blank menu separator:** Aligned `--HeaderView--separatorColourId` to `var(--mediterranea)` and drew `Chars::boxHorizontal` in `StyleTerminal::drawPopupMenuItem()`.
+
+### State for Continuation
+- `cast cast/spell.md --debug` passes cleanly (exit code 0, zero warnings, installed to `~/.local/bin/tit`).
+- Stage 3 complete; next sprint is **Stage 4a** (mount `ConsoleView` and `InputView` in `TITView` + design single hierarchical `History` browser UI).
+- Uncommitted working-tree changes span `tit` and `jam`; ARCHITECT to commit manually.
+
+### Debts Paid
+- Deleted `jam::TerminalMessageBox`, removed multi-theme dead paths, removed legacy `File(s) history` carry-over, started comprehensive Doxygen across `tit` headers.
+
+### Debts Deferred
+- `TITProcessor::setHeader()` `descriptionIndent` lookup via `StyleManager` (Stage 1 pre-existing; move to `TITStyle::drawLabel` in Stage 4).
+- `TITView` `panel->findChildWithID()` (Stage 1 pre-existing; awaits declarative `ViewPanel` visibility binding).
+- Clear-input confirmation (`isClearConfirmActive`) → Stage 4a (`InputView`).
+- Auto-update background poll timer (`SPEC` §5.2.7) → Stage 4a.
+
+---
 
 **Date:** 2026-11-29
 **Duration:** not recorded

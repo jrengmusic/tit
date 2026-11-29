@@ -1,38 +1,39 @@
 ## index
 
-+------------------+-----------------------------------+
-| alias            | symbol                            |
-+==================+===================================+
-| @code            | ../../jam/cast/code.cast          |
-| @project-info    | ../project-info.md                |
-| @modules         | ../../jam/user-modules-info.md    |
-| @juce            | ../../jam/cast/juce.cast          |
-| @signing         | signing.md                        |
-| @ProjectInfo     | ../Source/generated/ProjectInfo.h |
-| @cmake           | cmake.cast                        |
-| @CMakeLists      | ../CMakeLists.txt                 |
-| @Entitlements    | ../entitlements.plist             |
-| @semicolon       | ;                                 |
-| @installer       | installer.cast                    |
-| @Distribution    | installer/mac/distribution.xml    |
-| @Installer       | installer/win/installer.nsi       |
-| @Gh              | ../gh.cmake                       |
-| @Release         | ../RELEASE.md                     |
-| @help            | help.cast                         |
-| @Help            | ../Source/HELP.md                 |
-| @source          | source.cast                       |
-| @identifiers     | identifiers.md                    |
-| @Identifiers     | ../Source/generated/Identifiers.h |
-| @text            | text.md                           |
-| @git             | git.md                            |
-| @binaryFiles     | files.md                          |
-| @Text            | ../Source/generated/Text.h        |
-| @Files           | ../Source/generated/Files.h       |
-| @GeneratedSource | ../Source/generated/Generated.cpp |
-| @Generated       | ../Source/generated/Generated.h   |
-| @bimap           | jam::Bimap<int>                   |
-| @bimapIdentifier | jam::Bimap<int, juce::Identifier> |
-+------------------+-----------------------------------+
++-------------------+----------------------------------------+
+| alias             | symbol                                 |
++===================+========================================+
+| @code             | ../../jam/cast/code.cast               |
+| @project-info     | ../project-info.md                     |
+| @modules          | ../../jam/user-modules-info.md         |
+| @juce             | ../../jam/cast/juce.cast               |
+| @signing          | signing.md                             |
+| @ProjectInfo      | ../Source/generated/ProjectInfo.h      |
+| @cmake            | cmake.cast                             |
+| @CMakeLists       | ../CMakeLists.txt                      |
+| @Entitlements     | ../entitlements.plist                  |
+| @semicolon        | ;                                      |
+| @installer        | installer.cast                         |
+| @Distribution     | installer/mac/distribution.xml         |
+| @Installer        | installer/win/installer.nsi            |
+| @Gh               | ../gh.cmake                            |
+| @Release          | ../RELEASE.md                          |
+| @help             | help.cast                              |
+| @Help             | ../Source/HELP.md                      |
+| @source           | source.cast                            |
+| @identifiers      | identifiers.md                         |
+| @Identifiers      | ../Source/generated/Identifiers.h      |
+| @text             | text.md                                |
+| @git              | git.md                                 |
+| @binaryFiles      | files.md                               |
+| @Text             | ../Source/generated/Text.h             |
+| @Files            | ../Source/generated/Files.h            |
+| @GeneratedSource  | ../Source/generated/Generated.cpp      |
+| @Generated        | ../Source/generated/Generated.h        |
+| @bimap            | jam::Bimap<int>                        |
+| @bimapIdentifier  | jam::Bimap<int, juce::Identifier>      |
+| @confirmationText | jam::LookupTable<int, const char*, 27> |
++-------------------+----------------------------------------+
 
 ## headers
 
@@ -255,6 +256,18 @@
 |                                               |                           | > > > - [list]: @code:identifier-entry                         |                  |
 |                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
+| > > > - [list]: @identifiers:Confirmation     | - [list]: @code:linebreak | @code:namespace                                                | @Identifiers     |
+|                                               |                           | - name: map                                                    |                  |
+| > > - [list]: @identifiers:Confirmation       |                           |                                                                |                  |
+|                                               |                           | @code:bimap                                                    |                  |
+|                                               |                           | - name: Confirmation                                           |                  |
+|                                               |                           | - [description]: Confirmation dialogs of TIT.                  |                  |
+|                                               |                           | - base: @bimap                                                 |                  |
+|                                               |                           | - keyType: int                                                 |                  |
+|                                               |                           | - valueType: juce::String                                      |                  |
+|                                               |                           | > > > - [list]: @code:name-entry                               |                  |
+|                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
++-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
 | > - [list]: @identifiers:identifiers          |                           | @source:source                                                 | @GeneratedSource |
 |                                               |                           | - file: Generated.h                                            |                  |
 |                                               |                           |                                                                |                  |
@@ -289,12 +302,37 @@
 |                                               |                           | - name: Footer                                                 |                  |
 |                                               |                           | > - [list]: @code:char                                         |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
-| > - [list]: @text:confirmation                |                           | @code:namespace                                                | @Text            |
-|                                               |                           | - name: text                                                   |                  |
+| > > - [list]: @text:confirmationTitle         | - [list]: @code:linebreak | @code:namespace                                                | @Text            |
+|                                               |                           | - name: map                                                    |                  |
 |                                               |                           |                                                                |                  |
-|                                               |                           | @code:struct                                                   |                  |
-|                                               |                           | - name: Confirmation                                           |                  |
-|                                               |                           | > - [list]: @code:char                                         |                  |
+|                                               |                           | @code:static-value-lookup-table                                |                  |
+|                                               |                           | - type: @confirmationText                                      |                  |
+|                                               |                           | - name: confirmationTitle                                      |                  |
+|                                               |                           | > > - [list]: @code:value-entry                                |                  |
++-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
+| > > - [list]: @text:confirmationExplanation   | - [list]: @code:linebreak | @code:namespace                                                | @Text            |
+|                                               |                           | - name: map                                                    |                  |
+|                                               |                           |                                                                |                  |
+|                                               |                           | @code:static-value-lookup-table                                |                  |
+|                                               |                           | - type: @confirmationText                                      |                  |
+|                                               |                           | - name: confirmationExplanation                                |                  |
+|                                               |                           | > > - [list]: @code:value-entry                                |                  |
++-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
+| > > - [list]: @text:confirmationYes           | - [list]: @code:linebreak | @code:namespace                                                | @Text            |
+|                                               |                           | - name: map                                                    |                  |
+|                                               |                           |                                                                |                  |
+|                                               |                           | @code:static-value-lookup-table                                |                  |
+|                                               |                           | - type: @confirmationText                                      |                  |
+|                                               |                           | - name: confirmationYes                                        |                  |
+|                                               |                           | > > - [list]: @code:value-entry                                |                  |
++-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
+| > > - [list]: @text:confirmationNo            | - [list]: @code:linebreak | @code:namespace                                                | @Text            |
+|                                               |                           | - name: map                                                    |                  |
+|                                               |                           |                                                                |                  |
+|                                               |                           | @code:static-value-lookup-table                                |                  |
+|                                               |                           | - type: @confirmationText                                      |                  |
+|                                               |                           | - name: confirmationNo                                         |                  |
+|                                               |                           | > > - [list]: @code:value-entry                                |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
 | > - [list]: @text:reading                     |                           | @code:namespace                                                | @Text            |
 |                                               |                           | - name: text                                                   |                  |

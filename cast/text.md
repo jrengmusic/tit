@@ -109,123 +109,160 @@
 | remoteUrlUpdated      | `Remote URL updated successfully`                                                                       |             |
 | remoteRemoved         | `Remote removed successfully`                                                                           |             |
 | repositoryInitialized | `Repository initialized with branch '%s'`                                                               |             |
+| cancel                | `Cancel`                                                                                                |             |
 +-----------------------+---------------------------------------------------------------------------------------------------------+-------------+
 
-## confirmation
+## confirmationTitle
 
 ```
-@brief Texts of the confirmation dialogs.
+@brief Titles of the confirmation dialogs, in map::Confirmation order.
 ```
 
-+---------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------+
-| name                                  | value                                                                                                                                                                                                            | description |
-+=======================================+==================================================================================================================================================================================================================+=============+
-| forcePushTitle                        | `Force Push Confirmation`                                                                                                                                                                                        |             |
-| forcePushExplanation                  | `This will force push to remote, overwriting remote history.\n\nAny commits on the remote that you don't have locally will be permanently lost.\n\nContinue?`                                                    |             |
-| forcePushYes                          | `Force push`                                                                                                                                                                                                     |             |
-| forcePushNo                           | `Cancel`                                                                                                                                                                                                         |             |
-| hardResetTitle                        | `Replace Local Confirmation`                                                                                                                                                                                     |             |
-| hardResetExplanation                  | `This will discard all local changes and commits, resetting to match the remote exactly.\n\nAll uncommitted changes and untracked files will be permanently lost.\n\nContinue?`                                  |             |
-| hardResetYes                          | `Reset to remote`                                                                                                                                                                                                |             |
-| hardResetNo                           | `Cancel`                                                                                                                                                                                                         |             |
-| pullMergeTitle                        | `Pull from remote?`                                                                                                                                                                                              |             |
-| pullMergeExplanation                  | `This will merge remote changes into your local branch.\n\nIf both branches modified the same files, conflicts may occur.\nYou'll be able to resolve them interactively.`                                        |             |
-| pullMergeYes                          | `Proceed`                                                                                                                                                                                                        |             |
-| pullMergeNo                           | `Cancel`                                                                                                                                                                                                         |             |
-| pullMergeDivergedTitle                | `Pull diverged branches?`                                                                                                                                                                                        |             |
-| pullMergeDivergedExplanation          | `Your branches have diverged (both have new commits).\n\nThis will merge remote changes into your local branch.\n\nIf both branches modified the same files, conflicts may occur.`                               |             |
-| pullMergeDivergedYes                  | `Proceed`                                                                                                                                                                                                        |             |
-| pullMergeDivergedNo                   | `Cancel`                                                                                                                                                                                                         |             |
-| discardChangesRemoteChoiceTitle       | `Discard Changes (Remote Available)`                                                                                                                                                                             |             |
-| discardChangesRemoteChoiceExplanation | `You have uncommitted changes. How would you like to reset?\n\n• Reset to HEAD: Discards uncommitted changes, keeps local commits.\n• Reset to Remote: Discards EVERYTHING (commits & changes) to match remote.` |             |
-| discardChangesRemoteChoiceYes         | `Reset to HEAD`                                                                                                                                                                                                  |             |
-| discardChangesRemoteChoiceNo          | `Reset to remote`                                                                                                                                                                                                |             |
-| discardChangesLocalTitle              | `Discard Changes`                                                                                                                                                                                                |             |
-| discardChangesLocalExplanation        | `This will discard all uncommitted changes and untracked files.\n\nYour local commits will be preserved.\n\nContinue?`                                                                                           |             |
-| discardChangesLocalYes                | `Discard changes`                                                                                                                                                                                                |             |
-| discardChangesLocalNo                 | `Cancel`                                                                                                                                                                                                         |             |
-| rewindTitle                           | `DESTRUCTIVE OPERATION`                                                                                                                                                                                          |             |
-| rewindExplanation                     | `This will discard all commits after %s.\nAny uncommitted changes will be lost.\n\nAre you sure you want to continue?`                                                                                           |             |
-| rewindYes                             | `Rewind`                                                                                                                                                                                                         |             |
-| rewindNo                              | `Cancel`                                                                                                                                                                                                         |             |
-| dirtyPullTitle                        | `Save your changes?`                                                                                                                                                                                             |             |
-| dirtyPullExplanation                  | `You have uncommitted changes. To pull, they must be temporarily saved.\n\nAfter the pull, we'll try to reapply them.\n(This may cause conflicts if the changes overlap.)`                                       |             |
-| dirtyPullYes                          | `Save changes`                                                                                                                                                                                                   |             |
-| dirtyPullNo                           | `Discard changes`                                                                                                                                                                                                |             |
-| timeTravelTitle                       | `Time Travel Confirmation`                                                                                                                                                                                       |             |
-| timeTravelExplanation                 | `%s\n\n%s\n\nExplore in read-only mode?`                                                                                                                                                                         |             |
-| timeTravelYes                         | `Time travel`                                                                                                                                                                                                    |             |
-| timeTravelNo                          | `Cancel`                                                                                                                                                                                                         |             |
-| timeTravelReturnTitle                 | `Return to %s`                                                                                                                                                                                                   |             |
-| timeTravelReturnExplanation           | `Any changes you made while time traveling will be STASHED (not discarded).\n\nYour original work (if any) will be restored.\n\nUse 'git stash apply stash@{0}' later to restore time travel changes.`           |             |
-| timeTravelReturnYes                   | `Return`                                                                                                                                                                                                         |             |
-| timeTravelReturnNo                    | `Cancel`                                                                                                                                                                                                         |             |
-| stashNotFoundTitle                    | `Stash Not Found`                                                                                                                                                                                                |             |
-| stashNotFoundExplanation              | `Original stash %s was manually dropped. Continue without restoring stash?`                                                                                                                                      |             |
-| stashNotFoundYes                      | `Continue`                                                                                                                                                                                                       |             |
-| stashNotFoundNo                       | `Cancel`                                                                                                                                                                                                         |             |
-| timeTravelReturnDirtyTitle            | `Return to %s with uncommitted changes`                                                                                                                                                                          |             |
-| timeTravelReturnDirtyExplanation      | `You have changes during time travel. Choose action:\n(Press ESC to cancel)`                                                                                                                                     |             |
-| timeTravelReturnDirtyYes              | `Merge changes`                                                                                                                                                                                                  |             |
-| timeTravelReturnDirtyNo               | `Discard changes`                                                                                                                                                                                                |             |
-| timeTravelReturnDirtyStash            | `Stash changes`                                                                                                                                                                                                  |             |
-| branchSwitchDirtyTitle                | `Switch to %s with uncommitted changes?`                                                                                                                                                                         |             |
-| branchSwitchDirtyExplanation          | `You have uncommitted changes. Choose action:\n(ESC to cancel)`                                                                                                                                                  |             |
-| branchSwitchDirtyYes                  | `Stash changes`                                                                                                                                                                                                  |             |
-| branchSwitchDirtyNo                   | `Discard changes`                                                                                                                                                                                                |             |
-| branchDeleteTitle                     | `Delete branch %s?`                                                                                                                                                                                              |             |
-| branchDeleteExplanation               | `This cannot be undone. Force delete will drop unmerged commits on this branch.`                                                                                                                                 |             |
-| branchDeleteYes                       | `Delete`                                                                                                                                                                                                         |             |
-| branchDeleteNo                        | `Cancel`                                                                                                                                                                                                         |             |
-| mergeBranchTitle                      | `Merge branch?`                                                                                                                                                                                                  |             |
-| mergeBranchExplanation                | `This will merge %s into %s.\n\nConflicts will be handled if they occur.\nBoth branches remain intact.`                                                                                                          |             |
-| mergeBranchYes                        | `Merge`                                                                                                                                                                                                          |             |
-| mergeBranchNo                         | `Cancel`                                                                                                                                                                                                         |             |
-| mergeBranchDirtyTitle                 | `Uncommitted changes`                                                                                                                                                                                            |             |
-| mergeBranchDirtyExplanation           | `You have uncommitted changes.\n\nTo merge, they must be temporarily stashed.\nAfter the merge, they'll be reapplied.\n\n(This may cause conflicts if changes overlap.)`                                         |             |
-| mergeBranchDirtyYes                   | `Stash and merge`                                                                                                                                                                                                |             |
-| mergeBranchDirtyNo                    | `Cancel`                                                                                                                                                                                                         |             |
-| pinTitle                              | `Pin Confirmation`                                                                                                                                                                                               |             |
-| pinExplanation                        | `This will move %s to commit %s.\n\nThe commits after it stay safe. Unpin returns the branch to where it is now.\n\nYou cannot commit while pinned.\n\nPin here?`                                                |             |
-| pinYes                                | `Pin`                                                                                                                                                                                                            |             |
-| pinNo                                 | `Cancel`                                                                                                                                                                                                         |             |
-| pinDirtyTitle                         | `Save your changes?`                                                                                                                                                                                             |             |
-| pinDirtyExplanation                   | `You have uncommitted changes. To pin, they must be temporarily saved.\n\nAfter the pin, we'll try to reapply them.\n(This may cause conflicts if the changes overlap.)`                                         |             |
-| pinDirtyYes                           | `Save changes`                                                                                                                                                                                                   |             |
-| pinDirtyNo                            | `Discard changes`                                                                                                                                                                                                |             |
-| unpinTitle                            | `Unpin?`                                                                                                                                                                                                         |             |
-| unpinExplanation                      | `This will return %s to commit %s, where it was before the pin.\n\nContinue?`                                                                                                                                    |             |
-| unpinYes                              | `Unpin`                                                                                                                                                                                                          |             |
-| unpinNo                               | `Cancel`                                                                                                                                                                                                         |             |
-| unpinDirtyTitle                       | `Save your changes?`                                                                                                                                                                                             |             |
-| unpinDirtyExplanation                 | `You have uncommitted changes. To unpin, they must be temporarily saved.\n\nAfter the unpin, we'll try to reapply them.\n(This may cause conflicts if the changes overlap.)`                                     |             |
-| unpinDirtyYes                         | `Save changes`                                                                                                                                                                                                   |             |
-| unpinDirtyNo                          | `Discard changes`                                                                                                                                                                                                |             |
-| pullRebaseTitle                       | `Pull with rebase?`                                                                                                                                                                                              |             |
-| pullRebaseExplanation                 | `This will replay your local commits on top of the remote changes.\n\nIf both modified the same files, conflicts may occur.\nYou'll be able to resolve them interactively.`                                      |             |
-| pullRebaseYes                         | `Proceed`                                                                                                                                                                                                        |             |
-| pullRebaseNo                          | `Cancel`                                                                                                                                                                                                         |             |
-| rebaseBranchTitle                     | `Rebase onto branch?`                                                                                                                                                                                            |             |
-| rebaseBranchExplanation               | `This will replay the commits of %s on top of %s.\n\nConflicts will be handled if they occur.`                                                                                                                   |             |
-| rebaseBranchYes                       | `Rebase`                                                                                                                                                                                                         |             |
-| rebaseBranchNo                        | `Cancel`                                                                                                                                                                                                         |             |
-| rebaseBranchDirtyTitle                | `Uncommitted changes`                                                                                                                                                                                            |             |
-| rebaseBranchDirtyExplanation          | `You have uncommitted changes.\n\nTo rebase, they must be temporarily stashed.\nAfter the rebase, they'll be reapplied.\n\n(This may cause conflicts if changes overlap.)`                                       |             |
-| rebaseBranchDirtyYes                  | `Stash and rebase`                                                                                                                                                                                               |             |
-| rebaseBranchDirtyNo                   | `Cancel`                                                                                                                                                                                                         |             |
-| rebaseInteractiveTitle                | `Rewrite commits?`                                                                                                                                                                                               |             |
-| rebaseInteractiveExplanation          | `This will rewrite %s unpushed commits.\n\nConflicts will be handled if they occur.\n\nContinue?`                                                                                                                |             |
-| rebaseInteractiveYes                  | `Rewrite`                                                                                                                                                                                                        |             |
-| rebaseInteractiveNo                   | `Cancel`                                                                                                                                                                                                         |             |
-| removeRemoteTitle                     | `Remove Remote`                                                                                                                                                                                                  |             |
-| removeRemoteExplanation               | `This will remove the origin remote from your repository.\n\nYou can add a new remote later.\n\nContinue?`                                                                                                       |             |
-| removeRemoteYes                       | `Remove`                                                                                                                                                                                                         |             |
-| removeRemoteNo                        | `Cancel`                                                                                                                                                                                                         |             |
-| branchMismatchTitle                   | `⚠️ Branch name mismatch`                                                                                                                                                                                        |             |
-| branchMismatchExplanation             | `Your local branch: %s\nRemote default branch: %s\n\nThis may cause confusion. Would you like to switch?`                                                                                                        |             |
-| branchMismatchYes                     | `Switch to %s`                                                                                                                                                                                                   |             |
-| branchMismatchNo                      | `Stay on %s`                                                                                                                                                                                                     |             |
-+---------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------+
++------------------------------------------+
+| value                                    |
++==========================================+
+| `Force Push Confirmation`                |
+| `Replace Local Confirmation`             |
+| `Pull from remote?`                      |
+| `Pull diverged branches?`                |
+| `Discard Changes (Remote Available)`     |
+| `Discard Changes`                        |
+| `DESTRUCTIVE OPERATION`                  |
+| `Save your changes?`                     |
+| `Time Travel Confirmation`               |
+| `Return to %s`                           |
+| `Stash Not Found`                        |
+| `Return to %s with uncommitted changes`  |
+| `Return to %s with uncommitted changes`  |
+| `Switch to %s with uncommitted changes?` |
+| `Delete branch %s?`                      |
+| `Merge branch?`                          |
+| `Uncommitted changes`                    |
+| `Pin Confirmation`                       |
+| `Save your changes?`                     |
+| `Unpin?`                                 |
+| `Save your changes?`                     |
+| `Pull with rebase?`                      |
+| `Rebase onto branch?`                    |
+| `Uncommitted changes`                    |
+| `Rewrite commits?`                       |
+| `Remove Remote`                          |
+| `⚠️ Branch name mismatch`                |
++------------------------------------------+
+
+## confirmationExplanation
+
+```
+@brief Explanations of the confirmation dialogs, in map::Confirmation order.
+```
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| value                                                                                                                                                                                                            |
++==================================================================================================================================================================================================================+
+| `This will force push to remote, overwriting remote history.\n\nAny commits on the remote that you don't have locally will be permanently lost.\n\nContinue?`                                                    |
+| `This will discard all local changes and commits, resetting to match the remote exactly.\n\nAll uncommitted changes and untracked files will be permanently lost.\n\nContinue?`                                  |
+| `This will merge remote changes into your local branch.\n\nIf both branches modified the same files, conflicts may occur.\nYou'll be able to resolve them interactively.`                                        |
+| `Your branches have diverged (both have new commits).\n\nThis will merge remote changes into your local branch.\n\nIf both branches modified the same files, conflicts may occur.`                               |
+| `You have uncommitted changes. How would you like to reset?\n\n• Reset to HEAD: Discards uncommitted changes, keeps local commits.\n• Reset to Remote: Discards EVERYTHING (commits & changes) to match remote.` |
+| `This will discard all uncommitted changes and untracked files.\n\nYour local commits will be preserved.\n\nContinue?`                                                                                           |
+| `This will discard all commits after %s.\nAny uncommitted changes will be lost.\n\nAre you sure you want to continue?`                                                                                           |
+| `You have uncommitted changes. To pull, they must be temporarily saved.\n\nAfter the pull, we'll try to reapply them.\n(This may cause conflicts if the changes overlap.)`                                       |
+| `%s\n\n%s\n\nExplore in read-only mode?`                                                                                                                                                                         |
+| `Any changes you made while time traveling will be STASHED (not discarded).\n\nYour original work (if any) will be restored.\n\nUse 'git stash apply stash@{0}' later to restore time travel changes.`           |
+| `Original stash %s was manually dropped. Continue without restoring stash?`                                                                                                                                      |
+| `You have changes during time travel. Choose action:\n(Press ESC to cancel)`                                                                                                                                     |
+| `You have changes during time travel. Choose action:\n(Press ESC to cancel)`                                                                                                                                     |
+| `You have uncommitted changes. Choose action:\n(ESC to cancel)`                                                                                                                                                  |
+| `This cannot be undone. Force delete will drop unmerged commits on this branch.`                                                                                                                                 |
+| `This will merge %s into %s.\n\nConflicts will be handled if they occur.\nBoth branches remain intact.`                                                                                                          |
+| `You have uncommitted changes.\n\nTo merge, they must be temporarily stashed.\nAfter the merge, they'll be reapplied.\n\n(This may cause conflicts if changes overlap.)`                                         |
+| `This will move %s to commit %s.\n\nThe commits after it stay safe. Unpin returns the branch to where it is now.\n\nYou cannot commit while pinned.\n\nPin here?`                                                |
+| `You have uncommitted changes. To pin, they must be temporarily saved.\n\nAfter the pin, we'll try to reapply them.\n(This may cause conflicts if the changes overlap.)`                                         |
+| `This will return %s to commit %s, where it was before the pin.\n\nContinue?`                                                                                                                                    |
+| `You have uncommitted changes. To unpin, they must be temporarily saved.\n\nAfter the unpin, we'll try to reapply them.\n(This may cause conflicts if the changes overlap.)`                                     |
+| `This will replay your local commits on top of the remote changes.\n\nIf both modified the same files, conflicts may occur.\nYou'll be able to resolve them interactively.`                                      |
+| `This will replay the commits of %s on top of %s.\n\nConflicts will be handled if they occur.`                                                                                                                   |
+| `You have uncommitted changes.\n\nTo rebase, they must be temporarily stashed.\nAfter the rebase, they'll be reapplied.\n\n(This may cause conflicts if changes overlap.)`                                       |
+| `This will rewrite %s unpushed commits.\n\nConflicts will be handled if they occur.\n\nContinue?`                                                                                                                |
+| `This will remove the origin remote from your repository.\n\nYou can add a new remote later.\n\nContinue?`                                                                                                       |
+| `Your local branch: %s\nRemote default branch: %s\n\nThis may cause confusion. Would you like to switch?`                                                                                                        |
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+## confirmationYes
+
+```
+@brief Confirm button texts of the confirmation dialogs, in map::Confirmation order.
+```
+
++--------------------+
+| value              |
++====================+
+| `Force push`       |
+| `Reset to remote`  |
+| `Proceed`          |
+| `Proceed`          |
+| `Reset to HEAD`    |
+| `Discard changes`  |
+| `Rewind`           |
+| `Save changes`     |
+| `Time travel`      |
+| `Return`           |
+| `Continue`         |
+| `Merge changes`    |
+| `Stash changes`    |
+| `Stash changes`    |
+| `Delete`           |
+| `Merge`            |
+| `Stash and merge`  |
+| `Pin`              |
+| `Save changes`     |
+| `Unpin`            |
+| `Save changes`     |
+| `Proceed`          |
+| `Rebase`           |
+| `Stash and rebase` |
+| `Rewrite`          |
+| `Remove`           |
+| `Switch to %s`     |
++--------------------+
+
+## confirmationNo
+
+```
+@brief Cancel or secondary button texts of the confirmation dialogs, in map::Confirmation order.
+```
+
++-------------------+
+| value             |
++===================+
+| `Cancel`          |
+| `Cancel`          |
+| `Cancel`          |
+| `Cancel`          |
+| `Reset to remote` |
+| `Cancel`          |
+| `Cancel`          |
+| `Discard changes` |
+| `Cancel`          |
+| `Cancel`          |
+| `Cancel`          |
+| `Discard changes` |
+| `Discard changes` |
+| `Discard changes` |
+| `Cancel`          |
+| `Cancel`          |
+| `Cancel`          |
+| `Cancel`          |
+| `Discard changes` |
+| `Cancel`          |
+| `Discard changes` |
+| `Cancel`          |
+| `Cancel`          |
+| `Cancel`          |
+| `Cancel`          |
+| `Cancel`          |
+| `Stay on %s`      |
++-------------------+
 
 ## reading
 
@@ -233,18 +270,17 @@
 @brief Texts of the history browser.
 ```
 
-+---------------------+-------------------------+-------------+
-| name                | value                   | description |
-+=====================+=========================+=============+
-| dateFormat          | `%d-%b %H:%M`           |             |
-| addedMark           | `+`                     |             |
-| deletedMark         | `-`                     |             |
-| copySuccess         | `✓ Copied to clipboard` |             |
-| noCommitMatches     | `No commit matches`     |             |
-| hashPlaceholder     | `%s`                    |             |
-| historyProgress     | `History %s/%s`         |             |
-| fileHistoryProgress | `Files %s/%s`           |             |
-+---------------------+-------------------------+-------------+
++-----------------+-------------------------+-------------+
+| name            | value                   | description |
++=================+=========================+=============+
+| dateFormat      | `%d-%b %H:%M`           |             |
+| addedMark       | `+`                     |             |
+| deletedMark     | `-`                     |             |
+| copySuccess     | `✓ Copied to clipboard` |             |
+| noCommitMatches | `No commit matches`     |             |
+| hashPlaceholder | `%s`                    |             |
+| historyProgress | `History %s/%s`         |             |
++-----------------+-------------------------+-------------+
 
 ## conflict
 
@@ -272,24 +308,26 @@
 @brief Texts of the branch picker.
 ```
 
-+---------------+-------------------------------+-------------+
-| name          | value                         | description |
-+===============+===============================+=============+
-| currentMark   | `●`                           |             |
-| synced        | `synced`                      |             |
-| local         | `local`                       |             |
-| heading       | `BRANCH`                      |             |
-| name          | `Name: %s`                    |             |
-| statusCurrent | `Status: ● Current`           |             |
-| statusOther   | `Status: Not current`         |             |
-| upstream      | `Upstream: %s (%s)`           |             |
-| upstreamNone  | `Upstream: none (local only)` |             |
-| tipHeading    | `TIP COMMIT`                  |             |
-| hash          | `Hash: %s`                    |             |
-| author        | `Author: %s`                  |             |
-| date          | `Date: %s`                    |             |
-| newBranchName | `New branch name:`            |             |
-+---------------+-------------------------------+-------------+
++------------------------+-------------------------------+-------------+
+| name                   | value                         | description |
++========================+===============================+=============+
+| currentMark            | `●`                           |             |
+| synced                 | `synced`                      |             |
+| local                  | `local`                       |             |
+| heading                | `BRANCH`                      |             |
+| name                   | `Name: %s`                    |             |
+| statusCurrent          | `Status: ● Current`           |             |
+| statusOther            | `Status: Not current`         |             |
+| upstream               | `Upstream: %s (%s)`           |             |
+| upstreamNone           | `Upstream: none (local only)` |             |
+| tipHeading             | `TIP COMMIT`                  |             |
+| hash                   | `Hash: %s`                    |             |
+| author                 | `Author: %s`                  |             |
+| date                   | `Date: %s`                    |             |
+| newBranchName          | `New branch name:`            |             |
+| returnToBranch         | `Return to %s`                |             |
+| returnToBranchFallback | `Return to branch`            |             |
++------------------------+-------------------------------+-------------+
 
 ## rebase
 

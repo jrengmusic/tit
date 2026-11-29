@@ -17,9 +17,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BannerView.h" line="15" column="17" bodyfile="BannerView.h" bodystart="15" bodyend="-1"/>
-        <referencedby refid="class_banner_view_1a9fd2c377786b14e75a928f852fda55ed" compoundref="_banner_view_8cpp" startline="3" endline="8">BannerView</referencedby>
-        <referencedby refid="class_banner_view_1ae03a0d3a04d48e0983584f0838d2f7be" compoundref="_banner_view_8cpp" startline="10" endline="19">paint</referencedby>
+        <location file="BannerView.h" line="43" column="17" bodyfile="BannerView.h" bodystart="43" bodyend="-1"/>
+        <referencedby refid="class_banner_view_1ae03a0d3a04d48e0983584f0838d2f7be" compoundref="_banner_view_8cpp" startline="53" endline="59">paint</referencedby>
+        <referencedby refid="class_banner_view_1a5dbcb6a75fca665c51737225c33401e3" compoundref="_banner_view_8cpp" startline="37" endline="51">resized</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -30,14 +30,13 @@
         <name>BannerView</name>
         <qualifiedname>BannerView::BannerView</qualifiedname>
         <briefdescription>
+<para>Constructs a non-opaque, mouse-transparent banner view. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BannerView.h" line="9" column="5" bodyfile="BannerView.cpp" bodystart="3" bodyend="8"/>
-        <references refid="_logo_8cpp_1a0b0ac4e99084daabf2827262f9719425" compoundref="_logo_8cpp" startline="3" endline="13">getLogo</references>
-        <references refid="class_banner_view_1a8c808f45e17b059644282fa9232be826" compoundref="_banner_view_8h" startline="15">logo</references>
+        <location file="BannerView.h" line="25" column="5" bodyfile="BannerView.cpp" bodystart="3" bodyend="7"/>
         <references refid="classjuce_1_1Component_1a2b0bfe259bcbc2e4f87d972aba0d0f1c">juce::Component::setInterceptsMouseClicks</references>
         <references refid="classjuce_1_1Component_1a862fe9788d2f2a16f9ad2bb7d8f2e0ec">juce::Component::setOpaque</references>
       </memberdef>
@@ -48,13 +47,38 @@
         <name>~BannerView</name>
         <qualifiedname>BannerView::~BannerView</qualifiedname>
         <briefdescription>
+<para>Destroys the banner view. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BannerView.h" line="10" column="5"/>
-        <references refid="class_banner_view_1ae03a0d3a04d48e0983584f0838d2f7be" compoundref="_banner_view_8cpp" startline="10" endline="19">paint</references>
+        <location file="BannerView.h" line="28" column="5"/>
+        <references refid="class_banner_view_1a405b0e43d0afe08e7cae4bf39555927c" compoundref="_banner_view_8cpp" startline="9" endline="35">getImageBounds</references>
+        <references refid="class_banner_view_1ae03a0d3a04d48e0983584f0838d2f7be" compoundref="_banner_view_8cpp" startline="53" endline="59">paint</references>
+        <references refid="class_banner_view_1a5dbcb6a75fca665c51737225c33401e3" compoundref="_banner_view_8cpp" startline="37" endline="51">resized</references>
+      </memberdef>
+      <memberdef kind="function" id="class_banner_view_1a5dbcb6a75fca665c51737225c33401e3" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void BannerView::resized</definition>
+        <argsstring>() override</argsstring>
+        <name>resized</name>
+        <qualifiedname>BannerView::resized</qualifiedname>
+        <reimplements refid="classjuce_1_1Component_1a1b5706b03c4fbbc2ac36f81ae131481f">resized</reimplements>
+        <briefdescription>
+<para>Updates the cached logo raster bucket when layout size changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="BannerView.h" line="31" column="10" bodyfile="BannerView.cpp" bodystart="37" bodyend="51"/>
+        <references refid="class_banner_view_1a405b0e43d0afe08e7cae4bf39555927c" compoundref="_banner_view_8cpp" startline="9" endline="35">getImageBounds</references>
+        <references refid="_logo_8cpp_1aa4f64d5682262d98f401c260e40268ad" compoundref="_logo_8cpp" startline="3" endline="15">getLogo</references>
+        <references refid="classjuce_1_1Image_1a06b5202e6836f56f7661328d0f7371e1">juce::Image::getWidth</references>
+        <references refid="classjuce_1_1Image_1ad14cb0264f6a6993a52aa842a20cb4b5">juce::Image::isValid</references>
+        <references refid="class_banner_view_1a8c808f45e17b059644282fa9232be826" compoundref="_banner_view_8h" startline="43">logo</references>
+        <referencedby refid="class_banner_view_1aef89802f4bff8b69d5c8d7167d44284a">~BannerView</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_banner_view_1ae03a0d3a04d48e0983584f0838d2f7be" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -68,25 +92,66 @@
           <declname>g</declname>
         </param>
         <briefdescription>
+<para>Draws the cached logo image into its aspect-corrected cell rectangle. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>g</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Graphics context supplied by the component paint pass. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="BannerView.h" line="38" column="10" bodyfile="BannerView.cpp" bodystart="53" bodyend="59"/>
+        <references refid="class_banner_view_1a405b0e43d0afe08e7cae4bf39555927c" compoundref="_banner_view_8cpp" startline="9" endline="35">getImageBounds</references>
+        <references refid="classjuce_1_1Image_1ad14cb0264f6a6993a52aa842a20cb4b5">juce::Image::isValid</references>
+        <references refid="class_banner_view_1a8c808f45e17b059644282fa9232be826" compoundref="_banner_view_8h" startline="43">logo</references>
+        <referencedby refid="class_banner_view_1aef89802f4bff8b69d5c8d7167d44284a">~BannerView</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_banner_view_1a405b0e43d0afe08e7cae4bf39555927c" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::pair&lt; <ref refid="classjuce_1_1Rectangle" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Rectangle</ref>&lt; int &gt;, float &gt;</type>
+        <definition>std::pair&lt; juce::Rectangle&lt; int &gt;, float &gt; BannerView::getImageBounds</definition>
+        <argsstring>() const</argsstring>
+        <name>getImageBounds</name>
+        <qualifiedname>BannerView::getImageBounds</qualifiedname>
+        <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BannerView.h" line="12" column="10" bodyfile="BannerView.cpp" bodystart="10" bodyend="19"/>
-        <references refid="namespaceId_1aa9e7e0deda5d5e37ec1b6bb7ffa7ba07" compoundref="_generated_8cpp" startline="105" endline="105">Id::bannerPadding</references>
-        <references refid="classjuce_1_1RectanglePlacement_1ac398a0d4134e345f82b913e485c2989ba96561be3051169c3a5688b0ea3421a45">juce::RectanglePlacement::centred</references>
+        <location file="BannerView.h" line="41" column="15" bodyfile="BannerView.cpp" bodystart="9" bodyend="35"/>
+        <references refid="namespaceId_1aa9e7e0deda5d5e37ec1b6bb7ffa7ba07" compoundref="_generated_8cpp" startline="104" endline="104">Id::bannerPadding</references>
+        <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
+        <references refid="class_t_i_t_model_1af747b69b0039d2f30842be945a707501" compoundref="_t_i_t_model_8h" startline="11" endline="11">TITModel::getInstance</references>
         <references refid="classjuce_1_1Component_1ad886e26b7514369fe38fdc03074b7c80">juce::Component::getLocalBounds</references>
         <references refid="classjuce_1_1Component_1ad55f2def99fd7d05f6a71ef505e1a43b">juce::Component::getLookAndFeel</references>
-        <references refid="classjuce_1_1Image_1a06b5202e6836f56f7661328d0f7371e1">juce::Image::getWidth</references>
-        <references refid="classjuce_1_1Image_1ad14cb0264f6a6993a52aa842a20cb4b5">juce::Image::isValid</references>
-        <references refid="class_banner_view_1a8c808f45e17b059644282fa9232be826" compoundref="_banner_view_8h" startline="15">logo</references>
+        <references refid="namespacejuce_1a595f2864812b76f88ed833402d0dfc93">juce::jlimit</references>
+        <references refid="namespacejuce_1a31dc5897289f074362c29fe54016f2dd">juce::jmin</references>
+        <references refid="namespacejuce_1af0e7f88f33180df5f8f74d53290e11fc">juce::roundToInt</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
+        <references refid="namespaceId_1abbe9ca76d7f954cd726fef5cd485f3e7">Id::terminal</references>
+        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <references refid="structjam_1_1TerminalWinsize_1ad8cf5f34b0b72c69d803603ac8bd46b2">jam::TerminalWinsize::unpack</references>
+        <references refid="namespaceId_1a17ad69c1be9cb5252e4f85157dc2b4db">Id::winsize</references>
+        <referencedby refid="class_banner_view_1ae03a0d3a04d48e0983584f0838d2f7be" compoundref="_banner_view_8cpp" startline="53" endline="59">paint</referencedby>
+        <referencedby refid="class_banner_view_1a5dbcb6a75fca665c51737225c33401e3" compoundref="_banner_view_8cpp" startline="37" endline="51">resized</referencedby>
         <referencedby refid="class_banner_view_1aef89802f4bff8b69d5c8d7167d44284a">~BannerView</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>Displays the TIT cherry logo centred inside the banner pane. </para>
     </briefdescription>
     <detaileddescription>
+<para>Computes square visual bounds from host terminal cell pixel dimensions so the logo stays aspect-correct across both inline-image and braille renderers, and caches the rasterized SVG at quantized pixel buckets to avoid per-frame re-rasterization. </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="1">
@@ -131,7 +196,7 @@
         <link refid="classjuce_1_1MouseListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
     </collaborationgraph>
-    <location file="BannerView.h" line="6" column="1" bodyfile="BannerView.h" bodystart="7" bodyend="19"/>
+    <location file="BannerView.h" line="21" column="1" bodyfile="BannerView.h" bodystart="22" bodyend="47"/>
     <listofallmembers>
       <member refid="classjuce_1_1Component_1a7cc925a367e95b3807255f8b4a94dddd" prot="public" virt="non-virtual"><scope>BannerView</scope><name>addAndMakeVisible</name></member>
       <member refid="classjuce_1_1Component_1ac79decdfaf538a2bdef2f818a280bb8e" prot="public" virt="non-virtual"><scope>BannerView</scope><name>addAndMakeVisible</name></member>
@@ -201,6 +266,7 @@
       <member refid="classjuce_1_1Component_1a61746e7e6eed7a9b1c906f62863f373d" prot="public" virt="non-virtual"><scope>BannerView</scope><name>getExplicitFocusOrder</name></member>
       <member refid="classjuce_1_1Component_1a5b7a932d5731db79424fbc8acd247805" prot="public" virt="non-virtual"><scope>BannerView</scope><name>getHeight</name></member>
       <member refid="classjuce_1_1Component_1a88e09219d4ea9e02d35e519910d6c2ef" prot="public" virt="non-virtual"><scope>BannerView</scope><name>getHelpText</name></member>
+      <member refid="class_banner_view_1a405b0e43d0afe08e7cae4bf39555927c" prot="private" virt="non-virtual"><scope>BannerView</scope><name>getImageBounds</name></member>
       <member refid="classjuce_1_1Component_1a5319d7aff41cdcaab4cec75f4366fdfe" prot="public" virt="non-virtual"><scope>BannerView</scope><name>getIndexOfChildComponent</name></member>
       <member refid="classjuce_1_1Component_1a91ac6ce4559a3ae2916cfc6038486bd2" prot="public" virt="non-virtual"><scope>BannerView</scope><name>getInterceptsMouseClicks</name></member>
       <member refid="classjuce_1_1Component_1a5ee47109487d424a2183bb96583e7ac5" prot="public" virt="non-virtual"><scope>BannerView</scope><name>getLocalArea</name></member>
@@ -309,7 +375,7 @@
       <member refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308" prot="public" virt="non-virtual"><scope>BannerView</scope><name>repaint</name></member>
       <member refid="classjuce_1_1Component_1a3cc6d9cdf49c4aa3cd96e04c184026ed" prot="public" virt="non-virtual"><scope>BannerView</scope><name>repaint</name></member>
       <member refid="classjuce_1_1Component_1a2941de5459d6e640ac1e7657517c0553" prot="public" virt="non-virtual"><scope>BannerView</scope><name>repaint</name></member>
-      <member refid="classjuce_1_1Component_1a1b5706b03c4fbbc2ac36f81ae131481f" prot="public" virt="virtual"><scope>BannerView</scope><name>resized</name></member>
+      <member refid="class_banner_view_1a5dbcb6a75fca665c51737225c33401e3" prot="public" virt="virtual"><scope>BannerView</scope><name>resized</name></member>
       <member refid="classjuce_1_1Component_1aa3901d48aea078a30bfdf63f3652ac42" prot="public" virt="non-virtual"><scope>BannerView</scope><name>runModalLoop</name></member>
       <member refid="classjuce_1_1Component_1a747ecd4dd166ec1c6f5508a1e6eab9c5" prot="public" virt="non-virtual"><scope>BannerView</scope><name>sendLookAndFeelChange</name></member>
       <member refid="classjuce_1_1Component_1a25a51c7896cf01093ff7af26ed0f3ec7" prot="public" virt="non-virtual"><scope>BannerView</scope><name>setAccessible</name></member>

@@ -1,29 +1,78 @@
+/**
+ * @file TITModel.h
+ * @brief Application state model, user preference persistence, and theme overlay loader.
+ */
+
 #pragma once
 #include <JuceHeader.h>
 #include "generated/Generated.h"
 
+/**
+ * @class TITModel
+ * @brief Single source of truth `juce::ValueTree` (`TIT`) for git state, preferences, key bindings, and theme styles.
+ *
+ * Loads parameter schemas from `Source/parameters.md`, validates `~/.config/tit/user.md`
+ * and `~/.config/tit/theme.md` on disk with per-property fallback to embedded defaults,
+ * and exposes atomic parameter storage for background processors.
+ */
 class TITModel : public jam::Model
 {
 public:
+    /** @brief Constructs the model and registers all parameters from `Source/parameters.md`. */
     TITModel();
+
+    /** @brief Default destructor. */
     ~TITModel() override = default;
 
-    static TITModel* getInstance() noexcept { return jam::SharedInstance<TITModel>::getInstance(); }
+    /** @brief Returns the active `TITModel` shared instance, or `nullptr` if none exists. */
+    static TITModel* getInstance() noexcept;
 
+    /** @brief Returns the default integer git state parameter pairs. */
     static const std::array<std::pair<juce::Identifier, int>, 15>& getDefaultGitValues();
-    static const std::array<juce::Identifier, 11>& getGitTexts();
-    static juce::ValueTree getDefaultPreferences();
-    static juce::File getConfigFile (const juce::String& fileName);
-    static juce::StringArray getThemeNames();
 
+    /** @brief Returns the list of text parameter identifiers under the `Id::git` subtree. */
+    static const std::array<juce::Identifier, 11>& getGitTexts();
+
+    /** @brief Builds a default `Id::preferences` `ValueTree` from embedded `Source/user.md`. */
+    static juce::ValueTree getDefaultPreferences();
+
+    /**
+     * @brief Resolves @p fileName inside `~/.config/tit/` (or returns the directory when empty).
+     * @param fileName  Relative filename inside the TIT config directory.
+     * @return The resolved `juce::File`.
+     */
+    static juce::File getConfigFile (const juce::String& fileName);
+
+    /**
+     * @brief Reads the current value of preference @p key.
+     * @param key  Preference identifier (`Id::autoUpdate`, `Id::updateInterval`, `Id::historyCount`).
+     * @return The stored preference value.
+     */
     juce::var getPreference (const juce::Identifier& key) const;
+
+    /**
+     * @brief Writes preference @p key to `~/.config/tit/user.md` and reloads the model.
+     * @param key   Preference identifier to update.
+     * @param text  Serialized value to write.
+     */
     void setPreference (const juce::Identifier& key, const juce::String& text);
+
+    /**
+     * @brief Adjusts `Id::updateInterval` by @p delta minutes, clamped to `[1, 60]`.
+     * @param delta  Signed minute offset to apply.
+     */
     void setInterval (int delta);
+
+    /**
+     * @brief Replaces any existing child of `state` matching @p child's type and appends @p child.
+     * @param child  Replacement `ValueTree` child.
+     */
+    void setChild (juce::ValueTree child);
+
+    /** @brief Loads and validates `~/.config/tit/user.md` and `~/.config/tit/theme.md` into `state`. */
     void loadFromPath();
 
 private:
-    void setChild (juce::ValueTree child);
-
     static std::pair<juce::ValueTree, juce::String> getOrCreateConfigTree (const juce::File& file,
                                                                            const jam::ConfigDocument& defaultDocument,
                                                                            const std::function<juce::String()>& getDefaultText,

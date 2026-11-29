@@ -64,7 +64,6 @@ namespace Id
     const juce::Identifier argumentPrefix         { juce::String::fromUTF8 ("argumentPrefix") };
     const juce::Identifier argumentSuffix         { juce::String::fromUTF8 ("argumentSuffix") };
     const juce::Identifier historyLoading         { juce::String::fromUTF8 ("historyLoading") };
-    const juce::Identifier fileHistoryLoading     { juce::String::fromUTF8 ("fileHistoryLoading") };
     const juce::Identifier titStash               { juce::String::fromUTF8 ("titStash") };
     const juce::Identifier originalBranch         { juce::String::fromUTF8 ("originalBranch") };
     const juce::Identifier originalHead           { juce::String::fromUTF8 ("originalHead") };
@@ -88,7 +87,6 @@ namespace Id
     const juce::Identifier preferences            { juce::String::fromUTF8 ("preferences") };
     const juce::Identifier autoUpdate             { juce::String::fromUTF8 ("autoUpdate") };
     const juce::Identifier updateInterval         { juce::String::fromUTF8 ("updateInterval") };
-    const juce::Identifier theme                  { juce::String::fromUTF8 ("theme") };
     const juce::Identifier historyCount           { juce::String::fromUTF8 ("historyCount") };
     const juce::Identifier isUpdating             { juce::String::fromUTF8 ("isUpdating") };
     const juce::Identifier isRemoteReachable      { juce::String::fromUTF8 ("isRemoteReachable") };
@@ -98,7 +96,6 @@ namespace Id
     const juce::Identifier remoteHead             { juce::String::fromUTF8 ("remoteHead") };
     const juce::Identifier isLfsBinaryAvailable   { juce::String::fromUTF8 ("isLfsBinaryAvailable") };
     const juce::Identifier configAddRemote        { juce::String::fromUTF8 ("configAddRemote") };
-    const juce::Identifier checkingRemote         { juce::String::fromUTF8 ("checkingRemote") };
     const juce::Identifier textEditor             { juce::String::fromUTF8 ("textEditor") };
     const juce::Identifier minColumns             { juce::String::fromUTF8 ("minColumns") };
     const juce::Identifier menuWidth              { juce::String::fromUTF8 ("menuWidth") };
@@ -115,6 +112,10 @@ namespace Id
     const juce::Identifier footer                 { juce::String::fromUTF8 ("footer") };
     const juce::Identifier isEnabled              { juce::String::fromUTF8 ("isEnabled") };
     const juce::Identifier banner                 { juce::String::fromUTF8 ("banner") };
+    const juce::Identifier confirmation           { juce::String::fromUTF8 ("confirmation") };
+    const juce::Identifier yes                    { juce::String::fromUTF8 ("yes") };
+    const juce::Identifier no                     { juce::String::fromUTF8 ("no") };
+    const juce::Identifier cancel                 { juce::String::fromUTF8 ("cancel") };
 
 /**______________________________END OF NAMESPACE______________________________*/
 }// namespace Id
@@ -146,7 +147,6 @@ const juce::String titcUser             { juce::String::fromUTF8 ("user.md") };
 const juce::String parameters           { juce::String::fromUTF8 ("parameters.md") };
 const juce::String panelLayout          { juce::String::fromUTF8 ("PanelLayout.html") };
 const juce::String viewLayout           { juce::String::fromUTF8 ("ViewLayout.html") };
-const juce::String themesDirectory      { juce::String::fromUTF8 ("themes") };
 const juce::String sshKey               { juce::String::fromUTF8 ("TIT_id_rsa") };
 const juce::String sshConfig            { juce::String::fromUTF8 ("config") };
 const juce::String gitIgnore            { juce::String::fromUTF8 (".gitignore") };

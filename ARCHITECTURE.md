@@ -2,9 +2,9 @@
 
 **Purpose:** Single source of truth for project structure, patterns, and contracts.
 
-**Status:** EVOLVING (Stage 1 Header/Footer + Stage 2 Menu/Banner verified)
+**Status:** EVOLVING (Stages 0–3 verified: Core Engine, Header/Footer, Menu/Banner, Commands/Confirmations/Preferences)
 
-**Last Updated:** 2026-11-29
+**Last Updated:** 2026-11-30
 
 **Version:** 0.0.1
 
@@ -187,11 +187,10 @@ Layer 5: Application Host (jam::TerminalApp → Main.cpp)
 
 ## State Management
 
-### State Storage
-- All runtime state lives in `TITModel::state` (`juce::ValueTree`, root type `TIT`), owned by `TITProcessor` as a direct member (`jam::SharedInstance<TITModel> model`).
 - User-configurable state persists in two Markdown files under `~/.config/tit/` (watched by `TITView` via `jam::TerminalView::watchDirectory()`):
   - `user.md` (`## preferences` and `## keys`, no `mode` column — `TITModel::getKeysTree()` binds each command to its fixed `map::EditorMode` internally).
-  - `themes/<name>/theme.md` (stored under `Id::config` child tree; `TITModel::getStyleTree()` starts from `Source/style.css` defaults and overlays disk `theme.md` per property so missing or newly added keys never fall back to `StyleCustom`'s magenta sentinel).
+  - `theme.md` (single theme file stored under `Id::config` child tree; `TITModel::getStyleTree()` starts from `Source/style.css` defaults and overlays disk `theme.md` per property so missing or newly added keys never fall back to `StyleCustom`'s magenta sentinel; multi-theme directory switching dropped).
+- **Single Hierarchical History Browser (Ruling 40):** One `History` (`h`) entry opens a single hierarchical browser (`commit` → `file diff` via the `patch` `TITRunProcessor` chain) serving commits, local changes (`v`), incoming/outgoing (`o`), search (`/`), and function history (`F`) through one record shape. Separate `File(s) history` menu entries are removed; final Stage 4 UI layout to be designed next sprint.
 
 ### Concurrency Rules
 - **Worker thread (`TITGitProcessor` `juce::ThreadPool`):** Runs `git` commands, writes atomic parameters via `TITModel::storeValue`, and writes history records into lock-free `jam::ByteFIFO records`. Never mutates `ValueTree` directly.
@@ -218,10 +217,7 @@ Layer 5: Application Host (jam::TerminalApp → Main.cpp)
 | 0.0.1 | 2026-11-29 | TELECASTER | Folded `jam_tui_bootstrap` into `jam_tui` and promoted universal `jam::ViewManager`/`jam::ViewPanel` into `jam_gui` (KANJUT-safe). |
 | 0.0.1 | 2026-11-29 | TELECASTER | Synced Stage 1/2 architecture: deleted `HeaderView`/`FooterView`, added `TITStyle`, `PanelLayout.html`, `ViewLayout.html`, `MenuView`, `BannerView`, `Separator`, `Spinner`, `File::Watcher` in `TITView`, `TITModel::getStyleTree()` per-property overlay, and `tests/remote/`. |
 | 0.0.1 | 2026-11-29 | TELECASTER | Synced Sprint 25 seam: deleted `BrailleComponent`, added `jam::Svg::drawBraille()`, routed `TerminalGraphicsContext::drawImage()` via `TerminalBuffer::isUsingInlineImages()` / `TerminalComponentPeer::shouldUseInlineImages()`, unified `TerminalApp` onto `jam::CpuGraphicsEngine::getOrCreate()`, updated `BannerView` to quantized pure `g.drawImage()`, and added `carol/TRACKER.md`. |
----
-
-**End of Architecture Document**
-
+| 0.0.1 | 2026-11-30 | TELECASTER | Synced Sprint 26 (Stage 3): `MenuView` LUT + `ListBoxModel::returnKeyPressed`, `TITView` `ApplicationCommandTarget` + scoped `jam::MessageBox`, `TITProcessor` `Function::Map` command/confirmation/quit dispatch (`systemRequestedQuit`), `cast` confirmation LUTs, single `~/.config/tit/theme.md`, single hierarchical `History` browser decision (Ruling 40), and `Chars::boxHorizontal` menu/header separators. |
 *This document reflects the codebase as implemented. If code diverges, update this document.*
 
 **JRENG!**

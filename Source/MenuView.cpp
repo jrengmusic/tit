@@ -3,17 +3,20 @@
 MenuView::MenuView()
     : jam::Model::Component<MenuView> (TITModel::getInstance()->state)
 {
+    static constexpr int rowHeight { 1 };
+
     setOpaque (false);
     setInterceptsMouseClicks (false, false);
+    setWantsKeyboardFocus (true);
 
-    list.setRowHeight (1);
-    list.setOutlineThickness (0);
+    list.setRowHeight (rowHeight);
     list.setWantsKeyboardFocus (false);
     list.setColour (juce::ListBox::backgroundColourId, juce::Colours::transparentBlack);
     addAndMakeVisible (list);
 
+    registerKeys();
     state.addListener (this);
-    syncList();
+    updateContent();
 }
 
 MenuView::~MenuView()
@@ -24,24 +27,23 @@ MenuView::~MenuView()
 void MenuView::resized()
 {
     const auto area { getLocalBounds() };
-    const auto* style { dynamic_cast<const jam::StyleCustom*> (&getLookAndFeel()) };
-    const auto width { style != nullptr ? juce::jmin (area.getWidth(), style->getMetric (Id::menuWidth)) : area.getWidth() };
+    const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
+    const auto width { juce::jmin (area.getWidth(), style.getMetric (Id::menuWidth)) };
     const auto height { juce::jmin (area.getHeight(), getNumRows() * list.getRowHeight()) };
     list.setBounds (area.withSizeKeepingCentre (width, height));
 }
 
 bool MenuView::keyPressed (const juce::KeyPress& key)
 {
-    if (key == juce::KeyPress::downKey or key.getTextCharacter() == 'j')
+    if (not key.getModifiers().isAnyModifierKeyDown())
     {
-        moveSelection (1);
-        return true;
-    }
+        const auto code { key.getTextCharacter() != 0 ? static_cast<int> (key.getTextCharacter()) : key.getKeyCode() };
 
-    if (key == juce::KeyPress::upKey or key.getTextCharacter() == 'k')
-    {
-        moveSelection (-1);
-        return true;
+        if (keys.contains (code))
+        {
+            keys.get (code);
+            return true;
+        }
     }
 
     return false;
@@ -68,7 +70,36 @@ void MenuView::paintListBoxItem (int rowNumber, juce::Graphics& g, int width, in
     }
 }
 
-void MenuView::moveSelection (int delta)
+void MenuView::returnKeyPressed (int lastRowSelected)
+{
+    const auto menuTree { state.getChildWithName (jam::Format::toType (Id::menu)) };
+
+    if (const auto itemTree { menuTree.getChild (lastRowSelected) };
+        itemTree.isValid() and not itemTree.hasType (jam::Format::toType (Id::separator)) and static_cast<bool> (itemTree.getProperty (Id::isEnabled, true)))
+    {
+        if (const auto commandId { static_cast<int> (itemTree.getProperty (Id::command, 0)) }; commandId != 0)
+            jam::SharedInstance<jam::CommandManager>::getInstance()->invokeDirectly (commandId, false);
+    }
+}
+
+void MenuView::registerKeys()
+{
+    static constexpr int nextRowDelta { 1 };
+    static constexpr int previousRowDelta { -1 };
+
+    auto selectNext = [this] (int) { selectNextRow (nextRowDelta); };
+    auto selectPrevious = [this] (int) { selectNextRow (previousRowDelta); };
+    auto invokeCurrent = [this] (int) { returnKeyPressed (list.getSelectedRow()); };
+
+    keys.add (juce::KeyPress::downKey, selectNext);
+    keys.add (static_cast<int> (Chars::lowerJ), selectNext);
+    keys.add (juce::KeyPress::upKey, selectPrevious);
+    keys.add (static_cast<int> (Chars::lowerK), selectPrevious);
+    keys.add (juce::KeyPress::returnKey, invokeCurrent);
+    keys.add (juce::KeyPress::spaceKey, invokeCurrent);
+}
+
+void MenuView::selectNextRow (int delta)
 {
     auto menuTree { state.getChildWithName (jam::Format::toType (Id::menu)) };
     const auto count { menuTree.getNumChildren() };
@@ -90,7 +121,7 @@ void MenuView::moveSelection (int delta)
     }
 }
 
-void MenuView::syncList()
+void MenuView::updateContent()
 {
     const auto menuTree { state.getChildWithName (jam::Format::toType (Id::menu)) };
     const auto selected { static_cast<int> (menuTree.getProperty (Id::selectedIndex, 0)) };
@@ -104,17 +135,19 @@ void MenuView::syncList()
 void MenuView::valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property)
 {
     if (tree.hasType (jam::Format::toType (Id::menu)) and property == Id::selectedIndex)
-        syncList();
+        updateContent();
 }
 
-void MenuView::valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree&)
+void MenuView::valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree& child)
 {
-    if (parent.hasType (jam::Format::toType (Id::menu)) or parent == state)
-        syncList();
+    const auto menuType { jam::Format::toType (Id::menu) };
+
+    if (parent.hasType (menuType) or (parent == state and child.hasType (menuType)))
+        updateContent();
 }
 
 void MenuView::valueTreeChildRemoved (juce::ValueTree& parent, juce::ValueTree&, int)
 {
     if (parent.hasType (jam::Format::toType (Id::menu)))
-        syncList();
+        updateContent();
 }

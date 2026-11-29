@@ -31,7 +31,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="160" column="5" bodyfile="generated/Identifiers.h" bodystart="161" bodyend="164"/>
+        <location file="generated/Identifiers.h" line="159" column="5" bodyfile="generated/Identifiers.h" bodystart="160" bodyend="163"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -47,12 +47,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="155" column="5" bodyfile="generated/Identifiers.h" bodystart="155" bodyend="158"/>
+        <location file="generated/Identifiers.h" line="154" column="5" bodyfile="generated/Identifiers.h" bodystart="154" bodyend="157"/>
         <references refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d">jam::Bimap&lt; int &gt;::Bimap</references>
-        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18aaaa78ec24cf71e758b484710c974622c" compoundref="_identifiers_8h" startline="162">clean</references>
-        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" compoundref="_identifiers_8h" startline="163">dirty</references>
+        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18aaaa78ec24cf71e758b484710c974622c" compoundref="_identifiers_8h" startline="161">clean</references>
+        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" compoundref="_identifiers_8h" startline="162">dirty</references>
         <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
-        <referencedby refid="structmap_1_1_working_tree_1a7026026ba6f1db9d31e6413fd790f287" compoundref="_identifiers_8h" startline="166" endline="169">getInstance</referencedby>
+        <referencedby refid="structmap_1_1_working_tree_1a7026026ba6f1db9d31e6413fd790f287" compoundref="_identifiers_8h" startline="165" endline="168">getInstance</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -68,9 +68,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="166" column="24" bodyfile="generated/Identifiers.h" bodystart="166" bodyend="169"/>
+        <location file="generated/Identifiers.h" line="165" column="24" bodyfile="generated/Identifiers.h" bodystart="165" bodyend="168"/>
         <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
-        <references refid="structmap_1_1_working_tree_1a2b21fb0072c2c58dda0683502f5e8104" compoundref="_identifiers_8h" startline="155" endline="158">WorkingTree</references>
+        <references refid="structmap_1_1_working_tree_1a2b21fb0072c2c58dda0683502f5e8104" compoundref="_identifiers_8h" startline="154" endline="157">WorkingTree</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -117,7 +117,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="generated/Identifiers.h" line="153" column="1" bodyfile="generated/Identifiers.h" bodystart="154" bodyend="170"/>
+    <location file="generated/Identifiers.h" line="152" column="1" bodyfile="generated/Identifiers.h" bodystart="153" bodyend="169"/>
     <listofallmembers>
       <member refid="classjam_1_1Bimap_1a7501b0f4d75ed7f108044179e60597fb" prot="public" virt="non-virtual"><scope>map::WorkingTree</scope><name>add</name></member>
       <member refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d" prot="public" virt="non-virtual"><scope>map::WorkingTree</scope><name>Bimap</name></member>

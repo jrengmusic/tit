@@ -1055,15 +1055,13 @@ Manual Detached (dirty)
 3. For the selected file: its diff.
 
 **Every diff in TIT** marks the changed characters inside a changed line, and shows the function name of each hunk.
-
 **Entry:**
 
-- History opens the browser at the commits.
-- File(s) history opens the browser at the files of the selected commit.
+- **History (`h`)** is the single hierarchical browser entry: browse top-level commits, then drill down to changed files and per-file diffs (no separate `File(s) history` menu item; Stage 4 UI design pending).
 - TIT has no blame.
 
 **The cache.** At the start, TIT reads the last 100 commits into a cache. The user row `history count` sets the count (Section 7).
-The History items are inactive while the cache builds (Section 5.1).
+The History item is inactive while the cache builds (Section 5.1).
 
 #### The data of each level (the reading contract)
 
@@ -1082,9 +1080,7 @@ The History items are inactive while the cache builds (Section 5.1).
 
 | Feed | Opened by | Question | Records |
 |---|---|---|---|
-| History | the item History; the item File(s) history | What changed in each commit? | the commits of the cache |
-| Working tree changes | the item View changes (`Dirty` only) | What did I change? | One record: the changed files and their added and deleted line counts. The selected file shows its diff: the working tree against HEAD. |
-| Incoming and outgoing | the item Incoming / outgoing (`Behind`, `Ahead`, or `Diverged`) | What will a pull give? What will a push give? | Two groups of records: the commits that a pull gives, and the commits that a push gives. Each commit shows its files and their diffs. |
+| History | the item History (`h`) | What changed in each commit? | the commits of the cache, drilling down to changed files and diffs |
 | Search history | `/` in the browser | When did this text appear or vanish? | the commits where the typed text appeared or vanished |
 | Function history | `F` in the browser, on the selected file | How did this function change? | the commits that changed the typed function, each with its diff |
 

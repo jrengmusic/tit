@@ -133,7 +133,7 @@
         <location file="Main.cpp" line="161" column="10" bodyfile="Main.cpp" bodystart="161" bodyend="167"/>
         <references refid="structBinaryData_1_1Raw_1a50f1331dd30f0df2d6614a9c67be4a66">BinaryData::Raw::data</references>
         <references refid="structBinaryData_1_1Raw_1aba1e79d5ef693005937990ddf2fe3363">BinaryData::Raw::exists</references>
-        <references refid="namespacefiles_1a31a6f9db22c5da6487ed16618c548bc6" compoundref="_generated_8cpp" startline="128" endline="128">files::screenErase</references>
+        <references refid="namespacefiles_1a31a6f9db22c5da6487ed16618c548bc6" compoundref="_generated_8cpp" startline="127" endline="127">files::screenErase</references>
         <references refid="structBinaryData_1_1Raw_1aa6b91267d82ca52f42b607aa0064a05d">BinaryData::Raw::size</references>
       </memberdef>
     </sectiondef>

@@ -18,7 +18,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="90" column="39" bodyfile="generated/Text.h" bodystart="90" bodyend="90"/>
-        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="372" endline="393">TITProcessor::setFooter</referencedby>
+        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="648" endline="669">TITProcessor::setFooter</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1af46cbae76aa5f435a34823067e7e6852" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -34,7 +34,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="91" column="39" bodyfile="generated/Text.h" bodystart="91" bodyend="91"/>
-        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="372" endline="393">TITProcessor::setFooter</referencedby>
+        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="648" endline="669">TITProcessor::setFooter</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a08db387d09b0a9113fa941fe6799db1f" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -50,6 +50,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="92" column="39" bodyfile="generated/Text.h" bodystart="92" bodyend="92"/>
+        <referencedby refid="class_t_i_t_processor_1ad02b1e2f4dc8ae5eb7e31bb1c9952abb" compoundref="_t_i_t_processor_8cpp" startline="360" endline="378">TITProcessor::requestQuit</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1ad39ace6eaea92bd67acaf2ccdd415a0b" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -96,7 +97,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="95" column="39" bodyfile="generated/Text.h" bodystart="95" bodyend="95"/>
-        <referencedby refid="class_t_i_t_view_1a4863d92f31fb8ba598677efe884a35f9" compoundref="_t_i_t_view_8cpp" startline="36" endline="45">TITView::paint</referencedby>
+        <referencedby refid="class_t_i_t_view_1a4863d92f31fb8ba598677efe884a35f9" compoundref="_t_i_t_view_8cpp" startline="186" endline="195">TITView::paint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1aaf87e4d0d09ee26c26f2a0cd48335624" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -393,7 +394,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="114" column="39" bodyfile="generated/Text.h" bodystart="114" bodyend="114"/>
-        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="372" endline="393">TITProcessor::setFooter</referencedby>
+        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="648" endline="669">TITProcessor::setFooter</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1acef901fd69d7739e22a3660b3148332c" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -425,7 +426,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="116" column="39" bodyfile="generated/Text.h" bodystart="116" bodyend="116"/>
-        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="372" endline="393">TITProcessor::setFooter</referencedby>
+        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="648" endline="669">TITProcessor::setFooter</referencedby>
         <referencedby refid="class_t_i_t_git_processor_1a4aecdde612da317c8f86a48556b3c485" compoundref="_t_i_t_git_processor_8cpp" startline="1063" endline="1077">TITGitProcessor::setLfsFilters</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a13aa7d54e31bd073b57f1a40d2320980" prot="public" static="yes" constexpr="yes" mutable="no">

@@ -127,7 +127,7 @@
         <references refid="classjuce_1_1Component_1ad55f2def99fd7d05f6a71ef505e1a43b">juce::Component::getLookAndFeel</references>
         <references refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308">juce::Component::repaint</references>
         <references refid="classjuce_1_1Component_1ac85c5bf98ad6ffc1a252cad38f1aca40">juce::Component::setVisible</references>
-        <references refid="namespaceId_1afd6a0b24d58a6f9785b9661f65664996" compoundref="_generated_8cpp" startline="110" endline="110">Id::spinnerInterval</references>
+        <references refid="namespaceId_1afd6a0b24d58a6f9785b9661f65664996" compoundref="_generated_8cpp" startline="109" endline="109">Id::spinnerInterval</references>
         <references refid="classjuce_1_1TimedCallback_1acb43e06d5742106830080af3d50b422d">juce::TimedCallback::startTimer</references>
         <references refid="class_spinner_1aa0c67aef80d7ff98f45b666a3383c555" compoundref="_spinner_8h" startline="24">timer</references>
         <referencedby refid="class_spinner_1af547d363014cafaa978edda162f737a5" compoundref="_spinner_8cpp" startline="60" endline="66">valueChanged</referencedby>

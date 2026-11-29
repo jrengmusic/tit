@@ -11,6 +11,7 @@
     <path></path>
     <filename>_banner_view_8h.html</filename>
     <includes id="_generated_8h" name="Generated.h" local="yes" import="no" module="no" objc="no">generated/Generated.h</includes>
+    <includes id="_t_i_t_model_8h" name="TITModel.h" local="yes" import="no" module="no" objc="no">TITModel.h</includes>
     <includes id="_logo_8h" name="Logo.h" local="yes" import="no" module="no" objc="no">Logo.h</includes>
     <class kind="class">BannerView</class>
   </compound>
@@ -150,8 +151,8 @@
       <type>juce::Image</type>
       <name>getLogo</name>
       <anchorfile>_logo_8cpp.html</anchorfile>
-      <anchor>a0b0ac4e99084daabf2827262f9719425</anchor>
-      <arglist>()</arglist>
+      <anchor>aa4f64d5682262d98f401c260e40268ad</anchor>
+      <arglist>(int width, int height)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -163,8 +164,8 @@
       <type>juce::Image</type>
       <name>getLogo</name>
       <anchorfile>_logo_8h.html</anchorfile>
-      <anchor>a0b0ac4e99084daabf2827262f9719425</anchor>
-      <arglist>()</arglist>
+      <anchor>ac2c2d3662780ec54977a5162d6445d82</anchor>
+      <arglist>(int width=0, int height=0)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -449,8 +450,8 @@
       <type>static void</type>
       <name>addMenuItem</name>
       <anchorfile>_t_i_t_processor_8cpp.html</anchorfile>
-      <anchor>a39d4bb3b40b984862666c7a9d71209d7</anchor>
-      <arglist>(juce::ValueTree &amp;menuTree, const jam::ConfigDocument &amp;menuDoc, const char *key, bool isEnabled=true, const juce::String &amp;labelOverride={})</arglist>
+      <anchor>a25d67b6e35a44b46dac171e542843e8a</anchor>
+      <arglist>(juce::ValueTree &amp;menuTree, const jam::ConfigDocument &amp;menuDoc, const char *key, int commandId, bool isEnabled=true, const juce::String &amp;valueSuffix={}, const juce::String &amp;labelOverride={})</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static void</type>
@@ -536,6 +537,20 @@
     <path></path>
     <filename>_t_i_t_view_8cpp.html</filename>
     <includes id="_t_i_t_view_8h" name="TITView.h" local="yes" import="no" module="no" objc="no">TITView.h</includes>
+    <member kind="function" static="yes">
+      <type>static std::string</type>
+      <name>formatText</name>
+      <anchorfile>_t_i_t_view_8cpp.html</anchorfile>
+      <anchor>a0947d5c32efc25354d84a9a8a4f1e23d</anchor>
+      <arglist>(std::string_view pattern, std::initializer_list&lt; std::string_view &gt; args)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static const jam::Function::Map&lt; juce::CommandID, jam::Function::pointerCapacity, juce::ScopedMessageBox(juce::Component *, const juce::ValueTree &amp;, std::function&lt; void(int)&gt;)&gt; &amp;</type>
+      <name>getConfirmations</name>
+      <anchorfile>_t_i_t_view_8cpp.html</anchorfile>
+      <anchor>a7a56b1ff30adb61b9c251056d1552065</anchor>
+      <arglist>()</arglist>
+    </member>
   </compound>
   <compound kind="file">
     <name>TITView.h</name>
@@ -630,10 +645,24 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>resized</name>
+      <anchorfile>class_banner_view.html</anchorfile>
+      <anchor>a5dbcb6a75fca665c51737225c33401e3</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>paint</name>
       <anchorfile>class_banner_view.html</anchorfile>
       <anchor>ae03a0d3a04d48e0983584f0838d2f7be</anchor>
       <arglist>(juce::Graphics &amp;g) override</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>std::pair&lt; juce::Rectangle&lt; int &gt;, float &gt;</type>
+      <name>getImageBounds</name>
+      <anchorfile>class_banner_view.html</anchorfile>
+      <anchor>a405b0e43d0afe08e7cae4bf39555927c</anchor>
+      <arglist>() const</arglist>
     </member>
     <member kind="variable" protection="private">
       <type>juce::Image</type>
@@ -1246,12 +1275,6 @@
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
-      <name>preferencesTheme</name>
-      <anchorfile>structmap_1_1_command_id.html</anchorfile>
-      <anchor>adff7ea23de4d8f617929b519da47876ea1762edfe3ce6113d240e98f7dcbb45be</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
       <name>preferencesIncrement</name>
       <anchorfile>structmap_1_1_command_id.html</anchorfile>
       <anchor>adff7ea23de4d8f617929b519da47876ea4cc64460a64c41f4562287c8ceaa7d0b</anchor>
@@ -1693,12 +1716,6 @@
       <name>preferencesInterval</name>
       <anchorfile>structmap_1_1_command_id.html</anchorfile>
       <anchor>adff7ea23de4d8f617929b519da47876ea0a31e707aabcbc3e88b3947c7b90fbb7</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>preferencesTheme</name>
-      <anchorfile>structmap_1_1_command_id.html</anchorfile>
-      <anchor>adff7ea23de4d8f617929b519da47876ea1762edfe3ce6113d240e98f7dcbb45be</anchor>
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
@@ -4476,6 +4493,13 @@
     </member>
     <member kind="function" protection="private">
       <type>void</type>
+      <name>invokeSelected</name>
+      <anchorfile>class_menu_view.html</anchorfile>
+      <anchor>ad3263061ccc684b9635a5dc324501f90</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
       <name>syncList</name>
       <anchorfile>class_menu_view.html</anchorfile>
       <anchor>a03163c4241d128a8d4d1613ede60ab41</anchor>
@@ -6623,13 +6647,6 @@
       <anchor>adfb1158907e723000d907eb7ecb2587f</anchor>
       <arglist>(const juce::String &amp;fileName)</arglist>
     </member>
-    <member kind="function" static="yes">
-      <type>static juce::StringArray</type>
-      <name>getThemeNames</name>
-      <anchorfile>class_t_i_t_model.html</anchorfile>
-      <anchor>ac8a2745d691f6cf86983f5c2f9b76757</anchor>
-      <arglist>()</arglist>
-    </member>
     <member kind="function" protection="private">
       <type>void</type>
       <name>setChild</name>
@@ -6684,6 +6701,7 @@
     <name>TITProcessor</name>
     <filename>class_t_i_t_processor.html</filename>
     <base protection="private">juce::ValueTree::Listener</base>
+    <base protection="private">juce::Timer</base>
     <member kind="function">
       <type></type>
       <name>TITProcessor</name>
@@ -6733,11 +6751,60 @@
       <anchor>a573cfd4f1406ba8d340a049cf5f1c373</anchor>
       <arglist>() override</arglist>
     </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>isCommandActive</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a63a59570c1d63d2f26146587382b036f</anchor>
+      <arglist>(juce::CommandID commandId) const</arglist>
+    </member>
+    <member kind="function">
+      <type>juce::CommandID</type>
+      <name>getEffectiveCommandId</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a9fbe81004e6ff7071ee5299ea0e2e8c6</anchor>
+      <arglist>(juce::CommandID commandId) const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>performCommand</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a13b2804bb9ecda8b0f916781a950bb85</anchor>
+      <arglist>(juce::CommandID commandId)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>performConfirmedCommand</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>abbb0dedcaeef02dc6295db14555a0b10</anchor>
+      <arglist>(juce::CommandID commandId, int dialogResult)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>requestQuit</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>ad02b1e2f4dc8ae5eb7e31bb1c9952abb</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>requestClearConfirm</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a6a9eaadac8990115c4d94d5fb5a343e4</anchor>
+      <arglist>()</arglist>
+    </member>
     <member kind="function" protection="private">
       <type>void</type>
       <name>registerEvents</name>
       <anchorfile>class_t_i_t_processor.html</anchorfile>
       <anchor>a2194f67d0324c31134a95e549767d9e0</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>registerCommands</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a6f45727a3fa18a271b5c4b12e424b377</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function" protection="private">
@@ -6767,6 +6834,27 @@
       <anchorfile>class_t_i_t_processor.html</anchorfile>
       <anchor>a83c4c0aa6800e687db5d1d0e2afc4ade</anchor>
       <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>setPreferenceAutoUpdate</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>abbf7cac88e38875519b8d2fd21594d76</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>cancelActiveMode</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a4b8fce3f0fcb7a69031ff9aa1ff69eba</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>timerCallback</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a58159dac60bfe9a9988c95eb48200328</anchor>
+      <arglist>() override</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
@@ -6801,6 +6889,27 @@
       <name>events</name>
       <anchorfile>class_t_i_t_processor.html</anchorfile>
       <anchor>a45e2702bc2b51cf40148886a9e7e6353</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::Function::Map&lt; juce::CommandID, jam::Function::pointerCapacity, void()&gt;</type>
+      <name>commands</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a9ac9e473cacf9a52a5c47c9cb554f000</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::Function::Map&lt; juce::CommandID, jam::Function::pointerCapacity, void(int)&gt;</type>
+      <name>confirmedCommands</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>aa767212ed1244476dfb454c34179564a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>confirmTimeoutMs</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a62ebf3b8bb3c83d317502c240b3d2251</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -7154,6 +7263,7 @@
   <compound kind="class">
     <name>TITView</name>
     <filename>class_t_i_t_view.html</filename>
+    <base>juce::ApplicationCommandTarget</base>
     <member kind="function">
       <type></type>
       <name>TITView</name>
@@ -7183,6 +7293,13 @@
       <arglist>() override</arglist>
     </member>
     <member kind="function">
+      <type>void</type>
+      <name>focusGained</name>
+      <anchorfile>class_t_i_t_view.html</anchorfile>
+      <anchor>aded888c3dcfa18eddc9987c558518885</anchor>
+      <arglist>(FocusChangeType cause) override</arglist>
+    </member>
+    <member kind="function">
       <type>bool</type>
       <name>keyPressed</name>
       <anchorfile>class_t_i_t_view.html</anchorfile>
@@ -7195,6 +7312,34 @@
       <anchorfile>class_t_i_t_view.html</anchorfile>
       <anchor>a033db8a0ed72540cfea99571d3dfb4d3</anchor>
       <arglist>(const juce::File &amp;file, jam::File::Watcher::Event event) override</arglist>
+    </member>
+    <member kind="function">
+      <type>juce::ApplicationCommandTarget *</type>
+      <name>getNextCommandTarget</name>
+      <anchorfile>class_t_i_t_view.html</anchorfile>
+      <anchor>ad3d98551cb66b4591a69d4ce0ccfffb8</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>getAllCommands</name>
+      <anchorfile>class_t_i_t_view.html</anchorfile>
+      <anchor>a210379635de7f335f6ac15093e98b281</anchor>
+      <arglist>(juce::Array&lt; juce::CommandID &gt; &amp;commands) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>getCommandInfo</name>
+      <anchorfile>class_t_i_t_view.html</anchorfile>
+      <anchor>a8cdd4055183d140c69ec8d7dd5790b62</anchor>
+      <arglist>(juce::CommandID commandID, juce::ApplicationCommandInfo &amp;result) override</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>perform</name>
+      <anchorfile>class_t_i_t_view.html</anchorfile>
+      <anchor>a31ae7f12a2a4d47d510fa0d2897d3bd9</anchor>
+      <arglist>(const InvocationInfo &amp;info) override</arglist>
     </member>
     <member kind="function" protection="private">
       <type>bool</type>
@@ -7218,11 +7363,25 @@
       <arglist>(bool isRepo)</arglist>
     </member>
     <member kind="function" protection="private">
+      <type>bool</type>
+      <name>showConfirmation</name>
+      <anchorfile>class_t_i_t_view.html</anchorfile>
+      <anchor>ac0b2d90fa8decdec3a083ed7db2b6b78</anchor>
+      <arglist>(juce::CommandID commandToConfirm)</arglist>
+    </member>
+    <member kind="function" protection="private">
       <type>void</type>
       <name>valueTreePropertyChanged</name>
       <anchorfile>class_t_i_t_view.html</anchorfile>
       <anchor>af3c0441e18d92324134a482abdcc3e8d</anchor>
       <arglist>(juce::ValueTree &amp;tree, const juce::Identifier &amp;property) override</arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::SharedInstance&lt; map::CommandId &gt;</type>
+      <name>commandIds</name>
+      <anchorfile>class_t_i_t_view.html</anchorfile>
+      <anchor>a4c017ffc2144cbd2acea12fe7a74f61e</anchor>
+      <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
       <type>std::unique_ptr&lt; jam::ViewPanel &gt;</type>
@@ -7236,6 +7395,13 @@
       <name>editor</name>
       <anchorfile>class_t_i_t_view.html</anchorfile>
       <anchor>af8f381aec67f0ea3d082db823dc2dbd7</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::ScopedMessageBox</type>
+      <name>confirmationBox</name>
+      <anchorfile>class_t_i_t_view.html</anchorfile>
+      <anchor>a336ae73fb96d6b0e5338fab474604d1d</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">

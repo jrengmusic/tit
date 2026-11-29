@@ -49,7 +49,6 @@ extern const juce::String titcUser;            ///< User preferences and key bin
 extern const juce::String parameters;          ///< Model parameters.
 extern const juce::String panelLayout;         ///< Panel layout.
 extern const juce::String viewLayout;          ///< View layout.
-extern const juce::String themesDirectory;     ///< The folder of the theme folders, in the folder of the user files.
 extern const juce::String sshKey;              ///< The SSH key that the setup wizard makes, in the SSH folder.
 extern const juce::String sshConfig;           ///< The SSH configuration file, in the SSH folder.
 extern const juce::String gitIgnore;           ///< The ignore file of a repository.

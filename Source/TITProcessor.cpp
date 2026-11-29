@@ -112,7 +112,7 @@ static juce::String getLfsText (const juce::ValueTree& git)
     return juce::String::fromUTF8 (static_cast<bool> (git.getProperty (Id::isLfsReady)) ? text::Header::lfs : text::Header::lfsNotReady);
 }
 
-static juce::String getFooterHint (const juce::ValueTree& state)
+static std::string_view getFooterHint (const juce::ValueTree& state)
 {
     static const jam::HashMap<int, std::array<const char*, 2>> hints {
         { map::EditorMode::console, { text::Footer::consoleRunning, text::Footer::consoleComplete } },
@@ -132,17 +132,25 @@ static juce::String getFooterHint (const juce::ValueTree& state)
         { map::EditorMode::remoteUrl, { text::Footer::input, text::Footer::input } },
     };
 
-    const auto mode { static_cast<int> (state.getProperty (Id::mode)) };
-    const auto pane { static_cast<int> (state.getProperty (Id::focusedPane)) };
-    const auto branches { state.getChildWithName (jam::Format::toType (Id::branches)) };
-    const jam::HashMap<int, bool> alternates {
-        { map::EditorMode::console, not static_cast<bool> (state.getProperty (Id::isRunning)) },
-        { map::EditorMode::history, pane == map::Pane::text },
-        { map::EditorMode::conflictResolve, pane != map::ConflictPane::files },
-        { map::EditorMode::branchPicker, static_cast<bool> (branches.getChild (static_cast<int> (branches.getProperty (Id::selectedIndex))).getProperty (Id::isCurrent)) },
-    };
+    static const auto alternates ([]
+    {
+        jam::Function::Map<int, jam::Function::pointerCapacity, bool (const juce::ValueTree&)> map;
+        map.add (map::EditorMode::console, [] (int, const juce::ValueTree& s) { return not static_cast<bool> (s.getProperty (Id::isRunning)); });
+        map.add (map::EditorMode::history, [] (int, const juce::ValueTree& s) { return static_cast<int> (s.getProperty (Id::focusedPane)) == map::Pane::text; });
+        map.add (map::EditorMode::conflictResolve, [] (int, const juce::ValueTree& s) { return static_cast<int> (s.getProperty (Id::focusedPane)) != map::ConflictPane::files; });
+        map.add (map::EditorMode::branchPicker, [] (int, const juce::ValueTree& s)
+        {
+            const auto branches { s.getChildWithName (jam::Format::toType (Id::branches)) };
+            return static_cast<bool> (branches.getChild (static_cast<int> (branches.getProperty (Id::selectedIndex))).getProperty (Id::isCurrent));
+        });
+        return map;
+    }());
 
-    if (hints.contains (mode)) return juce::String::fromUTF8 (hints.at (mode).at (alternates.contains (mode) and alternates.at (mode) ? 1 : 0));
+    const auto mode { static_cast<int> (state.getProperty (Id::mode)) };
+
+    if (hints.contains (mode))
+        return hints.at (mode).at (alternates.contains (mode) and alternates.get (mode, state) ? 1 : 0);
+
     return {};
 }
 
@@ -159,6 +167,7 @@ static void setHeaderRow (juce::ValueTree& headerTree, const juce::Identifier& r
 TITProcessor::TITProcessor()
 {
     registerEvents();
+    registerCommands();
     model->addListener (this);
 }
 
@@ -181,25 +190,58 @@ void TITProcessor::prepare()
 
 void TITProcessor::releaseResources()
 {
+    stopTimer();
     model->removeListener (this);
     jam::TerminalAppProcessor::releaseResources();
 }
+jam::Model& TITProcessor::getModel() noexcept
+{
+    return *model;
+}
+
+juce::ValueTree TITProcessor::getGitTree() const
+{
+    return model->state.getChildWithName (jam::Format::toType (Id::git));
+}
 
 static void addMenuItem (juce::ValueTree& menuTree, const jam::ConfigDocument& menuDoc,
-                         const char* key, bool isEnabled = true, const juce::String& labelOverride = {})
+                         const char* key, int commandId, bool isEnabled = true, std::string_view valueSuffix = {},
+                         std::string_view labelOverride = {})
 {
+    static constexpr std::string_view emptyEmojiPadding { "  " };
+
     if (const auto* row { menuDoc.getConfigRow (Id::menu, juce::Identifier { key }) }; row != nullptr)
     {
-        const auto emoji { menuDoc.getTableValue (*row, Id::emoji) };
-        const auto label { labelOverride.isNotEmpty() ? labelOverride : menuDoc.getTableValue (*row, Id::value) };
-        const auto shortcut { menuDoc.getTableValue (*row, Id::shortcut) };
-        const auto space { juce::String::charToString (Chars::space) };
-        const auto text { (emoji.isNotEmpty() ? emoji + space : juce::String { "  " }) + label };
+        const auto emoji { menuDoc.getTableValueView (*row, Id::emoji) };
+        const auto baseLabel { not labelOverride.empty() ? labelOverride : menuDoc.getTableValueView (*row, Id::value) };
+        const auto shortcut { menuDoc.getTableValueView (*row, Id::shortcut) };
+
+        std::string text;
+        text.reserve (emoji.size() + baseLabel.size() + valueSuffix.size() + 8);
+
+        if (not emoji.empty())
+        {
+            text.append (emoji);
+            text.push_back (static_cast<char> (Chars::space));
+        }
+        else
+        {
+            text.append (emptyEmojiPadding);
+        }
+
+        text.append (baseLabel);
+
+        if (not valueSuffix.empty())
+        {
+            text.append (jam::Strings::getView (Id::diagnosticSeparator));
+            text.append (valueSuffix);
+        }
 
         menuTree.appendChild (juce::ValueTree { jam::Format::toType (Id::item),
-                                                { { Id::id, juce::String { key } },
-                                                  { Id::text, text },
-                                                  { Id::shortcut, shortcut },
+                                                { { Id::id, jam::Strings::fromView (key) },
+                                                  { Id::command, commandId },
+                                                  { Id::text, jam::Strings::fromView (text) },
+                                                  { Id::shortcut, jam::Strings::fromView (shortcut) },
                                                   { Id::isEnabled, isEnabled } } },
                               nullptr);
     }
@@ -211,7 +253,7 @@ static void addMenuSeparator (juce::ValueTree& menuTree)
         menuTree.appendChild (juce::ValueTree { jam::Format::toType (Id::separator) }, nullptr);
 }
 
-static void buildNormalMenu (juce::ValueTree& menuTree, const jam::ConfigDocument& menuDoc, const juce::ValueTree& state)
+static void addNormalMenuItems (juce::ValueTree& menuTree, const jam::ConfigDocument& menuDoc, const juce::ValueTree& state)
 {
     const auto git { state.getChildWithName (jam::Format::toType (Id::git)) };
     const auto isDirty { static_cast<int> (git.getProperty (Id::workingTree)) == map::WorkingTree::dirty };
@@ -221,13 +263,13 @@ static void buildNormalMenu (juce::ValueTree& menuTree, const jam::ConfigDocumen
 
     if (isDirty)
     {
-        addMenuItem (menuTree, menuDoc, "commit");
+        addMenuItem (menuTree, menuDoc, "commit", map::CommandId::commit);
 
         if (hasRemote)
-            addMenuItem (menuTree, menuDoc, "commit push");
+            addMenuItem (menuTree, menuDoc, "commit push", map::CommandId::commitPush);
 
-        addMenuItem (menuTree, menuDoc, "view changes");
-        addMenuItem (menuTree, menuDoc, "reset discard changes");
+        addMenuItem (menuTree, menuDoc, "view changes", map::CommandId::viewChanges);
+        addMenuItem (menuTree, menuDoc, "reset discard changes", map::CommandId::resetDiscardChanges);
     }
 
     if (hasRemote)
@@ -236,54 +278,53 @@ static void buildNormalMenu (juce::ValueTree& menuTree, const jam::ConfigDocumen
         {
             if (not isDirty)
             {
-                addMenuItem (menuTree, menuDoc, "push");
-                addMenuItem (menuTree, menuDoc, "force push");
+                addMenuItem (menuTree, menuDoc, "push", map::CommandId::push);
+                addMenuItem (menuTree, menuDoc, "force push", map::CommandId::forcePush);
             }
 
-            addMenuItem (menuTree, menuDoc, "incoming outgoing");
+            addMenuItem (menuTree, menuDoc, "incoming outgoing", map::CommandId::incomingOutgoing);
         }
         else if (timeline == map::Timeline::behind)
         {
             if (not isDirty)
             {
-                addMenuItem (menuTree, menuDoc, "pull merge");
-                addMenuItem (menuTree, menuDoc, "pull rebase");
+                addMenuItem (menuTree, menuDoc, "pull merge", map::CommandId::pullMerge);
+                addMenuItem (menuTree, menuDoc, "pull rebase", map::CommandId::pullRebase);
             }
             else
             {
-                addMenuItem (menuTree, menuDoc, "dirty pull merge");
+                addMenuItem (menuTree, menuDoc, "dirty pull merge", map::CommandId::dirtyPullMerge);
             }
 
-            addMenuItem (menuTree, menuDoc, "replace local");
-            addMenuItem (menuTree, menuDoc, "incoming outgoing");
+            addMenuItem (menuTree, menuDoc, "replace local", map::CommandId::replaceLocal);
+            addMenuItem (menuTree, menuDoc, "incoming outgoing", map::CommandId::incomingOutgoing);
         }
         else if (timeline == map::Timeline::diverged)
         {
             if (not isDirty)
             {
-                addMenuItem (menuTree, menuDoc, "push auto sync");
-                addMenuItem (menuTree, menuDoc, "pull merge diverged");
-                addMenuItem (menuTree, menuDoc, "pull rebase");
+                addMenuItem (menuTree, menuDoc, "push auto sync", map::CommandId::pushAutoSync);
+                addMenuItem (menuTree, menuDoc, "pull merge diverged", map::CommandId::pullMerge);
+                addMenuItem (menuTree, menuDoc, "pull rebase", map::CommandId::pullRebase);
             }
             else
             {
-                addMenuItem (menuTree, menuDoc, "dirty pull merge");
+                addMenuItem (menuTree, menuDoc, "dirty pull merge", map::CommandId::dirtyPullMerge);
             }
 
-            addMenuItem (menuTree, menuDoc, "force push");
-            addMenuItem (menuTree, menuDoc, "replace local");
-            addMenuItem (menuTree, menuDoc, "incoming outgoing");
+            addMenuItem (menuTree, menuDoc, "force push", map::CommandId::forcePush);
+            addMenuItem (menuTree, menuDoc, "replace local", map::CommandId::replaceLocal);
+            addMenuItem (menuTree, menuDoc, "incoming outgoing", map::CommandId::incomingOutgoing);
         }
     }
 
     addMenuSeparator (menuTree);
-    addMenuItem (menuTree, menuDoc, isCacheReady ? "history" : "history loading", isCacheReady);
-    addMenuItem (menuTree, menuDoc, isCacheReady ? "file history" : "file history loading", isCacheReady);
+    addMenuItem (menuTree, menuDoc, isCacheReady ? "history" : "history loading", map::CommandId::history, isCacheReady);
 
     if (not hasRemote)
     {
         addMenuSeparator (menuTree);
-        addMenuItem (menuTree, menuDoc, "add remote");
+        addMenuItem (menuTree, menuDoc, "add remote", map::CommandId::addRemote);
     }
 }
 
@@ -295,6 +336,419 @@ std::unique_ptr<juce::Component> TITProcessor::createView()
     setFooter();
     setMenu();
     return view;
+}
+
+bool TITProcessor::isCommandActive (juce::CommandID commandId) const
+{
+    static const jam::HashMap<juce::CommandID, bool> alwaysActive {
+        { map::CommandId::config, true },
+        { map::CommandId::cancel, true },
+        { map::CommandId::preferencesIncrement, true },
+        { map::CommandId::preferencesDecrement, true },
+        { map::CommandId::preferencesIncrementTen, true },
+        { map::CommandId::preferencesDecrementTen, true },
+    };
+
+    if (alwaysActive.contains (commandId))
+        return true;
+
+    const auto effectiveId { getCommandId (commandId) };
+    const auto menuTree { model->state.getChildWithName (jam::Format::toType (Id::menu)) };
+
+    return std::any_of (menuTree.begin(), menuTree.end(), [effectiveId] (const juce::ValueTree& item)
+    {
+        return static_cast<int> (item.getProperty (Id::command, 0)) == effectiveId
+               and static_cast<bool> (item.getProperty (Id::isEnabled, true));
+    });
+}
+
+juce::CommandID TITProcessor::getCommandId (juce::CommandID commandId) const
+{
+    const auto gitTree { model->state.getChildWithName (jam::Format::toType (Id::git)) };
+    const auto mode { static_cast<int> (model->state.getProperty (Id::mode)) };
+    const auto hasRemote { static_cast<int> (gitTree.getProperty (Id::remote)) == map::Remote::hasRemote };
+    const auto isDirty { static_cast<int> (gitTree.getProperty (Id::workingTree)) == map::WorkingTree::dirty };
+
+    if (commandId == map::CommandId::commitPush or commandId == map::CommandId::push)
+        return isDirty ? map::CommandId::commitPush
+                       : (static_cast<int> (gitTree.getProperty (Id::timeline)) == map::Timeline::diverged ? map::CommandId::pushAutoSync : map::CommandId::push);
+
+    if (commandId == map::CommandId::addRemote and hasRemote)
+        return mode == map::EditorMode::menuConfig ? map::CommandId::removeRemote : map::CommandId::pullRebase;
+
+    return commandId;
+}
+
+static std::string formatText (std::string_view pattern, std::initializer_list<std::string_view> args)
+{
+    static constexpr std::string_view placeholder { "%s" };
+    std::string result;
+    result.reserve (pattern.size());
+    size_t offset { 0 };
+
+    for (const auto arg : args)
+    {
+        if (const auto pos { pattern.find (placeholder, offset) }; pos != std::string_view::npos)
+        {
+            result.append (pattern.substr (offset, pos - offset));
+            result.append (arg);
+            offset = pos + placeholder.size();
+        }
+    }
+
+    result.append (pattern.substr (offset));
+    return result;
+}
+
+void TITProcessor::setConfirmation (juce::CommandID commandId, int dialog,
+                                    std::initializer_list<std::string_view> titleArgs,
+                                    std::initializer_list<std::string_view> explanationArgs,
+                                    bool hasCancel)
+{
+    const auto titleText { titleArgs.size() > 0 ? formatText (map::confirmationTitle[dialog], titleArgs) : std::string {} };
+    const auto explanationText { explanationArgs.size() > 0 ? formatText (map::confirmationExplanation[dialog], explanationArgs) : std::string {} };
+    const auto titleView { titleArgs.size() > 0 ? std::string_view { titleText } : std::string_view { map::confirmationTitle[dialog] } };
+    const auto explanationView { explanationArgs.size() > 0 ? std::string_view { explanationText } : std::string_view { map::confirmationExplanation[dialog] } };
+
+    juce::ValueTree confirmation { jam::Format::toType (Id::confirmation),
+                                   { { Id::command, static_cast<int> (commandId) },
+                                     { Id::mode, static_cast<int> (model->state.getProperty (Id::mode)) },
+                                     { Id::title, jam::Strings::fromView (titleView) },
+                                     { Id::description, jam::Strings::fromView (explanationView) },
+                                     { Id::yes, jam::Strings::fromView (map::confirmationYes[dialog]) },
+                                     { Id::no, jam::Strings::fromView (map::confirmationNo[dialog]) } } };
+
+    if (hasCancel)
+        confirmation.setProperty (Id::cancel, jam::Strings::fromView (text::Footer::cancel), nullptr);
+
+    model->setChild (confirmation);
+    model->state.setProperty (Id::mode, static_cast<int> (map::EditorMode::confirmation), nullptr);
+}
+
+void TITProcessor::perform (juce::CommandID commandId)
+{
+    resetConfirmations();
+
+    const auto effectiveId { getCommandId (commandId) };
+
+    if (confirmations.contains (effectiveId))
+        confirmations.get (effectiveId);
+    else if (commands.contains (effectiveId))
+        commands.get (effectiveId);
+}
+
+void TITProcessor::modalStateFinished (int returnValue)
+{
+    auto confirmation { model->state.getChildWithName (jam::Format::toType (Id::confirmation)) };
+
+    if (confirmation.isValid())
+    {
+        const auto commandId { static_cast<juce::CommandID> (static_cast<int> (confirmation.getProperty (Id::command))) };
+        const auto previousMode { static_cast<int> (confirmation.getProperty (Id::mode)) };
+
+        model->state.removeChild (confirmation, nullptr);
+        model->state.setProperty (Id::mode, previousMode, nullptr);
+
+        if (confirmedCommands.contains (commandId))
+            confirmedCommands.get (commandId, returnValue);
+    }
+}
+
+void TITProcessor::systemRequestedQuit()
+{
+    if (static_cast<bool> (model->state.getProperty (Id::isRunning)))
+    {
+        model->state.setProperty (Id::message, jam::Strings::fromView (text::Footer::operationInProgress), nullptr);
+    }
+    else if (static_cast<bool> (model->state.getProperty (Id::isQuitConfirmActive)))
+    {
+        resetConfirmations();
+        jam::TerminalAppProcessor::systemRequestedQuit();
+    }
+    else
+    {
+        model->state.setProperty (Id::isQuitConfirmActive, true, nullptr);
+        startTimer (confirmTimeoutMs);
+    }
+}
+
+void TITProcessor::resetConfirmations()
+{
+    stopTimer();
+    model->state.setProperty (Id::isQuitConfirmActive, false, nullptr);
+    model->state.setProperty (Id::isClearConfirmActive, false, nullptr);
+}
+
+void TITProcessor::timerCallback()
+{
+    resetConfirmations();
+}
+
+void TITProcessor::setPreferenceAutoUpdate()
+{
+    const auto isEnabled { static_cast<bool> (model->getPreference (Id::autoUpdate)) };
+    model->setPreference (Id::autoUpdate, isEnabled ? Id::tokenFalse.toString() : Id::tokenTrue.toString());
+}
+
+void TITProcessor::cancelMode()
+{
+    const auto mode { static_cast<int> (model->state.getProperty (Id::mode)) };
+
+    if (mode == map::EditorMode::console and static_cast<bool> (model->state.getProperty (Id::isRunning)))
+    {
+        git.cancel();
+    }
+    else
+    {
+        static const jam::HashMap<int, int> backModes {
+            { map::EditorMode::menuPreferences, map::EditorMode::menuConfig },
+            { map::EditorMode::menuConfig, map::EditorMode::startup },
+            { map::EditorMode::menuInitializeLocation, map::EditorMode::startup },
+            { map::EditorMode::menuCloneLocation, map::EditorMode::startup },
+            { map::EditorMode::console, map::EditorMode::startup },
+            { map::EditorMode::input, map::EditorMode::startup },
+            { map::EditorMode::history, map::EditorMode::startup },
+            { map::EditorMode::branchPicker, map::EditorMode::startup },
+            { map::EditorMode::rebaseList, map::EditorMode::startup },
+            { map::EditorMode::initialBranchName, map::EditorMode::startup },
+            { map::EditorMode::repositoryName, map::EditorMode::startup },
+            { map::EditorMode::repositoryUrl, map::EditorMode::startup },
+            { map::EditorMode::remoteUrl, map::EditorMode::startup },
+        };
+
+        model->state.setProperty (Id::message, juce::String {}, nullptr);
+
+        if (backModes.contains (mode))
+            model->state.setProperty (Id::mode, backModes.at (mode), nullptr);
+    }
+}
+void TITProcessor::registerCommands()
+{
+    registerModeCommands();
+    registerConfirmations();
+    registerConfirmedCommands();
+}
+
+void TITProcessor::registerModeCommands()
+{
+    static constexpr int intervalStep { 1 };
+    static constexpr int intervalLargeStep { 10 };
+    static const jam::HashMap<juce::CommandID, int> modeCommands {
+        { map::CommandId::config, map::EditorMode::menuConfig },
+        { map::CommandId::preferences, map::EditorMode::menuPreferences },
+        { map::CommandId::init, map::EditorMode::menuInitializeLocation },
+        { map::CommandId::clone, map::EditorMode::menuCloneLocation },
+        { map::CommandId::commit, map::EditorMode::input },
+        { map::CommandId::commitPush, map::EditorMode::input },
+        { map::CommandId::history, map::EditorMode::history },
+        { map::CommandId::addRemote, map::EditorMode::remoteUrl },
+        { map::CommandId::switchRemote, map::EditorMode::remoteUrl },
+        { map::CommandId::initHere, map::EditorMode::initialBranchName },
+        { map::CommandId::initSubdir, map::EditorMode::repositoryName },
+        { map::CommandId::cloneHere, map::EditorMode::repositoryUrl },
+        { map::CommandId::cloneSubdir, map::EditorMode::repositoryName },
+    };
+
+    auto onMode = [this] (juce::CommandID id) { model->state.setProperty (Id::mode, modeCommands.at (id), nullptr); };
+
+    for (const auto& [id, targetMode] : modeCommands)
+        commands.add (id, onMode);
+
+    commands.add (map::CommandId::cancel, [this] (juce::CommandID) { cancelMode(); });
+    commands.add (map::CommandId::preferencesAutoUpdate, [this] (juce::CommandID) { setPreferenceAutoUpdate(); });
+    commands.add (map::CommandId::preferencesIncrement, [this] (juce::CommandID) { model->setInterval (intervalStep); });
+    commands.add (map::CommandId::preferencesDecrement, [this] (juce::CommandID) { model->setInterval (-intervalStep); });
+    commands.add (map::CommandId::preferencesIncrementTen, [this] (juce::CommandID) { model->setInterval (intervalLargeStep); });
+    commands.add (map::CommandId::preferencesDecrementTen, [this] (juce::CommandID) { model->setInterval (-intervalLargeStep); });
+
+    commands.add (map::CommandId::viewChanges, [this] (juce::CommandID)
+    {
+        git.readChanges();
+        model->state.setProperty (Id::mode, static_cast<int> (map::EditorMode::history), nullptr);
+    });
+
+    commands.add (map::CommandId::incomingOutgoing, [this] (juce::CommandID)
+    {
+        git.readIncomingOutgoing (TITGitProcessor::getUpstream (getGitTree()));
+        model->state.setProperty (Id::mode, static_cast<int> (map::EditorMode::history), nullptr);
+    });
+
+    commands.add (map::CommandId::branchPicker, [this] (juce::CommandID)
+    {
+        git.readBranches();
+        model->state.setProperty (Id::mode, static_cast<int> (map::EditorMode::branchPicker), nullptr);
+    });
+
+    commands.add (map::CommandId::push, [this] (juce::CommandID) { git.run ({ TITGitProcessor::getPushLine (getGitTree()) }, {}); });
+    commands.add (map::CommandId::pushAutoSync, [this] (juce::CommandID) { git.run ({ text::Git::pullMerge, TITGitProcessor::getPushLine (getGitTree()) }, {}); });
+    commands.add (map::CommandId::finalizeMerge, [this] (juce::CommandID) { git.run ({ text::Git::commitNoEdit }, {}); });
+    commands.add (map::CommandId::abortMerge, [this] (juce::CommandID) { git.run (TITGitProcessor::getMergeAbortLines (getGitTree()), {}); });
+    commands.add (map::CommandId::rebaseContinue, [this] (juce::CommandID) { git.run ({ text::Git::rebaseContinue }, {}); });
+    commands.add (map::CommandId::rebaseAbort, [this] (juce::CommandID) { git.run ({ text::Git::rebaseAbort }, {}); });
+    commands.add (map::CommandId::dirtyContinue, [this] (juce::CommandID) { git.run (TITGitProcessor::getStashLines (getGitTree()), {}); });
+    commands.add (map::CommandId::dirtyAbort, [this] (juce::CommandID) { git.run (TITGitProcessor::getDirtyAbortLines (getGitTree()), {}); });
+}
+
+void TITProcessor::registerConfirmations()
+{
+    static const jam::HashMap<juce::CommandID, int> staticConfirmations {
+        { map::CommandId::forcePush, map::Confirmation::forcePush },
+        { map::CommandId::replaceLocal, map::Confirmation::hardReset },
+        { map::CommandId::pullRebase, map::Confirmation::pullRebase },
+        { map::CommandId::removeRemote, map::Confirmation::removeRemote },
+    };
+
+    auto onStaticConfirmation = [this] (juce::CommandID id) { setConfirmation (id, staticConfirmations.at (id)); };
+
+    for (const auto& [id, dialog] : staticConfirmations)
+        confirmations.add (id, onStaticConfirmation);
+
+    confirmations.add (map::CommandId::dirtyPullMerge, [this] (juce::CommandID id)
+    {
+        setConfirmation (id, map::Confirmation::dirtyPull, {}, {}, true);
+    });
+
+    confirmations.add (map::CommandId::pullMerge, [this] (juce::CommandID id)
+    {
+        const auto isDiverged { static_cast<int> (getGitTree().getProperty (Id::timeline)) == map::Timeline::diverged };
+        setConfirmation (id, isDiverged ? map::Confirmation::pullMergeDiverged : map::Confirmation::pullMerge);
+    });
+
+    confirmations.add (map::CommandId::resetDiscardChanges, [this] (juce::CommandID id)
+    {
+        const auto gitTree { getGitTree() };
+        const auto hasRemoteChoice { static_cast<int> (gitTree.getProperty (Id::operation)) == map::Operation::normal
+                                     and static_cast<int> (gitTree.getProperty (Id::remote)) == map::Remote::hasRemote };
+
+        setConfirmation (id, hasRemoteChoice ? map::Confirmation::discardChangesRemoteChoice : map::Confirmation::discardChangesLocal,
+                         {}, {}, hasRemoteChoice);
+    });
+
+    confirmations.add (map::CommandId::timeTravelReturn, [this] (juce::CommandID id)
+    {
+        const auto gitTree { getGitTree() };
+        const auto branch { gitTree.getProperty (Id::originalBranch).toString() };
+        const auto isDirty { static_cast<int> (gitTree.getProperty (Id::workingTree)) == map::WorkingTree::dirty };
+        const auto isTit { static_cast<bool> (gitTree.getProperty (Id::isTitTimeTravel)) };
+        const auto dialog { isDirty ? (isTit ? map::Confirmation::timeTravelReturnDirty : map::Confirmation::timeTravelReturnDirtyStash)
+                                    : map::Confirmation::timeTravelReturn };
+
+        setConfirmation (id, dialog, { jam::Strings::getView (branch) }, {}, isDirty);
+    });
+
+    confirmations.add (map::CommandId::unpin, [this] (juce::CommandID id)
+    {
+        const auto gitTree { getGitTree() };
+        const auto isDirty { static_cast<int> (gitTree.getProperty (Id::workingTree)) == map::WorkingTree::dirty };
+
+        if (isDirty)
+        {
+            setConfirmation (id, map::Confirmation::unpinDirty, {}, {}, true);
+        }
+        else
+        {
+            const auto branch { gitTree.getProperty (Id::originalBranch).toString() };
+            const auto hash { TITGitProcessor::getShortHash (gitTree.getProperty (Id::pinOriginalHead).toString()) };
+
+            setConfirmation (id, map::Confirmation::unpin, {}, { jam::Strings::getView (branch), jam::Strings::getView (hash) });
+        }
+    });
+}
+
+void TITProcessor::registerConfirmedCommands()
+{
+    static constexpr int primaryResult { 1 };
+    static constexpr int secondaryResult { 2 };
+
+    confirmedCommands.add (map::CommandId::forcePush, [this] (juce::CommandID, int result)
+    {
+        if (result == primaryResult)
+            git.run ({ TITGitProcessor::getForcePushLine (getGitTree()) }, {});
+    });
+
+    confirmedCommands.add (map::CommandId::replaceLocal, [this] (juce::CommandID, int result)
+    {
+        if (result == primaryResult)
+            git.run (TITGitProcessor::getReplaceLocalLines (getGitTree()), {});
+    });
+
+    confirmedCommands.add (map::CommandId::pullMerge, [this] (juce::CommandID, int result)
+    {
+        if (result == primaryResult)
+            git.run ({ text::Git::pullMerge }, {});
+    });
+
+    confirmedCommands.add (map::CommandId::pullRebase, [this] (juce::CommandID, int result)
+    {
+        if (result == primaryResult)
+            git.run ({ text::Git::pullRebase }, {});
+    });
+
+    confirmedCommands.add (map::CommandId::dirtyPullMerge, [this] (juce::CommandID, int result)
+    {
+        const auto gitTree { getGitTree() };
+
+        if (result == primaryResult)
+        {
+            git.run (TITGitProcessor::getDirtyLines ({ text::Git::pullMerge }), TITGitProcessor::getDirtyMarkerLines (gitTree));
+        }
+        else if (result == secondaryResult)
+        {
+            auto lines { TITGitProcessor::getDiscardLines (gitTree, {}) };
+            lines.add (text::Git::pullMerge);
+            git.run (lines, {});
+        }
+    });
+
+    confirmedCommands.add (map::CommandId::resetDiscardChanges, [this] (juce::CommandID, int result)
+    {
+        const auto gitTree { getGitTree() };
+
+        if (result == primaryResult)
+            git.run (TITGitProcessor::getDiscardLines (gitTree, {}), {});
+        else if (result == secondaryResult)
+            git.run (TITGitProcessor::getReplaceLocalLines (gitTree), {});
+    });
+
+    confirmedCommands.add (map::CommandId::removeRemote, [this] (juce::CommandID, int result)
+    {
+        if (result == primaryResult)
+            git.run ({ text::Git::removeOrigin }, {});
+    });
+
+    confirmedCommands.add (map::CommandId::timeTravelReturn, [this] (juce::CommandID, int result)
+    {
+        const auto gitTree { getGitTree() };
+        const auto branch { gitTree.getProperty (Id::originalBranch).toString() };
+        const auto isDirty { static_cast<int> (gitTree.getProperty (Id::workingTree)) == map::WorkingTree::dirty };
+        const auto isTit { static_cast<bool> (gitTree.getProperty (Id::isTitTimeTravel)) };
+
+        if (result == primaryResult)
+        {
+            git.run (isDirty and isTit ? TITGitProcessor::getReturnMergeLines (gitTree, branch)
+                                       : TITGitProcessor::getReturnLines (gitTree, branch),
+                     {});
+        }
+        else if (result == secondaryResult)
+        {
+            auto lines { TITGitProcessor::getDiscardLines (gitTree, {}) };
+            lines.addArray (TITGitProcessor::getReturnLines (gitTree, branch));
+            git.run (lines, {});
+        }
+    });
+
+    confirmedCommands.add (map::CommandId::unpin, [this] (juce::CommandID, int result)
+    {
+        const auto gitTree { getGitTree() };
+        const auto resetLines { TITGitProcessor::getResetLines (gitTree, TITGitProcessor::getLine ({ text::Git::resetHard, gitTree.getProperty (Id::pinOriginalHead).toString() })) };
+        const auto isDirty { static_cast<int> (gitTree.getProperty (Id::workingTree)) == map::WorkingTree::dirty };
+
+        if (result == primaryResult)
+            git.run (isDirty ? TITGitProcessor::getDirtyLines (resetLines) : resetLines,
+                     isDirty ? TITGitProcessor::getDirtyMarkerLines (gitTree) : juce::StringArray {});
+        else if (result == secondaryResult)
+            git.run (resetLines, {});
+    });
 }
 
 void TITProcessor::registerEvents()
@@ -371,23 +825,23 @@ void TITProcessor::setHeader()
 
 void TITProcessor::setFooter()
 {
-    const auto gitTree { model->state.getChildWithName (jam::Format::toType (Id::git)) };
-    auto text { getFooterHint (model->state) };
+    const auto gitTree { getGitTree() };
+    auto text { jam::Strings::fromView (getFooterHint (model->state)) };
 
     if (static_cast<bool> (gitTree.getProperty (Id::isUsingLfs)) and not static_cast<bool> (gitTree.getProperty (Id::isLfsBinaryAvailable)))
-        text = juce::String::fromUTF8 (text::Footer::lfsMissing);
+        text = jam::Strings::fromView (text::Footer::lfsMissing);
 
     if (not static_cast<bool> (model->state.getProperty (Id::isRemoteReachable)))
-        text = juce::String::fromUTF8 (text::Footer::remoteUnreachable);
+        text = jam::Strings::fromView (text::Footer::remoteUnreachable);
 
     if (const auto message { model->state.getProperty (Id::message).toString() }; message.isNotEmpty())
         text = message;
 
     if (static_cast<bool> (model->state.getProperty (Id::isClearConfirmActive)))
-        text = juce::String::fromUTF8 (text::Footer::clearConfirm);
+        text = jam::Strings::fromView (text::Footer::clearConfirm);
 
     if (static_cast<bool> (model->state.getProperty (Id::isQuitConfirmActive)))
-        text = juce::String::fromUTF8 (text::Footer::quitConfirm);
+        text = jam::Strings::fromView (text::Footer::quitConfirm);
 
     model->state.setProperty (Id::footer, text, nullptr);
 }
@@ -406,15 +860,22 @@ void TITProcessor::setModeFromOperation()
         map::EditorMode::menuPinned,
     };
 
-    const auto mode { static_cast<int> (model->state.getProperty (Id::mode)) };
-    const auto isOperationMenu { mode == map::EditorMode::startup or mode == map::EditorMode::menuNotRepo or mode == map::EditorMode::menuNormal
-                                 or mode == map::EditorMode::menuMerging or mode == map::EditorMode::menuRebasing
-                                 or mode == map::EditorMode::menuTimeTraveling or mode == map::EditorMode::menuDirtyOperation
-                                 or mode == map::EditorMode::menuPinned };
+    static const jam::HashMap<int, bool> operationMenus {
+        { map::EditorMode::startup, true },
+        { map::EditorMode::menuNotRepo, true },
+        { map::EditorMode::menuNormal, true },
+        { map::EditorMode::menuMerging, true },
+        { map::EditorMode::menuRebasing, true },
+        { map::EditorMode::menuTimeTraveling, true },
+        { map::EditorMode::menuDirtyOperation, true },
+        { map::EditorMode::menuPinned, true },
+    };
 
-    if (isOperationMenu)
+    const auto mode { static_cast<int> (model->state.getProperty (Id::mode)) };
+
+    if (operationMenus.contains (mode))
     {
-        const auto operation { static_cast<int> (model->state.getChildWithName (jam::Format::toType (Id::git)).getProperty (Id::operation)) };
+        const auto operation { static_cast<int> (getGitTree().getProperty (Id::operation)) };
         model->state.setProperty (Id::mode, static_cast<int> (operationModes.at (static_cast<size_t> (operation))), nullptr);
     }
 }
@@ -424,109 +885,108 @@ void TITProcessor::setMenu()
     const auto& menuDoc { *jam::ConfigDocument::getOrCreate (juce::Identifier { files::titcMenu }) };
     const auto mode { static_cast<int> (model->state.getProperty (Id::mode)) };
 
-    static const auto builders ([]
+    static const auto modeMenus ([]
     {
         jam::Function::Map<int, jam::Function::pointerCapacity, void (juce::ValueTree&, const jam::ConfigDocument&, const juce::ValueTree&)> map;
 
-        map.add (map::EditorMode::menuNotRepo, [] (int, juce::ValueTree& m, const jam::ConfigDocument& d, const juce::ValueTree&)
+        map.add (map::EditorMode::menuNotRepo, [] (int, juce::ValueTree& menuTree, const jam::ConfigDocument& doc, const juce::ValueTree&)
         {
-            addMenuItem (m, d, "init");
-            addMenuItem (m, d, "clone");
+            addMenuItem (menuTree, doc, "init", map::CommandId::init);
+            addMenuItem (menuTree, doc, "clone", map::CommandId::clone);
         });
 
-        map.add (map::EditorMode::menuNormal, [] (int, juce::ValueTree& m, const jam::ConfigDocument& d, const juce::ValueTree& s)
+        map.add (map::EditorMode::menuNormal, [] (int, juce::ValueTree& menuTree, const jam::ConfigDocument& doc, const juce::ValueTree& state)
         {
-            buildNormalMenu (m, d, s);
+            addNormalMenuItems (menuTree, doc, state);
         });
 
-        map.add (map::EditorMode::menuMerging, [] (int, juce::ValueTree& m, const jam::ConfigDocument& d, const juce::ValueTree&)
+        map.add (map::EditorMode::menuMerging, [] (int, juce::ValueTree& menuTree, const jam::ConfigDocument& doc, const juce::ValueTree&)
         {
-            addMenuItem (m, d, "finalize merge");
-            addMenuItem (m, d, "abort merge");
+            addMenuItem (menuTree, doc, "finalize merge", map::CommandId::finalizeMerge);
+            addMenuItem (menuTree, doc, "abort merge", map::CommandId::abortMerge);
         });
 
-        map.add (map::EditorMode::menuRebasing, [] (int, juce::ValueTree& m, const jam::ConfigDocument& d, const juce::ValueTree&)
+        map.add (map::EditorMode::menuRebasing, [] (int, juce::ValueTree& menuTree, const jam::ConfigDocument& doc, const juce::ValueTree&)
         {
-            addMenuItem (m, d, "rebase continue");
-            addMenuItem (m, d, "rebase abort");
+            addMenuItem (menuTree, doc, "rebase continue", map::CommandId::rebaseContinue);
+            addMenuItem (menuTree, doc, "rebase abort", map::CommandId::rebaseAbort);
         });
 
-        map.add (map::EditorMode::menuTimeTraveling, [] (int, juce::ValueTree& m, const jam::ConfigDocument& d, const juce::ValueTree& s)
+        map.add (map::EditorMode::menuTimeTraveling, [] (int, juce::ValueTree& menuTree, const jam::ConfigDocument& doc, const juce::ValueTree& state)
         {
-            const auto git { s.getChildWithName (jam::Format::toType (Id::git)) };
-            const auto isCacheReady { static_cast<bool> (s.getProperty (Id::isCacheReady)) };
-            const auto branch { git.getProperty (Id::originalBranch).toString() };
-            const auto returnLabel { branch.isNotEmpty() ? juce::String { "Return to " } + branch : juce::String { "Return to branch" } };
+            const auto gitTree { state.getChildWithName (jam::Format::toType (Id::git)) };
+            const auto isCacheReady { static_cast<bool> (state.getProperty (Id::isCacheReady)) };
+            const auto branch { gitTree.getProperty (Id::originalBranch).toString() };
+            const auto returnLabel { branch.isNotEmpty() ? formatText (text::Branch::returnToBranch, { jam::Strings::getView (branch) })
+                                                         : std::string { text::Branch::returnToBranchFallback } };
 
-            addMenuItem (m, d, isCacheReady ? "time travel history" : "history loading", isCacheReady);
-            addMenuItem (m, d, isCacheReady ? "time travel files history" : "file history loading", isCacheReady);
-            addMenuItem (m, d, "time travel return", true, returnLabel);
+            addMenuItem (menuTree, doc, isCacheReady ? "time travel history" : "history loading", map::CommandId::history, isCacheReady);
+            addMenuItem (menuTree, doc, "time travel return", map::CommandId::timeTravelReturn, true, {}, returnLabel);
         });
 
-        map.add (map::EditorMode::menuDirtyOperation, [] (int, juce::ValueTree& m, const jam::ConfigDocument& d, const juce::ValueTree&)
+        map.add (map::EditorMode::menuDirtyOperation, [] (int, juce::ValueTree& menuTree, const jam::ConfigDocument& doc, const juce::ValueTree&)
         {
-            addMenuItem (m, d, "dirty continue");
-            addMenuItem (m, d, "dirty abort");
+            addMenuItem (menuTree, doc, "dirty continue", map::CommandId::dirtyContinue);
+            addMenuItem (menuTree, doc, "dirty abort", map::CommandId::dirtyAbort);
         });
 
-        map.add (map::EditorMode::menuPinned, [] (int, juce::ValueTree& m, const jam::ConfigDocument& d, const juce::ValueTree& s)
+        map.add (map::EditorMode::menuPinned, [] (int, juce::ValueTree& menuTree, const jam::ConfigDocument& doc, const juce::ValueTree& state)
         {
-            const auto git { s.getChildWithName (jam::Format::toType (Id::git)) };
-            const auto isDirty { static_cast<int> (git.getProperty (Id::workingTree)) == map::WorkingTree::dirty };
-            const auto isCacheReady { static_cast<bool> (s.getProperty (Id::isCacheReady)) };
+            const auto gitTree { state.getChildWithName (jam::Format::toType (Id::git)) };
+            const auto isDirty { static_cast<int> (gitTree.getProperty (Id::workingTree)) == map::WorkingTree::dirty };
+            const auto isCacheReady { static_cast<bool> (state.getProperty (Id::isCacheReady)) };
 
-            addMenuItem (m, d, isCacheReady ? "history" : "history loading", isCacheReady);
-            addMenuItem (m, d, isCacheReady ? "file history" : "file history loading", isCacheReady);
+            addMenuItem (menuTree, doc, isCacheReady ? "history" : "history loading", map::CommandId::history, isCacheReady);
 
             if (isDirty)
-                addMenuItem (m, d, "reset discard changes");
+                addMenuItem (menuTree, doc, "reset discard changes", map::CommandId::resetDiscardChanges);
 
-            addMenuItem (m, d, "unpin");
+            addMenuItem (menuTree, doc, "unpin", map::CommandId::unpin);
         });
 
-        map.add (map::EditorMode::menuConfig, [] (int, juce::ValueTree& m, const jam::ConfigDocument& d, const juce::ValueTree& s)
+        map.add (map::EditorMode::menuConfig, [] (int, juce::ValueTree& menuTree, const jam::ConfigDocument& doc, const juce::ValueTree& state)
         {
-            const auto hasRemote { static_cast<int> (s.getChildWithName (jam::Format::toType (Id::git)).getProperty (Id::remote)) == map::Remote::hasRemote };
+            const auto hasRemote { static_cast<int> (state.getChildWithName (jam::Format::toType (Id::git)).getProperty (Id::remote)) == map::Remote::hasRemote };
 
             if (hasRemote)
             {
-                addMenuItem (m, d, "switch remote");
-                addMenuItem (m, d, "remove remote");
+                addMenuItem (menuTree, doc, "switch remote", map::CommandId::switchRemote);
+                addMenuItem (menuTree, doc, "remove remote", map::CommandId::removeRemote);
             }
             else
             {
-                addMenuItem (m, d, "config add remote");
+                addMenuItem (menuTree, doc, "config add remote", map::CommandId::addRemote);
             }
 
-            addMenuSeparator (m);
-            addMenuItem (m, d, "branch picker");
-            addMenuItem (m, d, "preferences");
-            addMenuSeparator (m);
-            addMenuItem (m, d, "cancel");
+            addMenuSeparator (menuTree);
+            addMenuItem (menuTree, doc, "branch picker", map::CommandId::branchPicker);
+            addMenuItem (menuTree, doc, "preferences", map::CommandId::preferences);
+            addMenuSeparator (menuTree);
+            addMenuItem (menuTree, doc, "cancel", map::CommandId::cancel);
         });
 
-        map.add (map::EditorMode::menuPreferences, [] (int, juce::ValueTree& m, const jam::ConfigDocument& d, const juce::ValueTree& s)
+        map.add (map::EditorMode::menuPreferences, [] (int, juce::ValueTree& menuTree, const jam::ConfigDocument& doc, const juce::ValueTree& state)
         {
-            const auto prefs { s.getChildWithName (jam::Format::toType (Id::preferences)) };
-            const auto autoUpdate { static_cast<bool> (prefs.getProperty (jam::Format::toType (Id::autoUpdate))) ? "ON" : "OFF" };
-            const auto interval { prefs.getProperty (jam::Format::toType (Id::updateInterval)).toString() + " min" };
-            const auto theme { prefs.getProperty (jam::Format::toType (Id::theme)).toString() };
+            const auto preferences { state.getChildWithName (jam::Format::toType (Id::preferences)) };
+            const auto autoUpdate { static_cast<bool> (preferences.getProperty (jam::Format::toType (Id::autoUpdate))) ? std::string_view { text::Preferences::on }
+                                                                                                                        : std::string_view { text::Preferences::off } };
+            const auto intervalValue { preferences.getProperty (jam::Format::toType (Id::updateInterval)).toString() };
+            const auto interval { formatText (text::Preferences::minutes, { jam::Strings::getView (intervalValue) }) };
 
-            addMenuItem (m, d, "preferences auto update", true, juce::String { "Auto-update: " } + autoUpdate);
-            addMenuItem (m, d, "preferences interval", true, juce::String { "Update Interval: " } + interval);
-            addMenuItem (m, d, "preferences theme", true, juce::String { "Theme: " } + theme);
+            addMenuItem (menuTree, doc, "preferences auto update", map::CommandId::preferencesAutoUpdate, true, autoUpdate);
+            addMenuItem (menuTree, doc, "preferences interval", map::CommandId::preferencesInterval, true, interval);
         });
 
-        map.add (map::EditorMode::menuInitializeLocation, [] (int, juce::ValueTree& m, const jam::ConfigDocument& d, const juce::ValueTree&)
+        map.add (map::EditorMode::menuInitializeLocation, [] (int, juce::ValueTree& menuTree, const jam::ConfigDocument& doc, const juce::ValueTree&)
         {
-            addMenuItem (m, d, "init here");
-            addMenuItem (m, d, "init subdir");
+            addMenuItem (menuTree, doc, "init here", map::CommandId::initHere);
+            addMenuItem (menuTree, doc, "init subdir", map::CommandId::initSubdir);
         });
 
-        map.add (map::EditorMode::menuCloneLocation, [] (int, juce::ValueTree& m, const jam::ConfigDocument& d, const juce::ValueTree&)
+        map.add (map::EditorMode::menuCloneLocation, [] (int, juce::ValueTree& menuTree, const jam::ConfigDocument& doc, const juce::ValueTree&)
         {
-            addMenuItem (m, d, "clone here");
-            addMenuItem (m, d, "clone subdir");
+            addMenuItem (menuTree, doc, "clone here", map::CommandId::cloneHere);
+            addMenuItem (menuTree, doc, "clone subdir", map::CommandId::cloneSubdir);
         });
 
         return map;
@@ -534,12 +994,17 @@ void TITProcessor::setMenu()
 
     juce::ValueTree menuTree { jam::Format::toType (Id::menu) };
 
-    if (builders.contains (mode))
-        builders.get (mode, menuTree, menuDoc, model->state);
+    if (modeMenus.contains (mode))
+        modeMenus.get (mode, menuTree, menuDoc, model->state);
 
-    menuTree.setProperty (Id::selectedIndex, 0, nullptr);
-    model->state.removeChild (model->state.getChildWithName (jam::Format::toType (Id::menu)), nullptr);
-    model->state.appendChild (menuTree, nullptr);
+    const auto previousMenu { model->state.getChildWithName (jam::Format::toType (Id::menu)) };
+    const auto previousIndex { static_cast<int> (previousMenu.getProperty (Id::selectedIndex, 0)) };
+    const auto selectedIndex { mode == map::EditorMode::menuPreferences and menuTree.getNumChildren() > 0
+                                   ? juce::jlimit (0, menuTree.getNumChildren() - 1, previousIndex)
+                                   : 0 };
+
+    menuTree.setProperty (Id::selectedIndex, selectedIndex, nullptr);
+    model->setChild (menuTree);
 }
 
 void TITProcessor::valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property)
@@ -551,6 +1016,10 @@ void TITProcessor::valueTreePropertyChanged (juce::ValueTree& tree, const juce::
         setModeFromOperation();
         setHeader();
         setFooter();
+        setMenu();
+    }
+    else if (tree.hasType (jam::Format::toType (Id::preferences)))
+    {
         setMenu();
     }
 }

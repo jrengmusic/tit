@@ -104,7 +104,13 @@ void TITRunProcessor::audioDeviceStopped()
 
 jam::TerminalWinsize TITRunProcessor::getWinsize() const
 {
-    return jam::TerminalWinsize::unpack (model.getParameter<jam::Parameter<int64_t>> (tag, Id::winsize)->getValue());
+    if (const auto winsize { jam::TerminalWinsize::unpack (model.getParameter<jam::Parameter<int64_t>> (tag, Id::winsize)->getValue()) }; winsize.isValid())
+        return winsize;
+
+    if (const auto* terminalWinsize { model.getParameter<jam::Parameter<int64_t>> (terminalTag, Id::winsize) }; terminalWinsize != nullptr)
+        return jam::TerminalWinsize::unpack (terminalWinsize->getValue());
+
+    return {};
 }
 
 void TITRunProcessor::prepare (jam::TerminalWinsize winsize)
@@ -238,11 +244,16 @@ void TITRunProcessor::run (const juce::String& commandLine)
 {
     restart ([this, &commandLine]
     {
+        const auto winsize { getWinsize() };
+
+        if (winsize.isValid() and terminalBuffer.getNumBytes() == 0)
+            prepare (winsize);
+
         const auto tokens (juce::StringArray::fromTokens (commandLine, true));
-        const auto vblankMilliseconds { juce::RelativeTime::seconds (1.0 / jam::CpuGraphicsEngine::getRefreshRateHz()).inSeconds() * 1000.0 };
+        const auto vblankMilliseconds { juce::RelativeTime::seconds (1.0 / jam::CpuGraphicsEngine::getRefreshRateHz()).inMilliseconds() };
 
         tty->close();
-        tty->open (device.getContext(), vblankMilliseconds, getWinsize().toCellRect(),
+        tty->open (device.getContext(), vblankMilliseconds, winsize.toCellRect(),
                    tokens[0].unquoted(), tokens.joinIntoString (juce::String::charToString (Chars::space), 1), model.state[Id::directory].toString());
         model.storeValue (tag, Id::shellExited, 0);
     });

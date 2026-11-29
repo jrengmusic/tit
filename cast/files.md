@@ -37,7 +37,6 @@
 | @string | parameters           | `parameters.md`    | Model parameters.                                                                                       |
 | @string | panelLayout          | `PanelLayout.html` | Panel layout.                                                                                           |
 | @string | viewLayout           | `ViewLayout.html`  | View layout.                                                                                            |
-| @string | themesDirectory      | `themes`           | The folder of the theme folders, in the folder of the user files.                                       |
 | @string | sshKey               | `TIT_id_rsa`       | The SSH key that the setup wizard makes, in the SSH folder.                                             |
 | @string | sshConfig            | `config`           | The SSH configuration file, in the SSH folder.                                                          |
 | @string | gitIgnore            | `.gitignore`       | The ignore file of a repository.                                                                        |

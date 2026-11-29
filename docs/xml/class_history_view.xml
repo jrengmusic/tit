@@ -394,7 +394,7 @@
         <references refid="namespaceId_1a87a14765b01e623627392462616f3b8d">Id::mode</references>
         <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aa12aa6a95cd91e9f7c1fdc51a05a5d53">map::EditorMode::search</references>
         <references refid="class_history_view_1a8e74e7be0212bd369d590834f94322e5" compoundref="_history_view_8h" startline="38">searchInput</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa51fa46b94d5115180d24b02f65ed3481" compoundref="_identifiers_8h" startline="259">map::Pane::text</references>
+        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa51fa46b94d5115180d24b02f65ed3481" compoundref="_identifiers_8h" startline="258">map::Pane::text</references>
         <references refid="class_history_view_1a5fe2c5e059abe45f4a5067f19c8ecd36" compoundref="_history_view_8h" startline="37">textPane</references>
         <referencedby refid="class_history_view_1abc2539689128bb57d3e2157f1994c746" compoundref="_history_view_8cpp" startline="27" endline="30">focusGained</referencedby>
         <referencedby refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="76" endline="96">registerEvents</referencedby>

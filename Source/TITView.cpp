@@ -4,17 +4,18 @@ TITView::TITView (TITProcessor& processorToUse)
     : jam::TerminalView (processorToUse, std::make_unique<TITStyle> (processorToUse.getModel().state))
 {
     jam::Registry::Registration registration;
-    registration.components = [] (jam::Registry& r)
+    registration.components = [] (jam::Registry& registry)
     {
-        r.registerComponent<juce::Label> (Id::label);
-        r.registerComponent<Spinner> (Id::spinner);
-        r.registerComponent<Separator> (Id::separator);
-        r.registerComponent<MenuView> (Id::menu);
-        r.registerComponent<BannerView> (Id::banner);
+        registry.registerComponent<juce::Label> (Id::label);
+        registry.registerComponent<Spinner> (Id::spinner);
+        registry.registerComponent<Separator> (Id::separator);
+        registry.registerComponent<MenuView> (Id::menu);
+        registry.registerComponent<BannerView> (Id::banner);
     };
-
     initialiseRegistry (registration);
     registerEvents();
+    commandManager->registerAllCommandsForTarget (this);
+    setKeys();
     watchDirectory (TITModel::getConfigFile ({}));
 
     if (const auto layout { jam::HtmlDocument::getOrCreate (juce::Identifier { files::panelLayout }) }; layout != nullptr)
@@ -30,7 +31,7 @@ TITView::TITView (TITProcessor& processorToUse)
     }
 
     const auto git { state.getChildWithName (jam::Format::toType (Id::git)) };
-    setRepoRows (static_cast<int> (git.getProperty (Id::operation)) != map::Operation::notRepo);
+    setHeaderRowsVisible (static_cast<int> (git.getProperty (Id::operation)) != map::Operation::notRepo);
 }
 
 void TITView::paint (juce::Graphics& g)
@@ -65,48 +66,96 @@ void TITView::resized()
     }
 
     if (editor != nullptr)
+    if (editor != nullptr)
     {
+        static constexpr int editorVerticalPadding { 1 };
         editor->setVisible (visible);
-        editor->setBounds (area.reduced (0, 1));
+        editor->setBounds (area.reduced (0, editorVerticalPadding));
     }
+}
 
-    repaint();
+void TITView::focusGained (FocusChangeType)
+{
+    if (auto traverser { createKeyboardFocusTraverser() }; traverser != nullptr)
+    {
+        if (auto* target { traverser->getDefaultComponent (this) }; target != nullptr and target != this)
+            target->grabKeyboardFocus();
+    }
 }
 
 bool TITView::keyPressed (const juce::KeyPress& key)
 {
     state.setProperty (Id::lastActivity, juce::Time::currentTimeMillis(), nullptr);
-
-    if (auto* menu { editor != nullptr ? editor->findChildWithID (Id::menu.toString()) : nullptr };
-        menu != nullptr and menu->keyPressed (key))
-        return true;
-
-    if (key.getTextCharacter() == '/')
-    {
-        state.setProperty (Id::mode, static_cast<int> (map::EditorMode::menuConfig), nullptr);
-        return true;
-    }
-
-    if (key == juce::KeyPress::escapeKey)
-    {
-        const auto mode { static_cast<int> (state.getProperty (Id::mode)) };
-
-        if (mode == map::EditorMode::menuPreferences)
-            state.setProperty (Id::mode, static_cast<int> (map::EditorMode::menuConfig), nullptr);
-        else if (mode == map::EditorMode::menuConfig or mode == map::EditorMode::menuInitializeLocation or mode == map::EditorMode::menuCloneLocation)
-            state.setProperty (Id::mode, static_cast<int> (map::EditorMode::startup), nullptr);
-
-        return true;
-    }
-
     return jam::TerminalView::keyPressed (key);
 }
+
 void TITView::fileChanged (const juce::File& file, jam::File::Watcher::Event event)
 {
     if (file.hasFileExtension (Extensions::md))
     {
         TITModel::getInstance()->loadFromPath();
         jam::TerminalView::fileChanged (file, event);
+    }
+}
+
+juce::ApplicationCommandTarget* TITView::getNextCommandTarget()
+{
+    return findFirstTargetParentComponent();
+}
+
+void TITView::getAllCommands (juce::Array<juce::CommandID>& commands)
+{
+    jam::CommandManager::addCommands (commands, *commandIds);
+}
+
+void TITView::getCommandInfo (juce::CommandID commandID, juce::ApplicationCommandInfo& result)
+{
+    jam::CommandManager::setInfo (result, commandIds->get (commandID).toString());
+    result.setActive (static_cast<TITProcessor&> (processor).isCommandActive (commandID));
+}
+
+bool TITView::perform (const InvocationInfo& info)
+{
+    static_cast<TITProcessor&> (processor).perform (info.commandID);
+    return true;
+}
+
+void TITView::showMessageBox()
+{
+    const auto confirmation { state.getChildWithName (jam::Format::toType (Id::confirmation)) };
+
+    if (confirmation.isValid())
+    {
+        const auto title { confirmation.getProperty (Id::title).toString() };
+        const auto description { confirmation.getProperty (Id::description).toString() };
+        const auto yes { confirmation.getProperty (Id::yes).toString() };
+        const auto no { confirmation.getProperty (Id::no).toString() };
+        auto onFinished = [this] (int result)
+        {
+            static_cast<TITProcessor&> (processor).modalStateFinished (result);
+            grabKeyboardFocus();
+        };
+
+        if (confirmation.hasProperty (Id::cancel))
+        {
+            const auto cancel { confirmation.getProperty (Id::cancel).toString() };
+            messageBox = jam::MessageBox::showScopedYesNoCancelBox (jam::Strings::getView (title),
+                                                                    jam::Strings::getView (description),
+                                                                    jam::Strings::getView (yes),
+                                                                    jam::Strings::getView (no),
+                                                                    jam::Strings::getView (cancel),
+                                                                    this,
+                                                                    std::move (onFinished));
+        }
+        else
+        {
+            messageBox = jam::MessageBox::showScopedYesNoBox (jam::Strings::getView (title),
+                                                              jam::Strings::getView (description),
+                                                              jam::Strings::getView (yes),
+                                                              jam::Strings::getView (no),
+                                                              this,
+                                                              std::move (onFinished));
+        }
     }
 }
 
@@ -122,20 +171,26 @@ void TITView::registerEvents()
     {
         if (tree.hasType (jam::Format::toType (Id::git)))
         {
-            setRepoRows (static_cast<int> (tree.getProperty (Id::operation)) != map::Operation::notRepo);
+            setHeaderRowsVisible (static_cast<int> (tree.getProperty (Id::operation)) != map::Operation::notRepo);
             resized();
         }
     });
+
+    events.add (Id::mode, [this] (const juce::Identifier&, juce::ValueTree&)
+    {
+        if (static_cast<int> (state.getProperty (Id::mode)) == map::EditorMode::confirmation)
+            showMessageBox();
+    });
 }
 
-void TITView::setRepoRows (bool isRepo)
+void TITView::setHeaderRowsVisible (bool shouldBeVisible)
 {
     if (auto* header { panel != nullptr ? panel->findChildWithID (jam::Format::toType (Id::header).toString()) : nullptr })
     {
         for (const auto& rowId : { Id::workingTreeDescription, Id::timeline, Id::timelineDescription })
         {
             if (auto* row { header->findChildWithID (jam::Format::toType (rowId).toString()) })
-                row->setVisible (isRepo);
+                row->setVisible (shouldBeVisible);
         }
     }
 }

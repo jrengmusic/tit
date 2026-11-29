@@ -250,8 +250,8 @@
         <inbodydescription>
         </inbodydescription>
         <location file="ConflictView.h" line="25" column="10" bodyfile="ConflictView.cpp" bodystart="42" bodyend="50"/>
-        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fae069d706ab704fbac2e0b5520d03807a" compoundref="_identifiers_8h" startline="280">map::ConflictPane::base</references>
-        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fabe7a616dc8c6a052c8a31c7d454fcefd" compoundref="_identifiers_8h" startline="279">map::ConflictPane::files</references>
+        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fae069d706ab704fbac2e0b5520d03807a" compoundref="_identifiers_8h" startline="279">map::ConflictPane::base</references>
+        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fabe7a616dc8c6a052c8a31c7d454fcefd" compoundref="_identifiers_8h" startline="278">map::ConflictPane::files</references>
         <references refid="namespaceId_1ae2fa470e662b7e61c0c36e56e37edacd">Id::focusedPane</references>
         <references refid="classjuce_1_1Component_1a5d3e328e9134d2a336d649b2657bb8d8">juce::Component::grabKeyboardFocus</references>
         <references refid="class_conflict_view_1a5dd2afc8a7a7488110a336a32445bfc1" compoundref="_conflict_view_8h" startline="30">versions</references>

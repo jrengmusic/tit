@@ -911,7 +911,7 @@
         <references refid="class_t_i_t_git_processor_1a6881df1a36415797821147e3b91f5def" compoundref="_t_i_t_git_processor_8h" startline="133" endline="133">recordsCapacity</references>
         <references refid="class_t_i_t_git_processor_1a7373d226b4950121d6b3739d865c1fcf" compoundref="_t_i_t_git_processor_8h" startline="162" endline="162">titTag</references>
         <references refid="class_t_i_t_git_processor_1a11ed954a5e29e1d52b01f88875ba3dca" compoundref="_t_i_t_git_processor_8h" startline="75">versions</references>
-        <referencedby refid="class_t_i_t_processor_1afdb11f4f9e09902412baa97610116040" compoundref="_t_i_t_processor_8cpp" startline="170" endline="180">TITProcessor::prepare</referencedby>
+        <referencedby refid="class_t_i_t_processor_1afdb11f4f9e09902412baa97610116040" compoundref="_t_i_t_processor_8cpp" startline="171" endline="181">TITProcessor::prepare</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a889b1fe9f9c1d415ab96a0cde416e83a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -947,6 +947,7 @@
         <referencedby refid="class_t_i_t_git_processor_1a76e8873fd79e1be1e04afc9718304b4f" compoundref="_t_i_t_git_processor_8cpp" startline="1113" endline="1124">addSshKey</referencedby>
         <referencedby refid="class_t_i_t_git_processor_1a207c23211970119c47d0a4019a707334" compoundref="_t_i_t_git_processor_8cpp" startline="1038" endline="1049">cloneRepository</referencedby>
         <referencedby refid="class_t_i_t_git_processor_1a4ab7e85b283a3234a30ad5a702b7219e" compoundref="_t_i_t_git_processor_8cpp" startline="1028" endline="1036">initRepository</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
         <referencedby refid="class_t_i_t_git_processor_1a4aecdde612da317c8f86a48556b3c485" compoundref="_t_i_t_git_processor_8cpp" startline="1063" endline="1077">setLfsFilters</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aee53867a7dbe69d3d55ae79e87df0d21" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -968,8 +969,8 @@
         <references refid="classjam_1_1Model_1a9eb2e927e025645e46609f37aa6f9304">jam::Model::flush</references>
         <references refid="classjam_1_1ChildProcess_1a65b273807f8478293c55710c46557054">jam::ChildProcess::getArguments</references>
         <references refid="class_t_i_t_git_processor_1a74a68e72d70e1d38abf348dd68f87387" compoundref="_t_i_t_git_processor_8cpp" startline="687" endline="693">getOutput</references>
-        <references refid="namespaceId_1ae247b41db611b30494cb92ceaa44db5a" compoundref="_generated_8cpp" startline="94" endline="94">Id::isRemoteReachable</references>
-        <references refid="namespaceId_1ad4cf93c67769705de5902a81f9c29ca0" compoundref="_generated_8cpp" startline="93" endline="93">Id::isUpdating</references>
+        <references refid="namespaceId_1ae247b41db611b30494cb92ceaa44db5a" compoundref="_generated_8cpp" startline="93" endline="93">Id::isRemoteReachable</references>
+        <references refid="namespaceId_1ad4cf93c67769705de5902a81f9c29ca0" compoundref="_generated_8cpp" startline="92" endline="92">Id::isUpdating</references>
         <references refid="class_t_i_t_git_processor_1a098b3688a930ac2c7fc028880c1fa3fe" compoundref="_t_i_t_git_processor_8h" startline="164">model</references>
         <references refid="class_t_i_t_git_processor_1aa42afd7c7bb6447af920207bcf15b6a1" compoundref="_t_i_t_git_processor_8h" startline="165" endline="165">pool</references>
         <references refid="structtext_1_1_git_1a2378ab6e4bed05fb6de89e6ddbdda6e4" compoundref="_text_8h" startline="360" endline="360">text::Git::remote</references>
@@ -977,7 +978,7 @@
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
         <references refid="classjam_1_1Model_1ab9d206b5e6392086ee3f494e38313852">jam::Model::storeValue</references>
         <references refid="class_t_i_t_git_processor_1a7373d226b4950121d6b3739d865c1fcf" compoundref="_t_i_t_git_processor_8h" startline="162" endline="162">titTag</references>
-        <referencedby refid="class_t_i_t_processor_1afdb11f4f9e09902412baa97610116040" compoundref="_t_i_t_processor_8cpp" startline="170" endline="180">TITProcessor::prepare</referencedby>
+        <referencedby refid="class_t_i_t_processor_1afdb11f4f9e09902412baa97610116040" compoundref="_t_i_t_processor_8cpp" startline="171" endline="181">TITProcessor::prepare</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a60f20bc9a0a2c27cb32e2ccf6b599e51" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1003,6 +1004,7 @@
         <references refid="class_t_i_t_git_processor_1ae00cd90aff7e4e1537f6e679f26335db" compoundref="_t_i_t_git_processor_8h" startline="168">pendingFallbackCommandLines</references>
         <references refid="classjam_1_1Model_1ab9d206b5e6392086ee3f494e38313852">jam::Model::storeValue</references>
         <references refid="class_t_i_t_git_processor_1a7373d226b4950121d6b3739d865c1fcf" compoundref="_t_i_t_git_processor_8h" startline="162" endline="162">titTag</references>
+        <referencedby refid="class_t_i_t_processor_1a4b8fce3f0fcb7a69031ff9aa1ff69eba" compoundref="_t_i_t_processor_8cpp" startline="399" endline="430">TITProcessor::cancelActiveMode</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aae8ee5bb4d821f386482e568f3cd15b1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1022,7 +1024,7 @@
         <references refid="class_t_i_t_git_processor_1a371410ac64f9800b7836891967a42a54" compoundref="_t_i_t_git_processor_8h" startline="73">console</references>
         <references refid="class_t_i_t_git_processor_1aa6f727069e667258ca6276a35ab5586a" compoundref="_t_i_t_git_processor_8h" startline="167">pendingCommandLines</references>
         <references refid="class_t_i_t_git_processor_1ae00cd90aff7e4e1537f6e679f26335db" compoundref="_t_i_t_git_processor_8h" startline="168">pendingFallbackCommandLines</references>
-        <referencedby refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="300" endline="327">TITProcessor::registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="576" endline="603">TITProcessor::registerEvents</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a79317746432d115a86869516ceb1c6dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1041,10 +1043,10 @@
         <inbodydescription>
         </inbodydescription>
         <location file="TITGitProcessor.h" line="20" column="10" bodyfile="TITGitProcessor.cpp" bodystart="83" bodyend="86"/>
-        <references refid="namespacefiles_1a9b6212b9b8e38e828ec481e2e690767d" compoundref="_generated_8cpp" startline="140" endline="140">files::commitMessage</references>
+        <references refid="namespacefiles_1a9b6212b9b8e38e828ec481e2e690767d" compoundref="_generated_8cpp" startline="139" endline="139">files::commitMessage</references>
         <references refid="namespaceId_1a6669c6bd053caa80ea2d789eddc0de47">Id::directory</references>
         <references refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31">juce::File::getChildFile</references>
-        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="129" endline="129">files::gitDirectory</references>
+        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="128" endline="128">files::gitDirectory</references>
         <references refid="class_t_i_t_git_processor_1a928851f794e7551d309b01d0998c6ee3" compoundref="_t_i_t_git_processor_8h" startline="159" endline="159">lineEnding</references>
         <references refid="class_t_i_t_git_processor_1a098b3688a930ac2c7fc028880c1fa3fe" compoundref="_t_i_t_git_processor_8h" startline="164">model</references>
         <references refid="classjuce_1_1File_1a01aa22f7ebb9b06840c2118a5e99964a">juce::File::replaceWithText</references>
@@ -1119,12 +1121,12 @@
         <references refid="namespaceId_1ab01e43433ed19e1e1c453bfed04b1596">Id::commit</references>
         <references refid="namespaceId_1a6669c6bd053caa80ea2d789eddc0de47">Id::directory</references>
         <references refid="structtext_1_1_header_1afe29a9a4d70bd98cd44b309bf0b6ef9e" compoundref="_text_8h" startline="54" endline="54">text::Header::dirtyDescription</references>
-        <references refid="namespacefiles_1a2823635c388de631e40b467fb57ab96a" compoundref="_generated_8cpp" startline="141" endline="141">files::emptyFile</references>
+        <references refid="namespacefiles_1a2823635c388de631e40b467fb57ab96a" compoundref="_generated_8cpp" startline="140" endline="140">files::emptyFile</references>
         <references refid="namespaceId_1a5d963020f2ab66034cf12eef33500c62">Id::file</references>
         <references refid="classjuce_1_1StringArray_1a0df262b14e5430b6948ae514ba930050">juce::StringArray::fromLines</references>
         <references refid="classjam_1_1ChildProcess_1a65b273807f8478293c55710c46557054">jam::ChildProcess::getArguments</references>
         <references refid="class_t_i_t_git_processor_1abac8e669fa442aa78bedee2d78f5d496" compoundref="_t_i_t_git_processor_8cpp" startline="695" endline="701">getOutputText</references>
-        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="129" endline="129">files::gitDirectory</references>
+        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="128" endline="128">files::gitDirectory</references>
         <references refid="namespaceId_1a3f6204ca8d39b2591e10dc6cf112e0fc">Id::id</references>
         <references refid="classjuce_1_1StringArray_1a023d7cf3115d23d25beac528f26690b1">juce::StringArray::joinIntoString</references>
         <references refid="class_t_i_t_git_processor_1a098b3688a930ac2c7fc028880c1fa3fe" compoundref="_t_i_t_git_processor_8h" startline="164">model</references>
@@ -1141,6 +1143,7 @@
         <references refid="structtext_1_1_git_1a5cc33bfe5547ee35a174f47acdbefe3b" compoundref="_text_8h" startline="406" endline="406">text::Git::untrackedFiles</references>
         <references refid="structtext_1_1_git_1a1c37585f6898b041ae4f38ea5abd32a8" compoundref="_text_8h" startline="404" endline="404">text::Git::untrackedPatch</references>
         <references refid="namespaceId_1aa31dd51a36cc1b369f63f498441108e8">Id::value</references>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a52d677496fe133cd159714b381b33bd0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1179,6 +1182,7 @@
         <references refid="structChars_1a04b9b7227a5cdf082413821f7a1c66de">Chars::space</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a5ba32fbf13dc1dbf13a454dd08c8b8aa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1266,6 +1270,7 @@
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
         <references refid="structChars_1a332626f4b75d06a63871148b04c8023e">Chars::tab</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a105be427c9a7c56821909f00c9b60684" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1359,7 +1364,7 @@
         <references refid="class_t_i_t_git_processor_1affec04030165bb432c4b4712a2eab758" compoundref="_t_i_t_git_processor_8h" startline="170" endline="170">pendingRecords</references>
         <references refid="class_t_i_t_git_processor_1a1efb6f873f740f603cfce8ebc9efc7d6" compoundref="_t_i_t_git_processor_8h" startline="169">records</references>
         <references refid="classjuce_1_1StringArray_1a8ba831f9acb525169b714c83aad930b4">juce::StringArray::size</references>
-        <referencedby refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="300" endline="327">TITProcessor::registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="576" endline="603">TITProcessor::registerEvents</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a0aebca95e95ae64159866a4a2627b860" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1384,7 +1389,7 @@
         <location file="TITGitProcessor.h" line="30" column="10" bodyfile="TITGitProcessor.cpp" bodystart="923" bodyend="926"/>
         <references refid="namespaceId_1a6669c6bd053caa80ea2d789eddc0de47">Id::directory</references>
         <references refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31">juce::File::getChildFile</references>
-        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="129" endline="129">files::gitDirectory</references>
+        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="128" endline="128">files::gitDirectory</references>
         <references refid="class_t_i_t_git_processor_1a928851f794e7551d309b01d0998c6ee3" compoundref="_t_i_t_git_processor_8h" startline="159" endline="159">lineEnding</references>
         <references refid="class_t_i_t_git_processor_1a098b3688a930ac2c7fc028880c1fa3fe" compoundref="_t_i_t_git_processor_8h" startline="164">model</references>
         <references refid="classjuce_1_1File_1a01aa22f7ebb9b06840c2118a5e99964a">juce::File::replaceWithText</references>
@@ -1467,7 +1472,7 @@
         <references refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31">juce::File::getChildFile</references>
         <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
         <references refid="class_t_i_t_git_processor_1af137e2a50a152f6e6ebecabdcff77315" compoundref="_t_i_t_git_processor_8cpp" startline="795" endline="798">getLine</references>
-        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="129" endline="129">files::gitDirectory</references>
+        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="128" endline="128">files::gitDirectory</references>
         <references refid="namespaceId_1a3f6204ca8d39b2591e10dc6cf112e0fc">Id::id</references>
         <references refid="classjuce_1_1StringArray_1a023d7cf3115d23d25beac528f26690b1">juce::StringArray::joinIntoString</references>
         <references refid="class_t_i_t_git_processor_1a928851f794e7551d309b01d0998c6ee3" compoundref="_t_i_t_git_processor_8h" startline="159" endline="159">lineEnding</references>
@@ -1475,8 +1480,8 @@
         <references refid="structChars_1a4691bc69052e757e7325970098922899">Chars::newline</references>
         <references refid="structtext_1_1_rebase_1ab759879a388ccf84f63022a8f0454bb8" compoundref="_text_8h" startline="282" endline="282">text::Rebase::pick</references>
         <references refid="namespaceId_1a3b255dd5f8dc7fbe2a922982e4183205" compoundref="_generated_8cpp" startline="81" endline="81">Id::rebase</references>
-        <references refid="namespacefiles_1a7fddbd3fabcb30ef2311fcc40c5bb76f" compoundref="_generated_8cpp" startline="142" endline="142">files::rebaseDirectory</references>
-        <references refid="namespacefiles_1a3493d5eb403607b71ff52ccee1a2e798" compoundref="_generated_8cpp" startline="143" endline="143">files::rebaseTodo</references>
+        <references refid="namespacefiles_1a7fddbd3fabcb30ef2311fcc40c5bb76f" compoundref="_generated_8cpp" startline="141" endline="141">files::rebaseDirectory</references>
+        <references refid="namespacefiles_1a3493d5eb403607b71ff52ccee1a2e798" compoundref="_generated_8cpp" startline="142" endline="142">files::rebaseTodo</references>
         <references refid="structtext_1_1_rebase_1a9102aba828f218123703909d657e6c40" compoundref="_text_8h" startline="285" endline="285">text::Rebase::reword</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
         <references refid="namespaceId_1a287c150cdfda5a8e2deb30b6d987d638">Id::text</references>
@@ -1552,11 +1557,11 @@
         <references refid="structtext_1_1_git_1a30cb87455e687b7da9255856d51be3d4" compoundref="_text_8h" startline="427" endline="427">text::Git::add</references>
         <references refid="structtext_1_1_git_1ae231f065bcd7cf563e469f098156b3a3" compoundref="_text_8h" startline="459" endline="459">text::Git::commitInitial</references>
         <references refid="structtext_1_1_git_1a1c731782408037ad3d928369ba52135e" compoundref="_text_8h" startline="435" endline="435">text::Git::createBranch</references>
-        <references refid="namespacefiles_1aac1488fcfae5ef2655c36e205b120cac" compoundref="_generated_8cpp" startline="153" endline="153">files::defaultGitIgnore</references>
+        <references refid="namespacefiles_1aac1488fcfae5ef2655c36e205b120cac" compoundref="_generated_8cpp" startline="151" endline="151">files::defaultGitIgnore</references>
         <references refid="namespaceId_1a6669c6bd053caa80ea2d789eddc0de47">Id::directory</references>
         <references refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31">juce::File::getChildFile</references>
         <references refid="class_t_i_t_git_processor_1af137e2a50a152f6e6ebecabdcff77315" compoundref="_t_i_t_git_processor_8cpp" startline="795" endline="798">getLine</references>
-        <references refid="namespacefiles_1a1cc8fabcf205e3f0cdf9d0428b16babf" compoundref="_generated_8cpp" startline="152" endline="152">files::gitIgnore</references>
+        <references refid="namespacefiles_1a1cc8fabcf205e3f0cdf9d0428b16babf" compoundref="_generated_8cpp" startline="150" endline="150">files::gitIgnore</references>
         <references refid="structtext_1_1_git_1af756206ad125455b9c247a6e71badb95" compoundref="_text_8h" startline="458" endline="458">text::Git::init</references>
         <references refid="class_t_i_t_git_processor_1a928851f794e7551d309b01d0998c6ee3" compoundref="_t_i_t_git_processor_8h" startline="159" endline="159">lineEnding</references>
         <references refid="class_t_i_t_git_processor_1a098b3688a930ac2c7fc028880c1fa3fe" compoundref="_t_i_t_git_processor_8h" startline="164">model</references>
@@ -1580,12 +1585,12 @@
         <inbodydescription>
         </inbodydescription>
         <location file="TITGitProcessor.h" line="37" column="10" bodyfile="TITGitProcessor.cpp" bodystart="1038" bodyend="1049"/>
-        <references refid="namespacefiles_1ad47290d8f8d4ebaf15ea81e7bd16de39" compoundref="_generated_8cpp" startline="155" endline="155">files::appleDouble</references>
+        <references refid="namespacefiles_1ad47290d8f8d4ebaf15ea81e7bd16de39" compoundref="_generated_8cpp" startline="153" endline="153">files::appleDouble</references>
         <references refid="structtext_1_1_git_1a105690e0e8e7e7aad00b1c530eb34dd6" compoundref="_text_8h" startline="460" endline="460">text::Git::clone</references>
-        <references refid="namespaceId_1ac5c7908cf281126cba794d759bc8362f" compoundref="_generated_8cpp" startline="97" endline="97">Id::clonePath</references>
+        <references refid="namespaceId_1ac5c7908cf281126cba794d759bc8362f" compoundref="_generated_8cpp" startline="96" endline="96">Id::clonePath</references>
         <references refid="structtext_1_1_git_1a5d74a328f8874cb5da825fd4a0f5c6f2" compoundref="_text_8h" startline="461" endline="461">text::Git::currentFolder</references>
         <references refid="namespaceId_1a6669c6bd053caa80ea2d789eddc0de47">Id::directory</references>
-        <references refid="namespacefiles_1a5efc3afdfb355c46898e6086743e5d6c" compoundref="_generated_8cpp" startline="154" endline="154">files::dsStore</references>
+        <references refid="namespacefiles_1a5efc3afdfb355c46898e6086743e5d6c" compoundref="_generated_8cpp" startline="152" endline="152">files::dsStore</references>
         <references refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31">juce::File::getChildFile</references>
         <references refid="class_t_i_t_git_processor_1af137e2a50a152f6e6ebecabdcff77315" compoundref="_t_i_t_git_processor_8cpp" startline="795" endline="798">getLine</references>
         <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
@@ -1612,7 +1617,7 @@
         <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
         <references refid="classjuce_1_1String_1a60dc23fc1259cfc4e14bacf6dc40ad47">juce::String::getNumBytesAsUTF8</references>
         <references refid="class_t_i_t_git_processor_1afb2cbb72291ee31707ea2d438728285f" compoundref="_t_i_t_git_processor_8h" startline="163" endline="163">gitTag</references>
-        <references refid="namespaceId_1ae132e94db98cba51ab9ed629a68a796e" compoundref="_generated_8cpp" startline="99" endline="99">Id::isLfsBinaryAvailable</references>
+        <references refid="namespaceId_1ae132e94db98cba51ab9ed629a68a796e" compoundref="_generated_8cpp" startline="98" endline="98">Id::isLfsBinaryAvailable</references>
         <references refid="namespaceId_1a82c5e404231507c5fd341bb3133e45a0" compoundref="_generated_8cpp" startline="45" endline="45">Id::isLfsReady</references>
         <references refid="namespaceId_1a0c84211c41371a3f2528d41df91d8e2a" compoundref="_generated_8cpp" startline="44" endline="44">Id::isUsingLfs</references>
         <references refid="structtext_1_1_git_1a3572ffd4a0cad9137ebf8d0be4e8487a" compoundref="_text_8h" startline="457" endline="457">text::Git::lfsInstall</references>
@@ -1689,8 +1694,8 @@
         <inbodydescription>
         </inbodydescription>
         <location file="TITGitProcessor.h" line="42" column="23" bodyfile="TITGitProcessor.cpp" bodystart="437" bodyend="444"/>
-        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="129" endline="129">files::gitDirectory</references>
-        <referencedby refid="class_t_i_t_processor_1afdb11f4f9e09902412baa97610116040" compoundref="_t_i_t_processor_8cpp" startline="170" endline="180">TITProcessor::prepare</referencedby>
+        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="128" endline="128">files::gitDirectory</references>
+        <referencedby refid="class_t_i_t_processor_1afdb11f4f9e09902412baa97610116040" compoundref="_t_i_t_processor_8cpp" startline="171" endline="181">TITProcessor::prepare</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aa028611c7481186ee704e96912b9db0d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
@@ -1717,6 +1722,7 @@
         <references refid="structChars_1a04b9b7227a5cdf082413821f7a1c66de">Chars::space</references>
         <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
         <referencedby refid="class_t_i_t_git_processor_1ac37762e8d044e1e4e7de34876547007e" compoundref="_t_i_t_git_processor_8cpp" startline="764" endline="767">getForcePushLine</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1ac37762e8d044e1e4e7de34876547007e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
@@ -1739,6 +1745,7 @@
         <references refid="structtext_1_1_git_1a2d38fa2327bcb87f6e813fbaf69b13c8" compoundref="_text_8h" startline="391" endline="391">text::Git::force</references>
         <references refid="class_t_i_t_git_processor_1aa028611c7481186ee704e96912b9db0d" compoundref="_t_i_t_git_processor_8cpp" startline="758" endline="762">getPushLine</references>
         <references refid="structChars_1a04b9b7227a5cdf082413821f7a1c66de">Chars::space</references>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1ada0404ec9152b6f525b694fbc5f2807a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classjuce_1_1StringArray" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::StringArray</ref></type>
@@ -1764,6 +1771,7 @@
         <references refid="structtext_1_1_git_1a167dc5d40600d8173acdb58b9c616e19" compoundref="_text_8h" startline="392" endline="392">text::Git::fetchOrigin</references>
         <references refid="class_t_i_t_git_processor_1afcef55eae1ebc055f8f9ba248cd2e080" compoundref="_t_i_t_git_processor_8cpp" startline="1079" endline="1083">getResetLines</references>
         <references refid="structtext_1_1_git_1aadba2248ce7bf3bc92317c97485bf83f" compoundref="_text_8h" startline="394" endline="394">text::Git::resetHardOrigin</references>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aec0306e47d897dddad202a991b5b90e0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
@@ -1787,6 +1795,7 @@
         <references refid="structtext_1_1_git_1ac912a7819da6c4e8b29bc3a4628b3723" compoundref="_text_8h" startline="368" endline="368">text::Git::remoteBranchPrefix</references>
         <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
         <references refid="structtext_1_1_git_1a8411633d5adba57445953bf80654dada" compoundref="_text_8h" startline="410" endline="410">text::Git::upstreamName</references>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aea7d591e864b253c13dcb3e4361b7698" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classjuce_1_1StringArray" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::StringArray</ref></type>
@@ -1850,6 +1859,7 @@
         <referencedby refid="class_t_i_t_git_processor_1ad344f6059e7f28dd39f0294dcd012d8f" compoundref="_t_i_t_git_processor_8cpp" startline="800" endline="806">getStashLines</referencedby>
         <referencedby refid="class_t_i_t_git_processor_1a83f7104c68eedce06cda9958383d4dc1" compoundref="_t_i_t_git_processor_8cpp" startline="856" endline="866">getTimeTravelLines</referencedby>
         <referencedby refid="class_t_i_t_git_processor_1a4ab7e85b283a3234a30ad5a702b7219e" compoundref="_t_i_t_git_processor_8cpp" startline="1028" endline="1036">initRepository</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
         <referencedby refid="class_t_i_t_git_processor_1a9633712d7bcc8011ed1d1cab2b81df0b" compoundref="_t_i_t_git_processor_8cpp" startline="959" endline="984">setRebaseFiles</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1ad344f6059e7f28dd39f0294dcd012d8f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -1877,6 +1887,7 @@
         <referencedby refid="class_t_i_t_git_processor_1ae76326504252b76b6933b69c72477bb5" compoundref="_t_i_t_git_processor_8cpp" startline="847" endline="854">getDirtyAbortLines</referencedby>
         <referencedby refid="class_t_i_t_git_processor_1a26fee162d73c1c81484037ffc76450ec" compoundref="_t_i_t_git_processor_8cpp" startline="827" endline="833">getReturnLines</referencedby>
         <referencedby refid="class_t_i_t_git_processor_1aacccc40fb5fda8e46e0a847ba1319072" compoundref="_t_i_t_git_processor_8cpp" startline="835" endline="845">getReturnMergeLines</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1ae7b9461a114724e5eea9886f4b0779b5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classjuce_1_1StringArray" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::StringArray</ref></type>
@@ -1903,6 +1914,7 @@
         <references refid="structtext_1_1_git_1a6685200f4908755ec7598af615cbfccc" compoundref="_text_8h" startline="417" endline="417">text::Git::stashDrop</references>
         <references refid="structtext_1_1_git_1aa71fbad9c0a2d70280c3cc11c3eacfa5" compoundref="_text_8h" startline="414" endline="414">text::Git::stashLabel</references>
         <references refid="structtext_1_1_git_1a922832225382431a6134e5d3b1789c70" compoundref="_text_8h" startline="415" endline="415">text::Git::stashPush</references>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a131ac27de1b2f5ca7b1e51279a20eceb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classjuce_1_1StringArray" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::StringArray</ref></type>
@@ -1928,6 +1940,7 @@
         <references refid="structtext_1_1_git_1a5aa2f4b63c98f2833f4e8ce4ddb99bdb" compoundref="_text_8h" startline="395" endline="395">text::Git::clean</references>
         <references refid="class_t_i_t_git_processor_1afcef55eae1ebc055f8f9ba248cd2e080" compoundref="_t_i_t_git_processor_8cpp" startline="1079" endline="1083">getResetLines</references>
         <references refid="structtext_1_1_git_1ac8e58c8d769880bdf120390ced54561e" compoundref="_text_8h" startline="393" endline="393">text::Git::resetHardHead</references>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a26fee162d73c1c81484037ffc76450ec" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classjuce_1_1StringArray" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::StringArray</ref></type>
@@ -1954,6 +1967,7 @@
         <references refid="structtext_1_1_git_1a9646ce294224bfc40bdb73aedebcae53" compoundref="_text_8h" startline="420" endline="420">text::Git::checkout</references>
         <references refid="class_t_i_t_git_processor_1af137e2a50a152f6e6ebecabdcff77315" compoundref="_t_i_t_git_processor_8cpp" startline="795" endline="798">getLine</references>
         <references refid="class_t_i_t_git_processor_1ad344f6059e7f28dd39f0294dcd012d8f" compoundref="_t_i_t_git_processor_8cpp" startline="800" endline="806">getStashLines</references>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aacccc40fb5fda8e46e0a847ba1319072" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classjuce_1_1StringArray" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::StringArray</ref></type>
@@ -1988,6 +2002,7 @@
         <references refid="structtext_1_1_git_1aa71fbad9c0a2d70280c3cc11c3eacfa5" compoundref="_text_8h" startline="414" endline="414">text::Git::stashLabel</references>
         <references refid="structtext_1_1_git_1a922832225382431a6134e5d3b1789c70" compoundref="_text_8h" startline="415" endline="415">text::Git::stashPush</references>
         <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1ae76326504252b76b6933b69c72477bb5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classjuce_1_1StringArray" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::StringArray</ref></type>
@@ -2015,6 +2030,7 @@
         <references refid="namespaceId_1a5746bd7e048d6c7090e984e040d5a61c" compoundref="_generated_8cpp" startline="70" endline="70">Id::originalHead</references>
         <references refid="structtext_1_1_git_1aa43e8e80996a58e18e9122abdf25cdc5" compoundref="_text_8h" startline="384" endline="384">text::Git::resetHard</references>
         <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a83f7104c68eedce06cda9958383d4dc1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classjuce_1_1StringArray" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::StringArray</ref></type>
@@ -2038,14 +2054,14 @@
         </inbodydescription>
         <location file="TITGitProcessor.h" line="55" column="30" bodyfile="TITGitProcessor.cpp" bodystart="856" bodyend="866"/>
         <references refid="structtext_1_1_git_1a9646ce294224bfc40bdb73aedebcae53" compoundref="_text_8h" startline="420" endline="420">text::Git::checkout</references>
-        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" compoundref="_identifiers_8h" startline="163">map::WorkingTree::dirty</references>
+        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" compoundref="_identifiers_8h" startline="162">map::WorkingTree::dirty</references>
         <references refid="class_t_i_t_git_processor_1af137e2a50a152f6e6ebecabdcff77315" compoundref="_t_i_t_git_processor_8cpp" startline="795" endline="798">getLine</references>
         <references refid="classjuce_1_1StringArray_1a3f209c2e24ae0b7d2c786a60683725fa">juce::StringArray::insert</references>
         <references refid="namespaceId_1ab508301ca0ffc0a075b726cb7ddcaf67" compoundref="_generated_8cpp" startline="32" endline="32">Id::operation</references>
         <references refid="classjuce_1_1String_1a5830e1b76c86b45d8c1b4cc1066bcb42">juce::String::quoted</references>
         <references refid="structtext_1_1_git_1aa71fbad9c0a2d70280c3cc11c3eacfa5" compoundref="_text_8h" startline="414" endline="414">text::Git::stashLabel</references>
         <references refid="structtext_1_1_git_1a922832225382431a6134e5d3b1789c70" compoundref="_text_8h" startline="415" endline="415">text::Git::stashPush</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a23f7286223cfcdf16647acf3981e3847" compoundref="_identifiers_8h" startline="218">map::Operation::timeTraveling</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a23f7286223cfcdf16647acf3981e3847" compoundref="_identifiers_8h" startline="217">map::Operation::timeTraveling</references>
         <references refid="namespaceId_1acde70031fe3db5aea5f901cb658753a9" compoundref="_generated_8cpp" startline="33" endline="33">Id::workingTree</references>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a55b2b4287bf21de283d6e17a6905d6b9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -2172,6 +2188,7 @@
         <references refid="namespaceId_1ab35fe16e8110c1736221bc2ced8ecc42" compoundref="_generated_8cpp" startline="39" endline="39">Id::currentBranch</references>
         <references refid="namespaceId_1ad39cd95a23c2237192a765492232eaa0" compoundref="_generated_8cpp" startline="72" endline="72">Id::headHash</references>
         <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a57008b59188ad9ad385343e61f6cbb77" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classjuce_1_1StringArray" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::StringArray</ref></type>
@@ -2191,7 +2208,7 @@
         </inbodydescription>
         <location file="TITGitProcessor.h" line="61" column="30" bodyfile="TITGitProcessor.cpp" bodystart="909" bodyend="914"/>
         <references refid="namespaceId_1ab35fe16e8110c1736221bc2ced8ecc42" compoundref="_generated_8cpp" startline="39" endline="39">Id::currentBranch</references>
-        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" compoundref="_identifiers_8h" startline="163">map::WorkingTree::dirty</references>
+        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" compoundref="_identifiers_8h" startline="162">map::WorkingTree::dirty</references>
         <references refid="structtext_1_1_git_1aa71fbad9c0a2d70280c3cc11c3eacfa5" compoundref="_text_8h" startline="414" endline="414">text::Git::stashLabel</references>
         <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
         <references refid="namespaceId_1acde70031fe3db5aea5f901cb658753a9" compoundref="_generated_8cpp" startline="33" endline="33">Id::workingTree</references>
@@ -2220,7 +2237,7 @@
         <references refid="namespaceId_1ab35fe16e8110c1736221bc2ced8ecc42" compoundref="_generated_8cpp" startline="39" endline="39">Id::currentBranch</references>
         <references refid="namespaceId_1ad39cd95a23c2237192a765492232eaa0" compoundref="_generated_8cpp" startline="72" endline="72">Id::headHash</references>
         <references refid="namespaceId_1ab508301ca0ffc0a075b726cb7ddcaf67" compoundref="_generated_8cpp" startline="32" endline="32">Id::operation</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a78027322167af43c706456817c9e71df" compoundref="_identifiers_8h" startline="221">map::Operation::pinned</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a78027322167af43c706456817c9e71df" compoundref="_identifiers_8h" startline="220">map::Operation::pinned</references>
         <references refid="namespaceId_1a37e57820aaba27120992add7d151c344" compoundref="_generated_8cpp" startline="71" endline="71">Id::pinOriginalHead</references>
         <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
       </memberdef>
@@ -2287,6 +2304,7 @@
         <referencedby refid="class_t_i_t_git_processor_1a991cc5473500ae4ba4165b7d7e69dd98" compoundref="_t_i_t_git_processor_8cpp" startline="1085" endline="1091">getMergeAbortLines</referencedby>
         <referencedby refid="class_t_i_t_git_processor_1ada0404ec9152b6f525b694fbc5f2807a" compoundref="_t_i_t_git_processor_8cpp" startline="769" endline="776">getReplaceLocalLines</referencedby>
         <referencedby refid="class_t_i_t_git_processor_1aea7d591e864b253c13dcb3e4361b7698" compoundref="_t_i_t_git_processor_8cpp" startline="784" endline="793">getRewindLines</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a991cc5473500ae4ba4165b7d7e69dd98" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classjuce_1_1StringArray" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::StringArray</ref></type>
@@ -2310,6 +2328,7 @@
         <references refid="structtext_1_1_git_1a2a4671349e745c98dc84b9dc2d68e636" compoundref="_text_8h" startline="383" endline="383">text::Git::mergeAbort</references>
         <references refid="structtext_1_1_git_1aa43e8e80996a58e18e9122abdf25cdc5" compoundref="_text_8h" startline="384" endline="384">text::Git::resetHard</references>
         <referencedby refid="class_t_i_t_git_processor_1a71688043d161e4e7b09113cee13e10e9" compoundref="_t_i_t_git_processor_8cpp" startline="886" endline="891">getConflictAbortLines</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">TITProcessor::registerCommands</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a2f26fd97f49a43027e2ce4c1d4833ecf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
@@ -2375,8 +2394,8 @@
         <location file="TITGitProcessor.h" line="68" column="23" bodyfile="TITGitProcessor.cpp" bodystart="1093" bodyend="1096"/>
         <references refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31">juce::File::getChildFile</references>
         <references refid="classjuce_1_1File_1a3e0950b0d0dbe71a8bc4a7ed3c7ab067">juce::File::getSpecialLocation</references>
-        <references refid="namespacefiles_1a42cb738000f0e99c96bc1f6e47620ad4" compoundref="_generated_8cpp" startline="138" endline="138">files::sshDirectory</references>
-        <references refid="namespacefiles_1a549c60b8e81e47d967ee8f1506c0adf4" compoundref="_generated_8cpp" startline="150" endline="150">files::sshKey</references>
+        <references refid="namespacefiles_1a42cb738000f0e99c96bc1f6e47620ad4" compoundref="_generated_8cpp" startline="137" endline="137">files::sshDirectory</references>
+        <references refid="namespacefiles_1a549c60b8e81e47d967ee8f1506c0adf4" compoundref="_generated_8cpp" startline="148" endline="148">files::sshKey</references>
         <references refid="classjuce_1_1File_1a6efe0648697f59af5952171d5e7b0317afc7a0751112d5d2a2b7a5d139e65b967">juce::File::userHomeDirectory</references>
         <referencedby refid="class_t_i_t_git_processor_1a436e6f8558cb5f515a3c805f4bad9175" compoundref="_t_i_t_git_processor_8cpp" startline="1103" endline="1111">addSshConfig</referencedby>
         <referencedby refid="class_t_i_t_git_processor_1a76e8873fd79e1be1e04afc9718304b4f" compoundref="_t_i_t_git_processor_8cpp" startline="1113" endline="1124">addSshKey</referencedby>
@@ -2421,7 +2440,7 @@
         <references refid="structtext_1_1_setup_1a636e245a4db593544ef84533218f5339" compoundref="_text_8h" startline="310" endline="310">text::Setup::identityFile</references>
         <references refid="class_t_i_t_git_processor_1a928851f794e7551d309b01d0998c6ee3" compoundref="_t_i_t_git_processor_8h" startline="159" endline="159">lineEnding</references>
         <references refid="structChars_1a4691bc69052e757e7325970098922899">Chars::newline</references>
-        <references refid="namespacefiles_1a7f0c55857075eef53f57c2d8a1c7d802" compoundref="_generated_8cpp" startline="151" endline="151">files::sshConfig</references>
+        <references refid="namespacefiles_1a7f0c55857075eef53f57c2d8a1c7d802" compoundref="_generated_8cpp" startline="149" endline="149">files::sshConfig</references>
         <references refid="structtext_1_1_setup_1a552c0f38419bd1a89b54ab47724ccce0" compoundref="_text_8h" startline="308" endline="308">text::Setup::sshConfigBlock</references>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a3a3df32a0154aa9ce3343b826f5c1d07" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -2442,6 +2461,7 @@
         </inbodydescription>
         <location file="TITGitProcessor.h" line="71" column="25" bodyfile="TITGitProcessor.cpp" bodystart="1126" bodyend="1131"/>
         <references refid="classjuce_1_1String_1abdadcd93345db39575b8b40b7e96e987">juce::String::substring</references>
+        <referencedby refid="_t_i_t_view_8cpp_1a7a56b1ff30adb61b9c251056d1552065" compoundref="_t_i_t_view_8cpp" startline="25" endline="149">getConfirmations</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -2464,14 +2484,14 @@
         <references refid="namespaceId_1a6669c6bd053caa80ea2d789eddc0de47">Id::directory</references>
         <references refid="class_t_i_t_git_processor_1a2745b84b3dd8e57024ba9157748b38a5" compoundref="_t_i_t_git_processor_8cpp" startline="103" endline="115">getHistoryText</references>
         <references refid="classjam_1_1Model_1a7ec2529e24ab07f42c0bd51be30a8529">jam::Model::getParameter</references>
-        <references refid="class_t_i_t_model_1aebabe61bde90824548d3b14c724a711c" compoundref="_t_i_t_model_8cpp" startline="111" endline="114">TITModel::getPreference</references>
+        <references refid="class_t_i_t_model_1aebabe61bde90824548d3b14c724a711c" compoundref="_t_i_t_model_8cpp" startline="100" endline="103">TITModel::getPreference</references>
         <references refid="structjam_1_1Parameter_1acfdf7277d3f4499990e9624b2753f11a">jam::Parameter&lt; typename T &gt;::getValue</references>
         <references refid="class_t_i_t_git_processor_1afb2cbb72291ee31707ea2d438728285f" compoundref="_t_i_t_git_processor_8h" startline="163" endline="163">gitTag</references>
         <references refid="namespaceId_1a047f8ff05f7cc44743e36d5564934d84" compoundref="_generated_8cpp" startline="56" endline="56">Id::history</references>
-        <references refid="namespaceId_1ab3c8e78ca17ec27510527ae792fe3af9" compoundref="_generated_8cpp" startline="92" endline="92">Id::historyCount</references>
+        <references refid="namespaceId_1ab3c8e78ca17ec27510527ae792fe3af9" compoundref="_generated_8cpp" startline="91" endline="91">Id::historyCount</references>
         <references refid="namespaceId_1ac6fda7792010af4138612cc397487eef" compoundref="_generated_8cpp" startline="59" endline="59">Id::isCacheReady</references>
         <references refid="class_t_i_t_git_processor_1a098b3688a930ac2c7fc028880c1fa3fe" compoundref="_t_i_t_git_processor_8h" startline="164">model</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a461932d4d9be5693ea0fbc0848ab4352" compoundref="_identifiers_8h" startline="213">map::Operation::notRepo</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a461932d4d9be5693ea0fbc0848ab4352" compoundref="_identifiers_8h" startline="212">map::Operation::notRepo</references>
         <references refid="namespaceId_1a1c39a371918a4ca340e506d5ab295250" compoundref="_generated_8cpp" startline="62" endline="62">Id::numCommits</references>
         <references refid="namespaceId_1ab508301ca0ffc0a075b726cb7ddcaf67" compoundref="_generated_8cpp" startline="32" endline="32">Id::operation</references>
         <references refid="class_t_i_t_git_processor_1aa42afd7c7bb6447af920207bcf15b6a1" compoundref="_t_i_t_git_processor_8h" startline="165" endline="165">pool</references>
@@ -2589,11 +2609,11 @@
         <references refid="class_t_i_t_model_1ab6c6ea92cafa5431679ce704d238d95d" compoundref="_t_i_t_model_8cpp" startline="48" endline="69">TITModel::getDefaultGitValues</references>
         <references refid="class_t_i_t_git_processor_1ad13a51368a24106bd97e728571d9e01b" compoundref="_t_i_t_git_processor_8cpp" startline="469" endline="480">getGitEnvironment</references>
         <references refid="class_t_i_t_model_1a8dc49e6ebeb0a3f8185d0bdbe1490b8b" compoundref="_t_i_t_model_8cpp" startline="71" endline="88">TITModel::getGitTexts</references>
-        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="129" endline="129">files::gitDirectory</references>
+        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="128" endline="128">files::gitDirectory</references>
         <references refid="namespaceId_1a8ece91879556dc6477a1c92b75640c51" compoundref="_generated_8cpp" startline="31" endline="31">Id::gitEnvironment</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a461932d4d9be5693ea0fbc0848ab4352" compoundref="_identifiers_8h" startline="213">map::Operation::notRepo</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a461932d4d9be5693ea0fbc0848ab4352" compoundref="_identifiers_8h" startline="212">map::Operation::notRepo</references>
         <references refid="namespaceId_1ab508301ca0ffc0a075b726cb7ddcaf67" compoundref="_generated_8cpp" startline="32" endline="32">Id::operation</references>
-        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a0d1f3d4895fc9ede0cc690c1777b3571" compoundref="_identifiers_8h" startline="141">map::GitEnvironment::ready</references>
+        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a0d1f3d4895fc9ede0cc690c1777b3571" compoundref="_identifiers_8h" startline="140">map::GitEnvironment::ready</references>
         <references refid="class_t_i_t_git_processor_1a1dc1060c0555880d982a92377e91e5d9" compoundref="_t_i_t_git_processor_8cpp" startline="494" endline="520">setRepositoryGit</references>
         <references refid="class_t_i_t_git_processor_1a219efbb2ae91e7dbee4a53cc08243280" compoundref="_t_i_t_git_processor_8cpp" startline="427" endline="430">storeValue</references>
         <referencedby refid="class_t_i_t_git_processor_1a2dd9d02ab8fa32c56c12890ac9db1568" compoundref="_t_i_t_git_processor_8cpp" startline="88" endline="101">addJob</referencedby>
@@ -2618,21 +2638,21 @@
         <location file="TITGitProcessor.h" line="83" column="10" bodyfile="TITGitProcessor.cpp" bodystart="494" bodyend="520"/>
         <references refid="structtext_1_1_git_1aa5b0b992306cbc712ecb6a3f9d077d8a" compoundref="_text_8h" startline="359" endline="359">text::Git::branch</references>
         <references refid="structtext_1_1_git_1ae657f1b5cf8d8602e1a1fb60947cc8a5" compoundref="_text_8h" startline="371" endline="371">text::Git::changedRecordTypes</references>
-        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18aaaa78ec24cf71e758b484710c974622c" compoundref="_identifiers_8h" startline="162">map::WorkingTree::clean</references>
-        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" compoundref="_identifiers_8h" startline="163">map::WorkingTree::dirty</references>
+        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18aaaa78ec24cf71e758b484710c974622c" compoundref="_identifiers_8h" startline="161">map::WorkingTree::clean</references>
+        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" compoundref="_identifiers_8h" startline="162">map::WorkingTree::dirty</references>
         <references refid="classjuce_1_1StringArray_1a0df262b14e5430b6948ae514ba930050">juce::StringArray::fromLines</references>
         <references refid="classjam_1_1ChildProcess_1a65b273807f8478293c55710c46557054">jam::ChildProcess::getArguments</references>
         <references refid="class_t_i_t_git_processor_1a72dd9473b38471cb91be4cda7e69ad1f" compoundref="_t_i_t_git_processor_8cpp" startline="703" endline="709">getArguments</references>
         <references refid="class_t_i_t_git_processor_1ad30c7af0f7aeeccb844adc1a58493ff8" compoundref="_t_i_t_git_processor_8cpp" startline="623" endline="634">getCommitCounts</references>
         <references refid="class_t_i_t_git_processor_1a892952f656c0fa84d2f8152b1361a45a" compoundref="_t_i_t_git_processor_8cpp" startline="568" endline="582">getOperation</references>
         <references refid="class_t_i_t_git_processor_1a74a68e72d70e1d38abf348dd68f87387" compoundref="_t_i_t_git_processor_8cpp" startline="687" endline="693">getOutput</references>
-        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="129" endline="129">files::gitDirectory</references>
+        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="128" endline="128">files::gitDirectory</references>
         <references refid="structtext_1_1_git_1a1403dee6798c0833dd40be912672ba5d" compoundref="_text_8h" startline="419" endline="419">text::Git::grepOption</references>
-        <references refid="structmap_1_1_remote_1a3c1048d06f6328ab0fdc7794f5dfa6c7a623397ab61acc39728985b3c808d36df" compoundref="_identifiers_8h" startline="240">map::Remote::hasRemote</references>
+        <references refid="structmap_1_1_remote_1a3c1048d06f6328ab0fdc7794f5dfa6c7a623397ab61acc39728985b3c808d36df" compoundref="_identifiers_8h" startline="239">map::Remote::hasRemote</references>
         <references refid="structtext_1_1_git_1aa37bfe022e1b47cdaaab5e78def21607" compoundref="_text_8h" startline="356" endline="356">text::Git::head</references>
         <references refid="namespaceId_1a59721c7d72de8d5b0926a75a547c0d13" compoundref="_generated_8cpp" startline="34" endline="34">Id::modifiedCount</references>
-        <references refid="structmap_1_1_remote_1a3c1048d06f6328ab0fdc7794f5dfa6c7ae38b0938a82e90ab05da7ec5a94d269d" compoundref="_identifiers_8h" startline="239">map::Remote::noRemote</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4ab1484bd8c4565c26232ab23cf05128ea" compoundref="_identifiers_8h" startline="214">map::Operation::normal</references>
+        <references refid="structmap_1_1_remote_1a3c1048d06f6328ab0fdc7794f5dfa6c7ae38b0938a82e90ab05da7ec5a94d269d" compoundref="_identifiers_8h" startline="238">map::Remote::noRemote</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4ab1484bd8c4565c26232ab23cf05128ea" compoundref="_identifiers_8h" startline="213">map::Operation::normal</references>
         <references refid="namespaceId_1ab508301ca0ffc0a075b726cb7ddcaf67" compoundref="_generated_8cpp" startline="32" endline="32">Id::operation</references>
         <references refid="class_t_i_t_git_processor_1a1efb6f873f740f603cfce8ebc9efc7d6" compoundref="_t_i_t_git_processor_8h" startline="169">records</references>
         <references refid="namespaceId_1a3e26df02a5aae7ff15fa7d742dd6bf59" compoundref="_generated_8cpp" startline="38" endline="38">Id::remote</references>
@@ -2679,17 +2699,17 @@
         <references refid="classjam_1_1ChildProcess_1a65b273807f8478293c55710c46557054">jam::ChildProcess::getArguments</references>
         <references refid="class_t_i_t_git_processor_1aeb3c61f6bdb290df7936bf97ddc05cc4" compoundref="_t_i_t_git_processor_8cpp" startline="602" endline="610">getCurrentBranch</references>
         <references refid="class_t_i_t_git_processor_1a74a68e72d70e1d38abf348dd68f87387" compoundref="_t_i_t_git_processor_8cpp" startline="687" endline="693">getOutput</references>
-        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="129" endline="129">files::gitDirectory</references>
+        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="128" endline="128">files::gitDirectory</references>
         <references refid="namespaceId_1a392d30ed41102f5bf3bd0dbcb01f6206" compoundref="_generated_8cpp" startline="41" endline="41">Id::hasUpstream</references>
         <references refid="class_t_i_t_git_processor_1a5145689fd6ff6211b04c27f2f999e093" compoundref="_t_i_t_git_processor_8cpp" startline="650" endline="653">hasUpstream</references>
         <references refid="namespaceId_1af3f99fac5ec6de92698452ec2c42719e" compoundref="_generated_8cpp" startline="42" endline="42">Id::isDetached</references>
         <references refid="namespaceId_1a0c35260d5b090505b82f24e0e1e8a398" compoundref="_generated_8cpp" startline="43" endline="43">Id::isTitTimeTravel</references>
-        <references refid="namespaceId_1a1e6931a7b42e38581d2b4f35b27dd025" compoundref="_generated_8cpp" startline="98" endline="98">Id::remoteHead</references>
+        <references refid="namespaceId_1a1e6931a7b42e38581d2b4f35b27dd025" compoundref="_generated_8cpp" startline="97" endline="97">Id::remoteHead</references>
         <references refid="structtext_1_1_git_1a0900d3c7eccec926df750f16af5c7391" compoundref="_text_8h" startline="449" endline="449">text::Git::remoteHead</references>
         <references refid="namespaceId_1aed4dff1a44bdab9664c6b9638c5375e9" compoundref="_generated_8cpp" startline="53" endline="53">Id::remoteUrl</references>
         <references refid="structtext_1_1_git_1aaed178af059ec91b6737c3be8e11a734" compoundref="_text_8h" startline="396" endline="396">text::Git::remoteUrl</references>
         <references refid="class_t_i_t_git_processor_1a219efbb2ae91e7dbee4a53cc08243280" compoundref="_t_i_t_git_processor_8cpp" startline="427" endline="430">storeValue</references>
-        <references refid="namespacefiles_1a7bd7ec52b3cd43f939ecfcbab8d98c74" compoundref="_generated_8cpp" startline="132" endline="132">files::timeTravelMarker</references>
+        <references refid="namespacefiles_1a7bd7ec52b3cd43f939ecfcbab8d98c74" compoundref="_generated_8cpp" startline="131" endline="131">files::timeTravelMarker</references>
         <referencedby refid="class_t_i_t_git_processor_1a1dc1060c0555880d982a92377e91e5d9" compoundref="_t_i_t_git_processor_8cpp" startline="494" endline="520">setRepositoryGit</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a1933aa256c14e803289e035cb69f0bdf" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
@@ -2742,8 +2762,8 @@
         <location file="TITGitProcessor.h" line="86" column="10" bodyfile="TITGitProcessor.cpp" bodystart="541" bodyend="548"/>
         <references refid="classjam_1_1ChildProcess_1a65b273807f8478293c55710c46557054">jam::ChildProcess::getArguments</references>
         <references refid="class_t_i_t_git_processor_1a74a68e72d70e1d38abf348dd68f87387" compoundref="_t_i_t_git_processor_8cpp" startline="687" endline="693">getOutput</references>
-        <references refid="namespacefiles_1a1acae141e1e8c393520f4b0eb8ff8833" compoundref="_generated_8cpp" startline="137" endline="137">files::gitAttributes</references>
-        <references refid="namespaceId_1ae132e94db98cba51ab9ed629a68a796e" compoundref="_generated_8cpp" startline="99" endline="99">Id::isLfsBinaryAvailable</references>
+        <references refid="namespacefiles_1a1acae141e1e8c393520f4b0eb8ff8833" compoundref="_generated_8cpp" startline="136" endline="136">files::gitAttributes</references>
+        <references refid="namespaceId_1ae132e94db98cba51ab9ed629a68a796e" compoundref="_generated_8cpp" startline="98" endline="98">Id::isLfsBinaryAvailable</references>
         <references refid="namespaceId_1a82c5e404231507c5fd341bb3133e45a0" compoundref="_generated_8cpp" startline="45" endline="45">Id::isLfsReady</references>
         <references refid="class_t_i_t_git_processor_1adcdade33335592a7e19f0f53319afe22" compoundref="_t_i_t_git_processor_8cpp" startline="655" endline="659">isLfsReady</references>
         <references refid="namespaceId_1a0c84211c41371a3f2528d41df91d8e2a" compoundref="_generated_8cpp" startline="44" endline="44">Id::isUsingLfs</references>
@@ -2774,27 +2794,27 @@
         </inbodydescription>
         <location file="TITGitProcessor.h" line="87" column="10" bodyfile="TITGitProcessor.cpp" bodystart="550" bodyend="566"/>
         <references refid="class_t_i_t_git_processor_1a2ac3055a3e03afc992b16fab63c58877" compoundref="_t_i_t_git_processor_8h" startline="129" endline="129">branchLine</references>
-        <references refid="namespacefiles_1ac981d92592a444b9051f0b0ebefb7e40" compoundref="_generated_8cpp" startline="131" endline="131">files::dirtyOperationMarker</references>
+        <references refid="namespacefiles_1ac981d92592a444b9051f0b0ebefb7e40" compoundref="_generated_8cpp" startline="130" endline="130">files::dirtyOperationMarker</references>
         <references refid="classjuce_1_1StringArray_1a0df262b14e5430b6948ae514ba930050">juce::StringArray::fromLines</references>
         <references refid="classjam_1_1ChildProcess_1a65b273807f8478293c55710c46557054">jam::ChildProcess::getArguments</references>
         <references refid="class_t_i_t_git_processor_1a74a68e72d70e1d38abf348dd68f87387" compoundref="_t_i_t_git_processor_8cpp" startline="687" endline="693">getOutput</references>
-        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="129" endline="129">files::gitDirectory</references>
+        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="128" endline="128">files::gitDirectory</references>
         <references refid="namespaceId_1a1d6b486cce0dc3e0a19915cb06fe1f53" compoundref="_generated_8cpp" startline="82" endline="82">Id::hasOriginalStash</references>
         <references refid="namespaceId_1ab9e9d1d74a537c54babc582f3e575684" compoundref="_generated_8cpp" startline="73" endline="73">Id::isMerging</references>
         <references refid="namespaceId_1a6420df24e8ee049163eb359613f6939e" compoundref="_generated_8cpp" startline="74" endline="74">Id::isRebasing</references>
-        <references refid="namespacefiles_1a67e61ba53cc607e0055aab7c00c08ec5" compoundref="_generated_8cpp" startline="134" endline="134">files::mergeHead</references>
+        <references refid="namespacefiles_1a67e61ba53cc607e0055aab7c00c08ec5" compoundref="_generated_8cpp" startline="133" endline="133">files::mergeHead</references>
         <references refid="namespaceId_1a40adeaa859dfa572606f8a5f5d4db9c1" compoundref="_generated_8cpp" startline="75" endline="75">Id::mergeName</references>
         <references refid="structtext_1_1_git_1a1e3f74a4311b4cbf31fa763535dc4683" compoundref="_text_8h" startline="423" endline="423">text::Git::mergeName</references>
         <references refid="namespaceId_1a14873654c952f8321c8ca700402add3d" compoundref="_generated_8cpp" startline="69" endline="69">Id::originalBranch</references>
         <references refid="namespaceId_1a5746bd7e048d6c7090e984e040d5a61c" compoundref="_generated_8cpp" startline="70" endline="70">Id::originalHead</references>
         <references refid="class_t_i_t_git_processor_1a02c956fc06a9b8e25d7c0b9eeff49893" compoundref="_t_i_t_git_processor_8h" startline="130" endline="130">originalHeadLine</references>
-        <references refid="namespacefiles_1a938fc6994a863b960081bee57f987a7b" compoundref="_generated_8cpp" startline="133" endline="133">files::pinMarker</references>
+        <references refid="namespacefiles_1a938fc6994a863b960081bee57f987a7b" compoundref="_generated_8cpp" startline="132" endline="132">files::pinMarker</references>
         <references refid="namespaceId_1a37e57820aaba27120992add7d151c344" compoundref="_generated_8cpp" startline="71" endline="71">Id::pinOriginalHead</references>
-        <references refid="namespacefiles_1a5a7df44881954725d43c12f761750d12" compoundref="_generated_8cpp" startline="136" endline="136">files::rebaseApply</references>
-        <references refid="namespacefiles_1a82eafe1c81ad25e045e0300e304f7ee9" compoundref="_generated_8cpp" startline="135" endline="135">files::rebaseMerge</references>
+        <references refid="namespacefiles_1a5a7df44881954725d43c12f761750d12" compoundref="_generated_8cpp" startline="135" endline="135">files::rebaseApply</references>
+        <references refid="namespacefiles_1a82eafe1c81ad25e045e0300e304f7ee9" compoundref="_generated_8cpp" startline="134" endline="134">files::rebaseMerge</references>
         <references refid="class_t_i_t_git_processor_1aae6ffe079e82c3aca1069328ffcd819c" compoundref="_t_i_t_git_processor_8h" startline="131" endline="131">stashLine</references>
         <references refid="class_t_i_t_git_processor_1a219efbb2ae91e7dbee4a53cc08243280" compoundref="_t_i_t_git_processor_8cpp" startline="427" endline="430">storeValue</references>
-        <references refid="namespacefiles_1a7bd7ec52b3cd43f939ecfcbab8d98c74" compoundref="_generated_8cpp" startline="132" endline="132">files::timeTravelMarker</references>
+        <references refid="namespacefiles_1a7bd7ec52b3cd43f939ecfcbab8d98c74" compoundref="_generated_8cpp" startline="131" endline="131">files::timeTravelMarker</references>
         <references refid="namespaceId_1a9127b9f4a1cee61530eca674fcf45ab7" compoundref="_generated_8cpp" startline="68" endline="68">Id::titStash</references>
         <references refid="classjuce_1_1String_1a1680f336545ec14d3b8a63c938eecfb3">juce::String::trim</references>
         <referencedby refid="class_t_i_t_git_processor_1a1dc1060c0555880d982a92377e91e5d9" compoundref="_t_i_t_git_processor_8cpp" startline="494" endline="520">setRepositoryGit</referencedby>
@@ -2824,13 +2844,13 @@
         <inbodydescription>
         </inbodydescription>
         <location file="TITGitProcessor.h" line="88" column="10" bodyfile="TITGitProcessor.cpp" bodystart="612" bodyend="621"/>
-        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aa5bd0727d9f339824e422373e7d28a5be" compoundref="_identifiers_8h" startline="186">map::Timeline::ahead</references>
-        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aad688c5e8d62deac2d6d8b7905b641930" compoundref="_identifiers_8h" startline="187">map::Timeline::behind</references>
+        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aa5bd0727d9f339824e422373e7d28a5be" compoundref="_identifiers_8h" startline="185">map::Timeline::ahead</references>
+        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aad688c5e8d62deac2d6d8b7905b641930" compoundref="_identifiers_8h" startline="186">map::Timeline::behind</references>
         <references refid="namespaceId_1a55a2c4baff3d624fdd55b2b2f11e669e" compoundref="_generated_8cpp" startline="36" endline="36">Id::commitsAhead</references>
         <references refid="namespaceId_1aa38734e4c8bf21a3ddda886a0ee74959" compoundref="_generated_8cpp" startline="37" endline="37">Id::commitsBehind</references>
-        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aa8697952f0ad7ec6a87296dc8aacf13ce" compoundref="_identifiers_8h" startline="188">map::Timeline::diverged</references>
-        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aab5c03cee72ac7ce6680d7d5085516938" compoundref="_identifiers_8h" startline="185">map::Timeline::inSync</references>
-        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aaa732dc3816b6a96d8c040329bdb5de55" compoundref="_identifiers_8h" startline="184">map::Timeline::none</references>
+        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aa8697952f0ad7ec6a87296dc8aacf13ce" compoundref="_identifiers_8h" startline="187">map::Timeline::diverged</references>
+        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aab5c03cee72ac7ce6680d7d5085516938" compoundref="_identifiers_8h" startline="184">map::Timeline::inSync</references>
+        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aaa732dc3816b6a96d8c040329bdb5de55" compoundref="_identifiers_8h" startline="183">map::Timeline::none</references>
         <references refid="class_t_i_t_git_processor_1a219efbb2ae91e7dbee4a53cc08243280" compoundref="_t_i_t_git_processor_8cpp" startline="427" endline="430">storeValue</references>
         <references refid="namespaceId_1abc39e42a52aa0dd33b87d4f95911ee3c" compoundref="_generated_8cpp" startline="35" endline="35">Id::timeline</references>
         <referencedby refid="class_t_i_t_git_processor_1a1dc1060c0555880d982a92377e91e5d9" compoundref="_t_i_t_git_processor_8cpp" startline="494" endline="520">setRepositoryGit</referencedby>
@@ -3212,10 +3232,10 @@
         <references refid="class_t_i_t_git_processor_1a74a68e72d70e1d38abf348dd68f87387" compoundref="_t_i_t_git_processor_8cpp" startline="687" endline="693">getOutput</references>
         <references refid="structtext_1_1_git_1a937a32c6049e2d340877febac0462af7" compoundref="_text_8h" startline="352" endline="352">text::Git::gitVersion</references>
         <references refid="class_t_i_t_git_processor_1aca8adc4a39f193fd52d669beaaa5fc7f" compoundref="_t_i_t_git_processor_8cpp" startline="482" endline="492">hasSshKey</references>
-        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a980f54d4d328016293062c2e510c97d8" compoundref="_identifiers_8h" startline="143">map::GitEnvironment::missingGit</references>
-        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a257f9e9f997c1f7d492fb5f47f5efcc1" compoundref="_identifiers_8h" startline="144">map::GitEnvironment::missingSsh</references>
-        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a37a9fc7871b320c4a17b722beb8c61fe" compoundref="_identifiers_8h" startline="142">map::GitEnvironment::needsSetup</references>
-        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a0d1f3d4895fc9ede0cc690c1777b3571" compoundref="_identifiers_8h" startline="141">map::GitEnvironment::ready</references>
+        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a980f54d4d328016293062c2e510c97d8" compoundref="_identifiers_8h" startline="142">map::GitEnvironment::missingGit</references>
+        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a257f9e9f997c1f7d492fb5f47f5efcc1" compoundref="_identifiers_8h" startline="143">map::GitEnvironment::missingSsh</references>
+        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a37a9fc7871b320c4a17b722beb8c61fe" compoundref="_identifiers_8h" startline="141">map::GitEnvironment::needsSetup</references>
+        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a0d1f3d4895fc9ede0cc690c1777b3571" compoundref="_identifiers_8h" startline="140">map::GitEnvironment::ready</references>
         <references refid="structtext_1_1_git_1a6e28738ebcb3f473ce2b2cd39cdc1d2a" compoundref="_text_8h" startline="353" endline="353">text::Git::sshVersion</references>
         <references refid="structtext_1_1_git_1a303614fecc9bd16b5de1a3ce61007b08" compoundref="_text_8h" startline="378" endline="378">text::Git::testSetupValue</references>
         <references refid="structtext_1_1_git_1abbb17b6ff90376a5f010b9d421168a22" compoundref="_text_8h" startline="377" endline="377">text::Git::testSetupVariable</references>
@@ -3251,20 +3271,20 @@
         </inbodydescription>
         <location file="TITGitProcessor.h" line="99" column="16" bodyfile="TITGitProcessor.cpp" bodystart="568" bodyend="582"/>
         <references refid="classjuce_1_1StringArray_1afbf713024fad732c816526c8c4515aea">juce::StringArray::begin</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a5de5311b60a15a18449a7b553d1f1f1c" compoundref="_identifiers_8h" startline="216">map::Operation::conflicted</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a1804fb2a1f4b09d60dfbdb507071ca04" compoundref="_identifiers_8h" startline="219">map::Operation::dirtyOperation</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a5de5311b60a15a18449a7b553d1f1f1c" compoundref="_identifiers_8h" startline="215">map::Operation::conflicted</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a1804fb2a1f4b09d60dfbdb507071ca04" compoundref="_identifiers_8h" startline="218">map::Operation::dirtyOperation</references>
         <references refid="classjuce_1_1StringArray_1aa307078c3a328185ed2582a3f58b0b93">juce::StringArray::end</references>
         <references refid="class_t_i_t_git_processor_1abe4dc438fce7f02caa96aa633d404377" compoundref="_t_i_t_git_processor_8h" startline="120" endline="126">getFirstMatch</references>
-        <references refid="namespacefiles_1a67e61ba53cc607e0055aab7c00c08ec5" compoundref="_generated_8cpp" startline="134" endline="134">files::mergeHead</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a9a3ec9c37fcacd2ca8a02d5258d1974d" compoundref="_identifiers_8h" startline="215">map::Operation::merging</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4ab1484bd8c4565c26232ab23cf05128ea" compoundref="_identifiers_8h" startline="214">map::Operation::normal</references>
-        <references refid="namespacefiles_1a938fc6994a863b960081bee57f987a7b" compoundref="_generated_8cpp" startline="133" endline="133">files::pinMarker</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a78027322167af43c706456817c9e71df" compoundref="_identifiers_8h" startline="221">map::Operation::pinned</references>
-        <references refid="namespacefiles_1a5a7df44881954725d43c12f761750d12" compoundref="_generated_8cpp" startline="136" endline="136">files::rebaseApply</references>
-        <references refid="namespacefiles_1a82eafe1c81ad25e045e0300e304f7ee9" compoundref="_generated_8cpp" startline="135" endline="135">files::rebaseMerge</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4afeccfff44547945bdbb5506590686a9f" compoundref="_identifiers_8h" startline="217">map::Operation::rebasing</references>
+        <references refid="namespacefiles_1a67e61ba53cc607e0055aab7c00c08ec5" compoundref="_generated_8cpp" startline="133" endline="133">files::mergeHead</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a9a3ec9c37fcacd2ca8a02d5258d1974d" compoundref="_identifiers_8h" startline="214">map::Operation::merging</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4ab1484bd8c4565c26232ab23cf05128ea" compoundref="_identifiers_8h" startline="213">map::Operation::normal</references>
+        <references refid="namespacefiles_1a938fc6994a863b960081bee57f987a7b" compoundref="_generated_8cpp" startline="132" endline="132">files::pinMarker</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a78027322167af43c706456817c9e71df" compoundref="_identifiers_8h" startline="220">map::Operation::pinned</references>
+        <references refid="namespacefiles_1a5a7df44881954725d43c12f761750d12" compoundref="_generated_8cpp" startline="135" endline="135">files::rebaseApply</references>
+        <references refid="namespacefiles_1a82eafe1c81ad25e045e0300e304f7ee9" compoundref="_generated_8cpp" startline="134" endline="134">files::rebaseMerge</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4afeccfff44547945bdbb5506590686a9f" compoundref="_identifiers_8h" startline="216">map::Operation::rebasing</references>
         <references refid="class_t_i_t_git_processor_1a1efb6f873f740f603cfce8ebc9efc7d6" compoundref="_t_i_t_git_processor_8h" startline="169">records</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a23f7286223cfcdf16647acf3981e3847" compoundref="_identifiers_8h" startline="218">map::Operation::timeTraveling</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a23f7286223cfcdf16647acf3981e3847" compoundref="_identifiers_8h" startline="217">map::Operation::timeTraveling</references>
         <references refid="structtext_1_1_git_1a97b7db4fab2aff6b0bc336663ffa55de" compoundref="_text_8h" startline="372" endline="372">text::Git::unmergedRecordTypes</references>
         <referencedby refid="class_t_i_t_git_processor_1a1dc1060c0555880d982a92377e91e5d9" compoundref="_t_i_t_git_processor_8cpp" startline="494" endline="520">setRepositoryGit</referencedby>
       </memberdef>
@@ -3292,7 +3312,7 @@
         <references refid="class_t_i_t_git_processor_1a2ac3055a3e03afc992b16fab63c58877" compoundref="_t_i_t_git_processor_8h" startline="129" endline="129">branchLine</references>
         <references refid="structtext_1_1_git_1ad6c2d96863fd446a0f6449c820207366" compoundref="_text_8h" startline="374" endline="374">text::Git::detachedBranch</references>
         <references refid="classjuce_1_1StringArray_1a0df262b14e5430b6948ae514ba930050">juce::StringArray::fromLines</references>
-        <references refid="namespacefiles_1a7bd7ec52b3cd43f939ecfcbab8d98c74" compoundref="_generated_8cpp" startline="132" endline="132">files::timeTravelMarker</references>
+        <references refid="namespacefiles_1a7bd7ec52b3cd43f939ecfcbab8d98c74" compoundref="_generated_8cpp" startline="131" endline="131">files::timeTravelMarker</references>
         <references refid="classjuce_1_1String_1a1680f336545ec14d3b8a63c938eecfb3">juce::String::trim</references>
         <references refid="classjuce_1_1StringArray_1a959e1f3e622191ee65f8d3aafd478c0d">juce::StringArray::trim</references>
         <referencedby refid="class_t_i_t_git_processor_1ab24149c0c4b34de2ea74a15fade08942" compoundref="_t_i_t_git_processor_8cpp" startline="522" endline="532">setBranchRows</referencedby>
@@ -3327,11 +3347,11 @@
         </inbodydescription>
         <location file="TITGitProcessor.h" line="101" column="17" bodyfile="TITGitProcessor.cpp" bodystart="584" bodyend="600"/>
         <references refid="class_t_i_t_git_processor_1a2ac3055a3e03afc992b16fab63c58877" compoundref="_t_i_t_git_processor_8h" startline="129" endline="129">branchLine</references>
-        <references refid="namespacefiles_1ac981d92592a444b9051f0b0ebefb7e40" compoundref="_generated_8cpp" startline="131" endline="131">files::dirtyOperationMarker</references>
+        <references refid="namespacefiles_1ac981d92592a444b9051f0b0ebefb7e40" compoundref="_generated_8cpp" startline="130" endline="130">files::dirtyOperationMarker</references>
         <references refid="classjuce_1_1StringArray_1a0df262b14e5430b6948ae514ba930050">juce::StringArray::fromLines</references>
-        <references refid="namespacefiles_1a938fc6994a863b960081bee57f987a7b" compoundref="_generated_8cpp" startline="133" endline="133">files::pinMarker</references>
+        <references refid="namespacefiles_1a938fc6994a863b960081bee57f987a7b" compoundref="_generated_8cpp" startline="132" endline="132">files::pinMarker</references>
         <references refid="class_t_i_t_git_processor_1a3ac30ae27cadcf36f0826b372b34de12" compoundref="_t_i_t_git_processor_8h" startline="132" endline="132">pinnedHashLine</references>
-        <references refid="namespacefiles_1a7bd7ec52b3cd43f939ecfcbab8d98c74" compoundref="_generated_8cpp" startline="132" endline="132">files::timeTravelMarker</references>
+        <references refid="namespacefiles_1a7bd7ec52b3cd43f939ecfcbab8d98c74" compoundref="_generated_8cpp" startline="131" endline="131">files::timeTravelMarker</references>
         <references refid="classjuce_1_1String_1a1680f336545ec14d3b8a63c938eecfb3">juce::String::trim</references>
         <referencedby refid="class_t_i_t_git_processor_1a1dc1060c0555880d982a92377e91e5d9" compoundref="_t_i_t_git_processor_8cpp" startline="494" endline="520">setRepositoryGit</referencedby>
       </memberdef>
@@ -3411,7 +3431,7 @@
         <references refid="classjuce_1_1File_1a7f2a6dd2500753c44eaa5febc68fe435afcc07481192152404da0e5e807a697bd">juce::File::findFiles</references>
         <references refid="classjuce_1_1StringArray_1a9f1df0af6ebd58043c8995e9cb3e3ac5">juce::StringArray::fromTokens</references>
         <references refid="classjuce_1_1File_1a3e0950b0d0dbe71a8bc4a7ed3c7ab067">juce::File::getSpecialLocation</references>
-        <references refid="namespacefiles_1a42cb738000f0e99c96bc1f6e47620ad4" compoundref="_generated_8cpp" startline="138" endline="138">files::sshDirectory</references>
+        <references refid="namespacefiles_1a42cb738000f0e99c96bc1f6e47620ad4" compoundref="_generated_8cpp" startline="137" endline="137">files::sshDirectory</references>
         <references refid="structtext_1_1_git_1ad4c247f693e1d95909afbdbc1c7be8e6" compoundref="_text_8h" startline="375" endline="375">text::Git::sshKeyTypes</references>
         <references refid="classjuce_1_1File_1a6efe0648697f59af5952171d5e7b0317afc7a0751112d5d2a2b7a5d139e65b967">juce::File::userHomeDirectory</references>
         <referencedby refid="class_t_i_t_git_processor_1ad13a51368a24106bd97e728571d9e01b" compoundref="_t_i_t_git_processor_8cpp" startline="469" endline="480">getGitEnvironment</referencedby>

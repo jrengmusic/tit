@@ -869,7 +869,7 @@
         <references refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="217" endline="235">setPendingInput</references>
         <references refid="class_t_i_t_run_processor_1ac7d869cce03f8c2c3aa3c76cfc5c3841" compoundref="_t_i_t_run_processor_8h" startline="59" endline="59">state</references>
         <references refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" compoundref="_t_i_t_run_processor_8h" startline="72">swap</references>
-        <references refid="namespaceId_1ac2f6f6cb6e2a73d24d6fb627e7c81aaf" compoundref="_generated_8cpp" startline="102" endline="102">Id::textEditor</references>
+        <references refid="namespaceId_1ac2f6f6cb6e2a73d24d6fb627e7c81aaf" compoundref="_generated_8cpp" startline="101" endline="101">Id::textEditor</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
         <references refid="classjam_1_1AsyncUpdater_1a7a5a720be4cc17d34eb511d2c5da71e5">jam::AsyncUpdater::triggerAsyncUpdate</references>
         <references refid="class_t_i_t_run_processor_1aa138e9b4ce0c6e14302f5af16dcbb970" compoundref="_t_i_t_run_processor_8h" startline="33">userInterfaceGetters</references>

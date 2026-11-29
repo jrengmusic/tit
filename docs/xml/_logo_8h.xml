@@ -97,38 +97,73 @@
       </node>
     </invincdepgraph>
     <sectiondef kind="func">
-      <memberdef kind="function" id="_logo_8h_1a0b0ac4e99084daabf2827262f9719425" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="_logo_8h_1ac2c2d3662780ec54977a5162d6445d82" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classjuce_1_1Image" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Image</ref></type>
         <definition>juce::Image getLogo</definition>
-        <argsstring>()</argsstring>
+        <argsstring>(int width=0, int height=0)</argsstring>
         <name>getLogo</name>
+        <param>
+          <type>int</type>
+          <declname>width</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>height</declname>
+          <defval>0</defval>
+        </param>
         <briefdescription>
+<para>Rasterizes the embedded TIT SVG logo into a software ARGB image. </para>
         </briefdescription>
         <detaileddescription>
+<para>Uses the SVG drawable&apos;s intrinsic bounds when <computeroutput>width</computeroutput> or <computeroutput>height</computeroutput> is non-positive, allowing callers to request either native vector size or quantized high-DPI raster buckets.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>width</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target raster width in pixels, or 0 for intrinsic SVG width. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>height</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target raster height in pixels, or 0 for intrinsic SVG height. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Software ARGB image containing the centred logo. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Logo.h" line="5" column="13" bodyfile="Logo.cpp" bodystart="3" bodyend="13" declfile="Logo.h" declline="5" declcolumn="13"/>
+        <location file="Logo.h" line="21" column="13" bodyfile="Logo.cpp" bodystart="3" bodyend="15" declfile="Logo.h" declline="21" declcolumn="13"/>
         <references refid="classjuce_1_1Image_1aec43cf51c6c8c7372c3a65f191f8d6fba9bedfcaec95aa3e25e5123e8c5b9b12d">juce::Image::ARGB</references>
         <references refid="classjuce_1_1RectanglePlacement_1ac398a0d4134e345f82b913e485c2989ba96561be3051169c3a5688b0ea3421a45">juce::RectanglePlacement::centred</references>
         <references refid="structjam_1_1Svg_1a6a983fbb2d658cd9250615bee4ef831a">jam::Svg::getDrawable</references>
-        <references refid="_logo_8cpp_1a0b0ac4e99084daabf2827262f9719425" compoundref="_logo_8cpp" startline="3" endline="13">getLogo</references>
-        <references refid="namespacefiles_1a76763968fcf29b7ba8cde9cfb6fc0686" compoundref="_generated_8cpp" startline="156" endline="156">files::titcLogo</references>
-        <referencedby refid="class_banner_view_1a9fd2c377786b14e75a928f852fda55ed" compoundref="_banner_view_8cpp" startline="3" endline="8">BannerView::BannerView</referencedby>
-        <referencedby refid="_logo_8cpp_1a0b0ac4e99084daabf2827262f9719425" compoundref="_logo_8cpp" startline="3" endline="13">getLogo</referencedby>
+        <references refid="_logo_8cpp_1aa4f64d5682262d98f401c260e40268ad" compoundref="_logo_8cpp" startline="3" endline="15">getLogo</references>
+        <references refid="namespacefiles_1a76763968fcf29b7ba8cde9cfb6fc0686" compoundref="_generated_8cpp" startline="154" endline="154">files::titcLogo</references>
+        <referencedby refid="_logo_8cpp_1aa4f64d5682262d98f401c260e40268ad" compoundref="_logo_8cpp" startline="3" endline="15">getLogo</referencedby>
+        <referencedby refid="class_banner_view_1a5dbcb6a75fca665c51737225c33401e3" compoundref="_banner_view_8cpp" startline="37" endline="51">BannerView::resized</referencedby>
         <referencedby refid="_main_8cpp_1a25aaece57190448f6fa002b2a0ee1320" compoundref="_main_8cpp" startline="41" endline="64">writeHelp</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>Software SVG rasterizer for the embedded TIT logo asset. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
     <programlisting>
-<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;JuceHeader.h&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_generated_8h" kindref="compound">generated/Generated.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="4"><highlight class="normal"></highlight></codeline>
-<codeline lineno="5"><highlight class="normal"><ref refid="classjuce_1_1Image" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Image</ref><sp/><ref refid="_logo_8cpp_1a0b0ac4e99084daabf2827262f9719425" kindref="member">getLogo</ref>();</highlight></codeline>
+<codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;JuceHeader.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_generated_8h" kindref="compound">generated/Generated.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><ref refid="classjuce_1_1Image" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Image</ref><sp/><ref refid="_logo_8cpp_1aa4f64d5682262d98f401c260e40268ad" kindref="member">getLogo</ref><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>width<sp/>=<sp/>0,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>height<sp/>=<sp/>0);</highlight></codeline>
     </programlisting>
     <location file="Logo.h"/>
   </compounddef>

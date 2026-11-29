@@ -1,8 +1,21 @@
+/**
+ * @file MenuView.h
+ * @brief Interactive terminal menu list view backed by `TITModel`.
+ */
+
 #pragma once
 #include <JuceHeader.h>
 #include "generated/Generated.h"
 #include "TITModel.h"
 
+/**
+ * @class MenuView
+ * @brief Displays and navigates the active `Id::menu` tree via `juce::ListBox`.
+ *
+ * Paints each row through `LookAndFeel::drawPopupMenuItem()`, skips separator
+ * rows during keyboard navigation (`j`/`k`/arrows), and invokes the selected
+ * command through `jam::CommandManager` on Return or Space.
+ */
 class MenuView
     : public juce::Component
     , public jam::Model::Component<MenuView>
@@ -10,22 +23,64 @@ class MenuView
     , private juce::ValueTree::Listener
 {
 public:
+    /** @brief Constructs the menu view and binds it to `TITModel::state`. */
     MenuView();
+
+    /** @brief Detaches the `ValueTree` listener from `TITModel::state`. */
     ~MenuView() override;
 
+    /** @brief Centres the internal `juce::ListBox` to `Id::menuWidth` and the current row count. */
     void resized() override;
+
+    /**
+     * @brief Dispatches menu navigation and activation keys through the key LUT.
+     * @param key  The key press to handle.
+     * @return True when the key matched a registered menu action.
+     */
     bool keyPressed (const juce::KeyPress& key) override;
 
 private:
+    /** @brief Returns the number of rows in the active `Id::menu` subtree. */
     int getNumRows() override;
+
+    /**
+     * @brief Paints a single menu row or separator via `LookAndFeel::drawPopupMenuItem()`.
+     * @param rowNumber      Zero-based row index.
+     * @param g              Target graphics context.
+     * @param width          Row width in terminal cells.
+     * @param height         Row height in terminal cells.
+     * @param rowIsSelected  True when the row is currently highlighted.
+     */
     void paintListBoxItem (int rowNumber, juce::Graphics& g, int width, int height, bool rowIsSelected) override;
+
+    /**
+     * @brief Invokes the `Id::command` of the selected enabled menu item.
+     * @param lastRowSelected  Zero-based index of the activated row.
+     */
+    void returnKeyPressed (int lastRowSelected) override;
+
+    /** @brief Refreshes selection when `Id::selectedIndex` changes on `Id::menu`. */
     void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+
+    /** @brief Refreshes the list when `Id::menu` or one of its rows is added. */
     void valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree& child) override;
+
+    /** @brief Refreshes the list when a row is removed from `Id::menu`. */
     void valueTreeChildRemoved (juce::ValueTree& parent, juce::ValueTree& child, int index) override;
 
-    void moveSelection (int delta);
-    void syncList();
+    /** @brief Populates the O(1) key dispatch LUT (`down`/`j`, `up`/`k`, `return`/`space`). */
+    void registerKeys();
 
+    /**
+     * @brief Advances `Id::selectedIndex` by @p delta, wrapping and skipping separators.
+     * @param delta  Step direction (`+1` for next row, `-1` for previous row).
+     */
+    void selectNextRow (int delta);
+
+    /** @brief Synchronizes `juce::ListBox` row count, bounds, selection, and paint state with `Id::menu`. */
+    void updateContent();
+
+    jam::Function::Map<int, jam::Function::pointerCapacity, void ()> keys;
     juce::ListBox list { {}, this };
 
     //==============================================================================

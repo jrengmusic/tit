@@ -80,7 +80,7 @@
         </inbodydescription>
         <location file="TITStyle.h" line="11" column="10" bodyfile="TITStyle.cpp" bodystart="93" bodyend="113"/>
         <references refid="classjuce_1_1Label_1a3514f3dd83f249e6e7f786c910b89657a6f527cb4173167f0464b311a2dbcac5c">juce::Label::backgroundColourId</references>
-        <references refid="namespaceId_1aa96de46dae264dd113ab610f346b83ed" compoundref="_generated_8cpp" startline="115" endline="115">Id::footer</references>
+        <references refid="namespaceId_1aa96de46dae264dd113ab610f346b83ed" compoundref="_generated_8cpp" startline="114" endline="114">Id::footer</references>
         <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa9e8f2153757052c11cf9076010b97dcb">map::ColourId::footerViewBackgroundColourId</references>
         <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
         <references refid="_t_i_t_style_8cpp_1a4681268bf864257af870e0dc88a6b45c" compoundref="_t_i_t_style_8cpp" startline="27" endline="86">getHeaderColourId</references>

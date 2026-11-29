@@ -18,6 +18,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="345" column="39" bodyfile="generated/Text.h" bodystart="345" bodyend="345"/>
+        <referencedby refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" compoundref="_t_i_t_processor_8cpp" startline="698" endline="824">TITProcessor::setMenu</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_preferences_1a1690fe04d76d21cc02800c5eefef4a8a" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -33,6 +34,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="346" column="39" bodyfile="generated/Text.h" bodystart="346" bodyend="346"/>
+        <referencedby refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" compoundref="_t_i_t_processor_8cpp" startline="698" endline="824">TITProcessor::setMenu</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_preferences_1a6fa34ea5b200598bceac2702a72f2132" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -48,6 +50,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="347" column="39" bodyfile="generated/Text.h" bodystart="347" bodyend="347"/>
+        <referencedby refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" compoundref="_t_i_t_processor_8cpp" startline="698" endline="824">TITProcessor::setMenu</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

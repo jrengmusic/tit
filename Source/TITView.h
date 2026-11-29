@@ -1,3 +1,8 @@
+/**
+ * @file TITView.h
+ * @brief Root terminal view and `juce::ApplicationCommandTarget` for TIT.
+ */
+
 #pragma once
 #include <JuceHeader.h>
 #include "generated/Generated.h"
@@ -8,25 +13,103 @@
 #include "Separator.h"
 #include "Spinner.h"
 
-class TITView : public jam::TerminalView
+/**
+ * @class TITView
+ * @brief Stateless root terminal view that hosts declarative `ViewPanel` layouts and routes commands.
+ *
+ * Registers TIT components into `jam::Registry`, watches `~/.config/tit/` for live
+ * config/theme reloads, enforces the minimum terminal size gate, and opens scoped
+ * `jam::MessageBox` dialogs reactively when `Id::mode` enters `map::EditorMode::confirmation`.
+ */
+class TITView
+    : public jam::TerminalView
+    , public juce::ApplicationCommandTarget
 {
 public:
+    /**
+     * @brief Constructs the root view and binds it to @p processorToUse.
+     * @param processorToUse  The owning `TITProcessor` instance.
+     */
     explicit TITView (TITProcessor& processorToUse);
+
+    /** @brief Default destructor. */
     ~TITView() override = default;
 
+    /**
+     * @brief Paints the terminal background and the minimum-size warning when too small.
+     * @param g  Target graphics context.
+     */
     void paint (juce::Graphics& g) override;
+
+    /** @brief Lays out the chrome `panel` and central `editor` panels within the terminal bounds. */
     void resized() override;
+
+    /**
+     * @brief Forwards keyboard focus to the default focusable child component.
+     * @param cause  Reason for the focus change.
+     */
+    void focusGained (FocusChangeType cause) override;
+
+    /**
+     * @brief Records the activity timestamp and delegates key handling to `jam::TerminalView`.
+     * @param key  The key press event.
+     * @return True when the key press was consumed.
+     */
     bool keyPressed (const juce::KeyPress& key) override;
+
+    /**
+     * @brief Reloads `~/.config/tit/` files on `.md` edits and refreshes theme and key bindings.
+     * @param file   The modified file.
+     * @param event  The file watcher event type.
+     */
     void fileChanged (const juce::File& file, jam::File::Watcher::Event event) override;
 
+    /** @brief Returns the next command target in the component hierarchy. */
+    juce::ApplicationCommandTarget* getNextCommandTarget() override;
+
+    /**
+     * @brief Registers all `map::CommandId` entries with `juce::ApplicationCommandManager`.
+     * @param commands  Array receiving the command IDs.
+     */
+    void getAllCommands (juce::Array<juce::CommandID>& commands) override;
+
+    /**
+     * @brief Populates name and active state for @p commandID from `TITProcessor::isCommandActive()`.
+     * @param commandID  The command to describe.
+     * @param result     Command info structure to populate.
+     */
+    void getCommandInfo (juce::CommandID commandID, juce::ApplicationCommandInfo& result) override;
+
+    /**
+     * @brief Delegates command execution to `TITProcessor::perform()`.
+     * @param info  Command invocation details.
+     * @return True when handled.
+     */
+    bool perform (const InvocationInfo& info) override;
+
 private:
+    /** @brief Returns true when the terminal meets `Id::minColumns` by `Id::minRows`. */
     bool isSpaceAvailable() const;
+
+    /** @brief Registers `ValueTree` property listeners for `Id::operation` and `Id::mode`. */
     void registerEvents();
-    void setRepoRows (bool isRepo);
+
+    /**
+     * @brief Shows or hides repository-specific header rows.
+     * @param shouldBeVisible  True when the current directory is a git repository.
+     */
+    void setHeaderRowsVisible (bool shouldBeVisible);
+
+    /** @brief Opens a scoped `jam::MessageBox` from the `Id::confirmation` subtree. */
+    void showMessageBox();
+
+    /** @brief Dispatches `ValueTree` property changes through the `events` LUT. */
     void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
 
+    jam::SharedInstance<map::CommandId> commandIds { std::in_place };
     std::unique_ptr<jam::ViewPanel> panel;
     std::unique_ptr<jam::ViewPanel> editor;
+    juce::ScopedMessageBox messageBox;
     jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
 
     //==============================================================================

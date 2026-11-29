@@ -1,5 +1,10 @@
 #include "TITModel.h"
 
+TITModel* TITModel::getInstance() noexcept
+{
+    return jam::SharedInstance<TITModel>::getInstance();
+}
+
 TITModel::TITModel()
     : jam::Model (jam::Format::toType (Id::tit))
 {
@@ -97,17 +102,6 @@ juce::File TITModel::getConfigFile (const juce::String& fileName)
     return juce::File::getSpecialLocation (juce::File::userHomeDirectory).getChildFile (files::configDirectory).getChildFile (fileName);
 }
 
-juce::StringArray TITModel::getThemeNames()
-{
-    juce::StringArray names;
-
-    for (const auto& folder : getConfigFile (files::themesDirectory).findChildFiles (juce::File::findDirectories, false))
-        names.add (folder.getFileName());
-
-    names.sort (true);
-    return names;
-}
-
 juce::var TITModel::getPreference (const juce::Identifier& key) const
 {
     return state.getChildWithName (jam::Format::toType (Id::preferences)).getProperty (jam::Format::toType (key));
@@ -138,14 +132,14 @@ juce::ValueTree TITModel::getConfigTable (const jam::ConfigDocument& document, c
     auto table { tables.getChildWithName (jam::Format::toType (tableId)) };
 
     tables.removeChild (table, nullptr);
+    tables.removeChild (table, nullptr);
     return table;
 }
+
 static constexpr const char* menuModesText { "menuNotRepo menuNormal menuMerging menuConflicted menuRebasing menuTimeTraveling menuDirtyOperation menuPinned" };
 static constexpr const char* allMenuModesText { "menuNotRepo menuNormal menuMerging menuConflicted menuRebasing menuTimeTraveling menuDirtyOperation menuPinned startup menuConfig menuPreferences menuInitializeLocation menuCloneLocation setupWizard" };
 static constexpr const char* cancelModesText { "console input terminal history search conflictResolve branchPicker branchName rebaseList rebaseReword menuConfig menuPreferences menuInitializeLocation menuCloneLocation setupWizard email initialBranchName repositoryName repositoryUrl remoteUrl" };
-static constexpr std::pair<const char*, const char*> commandModes[] {
-    { "quit", allMenuModesText },
-    { "config", menuModesText },
+static constexpr std::array<std::pair<const char*, const char*>, 82> commandModes {{
     { "init", "menuNotRepo" },
     { "clone", "menuNotRepo" },
     { "init here", "menuInitializeLocation" },
@@ -176,7 +170,6 @@ static constexpr std::pair<const char*, const char*> commandModes[] {
     { "view changes", "menuNormal" },
     { "incoming outgoing", "menuNormal" },
     { "history", "menuNormal menuTimeTraveling menuPinned" },
-    { "file history", "menuNormal menuPinned menuTimeTraveling" },
     { "time travel return", "menuTimeTraveling" },
     { "dirty continue", "menuDirtyOperation" },
     { "dirty abort", "menuDirtyOperation" },
@@ -227,7 +220,7 @@ static constexpr std::pair<const char*, const char*> commandModes[] {
     { "paste before", "normal visual" },
     { "undo", "normal" },
     { "redo", "normal" },
-};
+}};
 
 juce::ValueTree TITModel::getKeysTree (const jam::ConfigDocument& document)
 {
@@ -247,7 +240,7 @@ juce::ValueTree TITModel::getKeysTree (const jam::ConfigDocument& document)
     return keys;
 }
 
-static void mergeStyleTree (juce::ValueTree& target, const juce::ValueTree& source)
+static void setStyleTree (juce::ValueTree& target, const juce::ValueTree& source)
 {
     for (int index { 0 }; index < source.getNumProperties(); ++index)
     {
@@ -258,7 +251,7 @@ static void mergeStyleTree (juce::ValueTree& target, const juce::ValueTree& sour
     for (const auto& child : source)
     {
         if (auto existing { target.getChildWithName (child.getType()) }; existing.isValid())
-            mergeStyleTree (existing, child);
+            setStyleTree (existing, child);
         else
             target.appendChild (child.createCopy(), nullptr);
     }
@@ -267,7 +260,7 @@ static void mergeStyleTree (juce::ValueTree& target, const juce::ValueTree& sour
 juce::ValueTree TITModel::getStyleTree (const jam::ConfigDocument& document)
 {
     auto merged { getDefaultStyleTree() };
-    mergeStyleTree (merged, jam::CssDocument::parse (jam::CssWriter {}.getText (document))->getValueTree (jam::Format::toType (Id::config), jam::CssDocument::getSheetType (files::styleSheet)));
+    setStyleTree (merged, jam::CssDocument::parse (jam::CssWriter {}.getText (document))->getValueTree (jam::Format::toType (Id::config), jam::CssDocument::getSheetType (files::styleSheet)));
     return merged;
 }
 
@@ -303,7 +296,7 @@ void TITModel::loadFromPath()
     userTree.removeChild (keys, nullptr);
     setValuesFrom (userTree);
 
-    const auto themeFile { getConfigFile (files::themesDirectory).getChildFile (getPreference (Id::theme).toString()).getChildFile (files::theme) };
+    const auto themeFile { getConfigFile (files::theme) };
     auto [theme, themeError] { getOrCreateConfigTree (themeFile, themeDocument, getOrCreateDefaultThemeText, getStyleTree, getDefaultStyleTree()) };
     juce::StringArray errors { userError, themeError };
 
@@ -328,7 +321,10 @@ void TITModel::setPreference (const juce::Identifier& key, const juce::String& t
     if (document != nullptr)
     {
         if (const auto* row { document->getConfigRow (Id::preferences, key) }; row != nullptr)
+        {
             file.replaceWithText (jam::MarkdownWriter { jam::MarkdownWriter::defaultLineWrap, {}, { { row->getChildByID (Id::value), text } } }.getText (*document));
+            loadFromPath();
+        }
     }
 }
 

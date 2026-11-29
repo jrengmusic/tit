@@ -1,18 +1,42 @@
+/**
+ * @file TITRunProcessor.h
+ * @brief Lock-free PTY execution chain streaming git command output into a `jam::TerminalSwap`.
+ */
+
 #pragma once
 #include <JuceHeader.h>
 #include "generated/Generated.h"
 #include "TITModel.h"
 
+/**
+ * @class TITRunProcessor
+ * @brief Runs one git command line in a `jam::TerminalTTY` and decodes its output into a swap buffer.
+ */
 class TITRunProcessor : private jam::AsyncUpdater,
                         private juce::AudioIODeviceCallback
 {
 public:
+    /**
+     * @brief Constructs a run chain bound to @p modelToUse under subtree @p typeToUse.
+     * @param modelToUse  Owning `TITModel`.
+     * @param typeToUse   Subtree identifier (`Id::console`, `Id::patch`, `Id::base`, `Id::ours`, or `Id::theirs`).
+     */
     TITRunProcessor (TITModel& modelToUse, const juce::Identifier& typeToUse);
+
+    /** @brief Stops the virtual device and releases PTY and swap resources. */
     ~TITRunProcessor() override;
 
+    /** @brief Opens and starts the virtual device driving the TTY decoder. */
     void prepare();
+
+    /** @brief Stops and closes the virtual device. */
     void releaseResources();
 
+    /**
+     * @brief Stops the virtual device, executes @p callback, and resumes if previously running.
+     * @tparam Callback  Nullary callable executed while the device is stopped.
+     * @param callback   Operation to perform safely off the device thread.
+     */
     template <typename Callback>
     void restart (Callback&& callback)
     {
@@ -25,14 +49,29 @@ public:
             start();
     }
 
+    /** @brief Re-prepares the terminal buffer and swap for the current `winsize`. */
     void restart();
+
+    /** @brief Resets the terminal buffer and swap history for the current `winsize`. */
     void clearHistory();
+
+    /**
+     * @brief Launches @p commandLine in the PTY, ensuring the terminal buffer is prepared first.
+     * @param commandLine  Full git command line to execute.
+     */
     void run (const juce::String& commandLine);
+
+    /**
+     * @brief Closes the active PTY session and returns its exit status.
+     * @return Process exit code from `jam::TerminalTTY::close()`.
+     */
     int close();
 
+    /** @brief Getter registry exposing the swap, live slots FIFO, and model state to `ConsoleView`. */
     jam::Registry::Getters userInterfaceGetters;
-    jam::Registry::Events chainEvents;
 
+    /** @brief Event bus receiving keyboard bytes to forward into the PTY stdin FIFO. */
+    jam::Registry::Events chainEvents;
 private:
     bool writePendingData();
     void start();

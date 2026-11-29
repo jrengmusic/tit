@@ -4,7 +4,27 @@
     <compoundname>TITProcessor</compoundname>
     <basecompoundref prot="public" virt="non-virtual">jam::TerminalAppProcessor</basecompoundref>
     <basecompoundref refid="classjuce_1_1ValueTree_1_1Listener" prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
+    <basecompoundref refid="classjuce_1_1Timer" prot="private" virt="non-virtual">juce::Timer</basecompoundref>
     <includes refid="_t_i_t_processor_8h" local="no">TITProcessor.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_t_i_t_processor_1a62ebf3b8bb3c83d317502c240b3d2251" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>int</type>
+        <definition>int TITProcessor::confirmTimeoutMs</definition>
+        <argsstring></argsstring>
+        <name>confirmTimeoutMs</name>
+        <qualifiedname>TITProcessor::confirmTimeoutMs</qualifiedname>
+        <initializer>{ 2000 }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITProcessor.h" line="42" column="26" bodyfile="TITProcessor.h" bodystart="42" bodyend="42"/>
+        <referencedby refid="class_t_i_t_processor_1a6a9eaadac8990115c4d94d5fb5a343e4" compoundref="_t_i_t_processor_8cpp" startline="380" endline="384">requestClearConfirm</referencedby>
+        <referencedby refid="class_t_i_t_processor_1ad02b1e2f4dc8ae5eb7e31bb1c9952abb" compoundref="_t_i_t_processor_8cpp" startline="360" endline="378">requestQuit</referencedby>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" prot="private" static="no" mutable="no">
         <type><ref refid="classjam_1_1SharedInstance" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::SharedInstance</ref>&lt; <ref refid="class_t_i_t_model" kindref="compound">TITModel</ref> &gt;</type>
@@ -19,16 +39,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITProcessor.h" line="30" column="25" bodyfile="TITProcessor.h" bodystart="30" bodyend="30"/>
-        <referencedby refid="class_t_i_t_processor_1a90cc5302cf2e32583885e04970639fc2" compoundref="_t_i_t_processor_8h" startline="17" endline="17">getModel</referencedby>
-        <referencedby refid="class_t_i_t_processor_1afdb11f4f9e09902412baa97610116040" compoundref="_t_i_t_processor_8cpp" startline="170" endline="180">prepare</referencedby>
-        <referencedby refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="300" endline="327">registerEvents</referencedby>
-        <referencedby refid="class_t_i_t_processor_1abd1cb492682b4baf2d82c1222d4e853d" compoundref="_t_i_t_processor_8cpp" startline="182" endline="186">releaseResources</referencedby>
-        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="372" endline="393">setFooter</referencedby>
-        <referencedby refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="329" endline="370">setHeader</referencedby>
-        <referencedby refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" compoundref="_t_i_t_processor_8cpp" startline="422" endline="543">setMenu</referencedby>
-        <referencedby refid="class_t_i_t_processor_1a83c4c0aa6800e687db5d1d0e2afc4ade" compoundref="_t_i_t_processor_8cpp" startline="395" endline="420">setModeFromOperation</referencedby>
-        <referencedby refid="class_t_i_t_processor_1a6e4bcb9f258b044b392acc275bebff84" compoundref="_t_i_t_processor_8cpp" startline="159" endline="163">TITProcessor</referencedby>
+        <location file="TITProcessor.h" line="44" column="25" bodyfile="TITProcessor.h" bodystart="44" bodyend="44"/>
+        <referencedby refid="class_t_i_t_processor_1a4b8fce3f0fcb7a69031ff9aa1ff69eba" compoundref="_t_i_t_processor_8cpp" startline="399" endline="430">cancelActiveMode</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a9fbe81004e6ff7071ee5299ea0e2e8c6" compoundref="_t_i_t_processor_8cpp" startline="329" endline="342">getEffectiveCommandId</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a90cc5302cf2e32583885e04970639fc2" compoundref="_t_i_t_processor_8h" startline="18" endline="18">getModel</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a63a59570c1d63d2f26146587382b036f" compoundref="_t_i_t_processor_8cpp" startline="305" endline="327">isCommandActive</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a13b2804bb9ecda8b0f916781a950bb85" compoundref="_t_i_t_processor_8cpp" startline="344" endline="352">performCommand</referencedby>
+        <referencedby refid="class_t_i_t_processor_1afdb11f4f9e09902412baa97610116040" compoundref="_t_i_t_processor_8cpp" startline="171" endline="181">prepare</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">registerCommands</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="576" endline="603">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_processor_1abd1cb492682b4baf2d82c1222d4e853d" compoundref="_t_i_t_processor_8cpp" startline="183" endline="188">releaseResources</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a6a9eaadac8990115c4d94d5fb5a343e4" compoundref="_t_i_t_processor_8cpp" startline="380" endline="384">requestClearConfirm</referencedby>
+        <referencedby refid="class_t_i_t_processor_1ad02b1e2f4dc8ae5eb7e31bb1c9952abb" compoundref="_t_i_t_processor_8cpp" startline="360" endline="378">requestQuit</referencedby>
+        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="648" endline="669">setFooter</referencedby>
+        <referencedby refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="605" endline="646">setHeader</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" compoundref="_t_i_t_processor_8cpp" startline="698" endline="824">setMenu</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a83c4c0aa6800e687db5d1d0e2afc4ade" compoundref="_t_i_t_processor_8cpp" startline="671" endline="696">setModeFromOperation</referencedby>
+        <referencedby refid="class_t_i_t_processor_1abbf7cac88e38875519b8d2fd21594d76" compoundref="_t_i_t_processor_8cpp" startline="393" endline="397">setPreferenceAutoUpdate</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a58159dac60bfe9a9988c95eb48200328" compoundref="_t_i_t_processor_8cpp" startline="386" endline="391">timerCallback</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a6e4bcb9f258b044b392acc275bebff84" compoundref="_t_i_t_processor_8cpp" startline="159" endline="164">TITProcessor</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_processor_1a98ca4d57edbe738040b1717a8a5c46d8" prot="private" static="no" mutable="no">
         <type><ref refid="class_t_i_t_git_processor" kindref="compound">TITGitProcessor</ref></type>
@@ -42,11 +71,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITProcessor.h" line="31" column="21" bodyfile="TITProcessor.h" bodystart="31" bodyend="-1"/>
-        <referencedby refid="class_t_i_t_processor_1a8734a3a2afebb1bc0a620dd5c300b3a3" compoundref="_t_i_t_processor_8h" startline="18" endline="18">getGit</referencedby>
-        <referencedby refid="class_t_i_t_processor_1afdb11f4f9e09902412baa97610116040" compoundref="_t_i_t_processor_8cpp" startline="170" endline="180">prepare</referencedby>
-        <referencedby refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="300" endline="327">registerEvents</referencedby>
-        <referencedby refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" compoundref="_t_i_t_processor_8cpp" startline="422" endline="543">setMenu</referencedby>
+        <location file="TITProcessor.h" line="45" column="21" bodyfile="TITProcessor.h" bodystart="45" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_processor_1a4b8fce3f0fcb7a69031ff9aa1ff69eba" compoundref="_t_i_t_processor_8cpp" startline="399" endline="430">cancelActiveMode</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a8734a3a2afebb1bc0a620dd5c300b3a3" compoundref="_t_i_t_processor_8h" startline="19" endline="19">getGit</referencedby>
+        <referencedby refid="class_t_i_t_processor_1afdb11f4f9e09902412baa97610116040" compoundref="_t_i_t_processor_8cpp" startline="171" endline="181">prepare</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">registerCommands</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="576" endline="603">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" compoundref="_t_i_t_processor_8cpp" startline="698" endline="824">setMenu</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_processor_1a45e2702bc2b51cf40148886a9e7e6353" prot="private" static="no" mutable="no">
         <type><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt; <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>, <ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>, void(<ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;)&gt;</type>
@@ -60,9 +91,41 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITProcessor.h" line="32" column="24" bodyfile="TITProcessor.h" bodystart="32" bodyend="-1"/>
-        <referencedby refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="300" endline="327">registerEvents</referencedby>
-        <referencedby refid="class_t_i_t_processor_1ae67655ae448ad5cb37cd023e3d4f3107" compoundref="_t_i_t_processor_8cpp" startline="545" endline="556">valueTreePropertyChanged</referencedby>
+        <location file="TITProcessor.h" line="46" column="24" bodyfile="TITProcessor.h" bodystart="46" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="576" endline="603">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_processor_1ae67655ae448ad5cb37cd023e3d4f3107" compoundref="_t_i_t_processor_8cpp" startline="826" endline="841">valueTreePropertyChanged</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_processor_1a9ac9e473cacf9a52a5c47c9cb554f000" prot="private" static="no" mutable="no">
+        <type><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt; <ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref>, <ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>, void()&gt;</type>
+        <definition>jam::Function::Map&lt;juce::CommandID, jam::Function::pointerCapacity, void ()&gt; TITProcessor::commands</definition>
+        <argsstring></argsstring>
+        <name>commands</name>
+        <qualifiedname>TITProcessor::commands</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITProcessor.h" line="47" column="24" bodyfile="TITProcessor.h" bodystart="47" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_processor_1a13b2804bb9ecda8b0f916781a950bb85" compoundref="_t_i_t_processor_8cpp" startline="344" endline="352">performCommand</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">registerCommands</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_processor_1aa767212ed1244476dfb454c34179564a" prot="private" static="no" mutable="no">
+        <type><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt; <ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref>, <ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>, void(int)&gt;</type>
+        <definition>jam::Function::Map&lt;juce::CommandID, jam::Function::pointerCapacity, void (int)&gt; TITProcessor::confirmedCommands</definition>
+        <argsstring></argsstring>
+        <name>confirmedCommands</name>
+        <qualifiedname>TITProcessor::confirmedCommands</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITProcessor.h" line="48" column="24" bodyfile="TITProcessor.h" bodystart="48" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_processor_1abbb0dedcaeef02dc6295db14555a0b10" compoundref="_t_i_t_processor_8cpp" startline="354" endline="358">performConfirmedCommand</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">registerCommands</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -78,9 +141,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITProcessor.h" line="12" column="5" bodyfile="TITProcessor.cpp" bodystart="159" bodyend="163"/>
-        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="30" endline="30">model</references>
-        <references refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="300" endline="327">registerEvents</references>
+        <location file="TITProcessor.h" line="13" column="5" bodyfile="TITProcessor.cpp" bodystart="159" bodyend="164"/>
+        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="44" endline="44">model</references>
+        <references refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">registerCommands</references>
+        <references refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="576" endline="603">registerEvents</references>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a966f220249a43119238789ef961aa08e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -94,8 +158,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITProcessor.h" line="13" column="5" bodyfile="TITProcessor.cpp" bodystart="165" bodyend="168"/>
-        <references refid="class_t_i_t_processor_1abd1cb492682b4baf2d82c1222d4e853d" compoundref="_t_i_t_processor_8cpp" startline="182" endline="186">releaseResources</references>
+        <location file="TITProcessor.h" line="14" column="5" bodyfile="TITProcessor.cpp" bodystart="166" bodyend="169"/>
+        <references refid="class_t_i_t_processor_1abd1cb492682b4baf2d82c1222d4e853d" compoundref="_t_i_t_processor_8cpp" startline="183" endline="188">releaseResources</references>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1afdb11f4f9e09902412baa97610116040" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -109,14 +173,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITProcessor.h" line="15" column="10" bodyfile="TITProcessor.cpp" bodystart="170" bodyend="180"/>
+        <location file="TITProcessor.h" line="16" column="10" bodyfile="TITProcessor.cpp" bodystart="171" bodyend="181"/>
         <references refid="namespaceId_1a6669c6bd053caa80ea2d789eddc0de47">Id::directory</references>
         <references refid="classjuce_1_1File_1af57a7a6e83fbd4a6b048e7d0010d7279">juce::File::getCurrentWorkingDirectory</references>
         <references refid="class_t_i_t_git_processor_1a1dd3a38da75e2a421a4332d428df0a06" compoundref="_t_i_t_git_processor_8cpp" startline="437" endline="444">TITGitProcessor::getRepositoryDirectory</references>
-        <references refid="class_t_i_t_processor_1a98ca4d57edbe738040b1717a8a5c46d8" compoundref="_t_i_t_processor_8h" startline="31">git</references>
-        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="129" endline="129">files::gitDirectory</references>
-        <references refid="namespacefiles_1ad7a6a8f382ccc88f5339d85dcaf7f257" compoundref="_generated_8cpp" startline="130" endline="130">files::indexLock</references>
-        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="30" endline="30">model</references>
+        <references refid="class_t_i_t_processor_1a98ca4d57edbe738040b1717a8a5c46d8" compoundref="_t_i_t_processor_8h" startline="45">git</references>
+        <references refid="namespacefiles_1a4f22b3a4b0508a65b366ece7db13d206" compoundref="_generated_8cpp" startline="128" endline="128">files::gitDirectory</references>
+        <references refid="namespacefiles_1ad7a6a8f382ccc88f5339d85dcaf7f257" compoundref="_generated_8cpp" startline="129" endline="129">files::indexLock</references>
+        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="44" endline="44">model</references>
         <references refid="class_t_i_t_git_processor_1a740d9ea67547565915ba6686ef190106" compoundref="_t_i_t_git_processor_8cpp" startline="15" endline="25">TITGitProcessor::prepare</references>
         <references refid="class_t_i_t_git_processor_1aee53867a7dbe69d3d55ae79e87df0d21" compoundref="_t_i_t_git_processor_8cpp" startline="36" endline="48">TITGitProcessor::update</references>
       </memberdef>
@@ -132,9 +196,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITProcessor.h" line="16" column="10" bodyfile="TITProcessor.cpp" bodystart="182" bodyend="186"/>
-        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="30" endline="30">model</references>
-        <referencedby refid="class_t_i_t_processor_1a966f220249a43119238789ef961aa08e" compoundref="_t_i_t_processor_8cpp" startline="165" endline="168">~TITProcessor</referencedby>
+        <location file="TITProcessor.h" line="17" column="10" bodyfile="TITProcessor.cpp" bodystart="183" bodyend="188"/>
+        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="44" endline="44">model</references>
+        <references refid="classjuce_1_1Timer_1a2ff70b860a8c875658b4baa91c8bcef0">juce::Timer::stopTimer</references>
+        <referencedby refid="class_t_i_t_processor_1a966f220249a43119238789ef961aa08e" compoundref="_t_i_t_processor_8cpp" startline="166" endline="169">~TITProcessor</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a90cc5302cf2e32583885e04970639fc2" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classjam_1_1Model" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Model</ref> &amp;</type>
@@ -148,8 +213,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITProcessor.h" line="17" column="16" bodyfile="TITProcessor.h" bodystart="17" bodyend="17"/>
-        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="30" endline="30">model</references>
+        <location file="TITProcessor.h" line="18" column="16" bodyfile="TITProcessor.h" bodystart="18" bodyend="18"/>
+        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="44" endline="44">model</references>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a8734a3a2afebb1bc0a620dd5c300b3a3" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="class_t_i_t_git_processor" kindref="compound">TITGitProcessor</ref> &amp;</type>
@@ -163,8 +228,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITProcessor.h" line="18" column="21" bodyfile="TITProcessor.h" bodystart="18" bodyend="18"/>
-        <references refid="class_t_i_t_processor_1a98ca4d57edbe738040b1717a8a5c46d8" compoundref="_t_i_t_processor_8h" startline="31">git</references>
+        <location file="TITProcessor.h" line="19" column="21" bodyfile="TITProcessor.h" bodystart="19" bodyend="19"/>
+        <references refid="class_t_i_t_processor_1a98ca4d57edbe738040b1717a8a5c46d8" compoundref="_t_i_t_processor_8h" startline="45">git</references>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a573cfd4f1406ba8d340a049cf5f1c373" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::unique_ptr&lt; <ref refid="classjuce_1_1Component" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Component</ref> &gt;</type>
@@ -178,11 +243,166 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITProcessor.h" line="19" column="21" bodyfile="TITProcessor.cpp" bodystart="290" bodyend="298"/>
-        <references refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="372" endline="393">setFooter</references>
-        <references refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="329" endline="370">setHeader</references>
-        <references refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" compoundref="_t_i_t_processor_8cpp" startline="422" endline="543">setMenu</references>
-        <references refid="class_t_i_t_processor_1a83c4c0aa6800e687db5d1d0e2afc4ade" compoundref="_t_i_t_processor_8cpp" startline="395" endline="420">setModeFromOperation</references>
+        <location file="TITProcessor.h" line="20" column="21" bodyfile="TITProcessor.cpp" bodystart="295" bodyend="303"/>
+        <references refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="648" endline="669">setFooter</references>
+        <references refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="605" endline="646">setHeader</references>
+        <references refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" compoundref="_t_i_t_processor_8cpp" startline="698" endline="824">setMenu</references>
+        <references refid="class_t_i_t_processor_1a83c4c0aa6800e687db5d1d0e2afc4ade" compoundref="_t_i_t_processor_8cpp" startline="671" endline="696">setModeFromOperation</references>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_processor_1a63a59570c1d63d2f26146587382b036f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool TITProcessor::isCommandActive</definition>
+        <argsstring>(juce::CommandID commandId) const</argsstring>
+        <name>isCommandActive</name>
+        <qualifiedname>TITProcessor::isCommandActive</qualifiedname>
+        <param>
+          <type><ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref></type>
+          <declname>commandId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITProcessor.h" line="22" column="10" bodyfile="TITProcessor.cpp" bodystart="305" bodyend="327"/>
+        <references refid="classjuce_1_1ValueTree_1a8b730cb3e09cf85af8509f28dce245e2">juce::ValueTree::begin</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9a5a47bce591f69153ab8468d91e28ee" compoundref="_identifiers_8h" startline="412">map::CommandId::cancel</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf4bcc5560eaec52bf124383487dbdeb8" compoundref="_identifiers_8h" startline="452">map::CommandId::config</references>
+        <references refid="classjam_1_1HashMap_1a62292e586b9c399c8013b9a18a5b11c8">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::contains</references>
+        <references refid="classjuce_1_1ValueTree_1a56db829e89e822aa4e309fe8a4604ddc">juce::ValueTree::end</references>
+        <references refid="class_t_i_t_processor_1a9fbe81004e6ff7071ee5299ea0e2e8c6" compoundref="_t_i_t_processor_8cpp" startline="329" endline="342">getEffectiveCommandId</references>
+        <references refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe">Id::menu</references>
+        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="44" endline="44">model</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea0461e8f12cdc48f624233cd8e85826f6" compoundref="_identifiers_8h" startline="471">map::CommandId::preferencesDecrement</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea995b5f7a3758ba5a29929069a6eecabe" compoundref="_identifiers_8h" startline="473">map::CommandId::preferencesDecrementTen</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea4cc64460a64c41f4562287c8ceaa7d0b" compoundref="_identifiers_8h" startline="470">map::CommandId::preferencesIncrement</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eabedcde61607319200bbecf8121a84aed" compoundref="_identifiers_8h" startline="472">map::CommandId::preferencesIncrementTen</references>
+        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_processor_1a9fbe81004e6ff7071ee5299ea0e2e8c6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref></type>
+        <definition>juce::CommandID TITProcessor::getEffectiveCommandId</definition>
+        <argsstring>(juce::CommandID commandId) const</argsstring>
+        <name>getEffectiveCommandId</name>
+        <qualifiedname>TITProcessor::getEffectiveCommandId</qualifiedname>
+        <param>
+          <type><ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref></type>
+          <declname>commandId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITProcessor.h" line="23" column="21" bodyfile="TITProcessor.cpp" bodystart="329" bodyend="342"/>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea743f0f129bc10ac8ff85824837459be6" compoundref="_identifiers_8h" startline="432">map::CommandId::addRemote</references>
+        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aa8697952f0ad7ec6a87296dc8aacf13ce" compoundref="_identifiers_8h" startline="187">map::Timeline::diverged</references>
+        <references refid="namespaceId_1a934002dfab36fe1e35022560457d1f85" compoundref="_generated_8cpp" startline="30" endline="30">Id::git</references>
+        <references refid="structmap_1_1_remote_1a3c1048d06f6328ab0fdc7794f5dfa6c7a623397ab61acc39728985b3c808d36df" compoundref="_identifiers_8h" startline="239">map::Remote::hasRemote</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a2c24e10ab99372a25a0c26a2e1866bb4">map::EditorMode::menuConfig</references>
+        <references refid="namespaceId_1a87a14765b01e623627392462616f3b8d">Id::mode</references>
+        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="44" endline="44">model</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7d988df4c44b0fec68a9230ff9c0012d" compoundref="_identifiers_8h" startline="433">map::CommandId::pullRebase</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1cd396d3207d752d514f834fdbc9fd22" compoundref="_identifiers_8h" startline="400">map::CommandId::push</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa0944df9bfaf957bdbdd57af098c6ab9" compoundref="_identifiers_8h" startline="401">map::CommandId::pushAutoSync</references>
+        <references refid="namespaceId_1a3e26df02a5aae7ff15fa7d742dd6bf59" compoundref="_generated_8cpp" startline="38" endline="38">Id::remote</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3930d07dbd79ab16207af834936254eb" compoundref="_identifiers_8h" startline="455">map::CommandId::removeRemote</references>
+        <references refid="namespaceId_1abc39e42a52aa0dd33b87d4f95911ee3c" compoundref="_generated_8cpp" startline="35" endline="35">Id::timeline</references>
+        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <referencedby refid="class_t_i_t_processor_1a63a59570c1d63d2f26146587382b036f" compoundref="_t_i_t_processor_8cpp" startline="305" endline="327">isCommandActive</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_processor_1a13b2804bb9ecda8b0f916781a950bb85" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITProcessor::performCommand</definition>
+        <argsstring>(juce::CommandID commandId)</argsstring>
+        <name>performCommand</name>
+        <qualifiedname>TITProcessor::performCommand</qualifiedname>
+        <param>
+          <type><ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref></type>
+          <declname>commandId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITProcessor.h" line="24" column="10" bodyfile="TITProcessor.cpp" bodystart="344" bodyend="352"/>
+        <references refid="class_t_i_t_processor_1a9ac9e473cacf9a52a5c47c9cb554f000" compoundref="_t_i_t_processor_8h" startline="47">commands</references>
+        <references refid="classjam_1_1HashMap_1a62292e586b9c399c8013b9a18a5b11c8">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::contains</references>
+        <references refid="structjam_1_1Function_1_1Map_1af9fdde9da6fe4521cb50e87d02c974be">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::get</references>
+        <references refid="namespaceId_1a0b6593fef7ea05ac6c8f897ac994272f" compoundref="_generated_8cpp" startline="52" endline="52">Id::isClearConfirmActive</references>
+        <references refid="namespaceId_1a4c4d30516333229befa677c51bb7285f" compoundref="_generated_8cpp" startline="51" endline="51">Id::isQuitConfirmActive</references>
+        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="44" endline="44">model</references>
+        <references refid="classjuce_1_1Timer_1a2ff70b860a8c875658b4baa91c8bcef0">juce::Timer::stopTimer</references>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_processor_1abbb0dedcaeef02dc6295db14555a0b10" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITProcessor::performConfirmedCommand</definition>
+        <argsstring>(juce::CommandID commandId, int dialogResult)</argsstring>
+        <name>performConfirmedCommand</name>
+        <qualifiedname>TITProcessor::performConfirmedCommand</qualifiedname>
+        <param>
+          <type><ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref></type>
+          <declname>commandId</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>dialogResult</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITProcessor.h" line="25" column="10" bodyfile="TITProcessor.cpp" bodystart="354" bodyend="358"/>
+        <references refid="class_t_i_t_processor_1aa767212ed1244476dfb454c34179564a" compoundref="_t_i_t_processor_8h" startline="48">confirmedCommands</references>
+        <references refid="classjam_1_1HashMap_1a62292e586b9c399c8013b9a18a5b11c8">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::contains</references>
+        <references refid="structjam_1_1Function_1_1Map_1af9fdde9da6fe4521cb50e87d02c974be">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::get</references>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_processor_1ad02b1e2f4dc8ae5eb7e31bb1c9952abb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool TITProcessor::requestQuit</definition>
+        <argsstring>() override</argsstring>
+        <name>requestQuit</name>
+        <qualifiedname>TITProcessor::requestQuit</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITProcessor.h" line="26" column="10" bodyfile="TITProcessor.cpp" bodystart="360" bodyend="378"/>
+        <references refid="class_t_i_t_processor_1a62ebf3b8bb3c83d317502c240b3d2251" compoundref="_t_i_t_processor_8h" startline="42" endline="42">confirmTimeoutMs</references>
+        <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
+        <references refid="namespaceId_1a4c4d30516333229befa677c51bb7285f" compoundref="_generated_8cpp" startline="51" endline="51">Id::isQuitConfirmActive</references>
+        <references refid="namespaceId_1ad5a972b9551c4ba5c5c15a733ec48d69" compoundref="_generated_8cpp" startline="46" endline="46">Id::isRunning</references>
+        <references refid="namespaceId_1a0e0b9ef1fb687c4c7c73d2bd7213ac01">Id::message</references>
+        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="44" endline="44">model</references>
+        <references refid="structtext_1_1_footer_1a08db387d09b0a9113fa941fe6799db1f" compoundref="_text_8h" startline="92" endline="92">text::Footer::operationInProgress</references>
+        <references refid="classjuce_1_1Timer_1acb43e06d5742106830080af3d50b422d">juce::Timer::startTimer</references>
+        <references refid="classjuce_1_1Timer_1a2ff70b860a8c875658b4baa91c8bcef0">juce::Timer::stopTimer</references>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_processor_1a6a9eaadac8990115c4d94d5fb5a343e4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITProcessor::requestClearConfirm</definition>
+        <argsstring>()</argsstring>
+        <name>requestClearConfirm</name>
+        <qualifiedname>TITProcessor::requestClearConfirm</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITProcessor.h" line="27" column="10" bodyfile="TITProcessor.cpp" bodystart="380" bodyend="384"/>
+        <references refid="class_t_i_t_processor_1a62ebf3b8bb3c83d317502c240b3d2251" compoundref="_t_i_t_processor_8h" startline="42" endline="42">confirmTimeoutMs</references>
+        <references refid="namespaceId_1a0b6593fef7ea05ac6c8f897ac994272f" compoundref="_generated_8cpp" startline="52" endline="52">Id::isClearConfirmActive</references>
+        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="44" endline="44">model</references>
+        <references refid="classjuce_1_1Timer_1acb43e06d5742106830080af3d50b422d">juce::Timer::startTimer</references>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -198,35 +418,142 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITProcessor.h" line="22" column="10" bodyfile="TITProcessor.cpp" bodystart="300" bodyend="327"/>
+        <location file="TITProcessor.h" line="30" column="10" bodyfile="TITProcessor.cpp" bodystart="576" bodyend="603"/>
         <references refid="structjam_1_1Function_1_1Map_1ad53732bb862659c66b8112c75f437248">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::add</references>
         <references refid="class_t_i_t_git_processor_1a4d4f35609318c490b92d3c6e5472f9c5" compoundref="_t_i_t_git_processor_8cpp" startline="225" endline="265">TITGitProcessor::applyRecords</references>
         <references refid="class_t_i_t_git_processor_1aae8ee5bb4d821f386482e568f3cd15b1" compoundref="_t_i_t_git_processor_8cpp" startline="50" endline="56">TITGitProcessor::applyShellExit</references>
         <references refid="namespaceId_1adea1a2ab6acf45850b174d29a4f50ed2" compoundref="_generated_8cpp" startline="47" endline="47">Id::console</references>
         <references refid="namespaceId_1a6669c6bd053caa80ea2d789eddc0de47">Id::directory</references>
-        <references refid="class_t_i_t_processor_1a45e2702bc2b51cf40148886a9e7e6353" compoundref="_t_i_t_processor_8h" startline="32">events</references>
+        <references refid="class_t_i_t_processor_1a45e2702bc2b51cf40148886a9e7e6353" compoundref="_t_i_t_processor_8h" startline="46">events</references>
         <references refid="namespaceId_1ae2fa470e662b7e61c0c36e56e37edacd">Id::focusedPane</references>
-        <references refid="class_t_i_t_processor_1a98ca4d57edbe738040b1717a8a5c46d8" compoundref="_t_i_t_processor_8h" startline="31">git</references>
+        <references refid="class_t_i_t_processor_1a98ca4d57edbe738040b1717a8a5c46d8" compoundref="_t_i_t_processor_8h" startline="45">git</references>
         <references refid="classjuce_1_1ValueTree_1a21ae8143e7abb766a9a3b4961d74be2b">juce::ValueTree::hasType</references>
         <references refid="namespaceId_1ac6fda7792010af4138612cc397487eef" compoundref="_generated_8cpp" startline="59" endline="59">Id::isCacheReady</references>
         <references refid="namespaceId_1a0b6593fef7ea05ac6c8f897ac994272f" compoundref="_generated_8cpp" startline="52" endline="52">Id::isClearConfirmActive</references>
         <references refid="namespaceId_1a4c4d30516333229befa677c51bb7285f" compoundref="_generated_8cpp" startline="51" endline="51">Id::isQuitConfirmActive</references>
-        <references refid="namespaceId_1ae247b41db611b30494cb92ceaa44db5a" compoundref="_generated_8cpp" startline="94" endline="94">Id::isRemoteReachable</references>
+        <references refid="namespaceId_1ae247b41db611b30494cb92ceaa44db5a" compoundref="_generated_8cpp" startline="93" endline="93">Id::isRemoteReachable</references>
         <references refid="namespaceId_1ad5a972b9551c4ba5c5c15a733ec48d69" compoundref="_generated_8cpp" startline="46" endline="46">Id::isRunning</references>
-        <references refid="namespaceId_1ad4cf93c67769705de5902a81f9c29ca0" compoundref="_generated_8cpp" startline="93" endline="93">Id::isUpdating</references>
+        <references refid="namespaceId_1ad4cf93c67769705de5902a81f9c29ca0" compoundref="_generated_8cpp" startline="92" endline="92">Id::isUpdating</references>
         <references refid="namespaceId_1a0e0b9ef1fb687c4c7c73d2bd7213ac01">Id::message</references>
         <references refid="namespaceId_1a87a14765b01e623627392462616f3b8d">Id::mode</references>
-        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="30" endline="30">model</references>
+        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="44" endline="44">model</references>
         <references refid="namespaceId_1a67ffa5adea88c1fce036924be1ba0628" compoundref="_generated_8cpp" startline="60" endline="60">Id::numRecords</references>
         <references refid="namespaceId_1a16a3b45a9c1abd64a2cbb04fe73a3855" compoundref="_generated_8cpp" startline="55" endline="55">Id::numShellExits</references>
         <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="58" endline="58">Id::selectedIndex</references>
-        <references refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="372" endline="393">setFooter</references>
-        <references refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="329" endline="370">setHeader</references>
-        <references refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" compoundref="_t_i_t_processor_8cpp" startline="422" endline="543">setMenu</references>
-        <references refid="class_t_i_t_processor_1a83c4c0aa6800e687db5d1d0e2afc4ade" compoundref="_t_i_t_processor_8cpp" startline="395" endline="420">setModeFromOperation</references>
+        <references refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="648" endline="669">setFooter</references>
+        <references refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="605" endline="646">setHeader</references>
+        <references refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" compoundref="_t_i_t_processor_8cpp" startline="698" endline="824">setMenu</references>
+        <references refid="class_t_i_t_processor_1a83c4c0aa6800e687db5d1d0e2afc4ade" compoundref="_t_i_t_processor_8cpp" startline="671" endline="696">setModeFromOperation</references>
         <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aa1437de9a492ebea492b5673929be7a6">map::EditorMode::startup</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <referencedby refid="class_t_i_t_processor_1a6e4bcb9f258b044b392acc275bebff84" compoundref="_t_i_t_processor_8cpp" startline="159" endline="163">TITProcessor</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a6e4bcb9f258b044b392acc275bebff84" compoundref="_t_i_t_processor_8cpp" startline="159" endline="164">TITProcessor</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITProcessor::registerCommands</definition>
+        <argsstring>()</argsstring>
+        <name>registerCommands</name>
+        <qualifiedname>TITProcessor::registerCommands</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITProcessor.h" line="31" column="10" bodyfile="TITProcessor.cpp" bodystart="432" bodyend="574"/>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea2d81ee31c35316441dce49aa374e6272" compoundref="_identifiers_8h" startline="403">map::CommandId::abortMerge</references>
+        <references refid="structjam_1_1Function_1_1Map_1ad53732bb862659c66b8112c75f437248">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::add</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea743f0f129bc10ac8ff85824837459be6" compoundref="_identifiers_8h" startline="432">map::CommandId::addRemote</references>
+        <references refid="classjam_1_1HashMap_1a5a46d490ce023d9b1d773eccc23a7904">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::at</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa68f8a8fe1763a85bd232181b9e1af8e" compoundref="_identifiers_8h" startline="436">map::CommandId::branchPicker</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a8d29f92c8cb341c76a8c35fa8bafeab8">map::EditorMode::branchPicker</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9a5a47bce591f69153ab8468d91e28ee" compoundref="_identifiers_8h" startline="412">map::CommandId::cancel</references>
+        <references refid="class_t_i_t_processor_1a4b8fce3f0fcb7a69031ff9aa1ff69eba" compoundref="_t_i_t_processor_8cpp" startline="399" endline="430">cancelActiveMode</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea49dadd45c42b5d70e4f5fcd8b930c108" compoundref="_identifiers_8h" startline="457">map::CommandId::clone</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea316b1276959b56fd95d4951bdb76432e" compoundref="_identifiers_8h" startline="460">map::CommandId::cloneHere</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf1258b1f66fb732ec18b164b4f9b3bd0" compoundref="_identifiers_8h" startline="461">map::CommandId::cloneSubdir</references>
+        <references refid="class_t_i_t_processor_1a9ac9e473cacf9a52a5c47c9cb554f000" compoundref="_t_i_t_processor_8h" startline="47">commands</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea52618c13c95d2bac289f593b58b8e1e6" compoundref="_identifiers_8h" startline="406">map::CommandId::commit</references>
+        <references refid="structtext_1_1_git_1ac86ea3f1910b526bed690d999e8d61fa" compoundref="_text_8h" startline="382" endline="382">text::Git::commitNoEdit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea8bf30f7a9cff8a2414879dccc98cb969" compoundref="_identifiers_8h" startline="407">map::CommandId::commitPush</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf4bcc5560eaec52bf124383487dbdeb8" compoundref="_identifiers_8h" startline="452">map::CommandId::config</references>
+        <references refid="class_t_i_t_processor_1aa767212ed1244476dfb454c34179564a" compoundref="_t_i_t_processor_8h" startline="48">confirmedCommands</references>
+        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" compoundref="_identifiers_8h" startline="162">map::WorkingTree::dirty</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7e3587f6798bd9fb0e384e93146087bf" compoundref="_identifiers_8h" startline="427">map::CommandId::dirtyAbort</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea34c5231af12904ca390a523dfb485806" compoundref="_identifiers_8h" startline="426">map::CommandId::dirtyContinue</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafb9733fdaffbfaddebfd58c4766ebd2e" compoundref="_identifiers_8h" startline="425">map::CommandId::dirtyPullMerge</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea218bc370d5451d462f41a426f1ae91ed" compoundref="_identifiers_8h" startline="415">map::CommandId::fileHistory</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafcd84b57482783a39b9eacb8baa53185" compoundref="_identifiers_8h" startline="402">map::CommandId::finalizeMerge</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eae0bec02af82c0a3c1122ab5047aaa35c" compoundref="_identifiers_8h" startline="409">map::CommandId::forcePush</references>
+        <references refid="class_t_i_t_git_processor_1ae76326504252b76b6933b69c72477bb5" compoundref="_t_i_t_git_processor_8cpp" startline="847" endline="854">TITGitProcessor::getDirtyAbortLines</references>
+        <references refid="class_t_i_t_git_processor_1ae7b9461a114724e5eea9886f4b0779b5" compoundref="_t_i_t_git_processor_8cpp" startline="808" endline="816">TITGitProcessor::getDirtyLines</references>
+        <references refid="class_t_i_t_git_processor_1a16401a3a216a10d08353658e9cbf3c5a" compoundref="_t_i_t_git_processor_8cpp" startline="904" endline="907">TITGitProcessor::getDirtyMarkerLines</references>
+        <references refid="class_t_i_t_git_processor_1a131ac27de1b2f5ca7b1e51279a20eceb" compoundref="_t_i_t_git_processor_8cpp" startline="818" endline="825">TITGitProcessor::getDiscardLines</references>
+        <references refid="class_t_i_t_git_processor_1ac37762e8d044e1e4e7de34876547007e" compoundref="_t_i_t_git_processor_8cpp" startline="764" endline="767">TITGitProcessor::getForcePushLine</references>
+        <references refid="class_t_i_t_git_processor_1af137e2a50a152f6e6ebecabdcff77315" compoundref="_t_i_t_git_processor_8cpp" startline="795" endline="798">TITGitProcessor::getLine</references>
+        <references refid="class_t_i_t_git_processor_1a991cc5473500ae4ba4165b7d7e69dd98" compoundref="_t_i_t_git_processor_8cpp" startline="1085" endline="1091">TITGitProcessor::getMergeAbortLines</references>
+        <references refid="class_t_i_t_git_processor_1aa028611c7481186ee704e96912b9db0d" compoundref="_t_i_t_git_processor_8cpp" startline="758" endline="762">TITGitProcessor::getPushLine</references>
+        <references refid="class_t_i_t_git_processor_1ada0404ec9152b6f525b694fbc5f2807a" compoundref="_t_i_t_git_processor_8cpp" startline="769" endline="776">TITGitProcessor::getReplaceLocalLines</references>
+        <references refid="class_t_i_t_git_processor_1afcef55eae1ebc055f8f9ba248cd2e080" compoundref="_t_i_t_git_processor_8cpp" startline="1079" endline="1083">TITGitProcessor::getResetLines</references>
+        <references refid="class_t_i_t_git_processor_1a26fee162d73c1c81484037ffc76450ec" compoundref="_t_i_t_git_processor_8cpp" startline="827" endline="833">TITGitProcessor::getReturnLines</references>
+        <references refid="class_t_i_t_git_processor_1aacccc40fb5fda8e46e0a847ba1319072" compoundref="_t_i_t_git_processor_8cpp" startline="835" endline="845">TITGitProcessor::getReturnMergeLines</references>
+        <references refid="class_t_i_t_git_processor_1ad344f6059e7f28dd39f0294dcd012d8f" compoundref="_t_i_t_git_processor_8cpp" startline="800" endline="806">TITGitProcessor::getStashLines</references>
+        <references refid="class_t_i_t_git_processor_1aec0306e47d897dddad202a991b5b90e0" compoundref="_t_i_t_git_processor_8cpp" startline="778" endline="782">TITGitProcessor::getUpstream</references>
+        <references refid="namespaceId_1a934002dfab36fe1e35022560457d1f85" compoundref="_generated_8cpp" startline="30" endline="30">Id::git</references>
+        <references refid="class_t_i_t_processor_1a98ca4d57edbe738040b1717a8a5c46d8" compoundref="_t_i_t_processor_8h" startline="45">git</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaaf5f7c86cc70f65c76121ada4fe953e8" compoundref="_identifiers_8h" startline="414">map::CommandId::history</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a096ef837bff59912ea0b0a490e2cece5">map::EditorMode::history</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafdc37bc870830254d4d56493084bacc1" compoundref="_identifiers_8h" startline="417">map::CommandId::incomingOutgoing</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea5e63cbefbcb14432c35cb82482eac4f7" compoundref="_identifiers_8h" startline="456">map::CommandId::init</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9e8d65ca8ff8dd984108d9fb7aeeeaec" compoundref="_identifiers_8h" startline="458">map::CommandId::initHere</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aad78f3e63bb2649f37423571852171c8">map::EditorMode::initialBranchName</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eabffa2ed21eceece9b7651ef92f2f6b2b" compoundref="_identifiers_8h" startline="459">map::CommandId::initSubdir</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a0456bc3e91ba55968dc6b45808d1ea1b">map::EditorMode::input</references>
+        <references refid="namespaceId_1a0c35260d5b090505b82f24e0e1e8a398" compoundref="_generated_8cpp" startline="43" endline="43">Id::isTitTimeTravel</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a88b5d2c3a7ec1ff6ad041f4c27fd645c">map::EditorMode::menuCloneLocation</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a2c24e10ab99372a25a0c26a2e1866bb4">map::EditorMode::menuConfig</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aca51245b26bf2f38e07f6161825a572d">map::EditorMode::menuInitializeLocation</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a07b29fadef058dc12ca658d634da9f4e">map::EditorMode::menuPreferences</references>
+        <references refid="namespaceId_1a87a14765b01e623627392462616f3b8d">Id::mode</references>
+        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="44" endline="44">model</references>
+        <references refid="namespaceId_1a14873654c952f8321c8ca700402add3d" compoundref="_generated_8cpp" startline="69" endline="69">Id::originalBranch</references>
+        <references refid="namespaceId_1a37e57820aaba27120992add7d151c344" compoundref="_generated_8cpp" startline="71" endline="71">Id::pinOriginalHead</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab83196f8677775af812d71380ecfa693" compoundref="_identifiers_8h" startline="453">map::CommandId::preferences</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea028afbbe7540d69b672731a3d0895d93" compoundref="_identifiers_8h" startline="468">map::CommandId::preferencesAutoUpdate</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea0461e8f12cdc48f624233cd8e85826f6" compoundref="_identifiers_8h" startline="471">map::CommandId::preferencesDecrement</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea995b5f7a3758ba5a29929069a6eecabe" compoundref="_identifiers_8h" startline="473">map::CommandId::preferencesDecrementTen</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea4cc64460a64c41f4562287c8ceaa7d0b" compoundref="_identifiers_8h" startline="470">map::CommandId::preferencesIncrement</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eabedcde61607319200bbecf8121a84aed" compoundref="_identifiers_8h" startline="472">map::CommandId::preferencesIncrementTen</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab2e12e406bd4c53c3f0607a1a544a841" compoundref="_identifiers_8h" startline="411">map::CommandId::pullMerge</references>
+        <references refid="structtext_1_1_git_1acb3f34fd6d044197cf9869167f28762e" compoundref="_text_8h" startline="381" endline="381">text::Git::pullMerge</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7d988df4c44b0fec68a9230ff9c0012d" compoundref="_identifiers_8h" startline="433">map::CommandId::pullRebase</references>
+        <references refid="structtext_1_1_git_1a306307e62200c044d019dfc04fee521e" compoundref="_text_8h" startline="438" endline="438">text::Git::pullRebase</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1cd396d3207d752d514f834fdbc9fd22" compoundref="_identifiers_8h" startline="400">map::CommandId::push</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa0944df9bfaf957bdbdd57af098c6ab9" compoundref="_identifiers_8h" startline="401">map::CommandId::pushAutoSync</references>
+        <references refid="class_t_i_t_git_processor_1a204e555e5861abe45441289fa4646043" compoundref="_t_i_t_git_processor_8cpp" startline="179" endline="194">TITGitProcessor::readBranches</references>
+        <references refid="class_t_i_t_git_processor_1a7f2105f313cb623e2df8a31d0e5f7154" compoundref="_t_i_t_git_processor_8cpp" startline="141" endline="157">TITGitProcessor::readChanges</references>
+        <references refid="class_t_i_t_git_processor_1a52d677496fe133cd159714b381b33bd0" compoundref="_t_i_t_git_processor_8cpp" startline="129" endline="139">TITGitProcessor::readIncomingOutgoing</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6513168ae4dbaf0105d7aee4b855131f" compoundref="_identifiers_8h" startline="405">map::CommandId::rebaseAbort</references>
+        <references refid="structtext_1_1_git_1a9c4538fa42437ef4802a6047f13153e0" compoundref="_text_8h" startline="386" endline="386">text::Git::rebaseAbort</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea82ddeee3d59120258f517e4c263db270" compoundref="_identifiers_8h" startline="404">map::CommandId::rebaseContinue</references>
+        <references refid="structtext_1_1_git_1a04c5b5fdc97a61c5c884341ec68e3762" compoundref="_text_8h" startline="385" endline="385">text::Git::rebaseContinue</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a1852038dd09f3a705bbebc3441682fe2">map::EditorMode::remoteUrl</references>
+        <references refid="structtext_1_1_git_1ae409eb4450bb3ce9040ea7a0afb1dc8b" compoundref="_text_8h" startline="453" endline="453">text::Git::removeOrigin</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3930d07dbd79ab16207af834936254eb" compoundref="_identifiers_8h" startline="455">map::CommandId::removeRemote</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea932eeff0fee527fd57283fda8162d8a4" compoundref="_identifiers_8h" startline="410">map::CommandId::replaceLocal</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a39f31fb3c54f86cd41f4758219856fc2">map::EditorMode::repositoryName</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a5018137aca2e6c5bca08f294804aea2b">map::EditorMode::repositoryUrl</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea886252260c72594c3ef779a28be1fbda" compoundref="_identifiers_8h" startline="408">map::CommandId::resetDiscardChanges</references>
+        <references refid="structtext_1_1_git_1aa43e8e80996a58e18e9122abdf25cdc5" compoundref="_text_8h" startline="384" endline="384">text::Git::resetHard</references>
+        <references refid="class_t_i_t_git_processor_1a889b1fe9f9c1d415ab96a0cde416e83a" compoundref="_t_i_t_git_processor_8cpp" startline="26" endline="34">TITGitProcessor::run</references>
+        <references refid="class_t_i_t_processor_1abbf7cac88e38875519b8d2fd21594d76" compoundref="_t_i_t_processor_8cpp" startline="393" endline="397">setPreferenceAutoUpdate</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9b54294f0a907e3c7e638707ab71ee0f" compoundref="_identifiers_8h" startline="454">map::CommandId::switchRemote</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead53c2d880aae2f0638f7e756dcbcb686" compoundref="_identifiers_8h" startline="429">map::CommandId::timeTravelReturn</references>
+        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea772eaa71947f0bff063b481173ce62bc" compoundref="_identifiers_8h" startline="431">map::CommandId::unpin</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3a301a8094abc6860d54017165261864" compoundref="_identifiers_8h" startline="416">map::CommandId::viewChanges</references>
+        <references refid="namespaceId_1acde70031fe3db5aea5f901cb658753a9" compoundref="_generated_8cpp" startline="33" endline="33">Id::workingTree</references>
+        <referencedby refid="class_t_i_t_processor_1a6e4bcb9f258b044b392acc275bebff84" compoundref="_t_i_t_processor_8cpp" startline="159" endline="164">TITProcessor</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -240,14 +567,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITProcessor.h" line="23" column="10" bodyfile="TITProcessor.cpp" bodystart="329" bodyend="370"/>
+        <location file="TITProcessor.h" line="32" column="10" bodyfile="TITProcessor.cpp" bodystart="605" bodyend="646"/>
         <references refid="classjuce_1_1String_1a128e862810bc5e3f16cb70c3c9751867">juce::String::charToString</references>
         <references refid="structtext_1_1_header_1a96a9cc5a988e890c681fb7cfc8a7a843" compoundref="_text_8h" startline="84" endline="84">text::Header::checkingLocalState</references>
         <references refid="structtext_1_1_header_1ada552b11e4b3d283d3757b719696b746" compoundref="_text_8h" startline="52" endline="52">text::Header::cleanDescription</references>
-        <references refid="namespaceId_1a78fdc0089bb75e28478809a4b03f0faa" compoundref="_generated_8cpp" startline="108" endline="108">Id::descriptionIndent</references>
+        <references refid="namespaceId_1a78fdc0089bb75e28478809a4b03f0faa" compoundref="_generated_8cpp" startline="107" endline="107">Id::descriptionIndent</references>
         <references refid="namespaceId_1a6669c6bd053caa80ea2d789eddc0de47">Id::directory</references>
         <references refid="structtext_1_1_header_1a69db27fb662b134794e5a833334f887f" compoundref="_text_8h" startline="43" endline="43">text::Header::directoryMark</references>
-        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" compoundref="_identifiers_8h" startline="163">map::WorkingTree::dirty</references>
+        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" compoundref="_identifiers_8h" startline="162">map::WorkingTree::dirty</references>
         <references refid="structtext_1_1_header_1afe29a9a4d70bd98cd44b309bf0b6ef9e" compoundref="_text_8h" startline="54" endline="54">text::Header::dirtyDescription</references>
         <references refid="structtext_1_1_header_1a89b5fefe941612a57e4b75e141e1a21b" compoundref="_text_8h" startline="85" endline="85">text::Header::fetchingRemoteUpdates</references>
         <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
@@ -261,10 +588,10 @@
         <references refid="_t_i_t_processor_8cpp_1aff519d7dfca8dad95546fccd7dc003ad" compoundref="_t_i_t_processor_8cpp" startline="57" endline="78">getTimelineText</references>
         <references refid="_t_i_t_processor_8cpp_1a8bf19f35ca851d96502595e1f11e5cb3" compoundref="_t_i_t_processor_8cpp" startline="43" endline="55">getWorkingTreeText</references>
         <references refid="namespaceId_1a934002dfab36fe1e35022560457d1f85" compoundref="_generated_8cpp" startline="30" endline="30">Id::git</references>
-        <references refid="namespaceId_1a1534ea54a3f830ba737a4e6dc19a9ff1" compoundref="_generated_8cpp" startline="111" endline="111">Id::header</references>
-        <references refid="namespaceId_1ad4cf93c67769705de5902a81f9c29ca0" compoundref="_generated_8cpp" startline="93" endline="93">Id::isUpdating</references>
-        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="30" endline="30">model</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a461932d4d9be5693ea0fbc0848ab4352" compoundref="_identifiers_8h" startline="213">map::Operation::notRepo</references>
+        <references refid="namespaceId_1a1534ea54a3f830ba737a4e6dc19a9ff1" compoundref="_generated_8cpp" startline="110" endline="110">Id::header</references>
+        <references refid="namespaceId_1ad4cf93c67769705de5902a81f9c29ca0" compoundref="_generated_8cpp" startline="92" endline="92">Id::isUpdating</references>
+        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="44" endline="44">model</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a461932d4d9be5693ea0fbc0848ab4352" compoundref="_identifiers_8h" startline="212">map::Operation::notRepo</references>
         <references refid="namespaceId_1ab508301ca0ffc0a075b726cb7ddcaf67" compoundref="_generated_8cpp" startline="32" endline="32">Id::operation</references>
         <references refid="namespaceId_1a3e26df02a5aae7ff15fa7d742dd6bf59" compoundref="_generated_8cpp" startline="38" endline="38">Id::remote</references>
         <references refid="classjuce_1_1String_1a8be513249fec0835c416b63631d399dd">juce::String::repeatedString</references>
@@ -272,14 +599,14 @@
         <references refid="structChars_1a04b9b7227a5cdf082413821f7a1c66de">Chars::space</references>
         <references refid="structtext_1_1_header_1a82d4b8a7bbd5502e26161b3fb5d31fef" compoundref="_text_8h" startline="83" endline="83">text::Header::syncing</references>
         <references refid="namespaceId_1abc39e42a52aa0dd33b87d4f95911ee3c" compoundref="_generated_8cpp" startline="35" endline="35">Id::timeline</references>
-        <references refid="namespaceId_1ad9d30cbd13b57e07da81e373241c63fc" compoundref="_generated_8cpp" startline="114" endline="114">Id::timelineDescription</references>
+        <references refid="namespaceId_1ad9d30cbd13b57e07da81e373241c63fc" compoundref="_generated_8cpp" startline="113" endline="113">Id::timelineDescription</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
         <references refid="namespaceId_1acde70031fe3db5aea5f901cb658753a9" compoundref="_generated_8cpp" startline="33" endline="33">Id::workingTree</references>
-        <references refid="namespaceId_1a812975500fbb51b4946c139f358adf33" compoundref="_generated_8cpp" startline="113" endline="113">Id::workingTreeDescription</references>
-        <referencedby refid="class_t_i_t_processor_1a573cfd4f1406ba8d340a049cf5f1c373" compoundref="_t_i_t_processor_8cpp" startline="290" endline="298">createView</referencedby>
-        <referencedby refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="300" endline="327">registerEvents</referencedby>
-        <referencedby refid="class_t_i_t_processor_1a1a65838dfb8e2b7c964245ac73fbde22" compoundref="_t_i_t_processor_8cpp" startline="558" endline="562">valueTreeChildAdded</referencedby>
-        <referencedby refid="class_t_i_t_processor_1ae67655ae448ad5cb37cd023e3d4f3107" compoundref="_t_i_t_processor_8cpp" startline="545" endline="556">valueTreePropertyChanged</referencedby>
+        <references refid="namespaceId_1a812975500fbb51b4946c139f358adf33" compoundref="_generated_8cpp" startline="112" endline="112">Id::workingTreeDescription</references>
+        <referencedby refid="class_t_i_t_processor_1a573cfd4f1406ba8d340a049cf5f1c373" compoundref="_t_i_t_processor_8cpp" startline="295" endline="303">createView</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="576" endline="603">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a1a65838dfb8e2b7c964245ac73fbde22" compoundref="_t_i_t_processor_8cpp" startline="843" endline="847">valueTreeChildAdded</referencedby>
+        <referencedby refid="class_t_i_t_processor_1ae67655ae448ad5cb37cd023e3d4f3107" compoundref="_t_i_t_processor_8cpp" startline="826" endline="841">valueTreePropertyChanged</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -293,26 +620,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITProcessor.h" line="24" column="10" bodyfile="TITProcessor.cpp" bodystart="372" bodyend="393"/>
+        <location file="TITProcessor.h" line="33" column="10" bodyfile="TITProcessor.cpp" bodystart="648" bodyend="669"/>
         <references refid="structtext_1_1_footer_1af46cbae76aa5f435a34823067e7e6852" compoundref="_text_8h" startline="91" endline="91">text::Footer::clearConfirm</references>
-        <references refid="namespaceId_1aa96de46dae264dd113ab610f346b83ed" compoundref="_generated_8cpp" startline="115" endline="115">Id::footer</references>
+        <references refid="namespaceId_1aa96de46dae264dd113ab610f346b83ed" compoundref="_generated_8cpp" startline="114" endline="114">Id::footer</references>
         <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
         <references refid="_t_i_t_processor_8cpp_1a0d4f0a2acc14c4b2160af29fdf0cd786" compoundref="_t_i_t_processor_8cpp" startline="115" endline="147">getFooterHint</references>
         <references refid="namespaceId_1a934002dfab36fe1e35022560457d1f85" compoundref="_generated_8cpp" startline="30" endline="30">Id::git</references>
         <references refid="namespaceId_1a0b6593fef7ea05ac6c8f897ac994272f" compoundref="_generated_8cpp" startline="52" endline="52">Id::isClearConfirmActive</references>
-        <references refid="namespaceId_1ae132e94db98cba51ab9ed629a68a796e" compoundref="_generated_8cpp" startline="99" endline="99">Id::isLfsBinaryAvailable</references>
+        <references refid="namespaceId_1ae132e94db98cba51ab9ed629a68a796e" compoundref="_generated_8cpp" startline="98" endline="98">Id::isLfsBinaryAvailable</references>
         <references refid="namespaceId_1a4c4d30516333229befa677c51bb7285f" compoundref="_generated_8cpp" startline="51" endline="51">Id::isQuitConfirmActive</references>
-        <references refid="namespaceId_1ae247b41db611b30494cb92ceaa44db5a" compoundref="_generated_8cpp" startline="94" endline="94">Id::isRemoteReachable</references>
+        <references refid="namespaceId_1ae247b41db611b30494cb92ceaa44db5a" compoundref="_generated_8cpp" startline="93" endline="93">Id::isRemoteReachable</references>
         <references refid="namespaceId_1a0c84211c41371a3f2528d41df91d8e2a" compoundref="_generated_8cpp" startline="44" endline="44">Id::isUsingLfs</references>
         <references refid="structtext_1_1_footer_1ab8828452c857b411d0c27b5e8a485e26" compoundref="_text_8h" startline="116" endline="116">text::Footer::lfsMissing</references>
         <references refid="namespaceId_1a0e0b9ef1fb687c4c7c73d2bd7213ac01">Id::message</references>
-        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="30" endline="30">model</references>
+        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="44" endline="44">model</references>
         <references refid="structtext_1_1_footer_1a7dd1759c1ae3ab78e535d086956bd150" compoundref="_text_8h" startline="90" endline="90">text::Footer::quitConfirm</references>
         <references refid="structtext_1_1_footer_1ac995f061545cb7e0de1f98e1cbd978de" compoundref="_text_8h" startline="114" endline="114">text::Footer::remoteUnreachable</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <referencedby refid="class_t_i_t_processor_1a573cfd4f1406ba8d340a049cf5f1c373" compoundref="_t_i_t_processor_8cpp" startline="290" endline="298">createView</referencedby>
-        <referencedby refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="300" endline="327">registerEvents</referencedby>
-        <referencedby refid="class_t_i_t_processor_1ae67655ae448ad5cb37cd023e3d4f3107" compoundref="_t_i_t_processor_8cpp" startline="545" endline="556">valueTreePropertyChanged</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a573cfd4f1406ba8d340a049cf5f1c373" compoundref="_t_i_t_processor_8cpp" startline="295" endline="303">createView</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="576" endline="603">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_processor_1ae67655ae448ad5cb37cd023e3d4f3107" compoundref="_t_i_t_processor_8cpp" startline="826" endline="841">valueTreePropertyChanged</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -326,18 +653,36 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITProcessor.h" line="25" column="10" bodyfile="TITProcessor.cpp" bodystart="422" bodyend="543"/>
-        <references refid="_t_i_t_processor_8cpp_1a39d4bb3b40b984862666c7a9d71209d7" compoundref="_t_i_t_processor_8cpp" startline="188" endline="206">addMenuItem</references>
-        <references refid="_t_i_t_processor_8cpp_1a4d49922637d3fbe56b6cb48b007c7bda" compoundref="_t_i_t_processor_8cpp" startline="208" endline="212">addMenuSeparator</references>
+        <location file="TITProcessor.h" line="34" column="10" bodyfile="TITProcessor.cpp" bodystart="698" bodyend="824"/>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea2d81ee31c35316441dce49aa374e6272" compoundref="_identifiers_8h" startline="403">map::CommandId::abortMerge</references>
+        <references refid="_t_i_t_processor_8cpp_1a25d67b6e35a44b46dac171e542843e8a" compoundref="_t_i_t_processor_8cpp" startline="190" endline="211">addMenuItem</references>
+        <references refid="_t_i_t_processor_8cpp_1a4d49922637d3fbe56b6cb48b007c7bda" compoundref="_t_i_t_processor_8cpp" startline="213" endline="217">addMenuSeparator</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea743f0f129bc10ac8ff85824837459be6" compoundref="_identifiers_8h" startline="432">map::CommandId::addRemote</references>
         <references refid="namespaceId_1a55a3476367e15893366c478574ffceb0" compoundref="_generated_8cpp" startline="89" endline="89">Id::autoUpdate</references>
-        <references refid="_t_i_t_processor_8cpp_1a9be9a8d26fced9dcdb917619e82fdad9" compoundref="_t_i_t_processor_8cpp" startline="214" endline="288">buildNormalMenu</references>
-        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" compoundref="_identifiers_8h" startline="163">map::WorkingTree::dirty</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa68f8a8fe1763a85bd232181b9e1af8e" compoundref="_identifiers_8h" startline="436">map::CommandId::branchPicker</references>
+        <references refid="_t_i_t_processor_8cpp_1a9be9a8d26fced9dcdb917619e82fdad9" compoundref="_t_i_t_processor_8cpp" startline="219" endline="293">buildNormalMenu</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9a5a47bce591f69153ab8468d91e28ee" compoundref="_identifiers_8h" startline="412">map::CommandId::cancel</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea49dadd45c42b5d70e4f5fcd8b930c108" compoundref="_identifiers_8h" startline="457">map::CommandId::clone</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea316b1276959b56fd95d4951bdb76432e" compoundref="_identifiers_8h" startline="460">map::CommandId::cloneHere</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf1258b1f66fb732ec18b164b4f9b3bd0" compoundref="_identifiers_8h" startline="461">map::CommandId::cloneSubdir</references>
+        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" compoundref="_identifiers_8h" startline="162">map::WorkingTree::dirty</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7e3587f6798bd9fb0e384e93146087bf" compoundref="_identifiers_8h" startline="427">map::CommandId::dirtyAbort</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea34c5231af12904ca390a523dfb485806" compoundref="_identifiers_8h" startline="426">map::CommandId::dirtyContinue</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea218bc370d5451d462f41a426f1ae91ed" compoundref="_identifiers_8h" startline="415">map::CommandId::fileHistory</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafcd84b57482783a39b9eacb8baa53185" compoundref="_identifiers_8h" startline="402">map::CommandId::finalizeMerge</references>
+        <references refid="classjuce_1_1String_1a8480cd0b4b284059b5b3fdd7a057f3a9">juce::String::formatted</references>
+        <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
         <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
         <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
         <references refid="namespaceId_1a934002dfab36fe1e35022560457d1f85" compoundref="_generated_8cpp" startline="30" endline="30">Id::git</references>
-        <references refid="class_t_i_t_processor_1a98ca4d57edbe738040b1717a8a5c46d8" compoundref="_t_i_t_processor_8h" startline="31">git</references>
-        <references refid="structmap_1_1_remote_1a3c1048d06f6328ab0fdc7794f5dfa6c7a623397ab61acc39728985b3c808d36df" compoundref="_identifiers_8h" startline="240">map::Remote::hasRemote</references>
+        <references refid="class_t_i_t_processor_1a98ca4d57edbe738040b1717a8a5c46d8" compoundref="_t_i_t_processor_8h" startline="45">git</references>
+        <references refid="structmap_1_1_remote_1a3c1048d06f6328ab0fdc7794f5dfa6c7a623397ab61acc39728985b3c808d36df" compoundref="_identifiers_8h" startline="239">map::Remote::hasRemote</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaaf5f7c86cc70f65c76121ada4fe953e8" compoundref="_identifiers_8h" startline="414">map::CommandId::history</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea5e63cbefbcb14432c35cb82482eac4f7" compoundref="_identifiers_8h" startline="456">map::CommandId::init</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9e8d65ca8ff8dd984108d9fb7aeeeaec" compoundref="_identifiers_8h" startline="458">map::CommandId::initHere</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eabffa2ed21eceece9b7651ef92f2f6b2b" compoundref="_identifiers_8h" startline="459">map::CommandId::initSubdir</references>
         <references refid="namespaceId_1ac6fda7792010af4138612cc397487eef" compoundref="_generated_8cpp" startline="59" endline="59">Id::isCacheReady</references>
+        <references refid="namespacejuce_1a595f2864812b76f88ed833402d0dfc93">juce::jlimit</references>
         <references refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe">Id::menu</references>
         <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a88b5d2c3a7ec1ff6ad041f4c27fd645c">map::EditorMode::menuCloneLocation</references>
         <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a2c24e10ab99372a25a0c26a2e1866bb4">map::EditorMode::menuConfig</references>
@@ -350,22 +695,34 @@
         <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a07b29fadef058dc12ca658d634da9f4e">map::EditorMode::menuPreferences</references>
         <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a678ed4d5d0462e22940da5376fb968be">map::EditorMode::menuRebasing</references>
         <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853ae9fb84b5d6f9bb8bc71630cb4452069c">map::EditorMode::menuTimeTraveling</references>
+        <references refid="structtext_1_1_preferences_1a6fa34ea5b200598bceac2702a72f2132" compoundref="_text_8h" startline="347" endline="347">text::Preferences::minutes</references>
         <references refid="namespaceId_1a87a14765b01e623627392462616f3b8d">Id::mode</references>
-        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="30" endline="30">model</references>
+        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="44" endline="44">model</references>
+        <references refid="structtext_1_1_preferences_1a1690fe04d76d21cc02800c5eefef4a8a" compoundref="_text_8h" startline="346" endline="346">text::Preferences::off</references>
+        <references refid="structtext_1_1_preferences_1afcb11304f1f98fd76be7a2a952291c72" compoundref="_text_8h" startline="345" endline="345">text::Preferences::on</references>
         <references refid="namespaceId_1a14873654c952f8321c8ca700402add3d" compoundref="_generated_8cpp" startline="69" endline="69">Id::originalBranch</references>
         <references refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd">jam::Function::pointerCapacity</references>
         <references refid="namespaceId_1a7f5fbb390ae772b42dccf836da2d1566" compoundref="_generated_8cpp" startline="88" endline="88">Id::preferences</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab83196f8677775af812d71380ecfa693" compoundref="_identifiers_8h" startline="453">map::CommandId::preferences</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea028afbbe7540d69b672731a3d0895d93" compoundref="_identifiers_8h" startline="468">map::CommandId::preferencesAutoUpdate</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea0a31e707aabcbc3e88b3947c7b90fbb7" compoundref="_identifiers_8h" startline="469">map::CommandId::preferencesInterval</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6513168ae4dbaf0105d7aee4b855131f" compoundref="_identifiers_8h" startline="405">map::CommandId::rebaseAbort</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea82ddeee3d59120258f517e4c263db270" compoundref="_identifiers_8h" startline="404">map::CommandId::rebaseContinue</references>
         <references refid="namespaceId_1a3e26df02a5aae7ff15fa7d742dd6bf59" compoundref="_generated_8cpp" startline="38" endline="38">Id::remote</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3930d07dbd79ab16207af834936254eb" compoundref="_identifiers_8h" startline="455">map::CommandId::removeRemote</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea886252260c72594c3ef779a28be1fbda" compoundref="_identifiers_8h" startline="408">map::CommandId::resetDiscardChanges</references>
         <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="58" endline="58">Id::selectedIndex</references>
-        <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
-        <references refid="namespaceId_1ab30aa2875c7e6c4c936db218c48b41a0" compoundref="_identifiers_8h" startline="95">Id::theme</references>
-        <references refid="namespacefiles_1a6447272579bb4f1ff7ced6d5925407c1" compoundref="_generated_8cpp" startline="139" endline="139">files::titcMenu</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9b54294f0a907e3c7e638707ab71ee0f" compoundref="_identifiers_8h" startline="454">map::CommandId::switchRemote</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead53c2d880aae2f0638f7e756dcbcb686" compoundref="_identifiers_8h" startline="429">map::CommandId::timeTravelReturn</references>
+        <references refid="namespacefiles_1a6447272579bb4f1ff7ced6d5925407c1" compoundref="_generated_8cpp" startline="138" endline="138">files::titcMenu</references>
+        <references refid="classjuce_1_1String_1a276c7c57f1d1a2fc76a8b47aed0823e7">juce::String::toRawUTF8</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea772eaa71947f0bff063b481173ce62bc" compoundref="_identifiers_8h" startline="431">map::CommandId::unpin</references>
         <references refid="namespaceId_1a05b8de340b3d580dd17be7626889aad0" compoundref="_generated_8cpp" startline="90" endline="90">Id::updateInterval</references>
         <references refid="namespaceId_1acde70031fe3db5aea5f901cb658753a9" compoundref="_generated_8cpp" startline="33" endline="33">Id::workingTree</references>
-        <referencedby refid="class_t_i_t_processor_1a573cfd4f1406ba8d340a049cf5f1c373" compoundref="_t_i_t_processor_8cpp" startline="290" endline="298">createView</referencedby>
-        <referencedby refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="300" endline="327">registerEvents</referencedby>
-        <referencedby refid="class_t_i_t_processor_1ae67655ae448ad5cb37cd023e3d4f3107" compoundref="_t_i_t_processor_8cpp" startline="545" endline="556">valueTreePropertyChanged</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a573cfd4f1406ba8d340a049cf5f1c373" compoundref="_t_i_t_processor_8cpp" startline="295" endline="303">createView</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="576" endline="603">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_processor_1ae67655ae448ad5cb37cd023e3d4f3107" compoundref="_t_i_t_processor_8cpp" startline="826" endline="841">valueTreePropertyChanged</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a83c4c0aa6800e687db5d1d0e2afc4ade" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -379,7 +736,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITProcessor.h" line="26" column="10" bodyfile="TITProcessor.cpp" bodystart="395" bodyend="420"/>
+        <location file="TITProcessor.h" line="35" column="10" bodyfile="TITProcessor.cpp" bodystart="671" bodyend="696"/>
         <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853af0c440c686d375dd15f8c24c40df376f">map::EditorMode::conflictResolve</references>
         <references refid="namespaceId_1a934002dfab36fe1e35022560457d1f85" compoundref="_generated_8cpp" startline="30" endline="30">Id::git</references>
         <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aa1be029b1477c3ab4aabe988c4d8a70b">map::EditorMode::menuDirtyOperation</references>
@@ -390,13 +747,88 @@
         <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a678ed4d5d0462e22940da5376fb968be">map::EditorMode::menuRebasing</references>
         <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853ae9fb84b5d6f9bb8bc71630cb4452069c">map::EditorMode::menuTimeTraveling</references>
         <references refid="namespaceId_1a87a14765b01e623627392462616f3b8d">Id::mode</references>
-        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="30" endline="30">model</references>
+        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="44" endline="44">model</references>
         <references refid="namespaceId_1ab508301ca0ffc0a075b726cb7ddcaf67" compoundref="_generated_8cpp" startline="32" endline="32">Id::operation</references>
         <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aa1437de9a492ebea492b5673929be7a6">map::EditorMode::startup</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <referencedby refid="class_t_i_t_processor_1a573cfd4f1406ba8d340a049cf5f1c373" compoundref="_t_i_t_processor_8cpp" startline="290" endline="298">createView</referencedby>
-        <referencedby refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="300" endline="327">registerEvents</referencedby>
-        <referencedby refid="class_t_i_t_processor_1ae67655ae448ad5cb37cd023e3d4f3107" compoundref="_t_i_t_processor_8cpp" startline="545" endline="556">valueTreePropertyChanged</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a573cfd4f1406ba8d340a049cf5f1c373" compoundref="_t_i_t_processor_8cpp" startline="295" endline="303">createView</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" compoundref="_t_i_t_processor_8cpp" startline="576" endline="603">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_processor_1ae67655ae448ad5cb37cd023e3d4f3107" compoundref="_t_i_t_processor_8cpp" startline="826" endline="841">valueTreePropertyChanged</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_processor_1abbf7cac88e38875519b8d2fd21594d76" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITProcessor::setPreferenceAutoUpdate</definition>
+        <argsstring>()</argsstring>
+        <name>setPreferenceAutoUpdate</name>
+        <qualifiedname>TITProcessor::setPreferenceAutoUpdate</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITProcessor.h" line="36" column="10" bodyfile="TITProcessor.cpp" bodystart="393" bodyend="397"/>
+        <references refid="namespaceId_1a55a3476367e15893366c478574ffceb0" compoundref="_generated_8cpp" startline="89" endline="89">Id::autoUpdate</references>
+        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="44" endline="44">model</references>
+        <references refid="namespaceId_1ae3b91f9dd6b3a553b0713e15aa19f436">Id::tokenFalse</references>
+        <references refid="namespaceId_1a98d2f3ab9fb9538907e5a64d5fb6a3e2">Id::tokenTrue</references>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">registerCommands</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_processor_1a4b8fce3f0fcb7a69031ff9aa1ff69eba" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITProcessor::cancelActiveMode</definition>
+        <argsstring>()</argsstring>
+        <name>cancelActiveMode</name>
+        <qualifiedname>TITProcessor::cancelActiveMode</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITProcessor.h" line="37" column="10" bodyfile="TITProcessor.cpp" bodystart="399" bodyend="430"/>
+        <references refid="classjam_1_1HashMap_1a5a46d490ce023d9b1d773eccc23a7904">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::at</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a8d29f92c8cb341c76a8c35fa8bafeab8">map::EditorMode::branchPicker</references>
+        <references refid="class_t_i_t_git_processor_1a60f20bc9a0a2c27cb32e2ccf6b599e51" compoundref="_t_i_t_git_processor_8cpp" startline="75" endline="81">TITGitProcessor::cancel</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a4594fd418648dd8cf5fa00968799ca23">map::EditorMode::console</references>
+        <references refid="classjam_1_1HashMap_1a62292e586b9c399c8013b9a18a5b11c8">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::contains</references>
+        <references refid="class_t_i_t_processor_1a98ca4d57edbe738040b1717a8a5c46d8" compoundref="_t_i_t_processor_8h" startline="45">git</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a096ef837bff59912ea0b0a490e2cece5">map::EditorMode::history</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aad78f3e63bb2649f37423571852171c8">map::EditorMode::initialBranchName</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a0456bc3e91ba55968dc6b45808d1ea1b">map::EditorMode::input</references>
+        <references refid="namespaceId_1ad5a972b9551c4ba5c5c15a733ec48d69" compoundref="_generated_8cpp" startline="46" endline="46">Id::isRunning</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a88b5d2c3a7ec1ff6ad041f4c27fd645c">map::EditorMode::menuCloneLocation</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a2c24e10ab99372a25a0c26a2e1866bb4">map::EditorMode::menuConfig</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aca51245b26bf2f38e07f6161825a572d">map::EditorMode::menuInitializeLocation</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a07b29fadef058dc12ca658d634da9f4e">map::EditorMode::menuPreferences</references>
+        <references refid="namespaceId_1a0e0b9ef1fb687c4c7c73d2bd7213ac01">Id::message</references>
+        <references refid="namespaceId_1a87a14765b01e623627392462616f3b8d">Id::mode</references>
+        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="44" endline="44">model</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a6194d42c63dd74814026b1a66f6b23d0">map::EditorMode::rebaseList</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a1852038dd09f3a705bbebc3441682fe2">map::EditorMode::remoteUrl</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a39f31fb3c54f86cd41f4758219856fc2">map::EditorMode::repositoryName</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a5018137aca2e6c5bca08f294804aea2b">map::EditorMode::repositoryUrl</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aa1437de9a492ebea492b5673929be7a6">map::EditorMode::startup</references>
+        <referencedby refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" compoundref="_t_i_t_processor_8cpp" startline="432" endline="574">registerCommands</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_processor_1a58159dac60bfe9a9988c95eb48200328" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void TITProcessor::timerCallback</definition>
+        <argsstring>() override</argsstring>
+        <name>timerCallback</name>
+        <qualifiedname>TITProcessor::timerCallback</qualifiedname>
+        <reimplements refid="classjuce_1_1Timer_1acd7b5a020cd4979f9270dfc5a5634290">timerCallback</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITProcessor.h" line="38" column="10" bodyfile="TITProcessor.cpp" bodystart="386" bodyend="391"/>
+        <references refid="namespaceId_1a0b6593fef7ea05ac6c8f897ac994272f" compoundref="_generated_8cpp" startline="52" endline="52">Id::isClearConfirmActive</references>
+        <references refid="namespaceId_1a4c4d30516333229befa677c51bb7285f" compoundref="_generated_8cpp" startline="51" endline="51">Id::isQuitConfirmActive</references>
+        <references refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" compoundref="_t_i_t_processor_8h" startline="44" endline="44">model</references>
+        <references refid="classjuce_1_1Timer_1a2ff70b860a8c875658b4baa91c8bcef0">juce::Timer::stopTimer</references>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1ae67655ae448ad5cb37cd023e3d4f3107" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -419,16 +851,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITProcessor.h" line="27" column="10" bodyfile="TITProcessor.cpp" bodystart="545" bodyend="556"/>
+        <location file="TITProcessor.h" line="39" column="10" bodyfile="TITProcessor.cpp" bodystart="826" bodyend="841"/>
         <references refid="classjam_1_1HashMap_1a62292e586b9c399c8013b9a18a5b11c8">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::contains</references>
-        <references refid="class_t_i_t_processor_1a45e2702bc2b51cf40148886a9e7e6353" compoundref="_t_i_t_processor_8h" startline="32">events</references>
+        <references refid="class_t_i_t_processor_1a45e2702bc2b51cf40148886a9e7e6353" compoundref="_t_i_t_processor_8h" startline="46">events</references>
         <references refid="structjam_1_1Function_1_1Map_1af9fdde9da6fe4521cb50e87d02c974be">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::get</references>
         <references refid="namespaceId_1a934002dfab36fe1e35022560457d1f85" compoundref="_generated_8cpp" startline="30" endline="30">Id::git</references>
         <references refid="classjuce_1_1ValueTree_1a21ae8143e7abb766a9a3b4961d74be2b">juce::ValueTree::hasType</references>
-        <references refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="372" endline="393">setFooter</references>
-        <references refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="329" endline="370">setHeader</references>
-        <references refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" compoundref="_t_i_t_processor_8cpp" startline="422" endline="543">setMenu</references>
-        <references refid="class_t_i_t_processor_1a83c4c0aa6800e687db5d1d0e2afc4ade" compoundref="_t_i_t_processor_8cpp" startline="395" endline="420">setModeFromOperation</references>
+        <references refid="namespaceId_1a7f5fbb390ae772b42dccf836da2d1566" compoundref="_generated_8cpp" startline="88" endline="88">Id::preferences</references>
+        <references refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="648" endline="669">setFooter</references>
+        <references refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="605" endline="646">setHeader</references>
+        <references refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" compoundref="_t_i_t_processor_8cpp" startline="698" endline="824">setMenu</references>
+        <references refid="class_t_i_t_processor_1a83c4c0aa6800e687db5d1d0e2afc4ade" compoundref="_t_i_t_processor_8cpp" startline="671" endline="696">setModeFromOperation</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a1a65838dfb8e2b7c964245ac73fbde22" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
@@ -452,9 +885,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITProcessor.h" line="28" column="10" bodyfile="TITProcessor.cpp" bodystart="558" bodyend="562"/>
-        <references refid="namespaceId_1a1534ea54a3f830ba737a4e6dc19a9ff1" compoundref="_generated_8cpp" startline="111" endline="111">Id::header</references>
-        <references refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="329" endline="370">setHeader</references>
+        <location file="TITProcessor.h" line="40" column="10" bodyfile="TITProcessor.cpp" bodystart="843" bodyend="847"/>
+        <references refid="namespaceId_1a1534ea54a3f830ba737a4e6dc19a9ff1" compoundref="_generated_8cpp" startline="110" endline="110">Id::header</references>
+        <references refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="605" endline="646">setHeader</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
       </memberdef>
     </sectiondef>
@@ -470,9 +903,15 @@
         </childnode>
         <childnode refid="3" relation="private-inheritance">
         </childnode>
+        <childnode refid="4" relation="private-inheritance">
+        </childnode>
       </node>
       <node id="2">
         <label>jam::TerminalAppProcessor</label>
+      </node>
+      <node id="4">
+        <label>juce::Timer</label>
+        <link refid="classjuce_1_1Timer" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
       <node id="3">
         <label>juce::ValueTree::Listener</label>
@@ -480,44 +919,44 @@
       </node>
     </inheritancegraph>
     <collaborationgraph>
-      <node id="6">
+      <node id="7">
         <label>TITGitProcessor</label>
         <link refid="class_t_i_t_git_processor"/>
-        <childnode refid="7" relation="usage">
+        <childnode refid="8" relation="usage">
           <edgelabel>console</edgelabel>
           <edgelabel>patch</edgelabel>
         </childnode>
-        <childnode refid="117" relation="usage">
+        <childnode refid="118" relation="usage">
           <edgelabel>versions</edgelabel>
         </childnode>
-        <childnode refid="23" relation="usage">
+        <childnode refid="24" relation="usage">
           <edgelabel>gitTag</edgelabel>
           <edgelabel>titTag</edgelabel>
         </childnode>
-        <childnode refid="14" relation="usage">
+        <childnode refid="15" relation="usage">
           <edgelabel>model</edgelabel>
         </childnode>
-        <childnode refid="118" relation="usage">
+        <childnode refid="119" relation="usage">
           <edgelabel>pool</edgelabel>
         </childnode>
-        <childnode refid="119" relation="usage">
+        <childnode refid="120" relation="usage">
           <edgelabel>pendingCommandLines</edgelabel>
           <edgelabel>pendingFallbackCommandLines</edgelabel>
         </childnode>
-        <childnode refid="34" relation="usage">
+        <childnode refid="35" relation="usage">
           <edgelabel>records</edgelabel>
         </childnode>
-        <childnode refid="20" relation="usage">
+        <childnode refid="21" relation="usage">
           <edgelabel>pendingRecords</edgelabel>
         </childnode>
-        <childnode refid="121" relation="usage">
+        <childnode refid="122" relation="usage">
           <edgelabel>feedCompletion</edgelabel>
         </childnode>
       </node>
-      <node id="14">
+      <node id="15">
         <label>TITModel</label>
         <link refid="class_t_i_t_model"/>
-        <childnode refid="15" relation="public-inheritance">
+        <childnode refid="16" relation="public-inheritance">
         </childnode>
       </node>
       <node id="1">
@@ -527,414 +966,434 @@
         </childnode>
         <childnode refid="3" relation="private-inheritance">
         </childnode>
-        <childnode refid="4" relation="usage">
+        <childnode refid="4" relation="private-inheritance">
+        </childnode>
+        <childnode refid="5" relation="usage">
           <edgelabel>model</edgelabel>
         </childnode>
-        <childnode refid="6" relation="usage">
+        <childnode refid="7" relation="usage">
           <edgelabel>git</edgelabel>
         </childnode>
-        <childnode refid="123" relation="usage">
+        <childnode refid="124" relation="usage">
           <edgelabel>events</edgelabel>
         </childnode>
+        <childnode refid="125" relation="usage">
+          <edgelabel>commands</edgelabel>
+        </childnode>
+        <childnode refid="126" relation="usage">
+          <edgelabel>confirmedCommands</edgelabel>
+        </childnode>
       </node>
-      <node id="7">
+      <node id="8">
         <label>TITRunProcessor</label>
         <link refid="class_t_i_t_run_processor"/>
-        <childnode refid="8" relation="private-inheritance">
+        <childnode refid="9" relation="private-inheritance">
         </childnode>
-        <childnode refid="11" relation="private-inheritance">
-        </childnode>
-        <childnode refid="12" relation="usage">
-          <edgelabel>userInterfaceGetters</edgelabel>
+        <childnode refid="12" relation="private-inheritance">
         </childnode>
         <childnode refid="13" relation="usage">
-          <edgelabel>chainEvents</edgelabel>
+          <edgelabel>userInterfaceGetters</edgelabel>
         </childnode>
         <childnode refid="14" relation="usage">
+          <edgelabel>chainEvents</edgelabel>
+        </childnode>
+        <childnode refid="15" relation="usage">
           <edgelabel>model</edgelabel>
         </childnode>
-        <childnode refid="23" relation="usage">
+        <childnode refid="24" relation="usage">
           <edgelabel>tag</edgelabel>
           <edgelabel>terminalTag</edgelabel>
         </childnode>
-        <childnode refid="15" relation="usage">
+        <childnode refid="16" relation="usage">
           <edgelabel>state</edgelabel>
         </childnode>
-        <childnode refid="24" relation="usage">
+        <childnode refid="25" relation="usage">
           <edgelabel>winsizeAttachment</edgelabel>
         </childnode>
-        <childnode refid="32" relation="usage">
+        <childnode refid="33" relation="usage">
           <edgelabel>pendingInput</edgelabel>
         </childnode>
-        <childnode refid="34" relation="usage">
+        <childnode refid="35" relation="usage">
           <edgelabel>images</edgelabel>
           <edgelabel>input</edgelabel>
         </childnode>
-        <childnode refid="36" relation="usage">
+        <childnode refid="37" relation="usage">
           <edgelabel>liveSlots</edgelabel>
         </childnode>
-        <childnode refid="39" relation="usage">
+        <childnode refid="40" relation="usage">
           <edgelabel>device</edgelabel>
         </childnode>
-        <childnode refid="42" relation="usage">
+        <childnode refid="43" relation="usage">
           <edgelabel>ttyResize</edgelabel>
         </childnode>
-        <childnode refid="43" relation="usage">
+        <childnode refid="44" relation="usage">
           <edgelabel>tty</edgelabel>
         </childnode>
-        <childnode refid="47" relation="usage">
+        <childnode refid="48" relation="usage">
           <edgelabel>terminalProcessor</edgelabel>
         </childnode>
-        <childnode refid="98" relation="usage">
+        <childnode refid="99" relation="usage">
           <edgelabel>terminalBuffer</edgelabel>
         </childnode>
-        <childnode refid="106" relation="usage">
+        <childnode refid="107" relation="usage">
           <edgelabel>swap</edgelabel>
         </childnode>
       </node>
-      <node id="48">
+      <node id="49">
         <label>jam::AnsiDocument::Pen</label>
         <link refid="structjam_1_1AnsiDocument_1_1Pen" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="49" relation="usage">
+        <childnode refid="50" relation="usage">
           <edgelabel>attributes</edgelabel>
         </childnode>
-        <childnode refid="50" relation="usage">
+        <childnode refid="51" relation="usage">
           <edgelabel>cells</edgelabel>
         </childnode>
-        <childnode refid="56" relation="usage">
+        <childnode refid="57" relation="usage">
           <edgelabel>columns</edgelabel>
           <edgelabel>fills</edgelabel>
           <edgelabel>images</edgelabel>
         </childnode>
-        <childnode refid="57" relation="usage">
+        <childnode refid="58" relation="usage">
           <edgelabel>coveringImages</edgelabel>
         </childnode>
       </node>
-      <node id="16">
+      <node id="17">
         <label>jam::AnyMap&lt; typename TypeOfCriticalSectionToUse &gt;</label>
         <link refid="classjam_1_1AnyMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="17" relation="public-inheritance">
-        </childnode>
-        <childnode refid="18" relation="usage">
-          <edgelabel>entries</edgelabel>
+        <childnode refid="18" relation="public-inheritance">
         </childnode>
         <childnode refid="19" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+        <childnode refid="20" relation="usage">
           <edgelabel>types</edgelabel>
         </childnode>
       </node>
-      <node id="57">
+      <node id="58">
         <label>jam::Array&lt; Element * &gt;</label>
         <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="17" relation="public-inheritance">
+        <childnode refid="18" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="103">
+      <node id="104">
         <label>jam::Array&lt; bool &gt;</label>
         <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="17" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="53">
-        <label>jam::Array&lt; int &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="17" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="101">
-        <label>jam::Array&lt; jam::Array&lt; jam::TerminalBuffer::Placement&lt; juce::MemoryBlock &gt; &gt; &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="17" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="100">
-        <label>jam::Array&lt; jam::Array&lt; jam::TerminalBuffer::Placement&lt; juce::int64 &gt; &gt; &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="17" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="51">
-        <label>jam::Array&lt; jam::AttributedChar &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="17" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="99">
-        <label>jam::Array&lt; jam::AttributedString &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="17" relation="public-inheritance">
+        <childnode refid="18" relation="public-inheritance">
         </childnode>
       </node>
       <node id="54">
-        <label>jam::Array&lt; jam::AttributedString::Link &gt;</label>
+        <label>jam::Array&lt; int &gt;</label>
         <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="17" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="56">
-        <label>jam::Array&lt; jam::Document::Token &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="17" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="52">
-        <label>jam::Array&lt; jam::Grapheme::Entry &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="17" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="76">
-        <label>jam::Array&lt; jam::TerminalKittyDecoder::StoredImage &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="17" relation="public-inheritance">
+        <childnode refid="18" relation="public-inheritance">
         </childnode>
       </node>
       <node id="102">
-        <label>jam::Array&lt; juce::int64 &gt;</label>
+        <label>jam::Array&lt; jam::Array&lt; jam::TerminalBuffer::Placement&lt; juce::MemoryBlock &gt; &gt; &gt;</label>
         <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="17" relation="public-inheritance">
+        <childnode refid="18" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="101">
+        <label>jam::Array&lt; jam::Array&lt; jam::TerminalBuffer::Placement&lt; juce::int64 &gt; &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="18" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="52">
+        <label>jam::Array&lt; jam::AttributedChar &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="18" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="100">
+        <label>jam::Array&lt; jam::AttributedString &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="18" relation="public-inheritance">
         </childnode>
       </node>
       <node id="55">
+        <label>jam::Array&lt; jam::AttributedString::Link &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="18" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="57">
+        <label>jam::Array&lt; jam::Document::Token &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="18" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="53">
+        <label>jam::Array&lt; jam::Grapheme::Entry &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="18" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="77">
+        <label>jam::Array&lt; jam::TerminalKittyDecoder::StoredImage &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="18" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="103">
+        <label>jam::Array&lt; juce::int64 &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="18" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="56">
         <label>jam::Array&lt; std::pair&lt; juce::Range&lt; int &gt;, int &gt; &gt;</label>
         <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="17" relation="public-inheritance">
+        <childnode refid="18" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="116">
+      <node id="117">
         <label>jam::Array&lt; std::unique_ptr&lt; ObjectClass &gt; &gt;</label>
         <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="17" relation="public-inheritance">
+        <childnode refid="18" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="8">
+      <node id="9">
         <label>jam::AsyncUpdater</label>
         <link refid="classjam_1_1AsyncUpdater" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="9" relation="usage">
+        <childnode refid="10" relation="usage">
           <edgelabel>shouldDeliver</edgelabel>
         </childnode>
-        <childnode refid="10" relation="usage">
+        <childnode refid="11" relation="usage">
           <edgelabel>native</edgelabel>
         </childnode>
       </node>
-      <node id="42">
+      <node id="43">
         <label>jam::AsyncUpdater::Work</label>
         <link refid="classjam_1_1AsyncUpdater_1_1Work" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="10" relation="usage">
+        <childnode refid="11" relation="usage">
           <edgelabel>native</edgelabel>
         </childnode>
       </node>
-      <node id="49">
+      <node id="50">
         <label>jam::AttributedChar</label>
         <link refid="structjam_1_1AttributedChar" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="50">
+      <node id="51">
         <label>jam::AttributedString</label>
         <link refid="classjam_1_1AttributedString" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="51" relation="usage">
+        <childnode refid="52" relation="usage">
           <edgelabel>atoms</edgelabel>
         </childnode>
-        <childnode refid="52" relation="usage">
+        <childnode refid="53" relation="usage">
           <edgelabel>clusters</edgelabel>
         </childnode>
-        <childnode refid="53" relation="usage">
+        <childnode refid="54" relation="usage">
           <edgelabel>fontIds</edgelabel>
           <edgelabel>freeClusterIndices</edgelabel>
         </childnode>
-        <childnode refid="54" relation="usage">
+        <childnode refid="55" relation="usage">
           <edgelabel>links</edgelabel>
         </childnode>
-        <childnode refid="55" relation="usage">
+        <childnode refid="56" relation="usage">
           <edgelabel>linkRuns</edgelabel>
         </childnode>
       </node>
-      <node id="34">
+      <node id="35">
         <label>jam::ByteFIFO</label>
         <link refid="classjam_1_1ByteFIFO" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="35" relation="public-inheritance">
-        </childnode>
-        <childnode refid="36" relation="usage">
-          <edgelabel>fifo</edgelabel>
+        <childnode refid="36" relation="public-inheritance">
         </childnode>
         <childnode refid="37" relation="usage">
+          <edgelabel>fifo</edgelabel>
+        </childnode>
+        <childnode refid="38" relation="usage">
           <edgelabel>native</edgelabel>
         </childnode>
       </node>
-      <node id="38">
+      <node id="39">
         <label>jam::ByteFIFO::Native</label>
         <link refid="structjam_1_1ByteFIFO_1_1Native" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="59">
+      <node id="60">
         <label>jam::Cell::Point</label>
         <link refid="structjam_1_1Cell_1_1Point" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="61">
+      <node id="62">
         <label>jam::Cell::Rectangle</label>
         <link refid="structjam_1_1Cell_1_1Rectangle" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="121">
-        <label>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void()&gt;</label>
+      <node id="125">
+        <label>jam::Function::Map&lt; juce::CommandID, jam::Function::pointerCapacity, void()&gt;</label>
         <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="122" relation="public-inheritance">
+        <childnode refid="123" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="123">
-        <label>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(juce::ValueTree &amp;)&gt;</label>
+      <node id="126">
+        <label>jam::Function::Map&lt; juce::CommandID, jam::Function::pointerCapacity, void(int)&gt;</label>
         <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="122" relation="public-inheritance">
+        <childnode refid="123" relation="public-inheritance">
         </childnode>
       </node>
       <node id="122">
+        <label>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void()&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="123" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="124">
+        <label>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(juce::ValueTree &amp;)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="123" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="123">
         <label>jam::HashMap&lt; KeyType, std::variant&lt; Overload&lt; KeyType, capacity, Signatures &gt;::Slot... &gt; &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="87">
+      <node id="88">
         <label>jam::HashMap&lt; char, void(*)(const Parameters &amp;, jam::TerminalProcessor &amp;, juce::OutputStream &amp;)&gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="13">
+      <node id="14">
         <label>jam::HashMap&lt; juce::Identifier, Function::Map&lt; juce::Identifier, eventCapacity &gt; &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="12">
+      <node id="13">
         <label>jam::HashMap&lt; juce::Identifier, Function::Map&lt; juce::Identifier, getterCapacity &gt; &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="19">
+      <node id="20">
         <label>jam::HashMap&lt; juce::Identifier, jam::AnyMap::Trait &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="22">
+      <node id="23">
         <label>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; ParameterAdapter &gt; &gt; &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="18">
+      <node id="19">
         <label>jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; void, Deleter &gt; &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="73">
+      <node id="74">
         <label>jam::HashMap&lt; std::string_view, void(*)(jam::TerminalITerm2Decoder &amp;, std::string_view, jam::TerminalWinsize)&gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="66">
+      <node id="67">
         <label>jam::LookupTable&lt; int, int, 256 &gt;</label>
         <link refid="structjam_1_1LookupTable" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="67" relation="usage">
+        <childnode refid="68" relation="usage">
           <edgelabel>defaultValue</edgelabel>
         </childnode>
-        <childnode refid="68" relation="usage">
+        <childnode refid="69" relation="usage">
           <edgelabel>slots</edgelabel>
         </childnode>
       </node>
-      <node id="15">
+      <node id="16">
         <label>jam::Model</label>
         <link refid="classjam_1_1Model" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="3" relation="public-inheritance">
         </childnode>
-        <childnode refid="16" relation="usage">
+        <childnode refid="17" relation="usage">
           <edgelabel>params</edgelabel>
         </childnode>
-        <childnode refid="20" relation="usage">
+        <childnode refid="21" relation="usage">
           <edgelabel>state</edgelabel>
         </childnode>
-        <childnode refid="21" relation="usage">
+        <childnode refid="22" relation="usage">
           <edgelabel>valueTreeChanging</edgelabel>
         </childnode>
-        <childnode refid="22" relation="usage">
+        <childnode refid="23" relation="usage">
           <edgelabel>adapters</edgelabel>
         </childnode>
       </node>
-      <node id="25">
+      <node id="26">
         <label>jam::Model::ParameterAttachment</label>
         <link refid="classjam_1_1Model_1_1ParameterAttachment" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="26" relation="private-inheritance">
-        </childnode>
         <childnode refid="27" relation="private-inheritance">
         </childnode>
-        <childnode refid="28" relation="usage">
+        <childnode refid="28" relation="private-inheritance">
+        </childnode>
+        <childnode refid="29" relation="usage">
           <edgelabel>parameter</edgelabel>
         </childnode>
-        <childnode refid="31" relation="usage">
+        <childnode refid="32" relation="usage">
           <edgelabel>lastValue</edgelabel>
         </childnode>
       </node>
-      <node id="115">
+      <node id="116">
         <label>jam::Owner&lt; juce::MemoryOutputStream &gt;</label>
         <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="116" relation="usage">
+        <childnode refid="117" relation="usage">
           <edgelabel>entries</edgelabel>
         </childnode>
       </node>
-      <node id="28">
+      <node id="29">
         <label>jam::ParameterBase</label>
         <link refid="structjam_1_1ParameterBase" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="23" relation="usage">
+        <childnode refid="24" relation="usage">
           <edgelabel>id</edgelabel>
           <edgelabel>propertyId</edgelabel>
         </childnode>
-        <childnode refid="29" relation="usage">
+        <childnode refid="30" relation="usage">
           <edgelabel>needsUpdate</edgelabel>
         </childnode>
-        <childnode refid="21" relation="usage">
+        <childnode refid="22" relation="usage">
           <edgelabel>listenerLock</edgelabel>
         </childnode>
-        <childnode refid="30" relation="usage">
+        <childnode refid="31" relation="usage">
           <edgelabel>listeners</edgelabel>
         </childnode>
       </node>
-      <node id="26">
+      <node id="27">
         <label>jam::ParameterBase::Listener</label>
         <link refid="structjam_1_1ParameterBase_1_1Listener" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="4">
+      <node id="5">
         <label>jam::SharedInstance&lt; TITModel &gt;</label>
         <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="5" relation="usage">
+        <childnode refid="6" relation="usage">
           <edgelabel>object</edgelabel>
         </childnode>
       </node>
       <node id="2">
         <label>jam::TerminalAppProcessor</label>
       </node>
-      <node id="98">
+      <node id="99">
         <label>jam::TerminalBuffer</label>
         <link refid="classjam_1_1TerminalBuffer" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="99" relation="usage">
+        <childnode refid="100" relation="usage">
           <edgelabel>alternate</edgelabel>
           <edgelabel>rows</edgelabel>
         </childnode>
-        <childnode refid="100" relation="usage">
+        <childnode refid="101" relation="usage">
           <edgelabel>alternateImagePlacements</edgelabel>
           <edgelabel>imagePlacements</edgelabel>
         </childnode>
-        <childnode refid="101" relation="usage">
+        <childnode refid="102" relation="usage">
           <edgelabel>inlineImagePlacements</edgelabel>
         </childnode>
-        <childnode refid="102" relation="usage">
+        <childnode refid="103" relation="usage">
           <edgelabel>outputBlocks</edgelabel>
           <edgelabel>releasedImages</edgelabel>
         </childnode>
-        <childnode refid="103" relation="usage">
+        <childnode refid="104" relation="usage">
           <edgelabel>closedRows</edgelabel>
           <edgelabel>continuedRows</edgelabel>
           <edgelabel>wrappedRows</edgelabel>
         </childnode>
-        <childnode refid="53" relation="usage">
+        <childnode refid="54" relation="usage">
           <edgelabel>rowWidths</edgelabel>
         </childnode>
-        <childnode refid="36" relation="usage">
+        <childnode refid="37" relation="usage">
           <edgelabel>fifo</edgelabel>
         </childnode>
-        <childnode refid="104" relation="usage">
+        <childnode refid="105" relation="usage">
           <edgelabel>numWrittenRows</edgelabel>
         </childnode>
-        <childnode refid="105" relation="usage">
+        <childnode refid="106" relation="usage">
           <edgelabel>firstHistoryRow</edgelabel>
         </childnode>
       </node>
-      <node id="64">
+      <node id="65">
         <label>jam::TerminalITerm2Decoder</label>
         <link refid="classjam_1_1TerminalITerm2Decoder" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="45" relation="usage">
+        <childnode refid="46" relation="usage">
           <edgelabel>filePrefix</edgelabel>
           <edgelabel>gifSignature</edgelabel>
           <edgelabel>heightKey</edgelabel>
@@ -943,99 +1402,99 @@
           <edgelabel>sizeKey</edgelabel>
           <edgelabel>widthKey</edgelabel>
         </childnode>
-        <childnode refid="65" relation="usage">
+        <childnode refid="66" relation="usage">
           <edgelabel>header</edgelabel>
         </childnode>
-        <childnode refid="66" relation="usage">
+        <childnode refid="67" relation="usage">
           <edgelabel>jpegMarkerTypes</edgelabel>
         </childnode>
-        <childnode refid="69" relation="usage">
+        <childnode refid="70" relation="usage">
           <edgelabel>signatures</edgelabel>
         </childnode>
-        <childnode refid="71" relation="usage">
+        <childnode refid="72" relation="usage">
           <edgelabel>jpegMarkerReading</edgelabel>
         </childnode>
-        <childnode refid="72" relation="usage">
+        <childnode refid="73" relation="usage">
           <edgelabel>headerReading</edgelabel>
         </childnode>
-        <childnode refid="73" relation="usage">
+        <childnode refid="74" relation="usage">
           <edgelabel>argumentSetters</edgelabel>
         </childnode>
       </node>
-      <node id="112">
+      <node id="113">
         <label>jam::TerminalImageRecord</label>
         <link refid="classjam_1_1TerminalImageRecord" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="113" relation="usage">
+        <childnode refid="114" relation="usage">
           <edgelabel>imageData</edgelabel>
         </childnode>
       </node>
-      <node id="74">
+      <node id="75">
         <label>jam::TerminalKittyDecoder</label>
         <link refid="classjam_1_1TerminalKittyDecoder" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="75" relation="usage">
+        <childnode refid="76" relation="usage">
           <edgelabel>arguments</edgelabel>
         </childnode>
-        <childnode refid="76" relation="usage">
+        <childnode refid="77" relation="usage">
           <edgelabel>storedImages</edgelabel>
         </childnode>
-        <childnode refid="45" relation="usage">
+        <childnode refid="46" relation="usage">
           <edgelabel>numberKey</edgelabel>
           <edgelabel>replyOpen</edgelabel>
         </childnode>
-        <childnode refid="77" relation="usage">
+        <childnode refid="78" relation="usage">
           <edgelabel>replyStatuses</edgelabel>
         </childnode>
-        <childnode refid="78" relation="usage">
+        <childnode refid="79" relation="usage">
           <edgelabel>keyConstruction</edgelabel>
         </childnode>
       </node>
-      <node id="75">
+      <node id="76">
         <label>jam::TerminalKittyDecoder::Arguments</label>
         <link refid="structjam_1_1TerminalKittyDecoder_1_1Arguments" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="47">
+      <node id="48">
         <label>jam::TerminalProcessor</label>
         <link refid="classjam_1_1TerminalProcessor" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="34" relation="usage">
+        <childnode refid="35" relation="usage">
           <edgelabel>buffer</edgelabel>
           <edgelabel>reply</edgelabel>
         </childnode>
-        <childnode refid="48" relation="usage">
+        <childnode refid="49" relation="usage">
           <edgelabel>pen</edgelabel>
         </childnode>
-        <childnode refid="58" relation="usage">
+        <childnode refid="59" relation="usage">
           <edgelabel>savedPens</edgelabel>
         </childnode>
-        <childnode refid="59" relation="usage">
+        <childnode refid="60" relation="usage">
           <edgelabel>cursor</edgelabel>
         </childnode>
-        <childnode refid="60" relation="usage">
+        <childnode refid="61" relation="usage">
           <edgelabel>savedCursors</edgelabel>
         </childnode>
-        <childnode refid="61" relation="usage">
+        <childnode refid="62" relation="usage">
           <edgelabel>previewBox</edgelabel>
           <edgelabel>scrollingRegion</edgelabel>
         </childnode>
-        <childnode refid="62" relation="usage">
+        <childnode refid="63" relation="usage">
           <edgelabel>keyboardFlags</edgelabel>
           <edgelabel>numKeyboardModes</edgelabel>
         </childnode>
-        <childnode refid="63" relation="usage">
+        <childnode refid="64" relation="usage">
           <edgelabel>keyboardModes</edgelabel>
         </childnode>
-        <childnode refid="64" relation="usage">
+        <childnode refid="65" relation="usage">
           <edgelabel>iterm2Decoder</edgelabel>
         </childnode>
-        <childnode refid="74" relation="usage">
+        <childnode refid="75" relation="usage">
           <edgelabel>kittyDecoder</edgelabel>
         </childnode>
-        <childnode refid="79" relation="usage">
+        <childnode refid="80" relation="usage">
           <edgelabel>transitImages</edgelabel>
         </childnode>
-        <childnode refid="80" relation="usage">
+        <childnode refid="81" relation="usage">
           <edgelabel>winsize</edgelabel>
         </childnode>
-        <childnode refid="45" relation="usage">
+        <childnode refid="46" relation="usage">
           <edgelabel>commandLineKey</edgelabel>
           <edgelabel>deviceAttributesReply</edgelabel>
           <edgelabel>eveMarker</edgelabel>
@@ -1045,195 +1504,199 @@
           <edgelabel>statusReply</edgelabel>
           <edgelabel>versionReplyStart</edgelabel>
         </childnode>
-        <childnode refid="81" relation="usage">
+        <childnode refid="82" relation="usage">
           <edgelabel>screenConstruction</edgelabel>
         </childnode>
-        <childnode refid="82" relation="usage">
+        <childnode refid="83" relation="usage">
           <edgelabel>controlConstruction</edgelabel>
         </childnode>
-        <childnode refid="83" relation="usage">
+        <childnode refid="84" relation="usage">
           <edgelabel>csiConstruction</edgelabel>
         </childnode>
-        <childnode refid="85" relation="usage">
+        <childnode refid="86" relation="usage">
           <edgelabel>privateModeConstruction</edgelabel>
         </childnode>
-        <childnode refid="86" relation="usage">
+        <childnode refid="87" relation="usage">
           <edgelabel>eraseInDisplayConstruction</edgelabel>
         </childnode>
-        <childnode refid="87" relation="usage">
+        <childnode refid="88" relation="usage">
           <edgelabel>keyboardConstruction</edgelabel>
         </childnode>
-        <childnode refid="88" relation="usage">
+        <childnode refid="89" relation="usage">
           <edgelabel>eraseInLineConstruction</edgelabel>
         </childnode>
-        <childnode refid="89" relation="usage">
+        <childnode refid="90" relation="usage">
           <edgelabel>oscConstruction</edgelabel>
         </childnode>
-        <childnode refid="90" relation="usage">
+        <childnode refid="91" relation="usage">
           <edgelabel>shellIntegrationConstruction</edgelabel>
         </childnode>
-        <childnode refid="91" relation="usage">
+        <childnode refid="92" relation="usage">
           <edgelabel>imageHeaderConstruction</edgelabel>
         </childnode>
-        <childnode refid="92" relation="usage">
+        <childnode refid="93" relation="usage">
           <edgelabel>imageSequenceConstruction</edgelabel>
         </childnode>
-        <childnode refid="93" relation="usage">
+        <childnode refid="94" relation="usage">
           <edgelabel>imageConstruction</edgelabel>
         </childnode>
-        <childnode refid="94" relation="usage">
+        <childnode refid="95" relation="usage">
           <edgelabel>payloadDecoding</edgelabel>
         </childnode>
-        <childnode refid="95" relation="usage">
+        <childnode refid="96" relation="usage">
           <edgelabel>payloadSizes</edgelabel>
         </childnode>
-        <childnode refid="96" relation="usage">
+        <childnode refid="97" relation="usage">
           <edgelabel>kittyConstruction</edgelabel>
         </childnode>
-        <childnode refid="97" relation="usage">
+        <childnode refid="98" relation="usage">
           <edgelabel>eveConstruction</edgelabel>
         </childnode>
       </node>
-      <node id="113">
+      <node id="114">
         <label>jam::TerminalRecordRing</label>
         <link refid="classjam_1_1TerminalRecordRing" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="53" relation="usage">
+        <childnode refid="54" relation="usage">
           <edgelabel>cycle</edgelabel>
         </childnode>
       </node>
-      <node id="106">
+      <node id="107">
         <label>jam::TerminalSwap</label>
         <link refid="classjam_1_1TerminalSwap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="107" relation="usage">
+        <childnode refid="108" relation="usage">
           <edgelabel>file</edgelabel>
         </childnode>
-        <childnode refid="112" relation="usage">
+        <childnode refid="113" relation="usage">
           <edgelabel>imageRecord</edgelabel>
         </childnode>
-        <childnode refid="113" relation="usage">
+        <childnode refid="114" relation="usage">
           <edgelabel>lines</edgelabel>
         </childnode>
-        <childnode refid="114" relation="usage">
+        <childnode refid="115" relation="usage">
           <edgelabel>slotExtents</edgelabel>
         </childnode>
-        <childnode refid="115" relation="usage">
+        <childnode refid="116" relation="usage">
           <edgelabel>liveOutputs</edgelabel>
         </childnode>
-        <childnode refid="53" relation="usage">
+        <childnode refid="54" relation="usage">
           <edgelabel>currentStarts</edgelabel>
           <edgelabel>previousStarts</edgelabel>
         </childnode>
       </node>
-      <node id="107">
+      <node id="108">
         <label>jam::TerminalSwapFile</label>
         <link refid="classjam_1_1TerminalSwapFile" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="108" relation="usage">
+        <childnode refid="109" relation="usage">
           <edgelabel>file</edgelabel>
         </childnode>
-        <childnode refid="109" relation="usage">
+        <childnode refid="110" relation="usage">
           <edgelabel>extents</edgelabel>
         </childnode>
       </node>
-      <node id="44">
+      <node id="45">
         <label>jam::TerminalTTY</label>
         <link refid="classjam_1_1TerminalTTY" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="45" relation="usage">
+        <childnode refid="46" relation="usage">
           <edgelabel>programName</edgelabel>
         </childnode>
       </node>
-      <node id="80">
+      <node id="81">
         <label>jam::TerminalWinsize</label>
         <link refid="structjam_1_1TerminalWinsize" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="67">
+      <node id="68">
         <label>jam::Value</label>
         <link refid="structjam_1_1Value" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="39">
+      <node id="40">
         <label>jam::VirtualDevice</label>
         <link refid="classjam_1_1VirtualDevice" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="40" relation="public-inheritance">
+        <childnode refid="41" relation="public-inheritance">
         </childnode>
-        <childnode refid="8" relation="private-inheritance">
+        <childnode refid="9" relation="private-inheritance">
         </childnode>
-        <childnode refid="11" relation="usage">
+        <childnode refid="12" relation="usage">
           <edgelabel>callback</edgelabel>
         </childnode>
-        <childnode refid="29" relation="usage">
+        <childnode refid="30" relation="usage">
           <edgelabel>devicePlaying</edgelabel>
         </childnode>
       </node>
-      <node id="36">
+      <node id="37">
         <label>juce::AbstractFifo</label>
         <link refid="classjuce_1_1AbstractFifo" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="30">
+      <node id="31">
         <label>juce::Array&lt; jam::ParameterBase::Listener * &gt;</label>
         <link refid="classjuce_1_1Array" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="120">
+      <node id="121">
         <label>juce::Array&lt; juce::String &gt;</label>
         <link refid="classjuce_1_1Array" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="27">
+      <node id="28">
         <label>juce::AsyncUpdater</label>
         <link refid="classjuce_1_1AsyncUpdater" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="40">
+      <node id="41">
         <label>juce::AudioIODevice</label>
         <link refid="classjuce_1_1AudioIODevice" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="41" relation="usage">
+        <childnode refid="42" relation="usage">
           <edgelabel>name</edgelabel>
           <edgelabel>typeName</edgelabel>
         </childnode>
       </node>
-      <node id="11">
+      <node id="12">
         <label>juce::AudioIODeviceCallback</label>
         <link refid="classjuce_1_1AudioIODeviceCallback" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="21">
+      <node id="22">
         <label>juce::CriticalSection</label>
         <link refid="classjuce_1_1CriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="17">
+      <node id="18">
         <label>juce::DummyCriticalSection</label>
         <link refid="classjuce_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="23">
+      <node id="24">
         <label>juce::Identifier</label>
         <link refid="classjuce_1_1Identifier" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="23" relation="usage">
+        <childnode refid="24" relation="usage">
           <edgelabel>null</edgelabel>
         </childnode>
       </node>
-      <node id="111">
+      <node id="112">
         <label>juce::MemoryMappedFile</label>
         <link refid="classjuce_1_1MemoryMappedFile" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="35">
+      <node id="36">
         <label>juce::OutputStream</label>
         <link refid="classjuce_1_1OutputStream" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="41">
+      <node id="42">
         <label>juce::String</label>
         <link refid="classjuce_1_1String" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="119">
+      <node id="120">
         <label>juce::StringArray</label>
         <link refid="classjuce_1_1StringArray" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="120" relation="usage">
+        <childnode refid="121" relation="usage">
           <edgelabel>strings</edgelabel>
         </childnode>
       </node>
-      <node id="108">
+      <node id="109">
         <label>juce::TemporaryFile</label>
         <link refid="classjuce_1_1TemporaryFile" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="118">
+      <node id="119">
         <label>juce::ThreadPool</label>
         <link refid="classjuce_1_1ThreadPool" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="20">
+      <node id="4">
+        <label>juce::Timer</label>
+        <link refid="classjuce_1_1Timer" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="21">
         <label>juce::ValueTree</label>
         <link refid="classjuce_1_1ValueTree" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
@@ -1241,258 +1704,280 @@
         <label>juce::ValueTree::Listener</label>
         <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="31">
+      <node id="32">
         <label>juce::var</label>
         <link refid="classjuce_1_1var" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="117">
+      <node id="118">
         <label>std::array&lt; TITRunProcessor, numVersions &gt;</label>
-        <childnode refid="7" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="93">
-        <label>std::array&lt; bool(*)(jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;, jam::ByteFIFO &amp;, juce::OutputStream &amp;, const jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(int), void(int64_t), void(const char *, int)&gt; &amp;events), map::ImageFunction::clipboard+1 &gt;</label>
-        <childnode refid="47" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="96">
-        <label>std::array&lt; bool(*)(jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;, jam::ByteFIFO &amp;, juce::OutputStream &amp;, const jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(int), void(int64_t), void(const char *, int)&gt; &amp;events), map::KittyAction::query+1 &gt;</label>
-        <childnode refid="47" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="95">
-        <label>std::array&lt; int(*)(jam::TerminalProcessor &amp;, const char *, int), map::ImageFunction::clipboard+1 &gt;</label>
-        <childnode refid="47" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="62">
-        <label>std::array&lt; int, map::Screen::alternate+1 &gt;</label>
-      </node>
-      <node id="114">
-        <label>std::array&lt; int, numLiveSlots &gt;</label>
-      </node>
-      <node id="58">
-        <label>std::array&lt; jam::AnsiDocument::Pen, map::Screen::alternate+1 &gt;</label>
-        <childnode refid="48" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="60">
-        <label>std::array&lt; jam::Cell::Point, map::Screen::alternate+1 &gt;</label>
-        <childnode refid="59" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="68">
-        <label>std::array&lt; jam::Value, static_cast&lt; size_t &gt;(Capacity)&gt;</label>
-        <childnode refid="67" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="79">
-        <label>std::array&lt; juce::int64, map::ImageFunction::clipboard+1 &gt;</label>
-      </node>
-      <node id="63">
-        <label>std::array&lt; std::array&lt; int, maxKeyboardModes &gt;, map::Screen::alternate+1 &gt;</label>
-      </node>
-      <node id="69">
-        <label>std::array&lt; std::pair&lt; std::string_view, int &gt;, 3 &gt;</label>
-        <childnode refid="70" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="91">
-        <label>std::array&lt; std::string_view(*)(std::string_view), map::AnsiTokenType::unterminated+1 &gt;</label>
-        <childnode refid="45" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="77">
-        <label>std::array&lt; std::string_view, 2 &gt;</label>
-        <childnode refid="45" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="109">
-        <label>std::array&lt; std::unique_ptr&lt; juce::MemoryMappedFile &gt;, maxExtents &gt;</label>
-        <childnode refid="110" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="65">
-        <label>std::array&lt; uint8_t, headerCapacity &gt;</label>
-      </node>
-      <node id="85">
-        <label>std::array&lt; void(*)(bool, jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;), map::PrivateMode::syncOutput+1 &gt;</label>
-        <childnode refid="47" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="83">
-        <label>std::array&lt; void(*)(const Parameters &amp;, jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;, jam::Colours &amp;, juce::OutputStream &amp;), map::CsiFunction::resetMode+1 &gt;</label>
-        <childnode refid="84" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="72">
-        <label>std::array&lt; void(*)(jam::TerminalITerm2Decoder &amp;), jpegFormat+1 &gt;</label>
-        <childnode refid="64" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="71">
-        <label>std::array&lt; void(*)(jam::TerminalITerm2Decoder &amp;), segmentMarker+1 &gt;</label>
-        <childnode refid="64" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="78">
-        <label>std::array&lt; void(*)(jam::TerminalKittyDecoder::Arguments &amp;, std::string_view), map::KittyKey::target+1 &gt;</label>
-        <childnode refid="75" relation="usage">
+        <childnode refid="8" relation="usage">
           <edgelabel>elements</edgelabel>
         </childnode>
       </node>
       <node id="94">
-        <label>std::array&lt; void(*)(jam::TerminalProcessor &amp;, const char *, int, juce::OutputStream &amp;), map::ImageFunction::clipboard+1 &gt;</label>
-        <childnode refid="47" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="82">
-        <label>std::array&lt; void(*)(jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;), map::ControlFunction::restoreCursor+1 &gt;</label>
-        <childnode refid="47" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="86">
-        <label>std::array&lt; void(*)(jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;), map::EraseInDisplay::eraseSavedLines+1 &gt;</label>
-        <childnode refid="47" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="88">
-        <label>std::array&lt; void(*)(jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;), map::EraseInLine::eraseEntireLine+1 &gt;</label>
-        <childnode refid="47" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="89">
-        <label>std::array&lt; void(*)(std::string_view, char, jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;, jam::ByteFIFO &amp;, juce::OutputStream &amp;, const jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(int), void(int64_t), void(const char *, int)&gt; &amp;events), map::OscFunction::hyperlink+1 &gt;</label>
-        <childnode refid="45" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="92">
-        <label>std::array&lt; void(*)(std::string_view, jam::TerminalProcessor &amp;), map::ImageFunction::clipboard+1 &gt;</label>
-        <childnode refid="45" relation="usage">
+        <label>std::array&lt; bool(*)(jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;, jam::ByteFIFO &amp;, juce::OutputStream &amp;, const jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(int), void(int64_t), void(const char *, int)&gt; &amp;events), map::ImageFunction::clipboard+1 &gt;</label>
+        <childnode refid="48" relation="usage">
           <edgelabel>elements</edgelabel>
         </childnode>
       </node>
       <node id="97">
-        <label>std::array&lt; void(*)(std::string_view, jam::TerminalProcessor &amp;, const jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(int), void(int64_t), void(const char *, int)&gt; &amp;), map::EveOperation::preview+1 &gt;</label>
-        <childnode refid="45" relation="usage">
+        <label>std::array&lt; bool(*)(jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;, jam::ByteFIFO &amp;, juce::OutputStream &amp;, const jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(int), void(int64_t), void(const char *, int)&gt; &amp;events), map::KittyAction::query+1 &gt;</label>
+        <childnode refid="48" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="96">
+        <label>std::array&lt; int(*)(jam::TerminalProcessor &amp;, const char *, int), map::ImageFunction::clipboard+1 &gt;</label>
+        <childnode refid="48" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="63">
+        <label>std::array&lt; int, map::Screen::alternate+1 &gt;</label>
+      </node>
+      <node id="115">
+        <label>std::array&lt; int, numLiveSlots &gt;</label>
+      </node>
+      <node id="59">
+        <label>std::array&lt; jam::AnsiDocument::Pen, map::Screen::alternate+1 &gt;</label>
+        <childnode refid="49" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="61">
+        <label>std::array&lt; jam::Cell::Point, map::Screen::alternate+1 &gt;</label>
+        <childnode refid="60" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="69">
+        <label>std::array&lt; jam::Value, static_cast&lt; size_t &gt;(Capacity)&gt;</label>
+        <childnode refid="68" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="80">
+        <label>std::array&lt; juce::int64, map::ImageFunction::clipboard+1 &gt;</label>
+      </node>
+      <node id="64">
+        <label>std::array&lt; std::array&lt; int, maxKeyboardModes &gt;, map::Screen::alternate+1 &gt;</label>
+      </node>
+      <node id="70">
+        <label>std::array&lt; std::pair&lt; std::string_view, int &gt;, 3 &gt;</label>
+        <childnode refid="71" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="92">
+        <label>std::array&lt; std::string_view(*)(std::string_view), map::AnsiTokenType::unterminated+1 &gt;</label>
+        <childnode refid="46" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="78">
+        <label>std::array&lt; std::string_view, 2 &gt;</label>
+        <childnode refid="46" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="110">
+        <label>std::array&lt; std::unique_ptr&lt; juce::MemoryMappedFile &gt;, maxExtents &gt;</label>
+        <childnode refid="111" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="66">
+        <label>std::array&lt; uint8_t, headerCapacity &gt;</label>
+      </node>
+      <node id="86">
+        <label>std::array&lt; void(*)(bool, jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;), map::PrivateMode::syncOutput+1 &gt;</label>
+        <childnode refid="48" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="84">
+        <label>std::array&lt; void(*)(const Parameters &amp;, jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;, jam::Colours &amp;, juce::OutputStream &amp;), map::CsiFunction::resetMode+1 &gt;</label>
+        <childnode refid="85" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="73">
+        <label>std::array&lt; void(*)(jam::TerminalITerm2Decoder &amp;), jpegFormat+1 &gt;</label>
+        <childnode refid="65" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="72">
+        <label>std::array&lt; void(*)(jam::TerminalITerm2Decoder &amp;), segmentMarker+1 &gt;</label>
+        <childnode refid="65" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="79">
+        <label>std::array&lt; void(*)(jam::TerminalKittyDecoder::Arguments &amp;, std::string_view), map::KittyKey::target+1 &gt;</label>
+        <childnode refid="76" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="95">
+        <label>std::array&lt; void(*)(jam::TerminalProcessor &amp;, const char *, int, juce::OutputStream &amp;), map::ImageFunction::clipboard+1 &gt;</label>
+        <childnode refid="48" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="83">
+        <label>std::array&lt; void(*)(jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;), map::ControlFunction::restoreCursor+1 &gt;</label>
+        <childnode refid="48" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="87">
+        <label>std::array&lt; void(*)(jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;), map::EraseInDisplay::eraseSavedLines+1 &gt;</label>
+        <childnode refid="48" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="89">
+        <label>std::array&lt; void(*)(jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;), map::EraseInLine::eraseEntireLine+1 &gt;</label>
+        <childnode refid="48" relation="usage">
           <edgelabel>elements</edgelabel>
         </childnode>
       </node>
       <node id="90">
+        <label>std::array&lt; void(*)(std::string_view, char, jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;, jam::ByteFIFO &amp;, juce::OutputStream &amp;, const jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(int), void(int64_t), void(const char *, int)&gt; &amp;events), map::OscFunction::hyperlink+1 &gt;</label>
+        <childnode refid="46" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="93">
+        <label>std::array&lt; void(*)(std::string_view, jam::TerminalProcessor &amp;), map::ImageFunction::clipboard+1 &gt;</label>
+        <childnode refid="46" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="98">
+        <label>std::array&lt; void(*)(std::string_view, jam::TerminalProcessor &amp;, const jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(int), void(int64_t), void(const char *, int)&gt; &amp;), map::EveOperation::preview+1 &gt;</label>
+        <childnode refid="46" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="91">
         <label>std::array&lt; void(*)(std::string_view, jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;, const jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(int), void(int64_t), void(const char *, int)&gt; &amp;events), map::ShellIntegrationFunction::promptStart+1 &gt;</label>
-        <childnode refid="45" relation="usage">
+        <childnode refid="46" relation="usage">
           <edgelabel>elements</edgelabel>
         </childnode>
       </node>
-      <node id="81">
+      <node id="82">
         <label>std::array&lt; void(*)(std::string_view, jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;, jam::ByteFIFO &amp;, jam::Colours &amp;, juce::OutputStream &amp;, const jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(int), void(int64_t), void(const char *, int)&gt; &amp;events), map::AnsiTokenType::unterminated &gt;</label>
-        <childnode refid="45" relation="usage">
+        <childnode refid="46" relation="usage">
           <edgelabel>elements</edgelabel>
         </childnode>
       </node>
-      <node id="29">
+      <node id="30">
         <label>std::atomic&lt; bool &gt;</label>
       </node>
-      <node id="9">
+      <node id="10">
         <label>std::atomic&lt; int &gt;</label>
       </node>
-      <node id="105">
+      <node id="106">
         <label>std::atomic&lt; juce::int64 &gt;</label>
       </node>
-      <node id="104">
+      <node id="105">
         <label>std::atomic&lt; uint64_t &gt;</label>
       </node>
-      <node id="33">
+      <node id="34">
         <label>std::basic_string&lt; Char &gt;</label>
       </node>
-      <node id="46">
+      <node id="47">
         <label>std::basic_string_view&lt; Char &gt;</label>
       </node>
-      <node id="84">
+      <node id="85">
         <label>std::pair&lt; std::array&lt; std::string_view, maxCsiParameters &gt;, int &gt;</label>
       </node>
-      <node id="70">
+      <node id="71">
         <label>std::pair&lt; std::string_view, int &gt;</label>
-        <childnode refid="45" relation="usage">
+        <childnode refid="46" relation="usage">
           <edgelabel>first_type</edgelabel>
         </childnode>
       </node>
-      <node id="5">
+      <node id="6">
         <label>std::shared_ptr&lt; ObjectType &gt;</label>
       </node>
-      <node id="32">
+      <node id="33">
         <label>std::string</label>
-        <childnode refid="33" relation="public-inheritance">
+        <childnode refid="34" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="45">
+      <node id="46">
         <label>std::string_view</label>
-        <childnode refid="46" relation="public-inheritance">
+        <childnode refid="47" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="10">
+      <node id="11">
         <label>std::unique_ptr&lt; Native &gt;</label>
       </node>
-      <node id="37">
+      <node id="38">
         <label>std::unique_ptr&lt; jam::ByteFIFO::Native &gt;</label>
-        <childnode refid="38" relation="usage">
+        <childnode refid="39" relation="usage">
           <edgelabel>ptr</edgelabel>
         </childnode>
       </node>
-      <node id="24">
+      <node id="25">
         <label>std::unique_ptr&lt; jam::Model::ParameterAttachment &gt;</label>
-        <childnode refid="25" relation="usage">
+        <childnode refid="26" relation="usage">
           <edgelabel>ptr</edgelabel>
         </childnode>
       </node>
-      <node id="43">
+      <node id="44">
         <label>std::unique_ptr&lt; jam::TerminalTTY &gt;</label>
-        <childnode refid="44" relation="usage">
+        <childnode refid="45" relation="usage">
           <edgelabel>ptr</edgelabel>
         </childnode>
       </node>
-      <node id="110">
+      <node id="111">
         <label>std::unique_ptr&lt; juce::MemoryMappedFile &gt;</label>
-        <childnode refid="111" relation="usage">
+        <childnode refid="112" relation="usage">
           <edgelabel>ptr</edgelabel>
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="TITProcessor.h" line="7" column="1" bodyfile="TITProcessor.h" bodystart="10" bodyend="36"/>
+    <location file="TITProcessor.h" line="7" column="1" bodyfile="TITProcessor.h" bodystart="11" bodyend="52"/>
     <listofallmembers>
+      <member refid="classjuce_1_1Timer_1a5eb2dfa3e6810c268704c159ddcb37bc" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>callAfterDelay</name></member>
+      <member refid="classjuce_1_1Timer_1a6c366b7f5a5d70c270a1e85b8aa45888" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>callPendingTimersSynchronously</name></member>
+      <member refid="class_t_i_t_processor_1a4b8fce3f0fcb7a69031ff9aa1ff69eba" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>cancelActiveMode</name></member>
+      <member refid="class_t_i_t_processor_1a9ac9e473cacf9a52a5c47c9cb554f000" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>commands</name></member>
+      <member refid="class_t_i_t_processor_1aa767212ed1244476dfb454c34179564a" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>confirmedCommands</name></member>
+      <member refid="class_t_i_t_processor_1a62ebf3b8bb3c83d317502c240b3d2251" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>confirmTimeoutMs</name></member>
       <member refid="class_t_i_t_processor_1a573cfd4f1406ba8d340a049cf5f1c373" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>createView</name></member>
       <member refid="class_t_i_t_processor_1a45e2702bc2b51cf40148886a9e7e6353" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>events</name></member>
+      <member refid="class_t_i_t_processor_1a9fbe81004e6ff7071ee5299ea0e2e8c6" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>getEffectiveCommandId</name></member>
       <member refid="class_t_i_t_processor_1a8734a3a2afebb1bc0a620dd5c300b3a3" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>getGit</name></member>
       <member refid="class_t_i_t_processor_1a90cc5302cf2e32583885e04970639fc2" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>getModel</name></member>
+      <member refid="classjuce_1_1Timer_1a3dd602cadcc8e2a3be6aeb6538b8d2c1" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>getTimerInterval</name></member>
       <member refid="class_t_i_t_processor_1a98ca4d57edbe738040b1717a8a5c46d8" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>git</name></member>
+      <member refid="class_t_i_t_processor_1a63a59570c1d63d2f26146587382b036f" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>isCommandActive</name></member>
+      <member refid="classjuce_1_1Timer_1a525f38cc7afdc0696b467bd4ed3f17da" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>isTimerRunning</name></member>
       <member refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>model</name></member>
+      <member refid="class_t_i_t_processor_1a13b2804bb9ecda8b0f916781a950bb85" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>performCommand</name></member>
+      <member refid="class_t_i_t_processor_1abbb0dedcaeef02dc6295db14555a0b10" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>performConfirmedCommand</name></member>
       <member refid="class_t_i_t_processor_1afdb11f4f9e09902412baa97610116040" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>prepare</name></member>
+      <member refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>registerCommands</name></member>
       <member refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>registerEvents</name></member>
       <member refid="class_t_i_t_processor_1abd1cb492682b4baf2d82c1222d4e853d" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>releaseResources</name></member>
+      <member refid="class_t_i_t_processor_1a6a9eaadac8990115c4d94d5fb5a343e4" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>requestClearConfirm</name></member>
+      <member refid="class_t_i_t_processor_1ad02b1e2f4dc8ae5eb7e31bb1c9952abb" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>requestQuit</name></member>
       <member refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>setFooter</name></member>
       <member refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>setHeader</name></member>
       <member refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>setMenu</name></member>
       <member refid="class_t_i_t_processor_1a83c4c0aa6800e687db5d1d0e2afc4ade" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>setModeFromOperation</name></member>
+      <member refid="class_t_i_t_processor_1abbf7cac88e38875519b8d2fd21594d76" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>setPreferenceAutoUpdate</name></member>
+      <member refid="classjuce_1_1Timer_1acb43e06d5742106830080af3d50b422d" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>startTimer</name></member>
+      <member refid="classjuce_1_1Timer_1a49a4cf0bb438ca956bfae44c1010b0f9" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>startTimerHz</name></member>
+      <member refid="classjuce_1_1Timer_1a2ff70b860a8c875658b4baa91c8bcef0" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>stopTimer</name></member>
+      <member refid="classjuce_1_1Timer_1a4517f6b34af45ee3edc05c468959146e" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>Timer</name></member>
+      <member refid="classjuce_1_1Timer_1a2ef75896b7a44dfc641ce2faea04682c" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>Timer</name></member>
+      <member refid="class_t_i_t_processor_1a58159dac60bfe9a9988c95eb48200328" prot="private" virt="virtual"><scope>TITProcessor</scope><name>timerCallback</name></member>
       <member refid="class_t_i_t_processor_1a6e4bcb9f258b044b392acc275bebff84" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>TITProcessor</name></member>
       <member refid="class_t_i_t_processor_1a1a65838dfb8e2b7c964245ac73fbde22" prot="private" virt="virtual"><scope>TITProcessor</scope><name>valueTreeChildAdded</name></member>
       <member refid="classjuce_1_1ValueTree_1_1Listener_1a5fb2f9f798c9ebb48235ba15759fd48b" prot="private" virt="virtual"><scope>TITProcessor</scope><name>valueTreeChildOrderChanged</name></member>
@@ -1501,6 +1986,7 @@
       <member refid="class_t_i_t_processor_1ae67655ae448ad5cb37cd023e3d4f3107" prot="private" virt="virtual"><scope>TITProcessor</scope><name>valueTreePropertyChanged</name></member>
       <member refid="classjuce_1_1ValueTree_1_1Listener_1aa46de90c3746a395792a632219e404f2" prot="private" virt="virtual"><scope>TITProcessor</scope><name>valueTreeRedirected</name></member>
       <member refid="classjuce_1_1ValueTree_1_1Listener_1ab78745617b47f3b12726c0de220e8d9b" prot="private" virt="virtual"><scope>TITProcessor</scope><name>~Listener</name></member>
+      <member refid="classjuce_1_1Timer_1aa1de34211c34295dfa6a658474ae0ae0" prot="private" virt="virtual"><scope>TITProcessor</scope><name>~Timer</name></member>
       <member refid="class_t_i_t_processor_1a966f220249a43119238789ef961aa08e" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>~TITProcessor</name></member>
     </listofallmembers>
   </compounddef>
