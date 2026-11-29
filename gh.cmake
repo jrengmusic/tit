@@ -14,7 +14,7 @@
                          FOR YOUR EYES ONLY, DO NOT EDIT
 ******************************************************************************]]
 
-set(CAST_RELEASE_VERSION "0.0.0")
+set(CAST_RELEASE_VERSION "0.0.1")
 set(CAST_RELEASE_TAG "v${CAST_RELEASE_VERSION}")
 
 if(APPLE)
@@ -33,7 +33,7 @@ elseif(WIN32)
     set(CAST_PACK_platform "Windows")
 endif()
 
-file(GLOB CAST_RELEASE_ASSETS "${CMAKE_CURRENT_LIST_DIR}/${CAST_PACK_folder}/titc v${CAST_RELEASE_VERSION} *")
+file(GLOB CAST_RELEASE_ASSETS "${CMAKE_CURRENT_LIST_DIR}/${CAST_PACK_folder}/tit v${CAST_RELEASE_VERSION} *")
 
 if(NOT CAST_RELEASE_ASSETS)
     message(FATAL_ERROR "CAST: no release asset for ${CAST_RELEASE_TAG} in ${CAST_PACK_folder}")

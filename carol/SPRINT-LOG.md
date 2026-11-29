@@ -111,6 +111,61 @@
 
 ## SPRINT HISTORY
 
+## Sprint 24: Declarative HTML Panel & View Layout, `TITStyle`, Footer, Menu, and Banner ✅
+
+**Date:** 2026-11-29
+**Duration:** not recorded
+
+### Agents Participated
+- TELECASTER: solo implementation across `jam` and `tit` — promoted universal `ViewManager`/`ViewPanel` into `jam_gui`, folded `jam_tui_bootstrap` into `jam_tui`, built `TITStyle`, replaced hand-coded `HeaderView`/`FooterView` with declarative `PanelLayout.html`, wired `ViewLayout.html` with `MenuView` and `BannerView`, added `popupMenuShortcutTextColourId`, fixed style tree overlay merge, updated `tests/switch-state.sh` to use `tests/remote/`, and verified debug builds.
+
+### Files Modified (29 total)
+**JAM (`~/Documents/Poems/dev/jam/`):**
+- `jam_gui/view/jam_ViewManager.{h,cpp}`, `jam_gui/view/jam_ViewPanel.{h,cpp}`, `jam_gui/jam_gui.{h,cpp}` — promoted universal HTML + FlexBox `ViewManager`/`ViewPanel` (`emUnit = 1.0f`, guarded `#if JUCE_MODULE_AVAILABLE_jam_web && ! JUCE_MODULE_AVAILABLE_jam_plugin_bootstrap`); added `setLabelStyle()`, `getLength()`, `getContentExtent()` (auto-sizing nested flex containers with `flex-grow: 0`), visibility filtering in `addFlexItems()`, and `ComponentListener` relayout + `data-parameter` binding in `ViewPanel`.
+- `jam_tui/` (`jam_TerminalApp`, `jam_TerminalAppProcessor`, `jam_TerminalView`) — folded `jam_tui_bootstrap` into `jam_tui` (deleted `jam_tui_bootstrap/`); aligned `TerminalView` with `PluginEditor` (`jam::File::Watcher::Listener`, `std::unique_ptr<jam::StyleTerminal>`).
+- `jam_style/jam_StyleCustom.{h,cpp}` — added `getMetric (const juce::Identifier& metricId) const` delegating directly to `StyleManager::getMetrics<int> (sheet, metricId)`.
+- `jam_terminal/style/jam_StyleTerminal.cpp:25-88` — `getLabelFont()` checks JUCE native `label.getFont().isBold()`; `drawPopupMenuItem()` draws shortcut text bold (`getPopupMenuFont().boldened()`) using `map::ColourId::popupMenuShortcutTextColourId` (falling back to `highlightedTextColourId` when highlighted).
+- `cast/core.md`, `cast/gui.md`, `cast/style.md:287`, `generated/jam_Style.h:343,1138` — aligned flex Cast IDs (`center`, `spaceAround`, `spaceBetween`, `textAlign`) and added `popupMenuShortcutTextColourId` (`0x4a0001b`).
+
+**TIT (`~/Documents/Poems/dev/tit/`):**
+- `Source/TITStyle.{h,cpp}` — new `jam::StyleTerminal` subclass owning 100% of header and footer `ColourId` resolution via `jam::Function::Map` on row type. Deleted hand-coded `Source/HeaderView.{h,cpp}` and `Source/FooterView.{h,cpp}`.
+- `Source/layout/PanelLayout.html`, `Source/layout/ViewLayout.html` — new W3C-compliant HTML layouts for `#HEADER` + `#FOOTER` and 50-50 `#menu` + `#banner` (auto-hiding `#banner` on narrow overflow via `min-width: 24em`).
+- `Source/Separator.{h,cpp}` — new separator component registered for `PanelLayout.html`.
+- `Source/MenuView.{h,cpp}` — new `juce::ListBox` + `juce::ListBoxModel` menu delegating painting to `StyleTerminal::drawPopupMenuItem()`, centering vertically to row count and horizontally to `menuWidth` metric, handling `↑`/`↓`/`j`/`k` navigation skipping separators.
+- `Source/BannerView.{h,cpp}` — new `jam::BrailleComponent` wrapper rendering `getLogo()` with `bannerPadding` metric inner inset.
+- `Source/TITView.{h,cpp}` — registers `Label`, `Spinner`, `Separator`, `MenuView`, `BannerView`; builds `panel` (`PanelLayout.html`) and `editor` (`ViewLayout.html`); owns `File::Watcher`; routes `keyPressed` to `#menu` and `/` / `Escape` mode transitions.
+- `Source/TITModel.cpp:250-268` — fixed `mergeStyleTree()` to overlay `theme.md` properties onto `getDefaultStyleTree()` via per-property `setProperty()` rather than `copyPropertiesFrom()`, keeping `style.css` defaults intact for new or omitted keys.
+- `Source/TITProcessor.{h,cpp}` — removed all `ColourId` logic; added `setFooter()`, `setModeFromOperation()`, and `setMenu()` reading `Source/menu.md` for all 11 menu modes.
+- `Source/style.css:16,79,163-165` — added `--PopupMenu--shortcutTextColourId: var(--preciousPersimmon)` (core `gfx` palette) and `.metrics` entries `menuWidth: 42` and `bannerPadding: 6`.
+- `Source/menu.md:23-31` — added emojis for `view changes` (`🔍`), `incoming outgoing` (`🔀`), `pull rebase` (`📥`), and `unpin` (`📌`).
+- `Source/parameters.md`, `cast/identifiers.md`, `cast/files.md`, `project-info.md` — added `footer` parameter, `Id::banner`, `Id::menuWidth`, `Id::bannerPadding`, `files::panelLayout`, `files::viewLayout`; removed `Id::leftColour`/`Id::rightColour`.
+- `tests/switch-state.sh:6`, `.gitignore:37` — pointed test harness remote to `tests/remote/` covering all 34 git matrix states.
+
+### Alignment Check
+- [x] BLESSED principles followed
+- [x] NAMES.md adhered
+- [x] MANIFESTO.md principles applied
+
+### Problems Solved
+- Blank render after `PanelLayout.html` migration: fixed `ViewManager::getContentExtent()` for `flex-grow: 0` nested containers and removed the `state.getChildWithName().isValid()` guard in `ViewPanel::attachPanelComponents()`.
+- Inline CSS `color:var(--lagoon)` on footer in `PanelLayout.html` shadowed `TITStyle` on `theme.md` reload: removed inline colour so `TITStyle::drawLabel()` resolves `footerViewTextColourId` hierarchically.
+- Stale `~/.config/tit/themes/gfx/theme.md` caused magenta shortcut sentinel and `jam_StyleManager.h:151` assertion on `Id::menuWidth` because `ValueTree::copyPropertiesFrom()` wiped keys missing from disk: replaced with an explicit property overlay loop in `mergeStyleTree()`.
+- Inverted 35/65 menu/banner split caused by asymmetric `min-width: 30em` vs `flex-basis: 0`: balanced `#menu` (`flex-basis:24em;flex-grow:1`) and `#banner` (`flex-grow:1;min-width:24em`) with `menuWidth` and `bannerPadding` metrics.
+
+### State for Continuation
+- `cast cast/spell.md` (`jam`) and `cast cast/spell.md --debug` (`tit`) pass with exit code 0, zero warnings, installed to `~/.local/bin/tit`.
+- Stage 1 (Header + Footer) and Stage 2 (`ViewLayout.html` + `MenuView` + `BannerView` visual layout and navigation) verified by ARCHITECT.
+- Next stage: wire menu item execution (`Return`/`Space` and direct shortcut keys) and sub-views (`ConsoleView`, `InputView`, `HistoryView`, `ConflictView`, `BranchView`, `TextView`) into `TITView` / `TITProcessor`.
+- Verify `jam_plugin_bootstrap` / KANJUT build remains untouched when modifying `jam_gui` or `jam_style`.
+
+### Debts Paid
+- None (no `DEBT.md` at project root)
+
+### Debts Deferred
+- None
+
+---
+
 ## Sprint 23: TIT Part 6 — Insert Mode and the Edit Operators of `jam::TextEditor` ✅
 
 **Date:** 2026-11-16
@@ -354,50 +409,6 @@
 - The doxygen pass is due. Stale blocks: `jam_TerminalBuffer.h` (constructor, VT `writeToStream` "holds no image placement (jassert)", `writeFrame` `@tparam RowWriter`), `jam_TerminalEncoder.h` (`writeRow`: "and a newline", no `@param placements`). New members and the display files have no doxygen.
 - `TerminalWindowsTTY` was rewritten outside this sprint during this session: it reads through `jam::AsyncOutputStream reader` (`jam_TerminalTTY_windows.h:319`). Its `.cpp` file note (`:56`) still names `readWait`. This sprint did not touch it.
 - The record shape of VT input under ConPTY is not measured (tracker, "Facts that execution measures first"). Part 7 measures it.
-
-### Debts Paid
-- None (no DEBT.md at project root)
-
-### Debts Deferred
-- None
-
----
-
-## Sprint 19: TIT Part 2 — SPEC.md Rewritten as the Contract of the C++ TIT ✅
-
-**Date:** 2026-11-15
-**Duration:** not recorded
-
-### Agents Participated
-- COUNSELOR: Claude Opus — Read the tracker canon, the old SPEC, and Parts 10 to 13. Wrote `SPEC.md` (Plan Steps 1 to 9). Validated and applied the Auditor findings. Fixed the contradictions between SPEC, Part 2, and Part 13.
-- Pathfinder: Haiku — Verbatim reads of the legacy string maps, key handlers, dispatchers, menus, dialogs, LFS, header, config, and state detection.
-- Auditor: Opus — One sweep, 30 findings (23 accepted and fixed, 7 rejected with citations).
-
-### Files Modified (4 total)
-- `SPEC.md` — rewritten whole. C++17 / JUCE 8 / JAM / cast stack. Nine sections, each numbered once. Invariants 7, 8, 10, 11 corrected and invariant 13 added (ruling 9). Nine Operation rows with `Pinned`. Marker table with stale rules and ruling 54. Every legacy menu item with emoji, label, shortcut, hint. Pinned, DirtyOperation (ruling 41), Conflicted (resolver, no menu) menus. Startup gate, auto-update, LFS, console, text inputs (`jam::TextEditor`). Dirty Operation Protocol with one stash label. Time travel return with two stashes in order. One history browser with five feeds (rulings 19, 39, 40). Conflict resolver labels. Pin, pull with rebase, rebase onto, interactive rebase. Header texts. Error handling table. Banner and `--help` (rulings 23, 24, 33). Command table, key table, owner-key table, dialogs, footer, error, output, and console texts. User files `user.md`, `keys.md`, `themes/<name>/theme.md` (rulings 17, 38, 43, 45 to 47). No layout drawing (ruling 7).
-- `PLAN-tit-2-spec.md` — the citations of `carol/SPRINT-LOG.md` Sprints 2, 3, 5, 8, 10 replaced with legacy code lines (that log holds Sprints 14 to 18 only). Step 4 table: Conflicted and DirtyOperation rows follow ruling 41 and Part 12 items 4, 6, 8.
-- `PLAN-tit-13-setup.md` — Closed by a read, item 19: the narration lines of a chain show in the footer (ruling 3; the console holds only the bytes of the tool, ruling 58). Item 22: `TimelineSyncMessages` listed in SPEC 6.6 as never shown. Step 3 item 6: eight narration rows added to `## footer`.
-- `PLAN-tit-0-tracker.md` — Status row 2.
-
-### Alignment Check
-- [x] BLESSED principles followed — SPEC states behavior and data, no layout and no class (Encapsulation). One table for commands, keys, markers, dialogs (SSOT).
-- [x] NAMES.md adhered — new dialog key `time_travel_return_dirty_stash` takes the family of Part 12 `timeTravelReturnDirtyStash`. No `kind`.
-- [x] MANIFESTO.md principles applied — every string traced to a legacy literal, a ruling, or a part text.
-- [x] ASD-STE100 — the Auditor's over-long and passive sentences rewritten.
-
-### Problems Solved
-- SPEC named Go, Bubble Tea, Lip Gloss, XML themes, and `IMPLEMENTATION_PLAN.md`. Replaced by the C++ stack and the markdown config files.
-- SPEC said "no abort in menu" while its own Section 5 and the code gave aborts. Invariants corrected.
-- SPEC said `ssh-keygen -t ed25519`; the code runs `rsa -b 4096` (`legacy/git/ssh.go:37`). SPEC follows the code.
-- Stashes had three labels in the first draft. One label, `TIT DIRTY-OP SNAPSHOT` (Part 12 item 2).
-- A dirty time travel would detect as `DirtyOperation`. `DirtyOperation` now needs HEAD on a branch (Part 12 item 3).
-- Interactive rebase while pinned contradicted ruling 8. It is inactive while `Pinned`. Rewind or time travel while pinned ends the pin; SPEC states it.
-- Part 2 Step 8 carried the output texts; Part 13 item 19 dropped them. Legacy reads them (78 reads in 14 files), so ruling 3 keeps them; they show in the footer.
-
-### State for Continuation
-- Part 2 changes no code. No build.
-- Six SPEC choices that differ from the Part 2 plan text are recorded in that plan's Step 4 table and in this entry: DirtyOperation and Conflicted menus; dirty time travel stashes with no second question (`SPEC.md` old lines 677-681); quit timeout 2s and floor 70×20 (`PLAN-tit-10-views.md:438,443`); output texts in the footer.
-- Parts 10 to 13 cite old `SPEC.md` line numbers (for example `tit/SPEC.md:350-357`). Those lines now hold the new text. Each part that executes reads its cited SPEC section by name, not by line.
 
 ### Debts Paid
 - None (no DEBT.md at project root)

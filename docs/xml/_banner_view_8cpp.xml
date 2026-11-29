@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_banner_view_8cpp" kind="file" language="C++">
+    <compoundname>BannerView.cpp</compoundname>
+    <includes refid="_banner_view_8h" local="yes">BannerView.h</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>BannerView.cpp</label>
+        <link refid="_banner_view_8cpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>BannerView.h</label>
+        <link refid="_banner_view_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>Logo.h</label>
+        <link refid="_logo_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>Files.h</label>
+        <link refid="_files_8h"/>
+      </node>
+      <node id="4">
+        <label>generated/Generated.h</label>
+        <link refid="_generated_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Identifiers.h</label>
+        <link refid="_identifiers_8h"/>
+      </node>
+      <node id="5">
+        <label>ProjectInfo.h</label>
+        <link refid="_project_info_8h"/>
+      </node>
+      <node id="7">
+        <label>Text.h</label>
+        <link refid="_text_8h"/>
+      </node>
+      <node id="3">
+        <label>JuceHeader.h</label>
+      </node>
+    </incdepgraph>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_banner_view_8h" kindref="compound">BannerView.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3" refid="class_banner_view_1a9fd2c377786b14e75a928f852fda55ed" refkind="member"><highlight class="normal"><ref refid="class_banner_view_1a9fd2c377786b14e75a928f852fda55ed" kindref="member">BannerView::BannerView</ref>()</highlight></codeline>
+<codeline lineno="4"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjuce_1_1Component_1a862fe9788d2f2a16f9ad2bb7d8f2e0ec" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">setOpaque</ref><sp/>(</highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjuce_1_1Component_1a2b0bfe259bcbc2e4f87d972aba0d0f1c" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">setInterceptsMouseClicks</ref><sp/>(</highlight><highlight class="keyword">false</highlight><highlight class="normal">,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_banner_view_1a4b82ebbb15962bb543e2c9294c14a8dc" kindref="member">braille</ref>.<ref refid="classjam_1_1BrailleComponent_1a5cd38f6c953aa21c8832ee3035842182" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">setImage</ref><sp/>(<ref refid="_logo_8cpp_1a0b0ac4e99084daabf2827262f9719425" kindref="member">getLogo</ref>());</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjuce_1_1Component_1a7cc925a367e95b3807255f8b4a94dddd" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">addAndMakeVisible</ref><sp/>(<ref refid="class_banner_view_1a4b82ebbb15962bb543e2c9294c14a8dc" kindref="member">braille</ref>);</highlight></codeline>
+<codeline lineno="9"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11" refid="class_banner_view_1a5dbcb6a75fca665c51737225c33401e3" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_banner_view_1a5dbcb6a75fca665c51737225c33401e3" kindref="member">BannerView::resized</ref>()</highlight></codeline>
+<codeline lineno="12"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>area<sp/>{<sp/><ref refid="classjuce_1_1Component_1ad886e26b7514369fe38fdc03074b7c80" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getLocalBounds</ref>()<sp/>};</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">*<sp/>style<sp/>{<sp/></highlight><highlight class="keyword">dynamic_cast&lt;</highlight><highlight class="keyword">const<sp/></highlight><highlight class="normal"><ref refid="classjam_1_1StyleCustom" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::StyleCustom</ref>*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(&amp;<ref refid="classjuce_1_1Component_1ad55f2def99fd7d05f6a71ef505e1a43b" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getLookAndFeel</ref>())<sp/>};</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>padding<sp/>{<sp/>style<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal"><sp/>?<sp/>style-&gt;getMetric<sp/>(<ref refid="namespaceId_1aa9e7e0deda5d5e37ec1b6bb7ffa7ba07" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::bannerPadding</ref>)<sp/>:<sp/>0<sp/>};</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_banner_view_1a4b82ebbb15962bb543e2c9294c14a8dc" kindref="member">braille</ref>.<ref refid="classjuce_1_1Component_1ab0878fbc1094b820133124bdd2452630" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">setBounds</ref><sp/>(area.reduced<sp/>(padding,<sp/>padding<sp/>/<sp/>2));</highlight></codeline>
+<codeline lineno="17"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="BannerView.cpp"/>
+  </compounddef>
+</doxygen>

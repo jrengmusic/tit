@@ -23,14 +23,14 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 +------------------+-------+--------------------------------------------------+-----------+--------------------------------------------------+
 | name             | type  | value                                            | format    | description                                      |
 +==================+=======+==================================================+===========+==================================================+
-| projectName      | @char | titc                                             | toLiteral | Terminal Interface for git                       |
+| projectName      | @char | tit                                              | toLiteral | Terminal Interface for git                       |
 | companyName      | @char | JRENG                                            | toLiteral | Company name.                                    |
 | legalCompanyName | @char | Jubilant Research of Eclectic Novelty Generation | toLiteral | Full legal company name.                         |
-| versionString    | @char | 0.0.0                                            | toLiteral | Product version string.                          |
-| versionNumber    | int   | 0x0                                              |           | Product version, JUCE hex encoding.              |
+| versionString    | @char | 0.0.1                                            | toLiteral | Product version string.                          |
+| versionNumber    | int   | 0x1                                              |           | Product version, JUCE hex encoding.              |
 | productWebsite   | @char | `https://jrengmusic.com`                         |           | Product website URL.                             |
 | companyEmail     | @char | info@jrengmusic.com                              | toLiteral | Company contact email.                           |
-| presetExtension  | @char | titc                                             | toLiteral | Preset file extension, without the leading dot.  |
+| presetExtension  | @char | tit                                              | toLiteral | Preset file extension, without the leading dot.  |
 | presetDefault    | @char | INIT                                             | toLiteral | Default init preset name, without the extension. |
 +------------------+-------+--------------------------------------------------+-----------+--------------------------------------------------+
 
@@ -41,7 +41,7 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 +=============================+===============================================+==========================================+
 | projectDescription          | Terminal Interface for git                    | Project description, single line         |
 +-----------------------------+-----------------------------------------------+------------------------------------------+
-| banner                      | titc                                          | Banner artwork, printed at configuretime |
+| banner                      | tit                                           | Banner artwork, printed at configuretime |
 +-----------------------------+-----------------------------------------------+------------------------------------------+
 | minimumVersion              | 3.25                                          | CMake minimum version                    |
 +-----------------------------+-----------------------------------------------+------------------------------------------+
@@ -63,17 +63,17 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 +-----------------------------+-----------------------------------------------+------------------------------------------+
 | installDirectory            | $ENV{HOME}/.local/bin                         | Installed binary directory               |
 +-----------------------------+-----------------------------------------------+------------------------------------------+
-| bundleIdentifier            | com.jrengmusic.titc                           | JUCE BUNDLE_ID                           |
+| bundleIdentifier            | com.jrengmusic.tit                            | JUCE BUNDLE_ID                           |
 +-----------------------------+-----------------------------------------------+------------------------------------------+
-| targetName                  | titc                                          | CMake target name                        |
+| targetName                  | tit                                           | CMake target name                        |
 +-----------------------------+-----------------------------------------------+------------------------------------------+
 | companyCopyright            | © 2026 JRENG                                  | JUCE COMPANY_COPYRIGHT                   |
 +-----------------------------+-----------------------------------------------+------------------------------------------+
-| productName                 | titc                                          | JUCE PRODUCT_NAME                        |
+| productName                 | tit                                           | JUCE PRODUCT_NAME                        |
 +-----------------------------+-----------------------------------------------+------------------------------------------+
-| buildVersion                | 0.0.0                                         | JUCE BUILD_VERSION                       |
+| buildVersion                | 0.0.1                                         | JUCE BUILD_VERSION                       |
 +-----------------------------+-----------------------------------------------+------------------------------------------+
-| documentExtensions          | titc                                          | JUCE DOCUMENT_EXTENSIONS                 |
+| documentExtensions          | tit                                           | JUCE DOCUMENT_EXTENSIONS                 |
 +-----------------------------+-----------------------------------------------+------------------------------------------+
 | binaryDataNamespace         | BinaryData                                    | juce_add_binary_data NAMESPACE           |
 +-----------------------------+-----------------------------------------------+------------------------------------------+
@@ -111,6 +111,7 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 | graphics        | juce_graphics         |
 | guiBasics       | juce_gui_basics       |
 | audioProcessors | juce_audio_processors |
+| audioDevices    | juce_audio_devices    |
 +-----------------+-----------------------+
 
 ## user module
@@ -131,18 +132,38 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 | @user-module | jam_markdown_graphics | Markdown and mermaid materialisation, layout and view component                                  |
 | @user-module | jam_terminal          | VT read-side engine, TTY, protocol vocabulary, keyboard encoding                                 |
 | @user-module | jam_tui               | Terminal user interface components, painted through the terminal graphics context                |
+| @user-module | jam_audio_devices     | JAM Audio Device Abstractions                                                                    |
+| @user-module | jam_subprocess        | JUCE-based subprocess launcher with streaming output and byte-cap truncation                     |
 +--------------+-----------------------+--------------------------------------------------------------------------------------------------+
 
 ## program module
 
-+-------------+--------------+
-| name        | value        |
-+=============+==============+
-| core        | juce_core    |
-| events      | juce_events  |
-| jamCore     | jam_core     |
-| jamTerminal | jam_terminal |
-+-------------+--------------+
++---------------------+-----------------------+
+| name                | value                 |
++=====================+=======================+
+| core                | juce_core             |
+| dataStructures      | juce_data_structures  |
+| events              | juce_events           |
+| graphics            | juce_graphics         |
+| guiBasics           | juce_gui_basics       |
+| audioProcessors     | juce_audio_processors |
+| audioDevices        | juce_audio_devices    |
+| jamCore             | jam_core              |
+| jamDocument         | jam_document          |
+| jamMarkdown         | jam_markdown          |
+| jamFreetype         | jam_freetype          |
+| jamGraphics         | jam_graphics          |
+| jamDataStructures   | jam_data_structures   |
+| jamWeb              | jam_web               |
+| jamStyle            | jam_style             |
+| jamGui              | jam_gui               |
+| jamMermaidDiagram   | jam_mermaid_diagram   |
+| jamMarkdownGraphics | jam_markdown_graphics |
+| jamTerminal         | jam_terminal          |
+| jamTui              | jam_tui               |
+| jamAudioDevices     | jam_audio_devices     |
+| jamSubprocess       | jam_subprocess        |
++---------------------+-----------------------+
 
 ## program user module
 
@@ -204,10 +225,19 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 
 ## binary
 
-+------+-------+-------------+
-| name | value | description |
-+======+=======+=============+
-+------+-------+-------------+
++-------------+--------------------------------+----------------------------------------------+
+| name        | value                          | description                                  |
++=============+================================+==============================================+
+| styleSheet  | Source/style.css               | Stylesheet, embedded as BinaryData           |
+| menu        | Source/menu.md                 | Menu texts, embedded as BinaryData           |
+| user        | Source/user.md                 | Default preferences, embedded as BinaryData  |
+| theme       | Source/theme.md                | Default theme header, embedded as BinaryData |
+| gitIgnore   | Source/gitignore               | Default .gitignore, embedded as BinaryData   |
+| logo        | Assets/tit_logo.svg            | TIT logo, embedded as BinaryData             |
+| parameters  | Source/parameters.md           | Model parameters, embedded as BinaryData     |
+| panelLayout | Source/layout/PanelLayout.html | Panel layout, embedded as BinaryData         |
+| viewLayout  | Source/layout/ViewLayout.html  | View layout, embedded as BinaryData          |
++-------------+--------------------------------+----------------------------------------------+
 
 ## library
 
@@ -254,10 +284,25 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 
 ## release notes
 
-+------+
-| note |
-+======+
-+------+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| note                                                                                                                                                                                        |
++=============================================================================================================================================================================================+
+| Release lane: a signed macOS pkg and Windows x64 and arm64 installers, uploaded to the GitHub release.                                                                                      |
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| First C++ release: JUCE 8 and JAM replace Go, Bubble Tea, and Lip Gloss. The binary is tit. The Go tit and its .toml files keep working.                                                    |
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| **State** -- the state of the repository decides the menu. An action that git would reject is not in the menu.                                                                              |
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| **Menus and keys** -- one menu for each operation state. Every key is a row of ~/.config/tit/user.md.                                                                                       |
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| **History** -- one browser: the commits, the files of a commit, the diff of a file. Search, function history, incoming and outgoing commits, and working tree changes use the same browser. |
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| **Protocols** -- dirty operations, the conflict resolver, time travel, pin, the branch picker, and three rebase actions that never need a force push.                                       |
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| **Setup** -- the SSH wizard, init, clone, remotes, preferences, auto-update, themes, and Git LFS.                                                                                           |
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| **Banner** -- the TIT logo in tit --help and beside the menu.                                                                                                                               |
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 ## release
 

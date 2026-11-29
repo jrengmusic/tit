@@ -9,7 +9,7 @@
         <argsstring></argsstring>
         <name>projectName</name>
         <qualifiedname>ProjectInfo::projectName</qualifiedname>
-        <initializer>{ &quot;titc&quot;                                             }</initializer>
+        <initializer>{ &quot;tit&quot;                                              }</initializer>
         <briefdescription>
 <para>Project metadata — the <ref refid="namespace_project_info" kindref="compound">ProjectInfo</ref> namespace, generated. </para>
         </briefdescription>
@@ -58,7 +58,7 @@
         <argsstring></argsstring>
         <name>versionString</name>
         <qualifiedname>ProjectInfo::versionString</qualifiedname>
-        <initializer>{ &quot;0.0.0&quot;                                            }</initializer>
+        <initializer>{ &quot;0.0.1&quot;                                            }</initializer>
         <briefdescription>
 <para>Product version string. </para>
         </briefdescription>
@@ -74,7 +74,7 @@
         <argsstring></argsstring>
         <name>versionNumber</name>
         <qualifiedname>ProjectInfo::versionNumber</qualifiedname>
-        <initializer>{ 0x0                                                }</initializer>
+        <initializer>{ 0x1                                                }</initializer>
         <briefdescription>
 <para>Product version, JUCE hex encoding. </para>
         </briefdescription>
@@ -122,7 +122,7 @@
         <argsstring></argsstring>
         <name>presetExtension</name>
         <qualifiedname>ProjectInfo::presetExtension</qualifiedname>
-        <initializer>{ &quot;titc&quot;                                             }</initializer>
+        <initializer>{ &quot;tit&quot;                                              }</initializer>
         <briefdescription>
 <para>Preset file extension, without the leading dot. </para>
         </briefdescription>

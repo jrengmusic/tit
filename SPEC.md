@@ -425,24 +425,24 @@ Each item of every menu. Text is exact. `—` marks an empty cell.
 | `clone` | 📥 | Clone repository | `c` | Clone an existing repository from remote URL |
 | `commit` | 📝 | Commit changes | `c` | Create a new commit with staged changes |
 | `commit_push` | 🚀 | Commit and push | `p` | Stage, commit, and push changes in one action |
-| `view_changes` | — | View changes | `v` | View uncommitted changes file by file |
+| `view_changes` | 🔍 | View changes | `v` | View uncommitted changes file by file |
 | `reset_discard_changes` | 💥 | Discard all changes | `ctrl + r` | 💥 DESTRUCTIVE: Discard uncommitted changes, reset to remote state |
 | `push` | 📤 | Push to remote | `]` | Send local commits to remote branch |
 | `force_push` | 💥 | Force push | `shift + ]` | 💥 DESTRUCTIVE: Overwrite remote branch with local commits |
 | `dirty_pull_merge` | 🔺 | Pull (save changes) | `shift + [` | Save WIP, pull remote, reapply changes (may conflict) |
 | `pull_merge` | 📥 | Pull (fetch + merge) | `[` | Fetch latest from remote and merge into local branch |
-| `pull_rebase` | — | Pull (rebase) | `r` | Fetch remote and replay local commits on top |
+| `pull_rebase` | 📥 | Pull (rebase) | `r` | Fetch remote and replay local commits on top |
 | `replace_local` | 💥 | Replace local | `x` | 💥 DESTRUCTIVE: Discard local commits, match remote exactly |
 | `pull_merge_diverged` | 📥 | Pull (merge) | `[` | Fetch remote and merge diverged branches |
 | `push_auto_sync` | 📤 | Push (auto sync) | `]` | Merge remote changes then push — TIT handles conflicts |
-| `incoming_outgoing` | — | Incoming / outgoing | `o` | View the commits a pull or push will transfer |
+| `incoming_outgoing` | 🔀 | Incoming / outgoing | `o` | View the commits a pull or push will transfer |
 | `history` | 📜 | History | `h` | View and navigate through commit history |
 | `file_history` | 📄 | File(s) history | `f` | View history of specific files |
 | `add_remote` | 🔗 | Add remote | `r` | Configure a remote repository URL |
 | `time_travel_history` | 🕒 | History | `h` | View commit history while time traveling |
 | `time_travel_files_history` | 📄 | File(s) history | `g` | Browse file changes and diffs |
 | `time_travel_return` | 🔙 | Return | `r` | Return without merging changes |
-| `unpin` | — | Unpin | `u` | Return the branch to where it was before the pin |
+| `unpin` | 📌 | Unpin | `u` | Return the branch to where it was before the pin |
 | `init_here` | 📍 | Initialize directory | `1` | Create repository here |
 | `init_subdir` | 📁 | Create subdirectory | `2` | Create new folder and initialize there |
 | `clone_here` | 📍 | Clone to directory | `1` | Clone repository here |

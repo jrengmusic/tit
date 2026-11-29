@@ -25,9 +25,462 @@ namespace Id
 {
 /*_____________________________________________________________________________*/
 
-/** @brief TIT vocabulary — the words of the titc command line. */
+/** @brief TIT vocabulary — the words of the titc command line and of the state tree. */
 
 extern const juce::Identifier help;
+extern const juce::Identifier tit;
+extern const juce::Identifier terminalInput;
+extern const juce::Identifier numKeyPresses;
+extern const juce::Identifier git;
+extern const juce::Identifier gitEnvironment;
+extern const juce::Identifier operation;
+extern const juce::Identifier workingTree;
+extern const juce::Identifier modifiedCount;
+extern const juce::Identifier timeline;
+extern const juce::Identifier commitsAhead;
+extern const juce::Identifier commitsBehind;
+extern const juce::Identifier remote;
+extern const juce::Identifier currentBranch;
+extern const juce::Identifier currentHash;
+extern const juce::Identifier hasUpstream;
+extern const juce::Identifier isDetached;
+extern const juce::Identifier isTitTimeTravel;
+extern const juce::Identifier isUsingLfs;
+extern const juce::Identifier isLfsReady;
+extern const juce::Identifier isRunning;
+extern const juce::Identifier console;
+extern const juce::Identifier shortcut;
+extern const juce::Identifier emoji;
+extern const juce::Identifier commandLines;
+extern const juce::Identifier isQuitConfirmActive;
+extern const juce::Identifier isClearConfirmActive;
+extern const juce::Identifier remoteUrl;
+extern const juce::Identifier pullMergeDiverged;
+extern const juce::Identifier numShellExits;
+extern const juce::Identifier history;
+extern const juce::Identifier reading;
+extern const juce::Identifier selectedIndex;
+extern const juce::Identifier isCacheReady;
+extern const juce::Identifier numRecords;
+extern const juce::Identifier patch;
+extern const juce::Identifier numCommits;
+extern const juce::Identifier source;
+extern const juce::Identifier argumentPrefix;
+extern const juce::Identifier argumentSuffix;
+extern const juce::Identifier historyLoading;
+extern const juce::Identifier fileHistoryLoading;
+extern const juce::Identifier titStash;
+extern const juce::Identifier originalBranch;
+extern const juce::Identifier originalHead;
+extern const juce::Identifier pinOriginalHead;
+extern const juce::Identifier headHash;
+extern const juce::Identifier isMerging;
+extern const juce::Identifier isRebasing;
+extern const juce::Identifier mergeName;
+extern const juce::Identifier commitDate;
+extern const juce::Identifier conflict;
+extern const juce::Identifier branches;
+extern const juce::Identifier isCurrent;
+extern const juce::Identifier pushedCount;
+extern const juce::Identifier rebase;
+extern const juce::Identifier hasOriginalStash;
+extern const juce::Identifier base;
+extern const juce::Identifier ours;
+extern const juce::Identifier theirs;
+extern const juce::Identifier timeTravelHistory;
+extern const juce::Identifier timeTravelFilesHistory;
+extern const juce::Identifier preferences;
+extern const juce::Identifier autoUpdate;
+extern const juce::Identifier updateInterval;
+extern const juce::Identifier theme;
+extern const juce::Identifier historyCount;
+extern const juce::Identifier isUpdating;
+extern const juce::Identifier isRemoteReachable;
+extern const juce::Identifier lastActivity;
+extern const juce::Identifier setupStep;
+extern const juce::Identifier clonePath;
+extern const juce::Identifier remoteHead;
+extern const juce::Identifier isLfsBinaryAvailable;
+extern const juce::Identifier configAddRemote;
+extern const juce::Identifier checkingRemote;
+extern const juce::Identifier textEditor;
+extern const juce::Identifier minColumns;
+extern const juce::Identifier menuWidth;
+extern const juce::Identifier bannerPadding;
+extern const juce::Identifier minRows;
+extern const juce::Identifier bannerWidthRatio;
+extern const juce::Identifier descriptionIndent;
+extern const juce::Identifier spinner;
+extern const juce::Identifier spinnerInterval;
+extern const juce::Identifier header;
+extern const juce::Identifier separator;
+extern const juce::Identifier workingTreeDescription;
+extern const juce::Identifier timelineDescription;
+extern const juce::Identifier footer;
+extern const juce::Identifier isEnabled;
+extern const juce::Identifier banner;
 
 /**______________________________END OF NAMESPACE______________________________*/
 }// namespace Id
+namespace map
+{
+/*_____________________________________________________________________________*/
+
+/** @brief The readiness of git and SSH on this machine. The first row is the default. */
+struct GitEnvironment : public jam::Bimap<int>
+{
+    GitEnvironment() : jam::Bimap<int> { {
+            { ready,      juce::String::fromUTF8 ("ready") },
+            { needsSetup, juce::String::fromUTF8 ("needsSetup") },
+            { missingGit, juce::String::fromUTF8 ("missingGit") },
+            { missingSsh, juce::String::fromUTF8 ("missingSsh") },
+    } } {}
+
+    enum value : int
+    {
+        ready      = 0,
+        needsSetup = 1,
+        missingGit = 2,
+        missingSsh = 3,
+    };
+
+    static GitEnvironment* getInstance() noexcept
+    {
+        return jam::SharedInstance<GitEnvironment>::getInstance();
+    }
+};
+/** @brief The local file changes. The first row is the default. */
+struct WorkingTree : public jam::Bimap<int>
+{
+    WorkingTree() : jam::Bimap<int> { {
+            { clean, juce::String::fromUTF8 ("clean") },
+            { dirty, juce::String::fromUTF8 ("dirty") },
+    } } {}
+
+    enum value : int
+    {
+        clean = 0,
+        dirty = 1,
+    };
+
+    static WorkingTree* getInstance() noexcept
+    {
+        return jam::SharedInstance<WorkingTree>::getInstance();
+    }
+};
+/** @brief The local branch against its remote. The first row means no comparison: no remote, no commit, or an operation that is not normal. */
+struct Timeline : public jam::Bimap<int>
+{
+    Timeline() : jam::Bimap<int> { {
+            { none,     juce::String::fromUTF8 ("none") },
+            { inSync,   juce::String::fromUTF8 ("inSync") },
+            { ahead,    juce::String::fromUTF8 ("ahead") },
+            { behind,   juce::String::fromUTF8 ("behind") },
+            { diverged, juce::String::fromUTF8 ("diverged") },
+    } } {}
+
+    enum value : int
+    {
+        none     = 0,
+        inSync   = 1,
+        ahead    = 2,
+        behind   = 3,
+        diverged = 4,
+    };
+
+    static Timeline* getInstance() noexcept
+    {
+        return jam::SharedInstance<Timeline>::getInstance();
+    }
+};
+/** @brief The git operation in progress. The first row is the default. */
+struct Operation : public jam::Bimap<int>
+{
+    Operation() : jam::Bimap<int> { {
+            { notRepo,        juce::String::fromUTF8 ("notRepo") },
+            { normal,         juce::String::fromUTF8 ("normal") },
+            { merging,        juce::String::fromUTF8 ("merging") },
+            { conflicted,     juce::String::fromUTF8 ("conflicted") },
+            { rebasing,       juce::String::fromUTF8 ("rebasing") },
+            { timeTraveling,  juce::String::fromUTF8 ("timeTraveling") },
+            { dirtyOperation, juce::String::fromUTF8 ("dirtyOperation") },
+            { rewinding,      juce::String::fromUTF8 ("rewinding") },
+            { pinned,         juce::String::fromUTF8 ("pinned") },
+    } } {}
+
+    enum value : int
+    {
+        notRepo        = 0,
+        normal         = 1,
+        merging        = 2,
+        conflicted     = 3,
+        rebasing       = 4,
+        timeTraveling  = 5,
+        dirtyOperation = 6,
+        rewinding      = 7,
+        pinned         = 8,
+    };
+
+    static Operation* getInstance() noexcept
+    {
+        return jam::SharedInstance<Operation>::getInstance();
+    }
+};
+/** @brief The presence of a remote. The first row is the default. */
+struct Remote : public jam::Bimap<int>
+{
+    Remote() : jam::Bimap<int> { {
+            { noRemote,  juce::String::fromUTF8 ("noRemote") },
+            { hasRemote, juce::String::fromUTF8 ("hasRemote") },
+    } } {}
+
+    enum value : int
+    {
+        noRemote  = 0,
+        hasRemote = 1,
+    };
+
+    static Remote* getInstance() noexcept
+    {
+        return jam::SharedInstance<Remote>::getInstance();
+    }
+};
+/** @brief The panes of the history browser. */
+struct Pane : public jam::Bimap<int>
+{
+    Pane() : jam::Bimap<int> { {
+            { records, juce::String::fromUTF8 ("records") },
+            { text,    juce::String::fromUTF8 ("text") },
+    } } {}
+
+    enum value : int
+    {
+        records = 0,
+        text    = 1,
+    };
+
+    static Pane* getInstance() noexcept
+    {
+        return jam::SharedInstance<Pane>::getInstance();
+    }
+};
+/** @brief The panes of the conflict resolver. */
+struct ConflictPane : public jam::Bimap<int>
+{
+    ConflictPane() : jam::Bimap<int> { {
+            { files,  juce::String::fromUTF8 ("files") },
+            { base,   juce::String::fromUTF8 ("base") },
+            { ours,   juce::String::fromUTF8 ("ours") },
+            { theirs, juce::String::fromUTF8 ("theirs") },
+    } } {}
+
+    enum value : int
+    {
+        files  = 0,
+        base   = 1,
+        ours   = 2,
+        theirs = 3,
+    };
+
+    static ConflictPane* getInstance() noexcept
+    {
+        return jam::SharedInstance<ConflictPane>::getInstance();
+    }
+};
+/** @brief The steps of the setup wizard. */
+struct SetupStep : public jam::Bimap<int>
+{
+    SetupStep() : jam::Bimap<int> { {
+            { welcome,       juce::String::fromUTF8 ("welcome") },
+            { prerequisites, juce::String::fromUTF8 ("prerequisites") },
+            { email,         juce::String::fromUTF8 ("email") },
+            { generate,      juce::String::fromUTF8 ("generate") },
+            { displayKey,    juce::String::fromUTF8 ("displayKey") },
+            { complete,      juce::String::fromUTF8 ("complete") },
+            { error,         juce::String::fromUTF8 ("error") },
+    } } {}
+
+    enum value : int
+    {
+        welcome       = 0,
+        prerequisites = 1,
+        email         = 2,
+        generate      = 3,
+        displayKey    = 4,
+        complete      = 5,
+        error         = 6,
+    };
+
+    static SetupStep* getInstance() noexcept
+    {
+        return jam::SharedInstance<SetupStep>::getInstance();
+    }
+};
+/** @brief Command-id to command-name map for TIT. */
+struct CommandId : public jam::Bimap<int, juce::Identifier>
+{
+    CommandId() : jam::Bimap<int, juce::Identifier> { {
+            { push,                    juce::Identifier { "push" } },
+            { pushAutoSync,            juce::Identifier { "pushAutoSync" } },
+            { finalizeMerge,           juce::Identifier { "finalizeMerge" } },
+            { abortMerge,              juce::Identifier { "abortMerge" } },
+            { rebaseContinue,          juce::Identifier { "rebaseContinue" } },
+            { rebaseAbort,             juce::Identifier { "rebaseAbort" } },
+            { commit,                  juce::Identifier { "commit" } },
+            { commitPush,              juce::Identifier { "commitPush" } },
+            { resetDiscardChanges,     juce::Identifier { "resetDiscardChanges" } },
+            { forcePush,               juce::Identifier { "forcePush" } },
+            { replaceLocal,            juce::Identifier { "replaceLocal" } },
+            { pullMerge,               juce::Identifier { "pullMerge" } },
+            { cancel,                  juce::Identifier { "cancel" } },
+            { inputSubmit,             juce::Identifier { "inputSubmit" } },
+            { history,                 juce::Identifier { "history" } },
+            { fileHistory,             juce::Identifier { "fileHistory" } },
+            { viewChanges,             juce::Identifier { "viewChanges" } },
+            { incomingOutgoing,        juce::Identifier { "incomingOutgoing" } },
+            { historyTab,              juce::Identifier { "historyTab" } },
+            { functionHistory,         juce::Identifier { "functionHistory" } },
+            { searchHistory,           juce::Identifier { "searchHistory" } },
+            { searchSubmit,            juce::Identifier { "searchSubmit" } },
+            { copyHash,                juce::Identifier { "copyHash" } },
+            { copyFullHash,            juce::Identifier { "copyFullHash" } },
+            { rewind,                  juce::Identifier { "rewind" } },
+            { dirtyPullMerge,          juce::Identifier { "dirtyPullMerge" } },
+            { dirtyContinue,           juce::Identifier { "dirtyContinue" } },
+            { dirtyAbort,              juce::Identifier { "dirtyAbort" } },
+            { timeTravel,              juce::Identifier { "timeTravel" } },
+            { timeTravelReturn,        juce::Identifier { "timeTravelReturn" } },
+            { pin,                     juce::Identifier { "pin" } },
+            { unpin,                   juce::Identifier { "unpin" } },
+            { addRemote,               juce::Identifier { "addRemote" } },
+            { pullRebase,              juce::Identifier { "pullRebase" } },
+            { conflictSpace,           juce::Identifier { "conflictSpace" } },
+            { conflictEnter,           juce::Identifier { "conflictEnter" } },
+            { branchPicker,            juce::Identifier { "branchPicker" } },
+            { branchPickerEnter,       juce::Identifier { "branchPickerEnter" } },
+            { branchPickerAdd,         juce::Identifier { "branchPickerAdd" } },
+            { branchPickerMerge,       juce::Identifier { "branchPickerMerge" } },
+            { branchPickerDelete,      juce::Identifier { "branchPickerDelete" } },
+            { branchPickerRebase,      juce::Identifier { "branchPickerRebase" } },
+            { newBranchNameSubmit,     juce::Identifier { "newBranchNameSubmit" } },
+            { rebaseInteractive,       juce::Identifier { "rebaseInteractive" } },
+            { rebaseSquash,            juce::Identifier { "rebaseSquash" } },
+            { rebaseFixup,             juce::Identifier { "rebaseFixup" } },
+            { rebaseReword,            juce::Identifier { "rebaseReword" } },
+            { rebaseDrop,              juce::Identifier { "rebaseDrop" } },
+            { rebaseMoveDown,          juce::Identifier { "rebaseMoveDown" } },
+            { rebaseMoveUp,            juce::Identifier { "rebaseMoveUp" } },
+            { rebaseApply,             juce::Identifier { "rebaseApply" } },
+            { rewordSubmit,            juce::Identifier { "rewordSubmit" } },
+            { config,                  juce::Identifier { "config" } },
+            { preferences,             juce::Identifier { "preferences" } },
+            { switchRemote,            juce::Identifier { "switchRemote" } },
+            { removeRemote,            juce::Identifier { "removeRemote" } },
+            { init,                    juce::Identifier { "init" } },
+            { clone,                   juce::Identifier { "clone" } },
+            { initHere,                juce::Identifier { "initHere" } },
+            { initSubdir,              juce::Identifier { "initSubdir" } },
+            { cloneHere,               juce::Identifier { "cloneHere" } },
+            { cloneSubdir,             juce::Identifier { "cloneSubdir" } },
+            { initialBranchNameSubmit, juce::Identifier { "initialBranchNameSubmit" } },
+            { repositoryNameSubmit,    juce::Identifier { "repositoryNameSubmit" } },
+            { repositoryUrlSubmit,     juce::Identifier { "repositoryUrlSubmit" } },
+            { remoteUrlSubmit,         juce::Identifier { "remoteUrlSubmit" } },
+            { emailSubmit,             juce::Identifier { "emailSubmit" } },
+            { setupWizardEnter,        juce::Identifier { "setupWizardEnter" } },
+            { preferencesAutoUpdate,   juce::Identifier { "preferencesAutoUpdate" } },
+            { preferencesInterval,     juce::Identifier { "preferencesInterval" } },
+            { preferencesTheme,        juce::Identifier { "preferencesTheme" } },
+            { preferencesIncrement,    juce::Identifier { "preferencesIncrement" } },
+            { preferencesDecrement,    juce::Identifier { "preferencesDecrement" } },
+            { preferencesIncrementTen, juce::Identifier { "preferencesIncrementTen" } },
+            { preferencesDecrementTen, juce::Identifier { "preferencesDecrementTen" } },
+    } } {}
+
+    enum value : int
+    {
+        push                    = 0x4a00001,
+        pushAutoSync            = 0x4a00002,
+        finalizeMerge           = 0x4a00003,
+        abortMerge              = 0x4a00004,
+        rebaseContinue          = 0x4a00005,
+        rebaseAbort             = 0x4a00006,
+        commit                  = 0x4a00007,
+        commitPush              = 0x4a00008,
+        resetDiscardChanges     = 0x4a00009,
+        forcePush               = 0x4a0000a,
+        replaceLocal            = 0x4a0000b,
+        pullMerge               = 0x4a0000c,
+        cancel                  = 0x4a00013,
+        inputSubmit             = 0x4a00014,
+        history                 = 0x4a00015,
+        fileHistory             = 0x4a00016,
+        viewChanges             = 0x4a00017,
+        incomingOutgoing        = 0x4a00018,
+        historyTab              = 0x4a0001b,
+        functionHistory         = 0x4a0001c,
+        searchHistory           = 0x4a0001d,
+        searchSubmit            = 0x4a0001e,
+        copyHash                = 0x4a0001f,
+        copyFullHash            = 0x4a00020,
+        rewind                  = 0x4a00021,
+        dirtyPullMerge          = 0x4a00022,
+        dirtyContinue           = 0x4a00023,
+        dirtyAbort              = 0x4a00024,
+        timeTravel              = 0x4a00025,
+        timeTravelReturn        = 0x4a00026,
+        pin                     = 0x4a00027,
+        unpin                   = 0x4a00028,
+        addRemote               = 0x4a00029,
+        pullRebase              = 0x4a0002a,
+        conflictSpace           = 0x4a0002b,
+        conflictEnter           = 0x4a0002c,
+        branchPicker            = 0x4a0002d,
+        branchPickerEnter       = 0x4a0002e,
+        branchPickerAdd         = 0x4a0002f,
+        branchPickerMerge       = 0x4a00030,
+        branchPickerDelete      = 0x4a00031,
+        branchPickerRebase      = 0x4a00032,
+        newBranchNameSubmit     = 0x4a00033,
+        rebaseInteractive       = 0x4a00034,
+        rebaseSquash            = 0x4a00035,
+        rebaseFixup             = 0x4a00036,
+        rebaseReword            = 0x4a00037,
+        rebaseDrop              = 0x4a00038,
+        rebaseMoveDown          = 0x4a00039,
+        rebaseMoveUp            = 0x4a0003a,
+        rebaseApply             = 0x4a0003b,
+        rewordSubmit            = 0x4a0003c,
+        config                  = 0x4a0003d,
+        preferences             = 0x4a0003e,
+        switchRemote            = 0x4a0003f,
+        removeRemote            = 0x4a00040,
+        init                    = 0x4a00041,
+        clone                   = 0x4a00042,
+        initHere                = 0x4a00043,
+        initSubdir              = 0x4a00044,
+        cloneHere               = 0x4a00045,
+        cloneSubdir             = 0x4a00046,
+        initialBranchNameSubmit = 0x4a00047,
+        repositoryNameSubmit    = 0x4a00048,
+        repositoryUrlSubmit     = 0x4a00049,
+        remoteUrlSubmit         = 0x4a0004a,
+        emailSubmit             = 0x4a0004b,
+        setupWizardEnter        = 0x4a0004c,
+        preferencesAutoUpdate   = 0x4a0004d,
+        preferencesInterval     = 0x4a0004e,
+        preferencesTheme        = 0x4a0004f,
+        preferencesIncrement    = 0x4a00050,
+        preferencesDecrement    = 0x4a00051,
+        preferencesIncrementTen = 0x4a00052,
+        preferencesDecrementTen = 0x4a00053,
+    };
+
+    static CommandId* getInstance() noexcept
+    {
+        return jam::SharedInstance<CommandId>::getInstance();
+    }
+};
+
+/**______________________________END OF NAMESPACE______________________________*/
+}// namespace map

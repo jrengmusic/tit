@@ -1,0 +1,314 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_t_i_t_view_8cpp" kind="file" language="C++">
+    <compoundname>TITView.cpp</compoundname>
+    <includes refid="_t_i_t_view_8h" local="yes">TITView.h</includes>
+    <incdepgraph>
+      <node id="14">
+        <label>BannerView.h</label>
+        <link refid="_banner_view_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>Logo.h</label>
+        <link refid="_logo_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>MenuView.h</label>
+        <link refid="_menu_view_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>Separator.h</label>
+        <link refid="_separator_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>Spinner.h</label>
+        <link refid="_spinner_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>TITGitProcessor.h</label>
+        <link refid="_t_i_t_git_processor_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>TITModel.h</label>
+        <link refid="_t_i_t_model_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>TITProcessor.h</label>
+        <link refid="_t_i_t_processor_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>TITRunProcessor.h</label>
+        <link refid="_t_i_t_run_processor_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>TITStyle.h</label>
+        <link refid="_t_i_t_style_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>TITView.cpp</label>
+        <link refid="_t_i_t_view_8cpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>TITView.h</label>
+        <link refid="_t_i_t_view_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>Files.h</label>
+        <link refid="_files_8h"/>
+      </node>
+      <node id="4">
+        <label>generated/Generated.h</label>
+        <link refid="_generated_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Identifiers.h</label>
+        <link refid="_identifiers_8h"/>
+      </node>
+      <node id="5">
+        <label>ProjectInfo.h</label>
+        <link refid="_project_info_8h"/>
+      </node>
+      <node id="7">
+        <label>Text.h</label>
+        <link refid="_text_8h"/>
+      </node>
+      <node id="3">
+        <label>JuceHeader.h</label>
+      </node>
+    </incdepgraph>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_t_i_t_view_8h" kindref="compound">TITView.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3" refid="class_t_i_t_view_1ae84c43071df78c48f15fe5cabb0dee80" refkind="member"><highlight class="normal"><ref refid="class_t_i_t_view_1ae84c43071df78c48f15fe5cabb0dee80" kindref="member">TITView::TITView</ref><sp/>(<ref refid="class_t_i_t_processor" kindref="compound">TITProcessor</ref>&amp;<sp/>processorToUse)</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"><sp/><sp/><sp/><sp/>:<sp/><ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::TerminalView<sp/>(processorToUse,<sp/><ref refid="namespacestd" kindref="compound">std</ref>::make_unique&lt;<ref refid="class_t_i_t_style" kindref="compound">TITStyle</ref>&gt;<sp/>(processorToUse.getModel().state))</highlight></codeline>
+<codeline lineno="5"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1Registry_1_1Registration" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Registry::Registration</ref><sp/>registration;</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"><sp/><sp/><sp/><sp/>registration.<ref refid="structjam_1_1Registry_1_1Registration_1a8c146e2d764b34ee3641fb8c5241bc1a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">components</ref><sp/>=<sp/>[]<sp/>(<ref refid="classjam_1_1Registry" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Registry</ref>&amp;<sp/>r)</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>r.registerComponent&lt;<ref refid="classjuce_1_1Label" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Label</ref>&gt;<sp/>(<ref refid="namespaceId_1adcdfe66c25f01d23d9e5c760addbcce0" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::label</ref>);</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>r.registerComponent&lt;<ref refid="class_spinner" kindref="compound">Spinner</ref>&gt;<sp/>(<ref refid="namespaceId_1a85bc524290c0aa6c49d5832efdcdf777" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::spinner</ref>);</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>r.registerComponent&lt;<ref refid="class_separator" kindref="compound">Separator</ref>&gt;<sp/>(<ref refid="namespaceId_1a2f1bc3c335ec697d5b5e90c4853b538f" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::separator</ref>);</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>r.registerComponent&lt;<ref refid="class_menu_view" kindref="compound">MenuView</ref>&gt;<sp/>(<ref refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::menu</ref>);</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>r.registerComponent&lt;<ref refid="class_banner_view" kindref="compound">BannerView</ref>&gt;<sp/>(<ref refid="namespaceId_1a9fa7f7e9ca6c7d71e9d4c71a5c8bc81b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::banner</ref>);</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/>initialiseRegistry<sp/>(registration);</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" kindref="member">registerEvents</ref>();</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/>watchDirectory<sp/>(<ref refid="class_t_i_t_model_1adfb1158907e723000d907eb7ecb2587f" kindref="member">TITModel::getConfigFile</ref><sp/>({}));</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>layout<sp/>{<sp/><ref refid="structjam_1_1HtmlDocument_1aee8e9ab2d8071c90cd9b6db56e40a2c8" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HtmlDocument::getOrCreate</ref><sp/>(<ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref><sp/>{<sp/><ref refid="namespacefiles_1a4e6dd1f32672b6e993db0eebfc882aee" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">files::panelLayout</ref><sp/>})<sp/>};<sp/>layout<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_view_1a43208a374f1e6479c11f8224c3da003b" kindref="member">panel</ref><sp/>=<sp/><ref refid="classjam_1_1ViewPanel_1acf5fb86e3472102248880ee40361ff6d" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ViewPanel::create</ref><sp/>(state,<sp/>*layout);</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>addAndMakeVisible<sp/>(*<ref refid="class_t_i_t_view_1a43208a374f1e6479c11f8224c3da003b" kindref="member">panel</ref>);</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>layout<sp/>{<sp/><ref refid="structjam_1_1HtmlDocument_1aee8e9ab2d8071c90cd9b6db56e40a2c8" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HtmlDocument::getOrCreate</ref><sp/>(<ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref><sp/>{<sp/><ref refid="namespacefiles_1a681b2950ce7564b04b273d0d4f7cb287" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">files::viewLayout</ref><sp/>})<sp/>};<sp/>layout<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_view_1af8f381aec67f0ea3d082db823dc2dbd7" kindref="member">editor</ref><sp/>=<sp/><ref refid="classjam_1_1ViewPanel_1acf5fb86e3472102248880ee40361ff6d" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ViewPanel::create</ref><sp/>(state,<sp/>*layout);</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>addAndMakeVisible<sp/>(*<ref refid="class_t_i_t_view_1af8f381aec67f0ea3d082db823dc2dbd7" kindref="member">editor</ref>);</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>git<sp/>{<sp/>state.getChildWithName<sp/>(<ref refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Format::toType</ref><sp/>(<ref refid="namespaceId_1a934002dfab36fe1e35022560457d1f85" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::git</ref>))<sp/>};</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_view_1aac4392495ee3f6923bc370fd5ad206b3" kindref="member">setRepoRows</ref><sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(git.getProperty<sp/>(<ref refid="namespaceId_1ab508301ca0ffc0a075b726cb7ddcaf67" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::operation</ref>))<sp/>!=<sp/><ref refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a461932d4d9be5693ea0fbc0848ab4352" kindref="member">map::Operation::notRepo</ref>);</highlight></codeline>
+<codeline lineno="34"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36" refid="class_t_i_t_view_1a4863d92f31fb8ba598677efe884a35f9" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_view_1a4863d92f31fb8ba598677efe884a35f9" kindref="member">TITView::paint</ref><sp/>(<ref refid="classjuce_1_1Graphics" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Graphics</ref>&amp;<sp/>g)</highlight></codeline>
+<codeline lineno="37"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/>g.fillAll<sp/>(findColour<sp/>(<ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa53a7f90a10bd4489e3e346b31e5d8aa7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewBackgroundColourId</ref>));</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(not<sp/><ref refid="class_t_i_t_view_1ad203b8d45fb47b16428321c30020a6e8" kindref="member">isSpaceAvailable</ref>())</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>g.setColour<sp/>(findColour<sp/>(<ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa8209f4992983fd392e95d5b77d9a50f0" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewTextColourId</ref>));</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>g.drawText<sp/>(<ref refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String::fromUTF8</ref><sp/>(<ref refid="structtext_1_1_footer_1adaae9edab5c6990662979025c6d04245" kindref="member">text::Footer::tooSmall</ref>),<sp/>getLocalBounds(),<sp/><ref refid="classjuce_1_1Justification_1a02e14cfe87bf4e39860535ae248ca9bea144d23079b5e08552389424e86d62099" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Justification::centred</ref>);</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="45"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47" refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" kindref="member">TITView::resized</ref>()</highlight></codeline>
+<codeline lineno="48"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>area<sp/>{<sp/>getLocalBounds()<sp/>};</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>visible<sp/>{<sp/><ref refid="class_t_i_t_view_1ad203b8d45fb47b16428321c30020a6e8" kindref="member">isSpaceAvailable</ref>()<sp/>};</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="class_t_i_t_view_1a43208a374f1e6479c11f8224c3da003b" kindref="member">panel</ref><sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_view_1a43208a374f1e6479c11f8224c3da003b" kindref="member">panel</ref>-&gt;<ref refid="classjuce_1_1Component_1ac85c5bf98ad6ffc1a252cad38f1aca40" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">setVisible</ref><sp/>(visible);</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_view_1a43208a374f1e6479c11f8224c3da003b" kindref="member">panel</ref>-&gt;<ref refid="classjuce_1_1Component_1ab0878fbc1094b820133124bdd2452630" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">setBounds</ref><sp/>(area);</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(visible)</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">auto</highlight><highlight class="normal">*<sp/>header<sp/>{<sp/><ref refid="class_t_i_t_view_1a43208a374f1e6479c11f8224c3da003b" kindref="member">panel</ref>-&gt;<ref refid="classjuce_1_1Component_1a0e1a6a4c70b52ae625601960589b0112" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">findChildWithID</ref><sp/>(<ref refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Format::toType</ref><sp/>(<ref refid="namespaceId_1a1534ea54a3f830ba737a4e6dc19a9ff1" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::header</ref>).toString())<sp/>})</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>area.removeFromTop<sp/>(header-&gt;getHeight());</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">auto</highlight><highlight class="normal">*<sp/>footer<sp/>{<sp/><ref refid="class_t_i_t_view_1a43208a374f1e6479c11f8224c3da003b" kindref="member">panel</ref>-&gt;<ref refid="classjuce_1_1Component_1a0e1a6a4c70b52ae625601960589b0112" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">findChildWithID</ref><sp/>(<ref refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Format::toType</ref><sp/>(<ref refid="namespaceId_1aa96de46dae264dd113ab610f346b83ed" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::footer</ref>).toString())<sp/>})</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>area.removeFromBottom<sp/>(footer-&gt;getHeight());</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="class_t_i_t_view_1af8f381aec67f0ea3d082db823dc2dbd7" kindref="member">editor</ref><sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_view_1af8f381aec67f0ea3d082db823dc2dbd7" kindref="member">editor</ref>-&gt;<ref refid="classjuce_1_1Component_1ac85c5bf98ad6ffc1a252cad38f1aca40" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">setVisible</ref><sp/>(visible);</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_view_1af8f381aec67f0ea3d082db823dc2dbd7" kindref="member">editor</ref>-&gt;<ref refid="classjuce_1_1Component_1ab0878fbc1094b820133124bdd2452630" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">setBounds</ref><sp/>(area.reduced<sp/>(0,<sp/>1));</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/>repaint();</highlight></codeline>
+<codeline lineno="74"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight></codeline>
+<codeline lineno="76" refid="class_t_i_t_view_1a299a954aca2bef85d737b0aedc3add7b" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_view_1a299a954aca2bef85d737b0aedc3add7b" kindref="member">TITView::keyPressed</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1KeyPress" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::KeyPress</ref>&amp;<sp/>key)</highlight></codeline>
+<codeline lineno="77"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/>state.setProperty<sp/>(<ref refid="namespaceId_1a64897fddd127851873b22a4bb078f8f4" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::lastActivity</ref>,<sp/><ref refid="classjuce_1_1Time_1a55375cafcd3f7868e4ebffec4f4f9ce6" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Time::currentTimeMillis</ref>(),<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">auto</highlight><highlight class="normal">*<sp/>menu<sp/>{<sp/><ref refid="class_t_i_t_view_1af8f381aec67f0ea3d082db823dc2dbd7" kindref="member">editor</ref><sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal"><sp/>?<sp/><ref refid="class_t_i_t_view_1af8f381aec67f0ea3d082db823dc2dbd7" kindref="member">editor</ref>-&gt;<ref refid="classjuce_1_1Component_1a0e1a6a4c70b52ae625601960589b0112" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">findChildWithID</ref><sp/>(<ref refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::menu</ref>.toString())<sp/>:<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal"><sp/>};</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>menu<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal"><sp/>and<sp/>menu-&gt;keyPressed<sp/>(key))</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(key.getTextCharacter()<sp/>==<sp/></highlight><highlight class="charliteral">&apos;/&apos;</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>state.setProperty<sp/>(<ref refid="namespaceId_1a87a14765b01e623627392462616f3b8d" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::mode</ref>,<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(<ref refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a2c24e10ab99372a25a0c26a2e1866bb4" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::EditorMode::menuConfig</ref>),<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(key<sp/>==<sp/><ref refid="classjuce_1_1KeyPress_1ac540084fd28bdd3c932023e93f0a0d83" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::KeyPress::escapeKey</ref>)</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>mode<sp/>{<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(state.getProperty<sp/>(<ref refid="namespaceId_1a87a14765b01e623627392462616f3b8d" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::mode</ref>))<sp/>};</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(mode<sp/>==<sp/><ref refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a07b29fadef058dc12ca658d634da9f4e" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::EditorMode::menuPreferences</ref>)</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>state.setProperty<sp/>(<ref refid="namespaceId_1a87a14765b01e623627392462616f3b8d" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::mode</ref>,<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(<ref refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a2c24e10ab99372a25a0c26a2e1866bb4" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::EditorMode::menuConfig</ref>),<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(mode<sp/>==<sp/><ref refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a2c24e10ab99372a25a0c26a2e1866bb4" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::EditorMode::menuConfig</ref><sp/>or<sp/>mode<sp/>==<sp/><ref refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aca51245b26bf2f38e07f6161825a572d" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::EditorMode::menuInitializeLocation</ref><sp/>or<sp/>mode<sp/>==<sp/><ref refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a88b5d2c3a7ec1ff6ad041f4c27fd645c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::EditorMode::menuCloneLocation</ref>)</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>state.setProperty<sp/>(<ref refid="namespaceId_1a87a14765b01e623627392462616f3b8d" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::mode</ref>,<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(<ref refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aa1437de9a492ebea492b5673929be7a6" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::EditorMode::startup</ref>),<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>jam::TerminalView::keyPressed<sp/>(key);</highlight></codeline>
+<codeline lineno="103"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="104" refid="class_t_i_t_view_1a033db8a0ed72540cfea99571d3dfb4d3" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_view_1a033db8a0ed72540cfea99571d3dfb4d3" kindref="member">TITView::fileChanged</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref>&amp;<sp/>file,<sp/>jam::File::Watcher::Event<sp/>event)</highlight></codeline>
+<codeline lineno="105"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(file.hasFileExtension<sp/>(<ref refid="structExtensions_1a276b0574178fe3ea61ea0b623e3e4238" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Extensions::md</ref>))</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_model_1af747b69b0039d2f30842be945a707501" kindref="member">TITModel::getInstance</ref>()-&gt;<ref refid="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" kindref="member">loadFromPath</ref>();</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>jam::TerminalView::fileChanged<sp/>(file,<sp/>event);</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="111"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"></highlight></codeline>
+<codeline lineno="113" refid="class_t_i_t_view_1ad203b8d45fb47b16428321c30020a6e8" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_view_1ad203b8d45fb47b16428321c30020a6e8" kindref="member">TITView::isSpaceAvailable</ref>()</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="114"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>getLocalBounds().contains<sp/>(<ref refid="classjuce_1_1Rectangle" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Rectangle&lt;int&gt;</ref><sp/>{<sp/>lookAndFeel-&gt;getMetric<sp/>(<ref refid="namespaceId_1abbcb601bf2206bd0ac3e8ed60983cb56" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::minColumns</ref>),</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>lookAndFeel-&gt;getMetric<sp/>(<ref refid="namespaceId_1ac836e2cc17f836c09181d4c43c5bebfa" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::minRows</ref>)<sp/>});</highlight></codeline>
+<codeline lineno="117"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight></codeline>
+<codeline lineno="119" refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" kindref="member">TITView::registerEvents</ref>()</highlight></codeline>
+<codeline lineno="120"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_view_1a775913df3cc1dd814e17777efb981561" kindref="member">events</ref>.<ref refid="structjam_1_1Function_1_1Map_1ad53732bb862659c66b8112c75f437248" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">add</ref><sp/>(<ref refid="namespaceId_1ab508301ca0ffc0a075b726cb7ddcaf67" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::operation</ref>,<sp/>[</highlight><highlight class="keyword">this</highlight><highlight class="normal">]<sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>&amp;,<sp/><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref>&amp;<sp/>tree)</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(tree.<ref refid="classjuce_1_1ValueTree_1a21ae8143e7abb766a9a3b4961d74be2b" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">hasType</ref><sp/>(<ref refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Format::toType</ref><sp/>(<ref refid="namespaceId_1a934002dfab36fe1e35022560457d1f85" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::git</ref>)))</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_view_1aac4392495ee3f6923bc370fd5ad206b3" kindref="member">setRepoRows</ref><sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(tree.<ref refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getProperty</ref><sp/>(<ref refid="namespaceId_1ab508301ca0ffc0a075b726cb7ddcaf67" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::operation</ref>))<sp/>!=<sp/><ref refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a461932d4d9be5693ea0fbc0848ab4352" kindref="member">map::Operation::notRepo</ref>);</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" kindref="member">resized</ref>();</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline lineno="129"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"></highlight></codeline>
+<codeline lineno="131" refid="class_t_i_t_view_1aac4392495ee3f6923bc370fd5ad206b3" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_view_1aac4392495ee3f6923bc370fd5ad206b3" kindref="member">TITView::setRepoRows</ref><sp/>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isRepo)</highlight></codeline>
+<codeline lineno="132"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">auto</highlight><highlight class="normal">*<sp/>header<sp/>{<sp/><ref refid="class_t_i_t_view_1a43208a374f1e6479c11f8224c3da003b" kindref="member">panel</ref><sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal"><sp/>?<sp/><ref refid="class_t_i_t_view_1a43208a374f1e6479c11f8224c3da003b" kindref="member">panel</ref>-&gt;<ref refid="classjuce_1_1Component_1a0e1a6a4c70b52ae625601960589b0112" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">findChildWithID</ref><sp/>(<ref refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Format::toType</ref><sp/>(<ref refid="namespaceId_1a1534ea54a3f830ba737a4e6dc19a9ff1" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::header</ref>).toString())<sp/>:<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal"><sp/>})</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>rowId<sp/>:<sp/>{<sp/><ref refid="namespaceId_1a812975500fbb51b4946c139f358adf33" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::workingTreeDescription</ref>,<sp/><ref refid="namespaceId_1abc39e42a52aa0dd33b87d4f95911ee3c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::timeline</ref>,<sp/><ref refid="namespaceId_1ad9d30cbd13b57e07da81e373241c63fc" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::timelineDescription</ref><sp/>})</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">auto</highlight><highlight class="normal">*<sp/>row<sp/>{<sp/>header-&gt;findChildWithID<sp/>(<ref refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Format::toType</ref><sp/>(rowId).toString())<sp/>})</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>row-&gt;setVisible<sp/>(isRepo);</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="141"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight></codeline>
+<codeline lineno="143" refid="class_t_i_t_view_1af3c0441e18d92324134a482abdcc3e8d" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_view_1af3c0441e18d92324134a482abdcc3e8d" kindref="member">TITView::valueTreePropertyChanged</ref><sp/>(<ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref>&amp;<sp/>tree,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>&amp;<sp/>property)</highlight></codeline>
+<codeline lineno="144"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="class_t_i_t_view_1a775913df3cc1dd814e17777efb981561" kindref="member">events</ref>.<ref refid="classjam_1_1HashMap_1a62292e586b9c399c8013b9a18a5b11c8" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">contains</ref><sp/>(property))</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_view_1a775913df3cc1dd814e17777efb981561" kindref="member">events</ref>.<ref refid="structjam_1_1Function_1_1Map_1af9fdde9da6fe4521cb50e87d02c974be" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">get</ref><sp/>(property,<sp/>tree);</highlight></codeline>
+<codeline lineno="147"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="TITView.cpp"/>
+  </compounddef>
+</doxygen>

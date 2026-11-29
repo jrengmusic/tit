@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_t_i_t_terminal_processor_8h" kind="file" language="C++">
+    <compoundname>TITTerminalProcessor.h</compoundname>
+    <includes local="no">JuceHeader.h</includes>
+    <includes refid="_generated_8h" local="yes">generated/Generated.h</includes>
+    <includes refid="_t_i_t_model_8h" local="yes">TITModel.h</includes>
+    <includedby refid="_t_i_t_processor_8h" local="yes">TITProcessor.h</includedby>
+    <includedby refid="_t_i_t_terminal_processor_8cpp" local="yes">TITTerminalProcessor.cpp</includedby>
+    <incdepgraph>
+      <node id="8">
+        <label>TITModel.h</label>
+        <link refid="_t_i_t_model_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>TITTerminalProcessor.h</label>
+        <link refid="_t_i_t_terminal_processor_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>Files.h</label>
+        <link refid="_files_8h"/>
+      </node>
+      <node id="3">
+        <label>generated/Generated.h</label>
+        <link refid="_generated_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>Identifiers.h</label>
+        <link refid="_identifiers_8h"/>
+      </node>
+      <node id="4">
+        <label>ProjectInfo.h</label>
+        <link refid="_project_info_8h"/>
+      </node>
+      <node id="6">
+        <label>Text.h</label>
+        <link refid="_text_8h"/>
+      </node>
+      <node id="2">
+        <label>JuceHeader.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="3">
+        <label>Main.cpp</label>
+        <link refid="_main_8cpp"/>
+      </node>
+      <node id="4">
+        <label>TITProcessor.cpp</label>
+        <link refid="_t_i_t_processor_8cpp"/>
+      </node>
+      <node id="2">
+        <label>TITProcessor.h</label>
+        <link refid="_t_i_t_processor_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>TITTerminalProcessor.cpp</label>
+        <link refid="_t_i_t_terminal_processor_8cpp"/>
+      </node>
+      <node id="1">
+        <label>TITTerminalProcessor.h</label>
+        <link refid="_t_i_t_terminal_processor_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>TITView.cpp</label>
+        <link refid="_t_i_t_view_8cpp"/>
+      </node>
+      <node id="5">
+        <label>TITView.h</label>
+        <link refid="_t_i_t_view_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="class_t_i_t_terminal_processor" prot="public">TITTerminalProcessor</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;JuceHeader.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_generated_8h" kindref="compound">generated/Generated.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_t_i_t_model_8h" kindref="compound">TITModel.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6" refid="class_t_i_t_terminal_processor" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_t_i_t_terminal_processor_1a81ddf261cfbebaf329ead05f9d59cdbe" kindref="member">TITTerminalProcessor</ref><sp/>:<sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1AudioIODeviceCallback" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::AudioIODeviceCallback</ref></highlight></codeline>
+<codeline lineno="7"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_terminal_processor_1a81ddf261cfbebaf329ead05f9d59cdbe" kindref="member">TITTerminalProcessor</ref>();</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_terminal_processor_1a81ddf261cfbebaf329ead05f9d59cdbe" kindref="member">~TITTerminalProcessor</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_terminal_processor_1a88c8feb3f951841ed623511f96e99686" kindref="member">prepare</ref>();</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_terminal_processor_1adeae6fb2334dbbffb2135ec3aae8b845" kindref="member">releaseResources</ref>();</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_terminal_processor_1af7ce49767dd8166761d734a0a7e6ad82" kindref="member">applyKeyPresses</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::function&lt;</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1KeyPress" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::KeyPress</ref>&amp;)&gt;&amp;<sp/>keyCallback,</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::function&lt;</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>(std::string_view)&gt;&amp;<sp/>pasteCallback);</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17" refid="class_t_i_t_terminal_processor_1a059ed8f8afe7381a53a23dbebdb33c3d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Registry_1ac3274748c86f8fa51a4fbb76affb8246" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Registry::Events</ref><sp/><ref refid="class_t_i_t_terminal_processor_1a059ed8f8afe7381a53a23dbebdb33c3d" kindref="member">chainEvents</ref>;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_terminal_processor_1a708334b12dfc73402f4de5a067d9351b" kindref="member">start</ref>();</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_terminal_processor_1aa97ffc2e93bf857339308da2ebaf3796" kindref="member">process</ref>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_terminal_processor_1a27cc5e602a81d8bc2c68f509621d676a" kindref="member">audioDeviceIOCallbackWithContext</ref><sp/>(const<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal">*<sp/>const*,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal">*<sp/>const*,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/>const<sp/><ref refid="namespacejuce" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce</ref>::AudioIODeviceCallbackContext&amp;)<sp/>override;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_terminal_processor_1a3df9850589dff4425445b5518d85a25d" kindref="member">audioDeviceAboutToStart</ref><sp/>(<ref refid="namespacejuce" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce</ref>::AudioIODevice*)<sp/>override;</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_terminal_processor_1a90ea462dc2341b4c8d216cc2c5722c5c" kindref="member">audioDeviceStopped</ref>()<sp/>override;</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_terminal_processor_1a0dd13190b090eb85e6fe9e00c431ed8d" kindref="member">registerChainEvents</ref>();</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/><ref refid="namespacestd" kindref="compound">std</ref>::unique_ptr&lt;<ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::TerminalDisplay&gt;<sp/><ref refid="class_t_i_t_terminal_processor_1a189e792fd609ddaec4393b53fcdccb02" kindref="member">createDisplay</ref>();</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29" refid="class_t_i_t_terminal_processor_1a8d173bee42d0340e6eaf820ad9a4e7bd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref>&amp;<sp/><ref refid="class_t_i_t_terminal_processor_1a8d173bee42d0340e6eaf820ad9a4e7bd" kindref="member">model</ref>;</highlight></codeline>
+<codeline lineno="30" refid="class_t_i_t_terminal_processor_1aa3226d1063de750ffd711b966a499d48" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/><ref refid="namespacejuce" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce</ref>::Identifier<sp/><ref refid="class_t_i_t_terminal_processor_1aa3226d1063de750ffd711b966a499d48" kindref="member">terminalTag</ref><sp/>{<sp/><ref refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Format::toType</ref><sp/>(<ref refid="namespaceId_1abbe9ca76d7f954cd726fef5cd485f3e7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::terminal</ref>)<sp/>};</highlight></codeline>
+<codeline lineno="31" refid="class_t_i_t_terminal_processor_1ac5b71d8189a53227e1c9fe5feb7d6978" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1ByteFIFO" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ByteFIFO</ref><sp/><ref refid="class_t_i_t_terminal_processor_1ac5b71d8189a53227e1c9fe5feb7d6978" kindref="member">keyPresses</ref>;</highlight></codeline>
+<codeline lineno="32" refid="class_t_i_t_terminal_processor_1a0ac148a0fda9a7dae07f91fba218a0cf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1VirtualDevice" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::VirtualDevice</ref><sp/><ref refid="class_t_i_t_terminal_processor_1a0ac148a0fda9a7dae07f91fba218a0cf" kindref="member">device</ref><sp/>{<sp/><ref refid="classjam_1_1VirtualDeviceType_1ae9378af34e8b26160f7d3be791b7db84" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::VirtualDeviceType::virtualDeviceTypeName</ref>,<sp/><ref refid="classjam_1_1VirtualDeviceType_1ae9378af34e8b26160f7d3be791b7db84" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::VirtualDeviceType::virtualDeviceTypeName</ref><sp/>};</highlight></codeline>
+<codeline lineno="33" refid="class_t_i_t_terminal_processor_1a9f8b02185a83d71bc922ad24df8aaf8f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;jam::TerminalDisplay&gt;<sp/><ref refid="class_t_i_t_terminal_processor_1a9f8b02185a83d71bc922ad24df8aaf8f" kindref="member">display</ref><sp/>{<sp/><ref refid="class_t_i_t_terminal_processor_1a189e792fd609ddaec4393b53fcdccb02" kindref="member">createDisplay</ref>()<sp/>};</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="juce__PlatformDefs_8h_1a851b02724a8158a7f746c66b5758b3dd" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR</ref><sp/>(<ref refid="class_t_i_t_terminal_processor" kindref="compound">TITTerminalProcessor</ref>)</highlight></codeline>
+<codeline lineno="36"><highlight class="normal">};</highlight></codeline>
+    </programlisting>
+    <location file="TITTerminalProcessor.h"/>
+  </compounddef>
+</doxygen>

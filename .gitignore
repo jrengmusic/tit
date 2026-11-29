@@ -31,3 +31,7 @@ Thumbs.db
 
 .claude/agents/
 .claude/commands/
+
+# Test sandbox repos
+tests/repo/
+tests/remote/

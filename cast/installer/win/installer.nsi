@@ -18,8 +18,8 @@
 !include "LogicLib.nsh"
 !include "WinCore.nsh"
 
-!define PRODUCT "titc"
-!define VERSION "0.0.0"
+!define PRODUCT "tit"
+!define VERSION "0.0.1"
 !define PUBLISHER "Jubilant Research of Eclectic Novelty Generation"
 !define COMPANY "JRENG"
 !define THUMBPRINT "8274AC1EA9DEA10AEFF7FD683D5E2BC4B5FAAAF1"
@@ -118,7 +118,7 @@ SectionEnd
 
 Section "Uninstall"
 
-  Delete "$PROFILE\.local\bin\titc.exe"
+  Delete "$PROFILE\.local\bin\tit.exe"
   DeleteRegKey HKCU "${UNINSTALLKEY}"
 
   SetShellVarContext current

@@ -1,0 +1,181 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_header_view_8h" kind="file" language="C++">
+    <compoundname>HeaderView.h</compoundname>
+    <includes local="no">JuceHeader.h</includes>
+    <includes refid="_generated_8h" local="yes">generated/Generated.h</includes>
+    <includes refid="_spinner_8h" local="yes">Spinner.h</includes>
+    <includedby refid="_header_view_8cpp" local="yes">HeaderView.cpp</includedby>
+    <includedby refid="_t_i_t_view_8h" local="yes">TITView.h</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>HeaderView.h</label>
+        <link refid="_header_view_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>Spinner.h</label>
+        <link refid="_spinner_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>Files.h</label>
+        <link refid="_files_8h"/>
+      </node>
+      <node id="3">
+        <label>generated/Generated.h</label>
+        <link refid="_generated_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>Identifiers.h</label>
+        <link refid="_identifiers_8h"/>
+      </node>
+      <node id="4">
+        <label>ProjectInfo.h</label>
+        <link refid="_project_info_8h"/>
+      </node>
+      <node id="6">
+        <label>Text.h</label>
+        <link refid="_text_8h"/>
+      </node>
+      <node id="2">
+        <label>JuceHeader.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>HeaderView.cpp</label>
+        <link refid="_header_view_8cpp"/>
+      </node>
+      <node id="1">
+        <label>HeaderView.h</label>
+        <link refid="_header_view_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>TITProcessor.cpp</label>
+        <link refid="_t_i_t_processor_8cpp"/>
+      </node>
+      <node id="5">
+        <label>TITView.cpp</label>
+        <link refid="_t_i_t_view_8cpp"/>
+      </node>
+      <node id="3">
+        <label>TITView.h</label>
+        <link refid="_t_i_t_view_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="class_header_view" prot="public">HeaderView</innerclass>
+    <innerclass refid="class_header_view_1_1_row" prot="private">HeaderView::Row</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;JuceHeader.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_generated_8h" kindref="compound">generated/Generated.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_spinner_8h" kindref="compound">Spinner.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6" refid="class_header_view" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_header_view_1a71f020d7fb69ab69e3fe75151af67b20" kindref="member">HeaderView</ref></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"><sp/><sp/><sp/><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1Component" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Component</ref></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"><sp/><sp/><sp/><sp/>,<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>jam::Model::Component&lt;HeaderView&gt;</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"><sp/><sp/><sp/><sp/>,<sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1ValueTree_1_1Listener" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree::Listener</ref></highlight></codeline>
+<codeline lineno="10"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="12" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3" kindref="member">ColourIds</ref></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="14" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3a6835197b0a94918d94900f349501f939" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3a6835197b0a94918d94900f349501f939" kindref="member">backgroundColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa53a7f90a10bd4489e3e346b31e5d8aa7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewBackgroundColourId</ref>,</highlight></codeline>
+<codeline lineno="15" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3a71122d4706621ea3734df0b6fe386d55" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3a71122d4706621ea3734df0b6fe386d55" kindref="member">textColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa8209f4992983fd392e95d5b77d9a50f0" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewTextColourId</ref>,</highlight></codeline>
+<codeline lineno="16" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3a4540e3ab08ce87e95f3a5ce127f5d2e5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3a4540e3ab08ce87e95f3a5ce127f5d2e5" kindref="member">labelColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aadbc90312996a2c043eecfe72d177f0d6" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewLabelColourId</ref>,</highlight></codeline>
+<codeline lineno="17" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3a940f2d27e19ab5b96e9cfa01ddbb8a7c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3a940f2d27e19ab5b96e9cfa01ddbb8a7c" kindref="member">dimmedColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aaf3f75263ea1d0ac8dbb15574e5b50b54" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewDimmedColourId</ref>,</highlight></codeline>
+<codeline lineno="18" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3a86f576138072cd574c797633a81672bf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3a86f576138072cd574c797633a81672bf" kindref="member">accentColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aaaaf00aeb35038741485437c4aa0bc810" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewAccentColourId</ref>,</highlight></codeline>
+<codeline lineno="19" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3aa01386775856a1c87044950db440662c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3aa01386775856a1c87044950db440662c" kindref="member">separatorColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa7698b9b7558a2de3fa0ab4a8b75b09e2" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewSeparatorColourId</ref>,</highlight></codeline>
+<codeline lineno="20" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3a733a6e4c856689c9673cdab5a1f439fe" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3a733a6e4c856689c9673cdab5a1f439fe" kindref="member">cleanColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa95d14d40568164abae2509a3afdee0ef" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewCleanColourId</ref>,</highlight></codeline>
+<codeline lineno="21" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3ae01735c2ff976ad6cd4d1762b333e0cf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3ae01735c2ff976ad6cd4d1762b333e0cf" kindref="member">dirtyColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aab46b16f1614fa7308e9bc5d8035ab8ce" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewDirtyColourId</ref>,</highlight></codeline>
+<codeline lineno="22" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3af08cb9a074c532f964e8854554b3ca10" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3af08cb9a074c532f964e8854554b3ca10" kindref="member">inSyncColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa0b0f78ed7f29c724c75cd4d67ec1eb0e" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewInSyncColourId</ref>,</highlight></codeline>
+<codeline lineno="23" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3acff4ae9f1a5beccd73d04d5d758e0d65" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3acff4ae9f1a5beccd73d04d5d758e0d65" kindref="member">aheadColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aade29611ad8a5dc1ad99d44806c7ec3d3" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewAheadColourId</ref>,</highlight></codeline>
+<codeline lineno="24" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3a7942f231b99b476b24c0bdbc06053440" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3a7942f231b99b476b24c0bdbc06053440" kindref="member">behindColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa40985c09085bc251458de442e4df1522" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewBehindColourId</ref>,</highlight></codeline>
+<codeline lineno="25" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3adc40270bf9f80fda69cba352a6608ef0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3adc40270bf9f80fda69cba352a6608ef0" kindref="member">readyColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa2804c4ece6b2098ebf52e3f31933734c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewReadyColourId</ref>,</highlight></codeline>
+<codeline lineno="26" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3a899db1fd66b98a7790da16cf095d4dcc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3a899db1fd66b98a7790da16cf095d4dcc" kindref="member">notRepoColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa553dbbcb1c5a85f78a7a021423d6fd5b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewNotRepoColourId</ref>,</highlight></codeline>
+<codeline lineno="27" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3ac6ca3d93d73c9daa191dffb12549c7d5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3ac6ca3d93d73c9daa191dffb12549c7d5" kindref="member">conflictedColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aac7a6e650b1846532ae8207623184483d" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewConflictedColourId</ref>,</highlight></codeline>
+<codeline lineno="28" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3aefcdb101fb89f6426adb18b4e1540da5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3aefcdb101fb89f6426adb18b4e1540da5" kindref="member">mergingColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aadad8855d484a72d723561769b2c2c2b2" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewMergingColourId</ref>,</highlight></codeline>
+<codeline lineno="29" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3a3d6720f37061248ef320ed9ef0f2cedf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3a3d6720f37061248ef320ed9ef0f2cedf" kindref="member">rebasingColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aad2cb6e2b8529344946a26258efeeb859" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewRebasingColourId</ref>,</highlight></codeline>
+<codeline lineno="30" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3aa47130fdadc9f36449daecdbfcd90352" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3aa47130fdadc9f36449daecdbfcd90352" kindref="member">dirtyOperationColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa74cad44e846f041ad14de473bc920a27" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewDirtyOperationColourId</ref>,</highlight></codeline>
+<codeline lineno="31" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3aa4b8dea43a75d6e5da47d9b02abfd94d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3aa4b8dea43a75d6e5da47d9b02abfd94d" kindref="member">timeTravelColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa93538db465d9c7cb3f925edd09140f93" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewTimeTravelColourId</ref>,</highlight></codeline>
+<codeline lineno="32" refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3affefe8be08da67842de572ef1c7c25d4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1a636fb6cd98d23e99c5efe32d7233ddd3affefe8be08da67842de572ef1c7c25d4" kindref="member">warningColourId</ref><sp/>=<sp/><ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa4afc702e35550e951d0dd99657a2d758" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewWarningColourId</ref>,</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1a71f020d7fb69ab69e3fe75151af67b20" kindref="member">HeaderView</ref><sp/>(<ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref><sp/>stateToUse);</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_header_view" kindref="compound">~HeaderView</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1a22600cdfe46dbfc0638bbaf40417dd84" kindref="member">paint</ref><sp/>(<ref refid="classjuce_1_1Graphics" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Graphics</ref>&amp;<sp/>g)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1a2fbcb6607fd531b60952237e11f26fe9" kindref="member">resized</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1a1b44fb0a8a669aab5cf625f1afccf8ff" kindref="member">lookAndFeelChanged</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1a53854d820ac309f053ca7af01e286637" kindref="member">advanceSpinner</ref>();</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="44" refid="class_header_view_1_1_row" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_header_view_1_1_row_1acb79013b2b8a859dfce8de6dba1ea488" kindref="member">Row</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1Component" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Component</ref></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1_1_row_1acb79013b2b8a859dfce8de6dba1ea488" kindref="member">Row</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>&amp;<sp/>rowId,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>leftIsBold,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>rightIsBold,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>separatorFlag,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>spinnerFlag);</highlight></codeline>
+<codeline lineno="48" refid="class_header_view_1_1_row_1a29bce1ef7a56437eedb4edf0011dd834" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_header_view_1_1_row_1a29bce1ef7a56437eedb4edf0011dd834" kindref="member">~Row</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal"><sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1_1_row_1ae5c8406b89c4f8514d39320039caa80f" kindref="member">applyFonts</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1StyleCustom" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::StyleCustom</ref>&amp;<sp/>style);</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1_1_row_1ad588d635050bdd79b86fabb43627683e" kindref="member">applyColours</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1Component" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Component</ref>&amp;<sp/>owner,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref>&amp;<sp/>rowTree);</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1_1_row_1abd21a9c8950ae8facbdb1cfb567097d6" kindref="member">setUpdating</ref><sp/>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>shouldShowSpinner);</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1_1_row_1aecbc4bc55a3b66d318a8777efcab5b3a" kindref="member">advanceSpinner</ref>();</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1_1_row_1a46e48cd737d29b5331f05f1655c31985" kindref="member">resized</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="57" refid="class_header_view_1_1_row_1af2b0ce4853f6f94cb04bc419b1f0c0a3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjuce_1_1Label" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Label</ref><sp/><ref refid="class_header_view_1_1_row_1af2b0ce4853f6f94cb04bc419b1f0c0a3" kindref="member">left</ref>;</highlight></codeline>
+<codeline lineno="58" refid="class_header_view_1_1_row_1a230d4467a3f3922b2620631f6d11caf6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjuce_1_1Label" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Label</ref><sp/><ref refid="class_header_view_1_1_row_1a230d4467a3f3922b2620631f6d11caf6" kindref="member">right</ref>;</highlight></codeline>
+<codeline lineno="59" refid="class_header_view_1_1_row_1a9499b1d1205b77dc4e6d1565661f2d69" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_spinner" kindref="compound">Spinner</ref><sp/><ref refid="class_header_view_1_1_row_1a9499b1d1205b77dc4e6d1565661f2d69" kindref="member">spinner</ref>;</highlight></codeline>
+<codeline lineno="60" refid="class_header_view_1_1_row_1ae838e6f900d9b17d317b8cd269870e30" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1_1_row_1ae838e6f900d9b17d317b8cd269870e30" kindref="member">isLeftBold</ref><sp/>{<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal"><sp/>};</highlight></codeline>
+<codeline lineno="61" refid="class_header_view_1_1_row_1ae0e253c12e71db20ac1368c4527e42e1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1_1_row_1ae0e253c12e71db20ac1368c4527e42e1" kindref="member">isRightBold</ref><sp/>{<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal"><sp/>};</highlight></codeline>
+<codeline lineno="62" refid="class_header_view_1_1_row_1ad39da28b8c5edae752480906e5eb2ec5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1_1_row_1ad39da28b8c5edae752480906e5eb2ec5" kindref="member">isSeparator</ref><sp/>{<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal"><sp/>};</highlight></codeline>
+<codeline lineno="63" refid="class_header_view_1_1_row_1a40fef752486d0d8ad0cad615234b2aaa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1_1_row_1a40fef752486d0d8ad0cad615234b2aaa" kindref="member">hasSpinner</ref><sp/>{<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal"><sp/>};</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"></highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//==============================================================================</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="juce__PlatformDefs_8h_1a851b02724a8158a7f746c66b5758b3dd" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR</ref><sp/>(<ref refid="class_header_view_1_1_row" kindref="compound">Row</ref>)</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1a8e7be819b94464c6f3e564b4868ec2e9" kindref="member">rebuildRows</ref><sp/>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isRepo);</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1a439258c8371162c150c28de149caf8de" kindref="member">applyFonts</ref>();</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1ae40ef4414c9a3d8c9df7766a39de5972" kindref="member">applyColours</ref>();</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1a2b7b4438635788589fd77e2b264c602b" kindref="member">applyUpdating</ref><sp/>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isUpdating);</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1ad50db5503088ce843f58807854ce0c5f" kindref="member">valueTreePropertyChanged</ref><sp/>(<ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref>&amp;<sp/>tree,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>&amp;<sp/>property)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight></codeline>
+<codeline lineno="75" refid="class_header_view_1a37c2c8abbc5a9af1d49bc0f11063cc61" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Owner" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Owner&lt;Row&gt;</ref><sp/><ref refid="class_header_view_1a37c2c8abbc5a9af1d49bc0f11063cc61" kindref="member">rows</ref>;</highlight></codeline>
+<codeline lineno="76" refid="class_header_view_1a73488b9e275675c7aa89b1bb762e0580" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_header_view_1a73488b9e275675c7aa89b1bb762e0580" kindref="member">isRepoLayout</ref><sp/>{<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal"><sp/>};</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//==============================================================================</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="juce__PlatformDefs_8h_1a851b02724a8158a7f746c66b5758b3dd" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR</ref><sp/>(<ref refid="class_header_view" kindref="compound">HeaderView</ref>)</highlight></codeline>
+<codeline lineno="80"><highlight class="normal">};</highlight></codeline>
+    </programlisting>
+    <location file="HeaderView.h"/>
+  </compounddef>
+</doxygen>

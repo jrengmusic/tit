@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_t_i_t_view_1_1_default_look_and_feel" kind="struct" language="C++" prot="private">
+    <compoundname>TITView::DefaultLookAndFeel</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_t_i_t_view_1_1_default_look_and_feel_1acda55d0e482f9b2076b87401cfd97e81" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>TITView::DefaultLookAndFeel::DefaultLookAndFeel</definition>
+        <argsstring>(jam::StyleTerminal &amp;lookAndFeelToUse, const juce::ValueTree &amp;stateToUse)</argsstring>
+        <name>DefaultLookAndFeel</name>
+        <qualifiedname>TITView::DefaultLookAndFeel::DefaultLookAndFeel</qualifiedname>
+        <param>
+          <type><ref refid="classjam_1_1StyleTerminal" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::StyleTerminal</ref> &amp;</type>
+          <declname>lookAndFeelToUse</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
+          <declname>stateToUse</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITView.h" line="29" column="9" bodyfile="TITView.h" bodystart="29" bodyend="37"/>
+        <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
+        <references refid="structjam_1_1Instance_1ad5d2bbb58e37d8d260b428b334823140">jam::Instance&lt; StyleManager &gt;::getInstance</references>
+        <references refid="classjam_1_1StyleManager_1a76c2b1785f61f20a2161ad92f71ff24b">jam::StyleManager::getStyleSheet</references>
+        <references refid="namespaceId_1a61ad6bbcf1f7f106a06a15980ddd4636">Id::light</references>
+        <references refid="classjam_1_1StyleCustom_1a1c1c85b20e95430cd394c0de5f6787be">jam::StyleCustom::setAppearance</references>
+        <references refid="classjuce_1_1LookAndFeel_1ac300b777c3cdda99b8e84cd2e39511bc">juce::LookAndFeel::setDefaultLookAndFeel</references>
+        <references refid="classjam_1_1StyleCustom_1a63b67bfc61d1b4735cdc084f72e674ea">jam::StyleCustom::setSheet</references>
+        <references refid="namespaceId_1ab30aa2875c7e6c4c936db218c48b41a0" compoundref="_identifiers_8h" startline="95">Id::theme</references>
+        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+      </memberdef>
+      <memberdef kind="function" id="struct_t_i_t_view_1_1_default_look_and_feel_1a8f31198ae578c14839b8e141429a4706" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>TITView::DefaultLookAndFeel::~DefaultLookAndFeel</definition>
+        <argsstring>()</argsstring>
+        <name>~DefaultLookAndFeel</name>
+        <qualifiedname>TITView::DefaultLookAndFeel::~DefaultLookAndFeel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITView.h" line="39" column="9" bodyfile="TITView.h" bodystart="39" bodyend="39"/>
+        <references refid="classjuce_1_1LookAndFeel_1ac300b777c3cdda99b8e84cd2e39511bc">juce::LookAndFeel::setDefaultLookAndFeel</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="TITView.h" line="27" column="5" bodyfile="TITView.h" bodystart="28" bodyend="40"/>
+    <listofallmembers>
+      <member refid="struct_t_i_t_view_1_1_default_look_and_feel_1acda55d0e482f9b2076b87401cfd97e81" prot="public" virt="non-virtual"><scope>TITView::DefaultLookAndFeel</scope><name>DefaultLookAndFeel</name></member>
+      <member refid="struct_t_i_t_view_1_1_default_look_and_feel_1a8f31198ae578c14839b8e141429a4706" prot="public" virt="non-virtual"><scope>TITView::DefaultLookAndFeel</scope><name>~DefaultLookAndFeel</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

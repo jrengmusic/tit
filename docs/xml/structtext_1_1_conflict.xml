@@ -1,0 +1,163 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structtext_1_1_conflict" kind="struct" language="C++" prot="public">
+    <compoundname>text::Conflict</compoundname>
+    <includes refid="_text_8h" local="no">Text.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structtext_1_1_conflict_1ae2ebdb30efe72a789703e252449b2a1d" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Conflict::base</definition>
+        <argsstring></argsstring>
+        <name>base</name>
+        <qualifiedname>text::Conflict::base</qualifiedname>
+        <initializer>{ &quot;BASE&quot;                                                                                                                      }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="251" column="39" bodyfile="generated/Text.h" bodystart="251" bodyend="251"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_conflict_1a5f87cb457b19f4e10251db3b286ff542" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Conflict::current</definition>
+        <argsstring></argsstring>
+        <name>current</name>
+        <qualifiedname>text::Conflict::current</qualifiedname>
+        <initializer>{ &quot;%s (current)&quot;                                                                                                              }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="252" column="39" bodyfile="generated/Text.h" bodystart="252" bodyend="252"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_conflict_1a60ded8c8ae957364ed7cf64918be87c4" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Conflict::incoming</definition>
+        <argsstring></argsstring>
+        <name>incoming</name>
+        <qualifiedname>text::Conflict::incoming</qualifiedname>
+        <initializer>{ &quot;%s (incoming)&quot;                                                                                                             }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="253" column="39" bodyfile="generated/Text.h" bodystart="253" bodyend="253"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_conflict_1a372dcfe33bda93b3d90b227339cfd09e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Conflict::ours</definition>
+        <argsstring></argsstring>
+        <name>ours</name>
+        <qualifiedname>text::Conflict::ours</qualifiedname>
+        <initializer>{ &quot;OURS (rebased)&quot;                                                                                                            }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="254" column="39" bodyfile="generated/Text.h" bodystart="254" bodyend="254"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_conflict_1a99fd2ff5fe1ec0eebb08984a16ebda53" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Conflict::theirs</definition>
+        <argsstring></argsstring>
+        <name>theirs</name>
+        <qualifiedname>text::Conflict::theirs</qualifiedname>
+        <initializer>{ &quot;THEIRS (<ref refid="structtext_1_1_conflict_1a60ded8c8ae957364ed7cf64918be87c4" kindref="member">incoming</ref>)&quot;                                                                                                         }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="255" column="39" bodyfile="generated/Text.h" bodystart="255" bodyend="255"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_conflict_1af798f243c751f844708caf4e05527eca" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Conflict::merged</definition>
+        <argsstring></argsstring>
+        <name>merged</name>
+        <qualifiedname>text::Conflict::merged</qualifiedname>
+        <initializer>{ &quot;%s (merged)&quot;                                                                                                               }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="256" column="39" bodyfile="generated/Text.h" bodystart="256" bodyend="256"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_conflict_1ae2da07ece005e8da542e03a8a93cbc44" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Conflict::stashed</definition>
+        <argsstring></argsstring>
+        <name>stashed</name>
+        <qualifiedname>text::Conflict::stashed</qualifiedname>
+        <initializer>{ &quot;stashed changes&quot;                                                                                                           }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="257" column="39" bodyfile="generated/Text.h" bodystart="257" bodyend="257"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_conflict_1ad557e82f7239e8932f2a049526ed0cac" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Conflict::unmarked</definition>
+        <argsstring></argsstring>
+        <name>unmarked</name>
+        <qualifiedname>text::Conflict::unmarked</qualifiedname>
+        <initializer>{ &quot;[ ]&quot;                                                                                                                       }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="258" column="39" bodyfile="generated/Text.h" bodystart="258" bodyend="258"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae0844cbf1f2c1a8c42d099ad84ed0c35" compoundref="_t_i_t_git_processor_8cpp" startline="364" endline="385">TITGitProcessor::addConflictFile</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_conflict_1a480b882bbd934bb4f969231296d7b730" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Conflict::deleted</definition>
+        <argsstring></argsstring>
+        <name>deleted</name>
+        <qualifiedname>text::Conflict::deleted</qualifiedname>
+        <initializer>{ &quot;[FILE DELETED IN THIS VERSION]\n\nThis file was deleted in %s.\nThe conflict occurred because the other side modified it.&quot; }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="259" column="39" bodyfile="generated/Text.h" bodystart="259" bodyend="259"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae0844cbf1f2c1a8c42d099ad84ed0c35" compoundref="_t_i_t_git_processor_8cpp" startline="364" endline="385">TITGitProcessor::addConflictFile</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Texts of the conflict resolver. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="generated/Text.h" line="249" column="1" bodyfile="generated/Text.h" bodystart="250" bodyend="260"/>
+    <listofallmembers>
+      <member refid="structtext_1_1_conflict_1ae2ebdb30efe72a789703e252449b2a1d" prot="public" virt="non-virtual"><scope>text::Conflict</scope><name>base</name></member>
+      <member refid="structtext_1_1_conflict_1a5f87cb457b19f4e10251db3b286ff542" prot="public" virt="non-virtual"><scope>text::Conflict</scope><name>current</name></member>
+      <member refid="structtext_1_1_conflict_1a480b882bbd934bb4f969231296d7b730" prot="public" virt="non-virtual"><scope>text::Conflict</scope><name>deleted</name></member>
+      <member refid="structtext_1_1_conflict_1a60ded8c8ae957364ed7cf64918be87c4" prot="public" virt="non-virtual"><scope>text::Conflict</scope><name>incoming</name></member>
+      <member refid="structtext_1_1_conflict_1af798f243c751f844708caf4e05527eca" prot="public" virt="non-virtual"><scope>text::Conflict</scope><name>merged</name></member>
+      <member refid="structtext_1_1_conflict_1a372dcfe33bda93b3d90b227339cfd09e" prot="public" virt="non-virtual"><scope>text::Conflict</scope><name>ours</name></member>
+      <member refid="structtext_1_1_conflict_1ae2da07ece005e8da542e03a8a93cbc44" prot="public" virt="non-virtual"><scope>text::Conflict</scope><name>stashed</name></member>
+      <member refid="structtext_1_1_conflict_1a99fd2ff5fe1ec0eebb08984a16ebda53" prot="public" virt="non-virtual"><scope>text::Conflict</scope><name>theirs</name></member>
+      <member refid="structtext_1_1_conflict_1ad557e82f7239e8932f2a049526ed0cac" prot="public" virt="non-virtual"><scope>text::Conflict</scope><name>unmarked</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

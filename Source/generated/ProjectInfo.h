@@ -31,14 +31,14 @@ namespace ProjectInfo
  * Every field is a complete literal; nothing downstream derives, concatenates, or restates a value.
  */
 
-    static constexpr const char* const projectName      { "titc"                                             };///< Terminal Interface for git
+    static constexpr const char* const projectName      { "tit"                                              };///< Terminal Interface for git
     static constexpr const char* const companyName      { "JRENG"                                            };///< Company name.
     static constexpr const char* const legalCompanyName { "Jubilant Research of Eclectic Novelty Generation" };///< Full legal company name.
-    static constexpr const char* const versionString    { "0.0.0"                                            };///< Product version string.
-    static constexpr int               versionNumber    { 0x0                                                };///< Product version, JUCE hex encoding.
+    static constexpr const char* const versionString    { "0.0.1"                                            };///< Product version string.
+    static constexpr int               versionNumber    { 0x1                                                };///< Product version, JUCE hex encoding.
     static constexpr const char* const productWebsite   { "https://jrengmusic.com"                           };///< Product website URL.
     static constexpr const char* const companyEmail     { "info@jrengmusic.com"                              };///< Company contact email.
-    static constexpr const char* const presetExtension  { "titc"                                             };///< Preset file extension, without the leading dot.
+    static constexpr const char* const presetExtension  { "tit"                                              };///< Preset file extension, without the leading dot.
     static constexpr const char* const presetDefault    { "INIT"                                             };///< Default init preset name, without the extension.
 
 /**______________________________END OF NAMESPACE______________________________*/

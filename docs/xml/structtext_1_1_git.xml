@@ -1,0 +1,2105 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structtext_1_1_git" kind="struct" language="C++" prot="public">
+    <compoundname>text::Git</compoundname>
+    <includes refid="_text_8h" local="no">Text.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structtext_1_1_git_1a937a32c6049e2d340877febac0462af7" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::gitVersion</definition>
+        <argsstring></argsstring>
+        <name>gitVersion</name>
+        <qualifiedname>text::Git::gitVersion</qualifiedname>
+        <initializer>{ &quot;git --version&quot;                                                                                                                                                                                                     }</initializer>
+        <briefdescription>
+<para>Exits with 0 when git runs. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="352" column="39" bodyfile="generated/Text.h" bodystart="352" bodyend="352"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad13a51368a24106bd97e728571d9e01b" compoundref="_t_i_t_git_processor_8cpp" startline="469" endline="480">TITGitProcessor::getGitEnvironment</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a6e28738ebcb3f473ce2b2cd39cdc1d2a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::sshVersion</definition>
+        <argsstring></argsstring>
+        <name>sshVersion</name>
+        <qualifiedname>text::Git::sshVersion</qualifiedname>
+        <initializer>{ &quot;ssh -V&quot;                                                                                                                                                                                                            }</initializer>
+        <briefdescription>
+<para>Exits with 0 when ssh runs. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="353" column="39" bodyfile="generated/Text.h" bodystart="353" bodyend="353"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad13a51368a24106bd97e728571d9e01b" compoundref="_t_i_t_git_processor_8cpp" startline="469" endline="480">TITGitProcessor::getGitEnvironment</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ad6343238e579a0c4d3048bd42de725dc" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::lfsVersion</definition>
+        <argsstring></argsstring>
+        <name>lfsVersion</name>
+        <qualifiedname>text::Git::lfsVersion</qualifiedname>
+        <initializer>{ &quot;git-lfs version&quot;                                                                                                                                                                                                   }</initializer>
+        <briefdescription>
+<para>Exits with 0 when git-lfs runs. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="354" column="39" bodyfile="generated/Text.h" bodystart="354" bodyend="354"/>
+        <referencedby refid="class_t_i_t_git_processor_1adcdade33335592a7e19f0f53319afe22" compoundref="_t_i_t_git_processor_8cpp" startline="655" endline="659">TITGitProcessor::isLfsReady</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1ad807a15da4479172710872e7a3369c73" compoundref="_t_i_t_git_processor_8cpp" startline="541" endline="548">TITGitProcessor::setLfsRows</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a23b87f884bc90e050ee6afd657578e7a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::lfsFilterProcess</definition>
+        <argsstring></argsstring>
+        <name>lfsFilterProcess</name>
+        <qualifiedname>text::Git::lfsFilterProcess</qualifiedname>
+        <initializer>{ &quot;git config --get filter.lfs.process&quot;                                                                                                                                                                               }</initializer>
+        <briefdescription>
+<para>Prints the LFS filter command when the LFS filters are registered. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="355" column="39" bodyfile="generated/Text.h" bodystart="355" bodyend="355"/>
+        <referencedby refid="class_t_i_t_git_processor_1adcdade33335592a7e19f0f53319afe22" compoundref="_t_i_t_git_processor_8cpp" startline="655" endline="659">TITGitProcessor::isLfsReady</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1aa37bfe022e1b47cdaaab5e78def21607" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::head</definition>
+        <argsstring></argsstring>
+        <name>head</name>
+        <qualifiedname>text::Git::head</qualifiedname>
+        <initializer>{ &quot;git rev-parse HEAD&quot;                                                                                                                                                                                                }</initializer>
+        <briefdescription>
+<para>Prints the full hash of HEAD. Fails when the repository has no commit. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="356" column="39" bodyfile="generated/Text.h" bodystart="356" bodyend="356"/>
+        <referencedby refid="class_t_i_t_git_processor_1a1dc1060c0555880d982a92377e91e5d9" compoundref="_t_i_t_git_processor_8cpp" startline="494" endline="520">TITGitProcessor::setRepositoryGit</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ae25b4c489a4322b36aa62903917e0ded" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::headShort</definition>
+        <argsstring></argsstring>
+        <name>headShort</name>
+        <qualifiedname>text::Git::headShort</qualifiedname>
+        <initializer>{ &quot;git rev-parse --short HEAD&quot;                                                                                                                                                                                        }</initializer>
+        <briefdescription>
+<para>Prints the short hash of HEAD. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="357" column="39" bodyfile="generated/Text.h" bodystart="357" bodyend="357"/>
+        <referencedby refid="class_t_i_t_git_processor_1a1933aa256c14e803289e035cb69f0bdf" compoundref="_t_i_t_git_processor_8cpp" startline="534" endline="539">TITGitProcessor::setCommitRows</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a94a402a0459e9e407fcf8c67c6d79f18" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::status</definition>
+        <argsstring></argsstring>
+        <name>status</name>
+        <qualifiedname>text::Git::status</qualifiedname>
+        <initializer>{ &quot;git status --porcelain=v2&quot;                                                                                                                                                                                         }</initializer>
+        <briefdescription>
+<para>Prints one record for each changed, untracked, or unmerged file. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="358" column="39" bodyfile="generated/Text.h" bodystart="358" bodyend="358"/>
+        <referencedby refid="class_t_i_t_git_processor_1a2ae68220e797f8b4031584bcfedde61f" compoundref="_t_i_t_git_processor_8cpp" startline="167" endline="177">TITGitProcessor::readConflicts</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a1dc1060c0555880d982a92377e91e5d9" compoundref="_t_i_t_git_processor_8cpp" startline="494" endline="520">TITGitProcessor::setRepositoryGit</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1aa5b0b992306cbc712ecb6a3f9d077d8a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::branch</definition>
+        <argsstring></argsstring>
+        <name>branch</name>
+        <qualifiedname>text::Git::branch</qualifiedname>
+        <initializer>{ &quot;git symbolic-ref --short HEAD&quot;                                                                                                                                                                                     }</initializer>
+        <briefdescription>
+<para>Prints the branch of HEAD. Fails when HEAD is detached. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="359" column="39" bodyfile="generated/Text.h" bodystart="359" bodyend="359"/>
+        <referencedby refid="class_t_i_t_git_processor_1a1dc1060c0555880d982a92377e91e5d9" compoundref="_t_i_t_git_processor_8cpp" startline="494" endline="520">TITGitProcessor::setRepositoryGit</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a2378ab6e4bed05fb6de89e6ddbdda6e4" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::remote</definition>
+        <argsstring></argsstring>
+        <name>remote</name>
+        <qualifiedname>text::Git::remote</qualifiedname>
+        <initializer>{ &quot;git remote&quot;                                                                                                                                                                                                        }</initializer>
+        <briefdescription>
+<para>Prints one line for each remote. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="360" column="39" bodyfile="generated/Text.h" bodystart="360" bodyend="360"/>
+        <referencedby refid="class_t_i_t_git_processor_1a1dc1060c0555880d982a92377e91e5d9" compoundref="_t_i_t_git_processor_8cpp" startline="494" endline="520">TITGitProcessor::setRepositoryGit</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1aee53867a7dbe69d3d55ae79e87df0d21" compoundref="_t_i_t_git_processor_8cpp" startline="36" endline="48">TITGitProcessor::update</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a43cf4b2ee64bd778e2d7fb08c20de034" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::upstream</definition>
+        <argsstring></argsstring>
+        <name>upstream</name>
+        <qualifiedname>text::Git::upstream</qualifiedname>
+        <initializer>{ &quot;git rev-parse @{u}&quot;                                                                                                                                                                                                }</initializer>
+        <briefdescription>
+<para>Fails when the branch has no upstream. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="361" column="39" bodyfile="generated/Text.h" bodystart="361" bodyend="361"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad30c7af0f7aeeccb844adc1a58493ff8" compoundref="_t_i_t_git_processor_8cpp" startline="623" endline="634">TITGitProcessor::getCommitCounts</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ad154c37c99c137544c596381bcd37774" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::revParse</definition>
+        <argsstring></argsstring>
+        <name>revParse</name>
+        <qualifiedname>text::Git::revParse</qualifiedname>
+        <initializer>{ &quot;git rev-parse&quot;                                                                                                                                                                                                     }</initializer>
+        <briefdescription>
+<para>Fails when the next argument names no object. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="362" column="39" bodyfile="generated/Text.h" bodystart="362" bodyend="362"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad30c7af0f7aeeccb844adc1a58493ff8" compoundref="_t_i_t_git_processor_8cpp" startline="623" endline="634">TITGitProcessor::getCommitCounts</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ad1454b49c90433dca33ea4b5cd07cd20" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::countLeftRight</definition>
+        <argsstring></argsstring>
+        <name>countLeftRight</name>
+        <qualifiedname>text::Git::countLeftRight</qualifiedname>
+        <initializer>{ &quot;git rev-list --left-right --count&quot;                                                                                                                                                                                 }</initializer>
+        <briefdescription>
+<para>Prints the counts of the commits only on the left and only on the right of the range. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="363" column="39" bodyfile="generated/Text.h" bodystart="363" bodyend="363"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae46a0eca2dc25ba68cba8b673cfb570f" compoundref="_t_i_t_git_processor_8cpp" startline="636" endline="648">TITGitProcessor::getLeftRightCounts</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a1b38481da205ebc6f5de9c89c46ab1d5" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::countHead</definition>
+        <argsstring></argsstring>
+        <name>countHead</name>
+        <qualifiedname>text::Git::countHead</qualifiedname>
+        <initializer>{ &quot;git rev-list --count HEAD&quot;                                                                                                                                                                                         }</initializer>
+        <briefdescription>
+<para>Prints the count of the commits of HEAD. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="364" column="39" bodyfile="generated/Text.h" bodystart="364" bodyend="364"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad30c7af0f7aeeccb844adc1a58493ff8" compoundref="_t_i_t_git_processor_8cpp" startline="623" endline="634">TITGitProcessor::getCommitCounts</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1af5e50436713fa74c4e0f1b2846b5ceaa" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::configGet</definition>
+        <argsstring></argsstring>
+        <name>configGet</name>
+        <qualifiedname>text::Git::configGet</qualifiedname>
+        <initializer>{ &quot;git config --get&quot;                                                                                                                                                                                                  }</initializer>
+        <briefdescription>
+<para>Fails when the next key has no value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="365" column="39" bodyfile="generated/Text.h" bodystart="365" bodyend="365"/>
+        <referencedby refid="class_t_i_t_git_processor_1a5145689fd6ff6211b04c27f2f999e093" compoundref="_t_i_t_git_processor_8cpp" startline="650" endline="653">TITGitProcessor::hasUpstream</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1aeeb2a9d8f11b6c27244065a1b83794a6" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::upstreamRange</definition>
+        <argsstring></argsstring>
+        <name>upstreamRange</name>
+        <qualifiedname>text::Git::upstreamRange</qualifiedname>
+        <initializer>{ &quot;HEAD...@{u}&quot;                                                                                                                                                                                                       }</initializer>
+        <briefdescription>
+<para>The range of HEAD and its upstream. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="366" column="39" bodyfile="generated/Text.h" bodystart="366" bodyend="366"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad30c7af0f7aeeccb844adc1a58493ff8" compoundref="_t_i_t_git_processor_8cpp" startline="623" endline="634">TITGitProcessor::getCommitCounts</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a595d5d27f23a6fb1351f2319c02916c7" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::headRange</definition>
+        <argsstring></argsstring>
+        <name>headRange</name>
+        <qualifiedname>text::Git::headRange</qualifiedname>
+        <initializer>{ &quot;HEAD...&quot;                                                                                                                                                                                                           }</initializer>
+        <briefdescription>
+<para>The start of the range of HEAD and a remote branch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="367" column="39" bodyfile="generated/Text.h" bodystart="367" bodyend="367"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad30c7af0f7aeeccb844adc1a58493ff8" compoundref="_t_i_t_git_processor_8cpp" startline="623" endline="634">TITGitProcessor::getCommitCounts</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ac912a7819da6c4e8b29bc3a4628b3723" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::remoteBranchPrefix</definition>
+        <argsstring></argsstring>
+        <name>remoteBranchPrefix</name>
+        <qualifiedname>text::Git::remoteBranchPrefix</qualifiedname>
+        <initializer>{ &quot;refs/remotes/origin/&quot;                                                                                                                                                                                              }</initializer>
+        <briefdescription>
+<para>The start of the remote branch of a local branch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="368" column="39" bodyfile="generated/Text.h" bodystart="368" bodyend="368"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad30c7af0f7aeeccb844adc1a58493ff8" compoundref="_t_i_t_git_processor_8cpp" startline="623" endline="634">TITGitProcessor::getCommitCounts</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1aec0306e47d897dddad202a991b5b90e0" compoundref="_t_i_t_git_processor_8cpp" startline="778" endline="782">TITGitProcessor::getUpstream</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1aba380cdd2781dcd58a974c9656f9521b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::branchConfigPrefix</definition>
+        <argsstring></argsstring>
+        <name>branchConfigPrefix</name>
+        <qualifiedname>text::Git::branchConfigPrefix</qualifiedname>
+        <initializer>{ &quot;branch.&quot;                                                                                                                                                                                                           }</initializer>
+        <briefdescription>
+<para>The start of the config key of a branch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="369" column="39" bodyfile="generated/Text.h" bodystart="369" bodyend="369"/>
+        <referencedby refid="class_t_i_t_git_processor_1a5145689fd6ff6211b04c27f2f999e093" compoundref="_t_i_t_git_processor_8cpp" startline="650" endline="653">TITGitProcessor::hasUpstream</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a1b26eb720ea4f9673e8d959ce174ab27" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::remoteConfigSuffix</definition>
+        <argsstring></argsstring>
+        <name>remoteConfigSuffix</name>
+        <qualifiedname>text::Git::remoteConfigSuffix</qualifiedname>
+        <initializer>{ &quot;.remote&quot;                                                                                                                                                                                                           }</initializer>
+        <briefdescription>
+<para>The end of the config key of the remote of a branch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="370" column="39" bodyfile="generated/Text.h" bodystart="370" bodyend="370"/>
+        <referencedby refid="class_t_i_t_git_processor_1a5145689fd6ff6211b04c27f2f999e093" compoundref="_t_i_t_git_processor_8cpp" startline="650" endline="653">TITGitProcessor::hasUpstream</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ae657f1b5cf8d8602e1a1fb60947cc8a5" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::changedRecordTypes</definition>
+        <argsstring></argsstring>
+        <name>changedRecordTypes</name>
+        <qualifiedname>text::Git::changedRecordTypes</qualifiedname>
+        <initializer>{ &quot;12\?&quot;                                                                                                                                                                                                              }</initializer>
+        <briefdescription>
+<para>The first characters of the status records of a changed or untracked file. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="371" column="39" bodyfile="generated/Text.h" bodystart="371" bodyend="371"/>
+        <referencedby refid="class_t_i_t_git_processor_1a1dc1060c0555880d982a92377e91e5d9" compoundref="_t_i_t_git_processor_8cpp" startline="494" endline="520">TITGitProcessor::setRepositoryGit</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a97b7db4fab2aff6b0bc336663ffa55de" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::unmergedRecordTypes</definition>
+        <argsstring></argsstring>
+        <name>unmergedRecordTypes</name>
+        <qualifiedname>text::Git::unmergedRecordTypes</qualifiedname>
+        <initializer>{ &quot;u&quot;                                                                                                                                                                                                                 }</initializer>
+        <briefdescription>
+<para>The first character of the status record of an unmerged file. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="372" column="39" bodyfile="generated/Text.h" bodystart="372" bodyend="372"/>
+        <referencedby refid="class_t_i_t_git_processor_1a892952f656c0fa84d2f8152b1361a45a" compoundref="_t_i_t_git_processor_8cpp" startline="568" endline="582">TITGitProcessor::getOperation</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a2ae68220e797f8b4031584bcfedde61f" compoundref="_t_i_t_git_processor_8cpp" startline="167" endline="177">TITGitProcessor::readConflicts</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a2a6fe7f7f7f2fdb87e9d3ba3f29236de" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::lfsFilter</definition>
+        <argsstring></argsstring>
+        <name>lfsFilter</name>
+        <qualifiedname>text::Git::lfsFilter</qualifiedname>
+        <initializer>{ &quot;filter=lfs&quot;                                                                                                                                                                                                        }</initializer>
+        <briefdescription>
+<para>The attribute of a file that LFS stores. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="373" column="39" bodyfile="generated/Text.h" bodystart="373" bodyend="373"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad807a15da4479172710872e7a3369c73" compoundref="_t_i_t_git_processor_8cpp" startline="541" endline="548">TITGitProcessor::setLfsRows</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ad6c2d96863fd446a0f6449c820207366" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::detachedBranch</definition>
+        <argsstring></argsstring>
+        <name>detachedBranch</name>
+        <qualifiedname>text::Git::detachedBranch</qualifiedname>
+        <initializer>{ &quot;DETACHED&quot;                                                                                                                                                                                                          }</initializer>
+        <briefdescription>
+<para>The branch text when HEAD is detached and no time travel marker names a branch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="374" column="39" bodyfile="generated/Text.h" bodystart="374" bodyend="374"/>
+        <referencedby refid="class_t_i_t_git_processor_1aeb3c61f6bdb290df7936bf97ddc05cc4" compoundref="_t_i_t_git_processor_8cpp" startline="602" endline="610">TITGitProcessor::getCurrentBranch</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ad4c247f693e1d95909afbdbc1c7be8e6" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::sshKeyTypes</definition>
+        <argsstring></argsstring>
+        <name>sshKeyTypes</name>
+        <qualifiedname>text::Git::sshKeyTypes</qualifiedname>
+        <initializer>{ &quot;_rsa _ed25519 _ecdsa _dsa&quot;                                                                                                                                                                                         }</initializer>
+        <briefdescription>
+<para>The name parts of an SSH private key, separated by spaces. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="375" column="39" bodyfile="generated/Text.h" bodystart="375" bodyend="375"/>
+        <referencedby refid="class_t_i_t_git_processor_1aca8adc4a39f193fd52d669beaaa5fc7f" compoundref="_t_i_t_git_processor_8cpp" startline="482" endline="492">TITGitProcessor::hasSshKey</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a34c6822bd52387ace142fa775e29a22b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::publicKeyExtension</definition>
+        <argsstring></argsstring>
+        <name>publicKeyExtension</name>
+        <qualifiedname>text::Git::publicKeyExtension</qualifiedname>
+        <initializer>{ &quot;.pub&quot;                                                                                                                                                                                                              }</initializer>
+        <briefdescription>
+<para>The extension of an SSH public key. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="376" column="39" bodyfile="generated/Text.h" bodystart="376" bodyend="376"/>
+        <referencedby refid="class_t_i_t_git_processor_1ab89472af0de63f5c4f506d2fda30c643" compoundref="_t_i_t_git_processor_8cpp" startline="1098" endline="1101">TITGitProcessor::getPublicKey</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1abbb17b6ff90376a5f010b9d421168a22" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::testSetupVariable</definition>
+        <argsstring></argsstring>
+        <name>testSetupVariable</name>
+        <qualifiedname>text::Git::testSetupVariable</qualifiedname>
+        <initializer>{ &quot;TIT_TEST_SETUP&quot;                                                                                                                                                                                                    }</initializer>
+        <briefdescription>
+<para>The environment variable that forces needsSetup for a test of the setup wizard. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="377" column="39" bodyfile="generated/Text.h" bodystart="377" bodyend="377"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad13a51368a24106bd97e728571d9e01b" compoundref="_t_i_t_git_processor_8cpp" startline="469" endline="480">TITGitProcessor::getGitEnvironment</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a303614fecc9bd16b5de1a3ce61007b08" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::testSetupValue</definition>
+        <argsstring></argsstring>
+        <name>testSetupValue</name>
+        <qualifiedname>text::Git::testSetupValue</qualifiedname>
+        <initializer>{ &quot;1&quot;                                                                                                                                                                                                                 }</initializer>
+        <briefdescription>
+<para>The value of testSetupVariable that forces needsSetup. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="378" column="39" bodyfile="generated/Text.h" bodystart="378" bodyend="378"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad13a51368a24106bd97e728571d9e01b" compoundref="_t_i_t_git_processor_8cpp" startline="469" endline="480">TITGitProcessor::getGitEnvironment</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1af4849806772ce49c951b6933545706bb" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::push</definition>
+        <argsstring></argsstring>
+        <name>push</name>
+        <qualifiedname>text::Git::push</qualifiedname>
+        <initializer>{ &quot;git push --progress&quot;                                                                                                                                                                                               }</initializer>
+        <briefdescription>
+<para>Sends the commits of the branch to its upstream. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="379" column="39" bodyfile="generated/Text.h" bodystart="379" bodyend="379"/>
+        <referencedby refid="class_t_i_t_git_processor_1aa028611c7481186ee704e96912b9db0d" compoundref="_t_i_t_git_processor_8cpp" startline="758" endline="762">TITGitProcessor::getPushLine</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1abf52755a0a3b3c19d0ba76ac9bfab433" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::pushUpstream</definition>
+        <argsstring></argsstring>
+        <name>pushUpstream</name>
+        <qualifiedname>text::Git::pushUpstream</qualifiedname>
+        <initializer>{ &quot;git <ref refid="structtext_1_1_git_1af4849806772ce49c951b6933545706bb" kindref="member">push</ref> --progress -u origin&quot;                                                                                                                                                                                     }</initializer>
+        <briefdescription>
+<para>Sends the commits of the next branch to origin and sets its upstream. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="380" column="39" bodyfile="generated/Text.h" bodystart="380" bodyend="380"/>
+        <referencedby refid="class_t_i_t_git_processor_1aa028611c7481186ee704e96912b9db0d" compoundref="_t_i_t_git_processor_8cpp" startline="758" endline="762">TITGitProcessor::getPushLine</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1acb3f34fd6d044197cf9869167f28762e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::pullMerge</definition>
+        <argsstring></argsstring>
+        <name>pullMerge</name>
+        <qualifiedname>text::Git::pullMerge</qualifiedname>
+        <initializer>{ &quot;git pull --no-<ref refid="structtext_1_1_git_1a95ff69257a4d91127c45f73d934cbb15" kindref="member">rebase</ref> --progress&quot;                                                                                                                                                                                   }</initializer>
+        <briefdescription>
+<para>Fetches the upstream and merges it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="381" column="39" bodyfile="generated/Text.h" bodystart="381" bodyend="381"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ac86ea3f1910b526bed690d999e8d61fa" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::commitNoEdit</definition>
+        <argsstring></argsstring>
+        <name>commitNoEdit</name>
+        <qualifiedname>text::Git::commitNoEdit</qualifiedname>
+        <initializer>{ &quot;git commit --no-edit&quot;                                                                                                                                                                                              }</initializer>
+        <briefdescription>
+<para>Makes the merge commit with its prepared message. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="382" column="39" bodyfile="generated/Text.h" bodystart="382" bodyend="382"/>
+        <referencedby refid="class_t_i_t_git_processor_1a55b2b4287bf21de283d6e17a6905d6b9" compoundref="_t_i_t_git_processor_8cpp" startline="868" endline="884">TITGitProcessor::getConflictLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a2a4671349e745c98dc84b9dc2d68e636" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::mergeAbort</definition>
+        <argsstring></argsstring>
+        <name>mergeAbort</name>
+        <qualifiedname>text::Git::mergeAbort</qualifiedname>
+        <initializer>{ &quot;git <ref refid="structtext_1_1_git_1afb65e9498ec54e1dca46a3f8de6fd34f" kindref="member">merge</ref> --abort&quot;                                                                                                                                                                                                 }</initializer>
+        <briefdescription>
+<para>Stops a merge and restores the tree. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="383" column="39" bodyfile="generated/Text.h" bodystart="383" bodyend="383"/>
+        <referencedby refid="class_t_i_t_git_processor_1a991cc5473500ae4ba4165b7d7e69dd98" compoundref="_t_i_t_git_processor_8cpp" startline="1085" endline="1091">TITGitProcessor::getMergeAbortLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1aa43e8e80996a58e18e9122abdf25cdc5" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::resetHard</definition>
+        <argsstring></argsstring>
+        <name>resetHard</name>
+        <qualifiedname>text::Git::resetHard</qualifiedname>
+        <initializer>{ &quot;git reset --hard&quot;                                                                                                                                                                                                  }</initializer>
+        <briefdescription>
+<para>Sets the tree and the index to HEAD. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="384" column="39" bodyfile="generated/Text.h" bodystart="384" bodyend="384"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae76326504252b76b6933b69c72477bb5" compoundref="_t_i_t_git_processor_8cpp" startline="847" endline="854">TITGitProcessor::getDirtyAbortLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a991cc5473500ae4ba4165b7d7e69dd98" compoundref="_t_i_t_git_processor_8cpp" startline="1085" endline="1091">TITGitProcessor::getMergeAbortLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1aea7d591e864b253c13dcb3e4361b7698" compoundref="_t_i_t_git_processor_8cpp" startline="784" endline="793">TITGitProcessor::getRewindLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a04c5b5fdc97a61c5c884341ec68e3762" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::rebaseContinue</definition>
+        <argsstring></argsstring>
+        <name>rebaseContinue</name>
+        <qualifiedname>text::Git::rebaseContinue</qualifiedname>
+        <initializer>{ &quot;git <ref refid="structtext_1_1_git_1a95ff69257a4d91127c45f73d934cbb15" kindref="member">rebase</ref> --continue&quot;                                                                                                                                                                                             }</initializer>
+        <briefdescription>
+<para>Continues a rebase after its conflicts are resolved. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="385" column="39" bodyfile="generated/Text.h" bodystart="385" bodyend="385"/>
+        <referencedby refid="class_t_i_t_git_processor_1a55b2b4287bf21de283d6e17a6905d6b9" compoundref="_t_i_t_git_processor_8cpp" startline="868" endline="884">TITGitProcessor::getConflictLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a9c4538fa42437ef4802a6047f13153e0" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::rebaseAbort</definition>
+        <argsstring></argsstring>
+        <name>rebaseAbort</name>
+        <qualifiedname>text::Git::rebaseAbort</qualifiedname>
+        <initializer>{ &quot;git <ref refid="structtext_1_1_git_1a95ff69257a4d91127c45f73d934cbb15" kindref="member">rebase</ref> --abort&quot;                                                                                                                                                                                                }</initializer>
+        <briefdescription>
+<para>Stops a rebase and restores the branch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="386" column="39" bodyfile="generated/Text.h" bodystart="386" bodyend="386"/>
+        <referencedby refid="class_t_i_t_git_processor_1a71688043d161e4e7b09113cee13e10e9" compoundref="_t_i_t_git_processor_8cpp" startline="886" endline="891">TITGitProcessor::getConflictAbortLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a1a8f85930259a72cdb5c14a0a0599e7a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::terminalPromptVariable</definition>
+        <argsstring></argsstring>
+        <name>terminalPromptVariable</name>
+        <qualifiedname>text::Git::terminalPromptVariable</qualifiedname>
+        <initializer>{ &quot;GIT_TERMINAL_PROMPT&quot;                                                                                                                                                                                               }</initializer>
+        <briefdescription>
+<para>The environment variable that stops a credential prompt on the terminal. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="387" column="39" bodyfile="generated/Text.h" bodystart="387" bodyend="387"/>
+        <referencedby refid="class_application_1a04c0fe4899c2a52d53e9610916e2053e" compoundref="_main_8cpp" startline="153" endline="162">Application::prepareEnvironment</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a72fa872022ba67748e6b769b3d350293" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::terminalPromptValue</definition>
+        <argsstring></argsstring>
+        <name>terminalPromptValue</name>
+        <qualifiedname>text::Git::terminalPromptValue</qualifiedname>
+        <initializer>{ &quot;0&quot;                                                                                                                                                                                                                 }</initializer>
+        <briefdescription>
+<para>The value of terminalPromptVariable that stops the prompt. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="388" column="39" bodyfile="generated/Text.h" bodystart="388" bodyend="388"/>
+        <referencedby refid="class_application_1a04c0fe4899c2a52d53e9610916e2053e" compoundref="_main_8cpp" startline="153" endline="162">Application::prepareEnvironment</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a4f5ca624ce94d35b697a4a4f01e536d9" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::addAll</definition>
+        <argsstring></argsstring>
+        <name>addAll</name>
+        <qualifiedname>text::Git::addAll</qualifiedname>
+        <initializer>{ &quot;git <ref refid="structtext_1_1_git_1a30cb87455e687b7da9255856d51be3d4" kindref="member">add</ref> -A&quot;                                                                                                                                                                                                        }</initializer>
+        <briefdescription>
+<para>Stages every change of the tree. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="389" column="39" bodyfile="generated/Text.h" bodystart="389" bodyend="389"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a377f58d33da7ee30c7367012d7129954" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::commitFile</definition>
+        <argsstring></argsstring>
+        <name>commitFile</name>
+        <qualifiedname>text::Git::commitFile</qualifiedname>
+        <initializer>{ &quot;git commit -F .git/COMMIT_EDITMSG&quot;                                                                                                                                                                                 }</initializer>
+        <briefdescription>
+<para>Makes a commit with the message of the file. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="390" column="39" bodyfile="generated/Text.h" bodystart="390" bodyend="390"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a2d38fa2327bcb87f6e813fbaf69b13c8" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::force</definition>
+        <argsstring></argsstring>
+        <name>force</name>
+        <qualifiedname>text::Git::force</qualifiedname>
+        <initializer>{ &quot;--force&quot;                                                                                                                                                                                                           }</initializer>
+        <briefdescription>
+<para>The push option that replaces the remote branch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="391" column="39" bodyfile="generated/Text.h" bodystart="391" bodyend="391"/>
+        <referencedby refid="class_t_i_t_git_processor_1ac37762e8d044e1e4e7de34876547007e" compoundref="_t_i_t_git_processor_8cpp" startline="764" endline="767">TITGitProcessor::getForcePushLine</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a167dc5d40600d8173acdb58b9c616e19" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::fetchOrigin</definition>
+        <argsstring></argsstring>
+        <name>fetchOrigin</name>
+        <qualifiedname>text::Git::fetchOrigin</qualifiedname>
+        <initializer>{ &quot;git fetch --progress origin&quot;                                                                                                                                                                                       }</initializer>
+        <briefdescription>
+<para>Fetches the branches of origin. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="392" column="39" bodyfile="generated/Text.h" bodystart="392" bodyend="392"/>
+        <referencedby refid="class_t_i_t_git_processor_1ada0404ec9152b6f525b694fbc5f2807a" compoundref="_t_i_t_git_processor_8cpp" startline="769" endline="776">TITGitProcessor::getReplaceLocalLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ac8e58c8d769880bdf120390ced54561e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::resetHardHead</definition>
+        <argsstring></argsstring>
+        <name>resetHardHead</name>
+        <qualifiedname>text::Git::resetHardHead</qualifiedname>
+        <initializer>{ &quot;git reset --hard HEAD&quot;                                                                                                                                                                                             }</initializer>
+        <briefdescription>
+<para>Sets the tree and the index to HEAD. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="393" column="39" bodyfile="generated/Text.h" bodystart="393" bodyend="393"/>
+        <referencedby refid="class_t_i_t_git_processor_1a71688043d161e4e7b09113cee13e10e9" compoundref="_t_i_t_git_processor_8cpp" startline="886" endline="891">TITGitProcessor::getConflictAbortLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a131ac27de1b2f5ca7b1e51279a20eceb" compoundref="_t_i_t_git_processor_8cpp" startline="818" endline="825">TITGitProcessor::getDiscardLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1aadba2248ce7bf3bc92317c97485bf83f" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::resetHardOrigin</definition>
+        <argsstring></argsstring>
+        <name>resetHardOrigin</name>
+        <qualifiedname>text::Git::resetHardOrigin</qualifiedname>
+        <initializer>{ &quot;git reset --hard origin/&quot;                                                                                                                                                                                          }</initializer>
+        <briefdescription>
+<para>The start of the reset to the remote branch; the branch name follows with no space. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="394" column="39" bodyfile="generated/Text.h" bodystart="394" bodyend="394"/>
+        <referencedby refid="class_t_i_t_git_processor_1ada0404ec9152b6f525b694fbc5f2807a" compoundref="_t_i_t_git_processor_8cpp" startline="769" endline="776">TITGitProcessor::getReplaceLocalLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a5aa2f4b63c98f2833f4e8ce4ddb99bdb" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::clean</definition>
+        <argsstring></argsstring>
+        <name>clean</name>
+        <qualifiedname>text::Git::clean</qualifiedname>
+        <initializer>{ &quot;git clean -fd&quot;                                                                                                                                                                                                     }</initializer>
+        <briefdescription>
+<para>Removes the untracked files and folders. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="395" column="39" bodyfile="generated/Text.h" bodystart="395" bodyend="395"/>
+        <referencedby refid="class_t_i_t_git_processor_1a131ac27de1b2f5ca7b1e51279a20eceb" compoundref="_t_i_t_git_processor_8cpp" startline="818" endline="825">TITGitProcessor::getDiscardLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1ada0404ec9152b6f525b694fbc5f2807a" compoundref="_t_i_t_git_processor_8cpp" startline="769" endline="776">TITGitProcessor::getReplaceLocalLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1aea7d591e864b253c13dcb3e4361b7698" compoundref="_t_i_t_git_processor_8cpp" startline="784" endline="793">TITGitProcessor::getRewindLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1aaed178af059ec91b6737c3be8e11a734" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::remoteUrl</definition>
+        <argsstring></argsstring>
+        <name>remoteUrl</name>
+        <qualifiedname>text::Git::remoteUrl</qualifiedname>
+        <initializer>{ &quot;git <ref refid="structtext_1_1_git_1a2378ab6e4bed05fb6de89e6ddbdda6e4" kindref="member">remote</ref> get-url origin&quot;                                                                                                                                                                                         }</initializer>
+        <briefdescription>
+<para>Prints the address of origin. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="396" column="39" bodyfile="generated/Text.h" bodystart="396" bodyend="396"/>
+        <referencedby refid="class_t_i_t_git_processor_1ab24149c0c4b34de2ea74a15fade08942" compoundref="_t_i_t_git_processor_8cpp" startline="522" endline="532">TITGitProcessor::setBranchRows</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1acdc0f06930fcdfd608cd6a7031e10f99" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::historyLog</definition>
+        <argsstring></argsstring>
+        <name>historyLog</name>
+        <qualifiedname>text::Git::historyLog</qualifiedname>
+        <initializer>{ &quot;git -c core.quotePath=false log --no-renames --numstat --format=%x1e%H%x1f%aI%x1f%<ref refid="juce__UnityPluginInterface_8h_1a2ee4d4f298ba1bf1bc2f45c681c40ca3" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">h</ref>%x20%s%x1d -n&quot;                                                                                                                  }</initializer>
+        <briefdescription>
+<para>The commits of HEAD with the count lines of their files; the count follows. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="397" column="39" bodyfile="generated/Text.h" bodystart="397" bodyend="397"/>
+        <referencedby refid="class_t_i_t_git_processor_1a2745b84b3dd8e57024ba9157748b38a5" compoundref="_t_i_t_git_processor_8cpp" startline="103" endline="115">TITGitProcessor::getHistoryText</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a251c514856e8f43e6af283d8246cc95c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::rangeLog</definition>
+        <argsstring></argsstring>
+        <name>rangeLog</name>
+        <qualifiedname>text::Git::rangeLog</qualifiedname>
+        <initializer>{ &quot;git -c core.quotePath=false log --no-renames --numstat --format=%x1e%H%x1f%aI%x1f%<ref refid="juce__UnityPluginInterface_8h_1a2ee4d4f298ba1bf1bc2f45c681c40ca3" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">h</ref>%x20%s%x1d&quot;                                                                                                                     }</initializer>
+        <briefdescription>
+<para>The commits of a range with the count lines of their files; the range follows. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="398" column="39" bodyfile="generated/Text.h" bodystart="398" bodyend="398"/>
+        <referencedby refid="class_t_i_t_git_processor_1a52d677496fe133cd159714b381b33bd0" compoundref="_t_i_t_git_processor_8cpp" startline="129" endline="139">TITGitProcessor::readIncomingOutgoing</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a8c0b7b101017b76f536327efe1e6773a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::functionLog</definition>
+        <argsstring></argsstring>
+        <name>functionLog</name>
+        <qualifiedname>text::Git::functionLog</qualifiedname>
+        <initializer>{ &quot;git -c core.quotePath=false log --no-patch --format=%x1e%H%x1f%aI%x1f%<ref refid="juce__UnityPluginInterface_8h_1a2ee4d4f298ba1bf1bc2f45c681c40ca3" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">h</ref>%x20%s%x1d -L&quot;                                                                                                                              }</initializer>
+        <briefdescription>
+<para>The commits that changed one function, with no patch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="399" column="39" bodyfile="generated/Text.h" bodystart="399" bodyend="399"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a3de64ce373cd7cbe72034779df78032b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::showPatch</definition>
+        <argsstring></argsstring>
+        <name>showPatch</name>
+        <qualifiedname>text::Git::showPatch</qualifiedname>
+        <initializer>{ &quot;git -c core.quotePath=false show --no-renames --color=always --word-diff=color --format=Author:%x20%an%nDate:%x20%x20%x20%aD%n%n%B&quot;                                                                                }</initializer>
+        <briefdescription>
+<para>Prints the head text and the patch of a commit. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="400" column="39" bodyfile="generated/Text.h" bodystart="400" bodyend="400"/>
+        <referencedby refid="class_t_i_t_git_processor_1a2dd9d02ab8fa32c56c12890ac9db1568" compoundref="_t_i_t_git_processor_8cpp" startline="88" endline="101">TITGitProcessor::addJob</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a43e85bbfb4fa23b7eb07f5976867d977" compoundref="_t_i_t_git_processor_8cpp" startline="117" endline="127">TITGitProcessor::read</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a52d677496fe133cd159714b381b33bd0" compoundref="_t_i_t_git_processor_8cpp" startline="129" endline="139">TITGitProcessor::readIncomingOutgoing</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ac703eac9aaacaa544d32996aeaf18764" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::functionPatch</definition>
+        <argsstring></argsstring>
+        <name>functionPatch</name>
+        <qualifiedname>text::Git::functionPatch</qualifiedname>
+        <initializer>{ &quot;git -c core.quotePath=false log --color=always --word-diff=color --format=Author:%x20%an%nDate:%x20%x20%x20%aD%n%n%B -n 1 -L&quot;                                                                                      }</initializer>
+        <briefdescription>
+<para>Prints the head text and the patch of one function in one commit. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="401" column="39" bodyfile="generated/Text.h" bodystart="401" bodyend="401"/>
+        <referencedby refid="class_t_i_t_git_processor_1a43e85bbfb4fa23b7eb07f5976867d977" compoundref="_t_i_t_git_processor_8cpp" startline="117" endline="127">TITGitProcessor::read</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a26155ce9d06ec19c2a6097927bde69ee" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::changes</definition>
+        <argsstring></argsstring>
+        <name>changes</name>
+        <qualifiedname>text::Git::changes</qualifiedname>
+        <initializer>{ &quot;git -c core.quotePath=false diff --no-renames --color=always --word-diff=color HEAD&quot;                                                                                                                               }</initializer>
+        <briefdescription>
+<para>Prints the patch of the working tree. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="402" column="39" bodyfile="generated/Text.h" bodystart="402" bodyend="402"/>
+        <referencedby refid="class_t_i_t_git_processor_1a7f2105f313cb623e2df8a31d0e5f7154" compoundref="_t_i_t_git_processor_8cpp" startline="141" endline="157">TITGitProcessor::readChanges</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1affc430d3736fc43d71669c923d070afe" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::changesCounts</definition>
+        <argsstring></argsstring>
+        <name>changesCounts</name>
+        <qualifiedname>text::Git::changesCounts</qualifiedname>
+        <initializer>{ &quot;git -c core.quotePath=false diff --no-renames --numstat HEAD&quot;                                                                                                                                                      }</initializer>
+        <briefdescription>
+<para>The count lines of the changed files of the working tree. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="403" column="39" bodyfile="generated/Text.h" bodystart="403" bodyend="403"/>
+        <referencedby refid="class_t_i_t_git_processor_1a7f2105f313cb623e2df8a31d0e5f7154" compoundref="_t_i_t_git_processor_8cpp" startline="141" endline="157">TITGitProcessor::readChanges</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a1c37585f6898b041ae4f38ea5abd32a8" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::untrackedPatch</definition>
+        <argsstring></argsstring>
+        <name>untrackedPatch</name>
+        <qualifiedname>text::Git::untrackedPatch</qualifiedname>
+        <initializer>{ &quot;git -c core.quotePath=false diff --color=always --word-diff=color --no-index --&quot;                                                                                                                                   }</initializer>
+        <briefdescription>
+<para>Compares two paths of the file system. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="404" column="39" bodyfile="generated/Text.h" bodystart="404" bodyend="404"/>
+        <referencedby refid="class_t_i_t_git_processor_1a7f2105f313cb623e2df8a31d0e5f7154" compoundref="_t_i_t_git_processor_8cpp" startline="141" endline="157">TITGitProcessor::readChanges</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1afe4f97712ee58ab75ed78c63facb6030" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::pathOption</definition>
+        <argsstring></argsstring>
+        <name>pathOption</name>
+        <qualifiedname>text::Git::pathOption</qualifiedname>
+        <initializer>{ &quot;--&quot;                                                                                                                                                                                                                }</initializer>
+        <briefdescription>
+<para>The option before a path. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="405" column="39" bodyfile="generated/Text.h" bodystart="405" bodyend="405"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae0844cbf1f2c1a8c42d099ad84ed0c35" compoundref="_t_i_t_git_processor_8cpp" startline="364" endline="385">TITGitProcessor::addConflictFile</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1aa34906d074f0a47547e806bc056cf255" compoundref="_t_i_t_git_processor_8cpp" startline="347" endline="362">TITGitProcessor::addFiles</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a5cc33bfe5547ee35a174f47acdbefe3b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::untrackedFiles</definition>
+        <argsstring></argsstring>
+        <name>untrackedFiles</name>
+        <qualifiedname>text::Git::untrackedFiles</qualifiedname>
+        <initializer>{ &quot;git -c core.quotePath=false ls-<ref refid="namespacefiles" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">files</ref> --others --exclude-standard&quot;                                                                                                                                                  }</initializer>
+        <briefdescription>
+<para>The files that are not tracked and not ignored. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="406" column="39" bodyfile="generated/Text.h" bodystart="406" bodyend="406"/>
+        <referencedby refid="class_t_i_t_git_processor_1a7f2105f313cb623e2df8a31d0e5f7154" compoundref="_t_i_t_git_processor_8cpp" startline="141" endline="157">TITGitProcessor::readChanges</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a06115164a0a325e230dbfd7642b66748" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::searchOption</definition>
+        <argsstring></argsstring>
+        <name>searchOption</name>
+        <qualifiedname>text::Git::searchOption</qualifiedname>
+        <initializer>{ &quot;-S&quot;                                                                                                                                                                                                                }</initializer>
+        <briefdescription>
+<para>The option of a search text; the text follows with no space. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="407" column="39" bodyfile="generated/Text.h" bodystart="407" bodyend="407"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1adf7ab0210f814fd762f9d9814a067b4b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::incomingPrefix</definition>
+        <argsstring></argsstring>
+        <name>incomingPrefix</name>
+        <qualifiedname>text::Git::incomingPrefix</qualifiedname>
+        <initializer>{ &quot;HEAD..&quot;                                                                                                                                                                                                            }</initializer>
+        <briefdescription>
+<para>The start of the range of the commits that a pull gives. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="408" column="39" bodyfile="generated/Text.h" bodystart="408" bodyend="408"/>
+        <referencedby refid="class_t_i_t_git_processor_1a52d677496fe133cd159714b381b33bd0" compoundref="_t_i_t_git_processor_8cpp" startline="129" endline="139">TITGitProcessor::readIncomingOutgoing</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1af6238d36025dfaff1f87f8ec49067aac" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::outgoingSuffix</definition>
+        <argsstring></argsstring>
+        <name>outgoingSuffix</name>
+        <qualifiedname>text::Git::outgoingSuffix</qualifiedname>
+        <initializer>{ &quot;..HEAD&quot;                                                                                                                                                                                                            }</initializer>
+        <briefdescription>
+<para>The end of the range of the commits that a push gives. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="409" column="39" bodyfile="generated/Text.h" bodystart="409" bodyend="409"/>
+        <referencedby refid="class_t_i_t_git_processor_1a66910c6fe442428f88a81a4f0f99b549" compoundref="_t_i_t_git_processor_8cpp" startline="893" endline="897">TITGitProcessor::getRebaseRange</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a52d677496fe133cd159714b381b33bd0" compoundref="_t_i_t_git_processor_8cpp" startline="129" endline="139">TITGitProcessor::readIncomingOutgoing</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a8411633d5adba57445953bf80654dada" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::upstreamName</definition>
+        <argsstring></argsstring>
+        <name>upstreamName</name>
+        <qualifiedname>text::Git::upstreamName</qualifiedname>
+        <initializer>{ &quot;@{u}&quot;                                                                                                                                                                                                              }</initializer>
+        <briefdescription>
+<para>The upstream of the branch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="410" column="39" bodyfile="generated/Text.h" bodystart="410" bodyend="410"/>
+        <referencedby refid="class_t_i_t_git_processor_1a66910c6fe442428f88a81a4f0f99b549" compoundref="_t_i_t_git_processor_8cpp" startline="893" endline="897">TITGitProcessor::getRebaseRange</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1aec0306e47d897dddad202a991b5b90e0" compoundref="_t_i_t_git_processor_8cpp" startline="778" endline="782">TITGitProcessor::getUpstream</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ae35932ef7c81023e1d64e2679694bad3" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::recordSeparator</definition>
+        <argsstring></argsstring>
+        <name>recordSeparator</name>
+        <qualifiedname>text::Git::recordSeparator</qualifiedname>
+        <initializer>{ &quot;1e&quot;                                                                                                                                                                                                                }</initializer>
+        <briefdescription>
+<para>The byte that starts a commit record. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="411" column="39" bodyfile="generated/Text.h" bodystart="411" bodyend="411"/>
+        <referencedby refid="class_t_i_t_git_processor_1a2745b84b3dd8e57024ba9157748b38a5" compoundref="_t_i_t_git_processor_8cpp" startline="103" endline="115">TITGitProcessor::getHistoryText</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1ae42314d3a55cb56f76b19064d87b7b14" compoundref="_t_i_t_git_processor_8cpp" startline="716" endline="730">TITGitProcessor::getRecords</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ae4324a1a69d587a706969c0c7bfbfee5" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::fieldSeparator</definition>
+        <argsstring></argsstring>
+        <name>fieldSeparator</name>
+        <qualifiedname>text::Git::fieldSeparator</qualifiedname>
+        <initializer>{ &quot;1f&quot;                                                                                                                                                                                                                }</initializer>
+        <briefdescription>
+<para>The byte between the fields of a commit record. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="412" column="39" bodyfile="generated/Text.h" bodystart="412" bodyend="412"/>
+        <referencedby refid="class_t_i_t_git_processor_1a879d49480722a173e09cbee477531858" compoundref="_t_i_t_git_processor_8cpp" startline="732" endline="739">TITGitProcessor::getFields</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a806f41e666f29b48a2f6523fda595e6e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::headSeparator</definition>
+        <argsstring></argsstring>
+        <name>headSeparator</name>
+        <qualifiedname>text::Git::headSeparator</qualifiedname>
+        <initializer>{ &quot;1d&quot;                                                                                                                                                                                                                }</initializer>
+        <briefdescription>
+<para>The byte that ends the fields of a commit record. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="413" column="39" bodyfile="generated/Text.h" bodystart="413" bodyend="413"/>
+        <referencedby refid="class_t_i_t_git_processor_1ac51416f6eda3a6edd81c7a6ed9b53bb8" compoundref="_t_i_t_git_processor_8cpp" startline="741" endline="746">TITGitProcessor::getBody</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a879d49480722a173e09cbee477531858" compoundref="_t_i_t_git_processor_8cpp" startline="732" endline="739">TITGitProcessor::getFields</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1aa71fbad9c0a2d70280c3cc11c3eacfa5" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::stashLabel</definition>
+        <argsstring></argsstring>
+        <name>stashLabel</name>
+        <qualifiedname>text::Git::stashLabel</qualifiedname>
+        <initializer>{ &quot;TIT DIRTY-OP SNAPSHOT&quot;                                                                                                                                                                                             }</initializer>
+        <briefdescription>
+<para>The message of every stash that titc makes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="414" column="39" bodyfile="generated/Text.h" bodystart="414" bodyend="414"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae7b9461a114724e5eea9886f4b0779b5" compoundref="_t_i_t_git_processor_8cpp" startline="808" endline="816">TITGitProcessor::getDirtyLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1aacccc40fb5fda8e46e0a847ba1319072" compoundref="_t_i_t_git_processor_8cpp" startline="835" endline="845">TITGitProcessor::getReturnMergeLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a83f7104c68eedce06cda9958383d4dc1" compoundref="_t_i_t_git_processor_8cpp" startline="856" endline="866">TITGitProcessor::getTimeTravelLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a57008b59188ad9ad385343e61f6cbb77" compoundref="_t_i_t_git_processor_8cpp" startline="909" endline="914">TITGitProcessor::getTimeTravelMarkerLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a1dc1060c0555880d982a92377e91e5d9" compoundref="_t_i_t_git_processor_8cpp" startline="494" endline="520">TITGitProcessor::setRepositoryGit</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a922832225382431a6134e5d3b1789c70" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::stashPush</definition>
+        <argsstring></argsstring>
+        <name>stashPush</name>
+        <qualifiedname>text::Git::stashPush</qualifiedname>
+        <initializer>{ &quot;git stash <ref refid="structtext_1_1_git_1af4849806772ce49c951b6933545706bb" kindref="member">push</ref> -u -m&quot;                                                                                                                                                                                              }</initializer>
+        <briefdescription>
+<para>Saves the changes and the untracked files; the message follows. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="415" column="39" bodyfile="generated/Text.h" bodystart="415" bodyend="415"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae7b9461a114724e5eea9886f4b0779b5" compoundref="_t_i_t_git_processor_8cpp" startline="808" endline="816">TITGitProcessor::getDirtyLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1aacccc40fb5fda8e46e0a847ba1319072" compoundref="_t_i_t_git_processor_8cpp" startline="835" endline="845">TITGitProcessor::getReturnMergeLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a83f7104c68eedce06cda9958383d4dc1" compoundref="_t_i_t_git_processor_8cpp" startline="856" endline="866">TITGitProcessor::getTimeTravelLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ad805a0717ad52545be14fef71f071643" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::stashApply</definition>
+        <argsstring></argsstring>
+        <name>stashApply</name>
+        <qualifiedname>text::Git::stashApply</qualifiedname>
+        <initializer>{ &quot;git stash apply&quot;                                                                                                                                                                                                   }</initializer>
+        <briefdescription>
+<para>Applies a stash and keeps it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="416" column="39" bodyfile="generated/Text.h" bodystart="416" bodyend="416"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae7b9461a114724e5eea9886f4b0779b5" compoundref="_t_i_t_git_processor_8cpp" startline="808" endline="816">TITGitProcessor::getDirtyLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1aacccc40fb5fda8e46e0a847ba1319072" compoundref="_t_i_t_git_processor_8cpp" startline="835" endline="845">TITGitProcessor::getReturnMergeLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1ad344f6059e7f28dd39f0294dcd012d8f" compoundref="_t_i_t_git_processor_8cpp" startline="800" endline="806">TITGitProcessor::getStashLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a6685200f4908755ec7598af615cbfccc" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::stashDrop</definition>
+        <argsstring></argsstring>
+        <name>stashDrop</name>
+        <qualifiedname>text::Git::stashDrop</qualifiedname>
+        <initializer>{ &quot;git stash drop&quot;                                                                                                                                                                                                    }</initializer>
+        <briefdescription>
+<para>Removes a stash. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="417" column="39" bodyfile="generated/Text.h" bodystart="417" bodyend="417"/>
+        <referencedby refid="class_t_i_t_git_processor_1a55b2b4287bf21de283d6e17a6905d6b9" compoundref="_t_i_t_git_processor_8cpp" startline="868" endline="884">TITGitProcessor::getConflictLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1ae7b9461a114724e5eea9886f4b0779b5" compoundref="_t_i_t_git_processor_8cpp" startline="808" endline="816">TITGitProcessor::getDirtyLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1aacccc40fb5fda8e46e0a847ba1319072" compoundref="_t_i_t_git_processor_8cpp" startline="835" endline="845">TITGitProcessor::getReturnMergeLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1ad344f6059e7f28dd39f0294dcd012d8f" compoundref="_t_i_t_git_processor_8cpp" startline="800" endline="806">TITGitProcessor::getStashLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ad85b4e3410c8a8a65efd76b61cc1f2da" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::stashLog</definition>
+        <argsstring></argsstring>
+        <name>stashLog</name>
+        <qualifiedname>text::Git::stashLog</qualifiedname>
+        <initializer>{ &quot;git log -g --first-parent -n 1 --format=%gd refs/stash&quot;                                                                                                                                                            }</initializer>
+        <briefdescription>
+<para>Prints the reference of the newest stash that the next option selects. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="418" column="39" bodyfile="generated/Text.h" bodystart="418" bodyend="418"/>
+        <referencedby refid="class_t_i_t_git_processor_1a1dc1060c0555880d982a92377e91e5d9" compoundref="_t_i_t_git_processor_8cpp" startline="494" endline="520">TITGitProcessor::setRepositoryGit</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a1403dee6798c0833dd40be912672ba5d" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::grepOption</definition>
+        <argsstring></argsstring>
+        <name>grepOption</name>
+        <qualifiedname>text::Git::grepOption</qualifiedname>
+        <initializer>{ &quot;--grep=&quot;                                                                                                                                                                                                           }</initializer>
+        <briefdescription>
+<para>The start of the option that selects by message. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="419" column="39" bodyfile="generated/Text.h" bodystart="419" bodyend="419"/>
+        <referencedby refid="class_t_i_t_git_processor_1a1dc1060c0555880d982a92377e91e5d9" compoundref="_t_i_t_git_processor_8cpp" startline="494" endline="520">TITGitProcessor::setRepositoryGit</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a9646ce294224bfc40bdb73aedebcae53" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::checkout</definition>
+        <argsstring></argsstring>
+        <name>checkout</name>
+        <qualifiedname>text::Git::checkout</qualifiedname>
+        <initializer>{ &quot;git checkout&quot;                                                                                                                                                                                                      }</initializer>
+        <briefdescription>
+<para>Checks out the next commit or branch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="420" column="39" bodyfile="generated/Text.h" bodystart="420" bodyend="420"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae76326504252b76b6933b69c72477bb5" compoundref="_t_i_t_git_processor_8cpp" startline="847" endline="854">TITGitProcessor::getDirtyAbortLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a26fee162d73c1c81484037ffc76450ec" compoundref="_t_i_t_git_processor_8cpp" startline="827" endline="833">TITGitProcessor::getReturnLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1aacccc40fb5fda8e46e0a847ba1319072" compoundref="_t_i_t_git_processor_8cpp" startline="835" endline="845">TITGitProcessor::getReturnMergeLines</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a83f7104c68eedce06cda9958383d4dc1" compoundref="_t_i_t_git_processor_8cpp" startline="856" endline="866">TITGitProcessor::getTimeTravelLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a44e665117ef72e75747edab6a66cd838" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::switchBranch</definition>
+        <argsstring></argsstring>
+        <name>switchBranch</name>
+        <qualifiedname>text::Git::switchBranch</qualifiedname>
+        <initializer>{ &quot;git switch&quot;                                                                                                                                                                                                        }</initializer>
+        <briefdescription>
+<para>Switches to the next branch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="421" column="39" bodyfile="generated/Text.h" bodystart="421" bodyend="421"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1afb65e9498ec54e1dca46a3f8de6fd34f" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::merge</definition>
+        <argsstring></argsstring>
+        <name>merge</name>
+        <qualifiedname>text::Git::merge</qualifiedname>
+        <initializer>{ &quot;git merge&quot;                                                                                                                                                                                                         }</initializer>
+        <briefdescription>
+<para>Merges the next commit or branch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="422" column="39" bodyfile="generated/Text.h" bodystart="422" bodyend="422"/>
+        <referencedby refid="class_t_i_t_git_processor_1aacccc40fb5fda8e46e0a847ba1319072" compoundref="_t_i_t_git_processor_8cpp" startline="835" endline="845">TITGitProcessor::getReturnMergeLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a1e3f74a4311b4cbf31fa763535dc4683" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::mergeName</definition>
+        <argsstring></argsstring>
+        <name>mergeName</name>
+        <qualifiedname>text::Git::mergeName</qualifiedname>
+        <initializer>{ &quot;git <ref refid="juce__UnityPluginInterface_8h_1a010e50efcb9d6d393b9414f09f368dbc" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">name</ref>-rev --<ref refid="juce__UnityPluginInterface_8h_1a010e50efcb9d6d393b9414f09f368dbc" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">name</ref>-only MERGE_HEAD&quot;                                                                                                                                                                               }</initializer>
+        <briefdescription>
+<para>Prints a name of the commit that a merge brings in. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="423" column="39" bodyfile="generated/Text.h" bodystart="423" bodyend="423"/>
+        <referencedby refid="class_t_i_t_git_processor_1ab5e28ba7494fdb8ddc2ef15fc357dd51" compoundref="_t_i_t_git_processor_8cpp" startline="550" endline="566">TITGitProcessor::setProtocolRows</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a0d22737fb726cea11e1f119340e85c60" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::commitDate</definition>
+        <argsstring></argsstring>
+        <name>commitDate</name>
+        <qualifiedname>text::Git::commitDate</qualifiedname>
+        <initializer>{ &quot;git log -1 --format=%aI&quot;                                                                                                                                                                                           }</initializer>
+        <briefdescription>
+<para>Prints the author date of HEAD. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="424" column="39" bodyfile="generated/Text.h" bodystart="424" bodyend="424"/>
+        <referencedby refid="class_t_i_t_git_processor_1a1933aa256c14e803289e035cb69f0bdf" compoundref="_t_i_t_git_processor_8cpp" startline="534" endline="539">TITGitProcessor::setCommitRows</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a6cd819ea75a4b0dca0d154c5f600e373" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::showStage</definition>
+        <argsstring></argsstring>
+        <name>showStage</name>
+        <qualifiedname>text::Git::showStage</qualifiedname>
+        <initializer>{ &quot;git show&quot;                                                                                                                                                                                                          }</initializer>
+        <briefdescription>
+<para>Prints one version of an unmerged file; the stage and the path follow as one arg. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="425" column="39" bodyfile="generated/Text.h" bodystart="425" bodyend="425"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae0844cbf1f2c1a8c42d099ad84ed0c35" compoundref="_t_i_t_git_processor_8cpp" startline="364" endline="385">TITGitProcessor::addConflictFile</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1acdf2ccb169dfcd60e3cbee46122f02c9" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::checkoutStage</definition>
+        <argsstring></argsstring>
+        <name>checkoutStage</name>
+        <qualifiedname>text::Git::checkoutStage</qualifiedname>
+        <initializer>{ &quot;git <ref refid="structtext_1_1_git_1a9646ce294224bfc40bdb73aedebcae53" kindref="member">checkout</ref>-index -f --stage=&quot;                                                                                                                                                                                    }</initializer>
+        <briefdescription>
+<para>Writes one version of an unmerged file; the stage number follows with no space. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="426" column="39" bodyfile="generated/Text.h" bodystart="426" bodyend="426"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae0844cbf1f2c1a8c42d099ad84ed0c35" compoundref="_t_i_t_git_processor_8cpp" startline="364" endline="385">TITGitProcessor::addConflictFile</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a30cb87455e687b7da9255856d51be3d4" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::add</definition>
+        <argsstring></argsstring>
+        <name>add</name>
+        <qualifiedname>text::Git::add</qualifiedname>
+        <initializer>{ &quot;git add --&quot;                                                                                                                                                                                                        }</initializer>
+        <briefdescription>
+<para>Stages the next path. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="427" column="39" bodyfile="generated/Text.h" bodystart="427" bodyend="427"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae0844cbf1f2c1a8c42d099ad84ed0c35" compoundref="_t_i_t_git_processor_8cpp" startline="364" endline="385">TITGitProcessor::addConflictFile</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a4ab7e85b283a3234a30ad5a702b7219e" compoundref="_t_i_t_git_processor_8cpp" startline="1028" endline="1036">TITGitProcessor::initRepository</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a8f1a35a613312c58c8b9dc699a184540" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::remove</definition>
+        <argsstring></argsstring>
+        <name>remove</name>
+        <qualifiedname>text::Git::remove</qualifiedname>
+        <initializer>{ &quot;git rm -f --&quot;                                                                                                                                                                                                      }</initializer>
+        <briefdescription>
+<para>Removes the next path from the tree and the index. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="428" column="39" bodyfile="generated/Text.h" bodystart="428" bodyend="428"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae0844cbf1f2c1a8c42d099ad84ed0c35" compoundref="_t_i_t_git_processor_8cpp" startline="364" endline="385">TITGitProcessor::addConflictFile</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1af9d8c57a8ed9c2736d441a028e1d474c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::zeroHash</definition>
+        <argsstring></argsstring>
+        <name>zeroHash</name>
+        <qualifiedname>text::Git::zeroHash</qualifiedname>
+        <initializer>{ &quot;0&quot;                                                                                                                                                                                                                 }</initializer>
+        <briefdescription>
+<para>The character of the hash of a version that does not exist. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="429" column="39" bodyfile="generated/Text.h" bodystart="429" bodyend="429"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae0844cbf1f2c1a8c42d099ad84ed0c35" compoundref="_t_i_t_git_processor_8cpp" startline="364" endline="385">TITGitProcessor::addConflictFile</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ab0f17af06a7e3402d42978189701e53e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::branches</definition>
+        <argsstring></argsstring>
+        <name>branches</name>
+        <qualifiedname>text::Git::branches</qualifiedname>
+        <initializer>{ &quot;git for-each-ref --sort=-committerdate refs/heads --format=%(refname:short)%09%(HEAD)%09%(objectname:short)%09%(subject)%09%(authorname)%09%(committerdate:rfc)%09%(upstream:short)%09%(upstream:track,nobracket)&quot; }</initializer>
+        <briefdescription>
+<para>Prints one record for each local branch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="430" column="39" bodyfile="generated/Text.h" bodystart="430" bodyend="430"/>
+        <referencedby refid="class_t_i_t_git_processor_1a204e555e5861abe45441289fa4646043" compoundref="_t_i_t_git_processor_8cpp" startline="179" endline="194">TITGitProcessor::readBranches</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1af07d457e108ff9f730554f32bc2ee889" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::mergeBase</definition>
+        <argsstring></argsstring>
+        <name>mergeBase</name>
+        <qualifiedname>text::Git::mergeBase</qualifiedname>
+        <initializer>{ &quot;git <ref refid="structtext_1_1_git_1afb65e9498ec54e1dca46a3f8de6fd34f" kindref="member">merge</ref>-base HEAD @{u}&quot;                                                                                                                                                                                          }</initializer>
+        <briefdescription>
+<para>Prints the newest commit that HEAD and its upstream share. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="431" column="39" bodyfile="generated/Text.h" bodystart="431" bodyend="431"/>
+        <referencedby refid="class_t_i_t_git_processor_1a204e555e5861abe45441289fa4646043" compoundref="_t_i_t_git_processor_8cpp" startline="179" endline="194">TITGitProcessor::readBranches</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1aadbfe57c67490f33ea0a4d38a011bed0" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::countCommits</definition>
+        <argsstring></argsstring>
+        <name>countCommits</name>
+        <qualifiedname>text::Git::countCommits</qualifiedname>
+        <initializer>{ &quot;git rev-list --count&quot;                                                                                                                                                                                              }</initializer>
+        <briefdescription>
+<para>Prints the count of the commits of the next range. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="432" column="39" bodyfile="generated/Text.h" bodystart="432" bodyend="432"/>
+        <referencedby refid="class_t_i_t_git_processor_1a4dd084e69595b6d66cba6c602b01ab18" compoundref="_t_i_t_git_processor_8cpp" startline="387" endline="404">TITGitProcessor::addBranch</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ab6e3c881c0efdfe2c4ca989e0fc6a19d" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::rangeSeparator</definition>
+        <argsstring></argsstring>
+        <name>rangeSeparator</name>
+        <qualifiedname>text::Git::rangeSeparator</qualifiedname>
+        <initializer>{ &quot;..&quot;                                                                                                                                                                                                                }</initializer>
+        <briefdescription>
+<para>The text between the two ends of a range. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="433" column="39" bodyfile="generated/Text.h" bodystart="433" bodyend="433"/>
+        <referencedby refid="class_t_i_t_git_processor_1a4dd084e69595b6d66cba6c602b01ab18" compoundref="_t_i_t_git_processor_8cpp" startline="387" endline="404">TITGitProcessor::addBranch</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a8f6cef7df24122b3d2ff46832f9d319a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::checkBranchName</definition>
+        <argsstring></argsstring>
+        <name>checkBranchName</name>
+        <qualifiedname>text::Git::checkBranchName</qualifiedname>
+        <initializer>{ &quot;git check-ref-format --branch&quot;                                                                                                                                                                                     }</initializer>
+        <briefdescription>
+<para>Fails when the next name cannot be a branch name. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="434" column="39" bodyfile="generated/Text.h" bodystart="434" bodyend="434"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a1c731782408037ad3d928369ba52135e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::createBranch</definition>
+        <argsstring></argsstring>
+        <name>createBranch</name>
+        <qualifiedname>text::Git::createBranch</qualifiedname>
+        <initializer>{ &quot;git <ref refid="structtext_1_1_git_1a9646ce294224bfc40bdb73aedebcae53" kindref="member">checkout</ref> -b&quot;                                                                                                                                                                                                   }</initializer>
+        <briefdescription>
+<para>Creates the next branch and switches to it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="435" column="39" bodyfile="generated/Text.h" bodystart="435" bodyend="435"/>
+        <referencedby refid="class_t_i_t_git_processor_1a4ab7e85b283a3234a30ad5a702b7219e" compoundref="_t_i_t_git_processor_8cpp" startline="1028" endline="1036">TITGitProcessor::initRepository</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ab7f8e804a7c5a7b4f45c81a1129c5c7c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::deleteBranch</definition>
+        <argsstring></argsstring>
+        <name>deleteBranch</name>
+        <qualifiedname>text::Git::deleteBranch</qualifiedname>
+        <initializer>{ &quot;git <ref refid="structtext_1_1_git_1aa5b0b992306cbc712ecb6a3f9d077d8a" kindref="member">branch</ref> -D&quot;                                                                                                                                                                                                     }</initializer>
+        <briefdescription>
+<para>Deletes the next branch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="436" column="39" bodyfile="generated/Text.h" bodystart="436" bodyend="436"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a95ff69257a4d91127c45f73d934cbb15" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::rebase</definition>
+        <argsstring></argsstring>
+        <name>rebase</name>
+        <qualifiedname>text::Git::rebase</qualifiedname>
+        <initializer>{ &quot;git rebase&quot;                                                                                                                                                                                                        }</initializer>
+        <briefdescription>
+<para>Replays the commits of the branch on the next branch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="437" column="39" bodyfile="generated/Text.h" bodystart="437" bodyend="437"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a306307e62200c044d019dfc04fee521e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::pullRebase</definition>
+        <argsstring></argsstring>
+        <name>pullRebase</name>
+        <qualifiedname>text::Git::pullRebase</qualifiedname>
+        <initializer>{ &quot;git pull --<ref refid="structtext_1_1_git_1a95ff69257a4d91127c45f73d934cbb15" kindref="member">rebase</ref> --progress&quot;                                                                                                                                                                                      }</initializer>
+        <briefdescription>
+<para>Fetches the upstream and replays the local commits on it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="438" column="39" bodyfile="generated/Text.h" bodystart="438" bodyend="438"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a9eae5f76ecc81df285f65f3424322340" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::rebaseLog</definition>
+        <argsstring></argsstring>
+        <name>rebaseLog</name>
+        <qualifiedname>text::Git::rebaseLog</qualifiedname>
+        <initializer>{ &quot;git log --reverse --format=%x1e%H%x1f%aI%x1f%<ref refid="juce__UnityPluginInterface_8h_1a2ee4d4f298ba1bf1bc2f45c681c40ca3" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">h</ref>%x20%s%x1f%B%x1d&quot;                                                                                                                                                    }</initializer>
+        <briefdescription>
+<para>The commits of a range, oldest first, with the message as the last field. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="439" column="39" bodyfile="generated/Text.h" bodystart="439" bodyend="439"/>
+        <referencedby refid="class_t_i_t_git_processor_1a105be427c9a7c56821909f00c9b60684" compoundref="_t_i_t_git_processor_8cpp" startline="196" endline="212">TITGitProcessor::readRebase</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a2fa848948f968bad1bca6f3d3c4f33a0" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::rebaseInteractive</definition>
+        <argsstring></argsstring>
+        <name>rebaseInteractive</name>
+        <qualifiedname>text::Git::rebaseInteractive</qualifiedname>
+        <initializer>{ &quot;git -c \&quot;sequence.editor=cp .git/TIT_REBASE/todo\&quot; <ref refid="structtext_1_1_git_1a95ff69257a4d91127c45f73d934cbb15" kindref="member">rebase</ref> -i&quot;                                                                                                                                                      }</initializer>
+        <briefdescription>
+<para>Runs a rebase with the list file of titc; the base follows. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="440" column="39" bodyfile="generated/Text.h" bodystart="440" bodyend="440"/>
+        <referencedby refid="class_t_i_t_git_processor_1a7d600a4745965a030992a31562cd7497" compoundref="_t_i_t_git_processor_8cpp" startline="899" endline="902">TITGitProcessor::getRebaseLine</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a53822b3b98ad0f1fbcdc39c973a86c4f" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::rootOption</definition>
+        <argsstring></argsstring>
+        <name>rootOption</name>
+        <qualifiedname>text::Git::rootOption</qualifiedname>
+        <initializer>{ &quot;--root&quot;                                                                                                                                                                                                            }</initializer>
+        <briefdescription>
+<para>The base of a rebase of every commit of the branch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="441" column="39" bodyfile="generated/Text.h" bodystart="441" bodyend="441"/>
+        <referencedby refid="class_t_i_t_git_processor_1a7d600a4745965a030992a31562cd7497" compoundref="_t_i_t_git_processor_8cpp" startline="899" endline="902">TITGitProcessor::getRebaseLine</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a5baeeab9eee25cccf22f265d0a9cb020" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::keepBaseUpstream</definition>
+        <argsstring></argsstring>
+        <name>keepBaseUpstream</name>
+        <qualifiedname>text::Git::keepBaseUpstream</qualifiedname>
+        <initializer>{ &quot;--keep-base @{u}&quot;                                                                                                                                                                                                  }</initializer>
+        <briefdescription>
+<para>The base of a rebase that keeps the commit that HEAD and its upstream share. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="442" column="39" bodyfile="generated/Text.h" bodystart="442" bodyend="442"/>
+        <referencedby refid="class_t_i_t_git_processor_1a7d600a4745965a030992a31562cd7497" compoundref="_t_i_t_git_processor_8cpp" startline="899" endline="902">TITGitProcessor::getRebaseLine</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ae3e84a3397943a077124a6d52ddacd4c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::headName</definition>
+        <argsstring></argsstring>
+        <name>headName</name>
+        <qualifiedname>text::Git::headName</qualifiedname>
+        <initializer>{ &quot;HEAD&quot;                                                                                                                                                                                                              }</initializer>
+        <briefdescription>
+<para>The name of the current commit. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="443" column="39" bodyfile="generated/Text.h" bodystart="443" bodyend="443"/>
+        <referencedby refid="class_t_i_t_git_processor_1a66910c6fe442428f88a81a4f0f99b549" compoundref="_t_i_t_git_processor_8cpp" startline="893" endline="897">TITGitProcessor::getRebaseRange</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a06ff59a82f2fe6c276db8b735890b985" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::amendFile</definition>
+        <argsstring></argsstring>
+        <name>amendFile</name>
+        <qualifiedname>text::Git::amendFile</qualifiedname>
+        <initializer>{ &quot;exec git commit --amend -F .git/TIT_REBASE/&quot;                                                                                                                                                                       }</initializer>
+        <briefdescription>
+<para>The line of the list that gives a commit the message of the next file. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="444" column="39" bodyfile="generated/Text.h" bodystart="444" bodyend="444"/>
+        <referencedby refid="class_t_i_t_git_processor_1a9633712d7bcc8011ed1d1cab2b81df0b" compoundref="_t_i_t_git_processor_8cpp" startline="959" endline="984">TITGitProcessor::setRebaseFiles</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ac123f086a83afae97c4f5dbe69179dfb" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::editorVariable</definition>
+        <argsstring></argsstring>
+        <name>editorVariable</name>
+        <qualifiedname>text::Git::editorVariable</qualifiedname>
+        <initializer>{ &quot;GIT_EDITOR&quot;                                                                                                                                                                                                        }</initializer>
+        <briefdescription>
+<para>The environment variable of the editor of a commit message. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="445" column="39" bodyfile="generated/Text.h" bodystart="445" bodyend="445"/>
+        <referencedby refid="class_application_1a04c0fe4899c2a52d53e9610916e2053e" compoundref="_main_8cpp" startline="153" endline="162">Application::prepareEnvironment</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a93c6349b7ceded5b977475d687e5c802" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::editorValue</definition>
+        <argsstring></argsstring>
+        <name>editorValue</name>
+        <qualifiedname>text::Git::editorValue</qualifiedname>
+        <initializer>{ &quot;true&quot;                                                                                                                                                                                                              }</initializer>
+        <briefdescription>
+<para>The value of editorVariable: a command that changes nothing and succeeds. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="446" column="39" bodyfile="generated/Text.h" bodystart="446" bodyend="446"/>
+        <referencedby refid="class_application_1a04c0fe4899c2a52d53e9610916e2053e" compoundref="_main_8cpp" startline="153" endline="162">Application::prepareEnvironment</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a3d339cf770ec45757901ab5a80517d75" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::fetchQuiet</definition>
+        <argsstring></argsstring>
+        <name>fetchQuiet</name>
+        <qualifiedname>text::Git::fetchQuiet</qualifiedname>
+        <initializer>{ &quot;git fetch --quiet origin&quot;                                                                                                                                                                                          }</initializer>
+        <briefdescription>
+<para>Fetches the branches of origin and prints nothing. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="447" column="39" bodyfile="generated/Text.h" bodystart="447" bodyend="447"/>
+        <referencedby refid="class_t_i_t_git_processor_1aee53867a7dbe69d3d55ae79e87df0d21" compoundref="_t_i_t_git_processor_8cpp" startline="36" endline="48">TITGitProcessor::update</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a251c84d977bc27a527eba4ef508dd614" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::fetchAll</definition>
+        <argsstring></argsstring>
+        <name>fetchAll</name>
+        <qualifiedname>text::Git::fetchAll</qualifiedname>
+        <initializer>{ &quot;git fetch --all --progress&quot;                                                                                                                                                                                        }</initializer>
+        <briefdescription>
+<para>Fetches every remote. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="448" column="39" bodyfile="generated/Text.h" bodystart="448" bodyend="448"/>
+        <referencedby refid="class_t_i_t_git_processor_1a179942a69484a46a8b91b9cfc1376b60" compoundref="_t_i_t_git_processor_8cpp" startline="1051" endline="1061">TITGitProcessor::getRemoteLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a0900d3c7eccec926df750f16af5c7391" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::remoteHead</definition>
+        <argsstring></argsstring>
+        <name>remoteHead</name>
+        <qualifiedname>text::Git::remoteHead</qualifiedname>
+        <initializer>{ &quot;git symbolic-ref --short refs/remotes/origin/HEAD&quot;                                                                                                                                                                 }</initializer>
+        <briefdescription>
+<para>Prints the default branch of origin, with its prefix. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="449" column="39" bodyfile="generated/Text.h" bodystart="449" bodyend="449"/>
+        <referencedby refid="class_t_i_t_git_processor_1ab24149c0c4b34de2ea74a15fade08942" compoundref="_t_i_t_git_processor_8cpp" startline="522" endline="532">TITGitProcessor::setBranchRows</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a5bcf513e3608235e592df7377d366d5a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::setHeadAuto</definition>
+        <argsstring></argsstring>
+        <name>setHeadAuto</name>
+        <qualifiedname>text::Git::setHeadAuto</qualifiedname>
+        <initializer>{ &quot;git <ref refid="structtext_1_1_git_1a2378ab6e4bed05fb6de89e6ddbdda6e4" kindref="member">remote</ref> set-<ref refid="structtext_1_1_git_1aa37bfe022e1b47cdaaab5e78def21607" kindref="member">head</ref> origin --auto&quot;                                                                                                                                                                                 }</initializer>
+        <briefdescription>
+<para>Sets the default branch of origin from the remote. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="450" column="39" bodyfile="generated/Text.h" bodystart="450" bodyend="450"/>
+        <referencedby refid="class_t_i_t_git_processor_1a179942a69484a46a8b91b9cfc1376b60" compoundref="_t_i_t_git_processor_8cpp" startline="1051" endline="1061">TITGitProcessor::getRemoteLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a43d061ba9c88bae18134df2c253919a0" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::remoteAdd</definition>
+        <argsstring></argsstring>
+        <name>remoteAdd</name>
+        <qualifiedname>text::Git::remoteAdd</qualifiedname>
+        <initializer>{ &quot;git <ref refid="structtext_1_1_git_1a2378ab6e4bed05fb6de89e6ddbdda6e4" kindref="member">remote</ref> <ref refid="structtext_1_1_git_1a30cb87455e687b7da9255856d51be3d4" kindref="member">add</ref> origin&quot;                                                                                                                                                                                             }</initializer>
+        <briefdescription>
+<para>Adds the next address as origin. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="451" column="39" bodyfile="generated/Text.h" bodystart="451" bodyend="451"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a7d23022b08fa44099d48b64bf2876bf0" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::remoteSetUrl</definition>
+        <argsstring></argsstring>
+        <name>remoteSetUrl</name>
+        <qualifiedname>text::Git::remoteSetUrl</qualifiedname>
+        <initializer>{ &quot;git <ref refid="structtext_1_1_git_1a2378ab6e4bed05fb6de89e6ddbdda6e4" kindref="member">remote</ref> set-url origin&quot;                                                                                                                                                                                         }</initializer>
+        <briefdescription>
+<para>Sets the next address for origin. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="452" column="39" bodyfile="generated/Text.h" bodystart="452" bodyend="452"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ae409eb4450bb3ce9040ea7a0afb1dc8b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::removeOrigin</definition>
+        <argsstring></argsstring>
+        <name>removeOrigin</name>
+        <qualifiedname>text::Git::removeOrigin</qualifiedname>
+        <initializer>{ &quot;git <ref refid="structtext_1_1_git_1a2378ab6e4bed05fb6de89e6ddbdda6e4" kindref="member">remote</ref> <ref refid="structtext_1_1_git_1a8f1a35a613312c58c8b9dc699a184540" kindref="member">remove</ref> origin&quot;                                                                                                                                                                                          }</initializer>
+        <briefdescription>
+<para>Removes origin. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="453" column="39" bodyfile="generated/Text.h" bodystart="453" bodyend="453"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1adb60503427c11f1f9918521cb7006cde" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::setUpstreamOrigin</definition>
+        <argsstring></argsstring>
+        <name>setUpstreamOrigin</name>
+        <qualifiedname>text::Git::setUpstreamOrigin</qualifiedname>
+        <initializer>{ &quot;git <ref refid="structtext_1_1_git_1aa5b0b992306cbc712ecb6a3f9d077d8a" kindref="member">branch</ref> --set-<ref refid="structtext_1_1_git_1a43cf4b2ee64bd778e2d7fb08c20de034" kindref="member">upstream</ref>-to=origin/&quot;                                                                                                                                                                              }</initializer>
+        <briefdescription>
+<para>The start of the upstream line; the branch name follows with no space. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="454" column="39" bodyfile="generated/Text.h" bodystart="454" bodyend="454"/>
+        <referencedby refid="class_t_i_t_git_processor_1a179942a69484a46a8b91b9cfc1376b60" compoundref="_t_i_t_git_processor_8cpp" startline="1051" endline="1061">TITGitProcessor::getRemoteLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1aad45336a478dfff797c35653d693e6c4" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::lfsFetch</definition>
+        <argsstring></argsstring>
+        <name>lfsFetch</name>
+        <qualifiedname>text::Git::lfsFetch</qualifiedname>
+        <initializer>{ &quot;git lfs fetch&quot;                                                                                                                                                                                                     }</initializer>
+        <briefdescription>
+<para>Fetches the LFS objects. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="455" column="39" bodyfile="generated/Text.h" bodystart="455" bodyend="455"/>
+        <referencedby refid="class_t_i_t_git_processor_1a179942a69484a46a8b91b9cfc1376b60" compoundref="_t_i_t_git_processor_8cpp" startline="1051" endline="1061">TITGitProcessor::getRemoteLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1acf2c86f046821f39218dcd85b406e139" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::lfsCheckout</definition>
+        <argsstring></argsstring>
+        <name>lfsCheckout</name>
+        <qualifiedname>text::Git::lfsCheckout</qualifiedname>
+        <initializer>{ &quot;git lfs checkout&quot;                                                                                                                                                                                                  }</initializer>
+        <briefdescription>
+<para>Writes the content of the LFS files into the tree. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="456" column="39" bodyfile="generated/Text.h" bodystart="456" bodyend="456"/>
+        <referencedby refid="class_t_i_t_git_processor_1afcef55eae1ebc055f8f9ba248cd2e080" compoundref="_t_i_t_git_processor_8cpp" startline="1079" endline="1083">TITGitProcessor::getResetLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a3572ffd4a0cad9137ebf8d0be4e8487a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::lfsInstall</definition>
+        <argsstring></argsstring>
+        <name>lfsInstall</name>
+        <qualifiedname>text::Git::lfsInstall</qualifiedname>
+        <initializer>{ &quot;git lfs install&quot;                                                                                                                                                                                                   }</initializer>
+        <briefdescription>
+<para>Registers the LFS filters. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="457" column="39" bodyfile="generated/Text.h" bodystart="457" bodyend="457"/>
+        <referencedby refid="class_t_i_t_git_processor_1a4aecdde612da317c8f86a48556b3c485" compoundref="_t_i_t_git_processor_8cpp" startline="1063" endline="1077">TITGitProcessor::setLfsFilters</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1af756206ad125455b9c247a6e71badb95" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::init</definition>
+        <argsstring></argsstring>
+        <name>init</name>
+        <qualifiedname>text::Git::init</qualifiedname>
+        <initializer>{ &quot;git init&quot;                                                                                                                                                                                                          }</initializer>
+        <briefdescription>
+<para>Makes a repository in the folder. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="458" column="39" bodyfile="generated/Text.h" bodystart="458" bodyend="458"/>
+        <referencedby refid="class_t_i_t_git_processor_1a4ab7e85b283a3234a30ad5a702b7219e" compoundref="_t_i_t_git_processor_8cpp" startline="1028" endline="1036">TITGitProcessor::initRepository</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1ae231f065bcd7cf563e469f098156b3a3" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::commitInitial</definition>
+        <argsstring></argsstring>
+        <name>commitInitial</name>
+        <qualifiedname>text::Git::commitInitial</qualifiedname>
+        <initializer>{ &quot;git commit -m \&quot;Initialize repository with .gitignore\&quot;&quot;                                                                                                                                                           }</initializer>
+        <briefdescription>
+<para>Makes the first commit of a new repository. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="459" column="39" bodyfile="generated/Text.h" bodystart="459" bodyend="459"/>
+        <referencedby refid="class_t_i_t_git_processor_1a4ab7e85b283a3234a30ad5a702b7219e" compoundref="_t_i_t_git_processor_8cpp" startline="1028" endline="1036">TITGitProcessor::initRepository</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a105690e0e8e7e7aad00b1c530eb34dd6" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::clone</definition>
+        <argsstring></argsstring>
+        <name>clone</name>
+        <qualifiedname>text::Git::clone</qualifiedname>
+        <initializer>{ &quot;git clone --progress&quot;                                                                                                                                                                                              }</initializer>
+        <briefdescription>
+<para>Clones the next address into the folder after it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="460" column="39" bodyfile="generated/Text.h" bodystart="460" bodyend="460"/>
+        <referencedby refid="class_t_i_t_git_processor_1a207c23211970119c47d0a4019a707334" compoundref="_t_i_t_git_processor_8cpp" startline="1038" endline="1049">TITGitProcessor::cloneRepository</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a5d74a328f8874cb5da825fd4a0f5c6f2" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::currentFolder</definition>
+        <argsstring></argsstring>
+        <name>currentFolder</name>
+        <qualifiedname>text::Git::currentFolder</qualifiedname>
+        <initializer>{ &quot;.&quot;                                                                                                                                                                                                                 }</initializer>
+        <briefdescription>
+<para>The folder of the command. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="461" column="39" bodyfile="generated/Text.h" bodystart="461" bodyend="461"/>
+        <referencedby refid="class_t_i_t_git_processor_1a207c23211970119c47d0a4019a707334" compoundref="_t_i_t_git_processor_8cpp" startline="1038" endline="1049">TITGitProcessor::cloneRepository</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a94c22c2d5cafaaa10c4aba945ea8c352" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::sshKeygen</definition>
+        <argsstring></argsstring>
+        <name>sshKeygen</name>
+        <qualifiedname>text::Git::sshKeygen</qualifiedname>
+        <initializer>{ &quot;ssh-keygen -t rsa -b 4096 -C&quot;                                                                                                                                                                                      }</initializer>
+        <briefdescription>
+<para>Makes an SSH key; the comment follows. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="462" column="39" bodyfile="generated/Text.h" bodystart="462" bodyend="462"/>
+        <referencedby refid="class_t_i_t_git_processor_1a76e8873fd79e1be1e04afc9718304b4f" compoundref="_t_i_t_git_processor_8cpp" startline="1113" endline="1124">TITGitProcessor::addSshKey</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a5a5be893b2fdf76df1c1c49cc3fe8663" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::keyFileOption</definition>
+        <argsstring></argsstring>
+        <name>keyFileOption</name>
+        <qualifiedname>text::Git::keyFileOption</qualifiedname>
+        <initializer>{ &quot;-f&quot;                                                                                                                                                                                                                }</initializer>
+        <briefdescription>
+<para>The option before the path of the key. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="463" column="39" bodyfile="generated/Text.h" bodystart="463" bodyend="463"/>
+        <referencedby refid="class_t_i_t_git_processor_1a76e8873fd79e1be1e04afc9718304b4f" compoundref="_t_i_t_git_processor_8cpp" startline="1113" endline="1124">TITGitProcessor::addSshKey</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1af866a98e3bb9b0333cf153037bbad437" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::emptyPassphrase</definition>
+        <argsstring></argsstring>
+        <name>emptyPassphrase</name>
+        <qualifiedname>text::Git::emptyPassphrase</qualifiedname>
+        <initializer>{ &quot;-N \&quot;\&quot;&quot;                                                                                                                                                                                                           }</initializer>
+        <briefdescription>
+<para>A key with no passphrase. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="464" column="39" bodyfile="generated/Text.h" bodystart="464" bodyend="464"/>
+        <referencedby refid="class_t_i_t_git_processor_1a76e8873fd79e1be1e04afc9718304b4f" compoundref="_t_i_t_git_processor_8cpp" startline="1113" endline="1124">TITGitProcessor::addSshKey</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a68db2b84a47940540105bedae1700d75" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::sshAdd</definition>
+        <argsstring></argsstring>
+        <name>sshAdd</name>
+        <qualifiedname>text::Git::sshAdd</qualifiedname>
+        <initializer>{ &quot;ssh-add&quot;                                                                                                                                                                                                           }</initializer>
+        <briefdescription>
+<para>Adds the next key to the SSH agent. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="465" column="39" bodyfile="generated/Text.h" bodystart="465" bodyend="465"/>
+        <referencedby refid="class_t_i_t_git_processor_1a76e8873fd79e1be1e04afc9718304b4f" compoundref="_t_i_t_git_processor_8cpp" startline="1113" endline="1124">TITGitProcessor::addSshKey</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_git_1a185630f2e9fec9993095d7e2d478c566" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Git::originPrefix</definition>
+        <argsstring></argsstring>
+        <name>originPrefix</name>
+        <qualifiedname>text::Git::originPrefix</qualifiedname>
+        <initializer>{ &quot;origin/&quot;                                                                                                                                                                                                           }</initializer>
+        <briefdescription>
+<para>The start of the short name of a branch of origin. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="466" column="39" bodyfile="generated/Text.h" bodystart="466" bodyend="466"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The words of the git, git-lfs, and ssh command lines and outputs that titc reads. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="generated/Text.h" line="350" column="1" bodyfile="generated/Text.h" bodystart="351" bodyend="467"/>
+    <listofallmembers>
+      <member refid="structtext_1_1_git_1a30cb87455e687b7da9255856d51be3d4" prot="public" virt="non-virtual"><scope>text::Git</scope><name>add</name></member>
+      <member refid="structtext_1_1_git_1a4f5ca624ce94d35b697a4a4f01e536d9" prot="public" virt="non-virtual"><scope>text::Git</scope><name>addAll</name></member>
+      <member refid="structtext_1_1_git_1a06ff59a82f2fe6c276db8b735890b985" prot="public" virt="non-virtual"><scope>text::Git</scope><name>amendFile</name></member>
+      <member refid="structtext_1_1_git_1aa5b0b992306cbc712ecb6a3f9d077d8a" prot="public" virt="non-virtual"><scope>text::Git</scope><name>branch</name></member>
+      <member refid="structtext_1_1_git_1aba380cdd2781dcd58a974c9656f9521b" prot="public" virt="non-virtual"><scope>text::Git</scope><name>branchConfigPrefix</name></member>
+      <member refid="structtext_1_1_git_1ab0f17af06a7e3402d42978189701e53e" prot="public" virt="non-virtual"><scope>text::Git</scope><name>branches</name></member>
+      <member refid="structtext_1_1_git_1ae657f1b5cf8d8602e1a1fb60947cc8a5" prot="public" virt="non-virtual"><scope>text::Git</scope><name>changedRecordTypes</name></member>
+      <member refid="structtext_1_1_git_1a26155ce9d06ec19c2a6097927bde69ee" prot="public" virt="non-virtual"><scope>text::Git</scope><name>changes</name></member>
+      <member refid="structtext_1_1_git_1affc430d3736fc43d71669c923d070afe" prot="public" virt="non-virtual"><scope>text::Git</scope><name>changesCounts</name></member>
+      <member refid="structtext_1_1_git_1a8f6cef7df24122b3d2ff46832f9d319a" prot="public" virt="non-virtual"><scope>text::Git</scope><name>checkBranchName</name></member>
+      <member refid="structtext_1_1_git_1a9646ce294224bfc40bdb73aedebcae53" prot="public" virt="non-virtual"><scope>text::Git</scope><name>checkout</name></member>
+      <member refid="structtext_1_1_git_1acdf2ccb169dfcd60e3cbee46122f02c9" prot="public" virt="non-virtual"><scope>text::Git</scope><name>checkoutStage</name></member>
+      <member refid="structtext_1_1_git_1a5aa2f4b63c98f2833f4e8ce4ddb99bdb" prot="public" virt="non-virtual"><scope>text::Git</scope><name>clean</name></member>
+      <member refid="structtext_1_1_git_1a105690e0e8e7e7aad00b1c530eb34dd6" prot="public" virt="non-virtual"><scope>text::Git</scope><name>clone</name></member>
+      <member refid="structtext_1_1_git_1a0d22737fb726cea11e1f119340e85c60" prot="public" virt="non-virtual"><scope>text::Git</scope><name>commitDate</name></member>
+      <member refid="structtext_1_1_git_1a377f58d33da7ee30c7367012d7129954" prot="public" virt="non-virtual"><scope>text::Git</scope><name>commitFile</name></member>
+      <member refid="structtext_1_1_git_1ae231f065bcd7cf563e469f098156b3a3" prot="public" virt="non-virtual"><scope>text::Git</scope><name>commitInitial</name></member>
+      <member refid="structtext_1_1_git_1ac86ea3f1910b526bed690d999e8d61fa" prot="public" virt="non-virtual"><scope>text::Git</scope><name>commitNoEdit</name></member>
+      <member refid="structtext_1_1_git_1af5e50436713fa74c4e0f1b2846b5ceaa" prot="public" virt="non-virtual"><scope>text::Git</scope><name>configGet</name></member>
+      <member refid="structtext_1_1_git_1aadbfe57c67490f33ea0a4d38a011bed0" prot="public" virt="non-virtual"><scope>text::Git</scope><name>countCommits</name></member>
+      <member refid="structtext_1_1_git_1a1b38481da205ebc6f5de9c89c46ab1d5" prot="public" virt="non-virtual"><scope>text::Git</scope><name>countHead</name></member>
+      <member refid="structtext_1_1_git_1ad1454b49c90433dca33ea4b5cd07cd20" prot="public" virt="non-virtual"><scope>text::Git</scope><name>countLeftRight</name></member>
+      <member refid="structtext_1_1_git_1a1c731782408037ad3d928369ba52135e" prot="public" virt="non-virtual"><scope>text::Git</scope><name>createBranch</name></member>
+      <member refid="structtext_1_1_git_1a5d74a328f8874cb5da825fd4a0f5c6f2" prot="public" virt="non-virtual"><scope>text::Git</scope><name>currentFolder</name></member>
+      <member refid="structtext_1_1_git_1ab7f8e804a7c5a7b4f45c81a1129c5c7c" prot="public" virt="non-virtual"><scope>text::Git</scope><name>deleteBranch</name></member>
+      <member refid="structtext_1_1_git_1ad6c2d96863fd446a0f6449c820207366" prot="public" virt="non-virtual"><scope>text::Git</scope><name>detachedBranch</name></member>
+      <member refid="structtext_1_1_git_1a93c6349b7ceded5b977475d687e5c802" prot="public" virt="non-virtual"><scope>text::Git</scope><name>editorValue</name></member>
+      <member refid="structtext_1_1_git_1ac123f086a83afae97c4f5dbe69179dfb" prot="public" virt="non-virtual"><scope>text::Git</scope><name>editorVariable</name></member>
+      <member refid="structtext_1_1_git_1af866a98e3bb9b0333cf153037bbad437" prot="public" virt="non-virtual"><scope>text::Git</scope><name>emptyPassphrase</name></member>
+      <member refid="structtext_1_1_git_1a251c84d977bc27a527eba4ef508dd614" prot="public" virt="non-virtual"><scope>text::Git</scope><name>fetchAll</name></member>
+      <member refid="structtext_1_1_git_1a167dc5d40600d8173acdb58b9c616e19" prot="public" virt="non-virtual"><scope>text::Git</scope><name>fetchOrigin</name></member>
+      <member refid="structtext_1_1_git_1a3d339cf770ec45757901ab5a80517d75" prot="public" virt="non-virtual"><scope>text::Git</scope><name>fetchQuiet</name></member>
+      <member refid="structtext_1_1_git_1ae4324a1a69d587a706969c0c7bfbfee5" prot="public" virt="non-virtual"><scope>text::Git</scope><name>fieldSeparator</name></member>
+      <member refid="structtext_1_1_git_1a2d38fa2327bcb87f6e813fbaf69b13c8" prot="public" virt="non-virtual"><scope>text::Git</scope><name>force</name></member>
+      <member refid="structtext_1_1_git_1a8c0b7b101017b76f536327efe1e6773a" prot="public" virt="non-virtual"><scope>text::Git</scope><name>functionLog</name></member>
+      <member refid="structtext_1_1_git_1ac703eac9aaacaa544d32996aeaf18764" prot="public" virt="non-virtual"><scope>text::Git</scope><name>functionPatch</name></member>
+      <member refid="structtext_1_1_git_1a937a32c6049e2d340877febac0462af7" prot="public" virt="non-virtual"><scope>text::Git</scope><name>gitVersion</name></member>
+      <member refid="structtext_1_1_git_1a1403dee6798c0833dd40be912672ba5d" prot="public" virt="non-virtual"><scope>text::Git</scope><name>grepOption</name></member>
+      <member refid="structtext_1_1_git_1aa37bfe022e1b47cdaaab5e78def21607" prot="public" virt="non-virtual"><scope>text::Git</scope><name>head</name></member>
+      <member refid="structtext_1_1_git_1ae3e84a3397943a077124a6d52ddacd4c" prot="public" virt="non-virtual"><scope>text::Git</scope><name>headName</name></member>
+      <member refid="structtext_1_1_git_1a595d5d27f23a6fb1351f2319c02916c7" prot="public" virt="non-virtual"><scope>text::Git</scope><name>headRange</name></member>
+      <member refid="structtext_1_1_git_1a806f41e666f29b48a2f6523fda595e6e" prot="public" virt="non-virtual"><scope>text::Git</scope><name>headSeparator</name></member>
+      <member refid="structtext_1_1_git_1ae25b4c489a4322b36aa62903917e0ded" prot="public" virt="non-virtual"><scope>text::Git</scope><name>headShort</name></member>
+      <member refid="structtext_1_1_git_1acdc0f06930fcdfd608cd6a7031e10f99" prot="public" virt="non-virtual"><scope>text::Git</scope><name>historyLog</name></member>
+      <member refid="structtext_1_1_git_1adf7ab0210f814fd762f9d9814a067b4b" prot="public" virt="non-virtual"><scope>text::Git</scope><name>incomingPrefix</name></member>
+      <member refid="structtext_1_1_git_1af756206ad125455b9c247a6e71badb95" prot="public" virt="non-virtual"><scope>text::Git</scope><name>init</name></member>
+      <member refid="structtext_1_1_git_1a5baeeab9eee25cccf22f265d0a9cb020" prot="public" virt="non-virtual"><scope>text::Git</scope><name>keepBaseUpstream</name></member>
+      <member refid="structtext_1_1_git_1a5a5be893b2fdf76df1c1c49cc3fe8663" prot="public" virt="non-virtual"><scope>text::Git</scope><name>keyFileOption</name></member>
+      <member refid="structtext_1_1_git_1acf2c86f046821f39218dcd85b406e139" prot="public" virt="non-virtual"><scope>text::Git</scope><name>lfsCheckout</name></member>
+      <member refid="structtext_1_1_git_1aad45336a478dfff797c35653d693e6c4" prot="public" virt="non-virtual"><scope>text::Git</scope><name>lfsFetch</name></member>
+      <member refid="structtext_1_1_git_1a2a6fe7f7f7f2fdb87e9d3ba3f29236de" prot="public" virt="non-virtual"><scope>text::Git</scope><name>lfsFilter</name></member>
+      <member refid="structtext_1_1_git_1a23b87f884bc90e050ee6afd657578e7a" prot="public" virt="non-virtual"><scope>text::Git</scope><name>lfsFilterProcess</name></member>
+      <member refid="structtext_1_1_git_1a3572ffd4a0cad9137ebf8d0be4e8487a" prot="public" virt="non-virtual"><scope>text::Git</scope><name>lfsInstall</name></member>
+      <member refid="structtext_1_1_git_1ad6343238e579a0c4d3048bd42de725dc" prot="public" virt="non-virtual"><scope>text::Git</scope><name>lfsVersion</name></member>
+      <member refid="structtext_1_1_git_1afb65e9498ec54e1dca46a3f8de6fd34f" prot="public" virt="non-virtual"><scope>text::Git</scope><name>merge</name></member>
+      <member refid="structtext_1_1_git_1a2a4671349e745c98dc84b9dc2d68e636" prot="public" virt="non-virtual"><scope>text::Git</scope><name>mergeAbort</name></member>
+      <member refid="structtext_1_1_git_1af07d457e108ff9f730554f32bc2ee889" prot="public" virt="non-virtual"><scope>text::Git</scope><name>mergeBase</name></member>
+      <member refid="structtext_1_1_git_1a1e3f74a4311b4cbf31fa763535dc4683" prot="public" virt="non-virtual"><scope>text::Git</scope><name>mergeName</name></member>
+      <member refid="structtext_1_1_git_1a185630f2e9fec9993095d7e2d478c566" prot="public" virt="non-virtual"><scope>text::Git</scope><name>originPrefix</name></member>
+      <member refid="structtext_1_1_git_1af6238d36025dfaff1f87f8ec49067aac" prot="public" virt="non-virtual"><scope>text::Git</scope><name>outgoingSuffix</name></member>
+      <member refid="structtext_1_1_git_1afe4f97712ee58ab75ed78c63facb6030" prot="public" virt="non-virtual"><scope>text::Git</scope><name>pathOption</name></member>
+      <member refid="structtext_1_1_git_1a34c6822bd52387ace142fa775e29a22b" prot="public" virt="non-virtual"><scope>text::Git</scope><name>publicKeyExtension</name></member>
+      <member refid="structtext_1_1_git_1acb3f34fd6d044197cf9869167f28762e" prot="public" virt="non-virtual"><scope>text::Git</scope><name>pullMerge</name></member>
+      <member refid="structtext_1_1_git_1a306307e62200c044d019dfc04fee521e" prot="public" virt="non-virtual"><scope>text::Git</scope><name>pullRebase</name></member>
+      <member refid="structtext_1_1_git_1af4849806772ce49c951b6933545706bb" prot="public" virt="non-virtual"><scope>text::Git</scope><name>push</name></member>
+      <member refid="structtext_1_1_git_1abf52755a0a3b3c19d0ba76ac9bfab433" prot="public" virt="non-virtual"><scope>text::Git</scope><name>pushUpstream</name></member>
+      <member refid="structtext_1_1_git_1a251c514856e8f43e6af283d8246cc95c" prot="public" virt="non-virtual"><scope>text::Git</scope><name>rangeLog</name></member>
+      <member refid="structtext_1_1_git_1ab6e3c881c0efdfe2c4ca989e0fc6a19d" prot="public" virt="non-virtual"><scope>text::Git</scope><name>rangeSeparator</name></member>
+      <member refid="structtext_1_1_git_1a95ff69257a4d91127c45f73d934cbb15" prot="public" virt="non-virtual"><scope>text::Git</scope><name>rebase</name></member>
+      <member refid="structtext_1_1_git_1a9c4538fa42437ef4802a6047f13153e0" prot="public" virt="non-virtual"><scope>text::Git</scope><name>rebaseAbort</name></member>
+      <member refid="structtext_1_1_git_1a04c5b5fdc97a61c5c884341ec68e3762" prot="public" virt="non-virtual"><scope>text::Git</scope><name>rebaseContinue</name></member>
+      <member refid="structtext_1_1_git_1a2fa848948f968bad1bca6f3d3c4f33a0" prot="public" virt="non-virtual"><scope>text::Git</scope><name>rebaseInteractive</name></member>
+      <member refid="structtext_1_1_git_1a9eae5f76ecc81df285f65f3424322340" prot="public" virt="non-virtual"><scope>text::Git</scope><name>rebaseLog</name></member>
+      <member refid="structtext_1_1_git_1ae35932ef7c81023e1d64e2679694bad3" prot="public" virt="non-virtual"><scope>text::Git</scope><name>recordSeparator</name></member>
+      <member refid="structtext_1_1_git_1a2378ab6e4bed05fb6de89e6ddbdda6e4" prot="public" virt="non-virtual"><scope>text::Git</scope><name>remote</name></member>
+      <member refid="structtext_1_1_git_1a43d061ba9c88bae18134df2c253919a0" prot="public" virt="non-virtual"><scope>text::Git</scope><name>remoteAdd</name></member>
+      <member refid="structtext_1_1_git_1ac912a7819da6c4e8b29bc3a4628b3723" prot="public" virt="non-virtual"><scope>text::Git</scope><name>remoteBranchPrefix</name></member>
+      <member refid="structtext_1_1_git_1a1b26eb720ea4f9673e8d959ce174ab27" prot="public" virt="non-virtual"><scope>text::Git</scope><name>remoteConfigSuffix</name></member>
+      <member refid="structtext_1_1_git_1a0900d3c7eccec926df750f16af5c7391" prot="public" virt="non-virtual"><scope>text::Git</scope><name>remoteHead</name></member>
+      <member refid="structtext_1_1_git_1a7d23022b08fa44099d48b64bf2876bf0" prot="public" virt="non-virtual"><scope>text::Git</scope><name>remoteSetUrl</name></member>
+      <member refid="structtext_1_1_git_1aaed178af059ec91b6737c3be8e11a734" prot="public" virt="non-virtual"><scope>text::Git</scope><name>remoteUrl</name></member>
+      <member refid="structtext_1_1_git_1a8f1a35a613312c58c8b9dc699a184540" prot="public" virt="non-virtual"><scope>text::Git</scope><name>remove</name></member>
+      <member refid="structtext_1_1_git_1ae409eb4450bb3ce9040ea7a0afb1dc8b" prot="public" virt="non-virtual"><scope>text::Git</scope><name>removeOrigin</name></member>
+      <member refid="structtext_1_1_git_1aa43e8e80996a58e18e9122abdf25cdc5" prot="public" virt="non-virtual"><scope>text::Git</scope><name>resetHard</name></member>
+      <member refid="structtext_1_1_git_1ac8e58c8d769880bdf120390ced54561e" prot="public" virt="non-virtual"><scope>text::Git</scope><name>resetHardHead</name></member>
+      <member refid="structtext_1_1_git_1aadba2248ce7bf3bc92317c97485bf83f" prot="public" virt="non-virtual"><scope>text::Git</scope><name>resetHardOrigin</name></member>
+      <member refid="structtext_1_1_git_1ad154c37c99c137544c596381bcd37774" prot="public" virt="non-virtual"><scope>text::Git</scope><name>revParse</name></member>
+      <member refid="structtext_1_1_git_1a53822b3b98ad0f1fbcdc39c973a86c4f" prot="public" virt="non-virtual"><scope>text::Git</scope><name>rootOption</name></member>
+      <member refid="structtext_1_1_git_1a06115164a0a325e230dbfd7642b66748" prot="public" virt="non-virtual"><scope>text::Git</scope><name>searchOption</name></member>
+      <member refid="structtext_1_1_git_1a5bcf513e3608235e592df7377d366d5a" prot="public" virt="non-virtual"><scope>text::Git</scope><name>setHeadAuto</name></member>
+      <member refid="structtext_1_1_git_1adb60503427c11f1f9918521cb7006cde" prot="public" virt="non-virtual"><scope>text::Git</scope><name>setUpstreamOrigin</name></member>
+      <member refid="structtext_1_1_git_1a3de64ce373cd7cbe72034779df78032b" prot="public" virt="non-virtual"><scope>text::Git</scope><name>showPatch</name></member>
+      <member refid="structtext_1_1_git_1a6cd819ea75a4b0dca0d154c5f600e373" prot="public" virt="non-virtual"><scope>text::Git</scope><name>showStage</name></member>
+      <member refid="structtext_1_1_git_1a68db2b84a47940540105bedae1700d75" prot="public" virt="non-virtual"><scope>text::Git</scope><name>sshAdd</name></member>
+      <member refid="structtext_1_1_git_1a94c22c2d5cafaaa10c4aba945ea8c352" prot="public" virt="non-virtual"><scope>text::Git</scope><name>sshKeygen</name></member>
+      <member refid="structtext_1_1_git_1ad4c247f693e1d95909afbdbc1c7be8e6" prot="public" virt="non-virtual"><scope>text::Git</scope><name>sshKeyTypes</name></member>
+      <member refid="structtext_1_1_git_1a6e28738ebcb3f473ce2b2cd39cdc1d2a" prot="public" virt="non-virtual"><scope>text::Git</scope><name>sshVersion</name></member>
+      <member refid="structtext_1_1_git_1ad805a0717ad52545be14fef71f071643" prot="public" virt="non-virtual"><scope>text::Git</scope><name>stashApply</name></member>
+      <member refid="structtext_1_1_git_1a6685200f4908755ec7598af615cbfccc" prot="public" virt="non-virtual"><scope>text::Git</scope><name>stashDrop</name></member>
+      <member refid="structtext_1_1_git_1aa71fbad9c0a2d70280c3cc11c3eacfa5" prot="public" virt="non-virtual"><scope>text::Git</scope><name>stashLabel</name></member>
+      <member refid="structtext_1_1_git_1ad85b4e3410c8a8a65efd76b61cc1f2da" prot="public" virt="non-virtual"><scope>text::Git</scope><name>stashLog</name></member>
+      <member refid="structtext_1_1_git_1a922832225382431a6134e5d3b1789c70" prot="public" virt="non-virtual"><scope>text::Git</scope><name>stashPush</name></member>
+      <member refid="structtext_1_1_git_1a94a402a0459e9e407fcf8c67c6d79f18" prot="public" virt="non-virtual"><scope>text::Git</scope><name>status</name></member>
+      <member refid="structtext_1_1_git_1a44e665117ef72e75747edab6a66cd838" prot="public" virt="non-virtual"><scope>text::Git</scope><name>switchBranch</name></member>
+      <member refid="structtext_1_1_git_1a72fa872022ba67748e6b769b3d350293" prot="public" virt="non-virtual"><scope>text::Git</scope><name>terminalPromptValue</name></member>
+      <member refid="structtext_1_1_git_1a1a8f85930259a72cdb5c14a0a0599e7a" prot="public" virt="non-virtual"><scope>text::Git</scope><name>terminalPromptVariable</name></member>
+      <member refid="structtext_1_1_git_1a303614fecc9bd16b5de1a3ce61007b08" prot="public" virt="non-virtual"><scope>text::Git</scope><name>testSetupValue</name></member>
+      <member refid="structtext_1_1_git_1abbb17b6ff90376a5f010b9d421168a22" prot="public" virt="non-virtual"><scope>text::Git</scope><name>testSetupVariable</name></member>
+      <member refid="structtext_1_1_git_1a97b7db4fab2aff6b0bc336663ffa55de" prot="public" virt="non-virtual"><scope>text::Git</scope><name>unmergedRecordTypes</name></member>
+      <member refid="structtext_1_1_git_1a5cc33bfe5547ee35a174f47acdbefe3b" prot="public" virt="non-virtual"><scope>text::Git</scope><name>untrackedFiles</name></member>
+      <member refid="structtext_1_1_git_1a1c37585f6898b041ae4f38ea5abd32a8" prot="public" virt="non-virtual"><scope>text::Git</scope><name>untrackedPatch</name></member>
+      <member refid="structtext_1_1_git_1a43cf4b2ee64bd778e2d7fb08c20de034" prot="public" virt="non-virtual"><scope>text::Git</scope><name>upstream</name></member>
+      <member refid="structtext_1_1_git_1a8411633d5adba57445953bf80654dada" prot="public" virt="non-virtual"><scope>text::Git</scope><name>upstreamName</name></member>
+      <member refid="structtext_1_1_git_1aeeb2a9d8f11b6c27244065a1b83794a6" prot="public" virt="non-virtual"><scope>text::Git</scope><name>upstreamRange</name></member>
+      <member refid="structtext_1_1_git_1af9d8c57a8ed9c2736d441a028e1d474c" prot="public" virt="non-virtual"><scope>text::Git</scope><name>zeroHash</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

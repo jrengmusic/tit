@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structtext_1_1_rebase" kind="struct" language="C++" prot="public">
+    <compoundname>text::Rebase</compoundname>
+    <includes refid="_text_8h" local="no">Text.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structtext_1_1_rebase_1ab759879a388ccf84f63022a8f0454bb8" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Rebase::pick</definition>
+        <argsstring></argsstring>
+        <name>pick</name>
+        <qualifiedname>text::Rebase::pick</qualifiedname>
+        <initializer>{ &quot;pick&quot;   }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="282" column="39" bodyfile="generated/Text.h" bodystart="282" bodyend="282"/>
+        <referencedby refid="class_t_i_t_git_processor_1a105be427c9a7c56821909f00c9b60684" compoundref="_t_i_t_git_processor_8cpp" startline="196" endline="212">TITGitProcessor::readRebase</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1abc95a9635d301072e5eea63cfac3d4b7" compoundref="_t_i_t_git_processor_8cpp" startline="928" endline="935">TITGitProcessor::setRebaseAction</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a9633712d7bcc8011ed1d1cab2b81df0b" compoundref="_t_i_t_git_processor_8cpp" startline="959" endline="984">TITGitProcessor::setRebaseFiles</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_rebase_1a864b49c8d51e6da04c1474759e45eb53" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Rebase::squash</definition>
+        <argsstring></argsstring>
+        <name>squash</name>
+        <qualifiedname>text::Rebase::squash</qualifiedname>
+        <initializer>{ &quot;squash&quot; }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="283" column="39" bodyfile="generated/Text.h" bodystart="283" bodyend="283"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_rebase_1abd4de068c7f2de87decc92fbff680440" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Rebase::fixup</definition>
+        <argsstring></argsstring>
+        <name>fixup</name>
+        <qualifiedname>text::Rebase::fixup</qualifiedname>
+        <initializer>{ &quot;fixup&quot;  }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="284" column="39" bodyfile="generated/Text.h" bodystart="284" bodyend="284"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_rebase_1a9102aba828f218123703909d657e6c40" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Rebase::reword</definition>
+        <argsstring></argsstring>
+        <name>reword</name>
+        <qualifiedname>text::Rebase::reword</qualifiedname>
+        <initializer>{ &quot;reword&quot; }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="285" column="39" bodyfile="generated/Text.h" bodystart="285" bodyend="285"/>
+        <referencedby refid="class_t_i_t_git_processor_1a9633712d7bcc8011ed1d1cab2b81df0b" compoundref="_t_i_t_git_processor_8cpp" startline="959" endline="984">TITGitProcessor::setRebaseFiles</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a509dac559b9cff5d63d9d4a48ec15869" compoundref="_t_i_t_git_processor_8cpp" startline="937" endline="944">TITGitProcessor::setRebaseMessage</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_rebase_1aa0068bf4b52d55b9cd1b9825666d22cd" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Rebase::drop</definition>
+        <argsstring></argsstring>
+        <name>drop</name>
+        <qualifiedname>text::Rebase::drop</qualifiedname>
+        <initializer>{ &quot;drop&quot;   }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="286" column="39" bodyfile="generated/Text.h" bodystart="286" bodyend="286"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The words of the list of an interactive rebase. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="generated/Text.h" line="280" column="1" bodyfile="generated/Text.h" bodystart="281" bodyend="287"/>
+    <listofallmembers>
+      <member refid="structtext_1_1_rebase_1aa0068bf4b52d55b9cd1b9825666d22cd" prot="public" virt="non-virtual"><scope>text::Rebase</scope><name>drop</name></member>
+      <member refid="structtext_1_1_rebase_1abd4de068c7f2de87decc92fbff680440" prot="public" virt="non-virtual"><scope>text::Rebase</scope><name>fixup</name></member>
+      <member refid="structtext_1_1_rebase_1ab759879a388ccf84f63022a8f0454bb8" prot="public" virt="non-virtual"><scope>text::Rebase</scope><name>pick</name></member>
+      <member refid="structtext_1_1_rebase_1a9102aba828f218123703909d657e6c40" prot="public" virt="non-virtual"><scope>text::Rebase</scope><name>reword</name></member>
+      <member refid="structtext_1_1_rebase_1a864b49c8d51e6da04c1474759e45eb53" prot="public" virt="non-virtual"><scope>text::Rebase</scope><name>squash</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,867 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structmap_1_1_command_id" kind="struct" language="C++" prot="public">
+    <compoundname>map::CommandId</compoundname>
+    <basecompoundref refid="classjam_1_1Bimap" prot="public" virt="non-virtual">jam::Bimap&lt; int, juce::Identifier &gt;</basecompoundref>
+    <includes refid="_identifiers_8h" local="no">Identifiers.h</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876e" prot="public" static="no" strong="no">
+        <type>int</type>
+        <name>value</name>
+        <qualifiedname>map::CommandId::value</qualifiedname>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1cd396d3207d752d514f834fdbc9fd22" prot="public">
+          <name>push</name>
+          <initializer>= 0x4a00001</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa0944df9bfaf957bdbdd57af098c6ab9" prot="public">
+          <name>pushAutoSync</name>
+          <initializer>= 0x4a00002</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafcd84b57482783a39b9eacb8baa53185" prot="public">
+          <name>finalizeMerge</name>
+          <initializer>= 0x4a00003</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea2d81ee31c35316441dce49aa374e6272" prot="public">
+          <name>abortMerge</name>
+          <initializer>= 0x4a00004</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea82ddeee3d59120258f517e4c263db270" prot="public">
+          <name>rebaseContinue</name>
+          <initializer>= 0x4a00005</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6513168ae4dbaf0105d7aee4b855131f" prot="public">
+          <name>rebaseAbort</name>
+          <initializer>= 0x4a00006</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea52618c13c95d2bac289f593b58b8e1e6" prot="public">
+          <name>commit</name>
+          <initializer>= 0x4a00007</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea8bf30f7a9cff8a2414879dccc98cb969" prot="public">
+          <name>commitPush</name>
+          <initializer>= 0x4a00008</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea886252260c72594c3ef779a28be1fbda" prot="public">
+          <name>resetDiscardChanges</name>
+          <initializer>= 0x4a00009</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eae0bec02af82c0a3c1122ab5047aaa35c" prot="public">
+          <name>forcePush</name>
+          <initializer>= 0x4a0000a</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea932eeff0fee527fd57283fda8162d8a4" prot="public">
+          <name>replaceLocal</name>
+          <initializer>= 0x4a0000b</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab2e12e406bd4c53c3f0607a1a544a841" prot="public">
+          <name>pullMerge</name>
+          <initializer>= 0x4a0000c</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9a5a47bce591f69153ab8468d91e28ee" prot="public">
+          <name>cancel</name>
+          <initializer>= 0x4a00013</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea586702134a2f69d4af02fdfcc5f79fea" prot="public">
+          <name>inputSubmit</name>
+          <initializer>= 0x4a00014</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaaf5f7c86cc70f65c76121ada4fe953e8" prot="public">
+          <name>history</name>
+          <initializer>= 0x4a00015</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea218bc370d5451d462f41a426f1ae91ed" prot="public">
+          <name>fileHistory</name>
+          <initializer>= 0x4a00016</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3a301a8094abc6860d54017165261864" prot="public">
+          <name>viewChanges</name>
+          <initializer>= 0x4a00017</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafdc37bc870830254d4d56493084bacc1" prot="public">
+          <name>incomingOutgoing</name>
+          <initializer>= 0x4a00018</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7935d52186957dfb0f17ceac9bf65fbd" prot="public">
+          <name>historyTab</name>
+          <initializer>= 0x4a0001b</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1172d7f0aef3bfd02b4a78638dd12de6" prot="public">
+          <name>functionHistory</name>
+          <initializer>= 0x4a0001c</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea8b2d6b8bef4b8513cb36799ad63d75eb" prot="public">
+          <name>searchHistory</name>
+          <initializer>= 0x4a0001d</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1df94c4ae03d549d62367b044801af1f" prot="public">
+          <name>searchSubmit</name>
+          <initializer>= 0x4a0001e</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea23a6c6bc2bddcddb200f467b54d05a20" prot="public">
+          <name>copyHash</name>
+          <initializer>= 0x4a0001f</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9d0edda106653e3d92a74d74fbf81102" prot="public">
+          <name>copyFullHash</name>
+          <initializer>= 0x4a00020</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf7162fed8fd08cccd634c7f8fcd665fc" prot="public">
+          <name>rewind</name>
+          <initializer>= 0x4a00021</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafb9733fdaffbfaddebfd58c4766ebd2e" prot="public">
+          <name>dirtyPullMerge</name>
+          <initializer>= 0x4a00022</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea34c5231af12904ca390a523dfb485806" prot="public">
+          <name>dirtyContinue</name>
+          <initializer>= 0x4a00023</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7e3587f6798bd9fb0e384e93146087bf" prot="public">
+          <name>dirtyAbort</name>
+          <initializer>= 0x4a00024</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea53982798f28d304cc7583cabdc8fe402" prot="public">
+          <name>timeTravel</name>
+          <initializer>= 0x4a00025</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead53c2d880aae2f0638f7e756dcbcb686" prot="public">
+          <name>timeTravelReturn</name>
+          <initializer>= 0x4a00026</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea5a5a8991af015130fff488ef2f07e931" prot="public">
+          <name>pin</name>
+          <initializer>= 0x4a00027</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea772eaa71947f0bff063b481173ce62bc" prot="public">
+          <name>unpin</name>
+          <initializer>= 0x4a00028</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea743f0f129bc10ac8ff85824837459be6" prot="public">
+          <name>addRemote</name>
+          <initializer>= 0x4a00029</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7d988df4c44b0fec68a9230ff9c0012d" prot="public">
+          <name>pullRebase</name>
+          <initializer>= 0x4a0002a</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaaf3b093aca41aeb98189175d8a2e7677" prot="public">
+          <name>conflictSpace</name>
+          <initializer>= 0x4a0002b</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea79dbba25ca3cb61679d45449584f9d7a" prot="public">
+          <name>conflictEnter</name>
+          <initializer>= 0x4a0002c</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa68f8a8fe1763a85bd232181b9e1af8e" prot="public">
+          <name>branchPicker</name>
+          <initializer>= 0x4a0002d</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3149746fe069a58c7f668f1251aabc58" prot="public">
+          <name>branchPickerEnter</name>
+          <initializer>= 0x4a0002e</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea282de302b5fabbb4a55a09edf94df9b9" prot="public">
+          <name>branchPickerAdd</name>
+          <initializer>= 0x4a0002f</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea35892cf51fbf89e8a48750e9a33dd9f6" prot="public">
+          <name>branchPickerMerge</name>
+          <initializer>= 0x4a00030</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa1bb1a3ebd47e40a69b3ca3fc4f06eb7" prot="public">
+          <name>branchPickerDelete</name>
+          <initializer>= 0x4a00031</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea932637f706ad4138819a6f6a875f0246" prot="public">
+          <name>branchPickerRebase</name>
+          <initializer>= 0x4a00032</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea00399c8e3fc6078e1516da4611595cc0" prot="public">
+          <name>newBranchNameSubmit</name>
+          <initializer>= 0x4a00033</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab7ab62a1bd78ac7c7b82c18278592e26" prot="public">
+          <name>rebaseInteractive</name>
+          <initializer>= 0x4a00034</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea597d2aec13cf4575d9952d39ee5b28ee" prot="public">
+          <name>rebaseSquash</name>
+          <initializer>= 0x4a00035</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafb8536b9af8ed8c405b0edec7c6dbec1" prot="public">
+          <name>rebaseFixup</name>
+          <initializer>= 0x4a00036</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea4501a796e29a93124522c5c21cc31306" prot="public">
+          <name>rebaseReword</name>
+          <initializer>= 0x4a00037</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaad98e49969341d42a951794eaee5d802" prot="public">
+          <name>rebaseDrop</name>
+          <initializer>= 0x4a00038</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea091bd88f6c80edfbacf2f796e6fb64c0" prot="public">
+          <name>rebaseMoveDown</name>
+          <initializer>= 0x4a00039</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab64aafff7a4351bc93c247d7b82f43b1" prot="public">
+          <name>rebaseMoveUp</name>
+          <initializer>= 0x4a0003a</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab39e3c741ccddd210ea8856e9c65d339" prot="public">
+          <name>rebaseApply</name>
+          <initializer>= 0x4a0003b</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eac26dfaa7de8e9fe54f063d596276f77a" prot="public">
+          <name>rewordSubmit</name>
+          <initializer>= 0x4a0003c</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf4bcc5560eaec52bf124383487dbdeb8" prot="public">
+          <name>config</name>
+          <initializer>= 0x4a0003d</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab83196f8677775af812d71380ecfa693" prot="public">
+          <name>preferences</name>
+          <initializer>= 0x4a0003e</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9b54294f0a907e3c7e638707ab71ee0f" prot="public">
+          <name>switchRemote</name>
+          <initializer>= 0x4a0003f</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3930d07dbd79ab16207af834936254eb" prot="public">
+          <name>removeRemote</name>
+          <initializer>= 0x4a00040</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea5e63cbefbcb14432c35cb82482eac4f7" prot="public">
+          <name>init</name>
+          <initializer>= 0x4a00041</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea49dadd45c42b5d70e4f5fcd8b930c108" prot="public">
+          <name>clone</name>
+          <initializer>= 0x4a00042</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9e8d65ca8ff8dd984108d9fb7aeeeaec" prot="public">
+          <name>initHere</name>
+          <initializer>= 0x4a00043</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eabffa2ed21eceece9b7651ef92f2f6b2b" prot="public">
+          <name>initSubdir</name>
+          <initializer>= 0x4a00044</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea316b1276959b56fd95d4951bdb76432e" prot="public">
+          <name>cloneHere</name>
+          <initializer>= 0x4a00045</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf1258b1f66fb732ec18b164b4f9b3bd0" prot="public">
+          <name>cloneSubdir</name>
+          <initializer>= 0x4a00046</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea26c38009b9b34289c73a45149475ded7" prot="public">
+          <name>initialBranchNameSubmit</name>
+          <initializer>= 0x4a00047</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea13b6739270c004ee7f48101c61d1e8a0" prot="public">
+          <name>repositoryNameSubmit</name>
+          <initializer>= 0x4a00048</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead124c055904ee8b5a13e8880dcf6c843" prot="public">
+          <name>repositoryUrlSubmit</name>
+          <initializer>= 0x4a00049</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea559e8e2479c8e8223e21202340d3d08b" prot="public">
+          <name>remoteUrlSubmit</name>
+          <initializer>= 0x4a0004a</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6e3d04878ed82cbc9186e71a039d8765" prot="public">
+          <name>emailSubmit</name>
+          <initializer>= 0x4a0004b</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7c9d42c3d68624b732d57b016941455a" prot="public">
+          <name>setupWizardEnter</name>
+          <initializer>= 0x4a0004c</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea028afbbe7540d69b672731a3d0895d93" prot="public">
+          <name>preferencesAutoUpdate</name>
+          <initializer>= 0x4a0004d</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea0a31e707aabcbc3e88b3947c7b90fbb7" prot="public">
+          <name>preferencesInterval</name>
+          <initializer>= 0x4a0004e</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1762edfe3ce6113d240e98f7dcbb45be" prot="public">
+          <name>preferencesTheme</name>
+          <initializer>= 0x4a0004f</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea4cc64460a64c41f4562287c8ceaa7d0b" prot="public">
+          <name>preferencesIncrement</name>
+          <initializer>= 0x4a00050</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea0461e8f12cdc48f624233cd8e85826f6" prot="public">
+          <name>preferencesDecrement</name>
+          <initializer>= 0x4a00051</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eabedcde61607319200bbecf8121a84aed" prot="public">
+          <name>preferencesIncrementTen</name>
+          <initializer>= 0x4a00052</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea995b5f7a3758ba5a29929069a6eecabe" prot="public">
+          <name>preferencesDecrementTen</name>
+          <initializer>= 0x4a00053</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Identifiers.h" line="400" column="5" bodyfile="generated/Identifiers.h" bodystart="401" bodyend="477"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structmap_1_1_command_id_1a5304f5894826d93970c073defd458f3e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>map::CommandId::CommandId</definition>
+        <argsstring>()</argsstring>
+        <name>CommandId</name>
+        <qualifiedname>map::CommandId::CommandId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Identifiers.h" line="322" column="5" bodyfile="generated/Identifiers.h" bodystart="322" bodyend="398"/>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea2d81ee31c35316441dce49aa374e6272" compoundref="_identifiers_8h" startline="405">abortMerge</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea743f0f129bc10ac8ff85824837459be6" compoundref="_identifiers_8h" startline="434">addRemote</references>
+        <references refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d">jam::Bimap&lt; int, juce::Identifier &gt;::Bimap</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa68f8a8fe1763a85bd232181b9e1af8e" compoundref="_identifiers_8h" startline="438">branchPicker</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea282de302b5fabbb4a55a09edf94df9b9" compoundref="_identifiers_8h" startline="440">branchPickerAdd</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa1bb1a3ebd47e40a69b3ca3fc4f06eb7" compoundref="_identifiers_8h" startline="442">branchPickerDelete</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3149746fe069a58c7f668f1251aabc58" compoundref="_identifiers_8h" startline="439">branchPickerEnter</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea35892cf51fbf89e8a48750e9a33dd9f6" compoundref="_identifiers_8h" startline="441">branchPickerMerge</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea932637f706ad4138819a6f6a875f0246" compoundref="_identifiers_8h" startline="443">branchPickerRebase</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9a5a47bce591f69153ab8468d91e28ee" compoundref="_identifiers_8h" startline="414">cancel</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea49dadd45c42b5d70e4f5fcd8b930c108" compoundref="_identifiers_8h" startline="459">clone</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea316b1276959b56fd95d4951bdb76432e" compoundref="_identifiers_8h" startline="462">cloneHere</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf1258b1f66fb732ec18b164b4f9b3bd0" compoundref="_identifiers_8h" startline="463">cloneSubdir</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea52618c13c95d2bac289f593b58b8e1e6" compoundref="_identifiers_8h" startline="408">commit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea8bf30f7a9cff8a2414879dccc98cb969" compoundref="_identifiers_8h" startline="409">commitPush</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf4bcc5560eaec52bf124383487dbdeb8" compoundref="_identifiers_8h" startline="454">config</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea79dbba25ca3cb61679d45449584f9d7a" compoundref="_identifiers_8h" startline="437">conflictEnter</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaaf3b093aca41aeb98189175d8a2e7677" compoundref="_identifiers_8h" startline="436">conflictSpace</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9d0edda106653e3d92a74d74fbf81102" compoundref="_identifiers_8h" startline="425">copyFullHash</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea23a6c6bc2bddcddb200f467b54d05a20" compoundref="_identifiers_8h" startline="424">copyHash</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7e3587f6798bd9fb0e384e93146087bf" compoundref="_identifiers_8h" startline="429">dirtyAbort</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea34c5231af12904ca390a523dfb485806" compoundref="_identifiers_8h" startline="428">dirtyContinue</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafb9733fdaffbfaddebfd58c4766ebd2e" compoundref="_identifiers_8h" startline="427">dirtyPullMerge</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6e3d04878ed82cbc9186e71a039d8765" compoundref="_identifiers_8h" startline="468">emailSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea218bc370d5451d462f41a426f1ae91ed" compoundref="_identifiers_8h" startline="417">fileHistory</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafcd84b57482783a39b9eacb8baa53185" compoundref="_identifiers_8h" startline="404">finalizeMerge</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eae0bec02af82c0a3c1122ab5047aaa35c" compoundref="_identifiers_8h" startline="411">forcePush</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1172d7f0aef3bfd02b4a78638dd12de6" compoundref="_identifiers_8h" startline="421">functionHistory</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaaf5f7c86cc70f65c76121ada4fe953e8" compoundref="_identifiers_8h" startline="416">history</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7935d52186957dfb0f17ceac9bf65fbd" compoundref="_identifiers_8h" startline="420">historyTab</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafdc37bc870830254d4d56493084bacc1" compoundref="_identifiers_8h" startline="419">incomingOutgoing</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea5e63cbefbcb14432c35cb82482eac4f7" compoundref="_identifiers_8h" startline="458">init</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9e8d65ca8ff8dd984108d9fb7aeeeaec" compoundref="_identifiers_8h" startline="460">initHere</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea26c38009b9b34289c73a45149475ded7" compoundref="_identifiers_8h" startline="464">initialBranchNameSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eabffa2ed21eceece9b7651ef92f2f6b2b" compoundref="_identifiers_8h" startline="461">initSubdir</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea586702134a2f69d4af02fdfcc5f79fea" compoundref="_identifiers_8h" startline="415">inputSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea00399c8e3fc6078e1516da4611595cc0" compoundref="_identifiers_8h" startline="444">newBranchNameSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea5a5a8991af015130fff488ef2f07e931" compoundref="_identifiers_8h" startline="432">pin</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab83196f8677775af812d71380ecfa693" compoundref="_identifiers_8h" startline="455">preferences</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea028afbbe7540d69b672731a3d0895d93" compoundref="_identifiers_8h" startline="470">preferencesAutoUpdate</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea0461e8f12cdc48f624233cd8e85826f6" compoundref="_identifiers_8h" startline="474">preferencesDecrement</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea995b5f7a3758ba5a29929069a6eecabe" compoundref="_identifiers_8h" startline="476">preferencesDecrementTen</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea4cc64460a64c41f4562287c8ceaa7d0b" compoundref="_identifiers_8h" startline="473">preferencesIncrement</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eabedcde61607319200bbecf8121a84aed" compoundref="_identifiers_8h" startline="475">preferencesIncrementTen</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea0a31e707aabcbc3e88b3947c7b90fbb7" compoundref="_identifiers_8h" startline="471">preferencesInterval</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1762edfe3ce6113d240e98f7dcbb45be" compoundref="_identifiers_8h" startline="472">preferencesTheme</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab2e12e406bd4c53c3f0607a1a544a841" compoundref="_identifiers_8h" startline="413">pullMerge</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7d988df4c44b0fec68a9230ff9c0012d" compoundref="_identifiers_8h" startline="435">pullRebase</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1cd396d3207d752d514f834fdbc9fd22" compoundref="_identifiers_8h" startline="402">push</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa0944df9bfaf957bdbdd57af098c6ab9" compoundref="_identifiers_8h" startline="403">pushAutoSync</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6513168ae4dbaf0105d7aee4b855131f" compoundref="_identifiers_8h" startline="407">rebaseAbort</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab39e3c741ccddd210ea8856e9c65d339" compoundref="_identifiers_8h" startline="452">rebaseApply</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea82ddeee3d59120258f517e4c263db270" compoundref="_identifiers_8h" startline="406">rebaseContinue</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaad98e49969341d42a951794eaee5d802" compoundref="_identifiers_8h" startline="449">rebaseDrop</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafb8536b9af8ed8c405b0edec7c6dbec1" compoundref="_identifiers_8h" startline="447">rebaseFixup</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab7ab62a1bd78ac7c7b82c18278592e26" compoundref="_identifiers_8h" startline="445">rebaseInteractive</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea091bd88f6c80edfbacf2f796e6fb64c0" compoundref="_identifiers_8h" startline="450">rebaseMoveDown</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab64aafff7a4351bc93c247d7b82f43b1" compoundref="_identifiers_8h" startline="451">rebaseMoveUp</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea4501a796e29a93124522c5c21cc31306" compoundref="_identifiers_8h" startline="448">rebaseReword</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea597d2aec13cf4575d9952d39ee5b28ee" compoundref="_identifiers_8h" startline="446">rebaseSquash</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea559e8e2479c8e8223e21202340d3d08b" compoundref="_identifiers_8h" startline="467">remoteUrlSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3930d07dbd79ab16207af834936254eb" compoundref="_identifiers_8h" startline="457">removeRemote</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea932eeff0fee527fd57283fda8162d8a4" compoundref="_identifiers_8h" startline="412">replaceLocal</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea13b6739270c004ee7f48101c61d1e8a0" compoundref="_identifiers_8h" startline="465">repositoryNameSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead124c055904ee8b5a13e8880dcf6c843" compoundref="_identifiers_8h" startline="466">repositoryUrlSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea886252260c72594c3ef779a28be1fbda" compoundref="_identifiers_8h" startline="410">resetDiscardChanges</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf7162fed8fd08cccd634c7f8fcd665fc" compoundref="_identifiers_8h" startline="426">rewind</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eac26dfaa7de8e9fe54f063d596276f77a" compoundref="_identifiers_8h" startline="453">rewordSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea8b2d6b8bef4b8513cb36799ad63d75eb" compoundref="_identifiers_8h" startline="422">searchHistory</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1df94c4ae03d549d62367b044801af1f" compoundref="_identifiers_8h" startline="423">searchSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7c9d42c3d68624b732d57b016941455a" compoundref="_identifiers_8h" startline="469">setupWizardEnter</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9b54294f0a907e3c7e638707ab71ee0f" compoundref="_identifiers_8h" startline="456">switchRemote</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea53982798f28d304cc7583cabdc8fe402" compoundref="_identifiers_8h" startline="430">timeTravel</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead53c2d880aae2f0638f7e756dcbcb686" compoundref="_identifiers_8h" startline="431">timeTravelReturn</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea772eaa71947f0bff063b481173ce62bc" compoundref="_identifiers_8h" startline="433">unpin</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3a301a8094abc6860d54017165261864" compoundref="_identifiers_8h" startline="418">viewChanges</references>
+        <referencedby refid="structmap_1_1_command_id_1ad7a5fcdce79507fa535135054eda81d3" compoundref="_identifiers_8h" startline="479" endline="482">getInstance</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structmap_1_1_command_id_1ad7a5fcdce79507fa535135054eda81d3" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structmap_1_1_command_id_1a5304f5894826d93970c073defd458f3e" kindref="member">CommandId</ref> *</type>
+        <definition>static CommandId * map::CommandId::getInstance</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>getInstance</name>
+        <qualifiedname>map::CommandId::getInstance</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Identifiers.h" line="479" column="22" bodyfile="generated/Identifiers.h" bodystart="479" bodyend="482"/>
+        <references refid="structmap_1_1_command_id_1a5304f5894826d93970c073defd458f3e" compoundref="_identifiers_8h" startline="322" endline="398">CommandId</references>
+        <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Command-id to command-name map for TIT. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>jam::Bimap&lt; int, juce::Identifier &gt;</label>
+        <link refid="classjam_1_1Bimap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="1">
+        <label>map::CommandId</label>
+        <link refid="structmap_1_1_command_id"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>jam::Bimap&lt; int, juce::Identifier &gt;</label>
+        <link refid="classjam_1_1Bimap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>map</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>inverse</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>jam::HashMap&lt; KeyType, ValueType &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="4">
+        <label>jam::HashMap&lt; ValueType, KeyType &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="1">
+        <label>map::CommandId</label>
+        <link refid="structmap_1_1_command_id"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="generated/Identifiers.h" line="320" column="1" bodyfile="generated/Identifiers.h" bodystart="321" bodyend="483"/>
+    <listofallmembers>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea2d81ee31c35316441dce49aa374e6272" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>abortMerge</name></member>
+      <member refid="classjam_1_1Bimap_1a7501b0f4d75ed7f108044179e60597fb" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>add</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea743f0f129bc10ac8ff85824837459be6" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>addRemote</name></member>
+      <member refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>Bimap</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa68f8a8fe1763a85bd232181b9e1af8e" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>branchPicker</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea282de302b5fabbb4a55a09edf94df9b9" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>branchPickerAdd</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa1bb1a3ebd47e40a69b3ca3fc4f06eb7" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>branchPickerDelete</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3149746fe069a58c7f668f1251aabc58" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>branchPickerEnter</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea35892cf51fbf89e8a48750e9a33dd9f6" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>branchPickerMerge</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea932637f706ad4138819a6f6a875f0246" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>branchPickerRebase</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9a5a47bce591f69153ab8468d91e28ee" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>cancel</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea49dadd45c42b5d70e4f5fcd8b930c108" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>clone</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea316b1276959b56fd95d4951bdb76432e" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>cloneHere</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf1258b1f66fb732ec18b164b4f9b3bd0" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>cloneSubdir</name></member>
+      <member refid="structmap_1_1_command_id_1a5304f5894826d93970c073defd458f3e" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>CommandId</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea52618c13c95d2bac289f593b58b8e1e6" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>commit</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea8bf30f7a9cff8a2414879dccc98cb969" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>commitPush</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf4bcc5560eaec52bf124383487dbdeb8" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>config</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea79dbba25ca3cb61679d45449584f9d7a" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>conflictEnter</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaaf3b093aca41aeb98189175d8a2e7677" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>conflictSpace</name></member>
+      <member refid="classjam_1_1Bimap_1a76e07973f0e99e66a92b5bc856d73ad1" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>contains</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9d0edda106653e3d92a74d74fbf81102" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>copyFullHash</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea23a6c6bc2bddcddb200f467b54d05a20" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>copyHash</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7e3587f6798bd9fb0e384e93146087bf" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>dirtyAbort</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea34c5231af12904ca390a523dfb485806" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>dirtyContinue</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafb9733fdaffbfaddebfd58c4766ebd2e" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>dirtyPullMerge</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6e3d04878ed82cbc9186e71a039d8765" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>emailSubmit</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea218bc370d5451d462f41a426f1ae91ed" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>fileHistory</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafcd84b57482783a39b9eacb8baa53185" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>finalizeMerge</name></member>
+      <member refid="classjam_1_1Bimap_1a56764cea841e79acb325f42e4625d94b" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>find</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eae0bec02af82c0a3c1122ab5047aaa35c" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>forcePush</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1172d7f0aef3bfd02b4a78638dd12de6" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>functionHistory</name></member>
+      <member refid="classjam_1_1Bimap_1ac808bd5e726f74f35198b371c929558c" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>get</name></member>
+      <member refid="classjam_1_1Bimap_1a8a78d01d2df575b61598ed4d53a5e6fc" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>getDefault</name></member>
+      <member refid="structmap_1_1_command_id_1ad7a5fcdce79507fa535135054eda81d3" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>getInstance</name></member>
+      <member refid="classjam_1_1Bimap_1af0819562408ce706adae6bc69043639f" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>getKeyAt</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaaf5f7c86cc70f65c76121ada4fe953e8" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>history</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7935d52186957dfb0f17ceac9bf65fbd" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyTab</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafdc37bc870830254d4d56493084bacc1" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>incomingOutgoing</name></member>
+      <member refid="classjam_1_1Bimap_1af1f7979d3325b425a37886a83a7522fb" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>indexOf</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea5e63cbefbcb14432c35cb82482eac4f7" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>init</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9e8d65ca8ff8dd984108d9fb7aeeeaec" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>initHere</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea26c38009b9b34289c73a45149475ded7" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>initialBranchNameSubmit</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eabffa2ed21eceece9b7651ef92f2f6b2b" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>initSubdir</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea586702134a2f69d4af02fdfcc5f79fea" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>inputSubmit</name></member>
+      <member refid="classjam_1_1Bimap_1ae76147a674b1c052a28fcc8a39097580" prot="protected" virt="non-virtual"><scope>map::CommandId</scope><name>inverse</name></member>
+      <member refid="classjam_1_1Bimap_1a264d50fe5f19d070fba4bd5c5b728465" prot="protected" virt="non-virtual"><scope>map::CommandId</scope><name>map</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea00399c8e3fc6078e1516da4611595cc0" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>newBranchNameSubmit</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea5a5a8991af015130fff488ef2f07e931" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>pin</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab83196f8677775af812d71380ecfa693" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>preferences</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea028afbbe7540d69b672731a3d0895d93" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>preferencesAutoUpdate</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea0461e8f12cdc48f624233cd8e85826f6" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>preferencesDecrement</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea995b5f7a3758ba5a29929069a6eecabe" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>preferencesDecrementTen</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea4cc64460a64c41f4562287c8ceaa7d0b" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>preferencesIncrement</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eabedcde61607319200bbecf8121a84aed" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>preferencesIncrementTen</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea0a31e707aabcbc3e88b3947c7b90fbb7" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>preferencesInterval</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1762edfe3ce6113d240e98f7dcbb45be" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>preferencesTheme</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab2e12e406bd4c53c3f0607a1a544a841" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>pullMerge</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7d988df4c44b0fec68a9230ff9c0012d" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>pullRebase</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1cd396d3207d752d514f834fdbc9fd22" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>push</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa0944df9bfaf957bdbdd57af098c6ab9" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>pushAutoSync</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6513168ae4dbaf0105d7aee4b855131f" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>rebaseAbort</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab39e3c741ccddd210ea8856e9c65d339" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>rebaseApply</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea82ddeee3d59120258f517e4c263db270" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>rebaseContinue</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaad98e49969341d42a951794eaee5d802" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>rebaseDrop</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafb8536b9af8ed8c405b0edec7c6dbec1" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>rebaseFixup</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab7ab62a1bd78ac7c7b82c18278592e26" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>rebaseInteractive</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea091bd88f6c80edfbacf2f796e6fb64c0" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>rebaseMoveDown</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab64aafff7a4351bc93c247d7b82f43b1" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>rebaseMoveUp</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea4501a796e29a93124522c5c21cc31306" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>rebaseReword</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea597d2aec13cf4575d9952d39ee5b28ee" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>rebaseSquash</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea559e8e2479c8e8223e21202340d3d08b" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>remoteUrlSubmit</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3930d07dbd79ab16207af834936254eb" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>removeRemote</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea932eeff0fee527fd57283fda8162d8a4" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>replaceLocal</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea13b6739270c004ee7f48101c61d1e8a0" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>repositoryNameSubmit</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead124c055904ee8b5a13e8880dcf6c843" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>repositoryUrlSubmit</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea886252260c72594c3ef779a28be1fbda" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>resetDiscardChanges</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf7162fed8fd08cccd634c7f8fcd665fc" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>rewind</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eac26dfaa7de8e9fe54f063d596276f77a" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>rewordSubmit</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea8b2d6b8bef4b8513cb36799ad63d75eb" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>searchHistory</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1df94c4ae03d549d62367b044801af1f" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>searchSubmit</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7c9d42c3d68624b732d57b016941455a" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>setupWizardEnter</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9b54294f0a907e3c7e638707ab71ee0f" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>switchRemote</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea53982798f28d304cc7583cabdc8fe402" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>timeTravel</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead53c2d880aae2f0638f7e756dcbcb686" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>timeTravelReturn</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea772eaa71947f0bff063b481173ce62bc" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>unpin</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876e" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>value</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3a301a8094abc6860d54017165261864" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>viewChanges</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

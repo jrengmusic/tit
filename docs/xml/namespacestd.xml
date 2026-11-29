@@ -76,10 +76,8 @@
     <innerclass refid="classstd_1_1system__error" prot="public">std::system_error</innerclass>
     <innerclass refid="classstd_1_1thread" prot="public">std::thread</innerclass>
     <innerclass refid="classstd_1_1timed__mutex" prot="public">std::timed_mutex</innerclass>
-    <innerclass refid="structstd_1_1tuple__element_3_01I_00_01jam_1_1Bounds_01_4" prot="public">std::tuple_element&lt; I, jam::Bounds &gt;</innerclass>
     <innerclass refid="structstd_1_1tuple__element_3_01I_00_01jam_1_1Size_3_01T_01_4_01_4" prot="public">std::tuple_element&lt; I, jam::Size&lt; T &gt; &gt;</innerclass>
     <innerclass refid="structstd_1_1tuple__element_3_01I_00_01jam_1_1Union_3_01Ts_8_8_8_01_4_01_4" prot="public">std::tuple_element&lt; I, jam::Union&lt; Ts... &gt; &gt;</innerclass>
-    <innerclass refid="structstd_1_1tuple__size_3_01jam_1_1Bounds_01_4" prot="public">std::tuple_size&lt; jam::Bounds &gt;</innerclass>
     <innerclass refid="structstd_1_1tuple__size_3_01jam_1_1Size_3_01T_01_4_01_4" prot="public">std::tuple_size&lt; jam::Size&lt; T &gt; &gt;</innerclass>
     <innerclass refid="structstd_1_1tuple__size_3_01jam_1_1Union_3_01Ts_8_8_8_01_4_01_4" prot="public">std::tuple_size&lt; jam::Union&lt; Ts... &gt; &gt;</innerclass>
     <innerclass refid="classstd_1_1u16string" prot="public">std::u16string</innerclass>
@@ -114,6 +112,6 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml" line="171319" column="1"/>
+    <location file="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml" line="187283" column="1"/>
   </compounddef>
 </doxygen>

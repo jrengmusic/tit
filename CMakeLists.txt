@@ -45,8 +45,8 @@ elseif(WIN32)
     set(CMAKE_NINJA_CMCLDEPS_RC OFF)
 endif()
 
-project(titc
-    VERSION "0.0.0"
+project(tit
+    VERSION "0.0.1"
     LANGUAGES C CXX
     DESCRIPTION "Terminal Interface for git"
 )
@@ -58,7 +58,7 @@ foreach(CAST_LANGUAGE ${CAST_LANGUAGES})
     set(CMAKE_${CAST_LANGUAGE}_COMPILER_LAUNCHER "${CAST_CCACHE}")
 endforeach()
 
-message(STATUS "\ntitc")
+message(STATUS "\ntit")
 
 execute_process(
     COMMAND git rev-parse --short HEAD
@@ -79,7 +79,7 @@ if(APPLE)
 -Wno-shadow;-Wno-unused-parameter;-Wno-float-equal;-Wno-sign-conversion;-Wno-switch-enum;-Wno-implicit-float-conversion;-O3;-flto=thin
     )
     set(CAST_RELEASE_LINK_FLAGS
--dead_strip
+-dead_strip;-Wl,-dead_strip_dylibs;-Wl,-exported_symbol,_main
     )
     set(CAST_DEBUG_COMPILE_FLAGS
 -Wno-shadow;-Wno-unused-parameter;-Wno-float-equal;-Wno-sign-conversion;-Wno-switch-enum;-Wno-implicit-float-conversion;-O0;-g
@@ -122,8 +122,8 @@ find_package(Git REQUIRED)
 set(CAST_JUCE_PATCHES
 "${CAST_USER_MODULE_PATH}/patch/juce-cached-image-factory-hook.patch"       # External CachedComponentImage factory
 "${CAST_USER_MODULE_PATH}/patch/juce-direct2d-helpers-visibility-hook.patch"# Direct2D helpers visibility gate
-"${CAST_USER_MODULE_PATH}/patch/juce-image-subsection-hook.patch"           # Root image and subsection bounds hooks
-"${CAST_USER_MODULE_PATH}/patch/juce-vulkan-engine-hook.patch"              # External graphics context factory for Vulkan
+"${CAST_USER_MODULE_PATH}/patch/juce-image-subsection-hook.patch"           # Root image, subsection bounds, and virtual ImagePixelData listener hooks
+"${CAST_USER_MODULE_PATH}/patch/juce-vulkan-engine-hook.patch"              # External graphics context factory for Vulkan; HWNDComponentPeer skips Win32 WS_EX_LAYERED while externalContextFactory is active and restores layered state on fallback to the default renderer; invalidates and validates with RDW_NOCHILDREN so child windows keep their pending paint
 "${CAST_USER_MODULE_PATH}/patch/juce-paint-update-rect-hook.patch"          # OS dirty rectangle before native paint; applies after juce-vulkan-engine-hook.patch
 "${CAST_USER_MODULE_PATH}/patch/juce-attributed-text-hook.patch"            # Attributed text virtual on LowLevelGraphicsContext; applies after juce-vulkan-engine-hook.patch
 "${CAST_USER_MODULE_PATH}/patch/juce-adhoc-sign-hook.patch"                 # No ad-hoc signature on the VST3 bundle
@@ -131,10 +131,15 @@ set(CAST_JUCE_PATCHES
 "${CAST_USER_MODULE_PATH}/patch/juce-plugin-transparency-hook.patch"        # Plugin editor wrappers (VST2, VST3) transparent when the host is END; host plugin windows transparent; applies after juce-vulkan-engine-hook.patch
 "${CAST_USER_MODULE_PATH}/patch/juce-key-pressed-hook.patch"                # Host key press callback before a peer's components; applies after juce-plugin-transparency-hook.patch
 "${CAST_USER_MODULE_PATH}/patch/juce-plugin-host-type-hook.patch"           # END registered as a known PluginHostType host: HostType END, isEND(), description, host file name detection
-"${CAST_USER_MODULE_PATH}/patch/juce-plugin-window-focus-hook.patch"        # VST2 and AU host plugin windows take keyboard focus and make the plugin view first responder; applies after juce-plugin-transparency-hook.patch
-"${CAST_USER_MODULE_PATH}/patch/juce-mouse-event-hook.patch"                # Host mouse event callback before a peer's components; applies after juce-key-pressed-hook.patch
+"${CAST_USER_MODULE_PATH}/patch/juce-plugin-window-focus-hook.patch"        # VST2 host plugin windows take keyboard focus and hand focus to the native plugin view (macOS first responder, Windows SetFocus, Linux XEmbedComponent), and AU host plugin windows make the plugin view first responder; HWNDComponentPeer treats a focused child HWND as focused and skips focus loss on child-HWND focus handoff; adds handleFocusLoss after SetFocus on Windows and clears mouseActivateFlags in WM_KILLFOCUS; applies after juce-plugin-transparency-hook.patch
+"${CAST_USER_MODULE_PATH}/patch/juce-mouse-event-hook.patch"                # Host mouse event callback before a peer's components; click grab only when no external mouse callback is set or the peer is focused; applies after juce-key-pressed-hook.patch
 "${CAST_USER_MODULE_PATH}/patch/juce-plugin-editor-once-hook.patch"         # VST2 plugin client opens the editor that effEditGetRect created, so the editor is built once; applies after juce-plugin-transparency-hook.patch
 "${CAST_USER_MODULE_PATH}/patch/juce-plugin-window-size-hook.patch"         # VST2 host child window takes the plugin's effEditGetRect size in physical pixels on Windows; applies after juce-plugin-transparency-hook.patch
+"${CAST_USER_MODULE_PATH}/patch/juce-value-tree-synchroniser-hook.patch"    # Listener exclusion for ValueTree senders: juce_ValueTree.cpp, juce_ValueTree.h, juce_ValueTreeSynchroniser.cpp, juce_ValueTreeSynchroniser.h; child and remove-property senders take a listener to exclude; ValueTree gains removePropertyExcludingListener, addChildExcludingListener, removeChildExcludingListener, moveChildExcludingListener; ValueTreeSynchroniser gains applyChange that excludes itself
+"${CAST_USER_MODULE_PATH}/patch/juce-posix-file-hook.patch"                 # POSIX file, link, folder, home and CPU-count functions on macOS when JUCE_USE_FOUNDATION=0: juce_Files_mac.mm, juce_Network_mac.mm, juce_Strings_mac.mm, juce_SystemStats_mac.mm, juce_Threads_mac.mm, juce_core.h; read-only maps of MemoryMappedFile that give no fault when JUCE_USE_RESILIENT_MAPPING=1: juce_SharedCode_posix.h
+"${CAST_USER_MODULE_PATH}/patch/juce-sha256-hook.patch"                     # SHA-256 on the ARMv8 hash instructions.
+"${CAST_USER_MODULE_PATH}/patch/juce-posix-event-hook.patch"                # JUCE's POSIX message loop on macOS when JUCE_USE_FOUNDATION=0 and juce_gui_basics is not linked: juce_events.h, juce_events.cpp, juce_MessageManager.cpp, juce_ApplicationBase.cpp, juce_ScopedLowPowerModeDisabler.cpp, juce_Memory.h, juce_SharedCode_posix.h
+"${CAST_USER_MODULE_PATH}/patch/juce-child-process-hook.patch"              # ChildProcessManager singleton defined in its .cpp, so that a translation unit that includes juce_events.h has no initializer: juce_ChildProcessManager.h, juce_ChildProcessManager.cpp
 )
 
 if(WIN32)
@@ -229,7 +234,6 @@ juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_markdown")         # Cle
 juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_freetype")         # Vendored FreeType font rasterization library
 juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_graphics")         # Graphics utilities, blur, shadows, colours, fonts, mesh
 juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_data_structures")  # ValueTree management and data model utilities — model, parameters
-juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_animation")        # Foundation animation classes (Animator, AnimationBase, AnimationScrollingText)
 juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_web")              # HTML authored-subset and CSS Syntax Level 3 subset tokenizers and parsers
 juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_style")            # JAM Style — LookAndFeel base + ColourScheme-backed colour registry
 juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_gui")              # GUI foundation — Window, Modal, Glass
@@ -237,19 +241,31 @@ juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_mermaid_diagram")  # Cle
 juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_markdown_graphics")# Markdown and mermaid materialisation, layout and view component
 juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_terminal")         # VT read-side engine, TTY, protocol vocabulary, keyboard encoding
 juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_tui")              # Terminal user interface components, painted through the terminal graphics context
+juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_audio_devices")    # JAM Audio Device Abstractions
+juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_subprocess")       # JUCE-based subprocess launcher with streaming output and byte-cap truncation
 
 message(STATUS "CAST: user modules added from ${CMAKE_CURRENT_SOURCE_DIR}/../jam")
 
+set(CAST_CORE_FRAMEWORKS "")
+
+if(APPLE)
+    get_target_property(CAST_CORE_LINK_ITEMS juce_core INTERFACE_LINK_LIBRARIES)
+    set(CAST_CORE_FRAMEWORKS "${CAST_CORE_LINK_ITEMS}")
+    list(FILTER CAST_CORE_FRAMEWORKS INCLUDE REGEX "^-framework")
+    list(FILTER CAST_CORE_LINK_ITEMS EXCLUDE REGEX "^-framework")
+    set_target_properties(juce_core PROPERTIES INTERFACE_LINK_LIBRARIES "${CAST_CORE_LINK_ITEMS}")
+endif()
+
 juce_add_console_app(${PROJECT_NAME}
-    PRODUCT_NAME "titc"
-    VERSION "0.0.0"
-    BUILD_VERSION "0.0.0"
-    BUNDLE_ID "com.jrengmusic.titc"
+    PRODUCT_NAME "tit"
+    VERSION "0.0.1"
+    BUILD_VERSION "0.0.1"
+    BUNDLE_ID "com.jrengmusic.tit"
     COMPANY_NAME "JRENG"
     COMPANY_COPYRIGHT "© 2026 JRENG"
     COMPANY_WEBSITE "https://jrengmusic.com"
     COMPANY_EMAIL "info@jrengmusic.com"
-    DOCUMENT_EXTENSIONS titc
+    DOCUMENT_EXTENSIONS tit
     NEEDS_CURL OFF
     NEEDS_WEB_BROWSER OFF
     NEEDS_WEBVIEW2 OFF
@@ -280,13 +296,15 @@ file(GLOB CAST_MODULE_SOURCES
 
 set_source_files_properties(${CAST_MODULE_SOURCES} PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 
-target_compile_definitions(${PROJECT_NAME} PUBLIC
+set(CAST_COMPILE_DEFINITIONS
     CAST_COMMIT="${CAST_COMMIT_HASH}"
 DONT_SET_USING_JUCE_NAMESPACE=1
 JUCE_DONT_DECLARE_PROJECTINFO=1
 JUCE_STRICT_REFCOUNTEDPOINTER=1
 JUCE_WEB_BROWSER=0
 JUCE_USE_CURL=0
+JUCE_USE_FOUNDATION=0
+JUCE_USE_RESILIENT_MAPPING=1
 "$<$<PLATFORM_ID:Windows>:WIN32_LEAN_AND_MEAN=1>"
 "$<$<PLATFORM_ID:Windows>:NOMINMAX=1>"
 "$<$<PLATFORM_ID:Windows>:_WIN32_IE=0x0A00>"
@@ -297,28 +315,31 @@ HAVE_FREETYPE
 "$<$<NOT:$<PLATFORM_ID:Windows>>:HAVE_UNISTD_H>"
 )
 
-target_include_directories(${PROJECT_NAME} PRIVATE
+target_compile_definitions(${PROJECT_NAME} PUBLIC ${CAST_COMPILE_DEFINITIONS})
+
+set(CAST_INCLUDE_DIRECTORIES
 ${CMAKE_CURRENT_SOURCE_DIR}/../jam
 ${CMAKE_CURRENT_SOURCE_DIR}/Source/generated
 "${CAST_USER_MODULE_PATH}/jam_freetype/freetype/include"
 "${CAST_JUCE_PATH}/modules/juce_graphics/fonts/harfbuzz"
 )
 
-target_link_libraries(${PROJECT_NAME}
-    PRIVATE
+target_include_directories(${PROJECT_NAME} PRIVATE ${CAST_INCLUDE_DIRECTORIES})
+
+set(CAST_HELP_MODULES
 juce_core
 juce_data_structures
 juce_events
 juce_graphics
 juce_gui_basics
 juce_audio_processors
+juce_audio_devices
 jam_core
 jam_document
 jam_markdown
 jam_freetype
 jam_graphics
 jam_data_structures
-jam_animation
 jam_web
 jam_style
 jam_gui
@@ -326,6 +347,35 @@ jam_mermaid_diagram
 jam_markdown_graphics
 jam_terminal
 jam_tui
+jam_audio_devices
+jam_subprocess
+)
+
+target_link_libraries(${PROJECT_NAME}
+    PRIVATE
+        ${CAST_CORE_FRAMEWORKS}
+juce_core
+juce_data_structures
+juce_events
+juce_graphics
+juce_gui_basics
+juce_audio_processors
+juce_audio_devices
+jam_core
+jam_document
+jam_markdown
+jam_freetype
+jam_graphics
+jam_data_structures
+jam_web
+jam_style
+jam_gui
+jam_mermaid_diagram
+jam_markdown_graphics
+jam_terminal
+jam_tui
+jam_audio_devices
+jam_subprocess
     PUBLIC
         juce::juce_recommended_config_flags
 )
@@ -352,14 +402,83 @@ target_link_options(${PROJECT_NAME} PRIVATE
     $<$<CONFIG:Release>:${CAST_RELEASE_LINK_FLAGS}>
 )
 
-file(GLOB CAST_BINARY_FILES CONFIGURE_DEPENDS
+file(GLOB CAST_HELP_FILES CONFIGURE_DEPENDS
 Source/HELP.md
 ../jam/jam_tui/page/style.css
+)
+
+juce_add_binary_data(${PROJECT_NAME}_HelpDocuments
+    NAMESPACE "BinaryData"
+    SOURCES
+        ${CAST_HELP_FILES}
+)
+
+juce_add_console_app(${PROJECT_NAME}_HelpFrames
+    PRODUCT_NAME "${PROJECT_NAME}_HelpFrames"
+    COMPANY_NAME "JRENG"
+    NEEDS_CURL OFF
+    NEEDS_WEB_BROWSER OFF
+    NEEDS_WEBVIEW2 OFF
+    NEEDS_STORE_KIT OFF
+)
+
+juce_generate_juce_header(${PROJECT_NAME}_HelpFrames)
+
+target_sources(${PROJECT_NAME}_HelpFrames PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/help/HelpFrames.cpp"
+)
+
+target_compile_definitions(${PROJECT_NAME}_HelpFrames PRIVATE ${CAST_COMPILE_DEFINITIONS})
+target_include_directories(${PROJECT_NAME}_HelpFrames PRIVATE ${CAST_INCLUDE_DIRECTORIES})
+
+target_link_libraries(${PROJECT_NAME}_HelpFrames
+    PRIVATE
+        ${CAST_HELP_MODULES}
+        ${CAST_CORE_FRAMEWORKS}
+        ${PROJECT_NAME}_HelpDocuments
+        juce::juce_recommended_config_flags
+)
+
+set(CAST_FRAME_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/frames")
+file(MAKE_DIRECTORY "${CAST_FRAME_DIRECTORY}")
+set(CAST_ERASE_FRAME "erase.frame")
+set(CAST_FRAME_FILES "${CAST_FRAME_DIRECTORY}/${CAST_ERASE_FRAME}")
+
+foreach(CAST_HELP_FILE ${CAST_HELP_FILES})
+    get_filename_component(CAST_DOCUMENT_EXTENSION "${CAST_HELP_FILE}" LAST_EXT)
+
+    if(CAST_DOCUMENT_EXTENSION STREQUAL ".md")
+        get_filename_component(CAST_DOCUMENT_NAME "${CAST_HELP_FILE}" NAME)
+        get_filename_component(CAST_DOCUMENT_STEM "${CAST_HELP_FILE}" NAME_WLE)
+        list(APPEND CAST_DOCUMENT_NAMES "${CAST_DOCUMENT_NAME}")
+        list(APPEND CAST_FRAME_FILES "${CAST_FRAME_DIRECTORY}/${CAST_DOCUMENT_STEM}.frame")
+    endif()
+endforeach()
+
+add_custom_command(
+    OUTPUT ${CAST_FRAME_FILES}
+    COMMAND ${PROJECT_NAME}_HelpFrames "${CAST_FRAME_DIRECTORY}" "${CAST_ERASE_FRAME}" ${CAST_DOCUMENT_NAMES}
+    DEPENDS ${PROJECT_NAME}_HelpFrames ${CAST_HELP_FILES}
+    COMMENT "CAST: help frames"
+    VERBATIM
+)
+
+file(GLOB CAST_BINARY_FILES CONFIGURE_DEPENDS
+Source/style.css
+Source/menu.md
+Source/user.md
+Source/theme.md
+Source/gitignore
+Assets/tit_logo.svg
+Source/parameters.md
+Source/layout/PanelLayout.html
+Source/layout/ViewLayout.html
 )
 
 juce_add_binary_data(${PROJECT_NAME}_BinaryData
     NAMESPACE "BinaryData"
     SOURCES
+        ${CAST_FRAME_FILES}
         ${CAST_BINARY_FILES}
 )
 
@@ -391,7 +510,7 @@ if(WIN32)
     set(CAST_PACK_platform "${CAST_PACK_platform} ${CAST_PACK_architecture}")
 endif()
 
-set(CAST_PACK_ARCHIVE "${CMAKE_SOURCE_DIR}/${CAST_PACK_folder}/titc v${PROJECT_VERSION} ${CAST_PACK_platform}.${CAST_PACK_format}")
+set(CAST_PACK_ARCHIVE "${CMAKE_SOURCE_DIR}/${CAST_PACK_folder}/tit v${PROJECT_VERSION} ${CAST_PACK_platform}.${CAST_PACK_format}")
 
 if(CMAKE_BUILD_TYPE STREQUAL "Release")
     check_ipo_supported(RESULT CAST_IPO_SUPPORTED OUTPUT CAST_IPO_ERROR)
@@ -427,7 +546,7 @@ COMMAND codesign --force --options runtime --entitlements "${CMAKE_SOURCE_DIR}/e
 COMMAND codesign --verify --verbose $<TARGET_FILE:${PROJECT_NAME}>
 COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_BINARY_DIR}/${PROJECT_NAME}_pkg_root${CAST_INSTALL_ROOT}/${PROJECT_NAME}"
 COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:${PROJECT_NAME}> "${CMAKE_BINARY_DIR}/${PROJECT_NAME}_pkg_root${CAST_INSTALL_ROOT}/${PROJECT_NAME}/"
-COMMAND pkgbuild --root "${CMAKE_BINARY_DIR}/${PROJECT_NAME}_pkg_root${CAST_INSTALL_ROOT}" --install-location "${CAST_INSTALL_ROOT}" --scripts "${CMAKE_BINARY_DIR}/${PROJECT_NAME}_pkg_scripts" --identifier "com.jrengmusic.titc" --version "${PROJECT_VERSION}" "${CMAKE_BINARY_DIR}/${PROJECT_NAME}.pkg"
+COMMAND pkgbuild --root "${CMAKE_BINARY_DIR}/${PROJECT_NAME}_pkg_root${CAST_INSTALL_ROOT}" --install-location "${CAST_INSTALL_ROOT}" --scripts "${CMAKE_BINARY_DIR}/${PROJECT_NAME}_pkg_scripts" --identifier "com.jrengmusic.tit" --version "${PROJECT_VERSION}" "${CMAKE_BINARY_DIR}/${PROJECT_NAME}.pkg"
 COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_BINARY_DIR}/installer/resources" "${CMAKE_SOURCE_DIR}/${CAST_PACK_folder}"
 COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_SOURCE_DIR}/cast/installer/resources/background.png" "${CMAKE_SOURCE_DIR}/cast/installer/resources/background-dark.png" "${CMAKE_SOURCE_DIR}/LICENSE" "${CMAKE_BINARY_DIR}/installer/resources/"
 COMMAND productbuild --distribution "${CMAKE_BINARY_DIR}/installer/distribution.xml" --package-path "${CMAKE_BINARY_DIR}" --resources "${CMAKE_BINARY_DIR}/installer/resources" "${CMAKE_BINARY_DIR}/unsigned.pkg"

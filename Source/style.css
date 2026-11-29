@@ -1,0 +1,217 @@
+:root {
+    --white: #FFFFFF;
+    --cyan: #00FFFF;
+    --magenta: #FF00FF;
+    --yellow: #FFFF00;
+    --black: #121212;
+    --blank: #00000000;
+    --bunker: #090D12;
+    --dark: #1B2A31;
+    --paradiso: #4E8C93;
+    --dolphin: #8CC9D9;
+    --mediterranea: #33535B;
+    --caribbeanBlue: #01C2D2;
+    --lagoon: #519299;
+    --trappedDarkness: #112130;
+    --preciousPersimmon: #FC704C;
+    --blueBikini: #00C8D8;
+    --safflower: #F2AB53;
+    --emeraldGreen: #4ECB71;
+    --brighterMutedTeal: #7EB8C5;
+    --darkText: #0D1418;
+    --terminalText: #999999;
+    --diffAdded: #5A9C7A;
+    --diffRemoved: #B07070;
+}
+
+.appearance {
+    --Markdown--textColourId: var(--white);
+    --Markdown--ruleColourId: var(--white);
+    --Markdown--quoteBarColourId: var(--white);
+    --Markdown--tableLineColourId: var(--white);
+    --Markdown--checkboxColourId: var(--white);
+    --Markdown--syntaxCommentColourId: var(--white);
+    --Markdown--syntaxPunctuationColourId: var(--white);
+    --Markdown--headingColourId: var(--cyan);
+    --Markdown--linkColourId: var(--cyan);
+    --Markdown--syntaxKeywordColourId: var(--cyan);
+    --Markdown--codeTextColourId: var(--magenta);
+    --Markdown--syntaxStringColourId: var(--magenta);
+    --Markdown--tableHeaderColourId: var(--yellow);
+    --Markdown--syntaxNumberColourId: var(--yellow);
+    --Markdown--codeBackgroundColourId: var(--black);
+    --Markdown--quoteBackgroundColourId: var(--black);
+    --Markdown--codeBlockBackgroundColourId: var(--black);
+    --Markdown--tableHeaderBackgroundColourId: var(--black);
+    --Markdown--backgroundColourId: var(--blank);
+    --Markdown--metadataColourId: var(--white);
+    --Markdown--listMarkerColourId: var(--white);
+    --Markdown--taskDoneColourId: var(--white);
+    --Markdown--tagColourId: var(--cyan);
+    --Markdown--tagBackgroundColourId: var(--black);
+    --TextEditor--backgroundColourId: var(--blank);
+    --TextEditor--textColourId: var(--terminalText);
+    --TextEditor--highlightColourId: var(--brighterMutedTeal);
+    --HeaderView--backgroundColourId: var(--blank);
+    --HeaderView--textColourId: var(--paradiso);
+    --HeaderView--labelColourId: var(--dolphin);
+    --HeaderView--dimmedColourId: var(--mediterranea);
+    --HeaderView--accentColourId: var(--caribbeanBlue);
+    --HeaderView--separatorColourId: var(--dark);
+    --HeaderView--cleanColourId: var(--caribbeanBlue);
+    --HeaderView--dirtyColourId: var(--preciousPersimmon);
+    --HeaderView--inSyncColourId: var(--caribbeanBlue);
+    --HeaderView--aheadColourId: var(--blueBikini);
+    --HeaderView--behindColourId: var(--safflower);
+    --HeaderView--readyColourId: var(--emeraldGreen);
+    --HeaderView--notRepoColourId: var(--preciousPersimmon);
+    --HeaderView--conflictedColourId: var(--preciousPersimmon);
+    --HeaderView--mergingColourId: var(--blueBikini);
+    --HeaderView--rebasingColourId: var(--blueBikini);
+    --HeaderView--dirtyOperationColourId: var(--preciousPersimmon);
+    --HeaderView--timeTravelColourId: var(--safflower);
+    --HeaderView--warningColourId: var(--safflower);
+    --PopupMenu--backgroundColourId: var(--blank);
+    --PopupMenu--textColourId: var(--dolphin);
+    --PopupMenu--headerTextColourId: var(--mediterranea);
+    --PopupMenu--highlightedBackgroundColourId: var(--brighterMutedTeal);
+    --PopupMenu--highlightedTextColourId: var(--bunker);
+    --PopupMenu--shortcutTextColourId: var(--preciousPersimmon);
+    --FooterView--backgroundColourId: var(--blank);
+    --FooterView--textColourId: var(--lagoon);
+    --AlertWindow--backgroundColourId: var(--trappedDarkness);
+    --AlertWindow--textColourId: var(--paradiso);
+    --TextButton--buttonColourId: var(--dark);
+    --TextButton--buttonOnColourId: var(--brighterMutedTeal);
+    --TextButton--textColourOffId: var(--paradiso);
+    --TextButton--textColourOnId: var(--darkText);
+    --Ansi--colour1ColourId: var(--diffRemoved);
+    --Ansi--colour2ColourId: var(--diffAdded);
+    --Ansi--colour6ColourId: var(--caribbeanBlue);
+    --Markdown--textFontId: var(--text);
+    --Markdown--boldFontId: var(--textSemibold);
+    --Markdown--italicFontId: var(--textItalic);
+    --Markdown--boldItalicFontId: var(--textBoldItalic);
+    --Markdown--codeFontId: var(--mono);
+    --Markdown--heading1FontId: var(--textBold);
+    --Markdown--heading2FontId: var(--textSemibold);
+    --Markdown--heading3FontId: var(--textSemibold);
+    --Markdown--heading4FontId: var(--textSemibold);
+    --Markdown--heading5FontId: var(--textSemibold);
+    --Markdown--heading6FontId: var(--textSemibold);
+    --Markdown--tableHeaderFontId: var(--textSemibold);
+}
+
+.appearance.DARK {
+}
+
+.metrics {
+    fontSize: 1em;
+    lineHeight: 1em;
+    heading1Size: 1em;
+    heading2Size: 1em;
+    heading3Size: 1em;
+    heading4Size: 1em;
+    heading5Size: 1em;
+    heading6Size: 1em;
+    heading1LineHeight: 1em;
+    heading2LineHeight: 1em;
+    heading3LineHeight: 1em;
+    heading4LineHeight: 1em;
+    heading5LineHeight: 1em;
+    heading6LineHeight: 1em;
+    heading1LetterSpacing: 0;
+    heading2LetterSpacing: 0;
+    heading3LetterSpacing: 0;
+    heading4LetterSpacing: 0;
+    heading5LetterSpacing: 0;
+    heading6LetterSpacing: 0;
+    codeSize: 1em;
+    codeLineHeight: 1em;
+    ruleHeight: 1em;
+    paragraphSpacing: 1em;
+    headingSpacing: 2.5em;
+    listIndent: 2.25em;
+    quoteIndent: 1.5em;
+    quoteBarThickness: 0.125em;
+    ruleThickness: 0.125em;
+    codePaddingVertical: 0.75em;
+    codePaddingHorizontal: 1em;
+    codeRadius: 0.25em;
+    inlineCodePaddingHorizontal: 0em;
+    tableCellPaddingVertical: 0.25em;
+    tableCellPaddingHorizontal: 0.5em;
+    tableLineThickness: 0.0625em;
+    tableLineHeight: 1em;
+    maxLineWidth: 100em;
+    margin: 2em;
+    metadataSize: 1em;
+    metadataPaddingVertical: 0.5em;
+    metadataSpacing: 1em;
+    listItemPadding: 0.075em;
+    listIndentCharacters: 3;
+    listBulletSize: 0.3em;
+    metadataLabelWidth: 9em;
+    metadataLineHeight: 1em;
+    metadataGap: 0.5em;
+    metadataIconSize: 1.125em;
+    metadataIconStroke: 0.109375em;
+    tagPaddingHorizontal: 0.56875em;
+    tagPaddingVertical: 0.21875em;
+    tagRadius: 0.618em;
+    minColumns: 70;
+    minRows: 20;
+    menuWidth: 42;
+    bannerPadding: 6;
+    bannerWidthRatio: 0.5;
+    descriptionIndent: 3;
+    spinnerInterval: 100;
+}
+
+@font-face {
+    font-family: "--text";
+    --typefaceName: system-ui;
+    --typefaceStyle: Regular;
+    --height: 16;
+    --kerning: 0;
+}
+
+@font-face {
+    font-family: "--textBold";
+    --typefaceName: system-ui;
+    --typefaceStyle: Bold;
+    --height: 16;
+    --kerning: 0;
+}
+
+@font-face {
+    font-family: "--textSemibold";
+    --typefaceName: system-ui;
+    --typefaceStyle: Bold;
+    --height: 16;
+    --kerning: 0;
+}
+
+@font-face {
+    font-family: "--textItalic";
+    --typefaceName: system-ui;
+    --typefaceStyle: Italic;
+    --height: 16;
+    --kerning: 0;
+}
+
+@font-face {
+    font-family: "--textBoldItalic";
+    --typefaceName: system-ui;
+    --typefaceStyle: "Bold Italic";
+    --height: 16;
+    --kerning: 0;
+}
+
+@font-face {
+    font-family: "--mono";
+    --typefaceName: system-ui;
+    --typefaceStyle: Regular;
+    --height: 16;
+    --kerning: 0;
+}

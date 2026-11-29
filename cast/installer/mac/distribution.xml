@@ -15,7 +15,7 @@
                          FOR YOUR EYES ONLY, DO NOT EDIT
 -->
 <installer-gui-script minSpecVersion="2">
-    <title>titc</title>
+    <title>tit</title>
     <license file="LICENSE" mime-type="text/plain"/>
     <background file="background.png" mime-type="image/png" alignment="bottomleft" scaling="proportional"/>
     <background-darkAqua file="background-dark.png" mime-type="image/png" alignment="bottomleft" scaling="proportional"/>
@@ -27,10 +27,10 @@
         </allowed-os-versions>
     </volume-check>
     <choices-outline>
-        <line choice="com.jrengmusic.titc"/>
+        <line choice="com.jrengmusic.tit"/>
     </choices-outline>
-    <choice id="com.jrengmusic.titc" title="titc" start_selected="true">
-        <pkg-ref id="com.jrengmusic.titc"/>
+    <choice id="com.jrengmusic.tit" title="tit" start_selected="true">
+        <pkg-ref id="com.jrengmusic.tit"/>
     </choice>
-    <pkg-ref id="com.jrengmusic.titc" version="0.0.0" onConclusion="none">titc.pkg</pkg-ref>
+    <pkg-ref id="com.jrengmusic.tit" version="0.0.1" onConclusion="none">tit.pkg</pkg-ref>
 </installer-gui-script>

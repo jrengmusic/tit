@@ -1,0 +1,152 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structtext_1_1_reading" kind="struct" language="C++" prot="public">
+    <compoundname>text::Reading</compoundname>
+    <includes refid="_text_8h" local="no">Text.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structtext_1_1_reading_1aaf57aef0bcff38424246375ae2592f25" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::dateFormat</definition>
+        <argsstring></argsstring>
+        <name>dateFormat</name>
+        <qualifiedname>text::Reading::dateFormat</qualifiedname>
+        <initializer>{ &quot;%d-%b %H:%M&quot;                      }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="239" column="39" bodyfile="generated/Text.h" bodystart="239" bodyend="239"/>
+        <referencedby refid="class_t_i_t_git_processor_1a3927e87c94ba616497e3f6e60b7d800e" compoundref="_t_i_t_git_processor_8cpp" startline="324" endline="345">TITGitProcessor::addCommits</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a56d081929863244e939c530c8d29e4be" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::addedMark</definition>
+        <argsstring></argsstring>
+        <name>addedMark</name>
+        <qualifiedname>text::Reading::addedMark</qualifiedname>
+        <initializer>{ &quot;+&quot;                                }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="240" column="39" bodyfile="generated/Text.h" bodystart="240" bodyend="240"/>
+        <referencedby refid="class_t_i_t_git_processor_1aa34906d074f0a47547e806bc056cf255" compoundref="_t_i_t_git_processor_8cpp" startline="347" endline="362">TITGitProcessor::addFiles</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a7f2105f313cb623e2df8a31d0e5f7154" compoundref="_t_i_t_git_processor_8cpp" startline="141" endline="157">TITGitProcessor::readChanges</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a9bdc37c45e7ef081f0113b95eb339c91" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::deletedMark</definition>
+        <argsstring></argsstring>
+        <name>deletedMark</name>
+        <qualifiedname>text::Reading::deletedMark</qualifiedname>
+        <initializer>{ &quot;-&quot;                                }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="241" column="39" bodyfile="generated/Text.h" bodystart="241" bodyend="241"/>
+        <referencedby refid="class_t_i_t_git_processor_1aa34906d074f0a47547e806bc056cf255" compoundref="_t_i_t_git_processor_8cpp" startline="347" endline="362">TITGitProcessor::addFiles</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a09153b02830662af565d138f4fd0d5b6" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::copySuccess</definition>
+        <argsstring></argsstring>
+        <name>copySuccess</name>
+        <qualifiedname>text::Reading::copySuccess</qualifiedname>
+        <initializer>{ &quot;\xe2\x9c\x93 Copied to clipboard&quot; }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="242" column="39" bodyfile="generated/Text.h" bodystart="242" bodyend="242"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a3e1dd85c8529593a9025c70b1a5aeadd" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::noCommitMatches</definition>
+        <argsstring></argsstring>
+        <name>noCommitMatches</name>
+        <qualifiedname>text::Reading::noCommitMatches</qualifiedname>
+        <initializer>{ &quot;No commit matches&quot;                }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="243" column="39" bodyfile="generated/Text.h" bodystart="243" bodyend="243"/>
+        <referencedby refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="76" endline="96">HistoryView::registerEvents</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1aedf71e6000d60b4dc917fb656dfbd5ce" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::hashPlaceholder</definition>
+        <argsstring></argsstring>
+        <name>hashPlaceholder</name>
+        <qualifiedname>text::Reading::hashPlaceholder</qualifiedname>
+        <initializer>{ &quot;%s&quot;                               }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="244" column="39" bodyfile="generated/Text.h" bodystart="244" bodyend="244"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae0844cbf1f2c1a8c42d099ad84ed0c35" compoundref="_t_i_t_git_processor_8cpp" startline="364" endline="385">TITGitProcessor::addConflictFile</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a7382f88086d429686e9caefa1268fd57" compoundref="_t_i_t_git_processor_8cpp" startline="406" endline="425">TITGitProcessor::getBranchDetails</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a7ab2c17e478f29a049646b012c2822ea" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::historyProgress</definition>
+        <argsstring></argsstring>
+        <name>historyProgress</name>
+        <qualifiedname>text::Reading::historyProgress</qualifiedname>
+        <initializer>{ &quot;History %s/%s&quot;                    }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="245" column="39" bodyfile="generated/Text.h" bodystart="245" bodyend="245"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a534f3d0b2f7bc5994fb775fe9ceadcf7" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::fileHistoryProgress</definition>
+        <argsstring></argsstring>
+        <name>fileHistoryProgress</name>
+        <qualifiedname>text::Reading::fileHistoryProgress</qualifiedname>
+        <initializer>{ &quot;Files %s/%s&quot;                      }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="246" column="39" bodyfile="generated/Text.h" bodystart="246" bodyend="246"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Texts of the history browser. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="generated/Text.h" line="237" column="1" bodyfile="generated/Text.h" bodystart="238" bodyend="247"/>
+    <listofallmembers>
+      <member refid="structtext_1_1_reading_1a56d081929863244e939c530c8d29e4be" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>addedMark</name></member>
+      <member refid="structtext_1_1_reading_1a09153b02830662af565d138f4fd0d5b6" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>copySuccess</name></member>
+      <member refid="structtext_1_1_reading_1aaf57aef0bcff38424246375ae2592f25" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>dateFormat</name></member>
+      <member refid="structtext_1_1_reading_1a9bdc37c45e7ef081f0113b95eb339c91" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>deletedMark</name></member>
+      <member refid="structtext_1_1_reading_1a534f3d0b2f7bc5994fb775fe9ceadcf7" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>fileHistoryProgress</name></member>
+      <member refid="structtext_1_1_reading_1aedf71e6000d60b4dc917fb656dfbd5ce" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>hashPlaceholder</name></member>
+      <member refid="structtext_1_1_reading_1a7ab2c17e478f29a049646b012c2822ea" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>historyProgress</name></member>
+      <member refid="structtext_1_1_reading_1a3e1dd85c8529593a9025c70b1a5aeadd" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>noCommitMatches</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

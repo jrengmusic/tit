@@ -1,0 +1,1356 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_conflict_view" kind="class" language="C++" prot="public">
+    <compoundname>ConflictView</compoundname>
+    <basecompoundref refid="classjuce_1_1Component" prot="public" virt="non-virtual">juce::Component</basecompoundref>
+    <basecompoundref prot="public" virt="non-virtual">jam::Model::Component&lt; ConflictView &gt;</basecompoundref>
+    <basecompoundref refid="classjuce_1_1ValueTree_1_1Listener" prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
+    <includes refid="_conflict_view_8h" local="no">ConflictView.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_conflict_view_1a081f993a587e35a74f3c2250c9cb444b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>int</type>
+        <definition>int ConflictView::numPanes</definition>
+        <argsstring></argsstring>
+        <name>numPanes</name>
+        <qualifiedname>ConflictView::numPanes</qualifiedname>
+        <initializer>{ 4 }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ConflictView.h" line="20" column="26" bodyfile="ConflictView.h" bodystart="20" bodyend="20"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_conflict_view_1a91ea29fbbde3b3562450d0c1ff1e82d7" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>int</type>
+        <definition>int ConflictView::labelRows</definition>
+        <argsstring></argsstring>
+        <name>labelRows</name>
+        <qualifiedname>ConflictView::labelRows</qualifiedname>
+        <initializer>{ 1 }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ConflictView.h" line="27" column="26" bodyfile="ConflictView.h" bodystart="27" bodyend="27"/>
+        <referencedby refid="class_conflict_view_1a3a76550c7ac1fc61b037ea216432a5ea" compoundref="_conflict_view_8cpp" startline="24" endline="35">resized</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_conflict_view_1aa6dff35e25d3bd64ef3bdd12278a7a17" prot="private" static="no" mutable="no">
+        <type>std::array&lt; <ref refid="classjuce_1_1Label" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Label</ref>, <ref refid="class_t_i_t_git_processor_1a3f25c1b2806d21893e236b7c6bbf120d" kindref="member">TITGitProcessor::numVersions</ref> &gt;</type>
+        <definition>std::array&lt;juce::Label, TITGitProcessor::numVersions&gt; ConflictView::labels</definition>
+        <argsstring></argsstring>
+        <name>labels</name>
+        <qualifiedname>ConflictView::labels</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ConflictView.h" line="29" column="16" bodyfile="ConflictView.h" bodystart="29" bodyend="-1"/>
+        <referencedby refid="class_conflict_view_1a3a76550c7ac1fc61b037ea216432a5ea" compoundref="_conflict_view_8cpp" startline="24" endline="35">resized</referencedby>
+        <referencedby refid="class_conflict_view_1a9148101c955204de16c93cdd8d51eca8" compoundref="_conflict_view_8cpp" startline="59" endline="65">setLabels</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_conflict_view_1a5dd2afc8a7a7488110a336a32445bfc1" prot="private" static="no" mutable="no">
+        <type>std::array&lt; <ref refid="class_console_view" kindref="compound">ConsoleView</ref>, <ref refid="class_t_i_t_git_processor_1a3f25c1b2806d21893e236b7c6bbf120d" kindref="member">TITGitProcessor::numVersions</ref> &gt;</type>
+        <definition>std::array&lt;ConsoleView, TITGitProcessor::numVersions&gt; ConflictView::versions</definition>
+        <argsstring></argsstring>
+        <name>versions</name>
+        <qualifiedname>ConflictView::versions</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ConflictView.h" line="30" column="16" bodyfile="ConflictView.h" bodystart="30" bodyend="-1"/>
+        <referencedby refid="class_conflict_view_1ac478a5e8e5c4ce777fa70a89e7c2276a" compoundref="_conflict_view_8cpp" startline="3" endline="22">ConflictView</referencedby>
+        <referencedby refid="class_conflict_view_1a3a76550c7ac1fc61b037ea216432a5ea" compoundref="_conflict_view_8cpp" startline="24" endline="35">resized</referencedby>
+        <referencedby refid="class_conflict_view_1af4a5f23dd0a1d652b382045d537583b0" compoundref="_conflict_view_8cpp" startline="42" endline="50">setFocus</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_conflict_view_1ac478a5e8e5c4ce777fa70a89e7c2276a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ConflictView::ConflictView</definition>
+        <argsstring>(juce::ValueTree stateToUse, std::array&lt; TITRunProcessor, TITGitProcessor::numVersions &gt; &amp;chains)</argsstring>
+        <name>ConflictView</name>
+        <qualifiedname>ConflictView::ConflictView</qualifiedname>
+        <param>
+          <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
+          <declname>stateToUse</declname>
+        </param>
+        <param>
+          <type>std::array&lt; <ref refid="class_t_i_t_run_processor" kindref="compound">TITRunProcessor</ref>, <ref refid="class_t_i_t_git_processor_1a3f25c1b2806d21893e236b7c6bbf120d" kindref="member">TITGitProcessor::numVersions</ref> &gt; &amp;</type>
+          <declname>chains</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ConflictView.h" line="12" column="5" bodyfile="ConflictView.cpp" bodystart="3" bodyend="22"/>
+        <references refid="namespaceId_1a8006424465e298e80c8ac50a7299e845" compoundref="_generated_8cpp" startline="83" endline="83">Id::base</references>
+        <references refid="classjuce_1_1Component_1a8eca44b2145f084bd354edc8db696ad7">juce::Component::Component</references>
+        <references refid="class_conflict_view_1ac478a5e8e5c4ce777fa70a89e7c2276a" compoundref="_conflict_view_8cpp" startline="3" endline="22">ConflictView</references>
+        <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
+        <references refid="namespaceId_1ab7862d63577bf46b1f511b130266fb38" compoundref="_generated_8cpp" startline="84" endline="84">Id::ours</references>
+        <references refid="namespaceId_1aa7c5dd0deb7d402fbe8769e2f21bc780" compoundref="_generated_8cpp" startline="85" endline="85">Id::theirs</references>
+        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <references refid="class_conflict_view_1a5dd2afc8a7a7488110a336a32445bfc1" compoundref="_conflict_view_8h" startline="30">versions</references>
+        <referencedby refid="class_conflict_view_1ac478a5e8e5c4ce777fa70a89e7c2276a" compoundref="_conflict_view_8cpp" startline="3" endline="22">ConflictView</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_conflict_view_1a9054564428f5637dd470520c10aaab7b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ConflictView::~ConflictView</definition>
+        <argsstring>() override=default</argsstring>
+        <name>~ConflictView</name>
+        <qualifiedname>ConflictView::~ConflictView</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ConflictView.h" line="13" column="5"/>
+        <references refid="class_conflict_view_1af2bcbda6c063520cad5bf4013e005094" compoundref="_conflict_view_8cpp" startline="37" endline="40">focusGained</references>
+        <references refid="class_conflict_view_1a03dc535906a9c8dee74bb1a42f66c4ca" compoundref="_conflict_view_8cpp" startline="52" endline="57">getFile</references>
+        <references refid="class_conflict_view_1a3a76550c7ac1fc61b037ea216432a5ea" compoundref="_conflict_view_8cpp" startline="24" endline="35">resized</references>
+      </memberdef>
+      <memberdef kind="function" id="class_conflict_view_1a3a76550c7ac1fc61b037ea216432a5ea" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void ConflictView::resized</definition>
+        <argsstring>() override</argsstring>
+        <name>resized</name>
+        <qualifiedname>ConflictView::resized</qualifiedname>
+        <reimplements refid="classjuce_1_1Component_1a1b5706b03c4fbbc2ac36f81ae131481f">resized</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ConflictView.h" line="15" column="10" bodyfile="ConflictView.cpp" bodystart="24" bodyend="35"/>
+        <references refid="classjuce_1_1Component_1ad886e26b7514369fe38fdc03074b7c80">juce::Component::getLocalBounds</references>
+        <references refid="class_conflict_view_1a91ea29fbbde3b3562450d0c1ff1e82d7" compoundref="_conflict_view_8h" startline="27" endline="27">labelRows</references>
+        <references refid="class_conflict_view_1aa6dff35e25d3bd64ef3bdd12278a7a17" compoundref="_conflict_view_8h" startline="29">labels</references>
+        <references refid="class_conflict_view_1a5dd2afc8a7a7488110a336a32445bfc1" compoundref="_conflict_view_8h" startline="30">versions</references>
+        <referencedby refid="class_conflict_view_1a9054564428f5637dd470520c10aaab7b">~ConflictView</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_conflict_view_1af2bcbda6c063520cad5bf4013e005094" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void ConflictView::focusGained</definition>
+        <argsstring>(FocusChangeType cause) override</argsstring>
+        <name>focusGained</name>
+        <qualifiedname>ConflictView::focusGained</qualifiedname>
+        <reimplements refid="classjuce_1_1Component_1a9366eba1030cc683c2445c93b45083ea">focusGained</reimplements>
+        <param>
+          <type><ref refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">FocusChangeType</ref></type>
+          <declname>cause</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ConflictView.h" line="16" column="10" bodyfile="ConflictView.cpp" bodystart="37" bodyend="40"/>
+        <references refid="class_conflict_view_1af4a5f23dd0a1d652b382045d537583b0" compoundref="_conflict_view_8cpp" startline="42" endline="50">setFocus</references>
+        <referencedby refid="class_conflict_view_1a9054564428f5637dd470520c10aaab7b">~ConflictView</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_conflict_view_1a03dc535906a9c8dee74bb1a42f66c4ca" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
+        <definition>juce::ValueTree ConflictView::getFile</definition>
+        <argsstring>() const</argsstring>
+        <name>getFile</name>
+        <qualifiedname>ConflictView::getFile</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ConflictView.h" line="18" column="21" bodyfile="ConflictView.cpp" bodystart="52" bodyend="57"/>
+        <references refid="namespaceId_1ae464c3bb1cfa07795b079fd452b9232e" compoundref="_generated_8cpp" startline="77" endline="77">Id::conflict</references>
+        <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="58" endline="58">Id::selectedIndex</references>
+        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <referencedby refid="class_conflict_view_1a9148101c955204de16c93cdd8d51eca8" compoundref="_conflict_view_8cpp" startline="59" endline="65">setLabels</referencedby>
+        <referencedby refid="class_conflict_view_1a9054564428f5637dd470520c10aaab7b">~ConflictView</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_conflict_view_1a4ebc1799a035dd9c4b5dd42fcb0a90ee" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void ConflictView::valueTreePropertyChanged</definition>
+        <argsstring>(juce::ValueTree &amp;tree, const juce::Identifier &amp;property) override</argsstring>
+        <name>valueTreePropertyChanged</name>
+        <qualifiedname>ConflictView::valueTreePropertyChanged</qualifiedname>
+        <reimplements refid="classjuce_1_1ValueTree_1_1Listener_1a1a5481aafc0faa40aa3404a10c7b3785">valueTreePropertyChanged</reimplements>
+        <param>
+          <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
+          <declname>tree</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
+          <declname>property</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ConflictView.h" line="23" column="10" bodyfile="ConflictView.cpp" bodystart="67" bodyend="76"/>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853af0c440c686d375dd15f8c24c40df376f">map::EditorMode::conflictResolve</references>
+        <references refid="namespaceId_1ae2fa470e662b7e61c0c36e56e37edacd">Id::focusedPane</references>
+        <references refid="classjuce_1_1Component_1a837a836f8747415983a6861bbd7498af">juce::Component::hasKeyboardFocus</references>
+        <references refid="namespaceId_1a87a14765b01e623627392462616f3b8d">Id::mode</references>
+        <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="58" endline="58">Id::selectedIndex</references>
+        <references refid="class_conflict_view_1af4a5f23dd0a1d652b382045d537583b0" compoundref="_conflict_view_8cpp" startline="42" endline="50">setFocus</references>
+        <references refid="class_conflict_view_1a9148101c955204de16c93cdd8d51eca8" compoundref="_conflict_view_8cpp" startline="59" endline="65">setLabels</references>
+      </memberdef>
+      <memberdef kind="function" id="class_conflict_view_1a9148101c955204de16c93cdd8d51eca8" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ConflictView::setLabels</definition>
+        <argsstring>()</argsstring>
+        <name>setLabels</name>
+        <qualifiedname>ConflictView::setLabels</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ConflictView.h" line="24" column="10" bodyfile="ConflictView.cpp" bodystart="59" bodyend="65"/>
+        <references refid="namespacejuce_1a83dee73cabc49b06c9dde515281c9a05a87c5f1f4dbbbe68431c726853bbed26d">juce::dontSendNotification</references>
+        <references refid="class_conflict_view_1a03dc535906a9c8dee74bb1a42f66c4ca" compoundref="_conflict_view_8cpp" startline="52" endline="57">getFile</references>
+        <references refid="class_conflict_view_1aa6dff35e25d3bd64ef3bdd12278a7a17" compoundref="_conflict_view_8h" startline="29">labels</references>
+        <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
+        <references refid="namespaceId_1aa31dd51a36cc1b369f63f498441108e8">Id::value</references>
+        <referencedby refid="class_conflict_view_1a4ebc1799a035dd9c4b5dd42fcb0a90ee" compoundref="_conflict_view_8cpp" startline="67" endline="76">valueTreePropertyChanged</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_conflict_view_1af4a5f23dd0a1d652b382045d537583b0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ConflictView::setFocus</definition>
+        <argsstring>()</argsstring>
+        <name>setFocus</name>
+        <qualifiedname>ConflictView::setFocus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ConflictView.h" line="25" column="10" bodyfile="ConflictView.cpp" bodystart="42" bodyend="50"/>
+        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fae069d706ab704fbac2e0b5520d03807a" compoundref="_identifiers_8h" startline="280">map::ConflictPane::base</references>
+        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fabe7a616dc8c6a052c8a31c7d454fcefd" compoundref="_identifiers_8h" startline="279">map::ConflictPane::files</references>
+        <references refid="namespaceId_1ae2fa470e662b7e61c0c36e56e37edacd">Id::focusedPane</references>
+        <references refid="classjuce_1_1Component_1a5d3e328e9134d2a336d649b2657bb8d8">juce::Component::grabKeyboardFocus</references>
+        <references refid="class_conflict_view_1a5dd2afc8a7a7488110a336a32445bfc1" compoundref="_conflict_view_8h" startline="30">versions</references>
+        <referencedby refid="class_conflict_view_1af2bcbda6c063520cad5bf4013e005094" compoundref="_conflict_view_8cpp" startline="37" endline="40">focusGained</referencedby>
+        <referencedby refid="class_conflict_view_1a4ebc1799a035dd9c4b5dd42fcb0a90ee" compoundref="_conflict_view_8cpp" startline="67" endline="76">valueTreePropertyChanged</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ConflictView</label>
+        <link refid="class_conflict_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>jam::Model::Component&lt; ConflictView &gt;</label>
+      </node>
+      <node id="2">
+        <label>juce::Component</label>
+        <link refid="classjuce_1_1Component" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>juce::MouseListener</label>
+        <link refid="classjuce_1_1MouseListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="5">
+        <label>juce::ValueTree::Listener</label>
+        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ConflictView</label>
+        <link refid="class_conflict_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="private-inheritance">
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>labels</edgelabel>
+        </childnode>
+        <childnode refid="13" relation="usage">
+          <edgelabel>versions</edgelabel>
+        </childnode>
+      </node>
+      <node id="14">
+        <label>ConsoleView</label>
+        <link refid="class_console_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="15" relation="public-inheritance">
+        </childnode>
+        <childnode refid="16" relation="usage">
+          <edgelabel>editor</edgelabel>
+        </childnode>
+      </node>
+      <node id="69">
+        <label>jam::AnyMap&lt; typename TypeOfCriticalSectionToUse &gt;</label>
+        <link refid="classjam_1_1AnyMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+        <childnode refid="70" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+        <childnode refid="71" relation="usage">
+          <edgelabel>types</edgelabel>
+        </childnode>
+      </node>
+      <node id="47">
+        <label>jam::Array&lt; float &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="46">
+        <label>jam::Array&lt; int &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="45">
+        <label>jam::Array&lt; jam::Document::Index::Entry * &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="39">
+        <label>jam::Array&lt; jam::Document::Property&lt; Value &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="36">
+        <label>jam::Array&lt; size_t &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="40">
+        <label>jam::Array&lt; std::tuple&lt; size_t, int, int &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>jam::Array&lt; std::unique_ptr&lt; ObjectClass &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>jam::Document</label>
+        <link refid="structjam_1_1Document" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="28" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+        <childnode refid="31" relation="usage">
+          <edgelabel>arena</edgelabel>
+        </childnode>
+        <childnode refid="34" relation="usage">
+          <edgelabel>source</edgelabel>
+        </childnode>
+        <childnode refid="36" relation="usage">
+          <edgelabel>lineOffsets</edgelabel>
+        </childnode>
+        <childnode refid="37" relation="usage">
+          <edgelabel>root</edgelabel>
+        </childnode>
+        <childnode refid="40" relation="usage">
+          <edgelabel>nameTokens</edgelabel>
+        </childnode>
+      </node>
+      <node id="37">
+        <label>jam::Document::Element</label>
+        <link refid="structjam_1_1Document_1_1Element" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="38" relation="usage">
+          <edgelabel>id</edgelabel>
+        </childnode>
+        <childnode refid="37" relation="usage">
+          <edgelabel>firstChild</edgelabel>
+          <edgelabel>lastChild</edgelabel>
+          <edgelabel>nextSibling</edgelabel>
+          <edgelabel>parent</edgelabel>
+          <edgelabel>previousSibling</edgelabel>
+        </childnode>
+        <childnode refid="39" relation="usage">
+          <edgelabel>properties</edgelabel>
+        </childnode>
+      </node>
+      <node id="42">
+        <label>jam::Document::Index</label>
+        <link refid="structjam_1_1Document_1_1Index" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="43" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+        <childnode refid="44" relation="usage">
+          <edgelabel>root</edgelabel>
+        </childnode>
+      </node>
+      <node id="44">
+        <label>jam::Document::Index::Entry</label>
+        <link refid="structjam_1_1Document_1_1Index_1_1Entry" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="45" relation="usage">
+          <edgelabel>children</edgelabel>
+        </childnode>
+        <childnode refid="46" relation="usage">
+          <edgelabel>numLines</edgelabel>
+          <edgelabel>numRows</edgelabel>
+        </childnode>
+        <childnode refid="47" relation="usage">
+          <edgelabel>numPixels</edgelabel>
+        </childnode>
+        <childnode refid="37" relation="usage">
+          <edgelabel>line</edgelabel>
+        </childnode>
+      </node>
+      <node id="48">
+        <label>jam::HashMap&lt; const jam::Document::Element *, jam::Array&lt; jam::GlyphArrangement::Run &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="49">
+        <label>jam::HashMap&lt; const jam::Document::Element *, jam::AttributedGraphics &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="71">
+        <label>jam::HashMap&lt; juce::Identifier, jam::AnyMap::Trait &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="74">
+        <label>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; ParameterAdapter &gt; &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="70">
+        <label>jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; void, Deleter &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="53">
+        <label>jam::HashMap&lt; juce::int64, jam::AttributedString::Link &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="75">
+        <label>jam::HashMap&lt; juce::int64, juce::URL &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="68">
+        <label>jam::Model</label>
+        <link refid="classjam_1_1Model" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+        <childnode refid="69" relation="usage">
+          <edgelabel>params</edgelabel>
+        </childnode>
+        <childnode refid="72" relation="usage">
+          <edgelabel>state</edgelabel>
+        </childnode>
+        <childnode refid="73" relation="usage">
+          <edgelabel>valueTreeChanging</edgelabel>
+        </childnode>
+        <childnode refid="74" relation="usage">
+          <edgelabel>adapters</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>jam::Model::Component&lt; ConflictView &gt;</label>
+      </node>
+      <node id="15">
+        <label>jam::Model::Component&lt; ConsoleView &gt;</label>
+      </node>
+      <node id="17">
+        <label>jam::Model::Object</label>
+        <link refid="structjam_1_1Model_1_1Object" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="28">
+        <label>jam::Owner&lt; jam::Document::Element &gt;</label>
+        <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="29" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+      </node>
+      <node id="43">
+        <label>jam::Owner&lt; jam::Document::Index::Entry &gt;</label>
+        <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="29" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+      </node>
+      <node id="89">
+        <label>jam::Owner&lt; jam::PreviewComponent::ImageFrames &gt;</label>
+        <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="29" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+      </node>
+      <node id="67">
+        <label>jam::Owner&lt; juce::MemoryOutputStream &gt;</label>
+        <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="29" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+      </node>
+      <node id="85">
+        <label>jam::PreviewComponent</label>
+        <link refid="classjam_1_1PreviewComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="20" relation="private-inheritance">
+        </childnode>
+        <childnode refid="5" relation="private-inheritance">
+        </childnode>
+        <childnode refid="86" relation="usage">
+          <edgelabel>placement</edgelabel>
+        </childnode>
+        <childnode refid="72" relation="usage">
+          <edgelabel>images</edgelabel>
+        </childnode>
+        <childnode refid="87" relation="usage">
+          <edgelabel>decodeJobs</edgelabel>
+        </childnode>
+        <childnode refid="88" relation="usage">
+          <edgelabel>frameJobs</edgelabel>
+        </childnode>
+        <childnode refid="89" relation="usage">
+          <edgelabel>previews</edgelabel>
+        </childnode>
+        <childnode refid="90" relation="usage">
+          <edgelabel>vBlankAttachment</edgelabel>
+        </childnode>
+      </node>
+      <node id="102">
+        <label>jam::SharedInstance&lt; jam::CommandManager &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="22" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="88">
+        <label>jam::SharedInstance&lt; jam::PreviewComponent::FrameJobs &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="22" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="87">
+        <label>jam::SharedInstance&lt; juce::ThreadPool &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="22" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="93">
+        <label>jam::SharedInstance&lt; map::EditorMode &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="22" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="23">
+        <label>jam::SharedInstance&lt; map::TextEditorCommandId &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="22" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="21">
+        <label>jam::SharedInstance&lt; map::VisualMode &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="22" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="52">
+        <label>jam::TerminalHistory</label>
+        <link refid="classjam_1_1TerminalHistory" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="53" relation="usage">
+          <edgelabel>links</edgelabel>
+        </childnode>
+      </node>
+      <node id="64">
+        <label>jam::TerminalImageRecord</label>
+        <link refid="classjam_1_1TerminalImageRecord" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="65" relation="usage">
+          <edgelabel>imageData</edgelabel>
+        </childnode>
+      </node>
+      <node id="65">
+        <label>jam::TerminalRecordRing</label>
+        <link refid="classjam_1_1TerminalRecordRing" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="46" relation="usage">
+          <edgelabel>cycle</edgelabel>
+        </childnode>
+      </node>
+      <node id="58">
+        <label>jam::TerminalSwap</label>
+        <link refid="classjam_1_1TerminalSwap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="59" relation="usage">
+          <edgelabel>file</edgelabel>
+        </childnode>
+        <childnode refid="64" relation="usage">
+          <edgelabel>imageRecord</edgelabel>
+        </childnode>
+        <childnode refid="65" relation="usage">
+          <edgelabel>lines</edgelabel>
+        </childnode>
+        <childnode refid="66" relation="usage">
+          <edgelabel>slotExtents</edgelabel>
+        </childnode>
+        <childnode refid="67" relation="usage">
+          <edgelabel>liveOutputs</edgelabel>
+        </childnode>
+        <childnode refid="46" relation="usage">
+          <edgelabel>currentStarts</edgelabel>
+          <edgelabel>previousStarts</edgelabel>
+        </childnode>
+      </node>
+      <node id="59">
+        <label>jam::TerminalSwapFile</label>
+        <link refid="classjam_1_1TerminalSwapFile" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="60" relation="usage">
+          <edgelabel>file</edgelabel>
+        </childnode>
+        <childnode refid="61" relation="usage">
+          <edgelabel>extents</edgelabel>
+        </childnode>
+      </node>
+      <node id="25">
+        <label>jam::TextBlock</label>
+        <link refid="classjam_1_1TextBlock" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="26" relation="usage">
+          <edgelabel>document</edgelabel>
+        </childnode>
+        <childnode refid="41" relation="usage">
+          <edgelabel>index</edgelabel>
+        </childnode>
+        <childnode refid="48" relation="usage">
+          <edgelabel>runs</edgelabel>
+        </childnode>
+        <childnode refid="49" relation="usage">
+          <edgelabel>graphics</edgelabel>
+        </childnode>
+      </node>
+      <node id="16">
+        <label>jam::TextEditor</label>
+        <link refid="classjam_1_1TextEditor" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="17" relation="public-inheritance">
+        </childnode>
+        <childnode refid="18" relation="public-inheritance">
+        </childnode>
+        <childnode refid="19" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="private-inheritance">
+        </childnode>
+        <childnode refid="20" relation="private-inheritance">
+        </childnode>
+        <childnode refid="21" relation="usage">
+          <edgelabel>visualMode</edgelabel>
+        </childnode>
+        <childnode refid="23" relation="usage">
+          <edgelabel>textEditorCommandId</edgelabel>
+        </childnode>
+        <childnode refid="24" relation="usage">
+          <edgelabel>history</edgelabel>
+        </childnode>
+        <childnode refid="25" relation="usage">
+          <edgelabel>live</edgelabel>
+        </childnode>
+        <childnode refid="50" relation="usage">
+          <edgelabel>undoManager</edgelabel>
+        </childnode>
+        <childnode refid="52" relation="usage">
+          <edgelabel>terminalHistory</edgelabel>
+        </childnode>
+        <childnode refid="54" relation="usage">
+          <edgelabel>liveJob</edgelabel>
+        </childnode>
+        <childnode refid="79" relation="usage">
+          <edgelabel>historyJob</edgelabel>
+        </childnode>
+        <childnode refid="72" relation="usage">
+          <edgelabel>images</edgelabel>
+          <edgelabel>terminal</edgelabel>
+        </childnode>
+        <childnode refid="82" relation="usage">
+          <edgelabel>heldImage</edgelabel>
+          <edgelabel>mode</edgelabel>
+        </childnode>
+        <childnode refid="83" relation="usage">
+          <edgelabel>content</edgelabel>
+        </childnode>
+        <childnode refid="84" relation="usage">
+          <edgelabel>preview</edgelabel>
+        </childnode>
+        <childnode refid="92" relation="usage">
+          <edgelabel>statusBar</edgelabel>
+        </childnode>
+        <childnode refid="94" relation="usage">
+          <edgelabel>gutter</edgelabel>
+        </childnode>
+        <childnode refid="95" relation="usage">
+          <edgelabel>viewport</edgelabel>
+        </childnode>
+        <childnode refid="90" relation="usage">
+          <edgelabel>vBlankAttachment</edgelabel>
+        </childnode>
+        <childnode refid="102" relation="usage">
+          <edgelabel>commandManager</edgelabel>
+        </childnode>
+        <childnode refid="103" relation="usage">
+          <edgelabel>blockJobs</edgelabel>
+        </childnode>
+      </node>
+      <node id="56">
+        <label>jam::TextEditor::BlockJob</label>
+        <link refid="structjam_1_1TextEditor_1_1BlockJob" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="57" relation="public-inheritance">
+        </childnode>
+        <childnode refid="16" relation="usage">
+          <edgelabel>owner</edgelabel>
+        </childnode>
+        <childnode refid="58" relation="usage">
+          <edgelabel>swap</edgelabel>
+        </childnode>
+        <childnode refid="68" relation="usage">
+          <edgelabel>terminalModel</edgelabel>
+        </childnode>
+        <childnode refid="38" relation="usage">
+          <edgelabel>terminalTag</edgelabel>
+        </childnode>
+        <childnode refid="75" relation="usage">
+          <edgelabel>directories</edgelabel>
+        </childnode>
+        <childnode refid="76" relation="usage">
+          <edgelabel>cwd</edgelabel>
+        </childnode>
+        <childnode refid="25" relation="usage">
+          <edgelabel>block</edgelabel>
+        </childnode>
+        <childnode refid="77" relation="usage">
+          <edgelabel>isFinished</edgelabel>
+        </childnode>
+      </node>
+      <node id="83">
+        <label>jam::TextEditor::Content</label>
+        <link refid="structjam_1_1TextEditor_1_1Content" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="16" relation="usage">
+          <edgelabel>owner</edgelabel>
+        </childnode>
+      </node>
+      <node id="80">
+        <label>jam::TextEditor::HistoryJob</label>
+        <link refid="structjam_1_1TextEditor_1_1HistoryJob" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="56" relation="public-inheritance">
+        </childnode>
+        <childnode refid="81" relation="usage">
+          <edgelabel>lines</edgelabel>
+        </childnode>
+        <childnode refid="82" relation="usage">
+          <edgelabel>heldLine</edgelabel>
+        </childnode>
+      </node>
+      <node id="55">
+        <label>jam::TextEditor::LiveJob</label>
+        <link refid="structjam_1_1TextEditor_1_1LiveJob" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="56" relation="public-inheritance">
+        </childnode>
+        <childnode refid="78" relation="usage">
+          <edgelabel>liveSlots</edgelabel>
+        </childnode>
+      </node>
+      <node id="95">
+        <label>jam::TextEditor::Viewport</label>
+        <link refid="structjam_1_1TextEditor_1_1Viewport" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="96" relation="public-inheritance">
+        </childnode>
+        <childnode refid="16" relation="usage">
+          <edgelabel>owner</edgelabel>
+        </childnode>
+      </node>
+      <node id="94">
+        <label>jam::TextEditorGutter</label>
+        <link refid="classjam_1_1TextEditorGutter" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="92">
+        <label>jam::TextEditorStatusBar</label>
+        <link refid="classjam_1_1TextEditorStatusBar" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="private-inheritance">
+        </childnode>
+        <childnode refid="72" relation="usage">
+          <edgelabel>terminal</edgelabel>
+        </childnode>
+        <childnode refid="93" relation="usage">
+          <edgelabel>editorMode</edgelabel>
+        </childnode>
+        <childnode refid="21" relation="usage">
+          <edgelabel>visualMode</edgelabel>
+        </childnode>
+      </node>
+      <node id="96">
+        <label>jam::Viewport</label>
+        <link refid="classjam_1_1Viewport" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="97" relation="public-inheritance">
+        </childnode>
+        <childnode refid="99" relation="usage">
+          <edgelabel>updater</edgelabel>
+        </childnode>
+        <childnode refid="101" relation="usage">
+          <edgelabel>scrollTarget</edgelabel>
+        </childnode>
+      </node>
+      <node id="78">
+        <label>juce::AbstractFifo</label>
+        <link refid="classjuce_1_1AbstractFifo" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="100">
+        <label>juce::AnimatorUpdater</label>
+        <link refid="classjuce_1_1AnimatorUpdater" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="18">
+        <label>juce::ApplicationCommandTarget</label>
+        <link refid="classjuce_1_1ApplicationCommandTarget" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="20">
+        <label>juce::AsyncUpdater</label>
+        <link refid="classjuce_1_1AsyncUpdater" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="51">
+        <label>juce::ChangeBroadcaster</label>
+        <link refid="classjuce_1_1ChangeBroadcaster" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="2">
+        <label>juce::Component</label>
+        <link refid="classjuce_1_1Component" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>juce::ComponentListener</label>
+        <link refid="classjuce_1_1ComponentListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="91">
+        <label>juce::ComponentPeer::VBlankListener</label>
+        <link refid="structjuce_1_1ComponentPeer_1_1VBlankListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="73">
+        <label>juce::CriticalSection</label>
+        <link refid="classjuce_1_1CriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="30">
+        <label>juce::DummyCriticalSection</label>
+        <link refid="classjuce_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="38">
+        <label>juce::Identifier</label>
+        <link refid="classjuce_1_1Identifier" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="38" relation="usage">
+          <edgelabel>null</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>juce::Label</label>
+        <link refid="classjuce_1_1Label" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+        <childnode refid="10" relation="protected-inheritance">
+        </childnode>
+        <childnode refid="11" relation="private-inheritance">
+        </childnode>
+        <childnode refid="12" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="63">
+        <label>juce::MemoryMappedFile</label>
+        <link refid="classjuce_1_1MemoryMappedFile" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="3">
+        <label>juce::MouseListener</label>
+        <link refid="classjuce_1_1MouseListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="101">
+        <label>juce::Point&lt; float &gt;</label>
+        <link refid="classjuce_1_1Point" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="81">
+        <label>juce::Range&lt; juce::int64 &gt;</label>
+        <link refid="classjuce_1_1Range" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="86">
+        <label>juce::RectanglePlacement</label>
+        <link refid="classjuce_1_1RectanglePlacement" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="98">
+        <label>juce::ScrollBar::Listener</label>
+        <link refid="classjuce_1_1ScrollBar_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="8">
+        <label>juce::SettableTooltipClient</label>
+        <link refid="classjuce_1_1SettableTooltipClient" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="60">
+        <label>juce::TemporaryFile</label>
+        <link refid="classjuce_1_1TemporaryFile" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="10">
+        <label>juce::TextEditor::Listener</label>
+        <link refid="classjuce_1_1TextEditor_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="19">
+        <label>juce::TextInputTarget</label>
+        <link refid="classjuce_1_1TextInputTarget" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="103">
+        <label>juce::ThreadPool</label>
+        <link refid="classjuce_1_1ThreadPool" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="57">
+        <label>juce::ThreadPoolJob</label>
+        <link refid="classjuce_1_1ThreadPoolJob" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="9">
+        <label>juce::TooltipClient</label>
+        <link refid="classjuce_1_1TooltipClient" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="76">
+        <label>juce::URL</label>
+        <link refid="classjuce_1_1URL" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="50">
+        <label>juce::UndoManager</label>
+        <link refid="classjuce_1_1UndoManager" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="51" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="99">
+        <label>juce::VBlankAnimatorUpdater</label>
+        <link refid="classjuce_1_1VBlankAnimatorUpdater" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="100" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="90">
+        <label>juce::VBlankAttachment</label>
+        <link refid="classjuce_1_1VBlankAttachment" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="91" relation="private-inheritance">
+        </childnode>
+        <childnode refid="11" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="82">
+        <label>juce::Value</label>
+        <link refid="classjuce_1_1Value" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="12">
+        <label>juce::Value::Listener</label>
+        <link refid="classjuce_1_1Value_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="72">
+        <label>juce::ValueTree</label>
+        <link refid="classjuce_1_1ValueTree" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="5">
+        <label>juce::ValueTree::Listener</label>
+        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="97">
+        <label>juce::Viewport</label>
+        <link refid="classjuce_1_1Viewport" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="11" relation="private-inheritance">
+        </childnode>
+        <childnode refid="98" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>std::array&lt; ConsoleView, TITGitProcessor::numVersions &gt;</label>
+        <childnode refid="14" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="66">
+        <label>std::array&lt; int, numLiveSlots &gt;</label>
+      </node>
+      <node id="6">
+        <label>std::array&lt; juce::Label, TITGitProcessor::numVersions &gt;</label>
+        <childnode refid="7" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="61">
+        <label>std::array&lt; std::unique_ptr&lt; juce::MemoryMappedFile &gt;, maxExtents &gt;</label>
+        <childnode refid="62" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="77">
+        <label>std::atomic&lt; bool &gt;</label>
+      </node>
+      <node id="33">
+        <label>std::basic_string&lt; Char &gt;</label>
+      </node>
+      <node id="35">
+        <label>std::basic_string_view&lt; Char &gt;</label>
+      </node>
+      <node id="24">
+        <label>std::map&lt; juce::int64, jam::TextBlock &gt;</label>
+        <childnode refid="25" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="22">
+        <label>std::shared_ptr&lt; ObjectType &gt;</label>
+      </node>
+      <node id="32">
+        <label>std::string</label>
+        <childnode refid="33" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="34">
+        <label>std::string_view</label>
+        <childnode refid="35" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>std::unique_ptr&lt; jam::Document &gt;</label>
+        <childnode refid="27" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="41">
+        <label>std::unique_ptr&lt; jam::Document::Index &gt;</label>
+        <childnode refid="42" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="84">
+        <label>std::unique_ptr&lt; jam::PreviewComponent &gt;</label>
+        <childnode refid="85" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="79">
+        <label>std::unique_ptr&lt; jam::TextEditor::HistoryJob &gt;</label>
+        <childnode refid="80" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="54">
+        <label>std::unique_ptr&lt; jam::TextEditor::LiveJob &gt;</label>
+        <childnode refid="55" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="62">
+        <label>std::unique_ptr&lt; juce::MemoryMappedFile &gt;</label>
+        <childnode refid="63" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="31">
+        <label>std::unique_ptr&lt; std::string &gt;</label>
+        <childnode refid="32" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="ConflictView.h" line="7" column="1" bodyfile="ConflictView.h" bodystart="10" bodyend="33"/>
+    <listofallmembers>
+      <member refid="classjuce_1_1Component_1a7cc925a367e95b3807255f8b4a94dddd" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>addAndMakeVisible</name></member>
+      <member refid="classjuce_1_1Component_1ac79decdfaf538a2bdef2f818a280bb8e" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>addAndMakeVisible</name></member>
+      <member refid="classjuce_1_1Component_1acf24ca650946a5b313120e2a78f4213b" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>addChildAndSetID</name></member>
+      <member refid="classjuce_1_1Component_1aed11b73938f89474ec0941fa89e36310" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>addChildComponent</name></member>
+      <member refid="classjuce_1_1Component_1a7b757ec814b15ca554c61354b6cd0cc7" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>addChildComponent</name></member>
+      <member refid="classjuce_1_1Component_1a7bbbfd5c9c1683dd4abab248633deaff" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>addComponentListener</name></member>
+      <member refid="classjuce_1_1Component_1a8d7bd030d40b26625000318c5198189a" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>addKeyListener</name></member>
+      <member refid="classjuce_1_1Component_1a83d88112e12fc448b2f1a5d835446aab" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>addMouseListener</name></member>
+      <member refid="classjuce_1_1Component_1a4d1ee673617aaed30a0f1789489f884a" prot="public" virt="virtual"><scope>ConflictView</scope><name>addToDesktop</name></member>
+      <member refid="classjuce_1_1Component_1a04c9bcc41c777bc510efb302b79cd892" prot="public" virt="virtual"><scope>ConflictView</scope><name>alphaChanged</name></member>
+      <member refid="classjuce_1_1Component_1aad3e09eb0d65ae052c4c7978c31046b1" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>beginDragAutoRepeat</name></member>
+      <member refid="classjuce_1_1Component_1ac1f6364a21760c9bd4c56bca5e5377bf" prot="public" virt="virtual"><scope>ConflictView</scope><name>broughtToFront</name></member>
+      <member refid="classjuce_1_1Component_1a88b588249d10f8fcca565fc4ac8b356f" prot="public" virt="virtual"><scope>ConflictView</scope><name>canModalEventBeSentToComponent</name></member>
+      <member refid="classjuce_1_1Component_1ae1dfd55a32af6f6bd9a52dea968e5581" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>centreWithSize</name></member>
+      <member refid="classjuce_1_1Component_1a65cf474b3bf20ecfb2054517c01fe6cf" prot="public" virt="virtual"><scope>ConflictView</scope><name>childBoundsChanged</name></member>
+      <member refid="classjuce_1_1Component_1a217eb567bcceb7e0bd343b635a4755a9" prot="public" virt="virtual"><scope>ConflictView</scope><name>childrenChanged</name></member>
+      <member refid="classjuce_1_1Component_1a75ec7a43ed773d35c3309ce028559de8" prot="public" virt="virtual"><scope>ConflictView</scope><name>colourChanged</name></member>
+      <member refid="classjuce_1_1Component_1a8eca44b2145f084bd354edc8db696ad7" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>Component</name></member>
+      <member refid="classjuce_1_1Component_1af5adb3418df9abb2bf8a5b5376ac3a01" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>Component</name></member>
+      <member refid="class_conflict_view_1ac478a5e8e5c4ce777fa70a89e7c2276a" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>ConflictView</name></member>
+      <member refid="classjuce_1_1Component_1a0063f788f01484e821535209c6938537" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>contains</name></member>
+      <member refid="classjuce_1_1Component_1ad135c1cba96deed34a67c1d78c3ddc5a" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>contains</name></member>
+      <member refid="classjuce_1_1Component_1a188277f08097547aeed9abcfb0057d02" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>copyAllExplicitColoursTo</name></member>
+      <member refid="classjuce_1_1Component_1a95bb57df0447483de6127661178b69a2" prot="public" virt="virtual"><scope>ConflictView</scope><name>createAccessibilityHandler</name></member>
+      <member refid="classjuce_1_1Component_1a1fc9aaf708e5349095e17ff746348457" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>createComponentSnapshot</name></member>
+      <member refid="classjuce_1_1Component_1a89ae12304d481943462a2b22436287d5" prot="public" virt="virtual"><scope>ConflictView</scope><name>createFocusTraverser</name></member>
+      <member refid="classjuce_1_1Component_1a91bf4b1d9837aca8688f5c7266d0aa7a" prot="public" virt="virtual"><scope>ConflictView</scope><name>createKeyboardFocusTraverser</name></member>
+      <member refid="classjuce_1_1Component_1a0be5d779a36fd22ee741e969f0a16bd6" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>deleteAllChildren</name></member>
+      <member refid="classjuce_1_1Component_1a8d9436fe29f1d4fa595be11dee5b7961" prot="public" virt="virtual"><scope>ConflictView</scope><name>enablementChanged</name></member>
+      <member refid="classjuce_1_1Component_1ab5751ead80ad245c08895b8bddbd7680" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>enterModalState</name></member>
+      <member refid="classjuce_1_1Component_1a4343b1aa375e7870b8d07eb25147c0b2" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>exitModalState</name></member>
+      <member refid="classjuce_1_1Component_1a0e1a6a4c70b52ae625601960589b0112" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>findChildWithID</name></member>
+      <member refid="classjuce_1_1Component_1ab858d73201f7fed14b04f1f79e5c9b58" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>findColour</name></member>
+      <member refid="classjuce_1_1Component_1a4710209bc05c2bdd2317126a05964054" prot="public" virt="virtual"><scope>ConflictView</scope><name>findControlAtPoint</name></member>
+      <member refid="classjuce_1_1Component_1a5da2a3cd0b7688a98efd62d65ef9cd4d" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>findFocusContainer</name></member>
+      <member refid="classjuce_1_1Component_1aebc08e14047fa4a725920a8929f66e90" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>findKeyboardFocusContainer</name></member>
+      <member refid="classjuce_1_1Component_1ab452f1f9f154bce888a866b8f0f3adde" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>findParentComponentOfClass</name></member>
+      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8aaa0c7a109e37a0b15bfbae4e09df19073" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>focusChangedByMouseClick</name></member>
+      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8aa0802de503d9e83fa04db2b61a60222fa" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>focusChangedByTabKey</name></member>
+      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8aa44f0ae2dc6812f8480beb1eccd9f8edd" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>focusChangedDirectly</name></member>
+      <member refid="classjuce_1_1Component_1aa764d0b8a16859e800a79e7cca6f4d4b" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>FocusChangeDirection</name></member>
+      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8a" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>FocusChangeType</name></member>
+      <member refid="classjuce_1_1Component_1a8fac6e7ef1cc754a3264f2770f96dfdf" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>FocusContainerType</name></member>
+      <member refid="class_conflict_view_1af2bcbda6c063520cad5bf4013e005094" prot="public" virt="virtual"><scope>ConflictView</scope><name>focusGained</name></member>
+      <member refid="classjuce_1_1Component_1aeb4900a31b1e512d4b6dd4531c0e883f" prot="public" virt="virtual"><scope>ConflictView</scope><name>focusGainedWithDirection</name></member>
+      <member refid="classjuce_1_1Component_1a61e988d57f0b52edd3f8320d67bf9ce2" prot="public" virt="virtual"><scope>ConflictView</scope><name>focusLost</name></member>
+      <member refid="classjuce_1_1Component_1a635edd8a9ef190099f3aa1023f342163" prot="public" virt="virtual"><scope>ConflictView</scope><name>focusOfChildComponentChanged</name></member>
+      <member refid="classjuce_1_1Component_1a861fb2ec2cd56732e46f818c28029151" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getAccessibilityHandler</name></member>
+      <member refid="classjuce_1_1Component_1a81bf838a2c85a59f2240988d18df937b" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getAlpha</name></member>
+      <member refid="classjuce_1_1Component_1a5ebab47d46f8d67881c4189bbb0e7ea9" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getApproximateScaleFactorForComponent</name></member>
+      <member refid="classjuce_1_1Component_1a47d3c5649acb07be6e7cb9e8a609c66e" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getBottom</name></member>
+      <member refid="classjuce_1_1Component_1a8a69adc111c2e30a48f0f01004bc5754" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getBounds</name></member>
+      <member refid="classjuce_1_1Component_1a0828613016832c82866bb28e1221cfa9" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getBoundsInParent</name></member>
+      <member refid="classjuce_1_1Component_1acba6708c8c5742509e95fd1d84492431" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getCachedComponentImage</name></member>
+      <member refid="classjuce_1_1Component_1aa7195794eb5f3fc3666537be9160eedf" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getChildComponent</name></member>
+      <member refid="classjuce_1_1Component_1aee9b64eb905cd35f38e7bfd9242f4b75" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getChildren</name></member>
+      <member refid="classjuce_1_1Component_1af422dddbe5cea14c642c7cdad474f256" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getComponentAt</name></member>
+      <member refid="classjuce_1_1Component_1ad40d5dc42b9a54a31711e4afe315e5d7" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getComponentAt</name></member>
+      <member refid="classjuce_1_1Component_1a48da13115c67ea0402f2955e5b40cd8c" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getComponentAt</name></member>
+      <member refid="classjuce_1_1Component_1ab9e4854d1401eb610e699e703317e7d4" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getComponentEffect</name></member>
+      <member refid="classjuce_1_1Component_1ae7d466d08dfb5b04c2359950d0cc61cd" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getComponentID</name></member>
+      <member refid="classjuce_1_1Component_1ad26c9d8273fc6efce072b4ab7b5fc44b" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getCurrentlyFocusedComponent</name></member>
+      <member refid="classjuce_1_1Component_1af69c76dcc83457932faeda609d23f8dc" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getCurrentlyModalComponent</name></member>
+      <member refid="classjuce_1_1Component_1aa5e59f62418294a04f5aa89a422bdede" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getDescription</name></member>
+      <member refid="classjuce_1_1Component_1ad76437b43c97c0da1020584f83dbbfa3" prot="public" virt="virtual"><scope>ConflictView</scope><name>getDesktopScaleFactor</name></member>
+      <member refid="classjuce_1_1Component_1a61746e7e6eed7a9b1c906f62863f373d" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getExplicitFocusOrder</name></member>
+      <member refid="class_conflict_view_1a03dc535906a9c8dee74bb1a42f66c4ca" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getFile</name></member>
+      <member refid="classjuce_1_1Component_1a5b7a932d5731db79424fbc8acd247805" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getHeight</name></member>
+      <member refid="classjuce_1_1Component_1a88e09219d4ea9e02d35e519910d6c2ef" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getHelpText</name></member>
+      <member refid="classjuce_1_1Component_1a5319d7aff41cdcaab4cec75f4366fdfe" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getIndexOfChildComponent</name></member>
+      <member refid="classjuce_1_1Component_1a91ac6ce4559a3ae2916cfc6038486bd2" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getInterceptsMouseClicks</name></member>
+      <member refid="classjuce_1_1Component_1a5ee47109487d424a2183bb96583e7ac5" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getLocalArea</name></member>
+      <member refid="classjuce_1_1Component_1a4c72e1d0a9551b929a7bc821f218d583" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getLocalArea</name></member>
+      <member refid="classjuce_1_1Component_1ad886e26b7514369fe38fdc03074b7c80" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getLocalBounds</name></member>
+      <member refid="classjuce_1_1Component_1a691f50778f5c95633d16386e43972659" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getLocalPoint</name></member>
+      <member refid="classjuce_1_1Component_1a400f38e402d08f7b48ddc6822caba872" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getLocalPoint</name></member>
+      <member refid="classjuce_1_1Component_1ad55f2def99fd7d05f6a71ef505e1a43b" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getLookAndFeel</name></member>
+      <member refid="classjuce_1_1Component_1a9e9ed60ca769fec975be0422e17771f5" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getMouseClickGrabsKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1aadd8c51764dfe1bc783e75d9db9e659e" prot="public" virt="virtual"><scope>ConflictView</scope><name>getMouseCursor</name></member>
+      <member refid="classjuce_1_1Component_1a928b93c97b1f768dc5d5567867c3daa5" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getMouseXYRelative</name></member>
+      <member refid="classjuce_1_1Component_1afcf312f334d4236f335e40da9dabc934" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getName</name></member>
+      <member refid="classjuce_1_1Component_1a3d625890b17bbb95be95b357388702f5" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getNumChildComponents</name></member>
+      <member refid="classjuce_1_1Component_1a2c9aba5566991dd0ae4f8a08af144693" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getNumCurrentlyModalComponents</name></member>
+      <member refid="classjuce_1_1Component_1a3c12bd5015ba92302218485f30410326" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getParentComponent</name></member>
+      <member refid="classjuce_1_1Component_1af98643759ffd0041e9d9a141ff624da4" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getParentHeight</name></member>
+      <member refid="classjuce_1_1Component_1abf129e6ea5d7d7c500d1e576d69a4b87" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getParentMonitorArea</name></member>
+      <member refid="classjuce_1_1Component_1ad97bc006524760c15051a4ae87078221" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getParentWidth</name></member>
+      <member refid="classjuce_1_1Component_1ad13a2ae74f3e252382a58cf3e1e92a58" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getPeer</name></member>
+      <member refid="classjuce_1_1Component_1a56f3175c80b86f25f9298798bc4951b6" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getPosition</name></member>
+      <member refid="classjuce_1_1Component_1ad4adb892000b19ebaf0a9b3b2ee0de6a" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getPositioner</name></member>
+      <member refid="classjuce_1_1Component_1a96a23a7449685d037d8284b18bd9f115" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getProperties</name></member>
+      <member refid="classjuce_1_1Component_1a76057a160282f00fbb237b2116d976a4" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getProperties</name></member>
+      <member refid="classjuce_1_1Component_1af6d233ceaba85b8e07fda92a0c497425" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getRight</name></member>
+      <member refid="classjuce_1_1Component_1a90515286f36d1a4ac148eed78575c83f" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getScreenBounds</name></member>
+      <member refid="classjuce_1_1Component_1adb0eb5140270debae6b5677da07208fc" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getScreenPosition</name></member>
+      <member refid="classjuce_1_1Component_1a498f66e1c0713a97a110ef9b26c97a06" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getScreenX</name></member>
+      <member refid="classjuce_1_1Component_1a3ba2d8019db6a8e1af2085120f52a605" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getScreenY</name></member>
+      <member refid="classjuce_1_1Component_1a3608be9beaa50ab2631662e4ed27eda7" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getTitle</name></member>
+      <member refid="classjuce_1_1Component_1a1ae53e428bcf27364f85c17290b7dcef" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getTopLevelComponent</name></member>
+      <member refid="classjuce_1_1Component_1a0af216b2700b73bd72692cc1d9865862" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getTransform</name></member>
+      <member refid="classjuce_1_1Component_1ad0ae1847969cde001545ec02a1d5b360" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getViewportIgnoreDragFlag</name></member>
+      <member refid="classjuce_1_1Component_1acee8ceae1aba30f259f1f5df5aed049d" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getWantsKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1ac109beb72e9dafdc724da22b8cb883c0" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getWidth</name></member>
+      <member refid="classjuce_1_1Component_1a3cd89280b3300f41bd466b8bdee8d257" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getWindowHandle</name></member>
+      <member refid="classjuce_1_1Component_1a6123617cab9d2d3f845902ea75c31814" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getX</name></member>
+      <member refid="classjuce_1_1Component_1aa3b86cc30f7794e19d1319b94ce831be" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getY</name></member>
+      <member refid="classjuce_1_1Component_1a252b2f1df8d4c6002b31548c128f0bf6" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>giveAwayKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1a5d3e328e9134d2a336d649b2657bb8d8" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>grabKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1aa4881c3c7756f4bbba1a6e21e35e233d" prot="public" virt="virtual"><scope>ConflictView</scope><name>handleCommandMessage</name></member>
+      <member refid="classjuce_1_1Component_1a15ac0055ccf4b3fe8672888f39633ed9" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>hasFocusOutline</name></member>
+      <member refid="classjuce_1_1Component_1a837a836f8747415983a6861bbd7498af" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>hasKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1a0f886e435a8eb6b8eb186609f364f289" prot="public" virt="virtual"><scope>ConflictView</scope><name>hitTest</name></member>
+      <member refid="classjuce_1_1Component_1a141cb6fe3de0a3bbec35fe39499aae9e" prot="public" virt="virtual"><scope>ConflictView</scope><name>inputAttemptWhenModal</name></member>
+      <member refid="classjuce_1_1Component_1af215330457ff0deb2ed19d0056a62b26" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>invalidateAccessibilityHandler</name></member>
+      <member refid="classjuce_1_1Component_1a6f01cc73d1ec9659ff344315e5cbe6aa" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>invalidateCachedImageResources</name></member>
+      <member refid="classjuce_1_1Component_1a17294dde2e6a1ddeb45ddcf2eede6ed1" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isAccessible</name></member>
+      <member refid="classjuce_1_1Component_1a5332d39cb9faa185b002859f00865df4" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isAlwaysOnTop</name></member>
+      <member refid="classjuce_1_1Component_1a84a9d0703bef594f5d6affb0fdfc0757" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isBroughtToFrontOnMouseClick</name></member>
+      <member refid="classjuce_1_1Component_1a04c5272d3f216423818a0265b2da0d00" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isColourSpecified</name></member>
+      <member refid="classjuce_1_1Component_1a83a8035d965040eb491d106747899799" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isCurrentlyBlockedByAnotherModalComponent</name></member>
+      <member refid="classjuce_1_1Component_1af1c8576d80384e2d502bd6a05b1540fe" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isCurrentlyModal</name></member>
+      <member refid="classjuce_1_1Component_1ac936a5feadcb2a6f46d84e30e3483d17" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isEnabled</name></member>
+      <member refid="classjuce_1_1Component_1ac560662f8aba5a430f96d7986262503d" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isFocusContainer</name></member>
+      <member refid="classjuce_1_1Component_1aa24707eaa3440890e7d28838e6b1cc5a" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isKeyboardFocusContainer</name></member>
+      <member refid="classjuce_1_1Component_1a119d6eee118aca81af113f00b75497ae" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isMouseButtonDown</name></member>
+      <member refid="classjuce_1_1Component_1a9a395e3a065f8b702bbf7019eaf5606c" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isMouseButtonDownAnywhere</name></member>
+      <member refid="classjuce_1_1Component_1abac64674667262f9d3d7fd365b9c70e0" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isMouseOver</name></member>
+      <member refid="classjuce_1_1Component_1a2b336a5c5280dc82dc99d8ed1ba05749" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isMouseOverOrDragging</name></member>
+      <member refid="classjuce_1_1Component_1a92e991ac858aee5c340427ef3f888e50" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isOnDesktop</name></member>
+      <member refid="classjuce_1_1Component_1a53e31728c79c297ab73113b4153aa1ef" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isOpaque</name></member>
+      <member refid="classjuce_1_1Component_1ab5d0123f377bf953f3b7362ab7d2f132" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isPaintingUnclipped</name></member>
+      <member refid="classjuce_1_1Component_1aa776ecb6c825eecbc8b58b7ae329975f" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isParentOf</name></member>
+      <member refid="classjuce_1_1Component_1a6be8f086c546deff3b8865df2c00d16b" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isShowing</name></member>
+      <member refid="classjuce_1_1Component_1a5f594d0c2538fe6b839c906bbb4d262d" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isTransformed</name></member>
+      <member refid="classjuce_1_1Component_1a38e3667e21d7f9ac222699597e8930e7" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>isVisible</name></member>
+      <member refid="classjuce_1_1Component_1a8e5d67f475076b225e157dcab0895f4d" prot="public" virt="virtual"><scope>ConflictView</scope><name>keyPressed</name></member>
+      <member refid="classjuce_1_1Component_1a87b407d67bd47cb238114cc55f74474b" prot="public" virt="virtual"><scope>ConflictView</scope><name>keyStateChanged</name></member>
+      <member refid="class_conflict_view_1a91ea29fbbde3b3562450d0c1ff1e82d7" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>labelRows</name></member>
+      <member refid="class_conflict_view_1aa6dff35e25d3bd64ef3bdd12278a7a17" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>labels</name></member>
+      <member refid="classjuce_1_1Component_1a9f02070fbc6984642898d657a37f0dd3" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>localAreaToGlobal</name></member>
+      <member refid="classjuce_1_1Component_1ab5a932015f46a85bb803282d97e0d5a0" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>localAreaToGlobal</name></member>
+      <member refid="classjuce_1_1Component_1acd96b47d21fb902a8155dbf75b112acf" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>localPointToGlobal</name></member>
+      <member refid="classjuce_1_1Component_1aca7ef1076cad3b7ea920e53a0e4c6d9d" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>localPointToGlobal</name></member>
+      <member refid="classjuce_1_1Component_1a4fa8b36a84a2f14884bf747861d3af14" prot="public" virt="virtual"><scope>ConflictView</scope><name>lookAndFeelChanged</name></member>
+      <member refid="classjuce_1_1Component_1a6f8d23a3dfcc0c2263ee7a35f62bbb98" prot="public" virt="virtual"><scope>ConflictView</scope><name>minimisationStateChanged</name></member>
+      <member refid="classjuce_1_1Component_1af012ae5941d04dcb93a15b7d2b2bf2e5" prot="public" virt="virtual"><scope>ConflictView</scope><name>modifierKeysChanged</name></member>
+      <member refid="classjuce_1_1Component_1abbc89da2d3a8bcc6a19564fafe14c022" prot="public" virt="virtual"><scope>ConflictView</scope><name>mouseDoubleClick</name></member>
+      <member refid="classjuce_1_1Component_1af1d323cdfc7462ae088f7e4ae7170bc2" prot="public" virt="virtual"><scope>ConflictView</scope><name>mouseDown</name></member>
+      <member refid="classjuce_1_1Component_1a0fcca5205b830b29437ce7ab919c8a03" prot="public" virt="virtual"><scope>ConflictView</scope><name>mouseDrag</name></member>
+      <member refid="classjuce_1_1Component_1a89a75131d27e71ab8d59e11315a0aaef" prot="public" virt="virtual"><scope>ConflictView</scope><name>mouseEnter</name></member>
+      <member refid="classjuce_1_1Component_1a7e7d117c49de18f20418b5525b928476" prot="public" virt="virtual"><scope>ConflictView</scope><name>mouseExit</name></member>
+      <member refid="classjuce_1_1Component_1a035ac341fe3bdfbd192e4e52e65a6321" prot="public" virt="virtual"><scope>ConflictView</scope><name>mouseMagnify</name></member>
+      <member refid="classjuce_1_1Component_1a2108d2025005fcaaf5432c0103f7bef1" prot="public" virt="virtual"><scope>ConflictView</scope><name>mouseMove</name></member>
+      <member refid="classjuce_1_1Component_1a7bcba00dd9de0243c64a3bdd243e546c" prot="public" virt="virtual"><scope>ConflictView</scope><name>mouseUp</name></member>
+      <member refid="classjuce_1_1Component_1ac4e550aa5f0067f2673a74a2f78bec4e" prot="public" virt="virtual"><scope>ConflictView</scope><name>mouseWheelMove</name></member>
+      <member refid="classjuce_1_1Component_1a06c8aa291c5209b045b0a2955291da47" prot="public" virt="virtual"><scope>ConflictView</scope><name>moved</name></member>
+      <member refid="classjuce_1_1Component_1a0158694e8f42b7cbe83071d319f472d5" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>moveKeyboardFocusToSibling</name></member>
+      <member refid="class_conflict_view_1a081f993a587e35a74f3c2250c9cb444b" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>numPanes</name></member>
+      <member refid="classjuce_1_1Component_1aee2f4baa8b5e05a1a8ff099ef33e23ba" prot="public" virt="virtual"><scope>ConflictView</scope><name>paint</name></member>
+      <member refid="classjuce_1_1Component_1a04cb5e9c37e2c043d5ebad5d7708aac9" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>paintEntireComponent</name></member>
+      <member refid="classjuce_1_1Component_1a41c4182ac0b65c685145e270cf70b287" prot="public" virt="virtual"><scope>ConflictView</scope><name>paintOverChildren</name></member>
+      <member refid="classjuce_1_1Component_1ac7d4178571f7cfb6087175ccaf295a94" prot="public" virt="virtual"><scope>ConflictView</scope><name>parentHierarchyChanged</name></member>
+      <member refid="classjuce_1_1Component_1a57ddce458149e0c61b5dc30bcde65bc7" prot="public" virt="virtual"><scope>ConflictView</scope><name>parentSizeChanged</name></member>
+      <member refid="classjuce_1_1Component_1a875c0680228d0b246f87f8a038ff6b4b" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>postCommandMessage</name></member>
+      <member refid="classjuce_1_1Component_1a41cf3620107ee85c793ef658e81f7175" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>proportionOfHeight</name></member>
+      <member refid="classjuce_1_1Component_1a06269c7e4691852353960e510265374f" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>proportionOfWidth</name></member>
+      <member refid="classjuce_1_1Component_1a5256dfe10e8d0fe855955f84da070f4d" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>reallyContains</name></member>
+      <member refid="classjuce_1_1Component_1afaa7c01bd839da26e1c8ed6276511929" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>reallyContains</name></member>
+      <member refid="classjuce_1_1Component_1aab256cd1d4ebc06d15bd4e46c720cc2c" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>removeAllChildren</name></member>
+      <member refid="classjuce_1_1Component_1aa5c55b1b36db653dfd5a8d2b6555f98b" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>removeChildComponent</name></member>
+      <member refid="classjuce_1_1Component_1ac17f54978ca3b11ca258c91a1682b078" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>removeChildComponent</name></member>
+      <member refid="classjuce_1_1Component_1aa87d640771e8185ef3f4f6ff1844a3b2" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>removeColour</name></member>
+      <member refid="classjuce_1_1Component_1a14b57c983629aa6c61b1471e4a7601a6" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>removeComponentListener</name></member>
+      <member refid="classjuce_1_1Component_1a39181675b0bda44aa2a32a2b5773e759" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>removeFromDesktop</name></member>
+      <member refid="classjuce_1_1Component_1af3f592f985fd53ebe13bdd1d29019749" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>removeKeyListener</name></member>
+      <member refid="classjuce_1_1Component_1a92ac247aa6af5c14971143789ef12a7e" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>removeMouseListener</name></member>
+      <member refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>repaint</name></member>
+      <member refid="classjuce_1_1Component_1a3cc6d9cdf49c4aa3cd96e04c184026ed" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>repaint</name></member>
+      <member refid="classjuce_1_1Component_1a2941de5459d6e640ac1e7657517c0553" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>repaint</name></member>
+      <member refid="class_conflict_view_1a3a76550c7ac1fc61b037ea216432a5ea" prot="public" virt="virtual"><scope>ConflictView</scope><name>resized</name></member>
+      <member refid="classjuce_1_1Component_1aa3901d48aea078a30bfdf63f3652ac42" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>runModalLoop</name></member>
+      <member refid="classjuce_1_1Component_1a747ecd4dd166ec1c6f5508a1e6eab9c5" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>sendLookAndFeelChange</name></member>
+      <member refid="classjuce_1_1Component_1a25a51c7896cf01093ff7af26ed0f3ec7" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setAccessible</name></member>
+      <member refid="classjuce_1_1Component_1a78f5c06806c3d0cc9a3330b16e1cee7f" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setAlpha</name></member>
+      <member refid="classjuce_1_1Component_1a7f2af71c2c981fb7c43d7262563d185f" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setAlwaysOnTop</name></member>
+      <member refid="classjuce_1_1Component_1ab0878fbc1094b820133124bdd2452630" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setBounds</name></member>
+      <member refid="classjuce_1_1Component_1a7a916faf0263292e88d89419ff709239" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setBounds</name></member>
+      <member refid="classjuce_1_1Component_1a288e82a5acae9c1389e594a1f1832e76" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setBoundsInset</name></member>
+      <member refid="classjuce_1_1Component_1afe69542dfb3d274a4519b3bc53162fe9" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setBoundsRelative</name></member>
+      <member refid="classjuce_1_1Component_1ac01cfcc312051afb4467ab3067969466" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setBoundsRelative</name></member>
+      <member refid="classjuce_1_1Component_1a9a0f1e7f54c5c9bacebc3dd028f71525" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setBoundsToFit</name></member>
+      <member refid="classjuce_1_1Component_1a239b0ed188460aed4382c670b5afb5e5" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setBroughtToFrontOnMouseClick</name></member>
+      <member refid="classjuce_1_1Component_1aaee47f5eae3503983f5761e6b7768615" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setBufferedToImage</name></member>
+      <member refid="classjuce_1_1Component_1afa6b11822a8f9aae17f7d08b73b8a2de" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setCachedComponentImage</name></member>
+      <member refid="classjuce_1_1Component_1a86f714a4ee23934ffb92e8cb7cc9dd5c" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setCentrePosition</name></member>
+      <member refid="classjuce_1_1Component_1a968a81c9078c32928f52ad63da2c751b" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setCentrePosition</name></member>
+      <member refid="classjuce_1_1Component_1a2d3dec0f18b45f9e5308205b3728cf3a" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setCentreRelative</name></member>
+      <member refid="classjuce_1_1Component_1ab4a634bff4274ede3c56d86fdfcfcde3" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setColour</name></member>
+      <member refid="classjuce_1_1Component_1adb681d4dba945fd23faa006fa5c4b1c2" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setComponentEffect</name></member>
+      <member refid="classjuce_1_1Component_1a190b586046ade66445e0ed23c2e9587f" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setComponentID</name></member>
+      <member refid="classjuce_1_1Component_1a842845eee5be204fa512b13e0ef13a4b" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setDescription</name></member>
+      <member refid="classjuce_1_1Component_1a8a3928e0a8124fc44a24dfc11afbaf91" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setEnabled</name></member>
+      <member refid="classjuce_1_1Component_1ad5b9e906fd9222cc67686bb080cbae58" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setExplicitFocusOrder</name></member>
+      <member refid="class_conflict_view_1af4a5f23dd0a1d652b382045d537583b0" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>setFocus</name></member>
+      <member refid="classjuce_1_1Component_1a54d2dd432e5d4ba549c6e66349a0c13b" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setFocusContainerType</name></member>
+      <member refid="classjuce_1_1Component_1ab76b1a1cbac597be27c63b081f62c1ca" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setHasFocusOutline</name></member>
+      <member refid="classjuce_1_1Component_1ad84ab870f0f31829fac6d9714ecf4558" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setHelpText</name></member>
+      <member refid="classjuce_1_1Component_1a2b0bfe259bcbc2e4f87d972aba0d0f1c" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setInterceptsMouseClicks</name></member>
+      <member refid="class_conflict_view_1a9148101c955204de16c93cdd8d51eca8" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>setLabels</name></member>
+      <member refid="classjuce_1_1Component_1a07777e2f034b1c47efc66967f98bdfa0" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setLookAndFeel</name></member>
+      <member refid="classjuce_1_1Component_1abae9ee1cc71155087c5096b45cac9e39" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setMouseClickGrabsKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1a86eae51f335c478f4638746b15f9d1ec" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setMouseCursor</name></member>
+      <member refid="classjuce_1_1Component_1a8a7af7334f6136ed745b82a1b55d93d1" prot="public" virt="virtual"><scope>ConflictView</scope><name>setName</name></member>
+      <member refid="classjuce_1_1Component_1a862fe9788d2f2a16f9ad2bb7d8f2e0ec" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setOpaque</name></member>
+      <member refid="classjuce_1_1Component_1a7e94e31b62cbc8fb6b45b2a6343bdd18" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setPaintingIsUnclipped</name></member>
+      <member refid="classjuce_1_1Component_1a4add225c19023c515716f92d019393ae" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setPositioner</name></member>
+      <member refid="classjuce_1_1Component_1a16cfaf51a53a0189ea7570e48eb8eb61" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setRepaintsOnMouseActivity</name></member>
+      <member refid="classjuce_1_1Component_1ab11f2db9935bf7a7c1e2661007ffdeb7" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setSize</name></member>
+      <member refid="classjuce_1_1Component_1a51b89d7bd4d43ef495f21ceab8c008e6" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setTitle</name></member>
+      <member refid="classjuce_1_1Component_1add1c618e3d0e20b9e62869a66002325d" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setTopLeftPosition</name></member>
+      <member refid="classjuce_1_1Component_1a0661a33109295bb9e08412a7334e7db8" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setTopLeftPosition</name></member>
+      <member refid="classjuce_1_1Component_1a754ab9b1b4d61c3a336c3d59e64c12fc" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setTopRightPosition</name></member>
+      <member refid="classjuce_1_1Component_1a90974e83bd3d35520231ed8912cca171" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setTopRightPosition</name></member>
+      <member refid="classjuce_1_1Component_1a10e1f90d330f51fcc2010219c02051c9" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setTransform</name></member>
+      <member refid="classjuce_1_1Component_1ad661b379b482222e0d59da5c7b6b07a1" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setViewportIgnoreDragFlag</name></member>
+      <member refid="classjuce_1_1Component_1ac85c5bf98ad6ffc1a252cad38f1aca40" prot="public" virt="virtual"><scope>ConflictView</scope><name>setVisible</name></member>
+      <member refid="classjuce_1_1Component_1ab7ddcb4bf8a7c6534f6e1d9a22e6330b" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>setWantsKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1a66265db6f483d493d0f3ccdddad65b25" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>toBack</name></member>
+      <member refid="classjuce_1_1Component_1a253c1e1027791f67f7aa6e4261ca604f" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>toBehind</name></member>
+      <member refid="classjuce_1_1Component_1a68b9958705577cf5ed361210b29f3a4e" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>toFront</name></member>
+      <member refid="classjuce_1_1Component_1a3473c2f12f1da1cad74ce2e7f38b2239" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>unfocusAllComponents</name></member>
+      <member refid="classjuce_1_1Component_1aceedc525d7b689b85d3f60027418131c" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>updateMouseCursor</name></member>
+      <member refid="classjuce_1_1Component_1ab854fa4dae56ad80bf408dbbe6310bdb" prot="public" virt="virtual"><scope>ConflictView</scope><name>userTriedToCloseWindow</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1ac26fa68e6f4625f71b52ab6fe776e0dc" prot="private" virt="virtual"><scope>ConflictView</scope><name>valueTreeChildAdded</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1a5fb2f9f798c9ebb48235ba15759fd48b" prot="private" virt="virtual"><scope>ConflictView</scope><name>valueTreeChildOrderChanged</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1a09dc85f9c71389f2801c9a7bc582ae1b" prot="private" virt="virtual"><scope>ConflictView</scope><name>valueTreeChildRemoved</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1a2e39febd013de0ff7da23a5b574055db" prot="private" virt="virtual"><scope>ConflictView</scope><name>valueTreeParentChanged</name></member>
+      <member refid="class_conflict_view_1a4ebc1799a035dd9c4b5dd42fcb0a90ee" prot="private" virt="virtual"><scope>ConflictView</scope><name>valueTreePropertyChanged</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1aa46de90c3746a395792a632219e404f2" prot="private" virt="virtual"><scope>ConflictView</scope><name>valueTreeRedirected</name></member>
+      <member refid="class_conflict_view_1a5dd2afc8a7a7488110a336a32445bfc1" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>versions</name></member>
+      <member refid="classjuce_1_1Component_1a7affbdd36141b5e8dfbfc13fc5c4d128" prot="public" virt="virtual"><scope>ConflictView</scope><name>visibilityChanged</name></member>
+      <member refid="classjuce_1_1Component_1af05a47b1a669b0af6d0ad39f71a8de75" prot="public" virt="virtual"><scope>ConflictView</scope><name>windowControlClickedClose</name></member>
+      <member refid="classjuce_1_1Component_1ac3252468bfe619eabc2b58bce21f44c2" prot="public" virt="virtual"><scope>ConflictView</scope><name>windowControlClickedMaximise</name></member>
+      <member refid="classjuce_1_1Component_1afa8f7596bbb458085d52c24707932d14" prot="public" virt="virtual"><scope>ConflictView</scope><name>windowControlClickedMinimise</name></member>
+      <member refid="classjuce_1_1Component_1a02e7a20532c82a435105e26d9ffd8657" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>WindowControlKind</name></member>
+      <member refid="classjuce_1_1Component_1a8f874a0cbd6600cd6d2ce5584b8e95e3" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>withDefaultMetrics</name></member>
+      <member refid="classjuce_1_1Component_1ac12a29e18888b4666c8c85b14887c62e" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>~Component</name></member>
+      <member refid="class_conflict_view_1a9054564428f5637dd470520c10aaab7b" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>~ConflictView</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1ab78745617b47f3b12726c0de220e8d9b" prot="private" virt="virtual"><scope>ConflictView</scope><name>~Listener</name></member>
+      <member refid="classjuce_1_1MouseListener_1a49d55c29b4537826f1d2d1edb3231630" prot="public" virt="virtual"><scope>ConflictView</scope><name>~MouseListener</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

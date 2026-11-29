@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_t_i_t_look_and_feel_8cpp" kind="file" language="C++">
+    <compoundname>TITLookAndFeel.cpp</compoundname>
+    <includes refid="_t_i_t_look_and_feel_8h" local="yes">TITLookAndFeel.h</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>TITLookAndFeel.cpp</label>
+        <link refid="_t_i_t_look_and_feel_8cpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>TITLookAndFeel.h</label>
+        <link refid="_t_i_t_look_and_feel_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>Files.h</label>
+        <link refid="_files_8h"/>
+      </node>
+      <node id="4">
+        <label>generated/Generated.h</label>
+        <link refid="_generated_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Identifiers.h</label>
+        <link refid="_identifiers_8h"/>
+      </node>
+      <node id="5">
+        <label>ProjectInfo.h</label>
+        <link refid="_project_info_8h"/>
+      </node>
+      <node id="7">
+        <label>Text.h</label>
+        <link refid="_text_8h"/>
+      </node>
+      <node id="3">
+        <label>JuceHeader.h</label>
+      </node>
+    </incdepgraph>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_t_i_t_look_and_feel_8h" kindref="compound">TITLookAndFeel.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3" refid="class_t_i_t_look_and_feel_1a7b4ac378264d5878ca9a1e11fa0878ef" refkind="member"><highlight class="normal"><ref refid="class_t_i_t_look_and_feel_1a7b4ac378264d5878ca9a1e11fa0878ef" kindref="member">TITLookAndFeel::TITLookAndFeel</ref>()</highlight></codeline>
+<codeline lineno="4"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1StyleCustom_1a63b67bfc61d1b4735cdc084f72e674ea" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">setSheet</ref><sp/>(<ref refid="classjam_1_1StyleManager_1a76c2b1785f61f20a2161ad92f71ff24b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::StyleManager::getStyleSheet</ref>());</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1StyleCustom_1a1c1c85b20e95430cd394c0de5f6787be" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">setAppearance</ref><sp/>(<ref refid="namespaceId_1a61ad6bbcf1f7f106a06a15980ddd4636" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::light</ref>);</highlight></codeline>
+<codeline lineno="7"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="TITLookAndFeel.cpp"/>
+  </compounddef>
+</doxygen>

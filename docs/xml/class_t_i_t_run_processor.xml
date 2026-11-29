@@ -1,0 +1,2016 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_t_i_t_run_processor" kind="class" language="C++" prot="public">
+    <compoundname>TITRunProcessor</compoundname>
+    <basecompoundref refid="classjam_1_1AsyncUpdater" prot="private" virt="non-virtual">jam::AsyncUpdater</basecompoundref>
+    <basecompoundref refid="classjuce_1_1AudioIODeviceCallback" prot="private" virt="non-virtual">juce::AudioIODeviceCallback</basecompoundref>
+    <includes refid="_t_i_t_run_processor_8h" local="no">TITRunProcessor.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1aa138e9b4ce0c6e14302f5af16dcbb970" prot="public" static="no" mutable="no">
+        <type><ref refid="classjam_1_1Registry_1a1c02e5f0c94f6b52dbd4f1e1318a0eea" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Registry::Getters</ref></type>
+        <definition>jam::Registry::Getters TITRunProcessor::userInterfaceGetters</definition>
+        <argsstring></argsstring>
+        <name>userInterfaceGetters</name>
+        <qualifiedname>TITRunProcessor::userInterfaceGetters</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="33" column="28" bodyfile="TITRunProcessor.h" bodystart="33" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" compoundref="_t_i_t_run_processor_8cpp" startline="180" endline="193">registerUserInterfaceGetters</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1ac6e5d6c3091b90f26d54bcb3114ebc40" prot="public" static="no" mutable="no">
+        <type><ref refid="classjam_1_1Registry_1ac3274748c86f8fa51a4fbb76affb8246" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Registry::Events</ref></type>
+        <definition>jam::Registry::Events TITRunProcessor::chainEvents</definition>
+        <argsstring></argsstring>
+        <name>chainEvents</name>
+        <qualifiedname>TITRunProcessor::chainEvents</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="34" column="27" bodyfile="TITRunProcessor.h" bodystart="34" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_run_processor_1a0998de3780df55cce302e6ccb985443b" compoundref="_t_i_t_run_processor_8cpp" startline="195" endline="201">registerChainEvents</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1ae7ccba8bf4e53a5d647bf59ed363dd5f" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>int</type>
+        <definition>int TITRunProcessor::defaultHistoryCapacity</definition>
+        <argsstring></argsstring>
+        <name>defaultHistoryCapacity</name>
+        <qualifiedname>TITRunProcessor::defaultHistoryCapacity</qualifiedname>
+        <initializer>{ 10000 }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="54" column="26" bodyfile="TITRunProcessor.h" bodystart="54" bodyend="54"/>
+        <referencedby refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" compoundref="_t_i_t_run_processor_8cpp" startline="74" endline="84">clearHistory</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="110" endline="124">prepare</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1a046f29152f9e116c6945439c041e22ee" prot="private" static="no" mutable="no">
+        <type><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref> &amp;</type>
+        <definition>TITModel&amp; TITRunProcessor::model</definition>
+        <argsstring></argsstring>
+        <name>model</name>
+        <qualifiedname>TITRunProcessor::model</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="56" column="14" bodyfile="TITRunProcessor.h" bodystart="56" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="108">getWinsize</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" compoundref="_t_i_t_run_processor_8cpp" startline="152" endline="178">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="237" endline="249">run</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1aeff7f0c6dfc65b252b492b09699c578e" prot="private" static="no" mutable="no">
+        <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref></type>
+        <definition>const juce::Identifier TITRunProcessor::tag</definition>
+        <argsstring></argsstring>
+        <name>tag</name>
+        <qualifiedname>TITRunProcessor::tag</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="57" column="28" bodyfile="TITRunProcessor.h" bodystart="57" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="108">getWinsize</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" compoundref="_t_i_t_run_processor_8cpp" startline="152" endline="178">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="237" endline="249">run</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1a9c611e1113faeace219ecc9adf28fa81" prot="private" static="no" mutable="no">
+        <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref></type>
+        <definition>const juce::Identifier TITRunProcessor::terminalTag</definition>
+        <argsstring></argsstring>
+        <name>terminalTag</name>
+        <qualifiedname>TITRunProcessor::terminalTag</qualifiedname>
+        <initializer>{ <ref refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Format::toType</ref> (<ref refid="namespaceId_1abbe9ca76d7f954cd726fef5cd485f3e7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::terminal</ref>) }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="58" column="28" bodyfile="TITRunProcessor.h" bodystart="58" bodyend="58"/>
+        <referencedby refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" compoundref="_t_i_t_run_processor_8cpp" startline="152" endline="178">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="133" endline="144">writePendingData</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1ac7d869cce03f8c2c3aa3c76cfc5c3841" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1Model" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Model</ref></type>
+        <definition>jam::Model TITRunProcessor::state</definition>
+        <argsstring></argsstring>
+        <name>state</name>
+        <qualifiedname>TITRunProcessor::state</qualifiedname>
+        <initializer>{ <ref refid="class_t_i_t_run_processor_1a9c611e1113faeace219ecc9adf28fa81" kindref="member">terminalTag</ref> }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="59" column="16" bodyfile="TITRunProcessor.h" bodystart="59" bodyend="59"/>
+        <referencedby refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" compoundref="_t_i_t_run_processor_8cpp" startline="152" endline="178">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" compoundref="_t_i_t_run_processor_8cpp" startline="180" endline="193">registerUserInterfaceGetters</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="133" endline="144">writePendingData</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1ae039b990a4ff20688adf27b05dca7423" prot="private" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="classjam_1_1Model_1_1ParameterAttachment" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Model::ParameterAttachment</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;jam::Model::ParameterAttachment&gt; TITRunProcessor::winsizeAttachment</definition>
+        <argsstring></argsstring>
+        <name>winsizeAttachment</name>
+        <qualifiedname>TITRunProcessor::winsizeAttachment</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="60" column="21" bodyfile="TITRunProcessor.h" bodystart="60" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1TerminalProcessor_1aaf137d20fbcfee02b10b3a65757f9a5f" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalProcessor::Events</ref></type>
+        <definition>jam::TerminalProcessor::Events TITRunProcessor::events</definition>
+        <argsstring></argsstring>
+        <name>events</name>
+        <qualifiedname>TITRunProcessor::events</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="61" column="36" bodyfile="TITRunProcessor.h" bodystart="61" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" compoundref="_t_i_t_run_processor_8cpp" startline="74" endline="84">clearHistory</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="110" endline="124">prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="126" endline="131">process</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" compoundref="_t_i_t_run_processor_8cpp" startline="152" endline="178">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="133" endline="144">writePendingData</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1aace479221f71d4ecb6ba4a1a0da7f5b8" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string TITRunProcessor::pendingInput</definition>
+        <argsstring></argsstring>
+        <name>pendingInput</name>
+        <qualifiedname>TITRunProcessor::pendingInput</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="62" column="17" bodyfile="TITRunProcessor.h" bodystart="62" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_run_processor_1a0d58eb0ca551c244264c702e3229e3f0" compoundref="_t_i_t_run_processor_8cpp" startline="203" endline="215">addInput</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="217" endline="235">setPendingInput</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1afb2a1c77481e3a90322f0b9f94b2d643" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t TITRunProcessor::pendingInputOffset</definition>
+        <argsstring></argsstring>
+        <name>pendingInputOffset</name>
+        <qualifiedname>TITRunProcessor::pendingInputOffset</qualifiedname>
+        <initializer>{ 0 }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="63" column="12" bodyfile="TITRunProcessor.h" bodystart="63" bodyend="63"/>
+        <referencedby refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="217" endline="235">setPendingInput</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1a041a34d44450002f5511ff3071df0925" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1ByteFIFO" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ByteFIFO</ref></type>
+        <definition>jam::ByteFIFO TITRunProcessor::input</definition>
+        <argsstring></argsstring>
+        <name>input</name>
+        <qualifiedname>TITRunProcessor::input</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="64" column="19" bodyfile="TITRunProcessor.h" bodystart="64" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_run_processor_1a0d58eb0ca551c244264c702e3229e3f0" compoundref="_t_i_t_run_processor_8cpp" startline="203" endline="215">addInput</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a98e8097e744d3db35971aee56539d5d1" compoundref="_t_i_t_run_processor_8cpp" startline="91" endline="99">audioDeviceAboutToStart</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="126" endline="131">process</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="217" endline="235">setPendingInput</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1ByteFIFO" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ByteFIFO</ref></type>
+        <definition>jam::ByteFIFO TITRunProcessor::images</definition>
+        <argsstring></argsstring>
+        <name>images</name>
+        <qualifiedname>TITRunProcessor::images</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="65" column="19" bodyfile="TITRunProcessor.h" bodystart="65" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_run_processor_1a98e8097e744d3db35971aee56539d5d1" compoundref="_t_i_t_run_processor_8cpp" startline="91" endline="99">audioDeviceAboutToStart</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" compoundref="_t_i_t_run_processor_8cpp" startline="74" endline="84">clearHistory</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="110" endline="124">prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="126" endline="131">process</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="133" endline="144">writePendingData</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1ad9e1f431864a188eb2aba97a2352c396" prot="private" static="no" mutable="no">
+        <type><ref refid="classjuce_1_1AbstractFifo" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::AbstractFifo</ref></type>
+        <definition>juce::AbstractFifo TITRunProcessor::liveSlots</definition>
+        <argsstring></argsstring>
+        <name>liveSlots</name>
+        <qualifiedname>TITRunProcessor::liveSlots</qualifiedname>
+        <initializer>{ <ref refid="classjam_1_1TerminalSwap_1a98aaf0d177dc1a2e3fe3c2300b221d03" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalSwap::numLiveSlots</ref> }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="66" column="24" bodyfile="TITRunProcessor.h" bodystart="66" bodyend="66"/>
+        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="126" endline="131">process</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" compoundref="_t_i_t_run_processor_8cpp" startline="180" endline="193">registerUserInterfaceGetters</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1VirtualDevice" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::VirtualDevice</ref></type>
+        <definition>jam::VirtualDevice TITRunProcessor::device</definition>
+        <argsstring></argsstring>
+        <name>device</name>
+        <qualifiedname>TITRunProcessor::device</qualifiedname>
+        <initializer>{ <ref refid="classjam_1_1VirtualDeviceType_1ae9378af34e8b26160f7d3be791b7db84" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::VirtualDeviceType::virtualDeviceTypeName</ref>, <ref refid="classjam_1_1VirtualDeviceType_1ae9378af34e8b26160f7d3be791b7db84" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::VirtualDeviceType::virtualDeviceTypeName</ref> }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="67" column="24" bodyfile="TITRunProcessor.h" bodystart="67" bodyend="67"/>
+        <referencedby refid="class_t_i_t_run_processor_1aec1bc963349a1f6265e28439b09daff9" compoundref="_t_i_t_run_processor_8cpp" startline="146" endline="150">handleAsyncUpdate</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" compoundref="_t_i_t_run_processor_8cpp" startline="47" endline="54">prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="110" endline="124">prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a0c52f0ed57ee8c0c4b3be3da6d08d479" compoundref="_t_i_t_run_processor_8cpp" startline="62" endline="66">releaseResources</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" compoundref="_t_i_t_run_processor_8h" startline="17" endline="26">restart</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="237" endline="249">run</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="217" endline="235">setPendingInput</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a66a5f91565cd69fbc9a3b005d41a87f1" compoundref="_t_i_t_run_processor_8cpp" startline="56" endline="60">start</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1adebb6f4af815abdb88b3b70d351e2ef7" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1AsyncUpdater_1_1Work" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::AsyncUpdater::Work</ref></type>
+        <definition>jam::AsyncUpdater::Work TITRunProcessor::ttyResize</definition>
+        <argsstring></argsstring>
+        <name>ttyResize</name>
+        <qualifiedname>TITRunProcessor::ttyResize</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="68" column="29" bodyfile="TITRunProcessor.h" bodystart="68" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="110" endline="124">prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" prot="private" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="classjam_1_1TerminalTTY" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalTTY</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;jam::TerminalTTY&gt; TITRunProcessor::tty</definition>
+        <argsstring></argsstring>
+        <name>tty</name>
+        <qualifiedname>TITRunProcessor::tty</qualifiedname>
+        <initializer>{ <ref refid="class_t_i_t_run_processor_1a6fe951fd19a40db6845b5818be7b00e6" kindref="member">createTTY</ref>() }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="69" column="21" bodyfile="TITRunProcessor.h" bodystart="69" bodyend="69"/>
+        <referencedby refid="class_t_i_t_run_processor_1a0aab39a9b14cf7bdd6bfa5f18e12bd5c" compoundref="_t_i_t_run_processor_8cpp" startline="251" endline="258">close</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" compoundref="_t_i_t_run_processor_8cpp" startline="47" endline="54">prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="126" endline="131">process</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="237" endline="249">run</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1a3a9aa1c0d1311caf243e69edc1cbab47" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1TerminalProcessor" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalProcessor</ref></type>
+        <definition>jam::TerminalProcessor TITRunProcessor::terminalProcessor</definition>
+        <argsstring></argsstring>
+        <name>terminalProcessor</name>
+        <qualifiedname>TITRunProcessor::terminalProcessor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="70" column="28" bodyfile="TITRunProcessor.h" bodystart="70" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_run_processor_1a98e8097e744d3db35971aee56539d5d1" compoundref="_t_i_t_run_processor_8cpp" startline="91" endline="99">audioDeviceAboutToStart</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" compoundref="_t_i_t_run_processor_8cpp" startline="74" endline="84">clearHistory</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="110" endline="124">prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="126" endline="131">process</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1a0333fdac8bf35adaf7f3dc531213a9c4" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1TerminalBuffer" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalBuffer</ref></type>
+        <definition>jam::TerminalBuffer TITRunProcessor::terminalBuffer</definition>
+        <argsstring></argsstring>
+        <name>terminalBuffer</name>
+        <qualifiedname>TITRunProcessor::terminalBuffer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="71" column="25" bodyfile="TITRunProcessor.h" bodystart="71" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" compoundref="_t_i_t_run_processor_8cpp" startline="74" endline="84">clearHistory</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="110" endline="124">prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="126" endline="131">process</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="133" endline="144">writePendingData</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1TerminalSwap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalSwap</ref></type>
+        <definition>jam::TerminalSwap TITRunProcessor::swap</definition>
+        <argsstring></argsstring>
+        <name>swap</name>
+        <qualifiedname>TITRunProcessor::swap</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="72" column="23" bodyfile="TITRunProcessor.h" bodystart="72" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" compoundref="_t_i_t_run_processor_8cpp" startline="74" endline="84">clearHistory</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="110" endline="124">prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="126" endline="131">process</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" compoundref="_t_i_t_run_processor_8cpp" startline="180" endline="193">registerUserInterfaceGetters</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="133" endline="144">writePendingData</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>TITRunProcessor::TITRunProcessor</definition>
+        <argsstring>(TITModel &amp;modelToUse, const juce::Identifier &amp;typeToUse)</argsstring>
+        <name>TITRunProcessor</name>
+        <qualifiedname>TITRunProcessor::TITRunProcessor</qualifiedname>
+        <param>
+          <type><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref> &amp;</type>
+          <declname>modelToUse</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
+          <declname>typeToUse</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="10" column="5" bodyfile="TITRunProcessor.cpp" bodystart="5" bodyend="28"/>
+        <references refid="classjam_1_1VirtualDevice_1a170ed516a9d21a08e60ebd274eb3bc3a">jam::VirtualDevice::clock</references>
+        <references refid="namespaceId_1a6aa67af0a328f1bbffc515b5744d9fa3">Id::closedLine</references>
+        <references refid="classjam_1_1Model_1ac250f7a4c969aa2d05602b9805dd63ce">jam::Model::createAndAddParameter</references>
+        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="67" endline="67">device</references>
+        <references refid="namespaceId_1a795f274899f336528386593c097edede">Id::endImage</references>
+        <references refid="namespaceId_1af902e71983fbb006dd0efea464ba935e">Id::endLine</references>
+        <references refid="namespaceId_1a1ff196aedb0db1f288445cb6868db1d8">Id::firstImage</references>
+        <references refid="namespaceId_1a94092bcbb03c06f8b12d50ff97e91a0d">Id::firstLine</references>
+        <references refid="classjam_1_1VirtualDevice_1a516153a484d04dd3ea174d7cbe8ecb57">jam::VirtualDevice::getContext</references>
+        <references refid="classjam_1_1Model_1a7ec2529e24ab07f42c0bd51be30a8529">jam::Model::getParameter</references>
+        <references refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="108">getWinsize</references>
+        <references refid="namespaceId_1a568ebcdf7fc94b54e8187fbf1e212c34">Id::heldImage</references>
+        <references refid="namespaceId_1aa294c589514a0a06049647a61f1756c9">Id::heldLine</references>
+        <references refid="namespaceId_1afab5f07785bbd34ff1af2ee04cc9adca">Id::imageIndex</references>
+        <references refid="namespaceId_1a50e2307e789002058fca7f35fad3f0a6">Id::lineIndex</references>
+        <references refid="class_t_i_t_run_processor_1a046f29152f9e116c6945439c041e22ee" compoundref="_t_i_t_run_processor_8h" startline="56">model</references>
+        <references refid="classjam_1_1TerminalSwapFile_1a950e0112c26ff9a80d9d1976069e951d">jam::TerminalSwapFile::noExtent</references>
+        <references refid="classjam_1_1TerminalSwap_1a18a1b5fa2d12f0267cb2bc8fcb42b0c2">jam::TerminalSwap::noHeldImage</references>
+        <references refid="classjam_1_1TerminalSwap_1abce787bc6735ba9aba4a2a2f4c756501">jam::TerminalSwap::noHeldLine</references>
+        <references refid="classjam_1_1TerminalTTY_1a3edbbaa446c425931c9aff886d1c9d22">jam::TerminalTTY::onBytesReady</references>
+        <references refid="classjam_1_1AsyncUpdater_1_1Work_1a187798119bcad053e2f5e8e726e4fb5f">jam::AsyncUpdater::Work::onWork</references>
+        <references refid="classjam_1_1AsyncUpdater_1_1Work_1a6c4fd7b4ca6dc5b927df788da4f34e95">jam::AsyncUpdater::Work::open</references>
+        <references refid="class_t_i_t_run_processor_1a0998de3780df55cce302e6ccb985443b" compoundref="_t_i_t_run_processor_8cpp" startline="195" endline="201">registerChainEvents</references>
+        <references refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" compoundref="_t_i_t_run_processor_8cpp" startline="152" endline="178">registerEvents</references>
+        <references refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" compoundref="_t_i_t_run_processor_8cpp" startline="180" endline="193">registerUserInterfaceGetters</references>
+        <references refid="classjam_1_1TerminalTTY_1a824bd73ed4570b5d5080d57ba081f7d9">jam::TerminalTTY::setWinsize</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
+        <references refid="class_t_i_t_run_processor_1ac7d869cce03f8c2c3aa3c76cfc5c3841" compoundref="_t_i_t_run_processor_8h" startline="59" endline="59">state</references>
+        <references refid="class_t_i_t_run_processor_1aeff7f0c6dfc65b252b492b09699c578e" compoundref="_t_i_t_run_processor_8h" startline="57">tag</references>
+        <references refid="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" compoundref="_t_i_t_run_processor_8h" startline="69" endline="69">tty</references>
+        <references refid="class_t_i_t_run_processor_1adebb6f4af815abdb88b3b70d351e2ef7" compoundref="_t_i_t_run_processor_8h" startline="68">ttyResize</references>
+        <references refid="namespaceId_1a17ad69c1be9cb5252e4f85157dc2b4db">Id::winsize</references>
+        <references refid="class_t_i_t_run_processor_1ae039b990a4ff20688adf27b05dca7423" compoundref="_t_i_t_run_processor_8h" startline="60">winsizeAttachment</references>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1acf8a017eaa58f0eaf4204d15299efbf1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>TITRunProcessor::~TITRunProcessor</definition>
+        <argsstring>() override</argsstring>
+        <name>~TITRunProcessor</name>
+        <qualifiedname>TITRunProcessor::~TITRunProcessor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="11" column="5" bodyfile="TITRunProcessor.cpp" bodystart="30" bodyend="33"/>
+        <references refid="class_t_i_t_run_processor_1a0c52f0ed57ee8c0c4b3be3da6d08d479" compoundref="_t_i_t_run_processor_8cpp" startline="62" endline="66">releaseResources</references>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITRunProcessor::prepare</definition>
+        <argsstring>()</argsstring>
+        <name>prepare</name>
+        <qualifiedname>TITRunProcessor::prepare</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="13" column="10" bodyfile="TITRunProcessor.cpp" bodystart="47" bodyend="54"/>
+        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="67" endline="67">device</references>
+        <references refid="classjam_1_1TerminalTTY_1a24af8f6d011ae327c30a61462a15ee8c">jam::TerminalTTY::getDefaultBufferSize</references>
+        <references refid="classjam_1_1VirtualDevice_1a2081feff1b0c665abaeeaab851fe1ef1">jam::VirtualDevice::open</references>
+        <references refid="class_t_i_t_run_processor_1a66a5f91565cd69fbc9a3b005d41a87f1" compoundref="_t_i_t_run_processor_8cpp" startline="56" endline="60">start</references>
+        <references refid="classjam_1_1VirtualDevice_1a9329e74d03fd155ec69f417c426d57a9">jam::VirtualDevice::stop</references>
+        <references refid="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" compoundref="_t_i_t_run_processor_8h" startline="69" endline="69">tty</references>
+        <referencedby refid="class_t_i_t_run_processor_1a98e8097e744d3db35971aee56539d5d1" compoundref="_t_i_t_run_processor_8cpp" startline="91" endline="99">audioDeviceAboutToStart</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a740d9ea67547565915ba6686ef190106" compoundref="_t_i_t_git_processor_8cpp" startline="15" endline="25">TITGitProcessor::prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1aaca90d69218d6f96579f4e9fde25c72b" compoundref="_t_i_t_run_processor_8cpp" startline="68" endline="72">restart</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1a0c52f0ed57ee8c0c4b3be3da6d08d479" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITRunProcessor::releaseResources</definition>
+        <argsstring>()</argsstring>
+        <name>releaseResources</name>
+        <qualifiedname>TITRunProcessor::releaseResources</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="14" column="10" bodyfile="TITRunProcessor.cpp" bodystart="62" bodyend="66"/>
+        <references refid="classjam_1_1VirtualDevice_1a247e1cec0be31b2b854939f75bcf43bc">jam::VirtualDevice::close</references>
+        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="67" endline="67">device</references>
+        <references refid="classjam_1_1VirtualDevice_1a9329e74d03fd155ec69f417c426d57a9">jam::VirtualDevice::stop</references>
+        <referencedby refid="class_t_i_t_run_processor_1acf8a017eaa58f0eaf4204d15299efbf1" compoundref="_t_i_t_run_processor_8cpp" startline="30" endline="33">~TITRunProcessor</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Callback</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void TITRunProcessor::restart</definition>
+        <argsstring>(Callback &amp;&amp;callback)</argsstring>
+        <name>restart</name>
+        <qualifiedname>TITRunProcessor::restart</qualifiedname>
+        <param>
+          <type>Callback &amp;&amp;</type>
+          <declname>callback</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="17" column="10" bodyfile="TITRunProcessor.h" bodystart="17" bodyend="26"/>
+        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="67" endline="67">device</references>
+        <references refid="classjam_1_1VirtualDevice_1ac12ce26e91932aea63c31afc34d5d26b">jam::VirtualDevice::isPlaying</references>
+        <references refid="class_t_i_t_run_processor_1a66a5f91565cd69fbc9a3b005d41a87f1" compoundref="_t_i_t_run_processor_8cpp" startline="56" endline="60">start</references>
+        <references refid="classjam_1_1VirtualDevice_1a9329e74d03fd155ec69f417c426d57a9">jam::VirtualDevice::stop</references>
+        <referencedby refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" compoundref="_t_i_t_run_processor_8cpp" startline="74" endline="84">clearHistory</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a0aab39a9b14cf7bdd6bfa5f18e12bd5c" compoundref="_t_i_t_run_processor_8cpp" startline="251" endline="258">close</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1aaca90d69218d6f96579f4e9fde25c72b" compoundref="_t_i_t_run_processor_8cpp" startline="68" endline="72">restart</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="237" endline="249">run</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1aaca90d69218d6f96579f4e9fde25c72b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITRunProcessor::restart</definition>
+        <argsstring>()</argsstring>
+        <name>restart</name>
+        <qualifiedname>TITRunProcessor::restart</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="28" column="10" bodyfile="TITRunProcessor.cpp" bodystart="68" bodyend="72"/>
+        <references refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="108">getWinsize</references>
+        <references refid="classjuce_1_1Identifier_1aa11734917f2bc61608c3bcd3e6611a6c">juce::Identifier::isValid</references>
+        <references refid="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" compoundref="_t_i_t_run_processor_8cpp" startline="47" endline="54">prepare</references>
+        <references refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" compoundref="_t_i_t_run_processor_8h" startline="17" endline="26">restart</references>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITRunProcessor::clearHistory</definition>
+        <argsstring>()</argsstring>
+        <name>clearHistory</name>
+        <qualifiedname>TITRunProcessor::clearHistory</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="29" column="10" bodyfile="TITRunProcessor.cpp" bodystart="74" bodyend="84"/>
+        <references refid="class_t_i_t_run_processor_1ae7ccba8bf4e53a5d647bf59ed363dd5f" compoundref="_t_i_t_run_processor_8h" startline="54" endline="54">defaultHistoryCapacity</references>
+        <references refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" compoundref="_t_i_t_run_processor_8h" startline="61">events</references>
+        <references refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="108">getWinsize</references>
+        <references refid="classjam_1_1AsyncUpdater_1a5cb7dc69689155d582f9441a1af31176">jam::AsyncUpdater::handleUpdateNow</references>
+        <references refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" compoundref="_t_i_t_run_processor_8h" startline="65">images</references>
+        <references refid="classjuce_1_1Identifier_1aa11734917f2bc61608c3bcd3e6611a6c">juce::Identifier::isValid</references>
+        <references refid="classjam_1_1TerminalProcessor_1a5111af55697bff826734c1c90b5b1d64">jam::TerminalProcessor::reset</references>
+        <references refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" compoundref="_t_i_t_run_processor_8h" startline="17" endline="26">restart</references>
+        <references refid="classjam_1_1TerminalSwap_1ae1a8b835ac8b8a2f90bbdf5486018d15">jam::TerminalSwap::setCapacity</references>
+        <references refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" compoundref="_t_i_t_run_processor_8h" startline="72">swap</references>
+        <references refid="class_t_i_t_run_processor_1a0333fdac8bf35adaf7f3dc531213a9c4" compoundref="_t_i_t_run_processor_8h" startline="71">terminalBuffer</references>
+        <references refid="class_t_i_t_run_processor_1a3a9aa1c0d1311caf243e69edc1cbab47" compoundref="_t_i_t_run_processor_8h" startline="70">terminalProcessor</references>
+        <referencedby refid="class_t_i_t_git_processor_1a5ba32fbf13dc1dbf13a454dd08c8b8aa" compoundref="_t_i_t_git_processor_8cpp" startline="159" endline="165">TITGitProcessor::readPatch</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a889b1fe9f9c1d415ab96a0cde416e83a" compoundref="_t_i_t_git_processor_8cpp" startline="26" endline="34">TITGitProcessor::run</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITRunProcessor::run</definition>
+        <argsstring>(const juce::String &amp;commandLine)</argsstring>
+        <name>run</name>
+        <qualifiedname>TITRunProcessor::run</qualifiedname>
+        <param>
+          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <declname>commandLine</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="30" column="10" bodyfile="TITRunProcessor.cpp" bodystart="237" bodyend="249"/>
+        <references refid="classjuce_1_1String_1a128e862810bc5e3f16cb70c3c9751867">juce::String::charToString</references>
+        <references refid="classjam_1_1TerminalTTY_1ab54fd1d5d2b03e45cc00242ac2214cc9">jam::TerminalTTY::close</references>
+        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="67" endline="67">device</references>
+        <references refid="namespaceId_1a6669c6bd053caa80ea2d789eddc0de47">Id::directory</references>
+        <references refid="classjuce_1_1StringArray_1a9f1df0af6ebd58043c8995e9cb3e3ac5">juce::StringArray::fromTokens</references>
+        <references refid="classjam_1_1VirtualDevice_1a516153a484d04dd3ea174d7cbe8ecb57">jam::VirtualDevice::getContext</references>
+        <references refid="classjam_1_1CpuGraphicsEngine_1aac32d4be954dbfc7211c14eb50d8e9fe">jam::CpuGraphicsEngine::getRefreshRateHz</references>
+        <references refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="108">getWinsize</references>
+        <references refid="classjuce_1_1RelativeTime_1a7fe88d298de6736faf8587ea20d728de">juce::RelativeTime::inSeconds</references>
+        <references refid="class_t_i_t_run_processor_1a046f29152f9e116c6945439c041e22ee" compoundref="_t_i_t_run_processor_8h" startline="56">model</references>
+        <references refid="classjam_1_1TerminalTTY_1a4634d77883d2e0fe46cd1febc909ef0f">jam::TerminalTTY::open</references>
+        <references refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" compoundref="_t_i_t_run_processor_8h" startline="17" endline="26">restart</references>
+        <references refid="classjuce_1_1RelativeTime_1ae2b712438e4510e8e59e3ec719a6adab">juce::RelativeTime::seconds</references>
+        <references refid="namespaceId_1a3f6d0e029bcacafb33747d550c4275e4">Id::shellExited</references>
+        <references refid="structChars_1a04b9b7227a5cdf082413821f7a1c66de">Chars::space</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
+        <references refid="classjam_1_1Model_1ab9d206b5e6392086ee3f494e38313852">jam::Model::storeValue</references>
+        <references refid="class_t_i_t_run_processor_1aeff7f0c6dfc65b252b492b09699c578e" compoundref="_t_i_t_run_processor_8h" startline="57">tag</references>
+        <references refid="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" compoundref="_t_i_t_run_processor_8h" startline="69" endline="69">tty</references>
+        <referencedby refid="class_t_i_t_git_processor_1ae38bb6f0307ff14e90312cd39d896591" compoundref="_t_i_t_git_processor_8cpp" startline="58" endline="73">TITGitProcessor::applyPendingCommandLine</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a5ba32fbf13dc1dbf13a454dd08c8b8aa" compoundref="_t_i_t_git_processor_8cpp" startline="159" endline="165">TITGitProcessor::readPatch</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1a0aab39a9b14cf7bdd6bfa5f18e12bd5c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int TITRunProcessor::close</definition>
+        <argsstring>()</argsstring>
+        <name>close</name>
+        <qualifiedname>TITRunProcessor::close</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="31" column="9" bodyfile="TITRunProcessor.cpp" bodystart="251" bodyend="258"/>
+        <references refid="classjam_1_1TerminalTTY_1ab54fd1d5d2b03e45cc00242ac2214cc9">jam::TerminalTTY::close</references>
+        <references refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" compoundref="_t_i_t_run_processor_8h" startline="17" endline="26">restart</references>
+        <references refid="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" compoundref="_t_i_t_run_processor_8h" startline="69" endline="69">tty</references>
+        <referencedby refid="class_t_i_t_git_processor_1aae8ee5bb4d821f386482e568f3cd15b1" compoundref="_t_i_t_git_processor_8cpp" startline="50" endline="56">TITGitProcessor::applyShellExit</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a60f20bc9a0a2c27cb32e2ccf6b599e51" compoundref="_t_i_t_git_processor_8cpp" startline="75" endline="81">TITGitProcessor::cancel</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool TITRunProcessor::writePendingData</definition>
+        <argsstring>()</argsstring>
+        <name>writePendingData</name>
+        <qualifiedname>TITRunProcessor::writePendingData</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="37" column="10" bodyfile="TITRunProcessor.cpp" bodystart="133" bodyend="144"/>
+        <references refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" compoundref="_t_i_t_run_processor_8h" startline="61">events</references>
+        <references refid="classjam_1_1ByteFIFO_1a1cd966e5fe8bb2a4c511d847e654b147">jam::ByteFIFO::getNumReady</references>
+        <references refid="classjam_1_1Model_1ad37ac05ef036ebe52d46f3909de8fa99">jam::Model::getRawParameterValue</references>
+        <references refid="namespaceId_1a568ebcdf7fc94b54e8187fbf1e212c34">Id::heldImage</references>
+        <references refid="namespaceId_1aa294c589514a0a06049647a61f1756c9">Id::heldLine</references>
+        <references refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" compoundref="_t_i_t_run_processor_8h" startline="65">images</references>
+        <references refid="class_t_i_t_run_processor_1ac7d869cce03f8c2c3aa3c76cfc5c3841" compoundref="_t_i_t_run_processor_8h" startline="59" endline="59">state</references>
+        <references refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" compoundref="_t_i_t_run_processor_8h" startline="72">swap</references>
+        <references refid="class_t_i_t_run_processor_1a0333fdac8bf35adaf7f3dc531213a9c4" compoundref="_t_i_t_run_processor_8h" startline="71">terminalBuffer</references>
+        <references refid="class_t_i_t_run_processor_1a9c611e1113faeace219ecc9adf28fa81" compoundref="_t_i_t_run_processor_8h" startline="58" endline="58">terminalTag</references>
+        <references refid="classjam_1_1TerminalSwap_1a1c11c63a89e963af3b354abdc8daec29">jam::TerminalSwap::writeFromTerminalBuffer</references>
+        <referencedby refid="class_t_i_t_run_processor_1aec1bc963349a1f6265e28439b09daff9" compoundref="_t_i_t_run_processor_8cpp" startline="146" endline="150">handleAsyncUpdate</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1a66a5f91565cd69fbc9a3b005d41a87f1" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITRunProcessor::start</definition>
+        <argsstring>()</argsstring>
+        <name>start</name>
+        <qualifiedname>TITRunProcessor::start</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="38" column="10" bodyfile="TITRunProcessor.cpp" bodystart="56" bodyend="60"/>
+        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="67" endline="67">device</references>
+        <references refid="classjam_1_1VirtualDevice_1a40990b868b821d4d43c476dfaf9e0aa2">jam::VirtualDevice::requestProcess</references>
+        <references refid="classjam_1_1VirtualDevice_1af42cc526f2d2f949ea39e4847bfd5aed">jam::VirtualDevice::start</references>
+        <referencedby refid="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" compoundref="_t_i_t_run_processor_8cpp" startline="47" endline="54">prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" compoundref="_t_i_t_run_processor_8h" startline="17" endline="26">restart</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITRunProcessor::process</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>process</name>
+        <qualifiedname>TITRunProcessor::process</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="39" column="10" bodyfile="TITRunProcessor.cpp" bodystart="126" bodyend="131"/>
+        <references refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" compoundref="_t_i_t_run_processor_8h" startline="61">events</references>
+        <references refid="structjam_1_1Instance_1ad5d2bbb58e37d8d260b428b334823140">jam::Instance&lt; Colours &gt;::getInstance</references>
+        <references refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" compoundref="_t_i_t_run_processor_8h" startline="65">images</references>
+        <references refid="class_t_i_t_run_processor_1a041a34d44450002f5511ff3071df0925" compoundref="_t_i_t_run_processor_8h" startline="64">input</references>
+        <references refid="class_t_i_t_run_processor_1ad9e1f431864a188eb2aba97a2352c396" compoundref="_t_i_t_run_processor_8h" startline="66" endline="66">liveSlots</references>
+        <references refid="classjam_1_1TerminalProcessor_1a0aec05de6ae939031b0e3e6b462f004d">jam::TerminalProcessor::process</references>
+        <references refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" compoundref="_t_i_t_run_processor_8h" startline="72">swap</references>
+        <references refid="class_t_i_t_run_processor_1a0333fdac8bf35adaf7f3dc531213a9c4" compoundref="_t_i_t_run_processor_8h" startline="71">terminalBuffer</references>
+        <references refid="class_t_i_t_run_processor_1a3a9aa1c0d1311caf243e69edc1cbab47" compoundref="_t_i_t_run_processor_8h" startline="70">terminalProcessor</references>
+        <references refid="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" compoundref="_t_i_t_run_processor_8h" startline="69" endline="69">tty</references>
+        <references refid="classjam_1_1TerminalTTY_1a6c159ddcd09d784ffc0dd7afdd1a413e">jam::TerminalTTY::write</references>
+        <referencedby refid="class_t_i_t_run_processor_1a28c25e5231bc42b0b2cea2d78ba92328" compoundref="_t_i_t_run_processor_8cpp" startline="86" endline="89">audioDeviceIOCallbackWithContext</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1a28c25e5231bc42b0b2cea2d78ba92328" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void TITRunProcessor::audioDeviceIOCallbackWithContext</definition>
+        <argsstring>(const float *const *, int, float *const *, int, int, const juce::AudioIODeviceCallbackContext &amp;) override</argsstring>
+        <name>audioDeviceIOCallbackWithContext</name>
+        <qualifiedname>TITRunProcessor::audioDeviceIOCallbackWithContext</qualifiedname>
+        <reimplements refid="classjuce_1_1AudioIODeviceCallback_1a9ed4465e529f119669e48e9252c4d315">audioDeviceIOCallbackWithContext</reimplements>
+        <param>
+          <type>const float *const *</type>
+        </param>
+        <param>
+          <type>int</type>
+        </param>
+        <param>
+          <type>float *const *</type>
+        </param>
+        <param>
+          <type>int</type>
+        </param>
+        <param>
+          <type>int</type>
+        </param>
+        <param>
+          <type>const <ref refid="structjuce_1_1AudioIODeviceCallbackContext" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::AudioIODeviceCallbackContext</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="40" column="10" bodyfile="TITRunProcessor.cpp" bodystart="86" bodyend="89"/>
+        <references refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="126" endline="131">process</references>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1a98e8097e744d3db35971aee56539d5d1" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void TITRunProcessor::audioDeviceAboutToStart</definition>
+        <argsstring>(juce::AudioIODevice *) override</argsstring>
+        <name>audioDeviceAboutToStart</name>
+        <qualifiedname>TITRunProcessor::audioDeviceAboutToStart</qualifiedname>
+        <reimplements refid="classjuce_1_1AudioIODeviceCallback_1a661a9391ded37a36f5dbc19f3b1a87ff">audioDeviceAboutToStart</reimplements>
+        <param>
+          <type><ref refid="classjuce_1_1AudioIODevice" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::AudioIODevice</ref> *</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="41" column="10" bodyfile="TITRunProcessor.cpp" bodystart="91" bodyend="99"/>
+        <references refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="108">getWinsize</references>
+        <references refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" compoundref="_t_i_t_run_processor_8h" startline="65">images</references>
+        <references refid="class_t_i_t_run_processor_1a041a34d44450002f5511ff3071df0925" compoundref="_t_i_t_run_processor_8h" startline="64">input</references>
+        <references refid="classjuce_1_1Identifier_1aa11734917f2bc61608c3bcd3e6611a6c">juce::Identifier::isValid</references>
+        <references refid="classjam_1_1ByteFIFO_1a95e919a0299b3e60550680a347e12406">jam::ByteFIFO::prepare</references>
+        <references refid="classjam_1_1TerminalProcessor_1a2c8c56c3cbb6c57a535a72d33e3b1187">jam::TerminalProcessor::prepare</references>
+        <references refid="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" compoundref="_t_i_t_run_processor_8cpp" startline="47" endline="54">prepare</references>
+        <references refid="class_t_i_t_run_processor_1a3a9aa1c0d1311caf243e69edc1cbab47" compoundref="_t_i_t_run_processor_8h" startline="70">terminalProcessor</references>
+        <references refid="_t_i_t_run_processor_8cpp_1adfa8d1393c1981da9bd529ae20ee7e49" compoundref="_t_i_t_run_processor_8cpp" startline="3" endline="3">virtualBlockSize</references>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1a102203bfaedecafef06ecd1d1139ef60" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void TITRunProcessor::audioDeviceStopped</definition>
+        <argsstring>() override</argsstring>
+        <name>audioDeviceStopped</name>
+        <qualifiedname>TITRunProcessor::audioDeviceStopped</qualifiedname>
+        <reimplements refid="classjuce_1_1AudioIODeviceCallback_1ab3e33bd57a7425453ab5b7713c5ac7c2">audioDeviceStopped</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="42" column="10" bodyfile="TITRunProcessor.cpp" bodystart="101" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1aec1bc963349a1f6265e28439b09daff9" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void TITRunProcessor::handleAsyncUpdate</definition>
+        <argsstring>() override</argsstring>
+        <name>handleAsyncUpdate</name>
+        <qualifiedname>TITRunProcessor::handleAsyncUpdate</qualifiedname>
+        <reimplements refid="classjam_1_1AsyncUpdater_1a1b978585797e8fb8a9dd9bc71d24f5ce">handleAsyncUpdate</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="43" column="10" bodyfile="TITRunProcessor.cpp" bodystart="146" bodyend="150"/>
+        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="67" endline="67">device</references>
+        <references refid="classjam_1_1VirtualDevice_1a40990b868b821d4d43c476dfaf9e0aa2">jam::VirtualDevice::requestProcess</references>
+        <references refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="133" endline="144">writePendingData</references>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITRunProcessor::registerEvents</definition>
+        <argsstring>()</argsstring>
+        <name>registerEvents</name>
+        <qualifiedname>TITRunProcessor::registerEvents</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="44" column="10" bodyfile="TITRunProcessor.cpp" bodystart="152" bodyend="178"/>
+        <references refid="namespaceId_1a38503874acbaafea8eb003d712187a64">Id::activeLink</references>
+        <references refid="structjam_1_1Function_1_1Map_1ad53732bb862659c66b8112c75f437248">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::add</references>
+        <references refid="namespaceId_1aa42e5e743075ec5cc4f79b0879646f0f">Id::alternateScreen</references>
+        <references refid="namespaceId_1a72437e98c3776e80b885b99768480456">Id::applicationCursor</references>
+        <references refid="namespaceId_1aac7f537366a2bf57931416f5ca00a049">Id::autoWrap</references>
+        <references refid="namespaceId_1a69dcc7840c5c8d1bfec1a378d68c2dff">Id::bracketedPaste</references>
+        <references refid="namespaceId_1a5e69f302beb38ec6ede1b9205706aa38">Id::clipboard</references>
+        <references refid="namespaceId_1a6aa67af0a328f1bbffc515b5744d9fa3">Id::closedLine</references>
+        <references refid="namespaceId_1a1538a142ed265f60c8fcf1703a106a7d">Id::command</references>
+        <references refid="namespaceId_1a72def94c00e01addc42223860976d78f">Id::cursor</references>
+        <references refid="namespaceId_1af304eaeacafb8f67e01bdd3748588e51">Id::cursorShape</references>
+        <references refid="namespaceId_1a81db272fa6a7a40d76e445cb70c5c44c">Id::cursorVisible</references>
+        <references refid="namespaceId_1aaa176511f935b3f59bdf9fd186beb8a3">Id::cwd</references>
+        <references refid="namespaceId_1a795f274899f336528386593c097edede">Id::endImage</references>
+        <references refid="namespaceId_1af902e71983fbb006dd0efea464ba935e">Id::endLine</references>
+        <references refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" compoundref="_t_i_t_run_processor_8h" startline="61">events</references>
+        <references refid="namespaceId_1a1ff196aedb0db1f288445cb6868db1d8">Id::firstImage</references>
+        <references refid="namespaceId_1a94092bcbb03c06f8b12d50ff97e91a0d">Id::firstLine</references>
+        <references refid="namespaceId_1ab405f5c7feb32a2b023bf3067ce609f4">Id::foregroundProcess</references>
+        <references refid="classjam_1_1Model_1a7ec2529e24ab07f42c0bd51be30a8529">jam::Model::getParameter</references>
+        <references refid="structjam_1_1Parameter_1acfdf7277d3f4499990e9624b2753f11a">jam::Parameter&lt; typename T &gt;::getValue</references>
+        <references refid="namespaceId_1acde94c5fd730bb83ccc8f0b53d367dd5">Id::gridStart</references>
+        <references refid="namespaceId_1afab5f07785bbd34ff1af2ee04cc9adca">Id::imageIndex</references>
+        <references refid="namespaceId_1a68538788e94524e44381baf498e83f99">Id::insertMode</references>
+        <references refid="namespaceId_1a58aca459bb476536374c6b4aee3e1d45">Id::isRecording</references>
+        <references refid="namespaceId_1ad10de8b752fcba883791a46c925387c3">Id::isWrapPending</references>
+        <references refid="namespaceId_1ae77e47c8ac14ab3b07d4413a9b40d212">Id::keyboardFlags</references>
+        <references refid="namespaceId_1a19c490e1c4320b01994f3cf73431172b">Id::keyboardFlagsInactive</references>
+        <references refid="namespaceId_1aad8b637230c54e0af383afe906483874">Id::keyboardModesAlternate</references>
+        <references refid="namespaceId_1a569687f7ef7cbd08077b4945f4d6d13b">Id::keyboardModesNormal</references>
+        <references refid="namespaceId_1a50e2307e789002058fca7f35fad3f0a6">Id::lineIndex</references>
+        <references refid="class_t_i_t_run_processor_1a046f29152f9e116c6945439c041e22ee" compoundref="_t_i_t_run_processor_8h" startline="56">model</references>
+        <references refid="namespaceId_1a236fabeb332ecc3d881cee60a6c4a9d5">Id::mouseSgr</references>
+        <references refid="namespaceId_1a2f17c50ed1e223a4973965e46a0754ba">Id::mouseTracking</references>
+        <references refid="namespaceId_1a06e5108d915f3013308957dd8cca5187">Id::numKeyboardModesAlternate</references>
+        <references refid="namespaceId_1a9603640e795cbf5c866c2a6d80869a5f">Id::numKeyboardModesNormal</references>
+        <references refid="namespaceId_1aeb4e8dd472920d1a5acf49df715e2713">Id::numPrompts</references>
+        <references refid="namespaceId_1a16a3b45a9c1abd64a2cbb04fe73a3855" compoundref="_generated_8cpp" startline="55" endline="55">Id::numShellExits</references>
+        <references refid="namespaceId_1a499368ce30b4f0588ba6d1880bce01ed">Id::originMode</references>
+        <references refid="namespaceId_1ab7bd003b44b514d52cf500e9bd4f406c">Id::outputBlock</references>
+        <references refid="namespaceId_1a047d38ab21dda52adb2121c492eea227">Id::pen</references>
+        <references refid="namespaceId_1a4e98bd4f140a0470b7cb4d3c9e96bedf">Id::preview</references>
+        <references refid="namespaceId_1a4b0d7e0178fc01ac014eca7475ae52e0">Id::previewBox</references>
+        <references refid="namespaceId_1a7011bf7316859436dc13572539f470e7">Id::removedGridStart</references>
+        <references refid="namespaceId_1a617f1d2b8b3c71aa50b8bfcd41cc9d90">Id::savedCursorAlternate</references>
+        <references refid="namespaceId_1a1a7661707b1c3761bcf09ef2d615a2bf">Id::savedCursorNormal</references>
+        <references refid="namespaceId_1a664dfbc574d7db6ea9a42d5468304049">Id::savedPenAlternate</references>
+        <references refid="namespaceId_1ab7ef2fbf456f71509751c062c9a0ded9">Id::savedPenNormal</references>
+        <references refid="namespaceId_1a1431c88ba26e2be488cf76633dbf83f5">Id::scrollingRegion</references>
+        <references refid="namespaceId_1a3f6d0e029bcacafb33747d550c4275e4">Id::shellExited</references>
+        <references refid="class_t_i_t_run_processor_1ac7d869cce03f8c2c3aa3c76cfc5c3841" compoundref="_t_i_t_run_processor_8h" startline="59" endline="59">state</references>
+        <references refid="classjam_1_1Model_1ab9d206b5e6392086ee3f494e38313852">jam::Model::storeValue</references>
+        <references refid="namespaceId_1aecb6ec2524d4ca77843ce17bcc972ba9">Id::syncOutput</references>
+        <references refid="namespaceId_1a144c4fd6a09d15299dcb9c1f5ebbfe08">Id::syncStart</references>
+        <references refid="class_t_i_t_run_processor_1aeff7f0c6dfc65b252b492b09699c578e" compoundref="_t_i_t_run_processor_8h" startline="57">tag</references>
+        <references refid="class_t_i_t_run_processor_1a9c611e1113faeace219ecc9adf28fa81" compoundref="_t_i_t_run_processor_8h" startline="58" endline="58">terminalTag</references>
+        <references refid="namespaceId_1a80c055f9c3035a307918e0cb1407bf9e">Id::title</references>
+        <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITRunProcessor::registerUserInterfaceGetters</definition>
+        <argsstring>()</argsstring>
+        <name>registerUserInterfaceGetters</name>
+        <qualifiedname>TITRunProcessor::registerUserInterfaceGetters</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="45" column="10" bodyfile="TITRunProcessor.cpp" bodystart="180" bodyend="193"/>
+        <references refid="classjam_1_1Model_1a9eb2e927e025645e46609f37aa6f9304">jam::Model::flush</references>
+        <references refid="class_t_i_t_run_processor_1ad9e1f431864a188eb2aba97a2352c396" compoundref="_t_i_t_run_processor_8h" startline="66" endline="66">liveSlots</references>
+        <references refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="217" endline="235">setPendingInput</references>
+        <references refid="class_t_i_t_run_processor_1ac7d869cce03f8c2c3aa3c76cfc5c3841" compoundref="_t_i_t_run_processor_8h" startline="59" endline="59">state</references>
+        <references refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" compoundref="_t_i_t_run_processor_8h" startline="72">swap</references>
+        <references refid="namespaceId_1ac2f6f6cb6e2a73d24d6fb627e7c81aaf" compoundref="_generated_8cpp" startline="102" endline="102">Id::textEditor</references>
+        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <references refid="classjam_1_1AsyncUpdater_1a7a5a720be4cc17d34eb511d2c5da71e5">jam::AsyncUpdater::triggerAsyncUpdate</references>
+        <references refid="class_t_i_t_run_processor_1aa138e9b4ce0c6e14302f5af16dcbb970" compoundref="_t_i_t_run_processor_8h" startline="33">userInterfaceGetters</references>
+        <references refid="namespaceId_1a17ad69c1be9cb5252e4f85157dc2b4db">Id::winsize</references>
+        <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1a0998de3780df55cce302e6ccb985443b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITRunProcessor::registerChainEvents</definition>
+        <argsstring>()</argsstring>
+        <name>registerChainEvents</name>
+        <qualifiedname>TITRunProcessor::registerChainEvents</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="46" column="10" bodyfile="TITRunProcessor.cpp" bodystart="195" bodyend="201"/>
+        <references refid="class_t_i_t_run_processor_1a0d58eb0ca551c244264c702e3229e3f0" compoundref="_t_i_t_run_processor_8cpp" startline="203" endline="215">addInput</references>
+        <references refid="class_t_i_t_run_processor_1ac6e5d6c3091b90f26d54bcb3114ebc40" compoundref="_t_i_t_run_processor_8h" startline="34">chainEvents</references>
+        <references refid="namespaceId_1a7abb2524daa47080990f2c76b83d98ce" compoundref="_generated_8cpp" startline="28" endline="28">Id::terminalInput</references>
+        <references refid="namespaceId_1ab6d1992fa961d3c64f6048a21e032923">Id::write</references>
+        <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1a0d58eb0ca551c244264c702e3229e3f0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITRunProcessor::addInput</definition>
+        <argsstring>(const char *bytes, int size)</argsstring>
+        <name>addInput</name>
+        <qualifiedname>TITRunProcessor::addInput</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>bytes</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="47" column="10" bodyfile="TITRunProcessor.cpp" bodystart="203" bodyend="215"/>
+        <references refid="classjam_1_1ByteFIFO_1aebcd52a3238ef3cd37c28edb39714671">jam::ByteFIFO::flush</references>
+        <references refid="classjam_1_1ByteFIFO_1a1d8a925ff8a76784f721e94fe6ae2eb8">jam::ByteFIFO::getFreeSpace</references>
+        <references refid="class_t_i_t_run_processor_1a041a34d44450002f5511ff3071df0925" compoundref="_t_i_t_run_processor_8h" startline="64">input</references>
+        <references refid="namespacejuce_1a31dc5897289f074362c29fe54016f2dd">juce::jmin</references>
+        <references refid="class_t_i_t_run_processor_1aace479221f71d4ecb6ba4a1a0da7f5b8" compoundref="_t_i_t_run_processor_8h" startline="62">pendingInput</references>
+        <references refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="217" endline="235">setPendingInput</references>
+        <references refid="classjam_1_1ByteFIFO_1ac3755e89f8dc88b5bde25146e68dc227">jam::ByteFIFO::write</references>
+        <referencedby refid="class_t_i_t_run_processor_1a0998de3780df55cce302e6ccb985443b" compoundref="_t_i_t_run_processor_8cpp" startline="195" endline="201">registerChainEvents</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITRunProcessor::setPendingInput</definition>
+        <argsstring>()</argsstring>
+        <name>setPendingInput</name>
+        <qualifiedname>TITRunProcessor::setPendingInput</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="48" column="10" bodyfile="TITRunProcessor.cpp" bodystart="217" bodyend="235"/>
+        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="67" endline="67">device</references>
+        <references refid="classjam_1_1ByteFIFO_1aebcd52a3238ef3cd37c28edb39714671">jam::ByteFIFO::flush</references>
+        <references refid="classjam_1_1ByteFIFO_1a1d8a925ff8a76784f721e94fe6ae2eb8">jam::ByteFIFO::getFreeSpace</references>
+        <references refid="class_t_i_t_run_processor_1a041a34d44450002f5511ff3071df0925" compoundref="_t_i_t_run_processor_8h" startline="64">input</references>
+        <references refid="namespacejuce_1a31dc5897289f074362c29fe54016f2dd">juce::jmin</references>
+        <references refid="class_t_i_t_run_processor_1aace479221f71d4ecb6ba4a1a0da7f5b8" compoundref="_t_i_t_run_processor_8h" startline="62">pendingInput</references>
+        <references refid="class_t_i_t_run_processor_1afb2a1c77481e3a90322f0b9f94b2d643" compoundref="_t_i_t_run_processor_8h" startline="63" endline="63">pendingInputOffset</references>
+        <references refid="classjam_1_1VirtualDevice_1a40990b868b821d4d43c476dfaf9e0aa2">jam::VirtualDevice::requestProcess</references>
+        <references refid="classjam_1_1ByteFIFO_1ac3755e89f8dc88b5bde25146e68dc227">jam::ByteFIFO::write</references>
+        <referencedby refid="class_t_i_t_run_processor_1a0d58eb0ca551c244264c702e3229e3f0" compoundref="_t_i_t_run_processor_8cpp" startline="203" endline="215">addInput</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" compoundref="_t_i_t_run_processor_8cpp" startline="180" endline="193">registerUserInterfaceGetters</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITRunProcessor::prepare</definition>
+        <argsstring>(jam::TerminalWinsize winsize)</argsstring>
+        <name>prepare</name>
+        <qualifiedname>TITRunProcessor::prepare</qualifiedname>
+        <param>
+          <type><ref refid="structjam_1_1TerminalWinsize" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalWinsize</ref></type>
+          <declname>winsize</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="49" column="10" bodyfile="TITRunProcessor.cpp" bodystart="110" bodyend="124"/>
+        <references refid="class_t_i_t_run_processor_1ae7ccba8bf4e53a5d647bf59ed363dd5f" compoundref="_t_i_t_run_processor_8h" startline="54" endline="54">defaultHistoryCapacity</references>
+        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="67" endline="67">device</references>
+        <references refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" compoundref="_t_i_t_run_processor_8h" startline="61">events</references>
+        <references refid="classjam_1_1VirtualDevice_1a98cac87ef3a81f65dea85e200b8b3efc">jam::VirtualDevice::getCurrentSampleRate</references>
+        <references refid="classjam_1_1TerminalBuffer_1a90a742f24182076a2a9e9530ed662e70">jam::TerminalBuffer::getNumBytes</references>
+        <references refid="classjam_1_1TerminalBuffer_1a065b041cf1e9826a37c50ff561ff2f63">jam::TerminalBuffer::getNumRowBytes</references>
+        <references refid="classjam_1_1CpuGraphicsEngine_1aac32d4be954dbfc7211c14eb50d8e9fe">jam::CpuGraphicsEngine::getRefreshRateHz</references>
+        <references refid="classjam_1_1AsyncUpdater_1a5cb7dc69689155d582f9441a1af31176">jam::AsyncUpdater::handleUpdateNow</references>
+        <references refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" compoundref="_t_i_t_run_processor_8h" startline="65">images</references>
+        <references refid="namespacejuce_1a50060cafc2432519b7611476410dbe22">juce::jmax</references>
+        <references refid="classjam_1_1TerminalBuffer_1a1d754bc42fd632448969e0579a163a77">jam::TerminalBuffer::prepare</references>
+        <references refid="classjam_1_1TerminalSwap_1aeb1a4bef258f1da6ef8296dd5d3c7f98">jam::TerminalSwap::prepare</references>
+        <references refid="classjam_1_1TerminalProcessor_1a5111af55697bff826734c1c90b5b1d64">jam::TerminalProcessor::reset</references>
+        <references refid="classjam_1_1TerminalSwap_1ae1a8b835ac8b8a2f90bbdf5486018d15">jam::TerminalSwap::setCapacity</references>
+        <references refid="classjam_1_1TerminalProcessor_1ad2d9a3839a7ea1ba8c03c9dbe7fb6279">jam::TerminalProcessor::setWinsize</references>
+        <references refid="classjam_1_1AsyncUpdater_1_1Work_1a13607b1aba2cd13778ecfd9467042cc6">jam::AsyncUpdater::Work::submit</references>
+        <references refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" compoundref="_t_i_t_run_processor_8h" startline="72">swap</references>
+        <references refid="class_t_i_t_run_processor_1a0333fdac8bf35adaf7f3dc531213a9c4" compoundref="_t_i_t_run_processor_8h" startline="71">terminalBuffer</references>
+        <references refid="class_t_i_t_run_processor_1a3a9aa1c0d1311caf243e69edc1cbab47" compoundref="_t_i_t_run_processor_8h" startline="70">terminalProcessor</references>
+        <references refid="class_t_i_t_run_processor_1adebb6f4af815abdb88b3b70d351e2ef7" compoundref="_t_i_t_run_processor_8h" startline="68">ttyResize</references>
+        <references refid="_t_i_t_run_processor_8cpp_1adfa8d1393c1981da9bd529ae20ee7e49" compoundref="_t_i_t_run_processor_8cpp" startline="3" endline="3">virtualBlockSize</references>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structjam_1_1TerminalWinsize" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalWinsize</ref></type>
+        <definition>jam::TerminalWinsize TITRunProcessor::getWinsize</definition>
+        <argsstring>() const</argsstring>
+        <name>getWinsize</name>
+        <qualifiedname>TITRunProcessor::getWinsize</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="50" column="26" bodyfile="TITRunProcessor.cpp" bodystart="105" bodyend="108"/>
+        <references refid="classjam_1_1Model_1a7ec2529e24ab07f42c0bd51be30a8529">jam::Model::getParameter</references>
+        <references refid="structjam_1_1Parameter_1acfdf7277d3f4499990e9624b2753f11a">jam::Parameter&lt; typename T &gt;::getValue</references>
+        <references refid="class_t_i_t_run_processor_1a046f29152f9e116c6945439c041e22ee" compoundref="_t_i_t_run_processor_8h" startline="56">model</references>
+        <references refid="class_t_i_t_run_processor_1aeff7f0c6dfc65b252b492b09699c578e" compoundref="_t_i_t_run_processor_8h" startline="57">tag</references>
+        <references refid="structjam_1_1TerminalWinsize_1ad8cf5f34b0b72c69d803603ac8bd46b2">jam::TerminalWinsize::unpack</references>
+        <references refid="namespaceId_1a17ad69c1be9cb5252e4f85157dc2b4db">Id::winsize</references>
+        <referencedby refid="class_t_i_t_run_processor_1a98e8097e744d3db35971aee56539d5d1" compoundref="_t_i_t_run_processor_8cpp" startline="91" endline="99">audioDeviceAboutToStart</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" compoundref="_t_i_t_run_processor_8cpp" startline="74" endline="84">clearHistory</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1aaca90d69218d6f96579f4e9fde25c72b" compoundref="_t_i_t_run_processor_8cpp" startline="68" endline="72">restart</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="237" endline="249">run</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_t_i_t_run_processor_1a6fe951fd19a40db6845b5818be7b00e6" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::unique_ptr&lt; <ref refid="classjam_1_1TerminalTTY" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalTTY</ref> &gt;</type>
+        <definition>std::unique_ptr&lt; jam::TerminalTTY &gt; TITRunProcessor::createTTY</definition>
+        <argsstring>()</argsstring>
+        <name>createTTY</name>
+        <qualifiedname>TITRunProcessor::createTTY</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITRunProcessor.h" line="52" column="28" bodyfile="TITRunProcessor.cpp" bodystart="35" bodyend="45"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>TITRunProcessor</label>
+        <link refid="class_t_i_t_run_processor"/>
+        <childnode refid="2" relation="private-inheritance">
+        </childnode>
+        <childnode refid="3" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>jam::AsyncUpdater</label>
+        <link refid="classjam_1_1AsyncUpdater" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="3">
+        <label>juce::AudioIODeviceCallback</label>
+        <link refid="classjuce_1_1AudioIODeviceCallback" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="8">
+        <label>TITModel</label>
+        <link refid="class_t_i_t_model"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>TITRunProcessor</label>
+        <link refid="class_t_i_t_run_processor"/>
+        <childnode refid="2" relation="private-inheritance">
+        </childnode>
+        <childnode refid="5" relation="private-inheritance">
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>userInterfaceGetters</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>chainEvents</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>model</edgelabel>
+        </childnode>
+        <childnode refid="18" relation="usage">
+          <edgelabel>tag</edgelabel>
+          <edgelabel>terminalTag</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>state</edgelabel>
+        </childnode>
+        <childnode refid="19" relation="usage">
+          <edgelabel>winsizeAttachment</edgelabel>
+        </childnode>
+        <childnode refid="27" relation="usage">
+          <edgelabel>pendingInput</edgelabel>
+        </childnode>
+        <childnode refid="29" relation="usage">
+          <edgelabel>images</edgelabel>
+          <edgelabel>input</edgelabel>
+        </childnode>
+        <childnode refid="31" relation="usage">
+          <edgelabel>liveSlots</edgelabel>
+        </childnode>
+        <childnode refid="34" relation="usage">
+          <edgelabel>device</edgelabel>
+        </childnode>
+        <childnode refid="37" relation="usage">
+          <edgelabel>ttyResize</edgelabel>
+        </childnode>
+        <childnode refid="38" relation="usage">
+          <edgelabel>tty</edgelabel>
+        </childnode>
+        <childnode refid="42" relation="usage">
+          <edgelabel>terminalProcessor</edgelabel>
+        </childnode>
+        <childnode refid="93" relation="usage">
+          <edgelabel>terminalBuffer</edgelabel>
+        </childnode>
+        <childnode refid="101" relation="usage">
+          <edgelabel>swap</edgelabel>
+        </childnode>
+      </node>
+      <node id="43">
+        <label>jam::AnsiDocument::Pen</label>
+        <link refid="structjam_1_1AnsiDocument_1_1Pen" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="44" relation="usage">
+          <edgelabel>attributes</edgelabel>
+        </childnode>
+        <childnode refid="45" relation="usage">
+          <edgelabel>cells</edgelabel>
+        </childnode>
+        <childnode refid="51" relation="usage">
+          <edgelabel>columns</edgelabel>
+          <edgelabel>fills</edgelabel>
+          <edgelabel>images</edgelabel>
+        </childnode>
+        <childnode refid="52" relation="usage">
+          <edgelabel>coveringImages</edgelabel>
+        </childnode>
+      </node>
+      <node id="11">
+        <label>jam::AnyMap&lt; typename TypeOfCriticalSectionToUse &gt;</label>
+        <link refid="classjam_1_1AnyMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+        <childnode refid="13" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+        <childnode refid="14" relation="usage">
+          <edgelabel>types</edgelabel>
+        </childnode>
+      </node>
+      <node id="52">
+        <label>jam::Array&lt; Element * &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="98">
+        <label>jam::Array&lt; bool &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="48">
+        <label>jam::Array&lt; int &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="96">
+        <label>jam::Array&lt; jam::Array&lt; jam::TerminalBuffer::Placement&lt; juce::MemoryBlock &gt; &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="95">
+        <label>jam::Array&lt; jam::Array&lt; jam::TerminalBuffer::Placement&lt; juce::int64 &gt; &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="46">
+        <label>jam::Array&lt; jam::AttributedChar &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="94">
+        <label>jam::Array&lt; jam::AttributedString &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="49">
+        <label>jam::Array&lt; jam::AttributedString::Link &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="51">
+        <label>jam::Array&lt; jam::Document::Token &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="47">
+        <label>jam::Array&lt; jam::Grapheme::Entry &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="71">
+        <label>jam::Array&lt; jam::TerminalKittyDecoder::StoredImage &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="97">
+        <label>jam::Array&lt; juce::int64 &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="50">
+        <label>jam::Array&lt; std::pair&lt; juce::Range&lt; int &gt;, int &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="111">
+        <label>jam::Array&lt; std::unique_ptr&lt; ObjectClass &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>jam::AsyncUpdater</label>
+        <link refid="classjam_1_1AsyncUpdater" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>shouldDeliver</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>native</edgelabel>
+        </childnode>
+      </node>
+      <node id="37">
+        <label>jam::AsyncUpdater::Work</label>
+        <link refid="classjam_1_1AsyncUpdater_1_1Work" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>native</edgelabel>
+        </childnode>
+      </node>
+      <node id="44">
+        <label>jam::AttributedChar</label>
+        <link refid="structjam_1_1AttributedChar" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="45">
+        <label>jam::AttributedString</label>
+        <link refid="classjam_1_1AttributedString" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="46" relation="usage">
+          <edgelabel>atoms</edgelabel>
+        </childnode>
+        <childnode refid="47" relation="usage">
+          <edgelabel>clusters</edgelabel>
+        </childnode>
+        <childnode refid="48" relation="usage">
+          <edgelabel>fontIds</edgelabel>
+          <edgelabel>freeClusterIndices</edgelabel>
+        </childnode>
+        <childnode refid="49" relation="usage">
+          <edgelabel>links</edgelabel>
+        </childnode>
+        <childnode refid="50" relation="usage">
+          <edgelabel>linkRuns</edgelabel>
+        </childnode>
+      </node>
+      <node id="29">
+        <label>jam::ByteFIFO</label>
+        <link refid="classjam_1_1ByteFIFO" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+        <childnode refid="31" relation="usage">
+          <edgelabel>fifo</edgelabel>
+        </childnode>
+        <childnode refid="32" relation="usage">
+          <edgelabel>native</edgelabel>
+        </childnode>
+      </node>
+      <node id="33">
+        <label>jam::ByteFIFO::Native</label>
+        <link refid="structjam_1_1ByteFIFO_1_1Native" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="54">
+        <label>jam::Cell::Point</label>
+        <link refid="structjam_1_1Cell_1_1Point" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="56">
+        <label>jam::Cell::Rectangle</label>
+        <link refid="structjam_1_1Cell_1_1Rectangle" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="82">
+        <label>jam::HashMap&lt; char, void(*)(const Parameters &amp;, jam::TerminalProcessor &amp;, juce::OutputStream &amp;)&gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="7">
+        <label>jam::HashMap&lt; juce::Identifier, Function::Map&lt; juce::Identifier, eventCapacity &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="6">
+        <label>jam::HashMap&lt; juce::Identifier, Function::Map&lt; juce::Identifier, getterCapacity &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="14">
+        <label>jam::HashMap&lt; juce::Identifier, jam::AnyMap::Trait &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="17">
+        <label>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; ParameterAdapter &gt; &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="13">
+        <label>jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; void, Deleter &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="68">
+        <label>jam::HashMap&lt; std::string_view, void(*)(jam::TerminalITerm2Decoder &amp;, std::string_view, jam::TerminalWinsize)&gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="61">
+        <label>jam::LookupTable&lt; int, int, 256 &gt;</label>
+        <link refid="structjam_1_1LookupTable" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="62" relation="usage">
+          <edgelabel>defaultValue</edgelabel>
+        </childnode>
+        <childnode refid="63" relation="usage">
+          <edgelabel>slots</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>jam::Model</label>
+        <link refid="classjam_1_1Model" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="10" relation="public-inheritance">
+        </childnode>
+        <childnode refid="11" relation="usage">
+          <edgelabel>params</edgelabel>
+        </childnode>
+        <childnode refid="15" relation="usage">
+          <edgelabel>state</edgelabel>
+        </childnode>
+        <childnode refid="16" relation="usage">
+          <edgelabel>valueTreeChanging</edgelabel>
+        </childnode>
+        <childnode refid="17" relation="usage">
+          <edgelabel>adapters</edgelabel>
+        </childnode>
+      </node>
+      <node id="20">
+        <label>jam::Model::ParameterAttachment</label>
+        <link refid="classjam_1_1Model_1_1ParameterAttachment" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="21" relation="private-inheritance">
+        </childnode>
+        <childnode refid="22" relation="private-inheritance">
+        </childnode>
+        <childnode refid="23" relation="usage">
+          <edgelabel>parameter</edgelabel>
+        </childnode>
+        <childnode refid="26" relation="usage">
+          <edgelabel>lastValue</edgelabel>
+        </childnode>
+      </node>
+      <node id="110">
+        <label>jam::Owner&lt; juce::MemoryOutputStream &gt;</label>
+        <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="111" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+      </node>
+      <node id="23">
+        <label>jam::ParameterBase</label>
+        <link refid="structjam_1_1ParameterBase" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="18" relation="usage">
+          <edgelabel>id</edgelabel>
+          <edgelabel>propertyId</edgelabel>
+        </childnode>
+        <childnode refid="24" relation="usage">
+          <edgelabel>needsUpdate</edgelabel>
+        </childnode>
+        <childnode refid="16" relation="usage">
+          <edgelabel>listenerLock</edgelabel>
+        </childnode>
+        <childnode refid="25" relation="usage">
+          <edgelabel>listeners</edgelabel>
+        </childnode>
+      </node>
+      <node id="21">
+        <label>jam::ParameterBase::Listener</label>
+        <link refid="structjam_1_1ParameterBase_1_1Listener" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="93">
+        <label>jam::TerminalBuffer</label>
+        <link refid="classjam_1_1TerminalBuffer" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="94" relation="usage">
+          <edgelabel>alternate</edgelabel>
+          <edgelabel>rows</edgelabel>
+        </childnode>
+        <childnode refid="95" relation="usage">
+          <edgelabel>alternateImagePlacements</edgelabel>
+          <edgelabel>imagePlacements</edgelabel>
+        </childnode>
+        <childnode refid="96" relation="usage">
+          <edgelabel>inlineImagePlacements</edgelabel>
+        </childnode>
+        <childnode refid="97" relation="usage">
+          <edgelabel>outputBlocks</edgelabel>
+          <edgelabel>releasedImages</edgelabel>
+        </childnode>
+        <childnode refid="98" relation="usage">
+          <edgelabel>closedRows</edgelabel>
+          <edgelabel>continuedRows</edgelabel>
+          <edgelabel>wrappedRows</edgelabel>
+        </childnode>
+        <childnode refid="48" relation="usage">
+          <edgelabel>rowWidths</edgelabel>
+        </childnode>
+        <childnode refid="31" relation="usage">
+          <edgelabel>fifo</edgelabel>
+        </childnode>
+        <childnode refid="99" relation="usage">
+          <edgelabel>numWrittenRows</edgelabel>
+        </childnode>
+        <childnode refid="100" relation="usage">
+          <edgelabel>firstHistoryRow</edgelabel>
+        </childnode>
+      </node>
+      <node id="59">
+        <label>jam::TerminalITerm2Decoder</label>
+        <link refid="classjam_1_1TerminalITerm2Decoder" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="40" relation="usage">
+          <edgelabel>filePrefix</edgelabel>
+          <edgelabel>gifSignature</edgelabel>
+          <edgelabel>heightKey</edgelabel>
+          <edgelabel>inlineKey</edgelabel>
+          <edgelabel>preserveAspectRatioKey</edgelabel>
+          <edgelabel>sizeKey</edgelabel>
+          <edgelabel>widthKey</edgelabel>
+        </childnode>
+        <childnode refid="60" relation="usage">
+          <edgelabel>header</edgelabel>
+        </childnode>
+        <childnode refid="61" relation="usage">
+          <edgelabel>jpegMarkerTypes</edgelabel>
+        </childnode>
+        <childnode refid="64" relation="usage">
+          <edgelabel>signatures</edgelabel>
+        </childnode>
+        <childnode refid="66" relation="usage">
+          <edgelabel>jpegMarkerReading</edgelabel>
+        </childnode>
+        <childnode refid="67" relation="usage">
+          <edgelabel>headerReading</edgelabel>
+        </childnode>
+        <childnode refid="68" relation="usage">
+          <edgelabel>argumentSetters</edgelabel>
+        </childnode>
+      </node>
+      <node id="107">
+        <label>jam::TerminalImageRecord</label>
+        <link refid="classjam_1_1TerminalImageRecord" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="108" relation="usage">
+          <edgelabel>imageData</edgelabel>
+        </childnode>
+      </node>
+      <node id="69">
+        <label>jam::TerminalKittyDecoder</label>
+        <link refid="classjam_1_1TerminalKittyDecoder" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="70" relation="usage">
+          <edgelabel>arguments</edgelabel>
+        </childnode>
+        <childnode refid="71" relation="usage">
+          <edgelabel>storedImages</edgelabel>
+        </childnode>
+        <childnode refid="40" relation="usage">
+          <edgelabel>numberKey</edgelabel>
+          <edgelabel>replyOpen</edgelabel>
+        </childnode>
+        <childnode refid="72" relation="usage">
+          <edgelabel>replyStatuses</edgelabel>
+        </childnode>
+        <childnode refid="73" relation="usage">
+          <edgelabel>keyConstruction</edgelabel>
+        </childnode>
+      </node>
+      <node id="70">
+        <label>jam::TerminalKittyDecoder::Arguments</label>
+        <link refid="structjam_1_1TerminalKittyDecoder_1_1Arguments" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="42">
+        <label>jam::TerminalProcessor</label>
+        <link refid="classjam_1_1TerminalProcessor" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="29" relation="usage">
+          <edgelabel>buffer</edgelabel>
+          <edgelabel>reply</edgelabel>
+        </childnode>
+        <childnode refid="43" relation="usage">
+          <edgelabel>pen</edgelabel>
+        </childnode>
+        <childnode refid="53" relation="usage">
+          <edgelabel>savedPens</edgelabel>
+        </childnode>
+        <childnode refid="54" relation="usage">
+          <edgelabel>cursor</edgelabel>
+        </childnode>
+        <childnode refid="55" relation="usage">
+          <edgelabel>savedCursors</edgelabel>
+        </childnode>
+        <childnode refid="56" relation="usage">
+          <edgelabel>previewBox</edgelabel>
+          <edgelabel>scrollingRegion</edgelabel>
+        </childnode>
+        <childnode refid="57" relation="usage">
+          <edgelabel>keyboardFlags</edgelabel>
+          <edgelabel>numKeyboardModes</edgelabel>
+        </childnode>
+        <childnode refid="58" relation="usage">
+          <edgelabel>keyboardModes</edgelabel>
+        </childnode>
+        <childnode refid="59" relation="usage">
+          <edgelabel>iterm2Decoder</edgelabel>
+        </childnode>
+        <childnode refid="69" relation="usage">
+          <edgelabel>kittyDecoder</edgelabel>
+        </childnode>
+        <childnode refid="74" relation="usage">
+          <edgelabel>transitImages</edgelabel>
+        </childnode>
+        <childnode refid="75" relation="usage">
+          <edgelabel>winsize</edgelabel>
+        </childnode>
+        <childnode refid="40" relation="usage">
+          <edgelabel>commandLineKey</edgelabel>
+          <edgelabel>deviceAttributesReply</edgelabel>
+          <edgelabel>eveMarker</edgelabel>
+          <edgelabel>nameKey</edgelabel>
+          <edgelabel>pathKey</edgelabel>
+          <edgelabel>rgbPrefix</edgelabel>
+          <edgelabel>statusReply</edgelabel>
+          <edgelabel>versionReplyStart</edgelabel>
+        </childnode>
+        <childnode refid="76" relation="usage">
+          <edgelabel>screenConstruction</edgelabel>
+        </childnode>
+        <childnode refid="77" relation="usage">
+          <edgelabel>controlConstruction</edgelabel>
+        </childnode>
+        <childnode refid="78" relation="usage">
+          <edgelabel>csiConstruction</edgelabel>
+        </childnode>
+        <childnode refid="80" relation="usage">
+          <edgelabel>privateModeConstruction</edgelabel>
+        </childnode>
+        <childnode refid="81" relation="usage">
+          <edgelabel>eraseInDisplayConstruction</edgelabel>
+        </childnode>
+        <childnode refid="82" relation="usage">
+          <edgelabel>keyboardConstruction</edgelabel>
+        </childnode>
+        <childnode refid="83" relation="usage">
+          <edgelabel>eraseInLineConstruction</edgelabel>
+        </childnode>
+        <childnode refid="84" relation="usage">
+          <edgelabel>oscConstruction</edgelabel>
+        </childnode>
+        <childnode refid="85" relation="usage">
+          <edgelabel>shellIntegrationConstruction</edgelabel>
+        </childnode>
+        <childnode refid="86" relation="usage">
+          <edgelabel>imageHeaderConstruction</edgelabel>
+        </childnode>
+        <childnode refid="87" relation="usage">
+          <edgelabel>imageSequenceConstruction</edgelabel>
+        </childnode>
+        <childnode refid="88" relation="usage">
+          <edgelabel>imageConstruction</edgelabel>
+        </childnode>
+        <childnode refid="89" relation="usage">
+          <edgelabel>payloadDecoding</edgelabel>
+        </childnode>
+        <childnode refid="90" relation="usage">
+          <edgelabel>payloadSizes</edgelabel>
+        </childnode>
+        <childnode refid="91" relation="usage">
+          <edgelabel>kittyConstruction</edgelabel>
+        </childnode>
+        <childnode refid="92" relation="usage">
+          <edgelabel>eveConstruction</edgelabel>
+        </childnode>
+      </node>
+      <node id="108">
+        <label>jam::TerminalRecordRing</label>
+        <link refid="classjam_1_1TerminalRecordRing" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="48" relation="usage">
+          <edgelabel>cycle</edgelabel>
+        </childnode>
+      </node>
+      <node id="101">
+        <label>jam::TerminalSwap</label>
+        <link refid="classjam_1_1TerminalSwap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="102" relation="usage">
+          <edgelabel>file</edgelabel>
+        </childnode>
+        <childnode refid="107" relation="usage">
+          <edgelabel>imageRecord</edgelabel>
+        </childnode>
+        <childnode refid="108" relation="usage">
+          <edgelabel>lines</edgelabel>
+        </childnode>
+        <childnode refid="109" relation="usage">
+          <edgelabel>slotExtents</edgelabel>
+        </childnode>
+        <childnode refid="110" relation="usage">
+          <edgelabel>liveOutputs</edgelabel>
+        </childnode>
+        <childnode refid="48" relation="usage">
+          <edgelabel>currentStarts</edgelabel>
+          <edgelabel>previousStarts</edgelabel>
+        </childnode>
+      </node>
+      <node id="102">
+        <label>jam::TerminalSwapFile</label>
+        <link refid="classjam_1_1TerminalSwapFile" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="103" relation="usage">
+          <edgelabel>file</edgelabel>
+        </childnode>
+        <childnode refid="104" relation="usage">
+          <edgelabel>extents</edgelabel>
+        </childnode>
+      </node>
+      <node id="39">
+        <label>jam::TerminalTTY</label>
+        <link refid="classjam_1_1TerminalTTY" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="40" relation="usage">
+          <edgelabel>programName</edgelabel>
+        </childnode>
+      </node>
+      <node id="75">
+        <label>jam::TerminalWinsize</label>
+        <link refid="structjam_1_1TerminalWinsize" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="62">
+        <label>jam::Value</label>
+        <link refid="structjam_1_1Value" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="34">
+        <label>jam::VirtualDevice</label>
+        <link refid="classjam_1_1VirtualDevice" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="35" relation="public-inheritance">
+        </childnode>
+        <childnode refid="2" relation="private-inheritance">
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>callback</edgelabel>
+        </childnode>
+        <childnode refid="24" relation="usage">
+          <edgelabel>devicePlaying</edgelabel>
+        </childnode>
+      </node>
+      <node id="31">
+        <label>juce::AbstractFifo</label>
+        <link refid="classjuce_1_1AbstractFifo" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="25">
+        <label>juce::Array&lt; jam::ParameterBase::Listener * &gt;</label>
+        <link refid="classjuce_1_1Array" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="22">
+        <label>juce::AsyncUpdater</label>
+        <link refid="classjuce_1_1AsyncUpdater" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="35">
+        <label>juce::AudioIODevice</label>
+        <link refid="classjuce_1_1AudioIODevice" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="36" relation="usage">
+          <edgelabel>name</edgelabel>
+          <edgelabel>typeName</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>juce::AudioIODeviceCallback</label>
+        <link refid="classjuce_1_1AudioIODeviceCallback" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="16">
+        <label>juce::CriticalSection</label>
+        <link refid="classjuce_1_1CriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="12">
+        <label>juce::DummyCriticalSection</label>
+        <link refid="classjuce_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="18">
+        <label>juce::Identifier</label>
+        <link refid="classjuce_1_1Identifier" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="18" relation="usage">
+          <edgelabel>null</edgelabel>
+        </childnode>
+      </node>
+      <node id="106">
+        <label>juce::MemoryMappedFile</label>
+        <link refid="classjuce_1_1MemoryMappedFile" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="30">
+        <label>juce::OutputStream</label>
+        <link refid="classjuce_1_1OutputStream" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="36">
+        <label>juce::String</label>
+        <link refid="classjuce_1_1String" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="103">
+        <label>juce::TemporaryFile</label>
+        <link refid="classjuce_1_1TemporaryFile" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="15">
+        <label>juce::ValueTree</label>
+        <link refid="classjuce_1_1ValueTree" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="10">
+        <label>juce::ValueTree::Listener</label>
+        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="26">
+        <label>juce::var</label>
+        <link refid="classjuce_1_1var" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="88">
+        <label>std::array&lt; bool(*)(jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;, jam::ByteFIFO &amp;, juce::OutputStream &amp;, const jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(int), void(int64_t), void(const char *, int)&gt; &amp;events), map::ImageFunction::clipboard+1 &gt;</label>
+        <childnode refid="42" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="91">
+        <label>std::array&lt; bool(*)(jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;, jam::ByteFIFO &amp;, juce::OutputStream &amp;, const jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(int), void(int64_t), void(const char *, int)&gt; &amp;events), map::KittyAction::query+1 &gt;</label>
+        <childnode refid="42" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="90">
+        <label>std::array&lt; int(*)(jam::TerminalProcessor &amp;, const char *, int), map::ImageFunction::clipboard+1 &gt;</label>
+        <childnode refid="42" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="57">
+        <label>std::array&lt; int, map::Screen::alternate+1 &gt;</label>
+      </node>
+      <node id="109">
+        <label>std::array&lt; int, numLiveSlots &gt;</label>
+      </node>
+      <node id="53">
+        <label>std::array&lt; jam::AnsiDocument::Pen, map::Screen::alternate+1 &gt;</label>
+        <childnode refid="43" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="55">
+        <label>std::array&lt; jam::Cell::Point, map::Screen::alternate+1 &gt;</label>
+        <childnode refid="54" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="63">
+        <label>std::array&lt; jam::Value, static_cast&lt; size_t &gt;(Capacity)&gt;</label>
+        <childnode refid="62" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="74">
+        <label>std::array&lt; juce::int64, map::ImageFunction::clipboard+1 &gt;</label>
+      </node>
+      <node id="58">
+        <label>std::array&lt; std::array&lt; int, maxKeyboardModes &gt;, map::Screen::alternate+1 &gt;</label>
+      </node>
+      <node id="64">
+        <label>std::array&lt; std::pair&lt; std::string_view, int &gt;, 3 &gt;</label>
+        <childnode refid="65" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="86">
+        <label>std::array&lt; std::string_view(*)(std::string_view), map::AnsiTokenType::unterminated+1 &gt;</label>
+        <childnode refid="40" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="72">
+        <label>std::array&lt; std::string_view, 2 &gt;</label>
+        <childnode refid="40" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="104">
+        <label>std::array&lt; std::unique_ptr&lt; juce::MemoryMappedFile &gt;, maxExtents &gt;</label>
+        <childnode refid="105" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="60">
+        <label>std::array&lt; uint8_t, headerCapacity &gt;</label>
+      </node>
+      <node id="80">
+        <label>std::array&lt; void(*)(bool, jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;), map::PrivateMode::syncOutput+1 &gt;</label>
+        <childnode refid="42" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="78">
+        <label>std::array&lt; void(*)(const Parameters &amp;, jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;, jam::Colours &amp;, juce::OutputStream &amp;), map::CsiFunction::resetMode+1 &gt;</label>
+        <childnode refid="79" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="67">
+        <label>std::array&lt; void(*)(jam::TerminalITerm2Decoder &amp;), jpegFormat+1 &gt;</label>
+        <childnode refid="59" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="66">
+        <label>std::array&lt; void(*)(jam::TerminalITerm2Decoder &amp;), segmentMarker+1 &gt;</label>
+        <childnode refid="59" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="73">
+        <label>std::array&lt; void(*)(jam::TerminalKittyDecoder::Arguments &amp;, std::string_view), map::KittyKey::target+1 &gt;</label>
+        <childnode refid="70" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="89">
+        <label>std::array&lt; void(*)(jam::TerminalProcessor &amp;, const char *, int, juce::OutputStream &amp;), map::ImageFunction::clipboard+1 &gt;</label>
+        <childnode refid="42" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="77">
+        <label>std::array&lt; void(*)(jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;), map::ControlFunction::restoreCursor+1 &gt;</label>
+        <childnode refid="42" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="81">
+        <label>std::array&lt; void(*)(jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;), map::EraseInDisplay::eraseSavedLines+1 &gt;</label>
+        <childnode refid="42" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="83">
+        <label>std::array&lt; void(*)(jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;), map::EraseInLine::eraseEntireLine+1 &gt;</label>
+        <childnode refid="42" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="84">
+        <label>std::array&lt; void(*)(std::string_view, char, jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;, jam::ByteFIFO &amp;, juce::OutputStream &amp;, const jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(int), void(int64_t), void(const char *, int)&gt; &amp;events), map::OscFunction::hyperlink+1 &gt;</label>
+        <childnode refid="40" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="87">
+        <label>std::array&lt; void(*)(std::string_view, jam::TerminalProcessor &amp;), map::ImageFunction::clipboard+1 &gt;</label>
+        <childnode refid="40" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="92">
+        <label>std::array&lt; void(*)(std::string_view, jam::TerminalProcessor &amp;, const jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(int), void(int64_t), void(const char *, int)&gt; &amp;), map::EveOperation::preview+1 &gt;</label>
+        <childnode refid="40" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="85">
+        <label>std::array&lt; void(*)(std::string_view, jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;, const jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(int), void(int64_t), void(const char *, int)&gt; &amp;events), map::ShellIntegrationFunction::promptStart+1 &gt;</label>
+        <childnode refid="40" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="76">
+        <label>std::array&lt; void(*)(std::string_view, jam::TerminalProcessor &amp;, jam::TerminalBuffer &amp;, jam::ByteFIFO &amp;, jam::Colours &amp;, juce::OutputStream &amp;, const jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(int), void(int64_t), void(const char *, int)&gt; &amp;events), map::AnsiTokenType::unterminated &gt;</label>
+        <childnode refid="40" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="24">
+        <label>std::atomic&lt; bool &gt;</label>
+      </node>
+      <node id="3">
+        <label>std::atomic&lt; int &gt;</label>
+      </node>
+      <node id="100">
+        <label>std::atomic&lt; juce::int64 &gt;</label>
+      </node>
+      <node id="99">
+        <label>std::atomic&lt; uint64_t &gt;</label>
+      </node>
+      <node id="28">
+        <label>std::basic_string&lt; Char &gt;</label>
+      </node>
+      <node id="41">
+        <label>std::basic_string_view&lt; Char &gt;</label>
+      </node>
+      <node id="79">
+        <label>std::pair&lt; std::array&lt; std::string_view, maxCsiParameters &gt;, int &gt;</label>
+      </node>
+      <node id="65">
+        <label>std::pair&lt; std::string_view, int &gt;</label>
+        <childnode refid="40" relation="usage">
+          <edgelabel>first_type</edgelabel>
+        </childnode>
+      </node>
+      <node id="27">
+        <label>std::string</label>
+        <childnode refid="28" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="40">
+        <label>std::string_view</label>
+        <childnode refid="41" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>std::unique_ptr&lt; Native &gt;</label>
+      </node>
+      <node id="32">
+        <label>std::unique_ptr&lt; jam::ByteFIFO::Native &gt;</label>
+        <childnode refid="33" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="19">
+        <label>std::unique_ptr&lt; jam::Model::ParameterAttachment &gt;</label>
+        <childnode refid="20" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="38">
+        <label>std::unique_ptr&lt; jam::TerminalTTY &gt;</label>
+        <childnode refid="39" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="105">
+        <label>std::unique_ptr&lt; juce::MemoryMappedFile &gt;</label>
+        <childnode refid="106" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="TITRunProcessor.h" line="6" column="1" bodyfile="TITRunProcessor.h" bodystart="8" bodyend="75"/>
+    <listofallmembers>
+      <member refid="class_t_i_t_run_processor_1a0d58eb0ca551c244264c702e3229e3f0" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>addInput</name></member>
+      <member refid="classjam_1_1AsyncUpdater_1aaf5cc5205d6d58ad83e81898156d5468" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>AsyncUpdater</name></member>
+      <member refid="class_t_i_t_run_processor_1a98e8097e744d3db35971aee56539d5d1" prot="private" virt="virtual"><scope>TITRunProcessor</scope><name>audioDeviceAboutToStart</name></member>
+      <member refid="classjuce_1_1AudioIODeviceCallback_1adee0a78ed4594e1d6e8a43c7d031b34e" prot="private" virt="virtual"><scope>TITRunProcessor</scope><name>audioDeviceError</name></member>
+      <member refid="class_t_i_t_run_processor_1a28c25e5231bc42b0b2cea2d78ba92328" prot="private" virt="virtual"><scope>TITRunProcessor</scope><name>audioDeviceIOCallbackWithContext</name></member>
+      <member refid="class_t_i_t_run_processor_1a102203bfaedecafef06ecd1d1139ef60" prot="private" virt="virtual"><scope>TITRunProcessor</scope><name>audioDeviceStopped</name></member>
+      <member refid="classjam_1_1AsyncUpdater_1a0620d36877e6791cb8c6233a55da7c15" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>cancelPendingUpdate</name></member>
+      <member refid="class_t_i_t_run_processor_1ac6e5d6c3091b90f26d54bcb3114ebc40" prot="public" virt="non-virtual"><scope>TITRunProcessor</scope><name>chainEvents</name></member>
+      <member refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" prot="public" virt="non-virtual"><scope>TITRunProcessor</scope><name>clearHistory</name></member>
+      <member refid="class_t_i_t_run_processor_1a0aab39a9b14cf7bdd6bfa5f18e12bd5c" prot="public" virt="non-virtual"><scope>TITRunProcessor</scope><name>close</name></member>
+      <member refid="class_t_i_t_run_processor_1a6fe951fd19a40db6845b5818be7b00e6" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>createTTY</name></member>
+      <member refid="class_t_i_t_run_processor_1ae7ccba8bf4e53a5d647bf59ed363dd5f" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>defaultHistoryCapacity</name></member>
+      <member refid="classjam_1_1AsyncUpdater_1ad2f4c3173d5031e44e60e9ad2e602eb1" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>deliver</name></member>
+      <member refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>device</name></member>
+      <member refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>events</name></member>
+      <member refid="classjam_1_1AsyncUpdater_1a516153a484d04dd3ea174d7cbe8ecb57" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>getContext</name></member>
+      <member refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>getWinsize</name></member>
+      <member refid="classjam_1_1AsyncUpdater_1acce345e93a231d9ad565dd31312fd5b9" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>Handle</name></member>
+      <member refid="classjam_1_1AsyncUpdater_1a1ffdfad50de77d33b661a7d449fae970" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>Handle</name></member>
+      <member refid="class_t_i_t_run_processor_1aec1bc963349a1f6265e28439b09daff9" prot="private" virt="virtual"><scope>TITRunProcessor</scope><name>handleAsyncUpdate</name></member>
+      <member refid="classjam_1_1AsyncUpdater_1a5cb7dc69689155d582f9441a1af31176" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>handleUpdateNow</name></member>
+      <member refid="classjam_1_1AsyncUpdater_1a499099be7338729e4fc7773e45b95ad0" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>handleUpdateNowIfNeeded</name></member>
+      <member refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>images</name></member>
+      <member refid="class_t_i_t_run_processor_1a041a34d44450002f5511ff3071df0925" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>input</name></member>
+      <member refid="class_t_i_t_run_processor_1ad9e1f431864a188eb2aba97a2352c396" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>liveSlots</name></member>
+      <member refid="class_t_i_t_run_processor_1a046f29152f9e116c6945439c041e22ee" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>model</name></member>
+      <member refid="classjam_1_1AsyncUpdater_1a663575ce73539bb93305960065194316" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>native</name></member>
+      <member refid="class_t_i_t_run_processor_1aace479221f71d4ecb6ba4a1a0da7f5b8" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>pendingInput</name></member>
+      <member refid="class_t_i_t_run_processor_1afb2a1c77481e3a90322f0b9f94b2d643" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>pendingInputOffset</name></member>
+      <member refid="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" prot="public" virt="non-virtual"><scope>TITRunProcessor</scope><name>prepare</name></member>
+      <member refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>prepare</name></member>
+      <member refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>process</name></member>
+      <member refid="class_t_i_t_run_processor_1a0998de3780df55cce302e6ccb985443b" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>registerChainEvents</name></member>
+      <member refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>registerEvents</name></member>
+      <member refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>registerUserInterfaceGetters</name></member>
+      <member refid="class_t_i_t_run_processor_1a0c52f0ed57ee8c0c4b3be3da6d08d479" prot="public" virt="non-virtual"><scope>TITRunProcessor</scope><name>releaseResources</name></member>
+      <member refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" prot="public" virt="non-virtual"><scope>TITRunProcessor</scope><name>restart</name></member>
+      <member refid="class_t_i_t_run_processor_1aaca90d69218d6f96579f4e9fde25c72b" prot="public" virt="non-virtual"><scope>TITRunProcessor</scope><name>restart</name></member>
+      <member refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" prot="public" virt="non-virtual"><scope>TITRunProcessor</scope><name>run</name></member>
+      <member refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>setPendingInput</name></member>
+      <member refid="classjam_1_1AsyncUpdater_1ab55977e59243f4450548bc117e7b9de8" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>shouldDeliver</name></member>
+      <member refid="class_t_i_t_run_processor_1a66a5f91565cd69fbc9a3b005d41a87f1" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>start</name></member>
+      <member refid="class_t_i_t_run_processor_1ac7d869cce03f8c2c3aa3c76cfc5c3841" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>state</name></member>
+      <member refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>swap</name></member>
+      <member refid="class_t_i_t_run_processor_1aeff7f0c6dfc65b252b492b09699c578e" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>tag</name></member>
+      <member refid="class_t_i_t_run_processor_1a0333fdac8bf35adaf7f3dc531213a9c4" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>terminalBuffer</name></member>
+      <member refid="class_t_i_t_run_processor_1a3a9aa1c0d1311caf243e69edc1cbab47" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>terminalProcessor</name></member>
+      <member refid="class_t_i_t_run_processor_1a9c611e1113faeace219ecc9adf28fa81" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>terminalTag</name></member>
+      <member refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" prot="public" virt="non-virtual"><scope>TITRunProcessor</scope><name>TITRunProcessor</name></member>
+      <member refid="classjam_1_1AsyncUpdater_1a7a5a720be4cc17d34eb511d2c5da71e5" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>triggerAsyncUpdate</name></member>
+      <member refid="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>tty</name></member>
+      <member refid="class_t_i_t_run_processor_1adebb6f4af815abdb88b3b70d351e2ef7" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>ttyResize</name></member>
+      <member refid="class_t_i_t_run_processor_1aa138e9b4ce0c6e14302f5af16dcbb970" prot="public" virt="non-virtual"><scope>TITRunProcessor</scope><name>userInterfaceGetters</name></member>
+      <member refid="class_t_i_t_run_processor_1ae039b990a4ff20688adf27b05dca7423" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>winsizeAttachment</name></member>
+      <member refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>writePendingData</name></member>
+      <member refid="classjam_1_1AsyncUpdater_1abc3c3e29803507f4510fddc459571184" prot="private" virt="virtual"><scope>TITRunProcessor</scope><name>~AsyncUpdater</name></member>
+      <member refid="classjuce_1_1AudioIODeviceCallback_1a3bdd1f83e8e5b1aebc2e9e80c6a7307e" prot="private" virt="virtual"><scope>TITRunProcessor</scope><name>~AudioIODeviceCallback</name></member>
+      <member refid="class_t_i_t_run_processor_1acf8a017eaa58f0eaf4204d15299efbf1" prot="public" virt="non-virtual"><scope>TITRunProcessor</scope><name>~TITRunProcessor</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
