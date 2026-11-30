@@ -571,9 +571,7 @@ If it fails, `Operation = NotRepo`, and the menu shows Initialize repository and
 | Remote URL prompt (Add) | `Remote URL:` |
 | Remote URL prompt (Switch) | `New remote URL:` |
 | Empty remote URL | `Remote URL cannot be empty` |
-| Invalid remote URL | `Invalid format. Expected:`<br>`  • SSH: git@github.com:user/repo.git`<br>`  • HTTPS: https://github.com/user/repo.git`<br>`  • Local: /path/to/repo or ~/path/to/repo` |
-
-A valid address starts with `git@`, `http://`, `https://`, `/`, or `~`.
+A valid address (validated live by `TITGitProcessor::isValidUrl()` for both `remoteUrl` and `repositoryUrl`) has no whitespace and matches a scheme URL (`https://`, `http://`, `ssh://`, `git://` with host and path, or `file:///...`), SCP SSH (`user@host:path`), or a local path (`/`, `~/`, `./`, `../` with a non-empty target). Invalid input disables `Enter` submit and displays `Invalid URL (https://, git@host:repo, /path)  │  Esc back` in the footer until valid or cancelled with `Esc`.
 
 #### 5.2.4 Add remote
 
@@ -626,18 +624,19 @@ In both cases, a command that fails shows the text of the tool in the console.
 
 ### 5.3 Console
 
-The console shows the output of each git command that TIT runs.
+The console shows the output of each git command chain that TIT runs inside a 1-cell `jam::PaneComponent` border.
 
+- Each command chain clears the console once at start, echoes `$ <command>` before each step, and appends a finish line on exit (`✓ Done — Esc to return to main menu`, `✗ Failed (exit N) — Esc to return to main menu`, or `✗ Aborted — Esc to return to main menu`).
 - Each command that streams progress runs with `--progress`.
 - A progress line that ends with a carriage return replaces the last line of the console.
 - A line that ends with a newline adds a line.
+- `ConsoleDocument` (subclass of `jam::CodeDocument`) tokenizes plain console lines, and `TITStyle::getLineGraphics()` materialises colour runs from `--Console--*ColourId` in `style.css` while preserving any explicit ANSI colour git emits.
 - `↑` `↓` `k` `j` `page up` `page down` scroll the console. The console editor owns these keys (Section 6.3).
 - Escape while a command runs: aborts the command. The footer shows `Operation aborted by user`.
 - Escape after the command ends: closes the console.
 
-**Footer while a command runs:** `↑↓ scroll  │  Esc abort`.
+**Footer while a command runs:** `↑↓ scroll  │  Esc abort` (or active command line).
 **Footer after the command ends:** `↑↓ scroll  │  Esc back`.
-
 ### 5.4 LFS
 
 TIT supports Git LFS. LFS has no menu item and no key.
@@ -671,22 +670,19 @@ TIT supports Git LFS. LFS has no menu item and no key.
 | New branch name | `New branch name:` | — |
 | Reword of a commit (Section 5.14) | the old message | — |
 | Search history (Section 5.11) | `Search history:` | — |
-| Function history (Section 5.11) | `Function history:` | — |
-
 **Rules:**
 
-- Each input is a `jam::TextEditor` that opens immediately in `insert` mode inside a 1-cell `drawPaneOutline` border.
-- The commit message and the reword are multi-line editors with the vim core.
-- The vim core has the normal, insert, and visual (character, line, block) modes with native hardware terminal cursors (`DECSCUSR` steady bar in `insert`, steady block in `normal`/`visual`).
+- Each input is a `jam::TextEditor` inside a 1-cell rounded `drawPaneOutline` border (`paneBorderCells` metric).
+- Single-line inputs (`branchName`, `email`, `initialBranchName`, `repositoryName`, `repositoryUrl`, `remoteUrl`) open in `map::EditorMode::prompt` centered at 3 rows (`singleLineInputRows` metric) with a hidden `statusBar`, direct typing, left/right navigation (including end-of-line append position), `Backspace`, steady-bar hardware cursor, `Enter` submit, and `Escape` cancel back to menu. `SearchBar` uses the same `jam::TextEditor` `prompt` mode synced to `Id::filterText`.
+- The commit message and the reword are multi-line editors with the full vim core (`insert`, `normal`, `visual` character/line/block) opening in `insert` mode with native hardware terminal cursors (`DECSCUSR` steady bar in `insert`, steady block in `normal`/`visual`).
 - In `insert` mode, arrow keys navigate freely in all directions, `Backspace` deletes backward, `Shift+Return` (or `Ctrl+J`) inserts a newline (`split line`), and `Escape` returns to `normal` mode.
 - In `normal` mode, `hjkl` and arrow keys navigate, the operators `d` `c` `x` `p` `P` and insert keys `i` `a` `I` `A` `o` `O` edit, `u` / `ctrl+r` undo/redo, and `Escape` returns to the menu (or cancels the input).
-- `Enter` submits the text in both `insert` and `normal` modes.
+- `Enter` submits the text in `prompt`, `insert`, and `normal` modes (gated on `TITGitProcessor::isValidUrl()` for `remoteUrl` and `repositoryUrl`).
 - A paste arrives whole. `ctrl+v` and `alt+v` insert the text of the clipboard at the caret.
 - A bracketed paste inserts its text whole.
 - An empty commit message shows `Commit message cannot be empty` in the footer.
 
-**Footer of an input:** `Enter submit  │  Esc back`.
-
+**Footer of an input:** `Enter submit  │  Esc back` (or `Invalid URL (https://, git@host:repo, /path)  │  Esc back` while `remoteUrl` or `repositoryUrl` holds an invalid address).
 ### 5.6 Dirty Operation Protocol
 
 **Purpose:** Apply a change-set while the uncommitted work stays safe.
@@ -1799,7 +1795,7 @@ Each dialog has a title, an explanation, and two buttons. `<br>` is a line break
 ### 6.8 Output and console messages
 
 TIT shows these texts in the footer while a chain of command lines runs and after it ends.
-The console holds only the bytes of the tool, so no text of this section goes into the console.
+The console shows each echoed `$ <command>` line, the tool bytes, and the chain finish line (`✓ Done`, `✗ Failed (exit N)`, or `✗ Aborted` + `Esc to return to main menu`).
 
 **Output messages:**
 

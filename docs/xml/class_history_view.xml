@@ -2,80 +2,11 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="class_history_view" kind="class" language="C++" prot="public">
     <compoundname>HistoryView</compoundname>
-    <basecompoundref refid="classjuce_1_1Component" prot="public" virt="non-virtual">juce::Component</basecompoundref>
-    <basecompoundref prot="public" virt="non-virtual">jam::Model::Component&lt; HistoryView &gt;</basecompoundref>
-    <basecompoundref refid="classjuce_1_1ValueTree_1_1Listener" prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
+    <basecompoundref prot="public" virt="non-virtual">jam::MatrixComponent</basecompoundref>
     <includes refid="_history_view_8h" local="no">HistoryView.h</includes>
-    <sectiondef kind="private-static-attrib">
-      <memberdef kind="variable" id="class_history_view_1a30e3b801a85631d1c2fb7e5f5dba017e" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int HistoryView::dividerWidth</definition>
-        <argsstring></argsstring>
-        <name>dividerWidth</name>
-        <qualifiedname>HistoryView::dividerWidth</qualifiedname>
-        <initializer>{ 1 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="83" column="26" bodyfile="HistoryView.h" bodystart="83" bodyend="83"/>
-        <referencedby refid="class_history_view_1a8e288a1f39f917a1d7028fa77f17502e" compoundref="_history_view_8cpp" startline="299" endline="309">computeClampedLeftWidth</referencedby>
-        <referencedby refid="class_history_view_1ad79bef96002e58a50b34ef5563175037" compoundref="_history_view_8cpp" startline="102" endline="168">resized</referencedby>
-      </memberdef>
-      <memberdef kind="variable" id="class_history_view_1aeef75b6e0667a486bc9d7785c14116b3" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int HistoryView::searchRows</definition>
-        <argsstring></argsstring>
-        <name>searchRows</name>
-        <qualifiedname>HistoryView::searchRows</qualifiedname>
-        <initializer>{ 1 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="84" column="26" bodyfile="HistoryView.h" bodystart="84" bodyend="84"/>
-        <referencedby refid="class_history_view_1ad79bef96002e58a50b34ef5563175037" compoundref="_history_view_8cpp" startline="102" endline="168">resized</referencedby>
-      </memberdef>
-      <memberdef kind="variable" id="class_history_view_1a5b862d5058cdae7b73cb8f6c739f237e" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int HistoryView::defaultMinLeftWidth</definition>
-        <argsstring></argsstring>
-        <name>defaultMinLeftWidth</name>
-        <qualifiedname>HistoryView::defaultMinLeftWidth</qualifiedname>
-        <initializer>{ 24 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="85" column="26" bodyfile="HistoryView.h" bodystart="85" bodyend="85"/>
-        <referencedby refid="class_history_view_1a8e288a1f39f917a1d7028fa77f17502e" compoundref="_history_view_8cpp" startline="299" endline="309">computeClampedLeftWidth</referencedby>
-      </memberdef>
-      <memberdef kind="variable" id="class_history_view_1a4aac305a73025e3e32c4f11c1b53a6e6" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int HistoryView::defaultMinRightWidth</definition>
-        <argsstring></argsstring>
-        <name>defaultMinRightWidth</name>
-        <qualifiedname>HistoryView::defaultMinRightWidth</qualifiedname>
-        <initializer>{ 30 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="86" column="26" bodyfile="HistoryView.h" bodystart="86" bodyend="86"/>
-        <referencedby refid="class_history_view_1a8e288a1f39f917a1d7028fa77f17502e" compoundref="_history_view_8cpp" startline="299" endline="309">computeClampedLeftWidth</referencedby>
-      </memberdef>
-    </sectiondef>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="class_history_view_1ae30eed40b53cbef29a5d683728075afe" prot="private" static="no" mutable="no">
-        <type><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt; <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>, <ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>, void(<ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;)&gt;</type>
+        <type>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(juce::ValueTree &amp;)&gt;</type>
         <definition>jam::Function::Map&lt;juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&amp;)&gt; HistoryView::events</definition>
         <argsstring></argsstring>
         <name>events</name>
@@ -86,57 +17,64 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="88" column="24" bodyfile="HistoryView.h" bodystart="88" bodyend="-1"/>
-        <referencedby refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="324" endline="411">registerEvents</referencedby>
-        <referencedby refid="class_history_view_1acb36d6166bb616d54376179513b73d21" compoundref="_history_view_8cpp" startline="413" endline="417">valueTreePropertyChanged</referencedby>
+        <location file="Source/HistoryView.h" line="60" column="24" bodyfile="Source/HistoryView.h" bodystart="60" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_history_view_1a4d2490acdef685f6c18a62ff95d6712c" prot="private" static="no" mutable="no">
-        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-        <definition>juce::ValueTree HistoryView::timelineRow</definition>
+      <memberdef kind="variable" id="class_history_view_1adfbbad1a75f29b988a0e91845d0d787b" prot="private" static="no" mutable="no">
+        <type>jam::Function::Map&lt; int, jam::Function::pointerCapacity, void()&gt;</type>
+        <definition>jam::Function::Map&lt;int, jam::Function::pointerCapacity, void ()&gt; HistoryView::navigation</definition>
         <argsstring></argsstring>
-        <name>timelineRow</name>
-        <qualifiedname>HistoryView::timelineRow</qualifiedname>
-        <initializer>{ <ref refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Format::toType</ref> (<ref refid="namespaceId_1a047f8ff05f7cc44743e36d5564934d84" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::history</ref>) }</initializer>
+        <name>navigation</name>
+        <qualifiedname>HistoryView::navigation</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="89" column="21" bodyfile="HistoryView.h" bodystart="89" bodyend="89"/>
-        <referencedby refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" compoundref="_history_view_8cpp" startline="3" endline="95">HistoryView</referencedby>
+        <location file="Source/HistoryView.h" line="61" column="24" bodyfile="Source/HistoryView.h" bodystart="61" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_history_view_1a7992226072f8f5ed3b302c8b28f9acab" prot="private" static="no" mutable="no">
-        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-        <definition>juce::ValueTree HistoryView::filesRow</definition>
+      <memberdef kind="variable" id="class_history_view_1aa5d8a410d5f57218eca476b1f5ba971e" prot="private" static="no" mutable="no">
+        <type>juce::ValueTree</type>
+        <definition>juce::ValueTree HistoryView::rootState</definition>
         <argsstring></argsstring>
-        <name>filesRow</name>
-        <qualifiedname>HistoryView::filesRow</qualifiedname>
-        <initializer>{ <ref refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Format::toType</ref> (<ref refid="namespaceId_1a5d963020f2ab66034cf12eef33500c62" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::file</ref>) }</initializer>
+        <name>rootState</name>
+        <qualifiedname>HistoryView::rootState</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="90" column="21" bodyfile="HistoryView.h" bodystart="90" bodyend="90"/>
-        <referencedby refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" compoundref="_history_view_8cpp" startline="3" endline="95">HistoryView</referencedby>
+        <location file="Source/HistoryView.h" line="62" column="21" bodyfile="Source/HistoryView.h" bodystart="62" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_history_view_1afea9b09e9619b1710f925232db195732" prot="private" static="no" mutable="no">
-        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-        <definition>juce::ValueTree HistoryView::viewerRow</definition>
+      <memberdef kind="variable" id="class_history_view_1a516c7ad338e2e8d1b3e43668aae78a58" prot="private" static="no" mutable="no">
+        <type>jam::UUID</type>
+        <definition>jam::UUID HistoryView::leftUuid</definition>
         <argsstring></argsstring>
-        <name>viewerRow</name>
-        <qualifiedname>HistoryView::viewerRow</qualifiedname>
-        <initializer>{ <ref refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Format::toType</ref> (<ref refid="namespaceId_1a2e88183cd93630efc199f197488c100a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::patch</ref>) }</initializer>
+        <name>leftUuid</name>
+        <qualifiedname>HistoryView::leftUuid</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="91" column="21" bodyfile="HistoryView.h" bodystart="91" bodyend="91"/>
-        <referencedby refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" compoundref="_history_view_8cpp" startline="3" endline="95">HistoryView</referencedby>
+        <location file="Source/HistoryView.h" line="63" column="15" bodyfile="Source/HistoryView.h" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_history_view_1a839b316ff016395c4c503a94c6f8beb9" prot="private" static="no" mutable="no">
+        <type>jam::UUID</type>
+        <definition>jam::UUID HistoryView::rightUuid</definition>
+        <argsstring></argsstring>
+        <name>rightUuid</name>
+        <qualifiedname>HistoryView::rightUuid</qualifiedname>
+        <initializer>{ jam::UUID::none() }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/HistoryView.h" line="64" column="15" bodyfile="Source/HistoryView.h" bodystart="64" bodyend="64"/>
       </memberdef>
       <memberdef kind="variable" id="class_history_view_1ac8cba88d21151d5e0722ae71fda13cbf" prot="private" static="no" mutable="no">
         <type><ref refid="class_timeline_pane" kindref="compound">TimelinePane</ref></type>
@@ -150,17 +88,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="92" column="18" bodyfile="HistoryView.h" bodystart="92" bodyend="-1"/>
-        <referencedby refid="class_history_view_1ae2674bf5ecb95bc130cb1660d3b93812" compoundref="_history_view_8cpp" startline="202" endline="212">commitFilter</referencedby>
-        <referencedby refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" compoundref="_history_view_8cpp" startline="3" endline="95">HistoryView</referencedby>
-        <referencedby refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="324" endline="411">registerEvents</referencedby>
-        <referencedby refid="class_history_view_1ad79bef96002e58a50b34ef5563175037" compoundref="_history_view_8cpp" startline="102" endline="168">resized</referencedby>
-        <referencedby refid="class_history_view_1a52afdbc9128e88abc5981b11a04fb82f" compoundref="_history_view_8cpp" startline="247" endline="253">scrollHalfPage</referencedby>
-        <referencedby refid="class_history_view_1a947e991f7246e7b460195d5e7f2d71b8" compoundref="_history_view_8cpp" startline="239" endline="245">selectBottom</referencedby>
-        <referencedby refid="class_history_view_1a5641c863c7d8259826d0319a78759f05" compoundref="_history_view_8cpp" startline="231" endline="237">selectTop</referencedby>
-        <referencedby refid="class_history_view_1ad2af1d4fa987eaa0c2a67352cb94accc" compoundref="_history_view_8cpp" startline="255" endline="276">setFocus</referencedby>
-        <referencedby refid="class_history_view_1a842a8fb1871b3979160fa6aab55e4064" compoundref="_history_view_8cpp" startline="278" endline="283">updatePaneFocusStates</referencedby>
-        <referencedby refid="class_history_view_1acfecf7dd8a525ab3127c0cc015ddb3a4" compoundref="_history_view_8cpp" startline="285" endline="291">updatePanesFromState</referencedby>
+        <location file="Source/HistoryView.h" line="65" column="18" bodyfile="Source/HistoryView.h" bodystart="65" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_history_view_1ab6138d8c5f1c2733fd0a82829a8a7fd6" prot="private" static="no" mutable="no">
         <type><ref refid="class_files_pane" kindref="compound">FilesPane</ref></type>
@@ -174,16 +102,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="93" column="15" bodyfile="HistoryView.h" bodystart="93" bodyend="-1"/>
-        <referencedby refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" compoundref="_history_view_8cpp" startline="3" endline="95">HistoryView</referencedby>
-        <referencedby refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="324" endline="411">registerEvents</referencedby>
-        <referencedby refid="class_history_view_1ad79bef96002e58a50b34ef5563175037" compoundref="_history_view_8cpp" startline="102" endline="168">resized</referencedby>
-        <referencedby refid="class_history_view_1a52afdbc9128e88abc5981b11a04fb82f" compoundref="_history_view_8cpp" startline="247" endline="253">scrollHalfPage</referencedby>
-        <referencedby refid="class_history_view_1a947e991f7246e7b460195d5e7f2d71b8" compoundref="_history_view_8cpp" startline="239" endline="245">selectBottom</referencedby>
-        <referencedby refid="class_history_view_1a5641c863c7d8259826d0319a78759f05" compoundref="_history_view_8cpp" startline="231" endline="237">selectTop</referencedby>
-        <referencedby refid="class_history_view_1ad2af1d4fa987eaa0c2a67352cb94accc" compoundref="_history_view_8cpp" startline="255" endline="276">setFocus</referencedby>
-        <referencedby refid="class_history_view_1a842a8fb1871b3979160fa6aab55e4064" compoundref="_history_view_8cpp" startline="278" endline="283">updatePaneFocusStates</referencedby>
-        <referencedby refid="class_history_view_1acfecf7dd8a525ab3127c0cc015ddb3a4" compoundref="_history_view_8cpp" startline="285" endline="291">updatePanesFromState</referencedby>
+        <location file="Source/HistoryView.h" line="66" column="15" bodyfile="Source/HistoryView.h" bodystart="66" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_history_view_1a37d4fdbc20ee6fad3edec2fb06402438" prot="private" static="no" mutable="no">
         <type><ref refid="class_viewer_pane" kindref="compound">ViewerPane</ref></type>
@@ -197,33 +116,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="94" column="16" bodyfile="HistoryView.h" bodystart="94" bodyend="-1"/>
-        <referencedby refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" compoundref="_history_view_8cpp" startline="3" endline="95">HistoryView</referencedby>
-        <referencedby refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="324" endline="411">registerEvents</referencedby>
-        <referencedby refid="class_history_view_1ad79bef96002e58a50b34ef5563175037" compoundref="_history_view_8cpp" startline="102" endline="168">resized</referencedby>
-        <referencedby refid="class_history_view_1ad2af1d4fa987eaa0c2a67352cb94accc" compoundref="_history_view_8cpp" startline="255" endline="276">setFocus</referencedby>
-        <referencedby refid="class_history_view_1acaa84ef7be66731e3d4d627b4043f39d" compoundref="_history_view_8cpp" startline="293" endline="297">triggerPreview</referencedby>
-        <referencedby refid="class_history_view_1a842a8fb1871b3979160fa6aab55e4064" compoundref="_history_view_8cpp" startline="278" endline="283">updatePaneFocusStates</referencedby>
-        <referencedby refid="class_history_view_1acfecf7dd8a525ab3127c0cc015ddb3a4" compoundref="_history_view_8cpp" startline="285" endline="291">updatePanesFromState</referencedby>
+        <location file="Source/HistoryView.h" line="67" column="16" bodyfile="Source/HistoryView.h" bodystart="67" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_history_view_1a8e74e7be0212bd369d590834f94322e5" prot="private" static="no" mutable="no">
-        <type><ref refid="class_input_view" kindref="compound">InputView</ref></type>
-        <definition>InputView HistoryView::searchInput</definition>
+      <memberdef kind="variable" id="class_history_view_1a664da1589ad72cead91910bcfe8d7d0a" prot="private" static="no" mutable="no">
+        <type><ref refid="class_search_bar" kindref="compound">SearchBar</ref></type>
+        <definition>SearchBar HistoryView::searchBar</definition>
         <argsstring></argsstring>
-        <name>searchInput</name>
-        <qualifiedname>HistoryView::searchInput</qualifiedname>
+        <name>searchBar</name>
+        <qualifiedname>HistoryView::searchBar</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="95" column="15" bodyfile="HistoryView.h" bodystart="95" bodyend="-1"/>
-        <referencedby refid="class_history_view_1ae2674bf5ecb95bc130cb1660d3b93812" compoundref="_history_view_8cpp" startline="202" endline="212">commitFilter</referencedby>
-        <referencedby refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" compoundref="_history_view_8cpp" startline="3" endline="95">HistoryView</referencedby>
-        <referencedby refid="class_history_view_1ad79bef96002e58a50b34ef5563175037" compoundref="_history_view_8cpp" startline="102" endline="168">resized</referencedby>
-        <referencedby refid="class_history_view_1ad2af1d4fa987eaa0c2a67352cb94accc" compoundref="_history_view_8cpp" startline="255" endline="276">setFocus</referencedby>
-        <referencedby refid="class_history_view_1ae44fc6044957a91758b1226988c6f1b1" compoundref="_history_view_8cpp" startline="197" endline="200">setSearchDocument</referencedby>
+        <location file="Source/HistoryView.h" line="68" column="15" bodyfile="Source/HistoryView.h" bodystart="68" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_history_view_1ae8b82837db0c61fc0ec6384432c3324a" prot="private" static="no" mutable="no">
         <type><ref refid="class_commit_inspect_modal" kindref="compound">CommitInspectModal</ref></type>
@@ -237,11 +144,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="96" column="24" bodyfile="HistoryView.h" bodystart="96" bodyend="-1"/>
-        <referencedby refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" compoundref="_history_view_8cpp" startline="3" endline="95">HistoryView</referencedby>
-        <referencedby refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="324" endline="411">registerEvents</referencedby>
-        <referencedby refid="class_history_view_1ad79bef96002e58a50b34ef5563175037" compoundref="_history_view_8cpp" startline="102" endline="168">resized</referencedby>
-        <referencedby refid="class_history_view_1ad2af1d4fa987eaa0c2a67352cb94accc" compoundref="_history_view_8cpp" startline="255" endline="276">setFocus</referencedby>
+        <location file="Source/HistoryView.h" line="69" column="24" bodyfile="Source/HistoryView.h" bodystart="69" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_history_view_1aab519003fa364aca7646391c76ddb179" prot="private" static="no" mutable="no">
         <type><ref refid="class_help_modal" kindref="compound">HelpModal</ref></type>
@@ -255,95 +158,50 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="97" column="15" bodyfile="HistoryView.h" bodystart="97" bodyend="-1"/>
-        <referencedby refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" compoundref="_history_view_8cpp" startline="3" endline="95">HistoryView</referencedby>
-        <referencedby refid="class_history_view_1ad79bef96002e58a50b34ef5563175037" compoundref="_history_view_8cpp" startline="102" endline="168">resized</referencedby>
-        <referencedby refid="class_history_view_1ad2af1d4fa987eaa0c2a67352cb94accc" compoundref="_history_view_8cpp" startline="255" endline="276">setFocus</referencedby>
-      </memberdef>
-      <memberdef kind="variable" id="class_history_view_1a48a6d7fe2879b44fec0828b6d65cbac7" prot="private" static="no" mutable="no">
-        <type>float</type>
-        <definition>float HistoryView::splitRatio</definition>
-        <argsstring></argsstring>
-        <name>splitRatio</name>
-        <qualifiedname>HistoryView::splitRatio</qualifiedname>
-        <initializer>{ 0.45f }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="98" column="11" bodyfile="HistoryView.h" bodystart="98" bodyend="98"/>
-        <referencedby refid="class_history_view_1a8e288a1f39f917a1d7028fa77f17502e" compoundref="_history_view_8cpp" startline="299" endline="309">computeClampedLeftWidth</referencedby>
-        <referencedby refid="class_history_view_1a641d36735f8c32efa4d5a330646946d8" compoundref="_history_view_8cpp" startline="183" endline="190">mouseDrag</referencedby>
-        <referencedby refid="class_history_view_1ac04a09c2efd57d7313bb5b74f2d69926" compoundref="_history_view_8cpp" startline="225" endline="229">resetSplit</referencedby>
-        <referencedby refid="class_history_view_1a6d7ebb1939b90514dc842011471e8c7e" compoundref="_history_view_8cpp" startline="214" endline="223">setSplitOffset</referencedby>
-      </memberdef>
-      <memberdef kind="variable" id="class_history_view_1a3464dc02a8bbf0f4b5d6244cc0b48375" prot="private" static="no" mutable="no">
-        <type>int</type>
-        <definition>int HistoryView::dividerX</definition>
-        <argsstring></argsstring>
-        <name>dividerX</name>
-        <qualifiedname>HistoryView::dividerX</qualifiedname>
-        <initializer>{ 0 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="99" column="9" bodyfile="HistoryView.h" bodystart="99" bodyend="99"/>
-        <referencedby refid="class_history_view_1a0ed53f94493d76919264c60b4a01a1cf" compoundref="_history_view_8cpp" startline="175" endline="181">mouseDown</referencedby>
-        <referencedby refid="class_history_view_1ad79bef96002e58a50b34ef5563175037" compoundref="_history_view_8cpp" startline="102" endline="168">resized</referencedby>
-      </memberdef>
-      <memberdef kind="variable" id="class_history_view_1aacd3c8c9acf6319df2400e55abf70287" prot="private" static="no" mutable="no">
-        <type>bool</type>
-        <definition>bool HistoryView::isDraggingDivider</definition>
-        <argsstring></argsstring>
-        <name>isDraggingDivider</name>
-        <qualifiedname>HistoryView::isDraggingDivider</qualifiedname>
-        <initializer>{ false }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="100" column="10" bodyfile="HistoryView.h" bodystart="100" bodyend="100"/>
-        <referencedby refid="class_history_view_1a0ed53f94493d76919264c60b4a01a1cf" compoundref="_history_view_8cpp" startline="175" endline="181">mouseDown</referencedby>
-        <referencedby refid="class_history_view_1a641d36735f8c32efa4d5a330646946d8" compoundref="_history_view_8cpp" startline="183" endline="190">mouseDrag</referencedby>
-        <referencedby refid="class_history_view_1a61e339db5baf6a6f44d3f41c8b72af16" compoundref="_history_view_8cpp" startline="192" endline="195">mouseUp</referencedby>
+        <location file="Source/HistoryView.h" line="70" column="15" bodyfile="Source/HistoryView.h" bodystart="70" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="class_history_view_1a1d737889d5839f2137d4f84428c34db7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_history_view_1adde2c2a72d96d7d7a8045ad856196c4a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>HistoryView::HistoryView</definition>
-        <argsstring>(juce::ValueTree stateToUse, jam::Registry::Getters &amp;patchGetters, jam::Registry::Events &amp;patchEvents)</argsstring>
+        <argsstring>(TITModel &amp;modelToUse, juce::ValueTree stateToUse, jam::Registry::Getters &amp;patchGetters, jam::Registry::Events &amp;patchEvents)</argsstring>
         <name>HistoryView</name>
         <qualifiedname>HistoryView::HistoryView</qualifiedname>
         <param>
-          <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
+          <type><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref> &amp;</type>
+          <declname>modelToUse</declname>
+        </param>
+        <param>
+          <type>juce::ValueTree</type>
           <declname>stateToUse</declname>
         </param>
         <param>
-          <type><ref refid="classjam_1_1Registry_1a1c02e5f0c94f6b52dbd4f1e1318a0eea" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Registry::Getters</ref> &amp;</type>
+          <type>jam::Registry::Getters &amp;</type>
           <declname>patchGetters</declname>
         </param>
         <param>
-          <type><ref refid="classjam_1_1Registry_1ac3274748c86f8fa51a4fbb76affb8246" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Registry::Events</ref> &amp;</type>
+          <type>jam::Registry::Events &amp;</type>
           <declname>patchEvents</declname>
         </param>
         <briefdescription>
-<para>Constructs the History Explorer view bound to <computeroutput>stateToUse</computeroutput> and <computeroutput>patchGetters</computeroutput> / <computeroutput>patchEvents</computeroutput>. </para>
+<para>Constructs the two-pane History Explorer matrix over <computeroutput>stateToUse</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
+<parametername>modelToUse</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Owning <computeroutput><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref></computeroutput> instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
 <parametername>stateToUse</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Root <computeroutput><ref refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">TITModel::state</ref></computeroutput> tree. </para>
+<para>Root <computeroutput>TITModel::state</computeroutput> tree. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -367,53 +225,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="32" column="5" bodyfile="HistoryView.cpp" bodystart="3" bodyend="95"/>
-        <references refid="namespaceId_1a0602c0282052d562b6bf83e5adf22c61" compoundref="_generated_8cpp" startline="147" endline="147">Id::activeModal</references>
-        <references refid="classjuce_1_1Component_1a7cc925a367e95b3807255f8b4a94dddd">juce::Component::addAndMakeVisible</references>
-        <references refid="classjuce_1_1Component_1aed11b73938f89474ec0941fa89e36310">juce::Component::addChildComponent</references>
-        <references refid="namespaceId_1a1f7f3a92e6e25b3bf7f6476b04001bef" compoundref="_generated_8cpp" startline="160" endline="160">Id::clipboardText</references>
-        <references refid="structmap_1_1_history_modal_1a15415b7c33ea7dad0c4b4b415df1635ea4243d235210abb9395eef0b0eede571d" compoundref="_identifiers_8h" startline="324">map::HistoryModal::commitInspect</references>
-        <references refid="class_history_view_1ae8b82837db0c61fc0ec6384432c3324a" compoundref="_history_view_8h" startline="96">commitModal</references>
-        <references refid="classjuce_1_1Component_1a8eca44b2145f084bd354edc8db696ad7">juce::Component::Component</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daab2af3bd928f6ee1d88b26ef5db64d04a" compoundref="_identifiers_8h" startline="304">map::Pane::files</references>
-        <references refid="class_history_view_1ab6138d8c5f1c2733fd0a82829a8a7fd6" compoundref="_history_view_8h" startline="93">filesPane</references>
-        <references refid="class_history_view_1a7992226072f8f5ed3b302c8b28f9acab" compoundref="_history_view_8h" startline="90" endline="90">filesRow</references>
-        <references refid="namespaceId_1ae2fa470e662b7e61c0c36e56e37edacd">Id::focusedPane</references>
-        <references refid="class_timeline_pane_1a66025e57aaa34f9d6553d66882d4f849" compoundref="_timeline_pane_8cpp" startline="160" endline="168">TimelinePane::getSelectedCommit</references>
-        <references refid="class_history_view_1aab519003fa364aca7646391c76ddb179" compoundref="_history_view_8h" startline="97">helpModal</references>
-        <references refid="namespaceId_1a4e52dfd9e080e5e0c111181710c3478d" compoundref="_generated_8cpp" startline="138" endline="138">Id::historyState</references>
-        <references refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" compoundref="_history_view_8cpp" startline="3" endline="95">HistoryView</references>
-        <references refid="classjuce_1_1Identifier_1aa11734917f2bc61608c3bcd3e6611a6c">juce::Identifier::isValid</references>
-        <references refid="structmap_1_1_history_modal_1a15415b7c33ea7dad0c4b4b415df1635ea5ddcc7b6488e39424df95ca3e3e89977" compoundref="_identifiers_8h" startline="323">map::HistoryModal::none</references>
-        <references refid="class_commit_inspect_modal_1a9005b94c82516e533bff84c11439ebab" compoundref="_commit_inspect_modal_8h" startline="39">CommitInspectModal::onClose</references>
-        <references refid="class_help_modal_1a6f6e29bc5484ca2006462e75d92fa249" compoundref="_help_modal_8h" startline="36">HelpModal::onClose</references>
-        <references refid="class_timeline_pane_1a57cb0ab655f491bf278800491896e9c4" compoundref="_timeline_pane_8h" startline="64">TimelinePane::onCommitSelected</references>
-        <references refid="class_viewer_pane_1af2203fd4f18e07fa6bb51ccbbbba748e" compoundref="_viewer_pane_8h" startline="67">ViewerPane::onCopySha</references>
-        <references refid="class_commit_inspect_modal_1ac75a7c0494db2c901b058fa45d92808c" compoundref="_commit_inspect_modal_8h" startline="42">CommitInspectModal::onCopyText</references>
-        <references refid="class_files_pane_1a590349d5782b207d01fe011124fe84ff" compoundref="_files_pane_8h" startline="60">FilesPane::onFileSelected</references>
-        <references refid="class_files_pane_1a42657e6e3c881e5c3e2ae937fe4a98a9" compoundref="_files_pane_8h" startline="66">FilesPane::onFocusTimeline</references>
-        <references refid="class_timeline_pane_1af0dbe05484e4b07e884982c9460e3146" compoundref="_timeline_pane_8h" startline="67">TimelinePane::onInspectFiles</references>
-        <references refid="class_viewer_pane_1af98a6fc51f13455d16f43876d55835f0" compoundref="_viewer_pane_8h" startline="64">ViewerPane::onLayoutModeChanged</references>
-        <references refid="class_timeline_pane_1a03ebee8addbd9b075718ce0ab7c8f6c0" compoundref="_timeline_pane_8h" startline="70">TimelinePane::onOpenCommitDetails</references>
-        <references refid="class_files_pane_1abf03c1959689a33c672430c82808320b" compoundref="_files_pane_8h" startline="63">FilesPane::onOpenViewer</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" compoundref="_identifiers_8h" startline="302">map::Pane::records</references>
-        <references refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="324" endline="411">registerEvents</references>
-        <references refid="class_history_view_1a8e74e7be0212bd369d590834f94322e5" compoundref="_history_view_8h" startline="95">searchInput</references>
-        <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="58" endline="58">Id::selectedIndex</references>
-        <references refid="class_files_pane_1a1a1a4379d307855ee729194610667f46" compoundref="_files_pane_8cpp" startline="232" endline="239">FilesPane::setCommit</references>
-        <references refid="classjuce_1_1Component_1a862fe9788d2f2a16f9ad2bb7d8f2e0ec">juce::Component::setOpaque</references>
-        <references refid="class_viewer_pane_1a5eeb896f56ec389d62d546d92a8e4707" compoundref="_viewer_pane_8cpp" startline="100" endline="107">ViewerPane::setTarget</references>
-        <references refid="classjuce_1_1Component_1ab7ddcb4bf8a7c6534f6e1d9a22e6330b">juce::Component::setWantsKeyboardFocus</references>
-        <references refid="namespaceId_1af81a5269175e035c036c778ef623df8e" compoundref="_generated_8cpp" startline="122" endline="122">Id::shortHash</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa51fa46b94d5115180d24b02f65ed3481" compoundref="_identifiers_8h" startline="303">map::Pane::text</references>
-        <references refid="class_history_view_1ac8cba88d21151d5e0722ae71fda13cbf" compoundref="_history_view_8h" startline="92">timelinePane</references>
-        <references refid="class_history_view_1a4d2490acdef685f6c18a62ff95d6712c" compoundref="_history_view_8h" startline="89" endline="89">timelineRow</references>
-        <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
-        <references refid="class_history_view_1acaa84ef7be66731e3d4d627b4043f39d" compoundref="_history_view_8cpp" startline="293" endline="297">triggerPreview</references>
-        <references refid="class_history_view_1a842a8fb1871b3979160fa6aab55e4064" compoundref="_history_view_8cpp" startline="278" endline="283">updatePaneFocusStates</references>
-        <references refid="class_history_view_1a37d4fdbc20ee6fad3edec2fb06402438" compoundref="_history_view_8h" startline="94">viewerPane</references>
-        <references refid="class_history_view_1afea9b09e9619b1710f925232db195732" compoundref="_history_view_8h" startline="91" endline="91">viewerRow</references>
-        <referencedby refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" compoundref="_history_view_8cpp" startline="3" endline="95">HistoryView</referencedby>
+        <location file="Source/HistoryView.h" line="31" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_history_view_1a57c3851bb81d1636dda90b09f085dcad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -428,322 +240,102 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="35" column="5" bodyfile="HistoryView.cpp" bodystart="97" bodyend="100"/>
+        <location file="Source/HistoryView.h" line="35" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="class_history_view_1ad79bef96002e58a50b34ef5563175037" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+      <memberdef kind="function" id="class_history_view_1ad79bef96002e58a50b34ef5563175037" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void HistoryView::resized</definition>
         <argsstring>() override</argsstring>
         <name>resized</name>
         <qualifiedname>HistoryView::resized</qualifiedname>
-        <reimplements refid="classjuce_1_1Component_1a1b5706b03c4fbbc2ac36f81ae131481f">resized</reimplements>
         <briefdescription>
-<para>Lays out the two active panes, divider, docked filter input, and modal overlays. </para>
+<para>Lays out the two-pane <computeroutput>MatrixComponent</computeroutput>, zoom override, <computeroutput><ref refid="class_search_bar" kindref="compound">SearchBar</ref></computeroutput>, and modal overlays. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="38" column="10" bodyfile="HistoryView.cpp" bodystart="102" bodyend="168"/>
-        <references refid="namespaceId_1a0602c0282052d562b6bf83e5adf22c61" compoundref="_generated_8cpp" startline="147" endline="147">Id::activeModal</references>
-        <references refid="structmap_1_1_history_modal_1a15415b7c33ea7dad0c4b4b415df1635ea4243d235210abb9395eef0b0eede571d" compoundref="_identifiers_8h" startline="324">map::HistoryModal::commitInspect</references>
-        <references refid="class_history_view_1ae8b82837db0c61fc0ec6384432c3324a" compoundref="_history_view_8h" startline="96">commitModal</references>
-        <references refid="class_history_view_1a8e288a1f39f917a1d7028fa77f17502e" compoundref="_history_view_8cpp" startline="299" endline="309">computeClampedLeftWidth</references>
-        <references refid="class_history_view_1a30e3b801a85631d1c2fb7e5f5dba017e" compoundref="_history_view_8h" startline="83" endline="83">dividerWidth</references>
-        <references refid="class_history_view_1a3464dc02a8bbf0f4b5d6244cc0b48375" compoundref="_history_view_8h" startline="99" endline="99">dividerX</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daab2af3bd928f6ee1d88b26ef5db64d04a" compoundref="_identifiers_8h" startline="304">map::Pane::files</references>
-        <references refid="class_history_view_1ab6138d8c5f1c2733fd0a82829a8a7fd6" compoundref="_history_view_8h" startline="93">filesPane</references>
-        <references refid="namespaceId_1ae2fa470e662b7e61c0c36e56e37edacd">Id::focusedPane</references>
-        <references refid="classjuce_1_1Component_1ad886e26b7514369fe38fdc03074b7c80">juce::Component::getLocalBounds</references>
-        <references refid="structmap_1_1_history_modal_1a15415b7c33ea7dad0c4b4b415df1635eae004769ed26fdfe26fd47379045d5d37" compoundref="_identifiers_8h" startline="325">map::HistoryModal::help</references>
-        <references refid="class_history_view_1aab519003fa364aca7646391c76ddb179" compoundref="_history_view_8h" startline="97">helpModal</references>
-        <references refid="namespaceId_1a4e52dfd9e080e5e0c111181710c3478d" compoundref="_generated_8cpp" startline="138" endline="138">Id::historyState</references>
-        <references refid="classjuce_1_1Component_1a38e3667e21d7f9ac222699597e8930e7">juce::Component::isVisible</references>
-        <references refid="namespaceId_1ae2e224db2aa9235f95ec3858590b958e" compoundref="_generated_8cpp" startline="139" endline="139">Id::isZoomed</references>
-        <references refid="namespacejuce_1a50060cafc2432519b7611476410dbe22">juce::jmax</references>
-        <references refid="namespacejuce_1a31dc5897289f074362c29fe54016f2dd">juce::jmin</references>
-        <references refid="namespaceId_1a87a14765b01e623627392462616f3b8d">Id::mode</references>
-        <references refid="structmap_1_1_history_modal_1a15415b7c33ea7dad0c4b4b415df1635ea5ddcc7b6488e39424df95ca3e3e89977" compoundref="_identifiers_8h" startline="323">map::HistoryModal::none</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" compoundref="_identifiers_8h" startline="302">map::Pane::records</references>
-        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aa12aa6a95cd91e9f7c1fdc51a05a5d53">map::EditorMode::search</references>
-        <references refid="class_history_view_1a8e74e7be0212bd369d590834f94322e5" compoundref="_history_view_8h" startline="95">searchInput</references>
-        <references refid="class_history_view_1aeef75b6e0667a486bc9d7785c14116b3" compoundref="_history_view_8h" startline="84" endline="84">searchRows</references>
-        <references refid="classjuce_1_1Component_1ab0878fbc1094b820133124bdd2452630">juce::Component::setBounds</references>
-        <references refid="class_files_pane_1a9c9160b6ddedd746008d47a375ec8c2d" compoundref="_files_pane_8cpp" startline="241" endline="247">FilesPane::setInspectState</references>
-        <references refid="classjuce_1_1Component_1ac85c5bf98ad6ffc1a252cad38f1aca40">juce::Component::setVisible</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa51fa46b94d5115180d24b02f65ed3481" compoundref="_identifiers_8h" startline="303">map::Pane::text</references>
-        <references refid="class_history_view_1ac8cba88d21151d5e0722ae71fda13cbf" compoundref="_history_view_8h" startline="92">timelinePane</references>
-        <references refid="classjuce_1_1Component_1a68b9958705577cf5ed361210b29f3a4e">juce::Component::toFront</references>
-        <references refid="class_history_view_1a37d4fdbc20ee6fad3edec2fb06402438" compoundref="_history_view_8h" startline="94">viewerPane</references>
-        <referencedby refid="class_history_view_1a641d36735f8c32efa4d5a330646946d8" compoundref="_history_view_8cpp" startline="183" endline="190">mouseDrag</referencedby>
-        <referencedby refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="324" endline="411">registerEvents</referencedby>
-        <referencedby refid="class_history_view_1ac04a09c2efd57d7313bb5b74f2d69926" compoundref="_history_view_8cpp" startline="225" endline="229">resetSplit</referencedby>
-        <referencedby refid="class_history_view_1a6d7ebb1939b90514dc842011471e8c7e" compoundref="_history_view_8cpp" startline="214" endline="223">setSplitOffset</referencedby>
+        <location file="Source/HistoryView.h" line="38" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_history_view_1abc2539689128bb57d3e2157f1994c746" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+      <memberdef kind="function" id="class_history_view_1abc2539689128bb57d3e2157f1994c746" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void HistoryView::focusGained</definition>
         <argsstring>(FocusChangeType cause) override</argsstring>
         <name>focusGained</name>
         <qualifiedname>HistoryView::focusGained</qualifiedname>
-        <reimplements refid="classjuce_1_1Component_1a9366eba1030cc683c2445c93b45083ea">focusGained</reimplements>
         <param>
-          <type><ref refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">FocusChangeType</ref></type>
+          <type>FocusChangeType</type>
           <declname>cause</declname>
         </param>
         <briefdescription>
-<para>Forwards keyboard focus to the active modal, filter input, or focused pane. </para>
+<para>Forwards keyboard focus to the active modal, <computeroutput><ref refid="class_search_bar" kindref="compound">SearchBar</ref></computeroutput>, or focused pane. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cause</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Reason for the focus change. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="41" column="10" bodyfile="HistoryView.cpp" bodystart="170" bodyend="173"/>
-        <references refid="class_history_view_1ad2af1d4fa987eaa0c2a67352cb94accc" compoundref="_history_view_8cpp" startline="255" endline="276">setFocus</references>
-      </memberdef>
-      <memberdef kind="function" id="class_history_view_1a0ed53f94493d76919264c60b4a01a1cf" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
-        <type>void</type>
-        <definition>void HistoryView::mouseDown</definition>
-        <argsstring>(const juce::MouseEvent &amp;event) override</argsstring>
-        <name>mouseDown</name>
-        <qualifiedname>HistoryView::mouseDown</qualifiedname>
-        <reimplements refid="classjuce_1_1Component_1af1d323cdfc7462ae088f7e4ae7170bc2">mouseDown</reimplements>
-        <param>
-          <type>const <ref refid="classjuce_1_1MouseEvent" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::MouseEvent</ref> &amp;</type>
-          <declname>event</declname>
-        </param>
-        <briefdescription>
-<para>Starts divider drag when clicking on the vertical divider. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="44" column="10" bodyfile="HistoryView.cpp" bodystart="175" bodyend="181"/>
-        <references refid="class_history_view_1a3464dc02a8bbf0f4b5d6244cc0b48375" compoundref="_history_view_8h" startline="99" endline="99">dividerX</references>
-        <references refid="class_history_view_1aacd3c8c9acf6319df2400e55abf70287" compoundref="_history_view_8h" startline="100" endline="100">isDraggingDivider</references>
-        <references refid="namespaceId_1ae2e224db2aa9235f95ec3858590b958e" compoundref="_generated_8cpp" startline="139" endline="139">Id::isZoomed</references>
-      </memberdef>
-      <memberdef kind="function" id="class_history_view_1a641d36735f8c32efa4d5a330646946d8" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
-        <type>void</type>
-        <definition>void HistoryView::mouseDrag</definition>
-        <argsstring>(const juce::MouseEvent &amp;event) override</argsstring>
-        <name>mouseDrag</name>
-        <qualifiedname>HistoryView::mouseDrag</qualifiedname>
-        <reimplements refid="classjuce_1_1Component_1a0fcca5205b830b29437ce7ab919c8a03">mouseDrag</reimplements>
-        <param>
-          <type>const <ref refid="classjuce_1_1MouseEvent" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::MouseEvent</ref> &amp;</type>
-          <declname>event</declname>
-        </param>
-        <briefdescription>
-<para>Updates clamped split ratio during divider drag. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="47" column="10" bodyfile="HistoryView.cpp" bodystart="183" bodyend="190"/>
-        <references refid="classjuce_1_1Component_1ac109beb72e9dafdc724da22b8cb883c0">juce::Component::getWidth</references>
-        <references refid="class_history_view_1aacd3c8c9acf6319df2400e55abf70287" compoundref="_history_view_8h" startline="100" endline="100">isDraggingDivider</references>
-        <references refid="class_history_view_1ad79bef96002e58a50b34ef5563175037" compoundref="_history_view_8cpp" startline="102" endline="168">resized</references>
-        <references refid="class_history_view_1a48a6d7fe2879b44fec0828b6d65cbac7" compoundref="_history_view_8h" startline="98" endline="98">splitRatio</references>
-      </memberdef>
-      <memberdef kind="function" id="class_history_view_1a61e339db5baf6a6f44d3f41c8b72af16" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
-        <type>void</type>
-        <definition>void HistoryView::mouseUp</definition>
-        <argsstring>(const juce::MouseEvent &amp;event) override</argsstring>
-        <name>mouseUp</name>
-        <qualifiedname>HistoryView::mouseUp</qualifiedname>
-        <reimplements refid="classjuce_1_1Component_1a7bcba00dd9de0243c64a3bdd243e546c">mouseUp</reimplements>
-        <param>
-          <type>const <ref refid="classjuce_1_1MouseEvent" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::MouseEvent</ref> &amp;</type>
-          <declname>event</declname>
-        </param>
-        <briefdescription>
-<para>Ends divider drag. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="50" column="10" bodyfile="HistoryView.cpp" bodystart="192" bodyend="195"/>
-        <references refid="class_history_view_1aacd3c8c9acf6319df2400e55abf70287" compoundref="_history_view_8h" startline="100" endline="100">isDraggingDivider</references>
-      </memberdef>
-      <memberdef kind="function" id="class_history_view_1ae44fc6044957a91758b1226988c6f1b1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void HistoryView::setSearchDocument</definition>
-        <argsstring>()</argsstring>
-        <name>setSearchDocument</name>
-        <qualifiedname>HistoryView::setSearchDocument</qualifiedname>
-        <briefdescription>
-<para>Prepares the docked filter <computeroutput><ref refid="class_input_view" kindref="compound">InputView</ref></computeroutput> for <computeroutput>/</computeroutput> entry. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="53" column="10" bodyfile="HistoryView.cpp" bodystart="197" bodyend="200"/>
-        <references refid="class_history_view_1a8e74e7be0212bd369d590834f94322e5" compoundref="_history_view_8h" startline="95">searchInput</references>
-        <references refid="class_input_view_1a4e0cd4860b9de26c9b8d3c9130ebf667" compoundref="_input_view_8cpp" startline="19" endline="28">InputView::setDocument</references>
-        <referencedby refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="324" endline="411">registerEvents</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="class_history_view_1ae2674bf5ecb95bc130cb1660d3b93812" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void HistoryView::commitFilter</definition>
-        <argsstring>()</argsstring>
-        <name>commitFilter</name>
-        <qualifiedname>HistoryView::commitFilter</qualifiedname>
-        <briefdescription>
-<para>Commits the current filter text from <computeroutput><ref refid="class_history_view_1a8e74e7be0212bd369d590834f94322e5" kindref="member">searchInput</ref></computeroutput> into <computeroutput>state</computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="56" column="10" bodyfile="HistoryView.cpp" bodystart="202" bodyend="212"/>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daab2af3bd928f6ee1d88b26ef5db64d04a" compoundref="_identifiers_8h" startline="304">map::Pane::files</references>
-        <references refid="namespaceId_1aa17f1c27ac3ebc47fa0d6ec2652623bd" compoundref="_generated_8cpp" startline="148" endline="148">Id::filterText</references>
-        <references refid="namespaceId_1ae2fa470e662b7e61c0c36e56e37edacd">Id::focusedPane</references>
-        <references refid="class_timeline_pane_1a5b25fa37701fa4b3d213e4720174253d" compoundref="_timeline_pane_8cpp" startline="170" endline="173">TimelinePane::getFilteredCount</references>
-        <references refid="class_input_view_1aae78b41cd4ae6c457f5fedcd0bfcc3db" compoundref="_input_view_8cpp" startline="30" endline="33">InputView::getText</references>
-        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a096ef837bff59912ea0b0a490e2cece5">map::EditorMode::history</references>
-        <references refid="namespaceId_1ab5d503467b039155524aa4bc6ed48d27" compoundref="_generated_8cpp" startline="149" endline="149">Id::isFilterLocked</references>
-        <references refid="namespaceId_1a87a14765b01e623627392462616f3b8d">Id::mode</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" compoundref="_identifiers_8h" startline="302">map::Pane::records</references>
-        <references refid="class_history_view_1a8e74e7be0212bd369d590834f94322e5" compoundref="_history_view_8h" startline="95">searchInput</references>
-        <references refid="class_history_view_1ac8cba88d21151d5e0722ae71fda13cbf" compoundref="_history_view_8h" startline="92">timelinePane</references>
-        <referencedby refid="class_t_i_t_view_1a31ae7f12a2a4d47d510fa0d2897d3bd9" compoundref="_t_i_t_view_8cpp" startline="130" endline="154">TITView::perform</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="class_history_view_1a6d7ebb1939b90514dc842011471e8c7e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void HistoryView::setSplitOffset</definition>
-        <argsstring>(int deltaCols)</argsstring>
-        <name>setSplitOffset</name>
-        <qualifiedname>HistoryView::setSplitOffset</qualifiedname>
-        <param>
-          <type>int</type>
-          <declname>deltaCols</declname>
-        </param>
-        <briefdescription>
-<para>Adjusts the split divider by <computeroutput>deltaCols</computeroutput> terminal columns (<computeroutput>Ctrl-w &lt;</computeroutput> / <computeroutput>Ctrl-w &gt;</computeroutput>). </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="59" column="10" bodyfile="HistoryView.cpp" bodystart="214" bodyend="223"/>
-        <references refid="class_history_view_1a8e288a1f39f917a1d7028fa77f17502e" compoundref="_history_view_8cpp" startline="299" endline="309">computeClampedLeftWidth</references>
-        <references refid="classjuce_1_1Component_1ac109beb72e9dafdc724da22b8cb883c0">juce::Component::getWidth</references>
-        <references refid="class_history_view_1ad79bef96002e58a50b34ef5563175037" compoundref="_history_view_8cpp" startline="102" endline="168">resized</references>
-        <references refid="class_history_view_1a48a6d7fe2879b44fec0828b6d65cbac7" compoundref="_history_view_8h" startline="98" endline="98">splitRatio</references>
-        <referencedby refid="class_t_i_t_view_1a31ae7f12a2a4d47d510fa0d2897d3bd9" compoundref="_t_i_t_view_8cpp" startline="130" endline="154">TITView::perform</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="class_history_view_1ac04a09c2efd57d7313bb5b74f2d69926" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void HistoryView::resetSplit</definition>
-        <argsstring>()</argsstring>
-        <name>resetSplit</name>
-        <qualifiedname>HistoryView::resetSplit</qualifiedname>
-        <briefdescription>
-<para>Resets the split divider to 50/50 (<computeroutput>Ctrl-w =</computeroutput>). </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="62" column="10" bodyfile="HistoryView.cpp" bodystart="225" bodyend="229"/>
-        <references refid="class_history_view_1ad79bef96002e58a50b34ef5563175037" compoundref="_history_view_8cpp" startline="102" endline="168">resized</references>
-        <references refid="class_history_view_1a48a6d7fe2879b44fec0828b6d65cbac7" compoundref="_history_view_8h" startline="98" endline="98">splitRatio</references>
-        <referencedby refid="class_t_i_t_view_1a31ae7f12a2a4d47d510fa0d2897d3bd9" compoundref="_t_i_t_view_8cpp" startline="130" endline="154">TITView::perform</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="class_history_view_1a5641c863c7d8259826d0319a78759f05" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void HistoryView::selectTop</definition>
-        <argsstring>()</argsstring>
-        <name>selectTop</name>
-        <qualifiedname>HistoryView::selectTop</qualifiedname>
-        <briefdescription>
-<para>Jumps to top (<computeroutput>gg</computeroutput>) in the focused pane. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="65" column="10" bodyfile="HistoryView.cpp" bodystart="231" bodyend="237"/>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daab2af3bd928f6ee1d88b26ef5db64d04a" compoundref="_identifiers_8h" startline="304">map::Pane::files</references>
-        <references refid="class_history_view_1ab6138d8c5f1c2733fd0a82829a8a7fd6" compoundref="_history_view_8h" startline="93">filesPane</references>
-        <references refid="namespaceId_1ae2fa470e662b7e61c0c36e56e37edacd">Id::focusedPane</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" compoundref="_identifiers_8h" startline="302">map::Pane::records</references>
-        <references refid="class_files_pane_1a2212952c26cb3f6d0205715b74c4dc65" compoundref="_files_pane_8cpp" startline="264" endline="268">FilesPane::selectTop</references>
-        <references refid="class_timeline_pane_1a7977e42803da8de5f5a6cf9be5266383" compoundref="_timeline_pane_8cpp" startline="175" endline="179">TimelinePane::selectTop</references>
-        <references refid="class_history_view_1ac8cba88d21151d5e0722ae71fda13cbf" compoundref="_history_view_8h" startline="92">timelinePane</references>
-        <referencedby refid="class_t_i_t_view_1a31ae7f12a2a4d47d510fa0d2897d3bd9" compoundref="_t_i_t_view_8cpp" startline="130" endline="154">TITView::perform</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="class_history_view_1a947e991f7246e7b460195d5e7f2d71b8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void HistoryView::selectBottom</definition>
-        <argsstring>()</argsstring>
-        <name>selectBottom</name>
-        <qualifiedname>HistoryView::selectBottom</qualifiedname>
-        <briefdescription>
-<para>Jumps to bottom (<computeroutput>G</computeroutput>) in the focused pane. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="68" column="10" bodyfile="HistoryView.cpp" bodystart="239" bodyend="245"/>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daab2af3bd928f6ee1d88b26ef5db64d04a" compoundref="_identifiers_8h" startline="304">map::Pane::files</references>
-        <references refid="class_history_view_1ab6138d8c5f1c2733fd0a82829a8a7fd6" compoundref="_history_view_8h" startline="93">filesPane</references>
-        <references refid="namespaceId_1ae2fa470e662b7e61c0c36e56e37edacd">Id::focusedPane</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" compoundref="_identifiers_8h" startline="302">map::Pane::records</references>
-        <references refid="class_files_pane_1a7cfc316d30735ff5d18c34479ff6a482" compoundref="_files_pane_8cpp" startline="270" endline="279">FilesPane::selectBottom</references>
-        <references refid="class_timeline_pane_1ab0b032a0e4e12bf604b376e8d90c6a7d" compoundref="_timeline_pane_8cpp" startline="181" endline="185">TimelinePane::selectBottom</references>
-        <references refid="class_history_view_1ac8cba88d21151d5e0722ae71fda13cbf" compoundref="_history_view_8h" startline="92">timelinePane</references>
-        <referencedby refid="class_t_i_t_view_1a31ae7f12a2a4d47d510fa0d2897d3bd9" compoundref="_t_i_t_view_8cpp" startline="130" endline="154">TITView::perform</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="class_history_view_1a52afdbc9128e88abc5981b11a04fb82f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void HistoryView::scrollHalfPage</definition>
-        <argsstring>(int direction)</argsstring>
-        <name>scrollHalfPage</name>
-        <qualifiedname>HistoryView::scrollHalfPage</qualifiedname>
-        <param>
-          <type>int</type>
-          <declname>direction</declname>
-        </param>
-        <briefdescription>
-<para>Scrolls half a page (<computeroutput>Ctrl-d</computeroutput> / <computeroutput>Ctrl-u</computeroutput>) in the focused pane. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="71" column="10" bodyfile="HistoryView.cpp" bodystart="247" bodyend="253"/>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daab2af3bd928f6ee1d88b26ef5db64d04a" compoundref="_identifiers_8h" startline="304">map::Pane::files</references>
-        <references refid="class_history_view_1ab6138d8c5f1c2733fd0a82829a8a7fd6" compoundref="_history_view_8h" startline="93">filesPane</references>
-        <references refid="namespaceId_1ae2fa470e662b7e61c0c36e56e37edacd">Id::focusedPane</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" compoundref="_identifiers_8h" startline="302">map::Pane::records</references>
-        <references refid="class_files_pane_1a102bae6c5b1f0d08ef2c3d25ec7c08cb" compoundref="_files_pane_8cpp" startline="281" endline="286">FilesPane::scrollHalfPage</references>
-        <references refid="class_timeline_pane_1aa4438cd416b2c7304ed201361b279295" compoundref="_timeline_pane_8cpp" startline="187" endline="192">TimelinePane::scrollHalfPage</references>
-        <references refid="class_history_view_1ac8cba88d21151d5e0722ae71fda13cbf" compoundref="_history_view_8h" startline="92">timelinePane</references>
-        <referencedby refid="class_t_i_t_view_1a31ae7f12a2a4d47d510fa0d2897d3bd9" compoundref="_t_i_t_view_8cpp" startline="130" endline="154">TITView::perform</referencedby>
+        <location file="Source/HistoryView.h" line="44" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
-      <memberdef kind="function" id="class_history_view_1acb36d6166bb616d54376179513b73d21" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+      <memberdef kind="function" id="class_history_view_1aa4a3d200115eb403e85fb887b9ef308b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::unique_ptr&lt; jam::OwnedComponent &gt;</type>
+        <definition>std::unique_ptr&lt; jam::OwnedComponent &gt; HistoryView::createChild</definition>
+        <argsstring>(jam::UUID uuid) override</argsstring>
+        <name>createChild</name>
+        <qualifiedname>HistoryView::createChild</qualifiedname>
+        <param>
+          <type>jam::UUID</type>
+          <declname>uuid</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/HistoryView.h" line="49" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="class_history_view_1a562cd43bd1ed37457d13d20d0d26e743" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::unique_ptr&lt; jam::OwnedComponent &gt;</type>
+        <definition>std::unique_ptr&lt; jam::OwnedComponent &gt; HistoryView::createChild</definition>
+        <argsstring>(const juce::ValueTree &amp;row) override</argsstring>
+        <name>createChild</name>
+        <qualifiedname>HistoryView::createChild</qualifiedname>
+        <param>
+          <type>const juce::ValueTree &amp;</type>
+          <declname>row</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/HistoryView.h" line="50" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="class_history_view_1acb36d6166bb616d54376179513b73d21" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void HistoryView::valueTreePropertyChanged</definition>
         <argsstring>(juce::ValueTree &amp;tree, const juce::Identifier &amp;property) override</argsstring>
         <name>valueTreePropertyChanged</name>
         <qualifiedname>HistoryView::valueTreePropertyChanged</qualifiedname>
-        <reimplements refid="classjuce_1_1ValueTree_1_1Listener_1a1a5481aafc0faa40aa3404a10c7b3785">valueTreePropertyChanged</reimplements>
         <param>
-          <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
+          <type>juce::ValueTree &amp;</type>
           <declname>tree</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
+          <type>const juce::Identifier &amp;</type>
           <declname>property</declname>
         </param>
         <briefdescription>
@@ -752,10 +344,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="74" column="10" bodyfile="HistoryView.cpp" bodystart="413" bodyend="417"/>
-        <references refid="classjam_1_1HashMap_1a62292e586b9c399c8013b9a18a5b11c8">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::contains</references>
-        <references refid="class_history_view_1ae30eed40b53cbef29a5d683728075afe" compoundref="_history_view_8h" startline="88">events</references>
-        <references refid="structjam_1_1Function_1_1Map_1af9fdde9da6fe4521cb50e87d02c974be">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::get</references>
+        <location file="Source/HistoryView.h" line="51" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -769,65 +358,35 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="75" column="10" bodyfile="HistoryView.cpp" bodystart="324" bodyend="411"/>
-        <references refid="namespaceId_1a0602c0282052d562b6bf83e5adf22c61" compoundref="_generated_8cpp" startline="147" endline="147">Id::activeModal</references>
-        <references refid="structjam_1_1Function_1_1Map_1ad53732bb862659c66b8112c75f437248">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::add</references>
-        <references refid="namespaceId_1aa5e66a323e7bf8805036d116f378e22e" compoundref="_generated_8cpp" startline="152" endline="152">Id::allFiles</references>
-        <references refid="structmap_1_1_history_modal_1a15415b7c33ea7dad0c4b4b415df1635ea4243d235210abb9395eef0b0eede571d" compoundref="_identifiers_8h" startline="324">map::HistoryModal::commitInspect</references>
-        <references refid="class_history_view_1ae8b82837db0c61fc0ec6384432c3324a" compoundref="_history_view_8h" startline="96">commitModal</references>
-        <references refid="class_history_view_1ae30eed40b53cbef29a5d683728075afe" compoundref="_history_view_8h" startline="88">events</references>
-        <references refid="namespaceId_1a50660f8dedd9f81210c5439a7eaab832" compoundref="_generated_8cpp" startline="146" endline="146">Id::fileHistoryPath</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daab2af3bd928f6ee1d88b26ef5db64d04a" compoundref="_identifiers_8h" startline="304">map::Pane::files</references>
-        <references refid="class_history_view_1ab6138d8c5f1c2733fd0a82829a8a7fd6" compoundref="_history_view_8h" startline="93">filesPane</references>
-        <references refid="namespaceId_1aa17f1c27ac3ebc47fa0d6ec2652623bd" compoundref="_generated_8cpp" startline="148" endline="148">Id::filterText</references>
-        <references refid="namespaceId_1ae2fa470e662b7e61c0c36e56e37edacd">Id::focusedPane</references>
-        <references refid="classjuce_1_1ValueTree_1a5862b376b4cf88dec5302297a3a0732c">juce::ValueTree::getNumChildren</references>
-        <references refid="class_timeline_pane_1a66025e57aaa34f9d6553d66882d4f849" compoundref="_timeline_pane_8cpp" startline="160" endline="168">TimelinePane::getSelectedCommit</references>
-        <references refid="class_files_pane_1acf8c377cd04e8f7c660b634834a4b599" compoundref="_files_pane_8cpp" startline="256" endline="262">FilesPane::getSelectedFile</references>
-        <references refid="classjuce_1_1ValueTree_1ac7027d954636d660784dcf930caa89ca">juce::ValueTree::getType</references>
-        <references refid="classjuce_1_1Component_1a837a836f8747415983a6861bbd7498af">juce::Component::hasKeyboardFocus</references>
-        <references refid="classjuce_1_1ValueTree_1a21ae8143e7abb766a9a3b4961d74be2b">juce::ValueTree::hasType</references>
-        <references refid="namespaceId_1a047f8ff05f7cc44743e36d5564934d84" compoundref="_generated_8cpp" startline="56" endline="56">Id::history</references>
-        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a096ef837bff59912ea0b0a490e2cece5">map::EditorMode::history</references>
-        <references refid="namespaceId_1a4e52dfd9e080e5e0c111181710c3478d" compoundref="_generated_8cpp" startline="138" endline="138">Id::historyState</references>
-        <references refid="namespaceId_1af2c278ae46ec07ff019881932407b711" compoundref="_generated_8cpp" startline="153" endline="153">Id::isActive</references>
-        <references refid="namespaceId_1adbd97769b1facfe7174e6756b884dbe4" compoundref="_generated_8cpp" startline="142" endline="142">Id::isAllFilesMode</references>
-        <references refid="namespaceId_1a5002b27f54255952a697a87b10a7b1d3" compoundref="_generated_8cpp" startline="140" endline="140">Id::isCompareMode</references>
-        <references refid="namespaceId_1a07d3467134f87fc87212957255f36b31" compoundref="_generated_8cpp" startline="143" endline="143">Id::isFullFileMode</references>
-        <references refid="namespaceId_1a7162576f97171f5cc7a6537c134530d6" compoundref="_generated_8cpp" startline="145" endline="145">Id::isIgnoreWhitespace</references>
-        <references refid="namespaceId_1ad68a02843f242df763e5dff9e3d2c968" compoundref="_generated_8cpp" startline="144" endline="144">Id::isSplitDiff</references>
-        <references refid="namespaceId_1ae2e224db2aa9235f95ec3858590b958e" compoundref="_generated_8cpp" startline="139" endline="139">Id::isZoomed</references>
-        <references refid="namespaceId_1a0e0b9ef1fb687c4c7c73d2bd7213ac01">Id::message</references>
-        <references refid="namespaceId_1a87a14765b01e623627392462616f3b8d">Id::mode</references>
-        <references refid="structtext_1_1_reading_1a3e1dd85c8529593a9025c70b1a5aeadd" compoundref="_text_8h" startline="135" endline="135">text::Reading::noCommitMatches</references>
-        <references refid="structmap_1_1_history_modal_1a15415b7c33ea7dad0c4b4b415df1635ea5ddcc7b6488e39424df95ca3e3e89977" compoundref="_identifiers_8h" startline="323">map::HistoryModal::none</references>
-        <references refid="namespaceId_1a6fc02fa8e5df345c7c5389c5d75e4d08" compoundref="_generated_8cpp" startline="57" endline="57">Id::reading</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" compoundref="_identifiers_8h" startline="302">map::Pane::records</references>
-        <references refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308">juce::Component::repaint</references>
-        <references refid="class_history_view_1ad79bef96002e58a50b34ef5563175037" compoundref="_history_view_8cpp" startline="102" endline="168">resized</references>
-        <references refid="class_timeline_pane_1ad0513f02c872c5043172ecf8cb74ce31" compoundref="_timeline_pane_8cpp" startline="41" endline="51">TimelinePane::resized</references>
-        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aa12aa6a95cd91e9f7c1fdc51a05a5d53">map::EditorMode::search</references>
-        <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="58" endline="58">Id::selectedIndex</references>
-        <references refid="class_commit_inspect_modal_1a7140170be28379a0882362cffd7af890" compoundref="_commit_inspect_modal_8cpp" startline="66" endline="118">CommitInspectModal::setCommit</references>
-        <references refid="class_files_pane_1a1a1a4379d307855ee729194610667f46" compoundref="_files_pane_8cpp" startline="232" endline="239">FilesPane::setCommit</references>
-        <references refid="class_files_pane_1a4cf6f0fca115cd267082266c46386f37" compoundref="_files_pane_8cpp" startline="249" endline="254">FilesPane::setFilter</references>
-        <references refid="class_timeline_pane_1a605a185ab2a1b7acf0fb0ee74f811682" compoundref="_timeline_pane_8cpp" startline="154" endline="158">TimelinePane::setFilter</references>
-        <references refid="class_history_view_1ad2af1d4fa987eaa0c2a67352cb94accc" compoundref="_history_view_8cpp" startline="255" endline="276">setFocus</references>
-        <references refid="class_history_view_1ae44fc6044957a91758b1226988c6f1b1" compoundref="_history_view_8cpp" startline="197" endline="200">setSearchDocument</references>
-        <references refid="class_viewer_pane_1a54b3361fa310be331cc6ae1ed1a4f500" compoundref="_viewer_pane_8cpp" startline="109" endline="119">ViewerPane::setSplitContent</references>
-        <references refid="class_viewer_pane_1a5eeb896f56ec389d62d546d92a8e4707" compoundref="_viewer_pane_8cpp" startline="100" endline="107">ViewerPane::setTarget</references>
-        <references refid="class_viewer_pane_1ade90808a6038781ff10afb098951596a" compoundref="_viewer_pane_8cpp" startline="121" endline="125">ViewerPane::showConsoleMode</references>
-        <references refid="namespaceId_1a0373df11a0741f497b13b791d42c06e9" compoundref="_identifiers_8h" startline="67">Id::source</references>
-        <references refid="namespaceId_1af9e6d811ab506cdc92e6733fe44b4d28" compoundref="_generated_8cpp" startline="159" endline="159">Id::splitPreviewText</references>
-        <references refid="class_history_view_1ac8cba88d21151d5e0722ae71fda13cbf" compoundref="_history_view_8h" startline="92">timelinePane</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <references refid="class_history_view_1acaa84ef7be66731e3d4d627b4043f39d" compoundref="_history_view_8cpp" startline="293" endline="297">triggerPreview</references>
-        <references refid="class_timeline_pane_1ac34d6b254785d86a386e8d7a6cf7cc5b" compoundref="_timeline_pane_8cpp" startline="90" endline="152">TimelinePane::updateContent</references>
-        <references refid="class_history_view_1a842a8fb1871b3979160fa6aab55e4064" compoundref="_history_view_8cpp" startline="278" endline="283">updatePaneFocusStates</references>
-        <references refid="class_history_view_1acfecf7dd8a525ab3127c0cc015ddb3a4" compoundref="_history_view_8cpp" startline="285" endline="291">updatePanesFromState</references>
-        <references refid="class_viewer_pane_1a352a06968b6808d8084f89023d138e04" compoundref="_viewer_pane_8cpp" startline="127" endline="134">ViewerPane::updateStubVisibility</references>
-        <references refid="class_history_view_1a37d4fdbc20ee6fad3edec2fb06402438" compoundref="_history_view_8h" startline="94">viewerPane</references>
-        <referencedby refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" compoundref="_history_view_8cpp" startline="3" endline="95">HistoryView</referencedby>
+        <location file="Source/HistoryView.h" line="52" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_history_view_1a182fe15def57a23f09e7672833de30fb" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HistoryView::setPaneAssignments</definition>
+        <argsstring>()</argsstring>
+        <name>setPaneAssignments</name>
+        <qualifiedname>HistoryView::setPaneAssignments</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/HistoryView.h" line="53" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_history_view_1a7f0f36b6f291cbb5d1aad56158678d48" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HistoryView::setPaneTitles</definition>
+        <argsstring>()</argsstring>
+        <name>setPaneTitles</name>
+        <qualifiedname>HistoryView::setPaneTitles</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/HistoryView.h" line="54" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_history_view_1ad2af1d4fa987eaa0c2a67352cb94accc" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -841,102 +400,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="76" column="10" bodyfile="HistoryView.cpp" bodystart="255" bodyend="276"/>
-        <references refid="namespaceId_1a0602c0282052d562b6bf83e5adf22c61" compoundref="_generated_8cpp" startline="147" endline="147">Id::activeModal</references>
-        <references refid="structmap_1_1_history_modal_1a15415b7c33ea7dad0c4b4b415df1635ea4243d235210abb9395eef0b0eede571d" compoundref="_identifiers_8h" startline="324">map::HistoryModal::commitInspect</references>
-        <references refid="class_history_view_1ae8b82837db0c61fc0ec6384432c3324a" compoundref="_history_view_8h" startline="96">commitModal</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daab2af3bd928f6ee1d88b26ef5db64d04a" compoundref="_identifiers_8h" startline="304">map::Pane::files</references>
-        <references refid="class_history_view_1ab6138d8c5f1c2733fd0a82829a8a7fd6" compoundref="_history_view_8h" startline="93">filesPane</references>
-        <references refid="namespaceId_1ae2fa470e662b7e61c0c36e56e37edacd">Id::focusedPane</references>
-        <references refid="classjuce_1_1Component_1a5d3e328e9134d2a336d649b2657bb8d8">juce::Component::grabKeyboardFocus</references>
-        <references refid="structmap_1_1_history_modal_1a15415b7c33ea7dad0c4b4b415df1635eae004769ed26fdfe26fd47379045d5d37" compoundref="_identifiers_8h" startline="325">map::HistoryModal::help</references>
-        <references refid="class_history_view_1aab519003fa364aca7646391c76ddb179" compoundref="_history_view_8h" startline="97">helpModal</references>
-        <references refid="classjuce_1_1Component_1a6be8f086c546deff3b8865df2c00d16b">juce::Component::isShowing</references>
-        <references refid="namespaceId_1a87a14765b01e623627392462616f3b8d">Id::mode</references>
-        <references refid="structmap_1_1_history_modal_1a15415b7c33ea7dad0c4b4b415df1635ea5ddcc7b6488e39424df95ca3e3e89977" compoundref="_identifiers_8h" startline="323">map::HistoryModal::none</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" compoundref="_identifiers_8h" startline="302">map::Pane::records</references>
-        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aa12aa6a95cd91e9f7c1fdc51a05a5d53">map::EditorMode::search</references>
-        <references refid="class_history_view_1a8e74e7be0212bd369d590834f94322e5" compoundref="_history_view_8h" startline="95">searchInput</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa51fa46b94d5115180d24b02f65ed3481" compoundref="_identifiers_8h" startline="303">map::Pane::text</references>
-        <references refid="class_history_view_1ac8cba88d21151d5e0722ae71fda13cbf" compoundref="_history_view_8h" startline="92">timelinePane</references>
-        <references refid="class_history_view_1a37d4fdbc20ee6fad3edec2fb06402438" compoundref="_history_view_8h" startline="94">viewerPane</references>
-        <referencedby refid="class_history_view_1abc2539689128bb57d3e2157f1994c746" compoundref="_history_view_8cpp" startline="170" endline="173">focusGained</referencedby>
-        <referencedby refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="324" endline="411">registerEvents</referencedby>
+        <location file="Source/HistoryView.h" line="55" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_history_view_1a842a8fb1871b3979160fa6aab55e4064" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_history_view_1a1995e13ff43e175b5df5eac7d0756ce1" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void HistoryView::updatePaneFocusStates</definition>
-        <argsstring>()</argsstring>
-        <name>updatePaneFocusStates</name>
-        <qualifiedname>HistoryView::updatePaneFocusStates</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="77" column="10" bodyfile="HistoryView.cpp" bodystart="278" bodyend="283"/>
-        <references refid="class_history_view_1ab6138d8c5f1c2733fd0a82829a8a7fd6" compoundref="_history_view_8h" startline="93">filesPane</references>
-        <references refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308">juce::Component::repaint</references>
-        <references refid="class_history_view_1ac8cba88d21151d5e0722ae71fda13cbf" compoundref="_history_view_8h" startline="92">timelinePane</references>
-        <references refid="class_history_view_1a37d4fdbc20ee6fad3edec2fb06402438" compoundref="_history_view_8h" startline="94">viewerPane</references>
-        <referencedby refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" compoundref="_history_view_8cpp" startline="3" endline="95">HistoryView</referencedby>
-        <referencedby refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="324" endline="411">registerEvents</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="class_history_view_1acfecf7dd8a525ab3127c0cc015ddb3a4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void HistoryView::updatePanesFromState</definition>
-        <argsstring>()</argsstring>
-        <name>updatePanesFromState</name>
-        <qualifiedname>HistoryView::updatePanesFromState</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="78" column="10" bodyfile="HistoryView.cpp" bodystart="285" bodyend="291"/>
-        <references refid="class_history_view_1ab6138d8c5f1c2733fd0a82829a8a7fd6" compoundref="_history_view_8h" startline="93">filesPane</references>
-        <references refid="class_timeline_pane_1a66025e57aaa34f9d6553d66882d4f849" compoundref="_timeline_pane_8cpp" startline="160" endline="168">TimelinePane::getSelectedCommit</references>
-        <references refid="class_files_pane_1acf8c377cd04e8f7c660b634834a4b599" compoundref="_files_pane_8cpp" startline="256" endline="262">FilesPane::getSelectedFile</references>
-        <references refid="class_files_pane_1a1a1a4379d307855ee729194610667f46" compoundref="_files_pane_8cpp" startline="232" endline="239">FilesPane::setCommit</references>
-        <references refid="class_viewer_pane_1a5eeb896f56ec389d62d546d92a8e4707" compoundref="_viewer_pane_8cpp" startline="100" endline="107">ViewerPane::setTarget</references>
-        <references refid="class_history_view_1ac8cba88d21151d5e0722ae71fda13cbf" compoundref="_history_view_8h" startline="92">timelinePane</references>
-        <references refid="class_history_view_1acaa84ef7be66731e3d4d627b4043f39d" compoundref="_history_view_8cpp" startline="293" endline="297">triggerPreview</references>
-        <references refid="class_timeline_pane_1ac34d6b254785d86a386e8d7a6cf7cc5b" compoundref="_timeline_pane_8cpp" startline="90" endline="152">TimelinePane::updateContent</references>
-        <references refid="class_history_view_1a37d4fdbc20ee6fad3edec2fb06402438" compoundref="_history_view_8h" startline="94">viewerPane</references>
-        <referencedby refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="324" endline="411">registerEvents</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="class_history_view_1acaa84ef7be66731e3d4d627b4043f39d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void HistoryView::triggerPreview</definition>
-        <argsstring>()</argsstring>
-        <name>triggerPreview</name>
-        <qualifiedname>HistoryView::triggerPreview</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="HistoryView.h" line="79" column="10" bodyfile="HistoryView.cpp" bodystart="293" bodyend="297"/>
-        <references refid="class_viewer_pane_1a469e757b6552e9c4694553cc451bb912" compoundref="_viewer_pane_8cpp" startline="144" endline="147">ViewerPane::getInnerWidth</references>
-        <references refid="namespaceId_1a319e18fb044418f2c5a1166349ba1508" compoundref="_generated_8cpp" startline="157" endline="157">Id::previewVersion</references>
-        <references refid="class_history_view_1a37d4fdbc20ee6fad3edec2fb06402438" compoundref="_history_view_8h" startline="94">viewerPane</references>
-        <references refid="namespaceId_1aa79220005f7b584dfac6de16e5b11c7b" compoundref="_generated_8cpp" startline="158" endline="158">Id::viewerWidth</references>
-        <referencedby refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" compoundref="_history_view_8cpp" startline="3" endline="95">HistoryView</referencedby>
-        <referencedby refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="324" endline="411">registerEvents</referencedby>
-        <referencedby refid="class_history_view_1acfecf7dd8a525ab3127c0cc015ddb3a4" compoundref="_history_view_8cpp" startline="285" endline="291">updatePanesFromState</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="class_history_view_1a8e288a1f39f917a1d7028fa77f17502e" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>int</type>
-        <definition>int HistoryView::computeClampedLeftWidth</definition>
-        <argsstring>(int totalWidth) const</argsstring>
-        <name>computeClampedLeftWidth</name>
-        <qualifiedname>HistoryView::computeClampedLeftWidth</qualifiedname>
+        <definition>void HistoryView::setSplitProportion</definition>
+        <argsstring>(float delta)</argsstring>
+        <name>setSplitProportion</name>
+        <qualifiedname>HistoryView::setSplitProportion</qualifiedname>
         <param>
-          <type>int</type>
-          <declname>totalWidth</declname>
+          <type>float</type>
+          <declname>delta</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -944,46 +418,39 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="80" column="9" bodyfile="HistoryView.cpp" bodystart="299" bodyend="309"/>
-        <references refid="class_history_view_1a5b862d5058cdae7b73cb8f6c739f237e" compoundref="_history_view_8h" startline="85" endline="85">defaultMinLeftWidth</references>
-        <references refid="class_history_view_1a4aac305a73025e3e32c4f11c1b53a6e6" compoundref="_history_view_8h" startline="86" endline="86">defaultMinRightWidth</references>
-        <references refid="class_history_view_1a30e3b801a85631d1c2fb7e5f5dba017e" compoundref="_history_view_8h" startline="83" endline="83">dividerWidth</references>
-        <references refid="class_history_view_1a8d1933da27cb0a8317a16b79900a5628" compoundref="_history_view_8cpp" startline="311" endline="322">getMetricOr</references>
-        <references refid="namespacejuce_1a595f2864812b76f88ed833402d0dfc93">juce::jlimit</references>
-        <references refid="namespacejuce_1a50060cafc2432519b7611476410dbe22">juce::jmax</references>
-        <references refid="namespaceId_1aec339f8a23c981388d52cb95dc4b0dde" compoundref="_generated_8cpp" startline="119" endline="119">Id::minLeftWidth</references>
-        <references refid="namespaceId_1a3bf6d24dc24da74da6c9bda814dfa3dc" compoundref="_generated_8cpp" startline="120" endline="120">Id::minRightWidth</references>
-        <references refid="class_history_view_1a48a6d7fe2879b44fec0828b6d65cbac7" compoundref="_history_view_8h" startline="98" endline="98">splitRatio</references>
-        <referencedby refid="class_history_view_1ad79bef96002e58a50b34ef5563175037" compoundref="_history_view_8cpp" startline="102" endline="168">resized</referencedby>
-        <referencedby refid="class_history_view_1a6d7ebb1939b90514dc842011471e8c7e" compoundref="_history_view_8cpp" startline="214" endline="223">setSplitOffset</referencedby>
+        <location file="Source/HistoryView.h" line="56" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_history_view_1a8d1933da27cb0a8317a16b79900a5628" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>int</type>
-        <definition>int HistoryView::getMetricOr</definition>
-        <argsstring>(const juce::Identifier &amp;id, int fallback) const</argsstring>
-        <name>getMetricOr</name>
-        <qualifiedname>HistoryView::getMetricOr</qualifiedname>
-        <param>
-          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
-          <declname>id</declname>
-        </param>
-        <param>
-          <type>int</type>
-          <declname>fallback</declname>
-        </param>
+      <memberdef kind="function" id="class_history_view_1a64556be0d672f909f3ac6ef19cdc83e7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HistoryView::resetSplitProportion</definition>
+        <argsstring>()</argsstring>
+        <name>resetSplitProportion</name>
+        <qualifiedname>HistoryView::resetSplitProportion</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="HistoryView.h" line="81" column="9" bodyfile="HistoryView.cpp" bodystart="311" bodyend="322"/>
-        <references refid="classjuce_1_1Component_1ad55f2def99fd7d05f6a71ef505e1a43b">juce::Component::getLookAndFeel</references>
-        <referencedby refid="class_history_view_1a8e288a1f39f917a1d7028fa77f17502e" compoundref="_history_view_8cpp" startline="299" endline="309">computeClampedLeftWidth</referencedby>
+        <location file="Source/HistoryView.h" line="57" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_history_view_1a8f119a99c385fc020507fcd844947d7b" prot="private" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HistoryView::isLeftPaneFocused</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>isLeftPaneFocused</name>
+        <qualifiedname>HistoryView::isLeftPaneFocused</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/HistoryView.h" line="58" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Projects State 1 (<computeroutput>Timeline | Files</computeroutput>) and State 2 (<computeroutput>Files | Viewer</computeroutput>) reactively from <computeroutput><ref refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">TITModel::state</ref></computeroutput>. </para>
+<para>Stateless <computeroutput>jam::MatrixComponent</computeroutput> hosting the two sliding History Explorer panes, <computeroutput><ref refid="class_search_bar" kindref="compound">SearchBar</ref></computeroutput>, and modals. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
@@ -993,1319 +460,49 @@
         <link refid="class_history_view"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="4" relation="public-inheritance">
-        </childnode>
-        <childnode refid="5" relation="private-inheritance">
-        </childnode>
-      </node>
-      <node id="4">
-        <label>jam::Model::Component&lt; HistoryView &gt;</label>
       </node>
       <node id="2">
-        <label>juce::Component</label>
-        <link refid="classjuce_1_1Component" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="3" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>juce::MouseListener</label>
-        <link refid="classjuce_1_1MouseListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="5">
-        <label>juce::ValueTree::Listener</label>
-        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <label>jam::MatrixComponent</label>
       </node>
     </inheritancegraph>
     <collaborationgraph>
-      <node id="123">
-        <label>CommitInspectModal</label>
-        <link refid="class_commit_inspect_modal"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-        <childnode refid="8" relation="usage">
-          <edgelabel>currentCommit</edgelabel>
-        </childnode>
-        <childnode refid="42" relation="usage">
-          <edgelabel>reader</edgelabel>
-        </childnode>
-      </node>
-      <node id="40">
-        <label>ConsoleView</label>
-        <link refid="class_console_view"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-        <childnode refid="41" relation="public-inheritance">
-        </childnode>
-        <childnode refid="42" relation="usage">
-          <edgelabel>editor</edgelabel>
-        </childnode>
-      </node>
-      <node id="33">
-        <label>FilesPane</label>
-        <link refid="class_files_pane"/>
-        <childnode refid="10" relation="public-inheritance">
-        </childnode>
-        <childnode refid="8" relation="usage">
-          <edgelabel>currentCommit</edgelabel>
-          <edgelabel>rootState</edgelabel>
-        </childnode>
-        <childnode refid="34" relation="usage">
-          <edgelabel>tree</edgelabel>
-        </childnode>
-        <childnode refid="37" relation="usage">
-          <edgelabel>rootItem</edgelabel>
-        </childnode>
-        <childnode refid="27" relation="usage">
-          <edgelabel>filterQuery</edgelabel>
-        </childnode>
-        <childnode refid="29" relation="usage">
-          <edgelabel>fuzzySlab</edgelabel>
-        </childnode>
-      </node>
-      <node id="124">
-        <label>HelpModal</label>
-        <link refid="class_help_modal"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-        <childnode refid="42" relation="usage">
-          <edgelabel>reader</edgelabel>
-        </childnode>
-      </node>
       <node id="1">
         <label>HistoryView</label>
         <link refid="class_history_view"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="4" relation="public-inheritance">
-        </childnode>
-        <childnode refid="5" relation="private-inheritance">
-        </childnode>
-        <childnode refid="6" relation="usage">
-          <edgelabel>events</edgelabel>
-        </childnode>
-        <childnode refid="8" relation="usage">
-          <edgelabel>filesRow</edgelabel>
-          <edgelabel>timelineRow</edgelabel>
-          <edgelabel>viewerRow</edgelabel>
-        </childnode>
-        <childnode refid="9" relation="usage">
-          <edgelabel>timelinePane</edgelabel>
-        </childnode>
-        <childnode refid="33" relation="usage">
-          <edgelabel>filesPane</edgelabel>
-        </childnode>
-        <childnode refid="39" relation="usage">
-          <edgelabel>viewerPane</edgelabel>
-        </childnode>
-        <childnode refid="122" relation="usage">
-          <edgelabel>searchInput</edgelabel>
-        </childnode>
-        <childnode refid="123" relation="usage">
-          <edgelabel>commitModal</edgelabel>
-        </childnode>
-        <childnode refid="124" relation="usage">
-          <edgelabel>helpModal</edgelabel>
-        </childnode>
-      </node>
-      <node id="122">
-        <label>InputView</label>
-        <link refid="class_input_view"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-        <childnode refid="42" relation="usage">
-          <edgelabel>editor</edgelabel>
-        </childnode>
-      </node>
-      <node id="9">
-        <label>TimelinePane</label>
-        <link refid="class_timeline_pane"/>
-        <childnode refid="10" relation="public-inheritance">
-        </childnode>
-        <childnode refid="23" relation="private-inheritance">
-        </childnode>
-        <childnode refid="8" relation="usage">
-          <edgelabel>rootState</edgelabel>
-        </childnode>
-        <childnode refid="24" relation="usage">
-          <edgelabel>list</edgelabel>
-        </childnode>
-        <childnode refid="27" relation="usage">
-          <edgelabel>filterQuery</edgelabel>
-        </childnode>
-        <childnode refid="28" relation="usage">
-          <edgelabel>filteredIndices</edgelabel>
-        </childnode>
-        <childnode refid="29" relation="usage">
-          <edgelabel>fuzzySlab</edgelabel>
-        </childnode>
-      </node>
-      <node id="39">
-        <label>ViewerPane</label>
-        <link refid="class_viewer_pane"/>
-        <childnode refid="10" relation="public-inheritance">
-        </childnode>
-        <childnode refid="8" relation="usage">
-          <edgelabel>currentCommit</edgelabel>
-          <edgelabel>currentFile</edgelabel>
-          <edgelabel>rootState</edgelabel>
-        </childnode>
-        <childnode refid="40" relation="usage">
-          <edgelabel>consoleView</edgelabel>
-        </childnode>
-        <childnode refid="42" relation="usage">
-          <edgelabel>splitEditor</edgelabel>
-        </childnode>
-      </node>
-      <node id="13">
-        <label>jam::AnyMap&lt; typename TypeOfCriticalSectionToUse &gt;</label>
-        <link refid="classjam_1_1AnyMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="14" relation="public-inheritance">
-        </childnode>
-        <childnode refid="15" relation="usage">
-          <edgelabel>entries</edgelabel>
-        </childnode>
-        <childnode refid="16" relation="usage">
-          <edgelabel>types</edgelabel>
-        </childnode>
-      </node>
-      <node id="71">
-        <label>jam::Array&lt; float &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="14" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="70">
-        <label>jam::Array&lt; int &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="14" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="30">
-        <label>jam::Array&lt; int16_t &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="14" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="31">
-        <label>jam::Array&lt; int32_t &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="14" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="69">
-        <label>jam::Array&lt; jam::Document::Index::Entry * &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="14" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="63">
-        <label>jam::Array&lt; jam::Document::Property&lt; Value &gt; &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="14" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="32">
-        <label>jam::Array&lt; juce::juce_wchar &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="14" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="60">
-        <label>jam::Array&lt; size_t &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="14" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="64">
-        <label>jam::Array&lt; std::tuple&lt; size_t, int, int &gt; &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="14" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="54">
-        <label>jam::Array&lt; std::unique_ptr&lt; ObjectClass &gt; &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="14" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="52">
-        <label>jam::Document</label>
-        <link refid="structjam_1_1Document" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="53" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-        <childnode refid="55" relation="usage">
-          <edgelabel>arena</edgelabel>
-        </childnode>
-        <childnode refid="58" relation="usage">
-          <edgelabel>source</edgelabel>
-        </childnode>
-        <childnode refid="60" relation="usage">
-          <edgelabel>lineOffsets</edgelabel>
-        </childnode>
-        <childnode refid="61" relation="usage">
-          <edgelabel>root</edgelabel>
-        </childnode>
-        <childnode refid="64" relation="usage">
-          <edgelabel>nameTokens</edgelabel>
-        </childnode>
-      </node>
-      <node id="61">
-        <label>jam::Document::Element</label>
-        <link refid="structjam_1_1Document_1_1Element" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="62" relation="usage">
-          <edgelabel>id</edgelabel>
-        </childnode>
-        <childnode refid="61" relation="usage">
-          <edgelabel>firstChild</edgelabel>
-          <edgelabel>lastChild</edgelabel>
-          <edgelabel>nextSibling</edgelabel>
-          <edgelabel>parent</edgelabel>
-          <edgelabel>previousSibling</edgelabel>
-        </childnode>
-        <childnode refid="63" relation="usage">
-          <edgelabel>properties</edgelabel>
-        </childnode>
-      </node>
-      <node id="66">
-        <label>jam::Document::Index</label>
-        <link refid="structjam_1_1Document_1_1Index" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="67" relation="usage">
-          <edgelabel>entries</edgelabel>
-        </childnode>
-        <childnode refid="68" relation="usage">
-          <edgelabel>root</edgelabel>
-        </childnode>
-      </node>
-      <node id="68">
-        <label>jam::Document::Index::Entry</label>
-        <link refid="structjam_1_1Document_1_1Index_1_1Entry" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="69" relation="usage">
-          <edgelabel>children</edgelabel>
-        </childnode>
-        <childnode refid="70" relation="usage">
-          <edgelabel>numLines</edgelabel>
-          <edgelabel>numRows</edgelabel>
-        </childnode>
-        <childnode refid="71" relation="usage">
-          <edgelabel>numPixels</edgelabel>
-        </childnode>
-        <childnode refid="61" relation="usage">
-          <edgelabel>line</edgelabel>
-        </childnode>
-      </node>
-      <node id="6">
-        <label>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(juce::ValueTree &amp;)&gt;</label>
-        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="7" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="29">
-        <label>jam::Fuzzy::Slab</label>
-        <link refid="structjam_1_1Fuzzy_1_1Slab" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="30" relation="usage">
-          <edgelabel>i16</edgelabel>
-        </childnode>
-        <childnode refid="31" relation="usage">
-          <edgelabel>i32</edgelabel>
-        </childnode>
-        <childnode refid="32" relation="usage">
-          <edgelabel>characters</edgelabel>
-        </childnode>
-      </node>
-      <node id="7">
-        <label>jam::HashMap&lt; KeyType, std::variant&lt; Overload&lt; KeyType, capacity, Signatures &gt;::Slot... &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="72">
-        <label>jam::HashMap&lt; const jam::Document::Element *, jam::Array&lt; jam::GlyphArrangement::Run &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="73">
-        <label>jam::HashMap&lt; const jam::Document::Element *, jam::AttributedGraphics &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="22">
-        <label>jam::HashMap&lt; int, juce::Justification &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="21">
-        <label>jam::HashMap&lt; int, std::unique_ptr&lt; jam::ButtonMenu &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="16">
-        <label>jam::HashMap&lt; juce::Identifier, jam::AnyMap::Trait &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="18">
-        <label>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; ParameterAdapter &gt; &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="15">
-        <label>jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; void, Deleter &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="77">
-        <label>jam::HashMap&lt; juce::int64, jam::AttributedString::Link &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="92">
-        <label>jam::HashMap&lt; juce::int64, juce::URL &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="12">
-        <label>jam::Model</label>
-        <link refid="classjam_1_1Model" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="5" relation="public-inheritance">
-        </childnode>
-        <childnode refid="13" relation="usage">
-          <edgelabel>params</edgelabel>
-        </childnode>
-        <childnode refid="8" relation="usage">
-          <edgelabel>state</edgelabel>
-        </childnode>
-        <childnode refid="17" relation="usage">
-          <edgelabel>valueTreeChanging</edgelabel>
-        </childnode>
-        <childnode refid="18" relation="usage">
-          <edgelabel>adapters</edgelabel>
-        </childnode>
-      </node>
-      <node id="41">
-        <label>jam::Model::Component&lt; ConsoleView &gt;</label>
-      </node>
-      <node id="4">
-        <label>jam::Model::Component&lt; HistoryView &gt;</label>
-      </node>
-      <node id="43">
-        <label>jam::Model::Object</label>
-        <link refid="structjam_1_1Model_1_1Object" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="11">
-        <label>jam::OwnedComponent</label>
-        <link refid="classjam_1_1OwnedComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-        <childnode refid="12" relation="usage">
-          <edgelabel>model</edgelabel>
-        </childnode>
-      </node>
-      <node id="53">
-        <label>jam::Owner&lt; jam::Document::Element &gt;</label>
-        <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="54" relation="usage">
-          <edgelabel>entries</edgelabel>
-        </childnode>
-      </node>
-      <node id="67">
-        <label>jam::Owner&lt; jam::Document::Index::Entry &gt;</label>
-        <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="54" relation="usage">
-          <edgelabel>entries</edgelabel>
-        </childnode>
-      </node>
-      <node id="106">
-        <label>jam::Owner&lt; jam::PreviewComponent::ImageFrames &gt;</label>
-        <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="54" relation="usage">
-          <edgelabel>entries</edgelabel>
-        </childnode>
-      </node>
-      <node id="91">
-        <label>jam::Owner&lt; juce::MemoryOutputStream &gt;</label>
-        <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="54" relation="usage">
-          <edgelabel>entries</edgelabel>
-        </childnode>
-      </node>
-      <node id="10">
-        <label>jam::PaneComponent</label>
-        <link refid="classjam_1_1PaneComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="11" relation="public-inheritance">
-        </childnode>
-        <childnode refid="19" relation="usage">
-          <edgelabel>segment</edgelabel>
-        </childnode>
-        <childnode refid="21" relation="usage">
-          <edgelabel>cornerMenus</edgelabel>
-        </childnode>
-        <childnode refid="22" relation="usage">
-          <edgelabel>cornerJustifications</edgelabel>
-        </childnode>
-      </node>
-      <node id="102">
-        <label>jam::PreviewComponent</label>
-        <link refid="classjam_1_1PreviewComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-        <childnode refid="46" relation="private-inheritance">
-        </childnode>
-        <childnode refid="5" relation="private-inheritance">
-        </childnode>
-        <childnode refid="103" relation="usage">
-          <edgelabel>placement</edgelabel>
-        </childnode>
-        <childnode refid="8" relation="usage">
-          <edgelabel>images</edgelabel>
-        </childnode>
-        <childnode refid="104" relation="usage">
-          <edgelabel>decodeJobs</edgelabel>
-        </childnode>
-        <childnode refid="105" relation="usage">
-          <edgelabel>frameJobs</edgelabel>
-        </childnode>
-        <childnode refid="106" relation="usage">
-          <edgelabel>previews</edgelabel>
-        </childnode>
-        <childnode refid="107" relation="usage">
-          <edgelabel>vBlankAttachment</edgelabel>
-        </childnode>
-      </node>
-      <node id="120">
-        <label>jam::SharedInstance&lt; jam::CommandManager &gt;</label>
-        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="20" relation="usage">
-          <edgelabel>object</edgelabel>
-        </childnode>
-      </node>
-      <node id="105">
-        <label>jam::SharedInstance&lt; jam::PreviewComponent::FrameJobs &gt;</label>
-        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="20" relation="usage">
-          <edgelabel>object</edgelabel>
-        </childnode>
-      </node>
-      <node id="104">
-        <label>jam::SharedInstance&lt; juce::ThreadPool &gt;</label>
-        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="20" relation="usage">
-          <edgelabel>object</edgelabel>
-        </childnode>
-      </node>
-      <node id="111">
-        <label>jam::SharedInstance&lt; map::EditorMode &gt;</label>
-        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="20" relation="usage">
-          <edgelabel>object</edgelabel>
-        </childnode>
-      </node>
-      <node id="19">
-        <label>jam::SharedInstance&lt; map::Segment &gt;</label>
-        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="20" relation="usage">
-          <edgelabel>object</edgelabel>
-        </childnode>
-      </node>
-      <node id="48">
-        <label>jam::SharedInstance&lt; map::TextEditorCommandId &gt;</label>
-        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="20" relation="usage">
-          <edgelabel>object</edgelabel>
-        </childnode>
-      </node>
-      <node id="47">
-        <label>jam::SharedInstance&lt; map::VisualMode &gt;</label>
-        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="20" relation="usage">
-          <edgelabel>object</edgelabel>
-        </childnode>
-      </node>
-      <node id="76">
-        <label>jam::TerminalHistory</label>
-        <link refid="classjam_1_1TerminalHistory" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="77" relation="usage">
-          <edgelabel>links</edgelabel>
-        </childnode>
-      </node>
-      <node id="88">
-        <label>jam::TerminalImageRecord</label>
-        <link refid="classjam_1_1TerminalImageRecord" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="89" relation="usage">
-          <edgelabel>imageData</edgelabel>
-        </childnode>
-      </node>
-      <node id="89">
-        <label>jam::TerminalRecordRing</label>
-        <link refid="classjam_1_1TerminalRecordRing" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="70" relation="usage">
-          <edgelabel>cycle</edgelabel>
-        </childnode>
-      </node>
-      <node id="82">
-        <label>jam::TerminalSwap</label>
-        <link refid="classjam_1_1TerminalSwap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="83" relation="usage">
-          <edgelabel>file</edgelabel>
-        </childnode>
-        <childnode refid="88" relation="usage">
-          <edgelabel>imageRecord</edgelabel>
-        </childnode>
-        <childnode refid="89" relation="usage">
-          <edgelabel>lines</edgelabel>
-        </childnode>
-        <childnode refid="90" relation="usage">
-          <edgelabel>slotExtents</edgelabel>
-        </childnode>
-        <childnode refid="91" relation="usage">
-          <edgelabel>liveOutputs</edgelabel>
-        </childnode>
-        <childnode refid="70" relation="usage">
-          <edgelabel>currentStarts</edgelabel>
-          <edgelabel>previousStarts</edgelabel>
-        </childnode>
-      </node>
-      <node id="83">
-        <label>jam::TerminalSwapFile</label>
-        <link refid="classjam_1_1TerminalSwapFile" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="84" relation="usage">
-          <edgelabel>file</edgelabel>
-        </childnode>
-        <childnode refid="85" relation="usage">
-          <edgelabel>extents</edgelabel>
-        </childnode>
-      </node>
-      <node id="50">
-        <label>jam::TextBlock</label>
-        <link refid="classjam_1_1TextBlock" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="51" relation="usage">
-          <edgelabel>document</edgelabel>
-        </childnode>
-        <childnode refid="65" relation="usage">
-          <edgelabel>index</edgelabel>
-        </childnode>
-        <childnode refid="72" relation="usage">
-          <edgelabel>runs</edgelabel>
-        </childnode>
-        <childnode refid="73" relation="usage">
-          <edgelabel>graphics</edgelabel>
-        </childnode>
-      </node>
-      <node id="42">
-        <label>jam::TextEditor</label>
-        <link refid="classjam_1_1TextEditor" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-        <childnode refid="43" relation="public-inheritance">
-        </childnode>
-        <childnode refid="44" relation="public-inheritance">
-        </childnode>
-        <childnode refid="45" relation="public-inheritance">
-        </childnode>
-        <childnode refid="5" relation="private-inheritance">
-        </childnode>
-        <childnode refid="46" relation="private-inheritance">
-        </childnode>
-        <childnode refid="47" relation="usage">
-          <edgelabel>visualMode</edgelabel>
-        </childnode>
-        <childnode refid="48" relation="usage">
-          <edgelabel>textEditorCommandId</edgelabel>
-        </childnode>
-        <childnode refid="49" relation="usage">
-          <edgelabel>history</edgelabel>
-        </childnode>
-        <childnode refid="50" relation="usage">
-          <edgelabel>live</edgelabel>
-        </childnode>
-        <childnode refid="74" relation="usage">
-          <edgelabel>undoManager</edgelabel>
-        </childnode>
-        <childnode refid="76" relation="usage">
-          <edgelabel>terminalHistory</edgelabel>
-        </childnode>
-        <childnode refid="78" relation="usage">
-          <edgelabel>liveJob</edgelabel>
-        </childnode>
-        <childnode refid="96" relation="usage">
-          <edgelabel>historyJob</edgelabel>
-        </childnode>
-        <childnode refid="8" relation="usage">
-          <edgelabel>images</edgelabel>
-          <edgelabel>terminal</edgelabel>
-        </childnode>
-        <childnode refid="99" relation="usage">
-          <edgelabel>heldImage</edgelabel>
-          <edgelabel>mode</edgelabel>
-        </childnode>
-        <childnode refid="100" relation="usage">
-          <edgelabel>content</edgelabel>
-        </childnode>
-        <childnode refid="101" relation="usage">
-          <edgelabel>preview</edgelabel>
-        </childnode>
-        <childnode refid="110" relation="usage">
-          <edgelabel>statusBar</edgelabel>
-        </childnode>
-        <childnode refid="112" relation="usage">
-          <edgelabel>gutter</edgelabel>
-        </childnode>
-        <childnode refid="113" relation="usage">
-          <edgelabel>viewport</edgelabel>
-        </childnode>
-        <childnode refid="107" relation="usage">
-          <edgelabel>vBlankAttachment</edgelabel>
-        </childnode>
-        <childnode refid="120" relation="usage">
-          <edgelabel>commandManager</edgelabel>
-        </childnode>
-        <childnode refid="121" relation="usage">
-          <edgelabel>blockJobs</edgelabel>
-        </childnode>
-      </node>
-      <node id="80">
-        <label>jam::TextEditor::BlockJob</label>
-        <link refid="structjam_1_1TextEditor_1_1BlockJob" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="81" relation="public-inheritance">
-        </childnode>
-        <childnode refid="42" relation="usage">
-          <edgelabel>owner</edgelabel>
-        </childnode>
-        <childnode refid="82" relation="usage">
-          <edgelabel>swap</edgelabel>
-        </childnode>
-        <childnode refid="12" relation="usage">
-          <edgelabel>terminalModel</edgelabel>
-        </childnode>
-        <childnode refid="62" relation="usage">
-          <edgelabel>terminalTag</edgelabel>
-        </childnode>
-        <childnode refid="92" relation="usage">
-          <edgelabel>directories</edgelabel>
-        </childnode>
-        <childnode refid="93" relation="usage">
-          <edgelabel>cwd</edgelabel>
-        </childnode>
-        <childnode refid="50" relation="usage">
-          <edgelabel>block</edgelabel>
-        </childnode>
-        <childnode refid="94" relation="usage">
-          <edgelabel>isFinished</edgelabel>
-        </childnode>
-      </node>
-      <node id="100">
-        <label>jam::TextEditor::Content</label>
-        <link refid="structjam_1_1TextEditor_1_1Content" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-        <childnode refid="42" relation="usage">
-          <edgelabel>owner</edgelabel>
-        </childnode>
-      </node>
-      <node id="97">
-        <label>jam::TextEditor::HistoryJob</label>
-        <link refid="structjam_1_1TextEditor_1_1HistoryJob" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="80" relation="public-inheritance">
-        </childnode>
-        <childnode refid="98" relation="usage">
-          <edgelabel>lines</edgelabel>
-        </childnode>
-        <childnode refid="99" relation="usage">
-          <edgelabel>heldLine</edgelabel>
-        </childnode>
-      </node>
-      <node id="79">
-        <label>jam::TextEditor::LiveJob</label>
-        <link refid="structjam_1_1TextEditor_1_1LiveJob" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="80" relation="public-inheritance">
-        </childnode>
-        <childnode refid="95" relation="usage">
-          <edgelabel>liveSlots</edgelabel>
-        </childnode>
-      </node>
-      <node id="113">
-        <label>jam::TextEditor::Viewport</label>
-        <link refid="structjam_1_1TextEditor_1_1Viewport" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="114" relation="public-inheritance">
-        </childnode>
-        <childnode refid="42" relation="usage">
-          <edgelabel>owner</edgelabel>
-        </childnode>
-      </node>
-      <node id="112">
-        <label>jam::TextEditorGutter</label>
-        <link refid="classjam_1_1TextEditorGutter" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="110">
-        <label>jam::TextEditorStatusBar</label>
-        <link refid="classjam_1_1TextEditorStatusBar" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-        <childnode refid="5" relation="private-inheritance">
-        </childnode>
-        <childnode refid="8" relation="usage">
-          <edgelabel>terminal</edgelabel>
-        </childnode>
-        <childnode refid="111" relation="usage">
-          <edgelabel>editorMode</edgelabel>
-        </childnode>
-        <childnode refid="47" relation="usage">
-          <edgelabel>visualMode</edgelabel>
-        </childnode>
-      </node>
-      <node id="114">
-        <label>jam::Viewport</label>
-        <link refid="classjam_1_1Viewport" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="115" relation="public-inheritance">
-        </childnode>
-        <childnode refid="117" relation="usage">
-          <edgelabel>updater</edgelabel>
-        </childnode>
-        <childnode refid="119" relation="usage">
-          <edgelabel>scrollTarget</edgelabel>
-        </childnode>
-      </node>
-      <node id="95">
-        <label>juce::AbstractFifo</label>
-        <link refid="classjuce_1_1AbstractFifo" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="118">
-        <label>juce::AnimatorUpdater</label>
-        <link refid="classjuce_1_1AnimatorUpdater" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="44">
-        <label>juce::ApplicationCommandTarget</label>
-        <link refid="classjuce_1_1ApplicationCommandTarget" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="46">
-        <label>juce::AsyncUpdater</label>
-        <link refid="classjuce_1_1AsyncUpdater" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="75">
-        <label>juce::ChangeBroadcaster</label>
-        <link refid="classjuce_1_1ChangeBroadcaster" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
       <node id="2">
-        <label>juce::Component</label>
-        <link refid="classjuce_1_1Component" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="3" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="109">
-        <label>juce::ComponentListener</label>
-        <link refid="classjuce_1_1ComponentListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="108">
-        <label>juce::ComponentPeer::VBlankListener</label>
-        <link refid="structjuce_1_1ComponentPeer_1_1VBlankListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="17">
-        <label>juce::CriticalSection</label>
-        <link refid="classjuce_1_1CriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="36">
-        <label>juce::DragAndDropTarget</label>
-        <link refid="classjuce_1_1DragAndDropTarget" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="14">
-        <label>juce::DummyCriticalSection</label>
-        <link refid="classjuce_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="35">
-        <label>juce::FileDragAndDropTarget</label>
-        <link refid="classjuce_1_1FileDragAndDropTarget" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="62">
-        <label>juce::Identifier</label>
-        <link refid="classjuce_1_1Identifier" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="62" relation="usage">
-          <edgelabel>null</edgelabel>
-        </childnode>
-      </node>
-      <node id="24">
-        <label>juce::ListBox</label>
-        <link refid="classjuce_1_1ListBox" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-        <childnode refid="25" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="23">
-        <label>juce::ListBoxModel</label>
-        <link refid="classjuce_1_1ListBoxModel" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="87">
-        <label>juce::MemoryMappedFile</label>
-        <link refid="classjuce_1_1MemoryMappedFile" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="3">
-        <label>juce::MouseListener</label>
-        <link refid="classjuce_1_1MouseListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="119">
-        <label>juce::Point&lt; float &gt;</label>
-        <link refid="classjuce_1_1Point" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="98">
-        <label>juce::Range&lt; juce::int64 &gt;</label>
-        <link refid="classjuce_1_1Range" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="103">
-        <label>juce::RectanglePlacement</label>
-        <link refid="classjuce_1_1RectanglePlacement" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="116">
-        <label>juce::ScrollBar::Listener</label>
-        <link refid="classjuce_1_1ScrollBar_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="25">
-        <label>juce::SettableTooltipClient</label>
-        <link refid="classjuce_1_1SettableTooltipClient" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="26" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="27">
-        <label>juce::String</label>
-        <link refid="classjuce_1_1String" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="84">
-        <label>juce::TemporaryFile</label>
-        <link refid="classjuce_1_1TemporaryFile" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="45">
-        <label>juce::TextInputTarget</label>
-        <link refid="classjuce_1_1TextInputTarget" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="121">
-        <label>juce::ThreadPool</label>
-        <link refid="classjuce_1_1ThreadPool" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="81">
-        <label>juce::ThreadPoolJob</label>
-        <link refid="classjuce_1_1ThreadPoolJob" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="26">
-        <label>juce::TooltipClient</label>
-        <link refid="classjuce_1_1TooltipClient" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="34">
-        <label>juce::TreeView</label>
-        <link refid="classjuce_1_1TreeView" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-        <childnode refid="25" relation="public-inheritance">
-        </childnode>
-        <childnode refid="35" relation="public-inheritance">
-        </childnode>
-        <childnode refid="36" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="38">
-        <label>juce::TreeViewItem</label>
-        <link refid="classjuce_1_1TreeViewItem" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="93">
-        <label>juce::URL</label>
-        <link refid="classjuce_1_1URL" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="74">
-        <label>juce::UndoManager</label>
-        <link refid="classjuce_1_1UndoManager" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="75" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="117">
-        <label>juce::VBlankAnimatorUpdater</label>
-        <link refid="classjuce_1_1VBlankAnimatorUpdater" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="118" relation="private-inheritance">
-        </childnode>
-      </node>
-      <node id="107">
-        <label>juce::VBlankAttachment</label>
-        <link refid="classjuce_1_1VBlankAttachment" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="108" relation="private-inheritance">
-        </childnode>
-        <childnode refid="109" relation="private-inheritance">
-        </childnode>
-      </node>
-      <node id="99">
-        <label>juce::Value</label>
-        <link refid="classjuce_1_1Value" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="8">
-        <label>juce::ValueTree</label>
-        <link refid="classjuce_1_1ValueTree" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="5">
-        <label>juce::ValueTree::Listener</label>
-        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="115">
-        <label>juce::Viewport</label>
-        <link refid="classjuce_1_1Viewport" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-        <childnode refid="109" relation="private-inheritance">
-        </childnode>
-        <childnode refid="116" relation="private-inheritance">
-        </childnode>
-      </node>
-      <node id="90">
-        <label>std::array&lt; int, numLiveSlots &gt;</label>
-      </node>
-      <node id="85">
-        <label>std::array&lt; std::unique_ptr&lt; juce::MemoryMappedFile &gt;, maxExtents &gt;</label>
-        <childnode refid="86" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="94">
-        <label>std::atomic&lt; bool &gt;</label>
-      </node>
-      <node id="57">
-        <label>std::basic_string&lt; Char &gt;</label>
-      </node>
-      <node id="59">
-        <label>std::basic_string_view&lt; Char &gt;</label>
-      </node>
-      <node id="49">
-        <label>std::map&lt; juce::int64, jam::TextBlock &gt;</label>
-        <childnode refid="50" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="20">
-        <label>std::shared_ptr&lt; ObjectType &gt;</label>
-      </node>
-      <node id="56">
-        <label>std::string</label>
-        <childnode refid="57" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="58">
-        <label>std::string_view</label>
-        <childnode refid="59" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="51">
-        <label>std::unique_ptr&lt; jam::Document &gt;</label>
-        <childnode refid="52" relation="usage">
-          <edgelabel>ptr</edgelabel>
-        </childnode>
-      </node>
-      <node id="65">
-        <label>std::unique_ptr&lt; jam::Document::Index &gt;</label>
-        <childnode refid="66" relation="usage">
-          <edgelabel>ptr</edgelabel>
-        </childnode>
-      </node>
-      <node id="101">
-        <label>std::unique_ptr&lt; jam::PreviewComponent &gt;</label>
-        <childnode refid="102" relation="usage">
-          <edgelabel>ptr</edgelabel>
-        </childnode>
-      </node>
-      <node id="96">
-        <label>std::unique_ptr&lt; jam::TextEditor::HistoryJob &gt;</label>
-        <childnode refid="97" relation="usage">
-          <edgelabel>ptr</edgelabel>
-        </childnode>
-      </node>
-      <node id="78">
-        <label>std::unique_ptr&lt; jam::TextEditor::LiveJob &gt;</label>
-        <childnode refid="79" relation="usage">
-          <edgelabel>ptr</edgelabel>
-        </childnode>
-      </node>
-      <node id="86">
-        <label>std::unique_ptr&lt; juce::MemoryMappedFile &gt;</label>
-        <childnode refid="87" relation="usage">
-          <edgelabel>ptr</edgelabel>
-        </childnode>
-      </node>
-      <node id="37">
-        <label>std::unique_ptr&lt; juce::TreeViewItem &gt;</label>
-        <childnode refid="38" relation="usage">
-          <edgelabel>ptr</edgelabel>
-        </childnode>
-      </node>
-      <node id="55">
-        <label>std::unique_ptr&lt; std::string &gt;</label>
-        <childnode refid="56" relation="usage">
-          <edgelabel>ptr</edgelabel>
-        </childnode>
-      </node>
-      <node id="28">
-        <label>std::vector&lt; int &gt;</label>
+        <label>jam::MatrixComponent</label>
       </node>
     </collaborationgraph>
-    <location file="HistoryView.h" line="21" column="1" bodyfile="HistoryView.h" bodystart="24" bodyend="103"/>
+    <location file="Source/HistoryView.h" line="21" column="1" bodyfile="Source/HistoryView.h" bodystart="22" bodyend="73"/>
     <listofallmembers>
-      <member refid="classjuce_1_1Component_1a7cc925a367e95b3807255f8b4a94dddd" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>addAndMakeVisible</name></member>
-      <member refid="classjuce_1_1Component_1ac79decdfaf538a2bdef2f818a280bb8e" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>addAndMakeVisible</name></member>
-      <member refid="classjuce_1_1Component_1acf24ca650946a5b313120e2a78f4213b" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>addChildAndSetID</name></member>
-      <member refid="classjuce_1_1Component_1aed11b73938f89474ec0941fa89e36310" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>addChildComponent</name></member>
-      <member refid="classjuce_1_1Component_1a7b757ec814b15ca554c61354b6cd0cc7" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>addChildComponent</name></member>
-      <member refid="classjuce_1_1Component_1a7bbbfd5c9c1683dd4abab248633deaff" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>addComponentListener</name></member>
-      <member refid="classjuce_1_1Component_1a8d7bd030d40b26625000318c5198189a" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>addKeyListener</name></member>
-      <member refid="classjuce_1_1Component_1a83d88112e12fc448b2f1a5d835446aab" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>addMouseListener</name></member>
-      <member refid="classjuce_1_1Component_1a4d1ee673617aaed30a0f1789489f884a" prot="public" virt="virtual"><scope>HistoryView</scope><name>addToDesktop</name></member>
-      <member refid="classjuce_1_1Component_1a04c9bcc41c777bc510efb302b79cd892" prot="public" virt="virtual"><scope>HistoryView</scope><name>alphaChanged</name></member>
-      <member refid="classjuce_1_1Component_1aad3e09eb0d65ae052c4c7978c31046b1" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>beginDragAutoRepeat</name></member>
-      <member refid="classjuce_1_1Component_1ac1f6364a21760c9bd4c56bca5e5377bf" prot="public" virt="virtual"><scope>HistoryView</scope><name>broughtToFront</name></member>
-      <member refid="classjuce_1_1Component_1a88b588249d10f8fcca565fc4ac8b356f" prot="public" virt="virtual"><scope>HistoryView</scope><name>canModalEventBeSentToComponent</name></member>
-      <member refid="classjuce_1_1Component_1ae1dfd55a32af6f6bd9a52dea968e5581" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>centreWithSize</name></member>
-      <member refid="classjuce_1_1Component_1a65cf474b3bf20ecfb2054517c01fe6cf" prot="public" virt="virtual"><scope>HistoryView</scope><name>childBoundsChanged</name></member>
-      <member refid="classjuce_1_1Component_1a217eb567bcceb7e0bd343b635a4755a9" prot="public" virt="virtual"><scope>HistoryView</scope><name>childrenChanged</name></member>
-      <member refid="classjuce_1_1Component_1a75ec7a43ed773d35c3309ce028559de8" prot="public" virt="virtual"><scope>HistoryView</scope><name>colourChanged</name></member>
-      <member refid="class_history_view_1ae2674bf5ecb95bc130cb1660d3b93812" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>commitFilter</name></member>
       <member refid="class_history_view_1ae8b82837db0c61fc0ec6384432c3324a" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>commitModal</name></member>
-      <member refid="classjuce_1_1Component_1a8eca44b2145f084bd354edc8db696ad7" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>Component</name></member>
-      <member refid="classjuce_1_1Component_1af5adb3418df9abb2bf8a5b5376ac3a01" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>Component</name></member>
-      <member refid="class_history_view_1a8e288a1f39f917a1d7028fa77f17502e" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>computeClampedLeftWidth</name></member>
-      <member refid="classjuce_1_1Component_1a0063f788f01484e821535209c6938537" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>contains</name></member>
-      <member refid="classjuce_1_1Component_1ad135c1cba96deed34a67c1d78c3ddc5a" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>contains</name></member>
-      <member refid="classjuce_1_1Component_1a188277f08097547aeed9abcfb0057d02" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>copyAllExplicitColoursTo</name></member>
-      <member refid="classjuce_1_1Component_1a95bb57df0447483de6127661178b69a2" prot="public" virt="virtual"><scope>HistoryView</scope><name>createAccessibilityHandler</name></member>
-      <member refid="classjuce_1_1Component_1a1fc9aaf708e5349095e17ff746348457" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>createComponentSnapshot</name></member>
-      <member refid="classjuce_1_1Component_1a89ae12304d481943462a2b22436287d5" prot="public" virt="virtual"><scope>HistoryView</scope><name>createFocusTraverser</name></member>
-      <member refid="classjuce_1_1Component_1a91bf4b1d9837aca8688f5c7266d0aa7a" prot="public" virt="virtual"><scope>HistoryView</scope><name>createKeyboardFocusTraverser</name></member>
-      <member refid="class_history_view_1a5b862d5058cdae7b73cb8f6c739f237e" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>defaultMinLeftWidth</name></member>
-      <member refid="class_history_view_1a4aac305a73025e3e32c4f11c1b53a6e6" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>defaultMinRightWidth</name></member>
-      <member refid="classjuce_1_1Component_1a0be5d779a36fd22ee741e969f0a16bd6" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>deleteAllChildren</name></member>
-      <member refid="class_history_view_1a30e3b801a85631d1c2fb7e5f5dba017e" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>dividerWidth</name></member>
-      <member refid="class_history_view_1a3464dc02a8bbf0f4b5d6244cc0b48375" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>dividerX</name></member>
-      <member refid="classjuce_1_1Component_1a8d9436fe29f1d4fa595be11dee5b7961" prot="public" virt="virtual"><scope>HistoryView</scope><name>enablementChanged</name></member>
-      <member refid="classjuce_1_1Component_1ab5751ead80ad245c08895b8bddbd7680" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>enterModalState</name></member>
+      <member refid="class_history_view_1aa4a3d200115eb403e85fb887b9ef308b" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>createChild</name></member>
+      <member refid="class_history_view_1a562cd43bd1ed37457d13d20d0d26e743" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>createChild</name></member>
       <member refid="class_history_view_1ae30eed40b53cbef29a5d683728075afe" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>events</name></member>
-      <member refid="classjuce_1_1Component_1a4343b1aa375e7870b8d07eb25147c0b2" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>exitModalState</name></member>
       <member refid="class_history_view_1ab6138d8c5f1c2733fd0a82829a8a7fd6" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>filesPane</name></member>
-      <member refid="class_history_view_1a7992226072f8f5ed3b302c8b28f9acab" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>filesRow</name></member>
-      <member refid="classjuce_1_1Component_1a0e1a6a4c70b52ae625601960589b0112" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>findChildWithID</name></member>
-      <member refid="classjuce_1_1Component_1ab858d73201f7fed14b04f1f79e5c9b58" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>findColour</name></member>
-      <member refid="classjuce_1_1Component_1a4710209bc05c2bdd2317126a05964054" prot="public" virt="virtual"><scope>HistoryView</scope><name>findControlAtPoint</name></member>
-      <member refid="classjuce_1_1Component_1a5da2a3cd0b7688a98efd62d65ef9cd4d" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>findFocusContainer</name></member>
-      <member refid="classjuce_1_1Component_1aebc08e14047fa4a725920a8929f66e90" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>findKeyboardFocusContainer</name></member>
-      <member refid="classjuce_1_1Component_1ab452f1f9f154bce888a866b8f0f3adde" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>findParentComponentOfClass</name></member>
-      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8aaa0c7a109e37a0b15bfbae4e09df19073" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>focusChangedByMouseClick</name></member>
-      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8aa0802de503d9e83fa04db2b61a60222fa" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>focusChangedByTabKey</name></member>
-      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8aa44f0ae2dc6812f8480beb1eccd9f8edd" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>focusChangedDirectly</name></member>
-      <member refid="classjuce_1_1Component_1aa764d0b8a16859e800a79e7cca6f4d4b" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>FocusChangeDirection</name></member>
-      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8a" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>FocusChangeType</name></member>
-      <member refid="classjuce_1_1Component_1a8fac6e7ef1cc754a3264f2770f96dfdf" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>FocusContainerType</name></member>
-      <member refid="class_history_view_1abc2539689128bb57d3e2157f1994c746" prot="public" virt="virtual"><scope>HistoryView</scope><name>focusGained</name></member>
-      <member refid="classjuce_1_1Component_1aeb4900a31b1e512d4b6dd4531c0e883f" prot="public" virt="virtual"><scope>HistoryView</scope><name>focusGainedWithDirection</name></member>
-      <member refid="classjuce_1_1Component_1a61e988d57f0b52edd3f8320d67bf9ce2" prot="public" virt="virtual"><scope>HistoryView</scope><name>focusLost</name></member>
-      <member refid="classjuce_1_1Component_1a635edd8a9ef190099f3aa1023f342163" prot="public" virt="virtual"><scope>HistoryView</scope><name>focusOfChildComponentChanged</name></member>
-      <member refid="classjuce_1_1Component_1a861fb2ec2cd56732e46f818c28029151" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getAccessibilityHandler</name></member>
-      <member refid="classjuce_1_1Component_1a81bf838a2c85a59f2240988d18df937b" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getAlpha</name></member>
-      <member refid="classjuce_1_1Component_1a5ebab47d46f8d67881c4189bbb0e7ea9" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getApproximateScaleFactorForComponent</name></member>
-      <member refid="classjuce_1_1Component_1a47d3c5649acb07be6e7cb9e8a609c66e" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getBottom</name></member>
-      <member refid="classjuce_1_1Component_1a8a69adc111c2e30a48f0f01004bc5754" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getBounds</name></member>
-      <member refid="classjuce_1_1Component_1a0828613016832c82866bb28e1221cfa9" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getBoundsInParent</name></member>
-      <member refid="classjuce_1_1Component_1acba6708c8c5742509e95fd1d84492431" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getCachedComponentImage</name></member>
-      <member refid="classjuce_1_1Component_1aa7195794eb5f3fc3666537be9160eedf" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getChildComponent</name></member>
-      <member refid="classjuce_1_1Component_1aee9b64eb905cd35f38e7bfd9242f4b75" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getChildren</name></member>
-      <member refid="classjuce_1_1Component_1af422dddbe5cea14c642c7cdad474f256" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getComponentAt</name></member>
-      <member refid="classjuce_1_1Component_1ad40d5dc42b9a54a31711e4afe315e5d7" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getComponentAt</name></member>
-      <member refid="classjuce_1_1Component_1a48da13115c67ea0402f2955e5b40cd8c" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getComponentAt</name></member>
-      <member refid="classjuce_1_1Component_1ab9e4854d1401eb610e699e703317e7d4" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getComponentEffect</name></member>
-      <member refid="classjuce_1_1Component_1ae7d466d08dfb5b04c2359950d0cc61cd" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getComponentID</name></member>
-      <member refid="classjuce_1_1Component_1ad26c9d8273fc6efce072b4ab7b5fc44b" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getCurrentlyFocusedComponent</name></member>
-      <member refid="classjuce_1_1Component_1af69c76dcc83457932faeda609d23f8dc" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getCurrentlyModalComponent</name></member>
-      <member refid="classjuce_1_1Component_1aa5e59f62418294a04f5aa89a422bdede" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getDescription</name></member>
-      <member refid="classjuce_1_1Component_1ad76437b43c97c0da1020584f83dbbfa3" prot="public" virt="virtual"><scope>HistoryView</scope><name>getDesktopScaleFactor</name></member>
-      <member refid="classjuce_1_1Component_1a61746e7e6eed7a9b1c906f62863f373d" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getExplicitFocusOrder</name></member>
-      <member refid="classjuce_1_1Component_1a5b7a932d5731db79424fbc8acd247805" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getHeight</name></member>
-      <member refid="classjuce_1_1Component_1a88e09219d4ea9e02d35e519910d6c2ef" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getHelpText</name></member>
-      <member refid="classjuce_1_1Component_1a5319d7aff41cdcaab4cec75f4366fdfe" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getIndexOfChildComponent</name></member>
-      <member refid="classjuce_1_1Component_1a91ac6ce4559a3ae2916cfc6038486bd2" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getInterceptsMouseClicks</name></member>
-      <member refid="classjuce_1_1Component_1a5ee47109487d424a2183bb96583e7ac5" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getLocalArea</name></member>
-      <member refid="classjuce_1_1Component_1a4c72e1d0a9551b929a7bc821f218d583" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getLocalArea</name></member>
-      <member refid="classjuce_1_1Component_1ad886e26b7514369fe38fdc03074b7c80" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getLocalBounds</name></member>
-      <member refid="classjuce_1_1Component_1a691f50778f5c95633d16386e43972659" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getLocalPoint</name></member>
-      <member refid="classjuce_1_1Component_1a400f38e402d08f7b48ddc6822caba872" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getLocalPoint</name></member>
-      <member refid="classjuce_1_1Component_1ad55f2def99fd7d05f6a71ef505e1a43b" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getLookAndFeel</name></member>
-      <member refid="class_history_view_1a8d1933da27cb0a8317a16b79900a5628" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>getMetricOr</name></member>
-      <member refid="classjuce_1_1Component_1a9e9ed60ca769fec975be0422e17771f5" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getMouseClickGrabsKeyboardFocus</name></member>
-      <member refid="classjuce_1_1Component_1aadd8c51764dfe1bc783e75d9db9e659e" prot="public" virt="virtual"><scope>HistoryView</scope><name>getMouseCursor</name></member>
-      <member refid="classjuce_1_1Component_1a928b93c97b1f768dc5d5567867c3daa5" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getMouseXYRelative</name></member>
-      <member refid="classjuce_1_1Component_1afcf312f334d4236f335e40da9dabc934" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getName</name></member>
-      <member refid="classjuce_1_1Component_1a3d625890b17bbb95be95b357388702f5" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getNumChildComponents</name></member>
-      <member refid="classjuce_1_1Component_1a2c9aba5566991dd0ae4f8a08af144693" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getNumCurrentlyModalComponents</name></member>
-      <member refid="classjuce_1_1Component_1a3c12bd5015ba92302218485f30410326" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getParentComponent</name></member>
-      <member refid="classjuce_1_1Component_1af98643759ffd0041e9d9a141ff624da4" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getParentHeight</name></member>
-      <member refid="classjuce_1_1Component_1abf129e6ea5d7d7c500d1e576d69a4b87" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getParentMonitorArea</name></member>
-      <member refid="classjuce_1_1Component_1ad97bc006524760c15051a4ae87078221" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getParentWidth</name></member>
-      <member refid="classjuce_1_1Component_1ad13a2ae74f3e252382a58cf3e1e92a58" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getPeer</name></member>
-      <member refid="classjuce_1_1Component_1a56f3175c80b86f25f9298798bc4951b6" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getPosition</name></member>
-      <member refid="classjuce_1_1Component_1ad4adb892000b19ebaf0a9b3b2ee0de6a" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getPositioner</name></member>
-      <member refid="classjuce_1_1Component_1a96a23a7449685d037d8284b18bd9f115" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getProperties</name></member>
-      <member refid="classjuce_1_1Component_1a76057a160282f00fbb237b2116d976a4" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getProperties</name></member>
-      <member refid="classjuce_1_1Component_1af6d233ceaba85b8e07fda92a0c497425" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getRight</name></member>
-      <member refid="classjuce_1_1Component_1a90515286f36d1a4ac148eed78575c83f" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getScreenBounds</name></member>
-      <member refid="classjuce_1_1Component_1adb0eb5140270debae6b5677da07208fc" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getScreenPosition</name></member>
-      <member refid="classjuce_1_1Component_1a498f66e1c0713a97a110ef9b26c97a06" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getScreenX</name></member>
-      <member refid="classjuce_1_1Component_1a3ba2d8019db6a8e1af2085120f52a605" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getScreenY</name></member>
-      <member refid="classjuce_1_1Component_1a3608be9beaa50ab2631662e4ed27eda7" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getTitle</name></member>
-      <member refid="classjuce_1_1Component_1a1ae53e428bcf27364f85c17290b7dcef" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getTopLevelComponent</name></member>
-      <member refid="classjuce_1_1Component_1a0af216b2700b73bd72692cc1d9865862" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getTransform</name></member>
-      <member refid="classjuce_1_1Component_1ad0ae1847969cde001545ec02a1d5b360" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getViewportIgnoreDragFlag</name></member>
-      <member refid="classjuce_1_1Component_1acee8ceae1aba30f259f1f5df5aed049d" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getWantsKeyboardFocus</name></member>
-      <member refid="classjuce_1_1Component_1ac109beb72e9dafdc724da22b8cb883c0" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getWidth</name></member>
-      <member refid="classjuce_1_1Component_1a3cd89280b3300f41bd466b8bdee8d257" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getWindowHandle</name></member>
-      <member refid="classjuce_1_1Component_1a6123617cab9d2d3f845902ea75c31814" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getX</name></member>
-      <member refid="classjuce_1_1Component_1aa3b86cc30f7794e19d1319b94ce831be" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>getY</name></member>
-      <member refid="classjuce_1_1Component_1a252b2f1df8d4c6002b31548c128f0bf6" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>giveAwayKeyboardFocus</name></member>
-      <member refid="classjuce_1_1Component_1a5d3e328e9134d2a336d649b2657bb8d8" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>grabKeyboardFocus</name></member>
-      <member refid="classjuce_1_1Component_1aa4881c3c7756f4bbba1a6e21e35e233d" prot="public" virt="virtual"><scope>HistoryView</scope><name>handleCommandMessage</name></member>
-      <member refid="classjuce_1_1Component_1a15ac0055ccf4b3fe8672888f39633ed9" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>hasFocusOutline</name></member>
-      <member refid="classjuce_1_1Component_1a837a836f8747415983a6861bbd7498af" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>hasKeyboardFocus</name></member>
+      <member refid="class_history_view_1abc2539689128bb57d3e2157f1994c746" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>focusGained</name></member>
       <member refid="class_history_view_1aab519003fa364aca7646391c76ddb179" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>helpModal</name></member>
-      <member refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>HistoryView</name></member>
-      <member refid="classjuce_1_1Component_1a0f886e435a8eb6b8eb186609f364f289" prot="public" virt="virtual"><scope>HistoryView</scope><name>hitTest</name></member>
-      <member refid="classjuce_1_1Component_1a141cb6fe3de0a3bbec35fe39499aae9e" prot="public" virt="virtual"><scope>HistoryView</scope><name>inputAttemptWhenModal</name></member>
-      <member refid="classjuce_1_1Component_1af215330457ff0deb2ed19d0056a62b26" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>invalidateAccessibilityHandler</name></member>
-      <member refid="classjuce_1_1Component_1a6f01cc73d1ec9659ff344315e5cbe6aa" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>invalidateCachedImageResources</name></member>
-      <member refid="classjuce_1_1Component_1a17294dde2e6a1ddeb45ddcf2eede6ed1" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isAccessible</name></member>
-      <member refid="classjuce_1_1Component_1a5332d39cb9faa185b002859f00865df4" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isAlwaysOnTop</name></member>
-      <member refid="classjuce_1_1Component_1a84a9d0703bef594f5d6affb0fdfc0757" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isBroughtToFrontOnMouseClick</name></member>
-      <member refid="classjuce_1_1Component_1a04c5272d3f216423818a0265b2da0d00" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isColourSpecified</name></member>
-      <member refid="classjuce_1_1Component_1a83a8035d965040eb491d106747899799" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isCurrentlyBlockedByAnotherModalComponent</name></member>
-      <member refid="classjuce_1_1Component_1af1c8576d80384e2d502bd6a05b1540fe" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isCurrentlyModal</name></member>
-      <member refid="class_history_view_1aacd3c8c9acf6319df2400e55abf70287" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>isDraggingDivider</name></member>
-      <member refid="classjuce_1_1Component_1ac936a5feadcb2a6f46d84e30e3483d17" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isEnabled</name></member>
-      <member refid="classjuce_1_1Component_1ac560662f8aba5a430f96d7986262503d" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isFocusContainer</name></member>
-      <member refid="classjuce_1_1Component_1aa24707eaa3440890e7d28838e6b1cc5a" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isKeyboardFocusContainer</name></member>
-      <member refid="classjuce_1_1Component_1a119d6eee118aca81af113f00b75497ae" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isMouseButtonDown</name></member>
-      <member refid="classjuce_1_1Component_1a9a395e3a065f8b702bbf7019eaf5606c" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isMouseButtonDownAnywhere</name></member>
-      <member refid="classjuce_1_1Component_1abac64674667262f9d3d7fd365b9c70e0" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isMouseOver</name></member>
-      <member refid="classjuce_1_1Component_1a2b336a5c5280dc82dc99d8ed1ba05749" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isMouseOverOrDragging</name></member>
-      <member refid="classjuce_1_1Component_1a92e991ac858aee5c340427ef3f888e50" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isOnDesktop</name></member>
-      <member refid="classjuce_1_1Component_1a53e31728c79c297ab73113b4153aa1ef" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isOpaque</name></member>
-      <member refid="classjuce_1_1Component_1ab5d0123f377bf953f3b7362ab7d2f132" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isPaintingUnclipped</name></member>
-      <member refid="classjuce_1_1Component_1aa776ecb6c825eecbc8b58b7ae329975f" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isParentOf</name></member>
-      <member refid="classjuce_1_1Component_1a6be8f086c546deff3b8865df2c00d16b" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isShowing</name></member>
-      <member refid="classjuce_1_1Component_1a5f594d0c2538fe6b839c906bbb4d262d" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isTransformed</name></member>
-      <member refid="classjuce_1_1Component_1a38e3667e21d7f9ac222699597e8930e7" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>isVisible</name></member>
-      <member refid="classjuce_1_1Component_1a8e5d67f475076b225e157dcab0895f4d" prot="public" virt="virtual"><scope>HistoryView</scope><name>keyPressed</name></member>
-      <member refid="classjuce_1_1Component_1a87b407d67bd47cb238114cc55f74474b" prot="public" virt="virtual"><scope>HistoryView</scope><name>keyStateChanged</name></member>
-      <member refid="classjuce_1_1Component_1a9f02070fbc6984642898d657a37f0dd3" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>localAreaToGlobal</name></member>
-      <member refid="classjuce_1_1Component_1ab5a932015f46a85bb803282d97e0d5a0" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>localAreaToGlobal</name></member>
-      <member refid="classjuce_1_1Component_1acd96b47d21fb902a8155dbf75b112acf" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>localPointToGlobal</name></member>
-      <member refid="classjuce_1_1Component_1aca7ef1076cad3b7ea920e53a0e4c6d9d" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>localPointToGlobal</name></member>
-      <member refid="classjuce_1_1Component_1a4fa8b36a84a2f14884bf747861d3af14" prot="public" virt="virtual"><scope>HistoryView</scope><name>lookAndFeelChanged</name></member>
-      <member refid="classjuce_1_1Component_1a6f8d23a3dfcc0c2263ee7a35f62bbb98" prot="public" virt="virtual"><scope>HistoryView</scope><name>minimisationStateChanged</name></member>
-      <member refid="classjuce_1_1Component_1af012ae5941d04dcb93a15b7d2b2bf2e5" prot="public" virt="virtual"><scope>HistoryView</scope><name>modifierKeysChanged</name></member>
-      <member refid="classjuce_1_1Component_1abbc89da2d3a8bcc6a19564fafe14c022" prot="public" virt="virtual"><scope>HistoryView</scope><name>mouseDoubleClick</name></member>
-      <member refid="class_history_view_1a0ed53f94493d76919264c60b4a01a1cf" prot="public" virt="virtual"><scope>HistoryView</scope><name>mouseDown</name></member>
-      <member refid="class_history_view_1a641d36735f8c32efa4d5a330646946d8" prot="public" virt="virtual"><scope>HistoryView</scope><name>mouseDrag</name></member>
-      <member refid="classjuce_1_1Component_1a89a75131d27e71ab8d59e11315a0aaef" prot="public" virt="virtual"><scope>HistoryView</scope><name>mouseEnter</name></member>
-      <member refid="classjuce_1_1Component_1a7e7d117c49de18f20418b5525b928476" prot="public" virt="virtual"><scope>HistoryView</scope><name>mouseExit</name></member>
-      <member refid="classjuce_1_1Component_1a035ac341fe3bdfbd192e4e52e65a6321" prot="public" virt="virtual"><scope>HistoryView</scope><name>mouseMagnify</name></member>
-      <member refid="classjuce_1_1Component_1a2108d2025005fcaaf5432c0103f7bef1" prot="public" virt="virtual"><scope>HistoryView</scope><name>mouseMove</name></member>
-      <member refid="class_history_view_1a61e339db5baf6a6f44d3f41c8b72af16" prot="public" virt="virtual"><scope>HistoryView</scope><name>mouseUp</name></member>
-      <member refid="classjuce_1_1Component_1ac4e550aa5f0067f2673a74a2f78bec4e" prot="public" virt="virtual"><scope>HistoryView</scope><name>mouseWheelMove</name></member>
-      <member refid="classjuce_1_1Component_1a06c8aa291c5209b045b0a2955291da47" prot="public" virt="virtual"><scope>HistoryView</scope><name>moved</name></member>
-      <member refid="classjuce_1_1Component_1a0158694e8f42b7cbe83071d319f472d5" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>moveKeyboardFocusToSibling</name></member>
-      <member refid="classjuce_1_1Component_1aee2f4baa8b5e05a1a8ff099ef33e23ba" prot="public" virt="virtual"><scope>HistoryView</scope><name>paint</name></member>
-      <member refid="classjuce_1_1Component_1a04cb5e9c37e2c043d5ebad5d7708aac9" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>paintEntireComponent</name></member>
-      <member refid="classjuce_1_1Component_1a41c4182ac0b65c685145e270cf70b287" prot="public" virt="virtual"><scope>HistoryView</scope><name>paintOverChildren</name></member>
-      <member refid="classjuce_1_1Component_1ac7d4178571f7cfb6087175ccaf295a94" prot="public" virt="virtual"><scope>HistoryView</scope><name>parentHierarchyChanged</name></member>
-      <member refid="classjuce_1_1Component_1a57ddce458149e0c61b5dc30bcde65bc7" prot="public" virt="virtual"><scope>HistoryView</scope><name>parentSizeChanged</name></member>
-      <member refid="classjuce_1_1Component_1a875c0680228d0b246f87f8a038ff6b4b" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>postCommandMessage</name></member>
-      <member refid="classjuce_1_1Component_1a41cf3620107ee85c793ef658e81f7175" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>proportionOfHeight</name></member>
-      <member refid="classjuce_1_1Component_1a06269c7e4691852353960e510265374f" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>proportionOfWidth</name></member>
-      <member refid="classjuce_1_1Component_1a5256dfe10e8d0fe855955f84da070f4d" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>reallyContains</name></member>
-      <member refid="classjuce_1_1Component_1afaa7c01bd839da26e1c8ed6276511929" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>reallyContains</name></member>
+      <member refid="class_history_view_1adde2c2a72d96d7d7a8045ad856196c4a" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>HistoryView</name></member>
+      <member refid="class_history_view_1a8f119a99c385fc020507fcd844947d7b" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>isLeftPaneFocused</name></member>
+      <member refid="class_history_view_1a516c7ad338e2e8d1b3e43668aae78a58" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>leftUuid</name></member>
+      <member refid="class_history_view_1adfbbad1a75f29b988a0e91845d0d787b" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>navigation</name></member>
       <member refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>registerEvents</name></member>
-      <member refid="classjuce_1_1Component_1aab256cd1d4ebc06d15bd4e46c720cc2c" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>removeAllChildren</name></member>
-      <member refid="classjuce_1_1Component_1aa5c55b1b36db653dfd5a8d2b6555f98b" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>removeChildComponent</name></member>
-      <member refid="classjuce_1_1Component_1ac17f54978ca3b11ca258c91a1682b078" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>removeChildComponent</name></member>
-      <member refid="classjuce_1_1Component_1aa87d640771e8185ef3f4f6ff1844a3b2" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>removeColour</name></member>
-      <member refid="classjuce_1_1Component_1a14b57c983629aa6c61b1471e4a7601a6" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>removeComponentListener</name></member>
-      <member refid="classjuce_1_1Component_1a39181675b0bda44aa2a32a2b5773e759" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>removeFromDesktop</name></member>
-      <member refid="classjuce_1_1Component_1af3f592f985fd53ebe13bdd1d29019749" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>removeKeyListener</name></member>
-      <member refid="classjuce_1_1Component_1a92ac247aa6af5c14971143789ef12a7e" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>removeMouseListener</name></member>
-      <member refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>repaint</name></member>
-      <member refid="classjuce_1_1Component_1a3cc6d9cdf49c4aa3cd96e04c184026ed" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>repaint</name></member>
-      <member refid="classjuce_1_1Component_1a2941de5459d6e640ac1e7657517c0553" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>repaint</name></member>
-      <member refid="class_history_view_1ac04a09c2efd57d7313bb5b74f2d69926" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>resetSplit</name></member>
-      <member refid="class_history_view_1ad79bef96002e58a50b34ef5563175037" prot="public" virt="virtual"><scope>HistoryView</scope><name>resized</name></member>
-      <member refid="classjuce_1_1Component_1aa3901d48aea078a30bfdf63f3652ac42" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>runModalLoop</name></member>
-      <member refid="class_history_view_1a52afdbc9128e88abc5981b11a04fb82f" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>scrollHalfPage</name></member>
-      <member refid="class_history_view_1a8e74e7be0212bd369d590834f94322e5" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>searchInput</name></member>
-      <member refid="class_history_view_1aeef75b6e0667a486bc9d7785c14116b3" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>searchRows</name></member>
-      <member refid="class_history_view_1a947e991f7246e7b460195d5e7f2d71b8" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>selectBottom</name></member>
-      <member refid="class_history_view_1a5641c863c7d8259826d0319a78759f05" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>selectTop</name></member>
-      <member refid="classjuce_1_1Component_1a747ecd4dd166ec1c6f5508a1e6eab9c5" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>sendLookAndFeelChange</name></member>
-      <member refid="classjuce_1_1Component_1a25a51c7896cf01093ff7af26ed0f3ec7" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setAccessible</name></member>
-      <member refid="classjuce_1_1Component_1a78f5c06806c3d0cc9a3330b16e1cee7f" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setAlpha</name></member>
-      <member refid="classjuce_1_1Component_1a7f2af71c2c981fb7c43d7262563d185f" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setAlwaysOnTop</name></member>
-      <member refid="classjuce_1_1Component_1ab0878fbc1094b820133124bdd2452630" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setBounds</name></member>
-      <member refid="classjuce_1_1Component_1a7a916faf0263292e88d89419ff709239" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setBounds</name></member>
-      <member refid="classjuce_1_1Component_1a288e82a5acae9c1389e594a1f1832e76" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setBoundsInset</name></member>
-      <member refid="classjuce_1_1Component_1afe69542dfb3d274a4519b3bc53162fe9" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setBoundsRelative</name></member>
-      <member refid="classjuce_1_1Component_1ac01cfcc312051afb4467ab3067969466" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setBoundsRelative</name></member>
-      <member refid="classjuce_1_1Component_1a9a0f1e7f54c5c9bacebc3dd028f71525" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setBoundsToFit</name></member>
-      <member refid="classjuce_1_1Component_1a239b0ed188460aed4382c670b5afb5e5" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setBroughtToFrontOnMouseClick</name></member>
-      <member refid="classjuce_1_1Component_1aaee47f5eae3503983f5761e6b7768615" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setBufferedToImage</name></member>
-      <member refid="classjuce_1_1Component_1afa6b11822a8f9aae17f7d08b73b8a2de" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setCachedComponentImage</name></member>
-      <member refid="classjuce_1_1Component_1a86f714a4ee23934ffb92e8cb7cc9dd5c" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setCentrePosition</name></member>
-      <member refid="classjuce_1_1Component_1a968a81c9078c32928f52ad63da2c751b" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setCentrePosition</name></member>
-      <member refid="classjuce_1_1Component_1a2d3dec0f18b45f9e5308205b3728cf3a" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setCentreRelative</name></member>
-      <member refid="classjuce_1_1Component_1ab4a634bff4274ede3c56d86fdfcfcde3" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setColour</name></member>
-      <member refid="classjuce_1_1Component_1adb681d4dba945fd23faa006fa5c4b1c2" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setComponentEffect</name></member>
-      <member refid="classjuce_1_1Component_1a190b586046ade66445e0ed23c2e9587f" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setComponentID</name></member>
-      <member refid="classjuce_1_1Component_1a842845eee5be204fa512b13e0ef13a4b" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setDescription</name></member>
-      <member refid="classjuce_1_1Component_1a8a3928e0a8124fc44a24dfc11afbaf91" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setEnabled</name></member>
-      <member refid="classjuce_1_1Component_1ad5b9e906fd9222cc67686bb080cbae58" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setExplicitFocusOrder</name></member>
+      <member refid="class_history_view_1a64556be0d672f909f3ac6ef19cdc83e7" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>resetSplitProportion</name></member>
+      <member refid="class_history_view_1ad79bef96002e58a50b34ef5563175037" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>resized</name></member>
+      <member refid="class_history_view_1a839b316ff016395c4c503a94c6f8beb9" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>rightUuid</name></member>
+      <member refid="class_history_view_1aa5d8a410d5f57218eca476b1f5ba971e" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>rootState</name></member>
+      <member refid="class_history_view_1a664da1589ad72cead91910bcfe8d7d0a" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>searchBar</name></member>
       <member refid="class_history_view_1ad2af1d4fa987eaa0c2a67352cb94accc" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>setFocus</name></member>
-      <member refid="classjuce_1_1Component_1a54d2dd432e5d4ba549c6e66349a0c13b" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setFocusContainerType</name></member>
-      <member refid="classjuce_1_1Component_1ab76b1a1cbac597be27c63b081f62c1ca" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setHasFocusOutline</name></member>
-      <member refid="classjuce_1_1Component_1ad84ab870f0f31829fac6d9714ecf4558" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setHelpText</name></member>
-      <member refid="classjuce_1_1Component_1a2b0bfe259bcbc2e4f87d972aba0d0f1c" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setInterceptsMouseClicks</name></member>
-      <member refid="classjuce_1_1Component_1a07777e2f034b1c47efc66967f98bdfa0" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setLookAndFeel</name></member>
-      <member refid="classjuce_1_1Component_1abae9ee1cc71155087c5096b45cac9e39" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setMouseClickGrabsKeyboardFocus</name></member>
-      <member refid="classjuce_1_1Component_1a86eae51f335c478f4638746b15f9d1ec" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setMouseCursor</name></member>
-      <member refid="classjuce_1_1Component_1a8a7af7334f6136ed745b82a1b55d93d1" prot="public" virt="virtual"><scope>HistoryView</scope><name>setName</name></member>
-      <member refid="classjuce_1_1Component_1a862fe9788d2f2a16f9ad2bb7d8f2e0ec" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setOpaque</name></member>
-      <member refid="classjuce_1_1Component_1a7e94e31b62cbc8fb6b45b2a6343bdd18" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setPaintingIsUnclipped</name></member>
-      <member refid="classjuce_1_1Component_1a4add225c19023c515716f92d019393ae" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setPositioner</name></member>
-      <member refid="classjuce_1_1Component_1a16cfaf51a53a0189ea7570e48eb8eb61" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setRepaintsOnMouseActivity</name></member>
-      <member refid="class_history_view_1ae44fc6044957a91758b1226988c6f1b1" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setSearchDocument</name></member>
-      <member refid="classjuce_1_1Component_1ab11f2db9935bf7a7c1e2661007ffdeb7" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setSize</name></member>
-      <member refid="class_history_view_1a6d7ebb1939b90514dc842011471e8c7e" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setSplitOffset</name></member>
-      <member refid="classjuce_1_1Component_1a51b89d7bd4d43ef495f21ceab8c008e6" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setTitle</name></member>
-      <member refid="classjuce_1_1Component_1add1c618e3d0e20b9e62869a66002325d" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setTopLeftPosition</name></member>
-      <member refid="classjuce_1_1Component_1a0661a33109295bb9e08412a7334e7db8" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setTopLeftPosition</name></member>
-      <member refid="classjuce_1_1Component_1a754ab9b1b4d61c3a336c3d59e64c12fc" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setTopRightPosition</name></member>
-      <member refid="classjuce_1_1Component_1a90974e83bd3d35520231ed8912cca171" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setTopRightPosition</name></member>
-      <member refid="classjuce_1_1Component_1a10e1f90d330f51fcc2010219c02051c9" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setTransform</name></member>
-      <member refid="classjuce_1_1Component_1ad661b379b482222e0d59da5c7b6b07a1" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setViewportIgnoreDragFlag</name></member>
-      <member refid="classjuce_1_1Component_1ac85c5bf98ad6ffc1a252cad38f1aca40" prot="public" virt="virtual"><scope>HistoryView</scope><name>setVisible</name></member>
-      <member refid="classjuce_1_1Component_1ab7ddcb4bf8a7c6534f6e1d9a22e6330b" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>setWantsKeyboardFocus</name></member>
-      <member refid="class_history_view_1a48a6d7fe2879b44fec0828b6d65cbac7" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>splitRatio</name></member>
+      <member refid="class_history_view_1a182fe15def57a23f09e7672833de30fb" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>setPaneAssignments</name></member>
+      <member refid="class_history_view_1a7f0f36b6f291cbb5d1aad56158678d48" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>setPaneTitles</name></member>
+      <member refid="class_history_view_1a1995e13ff43e175b5df5eac7d0756ce1" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>setSplitProportion</name></member>
       <member refid="class_history_view_1ac8cba88d21151d5e0722ae71fda13cbf" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>timelinePane</name></member>
-      <member refid="class_history_view_1a4d2490acdef685f6c18a62ff95d6712c" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>timelineRow</name></member>
-      <member refid="classjuce_1_1Component_1a66265db6f483d493d0f3ccdddad65b25" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>toBack</name></member>
-      <member refid="classjuce_1_1Component_1a253c1e1027791f67f7aa6e4261ca604f" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>toBehind</name></member>
-      <member refid="classjuce_1_1Component_1a68b9958705577cf5ed361210b29f3a4e" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>toFront</name></member>
-      <member refid="class_history_view_1acaa84ef7be66731e3d4d627b4043f39d" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>triggerPreview</name></member>
-      <member refid="classjuce_1_1Component_1a3473c2f12f1da1cad74ce2e7f38b2239" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>unfocusAllComponents</name></member>
-      <member refid="classjuce_1_1Component_1aceedc525d7b689b85d3f60027418131c" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>updateMouseCursor</name></member>
-      <member refid="class_history_view_1a842a8fb1871b3979160fa6aab55e4064" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>updatePaneFocusStates</name></member>
-      <member refid="class_history_view_1acfecf7dd8a525ab3127c0cc015ddb3a4" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>updatePanesFromState</name></member>
-      <member refid="classjuce_1_1Component_1ab854fa4dae56ad80bf408dbbe6310bdb" prot="public" virt="virtual"><scope>HistoryView</scope><name>userTriedToCloseWindow</name></member>
-      <member refid="classjuce_1_1ValueTree_1_1Listener_1ac26fa68e6f4625f71b52ab6fe776e0dc" prot="private" virt="virtual"><scope>HistoryView</scope><name>valueTreeChildAdded</name></member>
-      <member refid="classjuce_1_1ValueTree_1_1Listener_1a5fb2f9f798c9ebb48235ba15759fd48b" prot="private" virt="virtual"><scope>HistoryView</scope><name>valueTreeChildOrderChanged</name></member>
-      <member refid="classjuce_1_1ValueTree_1_1Listener_1a09dc85f9c71389f2801c9a7bc582ae1b" prot="private" virt="virtual"><scope>HistoryView</scope><name>valueTreeChildRemoved</name></member>
-      <member refid="classjuce_1_1ValueTree_1_1Listener_1a2e39febd013de0ff7da23a5b574055db" prot="private" virt="virtual"><scope>HistoryView</scope><name>valueTreeParentChanged</name></member>
-      <member refid="class_history_view_1acb36d6166bb616d54376179513b73d21" prot="private" virt="virtual"><scope>HistoryView</scope><name>valueTreePropertyChanged</name></member>
-      <member refid="classjuce_1_1ValueTree_1_1Listener_1aa46de90c3746a395792a632219e404f2" prot="private" virt="virtual"><scope>HistoryView</scope><name>valueTreeRedirected</name></member>
+      <member refid="class_history_view_1acb36d6166bb616d54376179513b73d21" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>valueTreePropertyChanged</name></member>
       <member refid="class_history_view_1a37d4fdbc20ee6fad3edec2fb06402438" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>viewerPane</name></member>
-      <member refid="class_history_view_1afea9b09e9619b1710f925232db195732" prot="private" virt="non-virtual"><scope>HistoryView</scope><name>viewerRow</name></member>
-      <member refid="classjuce_1_1Component_1a7affbdd36141b5e8dfbfc13fc5c4d128" prot="public" virt="virtual"><scope>HistoryView</scope><name>visibilityChanged</name></member>
-      <member refid="classjuce_1_1Component_1af05a47b1a669b0af6d0ad39f71a8de75" prot="public" virt="virtual"><scope>HistoryView</scope><name>windowControlClickedClose</name></member>
-      <member refid="classjuce_1_1Component_1ac3252468bfe619eabc2b58bce21f44c2" prot="public" virt="virtual"><scope>HistoryView</scope><name>windowControlClickedMaximise</name></member>
-      <member refid="classjuce_1_1Component_1afa8f7596bbb458085d52c24707932d14" prot="public" virt="virtual"><scope>HistoryView</scope><name>windowControlClickedMinimise</name></member>
-      <member refid="classjuce_1_1Component_1a02e7a20532c82a435105e26d9ffd8657" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>WindowControlKind</name></member>
-      <member refid="classjuce_1_1Component_1a8f874a0cbd6600cd6d2ce5584b8e95e3" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>withDefaultMetrics</name></member>
-      <member refid="classjuce_1_1Component_1ac12a29e18888b4666c8c85b14887c62e" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>~Component</name></member>
       <member refid="class_history_view_1a57c3851bb81d1636dda90b09f085dcad" prot="public" virt="non-virtual"><scope>HistoryView</scope><name>~HistoryView</name></member>
-      <member refid="classjuce_1_1ValueTree_1_1Listener_1ab78745617b47f3b12726c0de220e8d9b" prot="private" virt="virtual"><scope>HistoryView</scope><name>~Listener</name></member>
-      <member refid="classjuce_1_1MouseListener_1a49d55c29b4537826f1d2d1edb3231630" prot="public" virt="virtual"><scope>HistoryView</scope><name>~MouseListener</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

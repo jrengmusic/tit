@@ -1,0 +1,301 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_search_bar" kind="class" language="C++" prot="public">
+    <compoundname>SearchBar</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">juce::Component</basecompoundref>
+    <basecompoundref prot="public" virt="non-virtual">jam::Model::Component&lt; SearchBar &gt;</basecompoundref>
+    <basecompoundref prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
+    <basecompoundref prot="private" virt="non-virtual">juce::Value::Listener</basecompoundref>
+    <includes refid="_search_bar_8h" local="no">SearchBar.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_search_bar_1a7533b60cc91e8bcf67f50db4f6c4361c" prot="private" static="no" mutable="no">
+        <type>jam::TextEditor</type>
+        <definition>jam::TextEditor SearchBar::editor</definition>
+        <argsstring></argsstring>
+        <name>editor</name>
+        <qualifiedname>SearchBar::editor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SearchBar.h" line="58" column="21" bodyfile="Source/SearchBar.h" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_search_bar_1ad0e7800237d705326f28d95462ce6675" prot="private" static="no" mutable="no">
+        <type>juce::Value</type>
+        <definition>juce::Value SearchBar::filterValue</definition>
+        <argsstring></argsstring>
+        <name>filterValue</name>
+        <qualifiedname>SearchBar::filterValue</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SearchBar.h" line="59" column="17" bodyfile="Source/SearchBar.h" bodystart="59" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_search_bar_1a56cf88f30db41cdf22b15b948f98616d" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>SearchBar::SearchBar</definition>
+        <argsstring>(juce::ValueTree stateToUse)</argsstring>
+        <name>SearchBar</name>
+        <qualifiedname>SearchBar::SearchBar</qualifiedname>
+        <param>
+          <type>juce::ValueTree</type>
+          <declname>stateToUse</declname>
+        </param>
+        <briefdescription>
+<para>Constructs the search bar and binds its <computeroutput>jam::TextEditor</computeroutput> to <computeroutput>stateToUse</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stateToUse</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Shared application <computeroutput>ValueTree</computeroutput> owning <computeroutput>Id::filterText</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SearchBar.h" line="24" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_search_bar_1a317f4fd0b0b5639e6477bf33c3848b13" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>SearchBar::~SearchBar</definition>
+        <argsstring>() override</argsstring>
+        <name>~SearchBar</name>
+        <qualifiedname>SearchBar::~SearchBar</qualifiedname>
+        <briefdescription>
+<para>Detaches <computeroutput>ValueTree</computeroutput> and <computeroutput>juce::Value</computeroutput> listeners. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SearchBar.h" line="27" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="class_search_bar_1abd9731ed4d55d41ee5d35d92de9247b2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void SearchBar::resized</definition>
+        <argsstring>() override</argsstring>
+        <name>resized</name>
+        <qualifiedname>SearchBar::resized</qualifiedname>
+        <briefdescription>
+<para>Lays out the <computeroutput>jam::TextEditor</computeroutput> across the full component bounds. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SearchBar.h" line="30" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_search_bar_1aeea7e6253fc2f3638cc21f1968a0f90e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void SearchBar::focusGained</definition>
+        <argsstring>(FocusChangeType cause) override</argsstring>
+        <name>focusGained</name>
+        <qualifiedname>SearchBar::focusGained</qualifiedname>
+        <param>
+          <type>FocusChangeType</type>
+          <declname>cause</declname>
+        </param>
+        <briefdescription>
+<para>Forwards keyboard focus to the inner <computeroutput>jam::TextEditor</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cause</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Reason for the focus change. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SearchBar.h" line="36" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_search_bar_1a24d0945d11c3cd4c90aa8bfd7cf71e6a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void SearchBar::setDocument</definition>
+        <argsstring>(const juce::String &amp;initialText)</argsstring>
+        <name>setDocument</name>
+        <qualifiedname>SearchBar::setDocument</qualifiedname>
+        <param>
+          <type>const juce::String &amp;</type>
+          <declname>initialText</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the editor document with <computeroutput>initialText</computeroutput> in <computeroutput>map::EditorMode::prompt</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>initialText</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Initial filter text to prefill. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SearchBar.h" line="43" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_search_bar_1a9e8044767c30967c485273e181936b93" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void SearchBar::valueTreePropertyChanged</definition>
+        <argsstring>(juce::ValueTree &amp;tree, const juce::Identifier &amp;property) override</argsstring>
+        <name>valueTreePropertyChanged</name>
+        <qualifiedname>SearchBar::valueTreePropertyChanged</qualifiedname>
+        <param>
+          <type>juce::ValueTree &amp;</type>
+          <declname>tree</declname>
+        </param>
+        <param>
+          <type>const juce::Identifier &amp;</type>
+          <declname>property</declname>
+        </param>
+        <briefdescription>
+<para>Syncs <computeroutput>editor.state[Id::text]</computeroutput> changes back to <computeroutput>Id::filterText</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>tree</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Modified <computeroutput>ValueTree</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>property</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Identifier of the changed property. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SearchBar.h" line="50" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_search_bar_1a6982f1d1b5aeab14ff9c11d7a87d9566" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void SearchBar::valueChanged</definition>
+        <argsstring>(juce::Value &amp;value) override</argsstring>
+        <name>valueChanged</name>
+        <qualifiedname>SearchBar::valueChanged</qualifiedname>
+        <param>
+          <type>juce::Value &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Syncs external <computeroutput>Id::filterText</computeroutput> updates into the <computeroutput>jam::TextEditor</computeroutput> document. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Changed <computeroutput>juce::Value</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SearchBar.h" line="56" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Single-line <computeroutput>jam::TextEditor</computeroutput> in <computeroutput>map::EditorMode::prompt</computeroutput> synced to <computeroutput>Id::filterText</computeroutput>. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>SearchBar</label>
+        <link refid="class_search_bar"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="private-inheritance">
+        </childnode>
+        <childnode refid="5" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>jam::Model::Component&lt; SearchBar &gt;</label>
+      </node>
+      <node id="2">
+        <label>juce::Component</label>
+      </node>
+      <node id="5">
+        <label>juce::Value::Listener</label>
+      </node>
+      <node id="4">
+        <label>juce::ValueTree::Listener</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>SearchBar</label>
+        <link refid="class_search_bar"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="private-inheritance">
+        </childnode>
+        <childnode refid="5" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>jam::Model::Component&lt; SearchBar &gt;</label>
+      </node>
+      <node id="2">
+        <label>juce::Component</label>
+      </node>
+      <node id="5">
+        <label>juce::Value::Listener</label>
+      </node>
+      <node id="4">
+        <label>juce::ValueTree::Listener</label>
+      </node>
+    </collaborationgraph>
+    <location file="Source/SearchBar.h" line="14" column="1" bodyfile="Source/SearchBar.h" bodystart="18" bodyend="62"/>
+    <listofallmembers>
+      <member refid="class_search_bar_1a7533b60cc91e8bcf67f50db4f6c4361c" prot="private" virt="non-virtual"><scope>SearchBar</scope><name>editor</name></member>
+      <member refid="class_search_bar_1ad0e7800237d705326f28d95462ce6675" prot="private" virt="non-virtual"><scope>SearchBar</scope><name>filterValue</name></member>
+      <member refid="class_search_bar_1aeea7e6253fc2f3638cc21f1968a0f90e" prot="public" virt="non-virtual"><scope>SearchBar</scope><name>focusGained</name></member>
+      <member refid="class_search_bar_1abd9731ed4d55d41ee5d35d92de9247b2" prot="public" virt="non-virtual"><scope>SearchBar</scope><name>resized</name></member>
+      <member refid="class_search_bar_1a56cf88f30db41cdf22b15b948f98616d" prot="public" virt="non-virtual"><scope>SearchBar</scope><name>SearchBar</name></member>
+      <member refid="class_search_bar_1a24d0945d11c3cd4c90aa8bfd7cf71e6a" prot="private" virt="non-virtual"><scope>SearchBar</scope><name>setDocument</name></member>
+      <member refid="class_search_bar_1a6982f1d1b5aeab14ff9c11d7a87d9566" prot="private" virt="non-virtual"><scope>SearchBar</scope><name>valueChanged</name></member>
+      <member refid="class_search_bar_1a9e8044767c30967c485273e181936b93" prot="private" virt="non-virtual"><scope>SearchBar</scope><name>valueTreePropertyChanged</name></member>
+      <member refid="class_search_bar_1a317f4fd0b0b5639e6477bf33c3848b13" prot="public" virt="non-virtual"><scope>SearchBar</scope><name>~SearchBar</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

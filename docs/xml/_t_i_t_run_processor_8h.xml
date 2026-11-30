@@ -3,12 +3,11 @@
   <compounddef id="_t_i_t_run_processor_8h" kind="file" language="C++">
     <compoundname>TITRunProcessor.h</compoundname>
     <includes local="no">JuceHeader.h</includes>
-    <includes refid="_generated_8h" local="yes">generated/Generated.h</includes>
+    <includes local="yes">generated/Generated.h</includes>
     <includes refid="_t_i_t_model_8h" local="yes">TITModel.h</includes>
-    <includedby refid="_t_i_t_git_processor_8h" local="yes">TITGitProcessor.h</includedby>
-    <includedby refid="_t_i_t_run_processor_8cpp" local="yes">TITRunProcessor.cpp</includedby>
+    <includedby refid="_t_i_t_git_processor_8h" local="yes">Source/TITGitProcessor.h</includedby>
     <incdepgraph>
-      <node id="8">
+      <node id="4">
         <label>TITModel.h</label>
         <link refid="_t_i_t_model_8h"/>
         <childnode refid="2" relation="include">
@@ -17,124 +16,55 @@
         </childnode>
       </node>
       <node id="1">
-        <label>TITRunProcessor.h</label>
+        <label>Source/TITRunProcessor.h</label>
         <link refid="_t_i_t_run_processor_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-      </node>
-      <node id="7">
-        <label>Files.h</label>
-        <link refid="_files_8h"/>
-      </node>
-      <node id="3">
-        <label>generated/Generated.h</label>
-        <link refid="_generated_8h"/>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="5">
-        <label>Identifiers.h</label>
-        <link refid="_identifiers_8h"/>
-      </node>
-      <node id="4">
-        <label>ProjectInfo.h</label>
-        <link refid="_project_info_8h"/>
-      </node>
-      <node id="6">
-        <label>Text.h</label>
-        <link refid="_text_8h"/>
       </node>
       <node id="2">
         <label>JuceHeader.h</label>
       </node>
+      <node id="3">
+        <label>generated/Generated.h</label>
+      </node>
     </incdepgraph>
     <invincdepgraph>
-      <node id="4">
-        <label>ConflictView.cpp</label>
-        <link refid="_conflict_view_8cpp"/>
-      </node>
       <node id="3">
-        <label>ConflictView.h</label>
+        <label>Source/ConflictView.h</label>
         <link refid="_conflict_view_8h"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-      </node>
-      <node id="7">
-        <label>Main.cpp</label>
-        <link refid="_main_8cpp"/>
-      </node>
-      <node id="5">
-        <label>TITGitProcessor.cpp</label>
-        <link refid="_t_i_t_git_processor_8cpp"/>
       </node>
       <node id="2">
-        <label>TITGitProcessor.h</label>
+        <label>Source/TITGitProcessor.h</label>
         <link refid="_t_i_t_git_processor_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>Source/TITProcessor.h</label>
+        <link refid="_t_i_t_processor_8h"/>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-      </node>
-      <node id="8">
-        <label>TITProcessor.cpp</label>
-        <link refid="_t_i_t_processor_8cpp"/>
-      </node>
-      <node id="6">
-        <label>TITProcessor.h</label>
-        <link refid="_t_i_t_processor_8h"/>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
-      </node>
-      <node id="9">
-        <label>TITProcessorHistory.cpp</label>
-        <link refid="_t_i_t_processor_history_8cpp"/>
-      </node>
-      <node id="12">
-        <label>TITRunProcessor.cpp</label>
-        <link refid="_t_i_t_run_processor_8cpp"/>
       </node>
       <node id="1">
-        <label>TITRunProcessor.h</label>
+        <label>Source/TITRunProcessor.h</label>
         <link refid="_t_i_t_run_processor_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
       </node>
-      <node id="11">
-        <label>TITView.cpp</label>
-        <link refid="_t_i_t_view_8cpp"/>
-      </node>
-      <node id="10">
-        <label>TITView.h</label>
+      <node id="5">
+        <label>Source/TITView.h</label>
         <link refid="_t_i_t_view_8h"/>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
       </node>
     </invincdepgraph>
     <innerclass refid="class_t_i_t_run_processor" prot="public">TITRunProcessor</innerclass>
     <briefdescription>
-<para>Lock-free PTY execution chain streaming git command output into a <computeroutput><ref refid="classjam_1_1TerminalSwap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalSwap</ref></computeroutput>. </para>
+<para>Lock-free PTY execution chain streaming git command output into a <computeroutput>jam::TerminalSwap</computeroutput>. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
@@ -143,85 +73,103 @@
 <codeline lineno="5"><highlight class="normal"></highlight></codeline>
 <codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;JuceHeader.h&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_generated_8h" kindref="compound">generated/Generated.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;generated/Generated.h&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_t_i_t_model_8h" kindref="compound">TITModel.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="10"><highlight class="normal"></highlight></codeline>
-<codeline lineno="15" refid="class_t_i_t_run_processor" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" kindref="member">TITRunProcessor</ref><sp/>:<sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1AsyncUpdater" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::AsyncUpdater</ref>,</highlight></codeline>
-<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1AudioIODeviceCallback" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::AudioIODeviceCallback</ref></highlight></codeline>
+<codeline lineno="15" refid="class_t_i_t_run_processor" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" kindref="member">TITRunProcessor</ref><sp/>:<sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/>jam::AsyncUpdater,</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/>juce::AudioIODeviceCallback</highlight></codeline>
 <codeline lineno="17"><highlight class="normal">{</highlight></codeline>
 <codeline lineno="18"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" kindref="member">TITRunProcessor</ref><sp/>(<ref refid="class_t_i_t_model" kindref="compound">TITModel</ref>&amp;<sp/>modelToUse,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>&amp;<sp/>typeToUse);</highlight></codeline>
+<codeline lineno="24" refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" kindref="member">TITRunProcessor</ref><sp/>(<ref refid="class_t_i_t_model" kindref="compound">TITModel</ref>&amp;<sp/>modelToUse,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>juce::Identifier&amp;<sp/>typeToUse);</highlight></codeline>
 <codeline lineno="25"><highlight class="normal"></highlight></codeline>
-<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" kindref="member">~TITRunProcessor</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="27" refid="class_t_i_t_run_processor_1acf8a017eaa58f0eaf4204d15299efbf1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_run_processor_1acf8a017eaa58f0eaf4204d15299efbf1" kindref="member">~TITRunProcessor</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="28"><highlight class="normal"></highlight></codeline>
-<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" kindref="member">prepare</ref>();</highlight></codeline>
+<codeline lineno="30" refid="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" kindref="member">prepare</ref>();</highlight></codeline>
 <codeline lineno="31"><highlight class="normal"></highlight></codeline>
-<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a0c52f0ed57ee8c0c4b3be3da6d08d479" kindref="member">releaseResources</ref>();</highlight></codeline>
+<codeline lineno="33" refid="class_t_i_t_run_processor_1a0c52f0ed57ee8c0c4b3be3da6d08d479" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a0c52f0ed57ee8c0c4b3be3da6d08d479" kindref="member">releaseResources</ref>();</highlight></codeline>
 <codeline lineno="34"><highlight class="normal"></highlight></codeline>
 <codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Callback&gt;</highlight></codeline>
 <codeline lineno="41" refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" kindref="member">restart</ref><sp/>(Callback&amp;&amp;<sp/>callback)</highlight></codeline>
 <codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>isPlaying<sp/>{<sp/><ref refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" kindref="member">device</ref>.<ref refid="classjam_1_1VirtualDevice_1ac12ce26e91932aea63c31afc34d5d26b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">isPlaying</ref>()<sp/>};</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>isPlaying<sp/>{<sp/>device.isPlaying()<sp/>};</highlight></codeline>
 <codeline lineno="44"><highlight class="normal"></highlight></codeline>
-<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" kindref="member">device</ref>.<ref refid="classjam_1_1VirtualDevice_1a9329e74d03fd155ec69f417c426d57a9" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">stop</ref>();</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>device.stop();</highlight></codeline>
 <codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>callback();</highlight></codeline>
 <codeline lineno="47"><highlight class="normal"></highlight></codeline>
 <codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(isPlaying)</highlight></codeline>
-<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_run_processor_1a66a5f91565cd69fbc9a3b005d41a87f1" kindref="member">start</ref>();</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>start();</highlight></codeline>
 <codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="51"><highlight class="normal"></highlight></codeline>
-<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1aaca90d69218d6f96579f4e9fde25c72b" kindref="member">restart</ref>();</highlight></codeline>
+<codeline lineno="53" refid="class_t_i_t_run_processor_1aaca90d69218d6f96579f4e9fde25c72b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1aaca90d69218d6f96579f4e9fde25c72b" kindref="member">restart</ref>();</highlight></codeline>
 <codeline lineno="54"><highlight class="normal"></highlight></codeline>
-<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" kindref="member">clearHistory</ref>();</highlight></codeline>
+<codeline lineno="56" refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" kindref="member">clearHistory</ref>();</highlight></codeline>
 <codeline lineno="57"><highlight class="normal"></highlight></codeline>
-<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" kindref="member">run</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref>&amp;<sp/>commandLine);</highlight></codeline>
+<codeline lineno="62" refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" kindref="member">run</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>juce::String&amp;<sp/>commandLine);</highlight></codeline>
 <codeline lineno="63"><highlight class="normal"></highlight></codeline>
-<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a0aab39a9b14cf7bdd6bfa5f18e12bd5c" kindref="member">close</ref>();</highlight></codeline>
+<codeline lineno="68" refid="class_t_i_t_run_processor_1a5b00dfa5408a7c8949b525e3e22719a3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a5b00dfa5408a7c8949b525e3e22719a3" kindref="member">addOutput</ref><sp/>(std::string_view<sp/>text);</highlight></codeline>
 <codeline lineno="69"><highlight class="normal"></highlight></codeline>
-<codeline lineno="71" refid="class_t_i_t_run_processor_1aa138e9b4ce0c6e14302f5af16dcbb970" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Registry_1a1c02e5f0c94f6b52dbd4f1e1318a0eea" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Registry::Getters</ref><sp/><ref refid="class_t_i_t_run_processor_1aa138e9b4ce0c6e14302f5af16dcbb970" kindref="member">userInterfaceGetters</ref>;</highlight></codeline>
-<codeline lineno="72"><highlight class="normal"></highlight></codeline>
-<codeline lineno="74" refid="class_t_i_t_run_processor_1ac6e5d6c3091b90f26d54bcb3114ebc40" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Registry_1ac3274748c86f8fa51a4fbb76affb8246" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Registry::Events</ref><sp/><ref refid="class_t_i_t_run_processor_1ac6e5d6c3091b90f26d54bcb3114ebc40" kindref="member">chainEvents</ref>;</highlight></codeline>
-<codeline lineno="75"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" kindref="member">writePendingData</ref>();</highlight></codeline>
-<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a66a5f91565cd69fbc9a3b005d41a87f1" kindref="member">start</ref>();</highlight></codeline>
-<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" kindref="member">process</ref>()<sp/>noexcept;</highlight></codeline>
-<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a28c25e5231bc42b0b2cea2d78ba92328" kindref="member">audioDeviceIOCallbackWithContext</ref><sp/>(const<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal">*<sp/>const*,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal">*<sp/>const*,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/>const<sp/><ref refid="namespacejuce" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce</ref>::AudioIODeviceCallbackContext&amp;)<sp/>override;</highlight></codeline>
-<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a98e8097e744d3db35971aee56539d5d1" kindref="member">audioDeviceAboutToStart</ref><sp/>(<ref refid="namespacejuce" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce</ref>::AudioIODevice*)<sp/>override;</highlight></codeline>
-<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a102203bfaedecafef06ecd1d1139ef60" kindref="member">audioDeviceStopped</ref>()<sp/>override;</highlight></codeline>
-<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1aec1bc963349a1f6265e28439b09daff9" kindref="member">handleAsyncUpdate</ref>()<sp/>override;</highlight></codeline>
-<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" kindref="member">registerEvents</ref>();</highlight></codeline>
-<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" kindref="member">registerUserInterfaceGetters</ref>();</highlight></codeline>
-<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a0998de3780df55cce302e6ccb985443b" kindref="member">registerChainEvents</ref>();</highlight></codeline>
-<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a0d58eb0ca551c244264c702e3229e3f0" kindref="member">addInput</ref><sp/>(const<sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>bytes,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>size);</highlight></codeline>
-<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" kindref="member">setPendingInput</ref>();</highlight></codeline>
-<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" kindref="member">prepare</ref><sp/>(<ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::TerminalWinsize<sp/>winsize);</highlight></codeline>
-<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::TerminalWinsize<sp/><ref refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" kindref="member">getWinsize</ref>()<sp/>const;</highlight></codeline>
-<codeline lineno="90"><highlight class="normal"></highlight></codeline>
-<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/><ref refid="namespacestd" kindref="compound">std</ref>::unique_ptr&lt;<ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::TerminalTTY&gt;<sp/><ref refid="class_t_i_t_run_processor_1a6fe951fd19a40db6845b5818be7b00e6" kindref="member">createTTY</ref>();</highlight></codeline>
-<codeline lineno="92"><highlight class="normal"></highlight></codeline>
-<codeline lineno="93" refid="class_t_i_t_run_processor_1ae7ccba8bf4e53a5d647bf59ed363dd5f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>constexpr<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1ae7ccba8bf4e53a5d647bf59ed363dd5f" kindref="member">defaultHistoryCapacity</ref><sp/>{<sp/>10000<sp/>};</highlight></codeline>
+<codeline lineno="74" refid="class_t_i_t_run_processor_1a0aab39a9b14cf7bdd6bfa5f18e12bd5c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a0aab39a9b14cf7bdd6bfa5f18e12bd5c" kindref="member">close</ref>();</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77" refid="class_t_i_t_run_processor_1aa138e9b4ce0c6e14302f5af16dcbb970" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Registry::Getters<sp/><ref refid="class_t_i_t_run_processor_1aa138e9b4ce0c6e14302f5af16dcbb970" kindref="member">userInterfaceGetters</ref>;</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight></codeline>
+<codeline lineno="80" refid="class_t_i_t_run_processor_1ac6e5d6c3091b90f26d54bcb3114ebc40" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Registry::Events<sp/><ref refid="class_t_i_t_run_processor_1ac6e5d6c3091b90f26d54bcb3114ebc40" kindref="member">chainEvents</ref>;</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>writePendingData();</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>start();</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>process()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>audioDeviceIOCallbackWithContext<sp/>(const<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal">*<sp/>const*,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal">*<sp/>const*,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/>const<sp/>juce::AudioIODeviceCallbackContext&amp;)<sp/>override;</highlight></codeline>
 <codeline lineno="94"><highlight class="normal"></highlight></codeline>
-<codeline lineno="95" refid="class_t_i_t_run_processor_1a046f29152f9e116c6945439c041e22ee" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref>&amp;<sp/><ref refid="class_t_i_t_run_processor_1a046f29152f9e116c6945439c041e22ee" kindref="member">model</ref>;</highlight></codeline>
-<codeline lineno="96" refid="class_t_i_t_run_processor_1aeff7f0c6dfc65b252b492b09699c578e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref><sp/><ref refid="class_t_i_t_run_processor_1aeff7f0c6dfc65b252b492b09699c578e" kindref="member">tag</ref>;</highlight></codeline>
-<codeline lineno="97" refid="class_t_i_t_run_processor_1a9c611e1113faeace219ecc9adf28fa81" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref><sp/><ref refid="class_t_i_t_run_processor_1a9c611e1113faeace219ecc9adf28fa81" kindref="member">terminalTag</ref><sp/>{<sp/><ref refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Format::toType</ref><sp/>(<ref refid="namespaceId_1abbe9ca76d7f954cd726fef5cd485f3e7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::terminal</ref>)<sp/>};</highlight></codeline>
-<codeline lineno="98" refid="class_t_i_t_run_processor_1ac7d869cce03f8c2c3aa3c76cfc5c3841" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Model" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Model</ref><sp/><ref refid="class_t_i_t_run_processor_1ac7d869cce03f8c2c3aa3c76cfc5c3841" kindref="member">state</ref><sp/>{<sp/><ref refid="class_t_i_t_run_processor_1a9c611e1113faeace219ecc9adf28fa81" kindref="member">terminalTag</ref><sp/>};</highlight></codeline>
-<codeline lineno="99" refid="class_t_i_t_run_processor_1ae039b990a4ff20688adf27b05dca7423" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;jam::Model::ParameterAttachment&gt;<sp/><ref refid="class_t_i_t_run_processor_1ae039b990a4ff20688adf27b05dca7423" kindref="member">winsizeAttachment</ref>;</highlight></codeline>
-<codeline lineno="100" refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1TerminalProcessor_1aaf137d20fbcfee02b10b3a65757f9a5f" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalProcessor::Events</ref><sp/><ref refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" kindref="member">events</ref>;</highlight></codeline>
-<codeline lineno="101" refid="class_t_i_t_run_processor_1aace479221f71d4ecb6ba4a1a0da7f5b8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="class_t_i_t_run_processor_1aace479221f71d4ecb6ba4a1a0da7f5b8" kindref="member">pendingInput</ref>;</highlight></codeline>
-<codeline lineno="102" refid="class_t_i_t_run_processor_1afb2a1c77481e3a90322f0b9f94b2d643" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1afb2a1c77481e3a90322f0b9f94b2d643" kindref="member">pendingInputOffset</ref><sp/>{<sp/>0<sp/>};</highlight></codeline>
-<codeline lineno="103" refid="class_t_i_t_run_processor_1a041a34d44450002f5511ff3071df0925" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1ByteFIFO" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ByteFIFO</ref><sp/><ref refid="class_t_i_t_run_processor_1a041a34d44450002f5511ff3071df0925" kindref="member">input</ref>;</highlight></codeline>
-<codeline lineno="104" refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1ByteFIFO" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ByteFIFO</ref><sp/><ref refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" kindref="member">images</ref>;</highlight></codeline>
-<codeline lineno="105" refid="class_t_i_t_run_processor_1ad9e1f431864a188eb2aba97a2352c396" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjuce_1_1AbstractFifo" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::AbstractFifo</ref><sp/><ref refid="class_t_i_t_run_processor_1ad9e1f431864a188eb2aba97a2352c396" kindref="member">liveSlots</ref><sp/>{<sp/><ref refid="classjam_1_1TerminalSwap_1a98aaf0d177dc1a2e3fe3c2300b221d03" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalSwap::numLiveSlots</ref><sp/>};</highlight></codeline>
-<codeline lineno="106" refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1VirtualDevice" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::VirtualDevice</ref><sp/><ref refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" kindref="member">device</ref><sp/>{<sp/><ref refid="classjam_1_1VirtualDeviceType_1ae9378af34e8b26160f7d3be791b7db84" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::VirtualDeviceType::virtualDeviceTypeName</ref>,<sp/><ref refid="classjam_1_1VirtualDeviceType_1ae9378af34e8b26160f7d3be791b7db84" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::VirtualDeviceType::virtualDeviceTypeName</ref><sp/>};</highlight></codeline>
-<codeline lineno="107" refid="class_t_i_t_run_processor_1adebb6f4af815abdb88b3b70d351e2ef7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1AsyncUpdater_1_1Work" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::AsyncUpdater::Work</ref><sp/><ref refid="class_t_i_t_run_processor_1adebb6f4af815abdb88b3b70d351e2ef7" kindref="member">ttyResize</ref>;</highlight></codeline>
-<codeline lineno="108" refid="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;jam::TerminalTTY&gt;<sp/><ref refid="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" kindref="member">tty</ref><sp/>{<sp/><ref refid="class_t_i_t_run_processor_1a6fe951fd19a40db6845b5818be7b00e6" kindref="member">createTTY</ref>()<sp/>};</highlight></codeline>
-<codeline lineno="109" refid="class_t_i_t_run_processor_1a3a9aa1c0d1311caf243e69edc1cbab47" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1TerminalProcessor" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalProcessor</ref><sp/><ref refid="class_t_i_t_run_processor_1a3a9aa1c0d1311caf243e69edc1cbab47" kindref="member">terminalProcessor</ref>;</highlight></codeline>
-<codeline lineno="110" refid="class_t_i_t_run_processor_1a0333fdac8bf35adaf7f3dc531213a9c4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1TerminalBuffer" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalBuffer</ref><sp/><ref refid="class_t_i_t_run_processor_1a0333fdac8bf35adaf7f3dc531213a9c4" kindref="member">terminalBuffer</ref>;</highlight></codeline>
-<codeline lineno="111" refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1TerminalSwap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalSwap</ref><sp/><ref refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" kindref="member">swap</ref>;</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>audioDeviceAboutToStart<sp/>(juce::AudioIODevice*)<sp/>override;</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>audioDeviceStopped()<sp/>override;</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>handleAsyncUpdate()<sp/>override;</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>registerEvents();</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>registerUserInterfaceGetters();</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>registerChainEvents();</highlight></codeline>
 <codeline lineno="112"><highlight class="normal"></highlight></codeline>
-<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="juce__PlatformDefs_8h_1a851b02724a8158a7f746c66b5758b3dd" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR</ref><sp/>(<ref refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" kindref="member">TITRunProcessor</ref>)</highlight></codeline>
-<codeline lineno="114"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>addInput<sp/>(const<sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>bytes,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>size);</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"></highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>setPendingInput();</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" kindref="member">prepare</ref><sp/>(jam::TerminalWinsize<sp/>winsize);</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>resetBuffer<sp/>(jam::TerminalWinsize<sp/>winsize);</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"></highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::TerminalWinsize<sp/>getWinsize()<sp/>const;</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"></highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>std::unique_ptr&lt;jam::TerminalTTY&gt;<sp/>createTTY();</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"></highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>constexpr<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>defaultHistoryCapacity<sp/>{<sp/>10000<sp/>};</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref>&amp;<sp/>model;</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>juce::Identifier<sp/>tag;</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>juce::Identifier<sp/>terminalTag<sp/>{<sp/>jam::Format::toType<sp/>(Id::terminal)<sp/>};</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Model<sp/>state<sp/>{<sp/>terminalTag<sp/>};</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;jam::Model::ParameterAttachment&gt;<sp/>winsizeAttachment;</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::TerminalProcessor::Events<sp/>events;</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/>pendingInput;</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>pendingInputOffset<sp/>{<sp/>0<sp/>};</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::ByteFIFO<sp/>input;</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::ByteFIFO<sp/>images;</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/>juce::AbstractFifo<sp/>liveSlots<sp/>{<sp/>jam::TerminalSwap::numLiveSlots<sp/>};</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::VirtualDevice<sp/>device<sp/>{<sp/>jam::VirtualDeviceType::virtualDeviceTypeName,<sp/>jam::VirtualDeviceType::virtualDeviceTypeName<sp/>};</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::AsyncUpdater::Work<sp/>ttyResize;</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;jam::TerminalTTY&gt;<sp/>tty<sp/>{<sp/>createTTY()<sp/>};</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::TerminalProcessor<sp/>terminalProcessor;</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::TerminalBuffer<sp/>terminalBuffer;</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::TerminalSwap<sp/>swap;</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"></highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/>JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR<sp/>(<ref refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" kindref="member">TITRunProcessor</ref>)</highlight></codeline>
+<codeline lineno="152"><highlight class="normal">};</highlight></codeline>
     </programlisting>
-    <location file="TITRunProcessor.h"/>
+    <location file="Source/TITRunProcessor.h"/>
   </compounddef>
 </doxygen>

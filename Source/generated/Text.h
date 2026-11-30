@@ -95,8 +95,18 @@ struct Footer
     static constexpr const char* const tooSmall              { "Terminal too small. Resize to >= 70 \xc3\x97 20."                                                                                                                                              };
     static constexpr const char* const consoleRunning        { "\xe2\x86\x91\xe2\x86\x93 scroll  \xe2\x94\x82  Esc abort"                                                                                                                                      };
     static constexpr const char* const consoleComplete       { "\xe2\x86\x91\xe2\x86\x93 scroll  \xe2\x94\x82  Esc back"                                                                                                                                       };
+    static constexpr const char* const consolePromptPrefix   { "$ "                                                                                                                                                                                            };
+    static constexpr const char* const consoleSuccessPrefix  { "\xe2\x9c\x93"                                                                                                                                                                                  };
+    static constexpr const char* const consoleFailurePrefix  { "\xe2\x9c\x97"                                                                                                                                                                                  };
+    static constexpr const char* const consoleDiffHunkPrefix { "@@"                                                                                                                                                                                            };
+    static constexpr const char* const consoleDiffAddPrefix  { "+"                                                                                                                                                                                             };
+    static constexpr const char* const consoleDiffDelPrefix  { "-"                                                                                                                                                                                             };
+    static constexpr const char* const consoleDone           { "\xe2\x9c\x93 Done \xe2\x80\x94 Esc to return to main menu"                                                                                                                                     };
+    static constexpr const char* const consoleFailed         { "\xe2\x9c\x97 Failed (exit %s) \xe2\x80\x94 Esc to return to main menu"                                                                                                                         };
+    static constexpr const char* const consoleAborted        { "\xe2\x9c\x97 Aborted \xe2\x80\x94 Esc to return to main menu"                                                                                                                                  };
     static constexpr const char* const confirmation          { "\xe2\x86\x90\xe2\x86\x92 select  \xe2\x94\x82  Enter confirm  \xe2\x94\x82  Esc cancel"                                                                                                        };
     static constexpr const char* const input                 { "Enter submit  \xe2\x94\x82  Esc back"                                                                                                                                                          };
+    static constexpr const char* const invalidUrl            { "Invalid URL (https://, git@host:repo, /path)  \xe2\x94\x82  Esc back"                                                                                                                          };
     static constexpr const char* const history               { "\xe2\x86\x91\xe2\x86\x93 navigate  \xe2\x94\x82  Enter time travel  \xe2\x94\x82  y copy hash  \xe2\x94\x82  Tab details  \xe2\x94\x82  Esc back"                                              };
     static constexpr const char* const readingText           { "\xe2\x86\x91\xe2\x86\x93 scroll  \xe2\x94\x82  v visual  \xe2\x94\x82  Tab commits  \xe2\x94\x82  Esc back"                                                                                    };
     static constexpr const char* const search                { "Search history:"                                                                                                                                                                               };
@@ -236,25 +246,29 @@ struct Setup
 /** @brief Texts of init, clone, and the remote. */
 struct Repository
 {
-    static constexpr const char* const initialBranchName  { "Initial branch name:"                                                                                                                                                                       };
-    static constexpr const char* const defaultBranch      { "main"                                                                                                                                                                                       };
-    static constexpr const char* const repositoryName     { "Repository name:"                                                                                                                                                                           };
-    static constexpr const char* const directoryNameEmpty { "Directory name cannot be empty"                                                                                                                                                             };
-    static constexpr const char* const repositoryUrl      { "Repository URL:"                                                                                                                                                                            };
-    static constexpr const char* const urlEmpty           { "Repository URL cannot be empty"                                                                                                                                                             };
-    static constexpr const char* const urlInvalid         { "Invalid URL format. Try: git@github.com:user/repo.git"                                                                                                                                      };
-    static constexpr const char* const remoteUrl          { "Remote URL:"                                                                                                                                                                                };
-    static constexpr const char* const newRemoteUrl       { "New remote URL:"                                                                                                                                                                            };
-    static constexpr const char* const remoteUrlEmpty     { "Remote URL cannot be empty"                                                                                                                                                                 };
-    static constexpr const char* const remoteUrlInvalid   { "Invalid format. Expected:\n  \xe2\x80\xa2 SSH: git@github.com:user/repo.git\n  \xe2\x80\xa2 HTTPS: https://github.com/user/repo.git\n  \xe2\x80\xa2 Local: /path/to/repo or ~/path/to/repo" };
-    static constexpr const char* const sshPrefix          { "git@"                                                                                                                                                                                       };
-    static constexpr const char* const httpPrefix         { "http://"                                                                                                                                                                                    };
-    static constexpr const char* const httpsPrefix        { "https://"                                                                                                                                                                                   };
-    static constexpr const char* const pathPrefix         { "/"                                                                                                                                                                                          };
-    static constexpr const char* const homePrefix         { "~"                                                                                                                                                                                          };
-    static constexpr const char* const repositorySuffix   { ".git"                                                                                                                                                                                       };
-    static constexpr const char* const pathSeparator      { "/"                                                                                                                                                                                          };
-    static constexpr const char* const userSeparator      { "@"                                                                                                                                                                                          };
+    static constexpr const char* const initialBranchName  { "Initial branch name:"                                  };
+    static constexpr const char* const defaultBranch      { "main"                                                  };
+    static constexpr const char* const repositoryName     { "Repository name:"                                      };
+    static constexpr const char* const directoryNameEmpty { "Directory name cannot be empty"                        };
+    static constexpr const char* const repositoryUrl      { "Repository URL:"                                       };
+    static constexpr const char* const urlEmpty           { "Repository URL cannot be empty"                        };
+    static constexpr const char* const urlInvalid         { "Invalid URL format. Try: git@github.com:user/repo.git" };
+    static constexpr const char* const remoteUrl          { "Remote URL:"                                           };
+    static constexpr const char* const newRemoteUrl       { "New remote URL:"                                       };
+    static constexpr const char* const remoteUrlEmpty     { "Remote URL cannot be empty"                            };
+    static constexpr const char* const schemeSeparator    { "://"                                                   };
+    static constexpr const char* const httpPrefix         { "http://"                                               };
+    static constexpr const char* const httpsPrefix        { "https://"                                              };
+    static constexpr const char* const sshSchemePrefix    { "ssh://"                                                };
+    static constexpr const char* const gitSchemePrefix    { "git://"                                                };
+    static constexpr const char* const fileSchemePrefix   { "file://"                                               };
+    static constexpr const char* const pathPrefix         { "/"                                                     };
+    static constexpr const char* const homePathPrefix     { "~/"                                                    };
+    static constexpr const char* const relativePathPrefix { "./"                                                    };
+    static constexpr const char* const parentPathPrefix   { "../"                                                   };
+    static constexpr const char* const repositorySuffix   { ".git"                                                  };
+    static constexpr const char* const pathSeparator      { "/"                                                     };
+    static constexpr const char* const userSeparator      { "@"                                                     };
 };
 /** @brief Texts of the Preferences menu. */
 struct Preferences

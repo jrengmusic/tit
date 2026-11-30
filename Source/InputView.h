@@ -11,14 +11,20 @@
  * @class InputView
  * @brief Modal text input view for commit messages, branch names, and remote URLs.
  */
-class InputView : public juce::Component
+class InputView : public juce::Component,
+                  public jam::Model::Component<InputView>,
+                  private juce::ValueTree::Listener
 {
 public:
-    /** @brief Constructs the input view and mounts its `jam::TextEditor`. */
-    InputView();
+    /**
+     * @brief Constructs the input view and binds its `jam::TextEditor` to @p stateToUse.
+     * @param stateToUse  Shared application `ValueTree` receiving live `Id::text` updates.
+     */
+    explicit InputView (juce::ValueTree stateToUse);
 
-    /** @brief Default destructor. */
-    ~InputView() override = default;
+    /** @brief Detaches the `ValueTree` listener from the inner editor state. */
+    ~InputView() override;
+
     /**
      * @brief Paints the terminal pane background and 1-cell box outline via `jam::StyleCustom`.
      * @param g  Target graphics context.
@@ -41,10 +47,11 @@ public:
     void focusOfChildComponentChanged (FocusChangeType cause) override;
 
     /**
-     * @brief Replaces the editor document with @p initialText and enters insert mode.
+     * @brief Replaces the editor document with @p initialText and enters @p editorMode.
      * @param initialText  Optional initial text to prefill.
+     * @param editorMode   Target `map::EditorMode` (`insert` for multi-line, `prompt` for single-line).
      */
-    void setDocument (const juce::String& initialText = {});
+    void setDocument (const juce::String& initialText = {}, int editorMode = map::EditorMode::insert);
 
     /**
      * @brief Returns the trimmed contents of the input editor.
@@ -53,6 +60,13 @@ public:
     juce::String getText() const;
 
 private:
+    /**
+     * @brief Mirrors live `editor.state[Id::text]` changes onto the shared application `state`.
+     * @param tree      Modified `ValueTree`.
+     * @param property  Identifier of the changed property.
+     */
+    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+
     jam::TextEditor editor;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (InputView)

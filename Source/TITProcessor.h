@@ -194,7 +194,7 @@ private:
     TITGitProcessor git;
     jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
     jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void ()> commands;
-    jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void (const juce::String&)> inputHandlers;
+    jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void (const juce::String&)> inputCommands;
     jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void ()> confirmations;
     jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void (int)> confirmedCommands;
     //==============================================================================

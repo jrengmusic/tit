@@ -3,27 +3,24 @@
   <compounddef id="_t_i_t_processor_8h" kind="file" language="C++">
     <compoundname>TITProcessor.h</compoundname>
     <includes local="no">JuceHeader.h</includes>
-    <includes refid="_generated_8h" local="yes">generated/Generated.h</includes>
+    <includes local="yes">generated/Generated.h</includes>
     <includes refid="_t_i_t_model_8h" local="yes">TITModel.h</includes>
     <includes refid="_t_i_t_git_processor_8h" local="yes">TITGitProcessor.h</includes>
-    <includedby refid="_main_8cpp" local="yes">Main.cpp</includedby>
-    <includedby refid="_t_i_t_processor_8cpp" local="yes">TITProcessor.cpp</includedby>
-    <includedby refid="_t_i_t_processor_history_8cpp" local="yes">TITProcessorHistory.cpp</includedby>
-    <includedby refid="_t_i_t_view_8h" local="yes">TITView.h</includedby>
+    <includedby refid="_t_i_t_view_8h" local="yes">Source/TITView.h</includedby>
     <incdepgraph>
-      <node id="9">
+      <node id="5">
         <label>TITGitProcessor.h</label>
         <link refid="_t_i_t_git_processor_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="8" relation="include">
+        <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="10" relation="include">
+        <childnode refid="6" relation="include">
         </childnode>
       </node>
-      <node id="8">
+      <node id="4">
         <label>TITModel.h</label>
         <link refid="_t_i_t_model_8h"/>
         <childnode refid="2" relation="include">
@@ -32,95 +29,44 @@
         </childnode>
       </node>
       <node id="1">
-        <label>TITProcessor.h</label>
+        <label>Source/TITProcessor.h</label>
         <link refid="_t_i_t_processor_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="8" relation="include">
+        <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="9" relation="include">
+        <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="10">
+      <node id="6">
         <label>TITRunProcessor.h</label>
         <link refid="_t_i_t_run_processor_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-      </node>
-      <node id="7">
-        <label>Files.h</label>
-        <link refid="_files_8h"/>
-      </node>
-      <node id="3">
-        <label>generated/Generated.h</label>
-        <link refid="_generated_8h"/>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="5">
-        <label>Identifiers.h</label>
-        <link refid="_identifiers_8h"/>
-      </node>
-      <node id="4">
-        <label>ProjectInfo.h</label>
-        <link refid="_project_info_8h"/>
-      </node>
-      <node id="6">
-        <label>Text.h</label>
-        <link refid="_text_8h"/>
       </node>
       <node id="2">
         <label>JuceHeader.h</label>
       </node>
+      <node id="3">
+        <label>generated/Generated.h</label>
+      </node>
     </incdepgraph>
     <invincdepgraph>
-      <node id="2">
-        <label>Main.cpp</label>
-        <link refid="_main_8cpp"/>
-      </node>
-      <node id="3">
-        <label>TITProcessor.cpp</label>
-        <link refid="_t_i_t_processor_8cpp"/>
-      </node>
       <node id="1">
-        <label>TITProcessor.h</label>
+        <label>Source/TITProcessor.h</label>
         <link refid="_t_i_t_processor_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
       </node>
-      <node id="4">
-        <label>TITProcessorHistory.cpp</label>
-        <link refid="_t_i_t_processor_history_8cpp"/>
-      </node>
-      <node id="6">
-        <label>TITView.cpp</label>
-        <link refid="_t_i_t_view_8cpp"/>
-      </node>
-      <node id="5">
-        <label>TITView.h</label>
+      <node id="2">
+        <label>Source/TITView.h</label>
         <link refid="_t_i_t_view_8h"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
       </node>
     </invincdepgraph>
     <innerclass refid="class_t_i_t_processor" prot="public">TITProcessor</innerclass>
@@ -134,104 +80,109 @@
 <codeline lineno="5"><highlight class="normal"></highlight></codeline>
 <codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;JuceHeader.h&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_generated_8h" kindref="compound">generated/Generated.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;generated/Generated.h&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_t_i_t_model_8h" kindref="compound">TITModel.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_t_i_t_git_processor_8h" kindref="compound">TITGitProcessor.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="11"><highlight class="normal"></highlight></codeline>
 <codeline lineno="20" refid="class_t_i_t_processor" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_t_i_t_processor_1a6e4bcb9f258b044b392acc275bebff84" kindref="member">TITProcessor</ref></highlight></codeline>
 <codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>jam::TerminalAppProcessor</highlight></codeline>
-<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/>,<sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1ValueTree_1_1Listener" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree::Listener</ref></highlight></codeline>
-<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/>,<sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1Timer" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Timer</ref></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/>,<sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/>juce::ValueTree::Listener</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/>,<sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/>juce::Timer</highlight></codeline>
 <codeline lineno="24"><highlight class="normal">{</highlight></codeline>
 <codeline lineno="25"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_processor_1a6e4bcb9f258b044b392acc275bebff84" kindref="member">TITProcessor</ref>();</highlight></codeline>
+<codeline lineno="27" refid="class_t_i_t_processor_1a6e4bcb9f258b044b392acc275bebff84" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_processor_1a6e4bcb9f258b044b392acc275bebff84" kindref="member">TITProcessor</ref>();</highlight></codeline>
 <codeline lineno="28"><highlight class="normal"></highlight></codeline>
-<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_processor_1a6e4bcb9f258b044b392acc275bebff84" kindref="member">~TITProcessor</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="30" refid="class_t_i_t_processor_1a966f220249a43119238789ef961aa08e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_processor_1a966f220249a43119238789ef961aa08e" kindref="member">~TITProcessor</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="31"><highlight class="normal"></highlight></codeline>
-<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1afdb11f4f9e09902412baa97610116040" kindref="member">prepare</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="34" refid="class_t_i_t_processor_1afdb11f4f9e09902412baa97610116040" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1afdb11f4f9e09902412baa97610116040" kindref="member">prepare</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="35"><highlight class="normal"></highlight></codeline>
-<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1abd1cb492682b4baf2d82c1222d4e853d" kindref="member">releaseResources</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="37" refid="class_t_i_t_processor_1abd1cb492682b4baf2d82c1222d4e853d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1abd1cb492682b4baf2d82c1222d4e853d" kindref="member">releaseResources</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="38"><highlight class="normal"></highlight></codeline>
-<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Model" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Model</ref>&amp;<sp/><ref refid="class_t_i_t_processor_1a90cc5302cf2e32583885e04970639fc2" kindref="member">getModel</ref>()<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Registry_1a1c02e5f0c94f6b52dbd4f1e1318a0eea" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Registry::Getters</ref>&amp;<sp/><ref refid="class_t_i_t_processor_1a033df2d6d2b5cef910587cbb10387c78" kindref="member">getConsoleGetters</ref>()<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="43"><highlight class="normal"></highlight></codeline>
-<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Registry_1ac3274748c86f8fa51a4fbb76affb8246" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Registry::Events</ref>&amp;<sp/><ref refid="class_t_i_t_processor_1acb7fc04ed89e71dfd65b9ce8318a9168" kindref="member">getConsoleEvents</ref>()<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="46"><highlight class="normal"></highlight></codeline>
-<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Registry_1a1c02e5f0c94f6b52dbd4f1e1318a0eea" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Registry::Getters</ref>&amp;<sp/><ref refid="class_t_i_t_processor_1a82b940ac825c85f5a39c66946902e250" kindref="member">getPatchGetters</ref>()<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="49"><highlight class="normal"></highlight></codeline>
-<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Registry_1ac3274748c86f8fa51a4fbb76affb8246" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Registry::Events</ref>&amp;<sp/><ref refid="class_t_i_t_processor_1a9b4f4fbaef1ab917a0e96c012a9eaaf5" kindref="member">getPatchEvents</ref>()<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="52"><highlight class="normal"></highlight></codeline>
-<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a54b36f2d49d61cb532ef4cc8ec73eab9" kindref="member">requestFilePreview</ref>();</highlight></codeline>
-<codeline lineno="55"><highlight class="normal"></highlight></codeline>
-<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1af0fe8c9639cea1083cb961a10e02cd63" kindref="member">copyToClipboardWithToast</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref>&amp;<sp/>value);</highlight></codeline>
-<codeline lineno="58"><highlight class="normal"></highlight></codeline>
-<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1abc3f2f656ac78aee22594b53d0ae5d7e" kindref="member">registerHistoryCommands</ref>();</highlight></codeline>
-<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;juce::Component&gt;<sp/><ref refid="class_t_i_t_processor_1a573cfd4f1406ba8d340a049cf5f1c373" kindref="member">createView</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="63"><highlight class="normal"></highlight></codeline>
-<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a63a59570c1d63d2f26146587382b036f" kindref="member">isCommandActive</ref><sp/>(<ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref><sp/>commandId)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="70"><highlight class="normal"></highlight></codeline>
-<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1aa5d57ec48c46c6657790fe83c43cca90" kindref="member">perform</ref><sp/>(<ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref><sp/>commandId);</highlight></codeline>
-<codeline lineno="76"><highlight class="normal"></highlight></codeline>
-<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a227bf87a3d8b74f289adcf06a580c500" kindref="member">performInput</ref><sp/>(<ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref><sp/>commandId,<sp/>std::string_view<sp/><ref refid="namespacetext" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">text</ref>);</highlight></codeline>
-<codeline lineno="83"><highlight class="normal"></highlight></codeline>
-<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a9f98fc380cc491a59cb292abfa3bc016" kindref="member">modalStateFinished</ref><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>returnValue);</highlight></codeline>
-<codeline lineno="89"><highlight class="normal"></highlight></codeline>
-<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a2b0817b8a30c82c0ab84090af5cbe546" kindref="member">systemRequestedQuit</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="43" refid="class_t_i_t_processor_1a90cc5302cf2e32583885e04970639fc2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Model&amp;<sp/><ref refid="class_t_i_t_processor_1a90cc5302cf2e32583885e04970639fc2" kindref="member">getModel</ref>()<sp/>noexcept<sp/>override;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49" refid="class_t_i_t_processor_1a033df2d6d2b5cef910587cbb10387c78" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Registry::Getters&amp;<sp/><ref refid="class_t_i_t_processor_1a033df2d6d2b5cef910587cbb10387c78" kindref="member">getConsoleGetters</ref>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight></codeline>
+<codeline lineno="55" refid="class_t_i_t_processor_1acb7fc04ed89e71dfd65b9ce8318a9168" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Registry::Events&amp;<sp/><ref refid="class_t_i_t_processor_1acb7fc04ed89e71dfd65b9ce8318a9168" kindref="member">getConsoleEvents</ref>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="61" refid="class_t_i_t_processor_1a82b940ac825c85f5a39c66946902e250" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Registry::Getters&amp;<sp/><ref refid="class_t_i_t_processor_1a82b940ac825c85f5a39c66946902e250" kindref="member">getPatchGetters</ref>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67" refid="class_t_i_t_processor_1a9b4f4fbaef1ab917a0e96c012a9eaaf5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Registry::Events&amp;<sp/><ref refid="class_t_i_t_processor_1a9b4f4fbaef1ab917a0e96c012a9eaaf5" kindref="member">getPatchEvents</ref>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight></codeline>
+<codeline lineno="70" refid="class_t_i_t_processor_1a54b36f2d49d61cb532ef4cc8ec73eab9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a54b36f2d49d61cb532ef4cc8ec73eab9" kindref="member">requestFilePreview</ref>();</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="76" refid="class_t_i_t_processor_1af0fe8c9639cea1083cb961a10e02cd63" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1af0fe8c9639cea1083cb961a10e02cd63" kindref="member">copyToClipboardWithToast</ref><sp/>(const<sp/>juce::String&amp;<sp/>value);</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79" refid="class_t_i_t_processor_1abc3f2f656ac78aee22594b53d0ae5d7e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1abc3f2f656ac78aee22594b53d0ae5d7e" kindref="member">registerHistoryCommands</ref>();</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight></codeline>
+<codeline lineno="85" refid="class_t_i_t_processor_1a573cfd4f1406ba8d340a049cf5f1c373" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;juce::Component&gt;<sp/><ref refid="class_t_i_t_processor_1a573cfd4f1406ba8d340a049cf5f1c373" kindref="member">createView</ref>()<sp/>override;</highlight></codeline>
+<codeline lineno="91" refid="class_t_i_t_processor_1a63a59570c1d63d2f26146587382b036f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a63a59570c1d63d2f26146587382b036f" kindref="member">isCommandActive</ref><sp/>(juce::CommandID<sp/>commandId)<sp/>const;</highlight></codeline>
 <codeline lineno="92"><highlight class="normal"></highlight></codeline>
-<codeline lineno="93"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a2bad8e48770f5815d41614218e0c098e" kindref="member">runGit</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1StringArray" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::StringArray</ref>&amp;<sp/>commandLines,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1StringArray" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::StringArray</ref>&amp;<sp/>fallbackCommandLines<sp/>=<sp/>{});</highlight></codeline>
-<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref><sp/><ref refid="class_t_i_t_processor_1a2f62000e9092e4f35c9ba9f145e13544" kindref="member">getGitTree</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="97" refid="class_t_i_t_processor_1aa5d57ec48c46c6657790fe83c43cca90" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1aa5d57ec48c46c6657790fe83c43cca90" kindref="member">perform</ref><sp/>(juce::CommandID<sp/>commandId);</highlight></codeline>
 <codeline lineno="98"><highlight class="normal"></highlight></codeline>
-<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref><sp/><ref refid="class_t_i_t_processor_1a12319878e4bd52dd25ea35ca212489eb" kindref="member">getCommandId</ref><sp/>(<ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref><sp/>commandId)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="104" refid="class_t_i_t_processor_1a227bf87a3d8b74f289adcf06a580c500" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a227bf87a3d8b74f289adcf06a580c500" kindref="member">performInput</ref><sp/>(juce::CommandID<sp/>commandId,<sp/>std::string_view<sp/>text);</highlight></codeline>
 <codeline lineno="105"><highlight class="normal"></highlight></codeline>
-<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" kindref="member">registerEvents</ref>();</highlight></codeline>
-<codeline lineno="108"><highlight class="normal"></highlight></codeline>
-<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" kindref="member">registerCommands</ref>();</highlight></codeline>
+<codeline lineno="110" refid="class_t_i_t_processor_1a9f98fc380cc491a59cb292abfa3bc016" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a9f98fc380cc491a59cb292abfa3bc016" kindref="member">modalStateFinished</ref><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>returnValue);</highlight></codeline>
 <codeline lineno="111"><highlight class="normal"></highlight></codeline>
-<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1af60a328a0a9592d08074211fc1e17984" kindref="member">registerModeCommands</ref>();</highlight></codeline>
+<codeline lineno="113" refid="class_t_i_t_processor_1a2b0817b8a30c82c0ab84090af5cbe546" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a2b0817b8a30c82c0ab84090af5cbe546" kindref="member">systemRequestedQuit</ref>()<sp/>override;</highlight></codeline>
 <codeline lineno="114"><highlight class="normal"></highlight></codeline>
-<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1abc2590a60f48e99aa8f86c9c1f9d2a6d" kindref="member">registerConfirmations</ref>();</highlight></codeline>
-<codeline lineno="117"><highlight class="normal"></highlight></codeline>
-<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a6fbb91f1afc1358815eafca0842e0f32" kindref="member">registerConfirmedCommands</ref>();</highlight></codeline>
+<codeline lineno="115"><highlight class="normal">private:</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>runGit<sp/>(const<sp/>juce::StringArray&amp;<sp/>commandLines,<sp/>const<sp/>juce::StringArray&amp;<sp/>fallbackCommandLines<sp/>=<sp/>{});</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/>juce::ValueTree<sp/>getGitTree()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="120"><highlight class="normal"></highlight></codeline>
-<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a667251e971f6fad9fc2d9dedb0b45df9" kindref="member">resetConfirmations</ref>();</highlight></codeline>
-<codeline lineno="123"><highlight class="normal"></highlight></codeline>
-<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" kindref="member">setHeader</ref>();</highlight></codeline>
-<codeline lineno="126"><highlight class="normal"></highlight></codeline>
-<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" kindref="member">setFooter</ref>();</highlight></codeline>
-<codeline lineno="129"><highlight class="normal"></highlight></codeline>
-<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" kindref="member">setMenu</ref>();</highlight></codeline>
-<codeline lineno="132"><highlight class="normal"></highlight></codeline>
-<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a83c4c0aa6800e687db5d1d0e2afc4ade" kindref="member">setModeFromOperation</ref>();</highlight></codeline>
-<codeline lineno="135"><highlight class="normal"></highlight></codeline>
-<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a96923f030d709722aba7a99997188f85" kindref="member">setConfirmation</ref><sp/>(<ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref><sp/>commandId,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>dialog,</highlight></codeline>
-<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::initializer_list&lt;std::string_view&gt;<sp/>titleArgs<sp/>=<sp/>{},</highlight></codeline>
-<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::initializer_list&lt;std::string_view&gt;<sp/>explanationArgs<sp/>=<sp/>{},</highlight></codeline>
-<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>hasCancel<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/>juce::CommandID<sp/>getCommandId<sp/>(juce::CommandID<sp/>commandId)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"></highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>registerEvents();</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"></highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>registerCommands();</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"></highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>registerModeCommands();</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>registerConfirmations();</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"></highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>registerConfirmedCommands();</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>resetConfirmations();</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>setHeader();</highlight></codeline>
 <codeline lineno="148"><highlight class="normal"></highlight></codeline>
-<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1abbf7cac88e38875519b8d2fd21594d76" kindref="member">setPreferenceAutoUpdate</ref>();</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>setFooter();</highlight></codeline>
 <codeline lineno="151"><highlight class="normal"></highlight></codeline>
-<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a03fd34a70f8f65782f8710b9e7063f3d" kindref="member">cancelMode</ref>();</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>setMenu();</highlight></codeline>
 <codeline lineno="154"><highlight class="normal"></highlight></codeline>
-<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a58159dac60bfe9a9988c95eb48200328" kindref="member">timerCallback</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>setModeFromOperation();</highlight></codeline>
 <codeline lineno="157"><highlight class="normal"></highlight></codeline>
-<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1ae67655ae448ad5cb37cd023e3d4f3107" kindref="member">valueTreePropertyChanged</ref><sp/>(<ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref>&amp;<sp/>tree,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>&amp;<sp/>property)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="160"><highlight class="normal"></highlight></codeline>
-<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a1a65838dfb8e2b7c964245ac73fbde22" kindref="member">valueTreeChildAdded</ref><sp/>(<ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref>&amp;<sp/>parent,<sp/><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref>&amp;<sp/>child)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="163"><highlight class="normal"></highlight></codeline>
-<codeline lineno="164" refid="class_t_i_t_processor_1a62ebf3b8bb3c83d317502c240b3d2251" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_processor_1a62ebf3b8bb3c83d317502c240b3d2251" kindref="member">confirmTimeoutMs</ref><sp/>{<sp/>2000<sp/>};</highlight></codeline>
-<codeline lineno="165" refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1SharedInstance" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::SharedInstance&lt;TITModel&gt;</ref><sp/><ref refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" kindref="member">model</ref><sp/>{<sp/>std::in_place<sp/>};</highlight></codeline>
-<codeline lineno="166" refid="class_t_i_t_processor_1a98ca4d57edbe738040b1717a8a5c46d8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_git_processor" kindref="compound">TITGitProcessor</ref><sp/><ref refid="class_t_i_t_processor_1a98ca4d57edbe738040b1717a8a5c46d8" kindref="member">git</ref>;</highlight></codeline>
-<codeline lineno="167" refid="class_t_i_t_processor_1aa477429b377d3adfd688ee4c01f8bd95" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref><sp/><ref refid="class_t_i_t_processor_1aa477429b377d3adfd688ee4c01f8bd95" kindref="member">pendingInputCommand</ref><sp/>{<sp/>0<sp/>};</highlight></codeline>
-<codeline lineno="168" refid="class_t_i_t_processor_1a45e2702bc2b51cf40148886a9e7e6353" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt;<ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>,<sp/><ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>,<sp/>void<sp/>(<ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref>&amp;)&gt;<sp/><ref refid="class_t_i_t_processor_1a45e2702bc2b51cf40148886a9e7e6353" kindref="member">events</ref>;</highlight></codeline>
-<codeline lineno="169" refid="class_t_i_t_processor_1a9ac9e473cacf9a52a5c47c9cb554f000" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt;<ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref>,<sp/><ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>,<sp/>void<sp/>()&gt;<sp/><ref refid="class_t_i_t_processor_1a9ac9e473cacf9a52a5c47c9cb554f000" kindref="member">commands</ref>;</highlight></codeline>
-<codeline lineno="170" refid="class_t_i_t_processor_1a4492b159f8114ed3cf9cdf61e948bbcb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt;<ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref>,<sp/><ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>,<sp/>void<sp/>()&gt;<sp/><ref refid="class_t_i_t_processor_1a4492b159f8114ed3cf9cdf61e948bbcb" kindref="member">confirmations</ref>;</highlight></codeline>
-<codeline lineno="171" refid="class_t_i_t_processor_1aa767212ed1244476dfb454c34179564a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt;<ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref>,<sp/><ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>,<sp/>void<sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">)&gt;<sp/><ref refid="class_t_i_t_processor_1aa767212ed1244476dfb454c34179564a" kindref="member">confirmedCommands</ref>;</highlight></codeline>
-<codeline lineno="172"><highlight class="normal"></highlight></codeline>
-<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//==============================================================================</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="juce__PlatformDefs_8h_1a851b02724a8158a7f746c66b5758b3dd" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR</ref><sp/>(<ref refid="class_t_i_t_processor_1a6e4bcb9f258b044b392acc275bebff84" kindref="member">TITProcessor</ref>)</highlight></codeline>
-<codeline lineno="175"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>setConfirmation<sp/>(juce::CommandID<sp/>commandId,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>dialog,</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::initializer_list&lt;std::string_view&gt;<sp/>titleArgs<sp/>=<sp/>{},</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::initializer_list&lt;std::string_view&gt;<sp/>explanationArgs<sp/>=<sp/>{},</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>hasCancel<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>setPreferenceAutoUpdate();</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"></highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>cancelMode();</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"></highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>readSelectedCommitFiles();</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"></highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>timerCallback()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"></highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>valueTreePropertyChanged<sp/>(juce::ValueTree&amp;<sp/>tree,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>juce::Identifier&amp;<sp/>property)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"></highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>valueTreeChildAdded<sp/>(juce::ValueTree&amp;<sp/>parent,<sp/>juce::ValueTree&amp;<sp/>child)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"></highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>confirmTimeoutMs<sp/>{<sp/>2000<sp/>};</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>defaultDescriptionIndent<sp/>{<sp/>3<sp/>};</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>defaultMinSplitDiffWidth<sp/>{<sp/>100<sp/>};</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>toastPreviewLength<sp/>{<sp/>36<sp/>};</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::SharedInstance&lt;TITModel&gt;<sp/>model<sp/>{<sp/>std::in_place<sp/>};</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/>TITGitProcessor<sp/>git;</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Function::Map&lt;juce::Identifier,<sp/>jam::Function::pointerCapacity,<sp/>void<sp/>(juce::ValueTree&amp;)&gt;<sp/>events;</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Function::Map&lt;juce::CommandID,<sp/>jam::Function::pointerCapacity,<sp/>void<sp/>()&gt;<sp/>commands;</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Function::Map&lt;juce::CommandID,<sp/>jam::Function::pointerCapacity,<sp/>void<sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>juce::String&amp;)&gt;<sp/>inputCommands;</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Function::Map&lt;juce::CommandID,<sp/>jam::Function::pointerCapacity,<sp/>void<sp/>()&gt;<sp/>confirmations;</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Function::Map&lt;juce::CommandID,<sp/>jam::Function::pointerCapacity,<sp/>void<sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">)&gt;<sp/>confirmedCommands;</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//==============================================================================</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/>JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR<sp/>(<ref refid="class_t_i_t_processor_1a6e4bcb9f258b044b392acc275bebff84" kindref="member">TITProcessor</ref>)</highlight></codeline>
+<codeline lineno="202"><highlight class="normal">};</highlight></codeline>
     </programlisting>
-    <location file="TITProcessor.h"/>
+    <location file="Source/TITProcessor.h"/>
   </compounddef>
 </doxygen>

@@ -1,15 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
 <doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.18.0" xml:lang="en-US">
-  <compound refid="class_application" kind="class"><name>Application</name>
-    <member refid="class_application_1a0c43910d43a15130523447d304ef3c2c" kind="variable"><name>shouldOverwrite</name></member>
-    <member refid="class_application_1afa8cc05ce6b6092be5ecdfdae44e05f8" kind="function"><name>Application</name></member>
-    <member refid="class_application_1a9ca4a5b1cd128bfdc90020919624f29b" kind="function"><name>getApplicationName</name></member>
-    <member refid="class_application_1a871a460a03e9a5a70544681332c409d6" kind="function"><name>getApplicationVersion</name></member>
-    <member refid="class_application_1addd0d9c4120be16a3e44dc8c3a78135e" kind="function"><name>createProcessor</name></member>
-    <member refid="class_application_1a4be2c55efcbc186339f99c535d7d7e7c" kind="function"><name>runCommandLine</name></member>
-    <member refid="class_application_1a04c0fe4899c2a52d53e9610916e2053e" kind="function"><name>prepareEnvironment</name></member>
-    <member refid="class_application_1acd3dc7e690e2b8eac2024cf08c317d16" kind="function"><name>clearScreenOnTerminal</name></member>
-  </compound>
   <compound refid="class_banner_view" kind="class"><name>BannerView</name>
     <member refid="class_banner_view_1a8c808f45e17b059644282fa9232be826" kind="variable"><name>logo</name></member>
     <member refid="class_banner_view_1a9fd2c377786b14e75a928f852fda55ed" kind="function"><name>BannerView</name></member>
@@ -17,24 +7,6 @@
     <member refid="class_banner_view_1a5dbcb6a75fca665c51737225c33401e3" kind="function"><name>resized</name></member>
     <member refid="class_banner_view_1ae03a0d3a04d48e0983584f0838d2f7be" kind="function"><name>paint</name></member>
     <member refid="class_banner_view_1a405b0e43d0afe08e7cae4bf39555927c" kind="function"><name>getImageBounds</name></member>
-  </compound>
-  <compound refid="structtext_1_1_branch" kind="struct"><name>text::Branch</name>
-    <member refid="structtext_1_1_branch_1a67f0a77b8a5bbb9696b82363ba749d27" kind="variable"><name>currentMark</name></member>
-    <member refid="structtext_1_1_branch_1a03b84bc2af5d384523825c0bbceb9e25" kind="variable"><name>synced</name></member>
-    <member refid="structtext_1_1_branch_1a815fea0c1ab750a18bb108aff8ef6bde" kind="variable"><name>local</name></member>
-    <member refid="structtext_1_1_branch_1aebc842ece6a748baeb2f4e54d390b3a3" kind="variable"><name>heading</name></member>
-    <member refid="structtext_1_1_branch_1a9ad9b160fcc9453b6ed17e6683b8dcb5" kind="variable"><name>name</name></member>
-    <member refid="structtext_1_1_branch_1a2c863cdc0b81459d17a0d570f06cecdb" kind="variable"><name>statusCurrent</name></member>
-    <member refid="structtext_1_1_branch_1a59b4c4ee31bd85d48539668f509c782e" kind="variable"><name>statusOther</name></member>
-    <member refid="structtext_1_1_branch_1a6b86b0cc3cff753a21263d69ff257cdc" kind="variable"><name>upstream</name></member>
-    <member refid="structtext_1_1_branch_1ae79d4e4faed7cd7a819584a9b3588573" kind="variable"><name>upstreamNone</name></member>
-    <member refid="structtext_1_1_branch_1ae7fa67def30f09926551565b3dcb9e23" kind="variable"><name>tipHeading</name></member>
-    <member refid="structtext_1_1_branch_1a1b5d8fe1d3ea08f7d08e74b98d76e840" kind="variable"><name>hash</name></member>
-    <member refid="structtext_1_1_branch_1ac2594b62fadbf09eb60df52fa58cb279" kind="variable"><name>author</name></member>
-    <member refid="structtext_1_1_branch_1a2a786564aff27cfdaeeec3bb602ebe94" kind="variable"><name>date</name></member>
-    <member refid="structtext_1_1_branch_1a9a3bb635c3264a4ea609d2aeb69d50f0" kind="variable"><name>newBranchName</name></member>
-    <member refid="structtext_1_1_branch_1aee77cafb512fbc9db371d6d81d54c092" kind="variable"><name>returnToBranch</name></member>
-    <member refid="structtext_1_1_branch_1ac76386e672e69ffad15590b9aa6d7ebe" kind="variable"><name>returnToBranchFallback</name></member>
   </compound>
   <compound refid="class_branch_view" kind="class"><name>BranchView</name>
     <member refid="class_branch_view_1a9deae606e27adfc6f8c358d6cf259a3c" kind="variable"><name>numPanes</name></member>
@@ -47,176 +19,18 @@
     <member refid="class_branch_view_1a8a8bc77a53b3e5b3b47ee827eae7f245" kind="function"><name>valueTreePropertyChanged</name></member>
     <member refid="class_branch_view_1a87c885bef90bd9711c81ab00b3718f95" kind="function"><name>setFocus</name></member>
   </compound>
-  <compound refid="structmap_1_1_command_id" kind="struct"><name>map::CommandId</name>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876e" kind="enum"><name>value</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1cd396d3207d752d514f834fdbc9fd22" kind="enumvalue"><name>push</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa0944df9bfaf957bdbdd57af098c6ab9" kind="enumvalue"><name>pushAutoSync</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafcd84b57482783a39b9eacb8baa53185" kind="enumvalue"><name>finalizeMerge</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea2d81ee31c35316441dce49aa374e6272" kind="enumvalue"><name>abortMerge</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea82ddeee3d59120258f517e4c263db270" kind="enumvalue"><name>rebaseContinue</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6513168ae4dbaf0105d7aee4b855131f" kind="enumvalue"><name>rebaseAbort</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea52618c13c95d2bac289f593b58b8e1e6" kind="enumvalue"><name>commit</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea8bf30f7a9cff8a2414879dccc98cb969" kind="enumvalue"><name>commitPush</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea886252260c72594c3ef779a28be1fbda" kind="enumvalue"><name>resetDiscardChanges</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eae0bec02af82c0a3c1122ab5047aaa35c" kind="enumvalue"><name>forcePush</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea932eeff0fee527fd57283fda8162d8a4" kind="enumvalue"><name>replaceLocal</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab2e12e406bd4c53c3f0607a1a544a841" kind="enumvalue"><name>pullMerge</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9a5a47bce591f69153ab8468d91e28ee" kind="enumvalue"><name>cancel</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea586702134a2f69d4af02fdfcc5f79fea" kind="enumvalue"><name>inputSubmit</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaaf5f7c86cc70f65c76121ada4fe953e8" kind="enumvalue"><name>history</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3a301a8094abc6860d54017165261864" kind="enumvalue"><name>viewChanges</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafdc37bc870830254d4d56493084bacc1" kind="enumvalue"><name>incomingOutgoing</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7935d52186957dfb0f17ceac9bf65fbd" kind="enumvalue"><name>historyTab</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1172d7f0aef3bfd02b4a78638dd12de6" kind="enumvalue"><name>functionHistory</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea8b2d6b8bef4b8513cb36799ad63d75eb" kind="enumvalue"><name>searchHistory</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1df94c4ae03d549d62367b044801af1f" kind="enumvalue"><name>searchSubmit</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea23a6c6bc2bddcddb200f467b54d05a20" kind="enumvalue"><name>copyHash</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9d0edda106653e3d92a74d74fbf81102" kind="enumvalue"><name>copyFullHash</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf7162fed8fd08cccd634c7f8fcd665fc" kind="enumvalue"><name>rewind</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafb9733fdaffbfaddebfd58c4766ebd2e" kind="enumvalue"><name>dirtyPullMerge</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea34c5231af12904ca390a523dfb485806" kind="enumvalue"><name>dirtyContinue</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7e3587f6798bd9fb0e384e93146087bf" kind="enumvalue"><name>dirtyAbort</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea53982798f28d304cc7583cabdc8fe402" kind="enumvalue"><name>timeTravel</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead53c2d880aae2f0638f7e756dcbcb686" kind="enumvalue"><name>timeTravelReturn</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea5a5a8991af015130fff488ef2f07e931" kind="enumvalue"><name>pin</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea772eaa71947f0bff063b481173ce62bc" kind="enumvalue"><name>unpin</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea743f0f129bc10ac8ff85824837459be6" kind="enumvalue"><name>addRemote</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7d988df4c44b0fec68a9230ff9c0012d" kind="enumvalue"><name>pullRebase</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaaf3b093aca41aeb98189175d8a2e7677" kind="enumvalue"><name>conflictSpace</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea79dbba25ca3cb61679d45449584f9d7a" kind="enumvalue"><name>conflictEnter</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa68f8a8fe1763a85bd232181b9e1af8e" kind="enumvalue"><name>branchPicker</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3149746fe069a58c7f668f1251aabc58" kind="enumvalue"><name>branchPickerEnter</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea282de302b5fabbb4a55a09edf94df9b9" kind="enumvalue"><name>branchPickerAdd</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea35892cf51fbf89e8a48750e9a33dd9f6" kind="enumvalue"><name>branchPickerMerge</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa1bb1a3ebd47e40a69b3ca3fc4f06eb7" kind="enumvalue"><name>branchPickerDelete</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea932637f706ad4138819a6f6a875f0246" kind="enumvalue"><name>branchPickerRebase</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea00399c8e3fc6078e1516da4611595cc0" kind="enumvalue"><name>newBranchNameSubmit</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab7ab62a1bd78ac7c7b82c18278592e26" kind="enumvalue"><name>rebaseInteractive</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea597d2aec13cf4575d9952d39ee5b28ee" kind="enumvalue"><name>rebaseSquash</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafb8536b9af8ed8c405b0edec7c6dbec1" kind="enumvalue"><name>rebaseFixup</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea4501a796e29a93124522c5c21cc31306" kind="enumvalue"><name>rebaseReword</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaad98e49969341d42a951794eaee5d802" kind="enumvalue"><name>rebaseDrop</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea091bd88f6c80edfbacf2f796e6fb64c0" kind="enumvalue"><name>rebaseMoveDown</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab64aafff7a4351bc93c247d7b82f43b1" kind="enumvalue"><name>rebaseMoveUp</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab39e3c741ccddd210ea8856e9c65d339" kind="enumvalue"><name>rebaseApply</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eac26dfaa7de8e9fe54f063d596276f77a" kind="enumvalue"><name>rewordSubmit</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf4bcc5560eaec52bf124383487dbdeb8" kind="enumvalue"><name>config</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab83196f8677775af812d71380ecfa693" kind="enumvalue"><name>preferences</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9b54294f0a907e3c7e638707ab71ee0f" kind="enumvalue"><name>switchRemote</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3930d07dbd79ab16207af834936254eb" kind="enumvalue"><name>removeRemote</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea5e63cbefbcb14432c35cb82482eac4f7" kind="enumvalue"><name>init</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea49dadd45c42b5d70e4f5fcd8b930c108" kind="enumvalue"><name>clone</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9e8d65ca8ff8dd984108d9fb7aeeeaec" kind="enumvalue"><name>initHere</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eabffa2ed21eceece9b7651ef92f2f6b2b" kind="enumvalue"><name>initSubdir</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea316b1276959b56fd95d4951bdb76432e" kind="enumvalue"><name>cloneHere</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf1258b1f66fb732ec18b164b4f9b3bd0" kind="enumvalue"><name>cloneSubdir</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea26c38009b9b34289c73a45149475ded7" kind="enumvalue"><name>initialBranchNameSubmit</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea13b6739270c004ee7f48101c61d1e8a0" kind="enumvalue"><name>repositoryNameSubmit</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead124c055904ee8b5a13e8880dcf6c843" kind="enumvalue"><name>repositoryUrlSubmit</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea559e8e2479c8e8223e21202340d3d08b" kind="enumvalue"><name>remoteUrlSubmit</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6e3d04878ed82cbc9186e71a039d8765" kind="enumvalue"><name>emailSubmit</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7c9d42c3d68624b732d57b016941455a" kind="enumvalue"><name>setupWizardEnter</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea028afbbe7540d69b672731a3d0895d93" kind="enumvalue"><name>preferencesAutoUpdate</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea0a31e707aabcbc3e88b3947c7b90fbb7" kind="enumvalue"><name>preferencesInterval</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea4cc64460a64c41f4562287c8ceaa7d0b" kind="enumvalue"><name>preferencesIncrement</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea0461e8f12cdc48f624233cd8e85826f6" kind="enumvalue"><name>preferencesDecrement</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eabedcde61607319200bbecf8121a84aed" kind="enumvalue"><name>preferencesIncrementTen</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea995b5f7a3758ba5a29929069a6eecabe" kind="enumvalue"><name>preferencesDecrementTen</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea079056405c97248f69bd25183b3f5237" kind="enumvalue"><name>historyFocusLeft</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea038ff6c271e8426f46f8b37d4fbb51c9" kind="enumvalue"><name>historyFocusRight</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1c2faaa5213de2f61c70a0777bf82bb3" kind="enumvalue"><name>historyFocusNext</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead81ebb4857ae62c1deaf8c8ba7b3cc2b" kind="enumvalue"><name>historyShrinkLeft</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9bd5d88825daffe494a5efc21426ddbe" kind="enumvalue"><name>historyGrowLeft</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab8344cdede3ed16c1c2baf76ba608cd2" kind="enumvalue"><name>historyResetSplit</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea947797048529cec6b94556f6421e38b8" kind="enumvalue"><name>historyZoom</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea810958b5857f69cb19b0622a7907253c" kind="enumvalue"><name>historyToggleAllFiles</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea46d7715db577cd541b4422145b2b1dfb" kind="enumvalue"><name>historyToggleFullFile</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab3c833c43feb9db8c094c5e107929689" kind="enumvalue"><name>historyToggleSplitDiff</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9d8afbf055746845d22e79761c9f8d25" kind="enumvalue"><name>historyToggleWhitespace</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaabbde982c60f528150c6927c9da2c611" kind="enumvalue"><name>historyToggleCompare</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead938717598fe7d664fb3dbac5325400b" kind="enumvalue"><name>historyFileHistory</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa97fdfecbb353a58072e7e2a8fe00058" kind="enumvalue"><name>historyCommitDetails</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7da4dd403d685bcedb10aab4e9b4e6a0" kind="enumvalue"><name>historyHelp</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6c407f058658d53c2b983e99ae369c5f" kind="enumvalue"><name>historyCopyCommit</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eadf1edc6b22ef0e3375f3e975ce8437ba" kind="enumvalue"><name>historyNextHunk</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eae8622a0f44419af30d877372d646ac0f" kind="enumvalue"><name>historyPrevHunk</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab3cadc8c038a93a2911a6cf5e5e0d7d4" kind="enumvalue"><name>historyNextMatch</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea02cddd4c8ea2e7bc463be8dbfdffa035" kind="enumvalue"><name>historyPrevMatch</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eac72b94f6bc2182ee18a21fedf5b4a894" kind="enumvalue"><name>historyTop</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea57ca058cf1f90deb8873c2969b8d8d31" kind="enumvalue"><name>historyBottom</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafe56ab362cdcc31bbd8da724c116a2a3" kind="enumvalue"><name>historyHalfPageDown</name></member>
-    <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eacf4c755f9f670e22a8b3b98588c9da4c" kind="enumvalue"><name>historyHalfPageUp</name></member>
-    <member refid="structmap_1_1_command_id_1a5304f5894826d93970c073defd458f3e" kind="function"><name>CommandId</name></member>
-    <member refid="structmap_1_1_command_id_1ad7a5fcdce79507fa535135054eda81d3" kind="function"><name>getInstance</name></member>
-  </compound>
   <compound refid="class_commit_inspect_modal" kind="class"><name>CommitInspectModal</name>
-    <member refid="class_commit_inspect_modal_1a9005b94c82516e533bff84c11439ebab" kind="variable"><name>onClose</name></member>
-    <member refid="class_commit_inspect_modal_1ac75a7c0494db2c901b058fa45d92808c" kind="variable"><name>onCopyText</name></member>
-    <member refid="class_commit_inspect_modal_1a9403d2580502f895cb1a29788465c828" kind="variable"><name>maxWidth</name></member>
-    <member refid="class_commit_inspect_modal_1ad90845e2bf8062dec6a6730e1e1e5f3d" kind="variable"><name>maxHeight</name></member>
-    <member refid="class_commit_inspect_modal_1a56fc087c104180c7a9bf833af1053f8b" kind="variable"><name>marginCells</name></member>
-    <member refid="class_commit_inspect_modal_1a1ee8b2ca248ae875598cc420445abb99" kind="variable"><name>currentCommit</name></member>
+    <member refid="class_commit_inspect_modal_1acad22aa2b51b7d7b116acd4a148ae0fb" kind="variable"><name>separatorLength</name></member>
     <member refid="class_commit_inspect_modal_1ac19b6518d0f255fc500625994037ade9" kind="variable"><name>reader</name></member>
-    <member refid="class_commit_inspect_modal_1ae038315122bc90295c8db745620c2d6f" kind="function"><name>CommitInspectModal</name></member>
-    <member refid="class_commit_inspect_modal_1a2cbdd72c269fdfa6a61569e36558f102" kind="function"><name>~CommitInspectModal</name></member>
+    <member refid="class_commit_inspect_modal_1a979ecb830ca2a4feb3614fdfec934b38" kind="function"><name>CommitInspectModal</name></member>
+    <member refid="class_commit_inspect_modal_1a9dbcdb27c76227c1c78e64cba3b43aa6" kind="function"><name>~CommitInspectModal</name></member>
     <member refid="class_commit_inspect_modal_1aaf80433e1b48af453b7892051279b5ec" kind="function"><name>paint</name></member>
     <member refid="class_commit_inspect_modal_1acb9849db3e2c540d4ad247e91a36ef4a" kind="function"><name>resized</name></member>
     <member refid="class_commit_inspect_modal_1ab25b3498b0b442193edd018b0b8722de" kind="function"><name>focusGained</name></member>
     <member refid="class_commit_inspect_modal_1a44e26b6c526f615ea1e906d7fd315520" kind="function"><name>keyPressed</name></member>
-    <member refid="class_commit_inspect_modal_1a7140170be28379a0882362cffd7af890" kind="function"><name>setCommit</name></member>
-    <member refid="class_commit_inspect_modal_1a7c2c649e52b29e786dd6ea72c98843b3" kind="function"><name>getModalBounds</name></member>
-  </compound>
-  <compound refid="structmap_1_1_confirmation" kind="struct"><name>map::Confirmation</name>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797" kind="enum"><name>value</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a4ec46fadd438e0e9ab9ec2d72e9d8425" kind="enumvalue"><name>forcePush</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a56c99045a707a82666a2586538ae01d0" kind="enumvalue"><name>hardReset</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a76a9f1f984fafe4f1ac29206731a5b78" kind="enumvalue"><name>pullMerge</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a0ab0a6f4b8ef53cbb715aaec811f7a74" kind="enumvalue"><name>pullMergeDiverged</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a607d65b07e8d2e7d3c401dbe6f02b7e0" kind="enumvalue"><name>discardChangesRemoteChoice</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a4284deb09cff40ac2909c2fe2224a55b" kind="enumvalue"><name>discardChangesLocal</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a5831b8b1cf53e8ad2b0700f604ef10bc" kind="enumvalue"><name>rewind</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ac262ca26377f2d87f6feb4a8048d0ee9" kind="enumvalue"><name>dirtyPull</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a1a28b38ec5c56c06c936f331420303a0" kind="enumvalue"><name>timeTravel</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797af42df2120232ab0e3807a542091917a0" kind="enumvalue"><name>timeTravelReturn</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797aa37962834282fcf9e8dfca79c984710e" kind="enumvalue"><name>stashNotFound</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a1beb4c9a6a4d2232f7e55ea666ea58ae" kind="enumvalue"><name>timeTravelReturnDirty</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797aabcd927ccc99494d75647b714adbead8" kind="enumvalue"><name>timeTravelReturnDirtyStash</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797acf5318e5ec558e096066ef565653c5ae" kind="enumvalue"><name>branchSwitchDirty</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a7118e7f16cbd3c0682e311afb8a9e066" kind="enumvalue"><name>branchDelete</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a4226a54887946e2b974d30546ba8e7fe" kind="enumvalue"><name>mergeBranch</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ada613f8748fbb4a6010f0b08bf8d3c04" kind="enumvalue"><name>mergeBranchDirty</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ae3b261a358313113c40ae9b7a5c348f3" kind="enumvalue"><name>pin</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ac5c21130d4a15f131569d8922057ac03" kind="enumvalue"><name>pinDirty</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a7654859c05886f2997871e8c45e255c2" kind="enumvalue"><name>unpin</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a3cb25e66854ab5530ee6bc947cf6bb87" kind="enumvalue"><name>unpinDirty</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a138b41b433b56cf546405a22028b4aca" kind="enumvalue"><name>pullRebase</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a64190a72c194f62b96682ee08fd8ef5b" kind="enumvalue"><name>rebaseBranch</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a663b7de5064183214816e161f9f1a7bc" kind="enumvalue"><name>rebaseBranchDirty</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a3ccd127f2b71f3dc4754ced6e5843474" kind="enumvalue"><name>rebaseInteractive</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a53099e8a776b13f1166993c5ea23d726" kind="enumvalue"><name>removeRemote</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797aea16b5cd6f1b437347379598842cc1b3" kind="enumvalue"><name>branchMismatch</name></member>
-    <member refid="structmap_1_1_confirmation_1adbe7f63c0e6929c4ca81daa7ee37b9b1" kind="function"><name>Confirmation</name></member>
-    <member refid="structmap_1_1_confirmation_1aa7eaec9f5cd2b4bf155d17757c048e31" kind="function"><name>getInstance</name></member>
-  </compound>
-  <compound refid="structtext_1_1_conflict" kind="struct"><name>text::Conflict</name>
-    <member refid="structtext_1_1_conflict_1ae2ebdb30efe72a789703e252449b2a1d" kind="variable"><name>base</name></member>
-    <member refid="structtext_1_1_conflict_1a5f87cb457b19f4e10251db3b286ff542" kind="variable"><name>current</name></member>
-    <member refid="structtext_1_1_conflict_1a60ded8c8ae957364ed7cf64918be87c4" kind="variable"><name>incoming</name></member>
-    <member refid="structtext_1_1_conflict_1a372dcfe33bda93b3d90b227339cfd09e" kind="variable"><name>ours</name></member>
-    <member refid="structtext_1_1_conflict_1a99fd2ff5fe1ec0eebb08984a16ebda53" kind="variable"><name>theirs</name></member>
-    <member refid="structtext_1_1_conflict_1af798f243c751f844708caf4e05527eca" kind="variable"><name>merged</name></member>
-    <member refid="structtext_1_1_conflict_1ae2da07ece005e8da542e03a8a93cbc44" kind="variable"><name>stashed</name></member>
-    <member refid="structtext_1_1_conflict_1ad557e82f7239e8932f2a049526ed0cac" kind="variable"><name>unmarked</name></member>
-    <member refid="structtext_1_1_conflict_1a480b882bbd934bb4f969231296d7b730" kind="variable"><name>deleted</name></member>
-  </compound>
-  <compound refid="structmap_1_1_conflict_pane" kind="struct"><name>map::ConflictPane</name>
-    <member refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7f" kind="enum"><name>value</name></member>
-    <member refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fabe7a616dc8c6a052c8a31c7d454fcefd" kind="enumvalue"><name>files</name></member>
-    <member refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fae069d706ab704fbac2e0b5520d03807a" kind="enumvalue"><name>base</name></member>
-    <member refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fada0bea4c149746377aaedd4abbe0c587" kind="enumvalue"><name>ours</name></member>
-    <member refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fafad98a05dd16697a9f7efb0dd0feedb1" kind="enumvalue"><name>theirs</name></member>
-    <member refid="structmap_1_1_conflict_pane_1a8839fc1c9957969424e8c325c10755c7" kind="function"><name>ConflictPane</name></member>
-    <member refid="structmap_1_1_conflict_pane_1a7ddeacedf0dccf14ff7b4ad5884090e6" kind="function"><name>getInstance</name></member>
+    <member refid="class_commit_inspect_modal_1a023ebe0da8147f3de3bb6a55ab759b50" kind="function"><name>valueTreePropertyChanged</name></member>
+    <member refid="class_commit_inspect_modal_1a8a6a00f581e0f8a3047440861d3ba8d3" kind="function"><name>setContent</name></member>
+    <member refid="class_commit_inspect_modal_1a83f68c465385ab96f224fed5c7eeeef4" kind="function"><name>getModalBounds</name></member>
   </compound>
   <compound refid="class_conflict_view" kind="class"><name>ConflictView</name>
     <member refid="class_conflict_view_1a081f993a587e35a74f3c2250c9cb444b" kind="variable"><name>numPanes</name></member>
@@ -232,6 +46,22 @@
     <member refid="class_conflict_view_1a9148101c955204de16c93cdd8d51eca8" kind="function"><name>setLabels</name></member>
     <member refid="class_conflict_view_1af4a5f23dd0a1d652b382045d537583b0" kind="function"><name>setFocus</name></member>
   </compound>
+  <compound refid="struct_console_document" kind="struct"><name>ConsoleDocument</name>
+    <member refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012" kind="enum"><name>TokenType</name></member>
+    <member refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a2c08f5dfcf3443553b16677efd212ff8" kind="enumvalue"><name>command</name></member>
+    <member refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a0a3d9236f4812e9f53064d5424a7647b" kind="enumvalue"><name>finishSuccess</name></member>
+    <member refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a9e592b3f335cbc7d37318148579c4da8" kind="enumvalue"><name>finishFailure</name></member>
+    <member refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a96f8a58dbe0d680c7d6131a2fc614b55" kind="enumvalue"><name>diffAdded</name></member>
+    <member refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a972570b9fbb5490c9c7c761abd8196bd" kind="enumvalue"><name>diffRemoved</name></member>
+    <member refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a97a718f59e3a7e52cccb8f4fee3c6242" kind="enumvalue"><name>diffHunk</name></member>
+    <member refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a307f0455b9ea5494d4e82cbf300bfd92" kind="enumvalue"><name>hash</name></member>
+    <member refid="struct_console_document_1a15293cd5616c583fd558efce8719e317" kind="function"><name>parse</name></member>
+    <member refid="struct_console_document_1a66c0bfae976ae83e8d026be45abbf004" kind="function"><name>getVocabulary</name></member>
+    <member refid="struct_console_document_1a362cdf14ab756318dbfc96af6b28ea8f" kind="function"><name>getKeywords</name></member>
+    <member refid="struct_console_document_1a8de3f8f9871f75cb383da673e75393a9" kind="function"><name>getToken</name></member>
+    <member refid="struct_console_document_1abfc19fb22c6aeb01820affbfe030cbca" kind="function"><name>getLineTokenType</name></member>
+    <member refid="struct_console_document_1a7cf21cc40da764fa898b4d851a5f6c1c" kind="function"><name>getHashLength</name></member>
+  </compound>
   <compound refid="class_console_view" kind="class"><name>ConsoleView</name>
     <member refid="class_console_view_1a0662222c50a682851a12b13f92cc39e4" kind="variable"><name>editor</name></member>
     <member refid="class_console_view_1a23c5dfea7ab78686d65777be5fd6ba74" kind="function"><name>ConsoleView</name></member>
@@ -239,9 +69,6 @@
     <member refid="class_console_view_1a7db92bb66ca2ffbfe6f88389723521a8" kind="function"><name>resized</name></member>
     <member refid="class_console_view_1adc1c7b35fe48c0b7d5f919ead49ce416" kind="function"><name>focusGained</name></member>
     <member refid="class_console_view_1a668b4988136921ed37c1443bb1fac502" kind="function"><name>setMode</name></member>
-  </compound>
-  <compound refid="structtext_1_1_diagnostics" kind="struct"><name>text::Diagnostics</name>
-    <member refid="structtext_1_1_diagnostics_1a54030ad642dee1157d22d8255503812d" kind="variable"><name>failFlagUnknown</name></member>
   </compound>
   <compound refid="struct_t_i_t_git_processor_1_1_file_entry" kind="struct"><name>TITGitProcessor::FileEntry</name>
     <member refid="struct_t_i_t_git_processor_1_1_file_entry_1a0012f881537a80c7a3fa7c1333429fea" kind="variable"><name>status</name></member>
@@ -252,352 +79,80 @@
     <member refid="struct_t_i_t_git_processor_1_1_file_entry_1aa58269717502b87a351009fb3f7467ad" kind="variable"><name>isBinary</name></member>
   </compound>
   <compound refid="class_files_pane" kind="class"><name>FilesPane</name>
-    <member refid="class_files_pane_1a590349d5782b207d01fe011124fe84ff" kind="variable"><name>onFileSelected</name></member>
-    <member refid="class_files_pane_1abf03c1959689a33c672430c82808320b" kind="variable"><name>onOpenViewer</name></member>
-    <member refid="class_files_pane_1a42657e6e3c881e5c3e2ae937fe4a98a9" kind="variable"><name>onFocusTimeline</name></member>
-    <member refid="class_files_pane_1a86a71ddd0bf7da1c90466851aecee51d" kind="variable"><name>borderCells</name></member>
-    <member refid="class_files_pane_1a16e0274f0b162e29a000ead15a16cef7" kind="variable"><name>treeIndent</name></member>
     <member refid="class_files_pane_1ad82ce998c7a2ef85aa19d64d4c01a459" kind="variable"><name>rowHeight</name></member>
-    <member refid="class_files_pane_1a6d9ccf6c850e552e03818a19e80e1ccd" kind="variable"><name>rootState</name></member>
-    <member refid="class_files_pane_1a0d981c9fc7936c363f8e00dcc7283d6b" kind="variable"><name>currentCommit</name></member>
     <member refid="class_files_pane_1a8890df885b760f8cc8baa92383bb688c" kind="variable"><name>tree</name></member>
     <member refid="class_files_pane_1a8d515c476fa53b74ed8815378bb18fed" kind="variable"><name>rootItem</name></member>
-    <member refid="class_files_pane_1a9c60c8a7845f196421a2ec8fd010261f" kind="variable"><name>filterQuery</name></member>
     <member refid="class_files_pane_1a11c4fe9e25b89f1bcaa28ae1c571161b" kind="variable"><name>fuzzySlab</name></member>
-    <member refid="class_files_pane_1a62daaf267409cd9178eb14d1a302d597" kind="variable"><name>inspectMode</name></member>
-    <member refid="class_files_pane_1a5cf36a6206d7c07d58ffa986f7ae03c3" kind="function"><name>FilesPane</name></member>
+    <member refid="class_files_pane_1a7a80b1d7393ac996d60f998158fb629a" kind="variable"><name>events</name></member>
+    <member refid="class_files_pane_1aac4b8f72e9b4aaf1c29beff73fc354e1" kind="variable"><name>navigation</name></member>
+    <member refid="class_files_pane_1ad7878068d81a6cd66479720897bee26f" kind="function"><name>FilesPane</name></member>
     <member refid="class_files_pane_1a1fa34b99c2bf289746e1ae0c607b8fc1" kind="function"><name>~FilesPane</name></member>
     <member refid="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" kind="function"><name>paint</name></member>
     <member refid="class_files_pane_1aa502b15deebe09b8ce39e22af0096257" kind="function"><name>resized</name></member>
     <member refid="class_files_pane_1a2c6e1c41d99494a6190a36aeca1fb2a6" kind="function"><name>keyPressed</name></member>
-    <member refid="class_files_pane_1a1a1a4379d307855ee729194610667f46" kind="function"><name>setCommit</name></member>
-    <member refid="class_files_pane_1a9c9160b6ddedd746008d47a375ec8c2d" kind="function"><name>setInspectState</name></member>
-    <member refid="class_files_pane_1a4cf6f0fca115cd267082266c46386f37" kind="function"><name>setFilter</name></member>
-    <member refid="class_files_pane_1acf8c377cd04e8f7c660b634834a4b599" kind="function"><name>getSelectedFile</name></member>
-    <member refid="class_files_pane_1a2212952c26cb3f6d0205715b74c4dc65" kind="function"><name>selectTop</name></member>
-    <member refid="class_files_pane_1a7cfc316d30735ff5d18c34479ff6a482" kind="function"><name>selectBottom</name></member>
-    <member refid="class_files_pane_1a102bae6c5b1f0d08ef2c3d25ec7c08cb" kind="function"><name>scrollHalfPage</name></member>
-    <member refid="class_files_pane_1a727693ea682c93c1056cb3b80adae580" kind="function"><name>rebuildTree</name></member>
-    <member refid="class_files_pane_1a1eba546b5bcd5911f64a62826cde309f" kind="function"><name>populateNode</name></member>
-    <member refid="class_files_pane_1af786f1c4fe2b43fd5363dd47232205bc" kind="function"><name>compactSingleChildFolders</name></member>
-    <member refid="class_files_pane_1a1c4d057a3d6506c2040533c419a30173" kind="function"><name>updateTitle</name></member>
+    <member refid="class_files_pane_1a14fb4d302087d994cfcab58d9fab7859" kind="function"><name>valueTreePropertyChanged</name></member>
+    <member refid="class_files_pane_1a6d22055f9a6984edb2740f5c48677add" kind="function"><name>registerEvents</name></member>
+    <member refid="class_files_pane_1a4574c08307420befbdfe04c313db1ae3" kind="function"><name>setTree</name></member>
+    <member refid="class_files_pane_1acbdc15b3b8ced34567525461db709526" kind="function"><name>populateFolder</name></member>
+    <member refid="class_files_pane_1a9a77d7582c3baf145b11a05def683884" kind="function"><name>compactSingleChildFolders</name></member>
     <member refid="class_files_pane_1a7158934fecc3ebe5d29e9fcc30ce21aa" kind="function"><name>getHeaderRows</name></member>
   </compound>
-  <compound refid="class_files_pane_1_1_file_tree_item" kind="class"><name>FilesPane::FileTreeItem</name>
-    <member refid="class_files_pane_1_1_file_tree_item_1a27294540b7d23cb5cb6c8ebf79bcb7a3" kind="variable"><name>owner</name></member>
-    <member refid="class_files_pane_1_1_file_tree_item_1a18d2b68616487d74692189fc87361a7a" kind="variable"><name>label</name></member>
-    <member refid="class_files_pane_1_1_file_tree_item_1ab49380ecd025ec791aab2962b216854f" kind="variable"><name>fileTree</name></member>
-    <member refid="class_files_pane_1_1_file_tree_item_1a3121b41aebbcbb7aa69a5a7a3e28f37e" kind="variable"><name>folder</name></member>
-    <member refid="class_files_pane_1_1_file_tree_item_1aa47aa42668c574c3f9867644f6c3c1d0" kind="variable"><name>statText</name></member>
-    <member refid="class_files_pane_1_1_file_tree_item_1a22f2c33b3f6ecde10e8198dfae800d1e" kind="function"><name>FileTreeItem</name></member>
-    <member refid="class_files_pane_1_1_file_tree_item_1aad506fe653b28766abf415a2602dfe61" kind="function"><name>mightContainSubItems</name></member>
-    <member refid="class_files_pane_1_1_file_tree_item_1a05cfb11937e075dd22eb4445e7bbf072" kind="function"><name>getItemHeight</name></member>
-    <member refid="class_files_pane_1_1_file_tree_item_1a92e15a4c765974e25b46efcd475ddbee" kind="function"><name>isFolder</name></member>
-    <member refid="class_files_pane_1_1_file_tree_item_1a93f59ddfc01295cd3ff72dfa185e53a3" kind="function"><name>getFileTree</name></member>
-    <member refid="class_files_pane_1_1_file_tree_item_1a1337e6354e3943f3af78d30fa45b63f0" kind="function"><name>paintItem</name></member>
-    <member refid="class_files_pane_1_1_file_tree_item_1a0d98b63fce6b6217e833f8855a44e379" kind="function"><name>itemSelectionChanged</name></member>
-    <member refid="class_files_pane_1_1_file_tree_item_1acd906f85e51b8614ade468fb56a953d6" kind="function"><name>itemDoubleClicked</name></member>
-    <member refid="class_files_pane_1_1_file_tree_item_1a8054b6c298e0a8d9859d40ef8e52cc71" kind="function"><name>getStatusColour</name></member>
-  </compound>
-  <compound refid="struct_files_pane_1_1_folder_node" kind="struct"><name>FilesPane::FolderNode</name>
-    <member refid="struct_files_pane_1_1_folder_node_1a2c2290b0dd4c0cdba69f6048aa7aef98" kind="variable"><name>name</name></member>
-    <member refid="struct_files_pane_1_1_folder_node_1afee8f8a83c5aae875d4fb7c2d8115a52" kind="variable"><name>folders</name></member>
-    <member refid="struct_files_pane_1_1_folder_node_1a4db38709191361797ca4c46b02e98c0b" kind="variable"><name>files</name></member>
-    <member refid="struct_files_pane_1_1_folder_node_1a87482659a3139b26df72353a0b388f73" kind="variable"><name>addedCount</name></member>
-    <member refid="struct_files_pane_1_1_folder_node_1a57504b1bcc09385c38a7527e107f781f" kind="variable"><name>modifiedCount</name></member>
-    <member refid="struct_files_pane_1_1_folder_node_1ae881808a4f8f5ae3c67921cc5ceb3dfa" kind="variable"><name>deletedCount</name></member>
-  </compound>
-  <compound refid="structtext_1_1_footer" kind="struct"><name>text::Footer</name>
-    <member refid="structtext_1_1_footer_1a7dd1759c1ae3ab78e535d086956bd150" kind="variable"><name>quitConfirm</name></member>
-    <member refid="structtext_1_1_footer_1af46cbae76aa5f435a34823067e7e6852" kind="variable"><name>clearConfirm</name></member>
-    <member refid="structtext_1_1_footer_1a08db387d09b0a9113fa941fe6799db1f" kind="variable"><name>operationInProgress</name></member>
-    <member refid="structtext_1_1_footer_1ad39ace6eaea92bd67acaf2ccdd415a0b" kind="variable"><name>commitMessageEmpty</name></member>
-    <member refid="structtext_1_1_footer_1a509ecf1efe65a6652f3781e41300d208" kind="variable"><name>aborted</name></member>
-    <member refid="structtext_1_1_footer_1adaae9edab5c6990662979025c6d04245" kind="variable"><name>tooSmall</name></member>
-    <member refid="structtext_1_1_footer_1aaf87e4d0d09ee26c26f2a0cd48335624" kind="variable"><name>consoleRunning</name></member>
-    <member refid="structtext_1_1_footer_1a04f1a3da1b1a8ca829da7c105b57f166" kind="variable"><name>consoleComplete</name></member>
-    <member refid="structtext_1_1_footer_1ae4d66fe431f6e5e3669fae53d56e9bd8" kind="variable"><name>confirmation</name></member>
-    <member refid="structtext_1_1_footer_1a845fb828df4abdc960fe4c0a969d298d" kind="variable"><name>input</name></member>
-    <member refid="structtext_1_1_footer_1aa2e3c46ff641060d5c68ce7abc884ae3" kind="variable"><name>history</name></member>
-    <member refid="structtext_1_1_footer_1a388f42c32cc6210f36c8f8afeddd37ac" kind="variable"><name>readingText</name></member>
-    <member refid="structtext_1_1_footer_1a1b1d272fa55c642f2567a66f309c51a5" kind="variable"><name>search</name></member>
-    <member refid="structtext_1_1_footer_1a3a41e38c220fe75987e3c216345bd4e0" kind="variable"><name>functionHistory</name></member>
-    <member refid="structtext_1_1_footer_1a2b2b9ec33e05513463d658cff96bb867" kind="variable"><name>marked</name></member>
-    <member refid="structtext_1_1_footer_1a76a18432767a874aade98821f588b3ff" kind="variable"><name>conflictFiles</name></member>
-    <member refid="structtext_1_1_footer_1ad964ecaebb5d4cd1b8e08c20c7fc10f5" kind="variable"><name>conflictVersion</name></member>
-    <member refid="structtext_1_1_footer_1a8dd3243e52a9e20e7c74cf20493ef24f" kind="variable"><name>branchPickerCurrent</name></member>
-    <member refid="structtext_1_1_footer_1adf930d29864ab6913fa7235f0ef541cb" kind="variable"><name>branchPickerOther</name></member>
-    <member refid="structtext_1_1_footer_1ae80e3c66cb4f81447ced10262286642c" kind="variable"><name>rebaseList</name></member>
-    <member refid="structtext_1_1_footer_1ae430e2c33f482c4d227d1f96ff2c8d45" kind="variable"><name>pushedCommits</name></member>
-    <member refid="structtext_1_1_footer_1a19474c87b2bd89b4821b3dddc55c5801" kind="variable"><name>noUnpushedCommits</name></member>
-    <member refid="structtext_1_1_footer_1ac50814429d6d715718287047c9b717fb" kind="variable"><name>commitFirst</name></member>
-    <member refid="structtext_1_1_footer_1a1285ad9a27e29137dbf96d152a449201" kind="variable"><name>branchNameEmpty</name></member>
-    <member refid="structtext_1_1_footer_1ac995f061545cb7e0de1f98e1cbd978de" kind="variable"><name>remoteUnreachable</name></member>
-    <member refid="structtext_1_1_footer_1acef901fd69d7739e22a3660b3148332c" kind="variable"><name>lfsInstalled</name></member>
-    <member refid="structtext_1_1_footer_1ab8828452c857b411d0c27b5e8a485e26" kind="variable"><name>lfsMissing</name></member>
-    <member refid="structtext_1_1_footer_1a13aa7d54e31bd073b57f1a40d2320980" kind="variable"><name>preferences</name></member>
-    <member refid="structtext_1_1_footer_1a2bed35d3c5dda5999ad3b40b3f17db25" kind="variable"><name>initializingRepo</name></member>
-    <member refid="structtext_1_1_footer_1a7a0f2f9bf2db4f1fc6064d54a7e27806" kind="variable"><name>queryingDefaultBranch</name></member>
-    <member refid="structtext_1_1_footer_1aa6b11d11331d9158f0669c47f837bad5" kind="variable"><name>fetchingRemote</name></member>
-    <member refid="structtext_1_1_footer_1a909248d5bbbae988960828268b39414f" kind="variable"><name>settingUpstream</name></member>
-    <member refid="structtext_1_1_footer_1ab4b35c757f2bc5c7cb96c6f46688ca7d" kind="variable"><name>remoteAdded</name></member>
-    <member refid="structtext_1_1_footer_1adfdb8768e0246223f1be39d77afab0c2" kind="variable"><name>remoteUrlUpdated</name></member>
-    <member refid="structtext_1_1_footer_1a6f3cc5e1e43d7fb9233fb1a59297aee0" kind="variable"><name>remoteRemoved</name></member>
-    <member refid="structtext_1_1_footer_1a00842e5a3b713841c40a0d14b4ea6d7a" kind="variable"><name>repositoryInitialized</name></member>
-    <member refid="structtext_1_1_footer_1ad5cd46261e89d94d0bb625edd6fb7a5d" kind="variable"><name>cancel</name></member>
-  </compound>
-  <compound refid="structtext_1_1_git" kind="struct"><name>text::Git</name>
-    <member refid="structtext_1_1_git_1a937a32c6049e2d340877febac0462af7" kind="variable"><name>gitVersion</name></member>
-    <member refid="structtext_1_1_git_1a6e28738ebcb3f473ce2b2cd39cdc1d2a" kind="variable"><name>sshVersion</name></member>
-    <member refid="structtext_1_1_git_1ad6343238e579a0c4d3048bd42de725dc" kind="variable"><name>lfsVersion</name></member>
-    <member refid="structtext_1_1_git_1a23b87f884bc90e050ee6afd657578e7a" kind="variable"><name>lfsFilterProcess</name></member>
-    <member refid="structtext_1_1_git_1aa37bfe022e1b47cdaaab5e78def21607" kind="variable"><name>head</name></member>
-    <member refid="structtext_1_1_git_1ae25b4c489a4322b36aa62903917e0ded" kind="variable"><name>headShort</name></member>
-    <member refid="structtext_1_1_git_1a94a402a0459e9e407fcf8c67c6d79f18" kind="variable"><name>status</name></member>
-    <member refid="structtext_1_1_git_1aa5b0b992306cbc712ecb6a3f9d077d8a" kind="variable"><name>branch</name></member>
-    <member refid="structtext_1_1_git_1a2378ab6e4bed05fb6de89e6ddbdda6e4" kind="variable"><name>remote</name></member>
-    <member refid="structtext_1_1_git_1a43cf4b2ee64bd778e2d7fb08c20de034" kind="variable"><name>upstream</name></member>
-    <member refid="structtext_1_1_git_1ad154c37c99c137544c596381bcd37774" kind="variable"><name>revParse</name></member>
-    <member refid="structtext_1_1_git_1ad1454b49c90433dca33ea4b5cd07cd20" kind="variable"><name>countLeftRight</name></member>
-    <member refid="structtext_1_1_git_1a1b38481da205ebc6f5de9c89c46ab1d5" kind="variable"><name>countHead</name></member>
-    <member refid="structtext_1_1_git_1af5e50436713fa74c4e0f1b2846b5ceaa" kind="variable"><name>configGet</name></member>
-    <member refid="structtext_1_1_git_1aeeb2a9d8f11b6c27244065a1b83794a6" kind="variable"><name>upstreamRange</name></member>
-    <member refid="structtext_1_1_git_1a595d5d27f23a6fb1351f2319c02916c7" kind="variable"><name>headRange</name></member>
-    <member refid="structtext_1_1_git_1ac912a7819da6c4e8b29bc3a4628b3723" kind="variable"><name>remoteBranchPrefix</name></member>
-    <member refid="structtext_1_1_git_1aba380cdd2781dcd58a974c9656f9521b" kind="variable"><name>branchConfigPrefix</name></member>
-    <member refid="structtext_1_1_git_1a1b26eb720ea4f9673e8d959ce174ab27" kind="variable"><name>remoteConfigSuffix</name></member>
-    <member refid="structtext_1_1_git_1ae657f1b5cf8d8602e1a1fb60947cc8a5" kind="variable"><name>changedRecordTypes</name></member>
-    <member refid="structtext_1_1_git_1a97b7db4fab2aff6b0bc336663ffa55de" kind="variable"><name>unmergedRecordTypes</name></member>
-    <member refid="structtext_1_1_git_1a2a6fe7f7f7f2fdb87e9d3ba3f29236de" kind="variable"><name>lfsFilter</name></member>
-    <member refid="structtext_1_1_git_1ad6c2d96863fd446a0f6449c820207366" kind="variable"><name>detachedBranch</name></member>
-    <member refid="structtext_1_1_git_1ad4c247f693e1d95909afbdbc1c7be8e6" kind="variable"><name>sshKeyTypes</name></member>
-    <member refid="structtext_1_1_git_1a34c6822bd52387ace142fa775e29a22b" kind="variable"><name>publicKeyExtension</name></member>
-    <member refid="structtext_1_1_git_1abbb17b6ff90376a5f010b9d421168a22" kind="variable"><name>testSetupVariable</name></member>
-    <member refid="structtext_1_1_git_1a303614fecc9bd16b5de1a3ce61007b08" kind="variable"><name>testSetupValue</name></member>
-    <member refid="structtext_1_1_git_1af4849806772ce49c951b6933545706bb" kind="variable"><name>push</name></member>
-    <member refid="structtext_1_1_git_1abf52755a0a3b3c19d0ba76ac9bfab433" kind="variable"><name>pushUpstream</name></member>
-    <member refid="structtext_1_1_git_1acb3f34fd6d044197cf9869167f28762e" kind="variable"><name>pullMerge</name></member>
-    <member refid="structtext_1_1_git_1ac86ea3f1910b526bed690d999e8d61fa" kind="variable"><name>commitNoEdit</name></member>
-    <member refid="structtext_1_1_git_1a2a4671349e745c98dc84b9dc2d68e636" kind="variable"><name>mergeAbort</name></member>
-    <member refid="structtext_1_1_git_1aa43e8e80996a58e18e9122abdf25cdc5" kind="variable"><name>resetHard</name></member>
-    <member refid="structtext_1_1_git_1a04c5b5fdc97a61c5c884341ec68e3762" kind="variable"><name>rebaseContinue</name></member>
-    <member refid="structtext_1_1_git_1a9c4538fa42437ef4802a6047f13153e0" kind="variable"><name>rebaseAbort</name></member>
-    <member refid="structtext_1_1_git_1a1a8f85930259a72cdb5c14a0a0599e7a" kind="variable"><name>terminalPromptVariable</name></member>
-    <member refid="structtext_1_1_git_1a72fa872022ba67748e6b769b3d350293" kind="variable"><name>terminalPromptValue</name></member>
-    <member refid="structtext_1_1_git_1a4f5ca624ce94d35b697a4a4f01e536d9" kind="variable"><name>addAll</name></member>
-    <member refid="structtext_1_1_git_1a377f58d33da7ee30c7367012d7129954" kind="variable"><name>commitFile</name></member>
-    <member refid="structtext_1_1_git_1a2d38fa2327bcb87f6e813fbaf69b13c8" kind="variable"><name>force</name></member>
-    <member refid="structtext_1_1_git_1a167dc5d40600d8173acdb58b9c616e19" kind="variable"><name>fetchOrigin</name></member>
-    <member refid="structtext_1_1_git_1ac8e58c8d769880bdf120390ced54561e" kind="variable"><name>resetHardHead</name></member>
-    <member refid="structtext_1_1_git_1aadba2248ce7bf3bc92317c97485bf83f" kind="variable"><name>resetHardOrigin</name></member>
-    <member refid="structtext_1_1_git_1a5aa2f4b63c98f2833f4e8ce4ddb99bdb" kind="variable"><name>clean</name></member>
-    <member refid="structtext_1_1_git_1aaed178af059ec91b6737c3be8e11a734" kind="variable"><name>remoteUrl</name></member>
-    <member refid="structtext_1_1_git_1acdc0f06930fcdfd608cd6a7031e10f99" kind="variable"><name>historyLog</name></member>
-    <member refid="structtext_1_1_git_1a251c514856e8f43e6af283d8246cc95c" kind="variable"><name>rangeLog</name></member>
-    <member refid="structtext_1_1_git_1a8c0b7b101017b76f536327efe1e6773a" kind="variable"><name>functionLog</name></member>
-    <member refid="structtext_1_1_git_1a3de64ce373cd7cbe72034779df78032b" kind="variable"><name>showPatch</name></member>
-    <member refid="structtext_1_1_git_1ac703eac9aaacaa544d32996aeaf18764" kind="variable"><name>functionPatch</name></member>
-    <member refid="structtext_1_1_git_1a26155ce9d06ec19c2a6097927bde69ee" kind="variable"><name>changes</name></member>
-    <member refid="structtext_1_1_git_1affc430d3736fc43d71669c923d070afe" kind="variable"><name>changesCounts</name></member>
-    <member refid="structtext_1_1_git_1a1c37585f6898b041ae4f38ea5abd32a8" kind="variable"><name>untrackedPatch</name></member>
-    <member refid="structtext_1_1_git_1afe4f97712ee58ab75ed78c63facb6030" kind="variable"><name>pathOption</name></member>
-    <member refid="structtext_1_1_git_1a5cc33bfe5547ee35a174f47acdbefe3b" kind="variable"><name>untrackedFiles</name></member>
-    <member refid="structtext_1_1_git_1a06115164a0a325e230dbfd7642b66748" kind="variable"><name>searchOption</name></member>
-    <member refid="structtext_1_1_git_1adf7ab0210f814fd762f9d9814a067b4b" kind="variable"><name>incomingPrefix</name></member>
-    <member refid="structtext_1_1_git_1af6238d36025dfaff1f87f8ec49067aac" kind="variable"><name>outgoingSuffix</name></member>
-    <member refid="structtext_1_1_git_1a8411633d5adba57445953bf80654dada" kind="variable"><name>upstreamName</name></member>
-    <member refid="structtext_1_1_git_1ae35932ef7c81023e1d64e2679694bad3" kind="variable"><name>recordSeparator</name></member>
-    <member refid="structtext_1_1_git_1ae4324a1a69d587a706969c0c7bfbfee5" kind="variable"><name>fieldSeparator</name></member>
-    <member refid="structtext_1_1_git_1a806f41e666f29b48a2f6523fda595e6e" kind="variable"><name>headSeparator</name></member>
-    <member refid="structtext_1_1_git_1aa71fbad9c0a2d70280c3cc11c3eacfa5" kind="variable"><name>stashLabel</name></member>
-    <member refid="structtext_1_1_git_1a922832225382431a6134e5d3b1789c70" kind="variable"><name>stashPush</name></member>
-    <member refid="structtext_1_1_git_1ad805a0717ad52545be14fef71f071643" kind="variable"><name>stashApply</name></member>
-    <member refid="structtext_1_1_git_1a6685200f4908755ec7598af615cbfccc" kind="variable"><name>stashDrop</name></member>
-    <member refid="structtext_1_1_git_1ad85b4e3410c8a8a65efd76b61cc1f2da" kind="variable"><name>stashLog</name></member>
-    <member refid="structtext_1_1_git_1a1403dee6798c0833dd40be912672ba5d" kind="variable"><name>grepOption</name></member>
-    <member refid="structtext_1_1_git_1a9646ce294224bfc40bdb73aedebcae53" kind="variable"><name>checkout</name></member>
-    <member refid="structtext_1_1_git_1a44e665117ef72e75747edab6a66cd838" kind="variable"><name>switchBranch</name></member>
-    <member refid="structtext_1_1_git_1afb65e9498ec54e1dca46a3f8de6fd34f" kind="variable"><name>merge</name></member>
-    <member refid="structtext_1_1_git_1a1e3f74a4311b4cbf31fa763535dc4683" kind="variable"><name>mergeName</name></member>
-    <member refid="structtext_1_1_git_1a0d22737fb726cea11e1f119340e85c60" kind="variable"><name>commitDate</name></member>
-    <member refid="structtext_1_1_git_1a6cd819ea75a4b0dca0d154c5f600e373" kind="variable"><name>showStage</name></member>
-    <member refid="structtext_1_1_git_1acdf2ccb169dfcd60e3cbee46122f02c9" kind="variable"><name>checkoutStage</name></member>
-    <member refid="structtext_1_1_git_1a30cb87455e687b7da9255856d51be3d4" kind="variable"><name>add</name></member>
-    <member refid="structtext_1_1_git_1a8f1a35a613312c58c8b9dc699a184540" kind="variable"><name>remove</name></member>
-    <member refid="structtext_1_1_git_1af9d8c57a8ed9c2736d441a028e1d474c" kind="variable"><name>zeroHash</name></member>
-    <member refid="structtext_1_1_git_1ab0f17af06a7e3402d42978189701e53e" kind="variable"><name>branches</name></member>
-    <member refid="structtext_1_1_git_1af07d457e108ff9f730554f32bc2ee889" kind="variable"><name>mergeBase</name></member>
-    <member refid="structtext_1_1_git_1aadbfe57c67490f33ea0a4d38a011bed0" kind="variable"><name>countCommits</name></member>
-    <member refid="structtext_1_1_git_1ab6e3c881c0efdfe2c4ca989e0fc6a19d" kind="variable"><name>rangeSeparator</name></member>
-    <member refid="structtext_1_1_git_1a8f6cef7df24122b3d2ff46832f9d319a" kind="variable"><name>checkBranchName</name></member>
-    <member refid="structtext_1_1_git_1a1c731782408037ad3d928369ba52135e" kind="variable"><name>createBranch</name></member>
-    <member refid="structtext_1_1_git_1ab7f8e804a7c5a7b4f45c81a1129c5c7c" kind="variable"><name>deleteBranch</name></member>
-    <member refid="structtext_1_1_git_1a95ff69257a4d91127c45f73d934cbb15" kind="variable"><name>rebase</name></member>
-    <member refid="structtext_1_1_git_1a306307e62200c044d019dfc04fee521e" kind="variable"><name>pullRebase</name></member>
-    <member refid="structtext_1_1_git_1a9eae5f76ecc81df285f65f3424322340" kind="variable"><name>rebaseLog</name></member>
-    <member refid="structtext_1_1_git_1a2fa848948f968bad1bca6f3d3c4f33a0" kind="variable"><name>rebaseInteractive</name></member>
-    <member refid="structtext_1_1_git_1a53822b3b98ad0f1fbcdc39c973a86c4f" kind="variable"><name>rootOption</name></member>
-    <member refid="structtext_1_1_git_1a5baeeab9eee25cccf22f265d0a9cb020" kind="variable"><name>keepBaseUpstream</name></member>
-    <member refid="structtext_1_1_git_1ae3e84a3397943a077124a6d52ddacd4c" kind="variable"><name>headName</name></member>
-    <member refid="structtext_1_1_git_1a06ff59a82f2fe6c276db8b735890b985" kind="variable"><name>amendFile</name></member>
-    <member refid="structtext_1_1_git_1ac123f086a83afae97c4f5dbe69179dfb" kind="variable"><name>editorVariable</name></member>
-    <member refid="structtext_1_1_git_1a93c6349b7ceded5b977475d687e5c802" kind="variable"><name>editorValue</name></member>
-    <member refid="structtext_1_1_git_1a3d339cf770ec45757901ab5a80517d75" kind="variable"><name>fetchQuiet</name></member>
-    <member refid="structtext_1_1_git_1a251c84d977bc27a527eba4ef508dd614" kind="variable"><name>fetchAll</name></member>
-    <member refid="structtext_1_1_git_1a0900d3c7eccec926df750f16af5c7391" kind="variable"><name>remoteHead</name></member>
-    <member refid="structtext_1_1_git_1a5bcf513e3608235e592df7377d366d5a" kind="variable"><name>setHeadAuto</name></member>
-    <member refid="structtext_1_1_git_1a43d061ba9c88bae18134df2c253919a0" kind="variable"><name>remoteAdd</name></member>
-    <member refid="structtext_1_1_git_1a7d23022b08fa44099d48b64bf2876bf0" kind="variable"><name>remoteSetUrl</name></member>
-    <member refid="structtext_1_1_git_1ae409eb4450bb3ce9040ea7a0afb1dc8b" kind="variable"><name>removeOrigin</name></member>
-    <member refid="structtext_1_1_git_1adb60503427c11f1f9918521cb7006cde" kind="variable"><name>setUpstreamOrigin</name></member>
-    <member refid="structtext_1_1_git_1aad45336a478dfff797c35653d693e6c4" kind="variable"><name>lfsFetch</name></member>
-    <member refid="structtext_1_1_git_1acf2c86f046821f39218dcd85b406e139" kind="variable"><name>lfsCheckout</name></member>
-    <member refid="structtext_1_1_git_1a3572ffd4a0cad9137ebf8d0be4e8487a" kind="variable"><name>lfsInstall</name></member>
-    <member refid="structtext_1_1_git_1af756206ad125455b9c247a6e71badb95" kind="variable"><name>init</name></member>
-    <member refid="structtext_1_1_git_1ae231f065bcd7cf563e469f098156b3a3" kind="variable"><name>commitInitial</name></member>
-    <member refid="structtext_1_1_git_1a105690e0e8e7e7aad00b1c530eb34dd6" kind="variable"><name>clone</name></member>
-    <member refid="structtext_1_1_git_1a5d74a328f8874cb5da825fd4a0f5c6f2" kind="variable"><name>currentFolder</name></member>
-    <member refid="structtext_1_1_git_1a94c22c2d5cafaaa10c4aba945ea8c352" kind="variable"><name>sshKeygen</name></member>
-    <member refid="structtext_1_1_git_1a5a5be893b2fdf76df1c1c49cc3fe8663" kind="variable"><name>keyFileOption</name></member>
-    <member refid="structtext_1_1_git_1af866a98e3bb9b0333cf153037bbad437" kind="variable"><name>emptyPassphrase</name></member>
-    <member refid="structtext_1_1_git_1a68db2b84a47940540105bedae1700d75" kind="variable"><name>sshAdd</name></member>
-    <member refid="structtext_1_1_git_1a185630f2e9fec9993095d7e2d478c566" kind="variable"><name>originPrefix</name></member>
-    <member refid="structtext_1_1_git_1a6dceed36591826da381125b5fafec98d" kind="variable"><name>lsTree</name></member>
-    <member refid="structtext_1_1_git_1ad405f76f5699c77e89b8c3233c935e0d" kind="variable"><name>fileHistoryLog</name></member>
-    <member refid="structtext_1_1_git_1adba4d0338b57752497b00c6ba4bd520f" kind="variable"><name>compareDiff</name></member>
-    <member refid="structtext_1_1_git_1ad5c29af085715668d6bb50e53021be95" kind="variable"><name>compareCounts</name></member>
-    <member refid="structtext_1_1_git_1a18b71a40835d73bd7e27c0a1c65ef3f1" kind="variable"><name>catFileSize</name></member>
-    <member refid="structtext_1_1_git_1a6396a81461daac3e024de6b3fd389802" kind="variable"><name>ignoreWhitespaceOption</name></member>
-    <member refid="structtext_1_1_git_1a5f463c993fe2491f2c2b2c79964ad243" kind="variable"><name>statusAdded</name></member>
-    <member refid="structtext_1_1_git_1ab4bee28302ca9d560639e846dc4d1930" kind="variable"><name>statusModified</name></member>
-    <member refid="structtext_1_1_git_1a8d6d79b25622ab9e963e9df67e9fb2fa" kind="variable"><name>statusDeleted</name></member>
-    <member refid="structtext_1_1_git_1ade4e4d303eaa2658fe5f9803adcf164a" kind="variable"><name>statusRenamed</name></member>
-  </compound>
-  <compound refid="structmap_1_1_git_environment" kind="struct"><name>map::GitEnvironment</name>
-    <member refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2" kind="enum"><name>value</name></member>
-    <member refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a0d1f3d4895fc9ede0cc690c1777b3571" kind="enumvalue"><name>ready</name></member>
-    <member refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a37a9fc7871b320c4a17b722beb8c61fe" kind="enumvalue"><name>needsSetup</name></member>
-    <member refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a980f54d4d328016293062c2e510c97d8" kind="enumvalue"><name>missingGit</name></member>
-    <member refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a257f9e9f997c1f7d492fb5f47f5efcc1" kind="enumvalue"><name>missingSsh</name></member>
-    <member refid="structmap_1_1_git_environment_1a46de84449205a9379a8c28cb0909ea47" kind="function"><name>GitEnvironment</name></member>
-    <member refid="structmap_1_1_git_environment_1a2571e6cf79c3217e3238d2a8fe0374fa" kind="function"><name>getInstance</name></member>
-  </compound>
-  <compound refid="structtext_1_1_header" kind="struct"><name>text::Header</name>
-    <member refid="structtext_1_1_header_1a69db27fb662b134794e5a833334f887f" kind="variable"><name>directoryMark</name></member>
-    <member refid="structtext_1_1_header_1aa5c11c54ce87ff1c358b020cc9e80305" kind="variable"><name>noRemote</name></member>
-    <member refid="structtext_1_1_header_1a7e3a61e33e2fac5f2ac3127dba51859a" kind="variable"><name>remoteMark</name></member>
-    <member refid="structtext_1_1_header_1a948a60541726b774cf406942b1a6e6a7" kind="variable"><name>branchMark</name></member>
-    <member refid="structtext_1_1_header_1a4cb98b17b11e5c9877cdfad00a85ff19" kind="variable"><name>notAvailable</name></member>
-    <member refid="structtext_1_1_header_1a4d8b8dbdd7f73d3a1dfc7ac3ae58be47" kind="variable"><name>separator</name></member>
-    <member refid="structtext_1_1_header_1aaf211138ffbefc4ea8f41d0f63b9e746" kind="variable"><name>lfs</name></member>
-    <member refid="structtext_1_1_header_1aba0d6c004c145dbc5bbaf8df56361a70" kind="variable"><name>lfsNotReady</name></member>
-    <member refid="structtext_1_1_header_1a9380c57dc82bf50f6fdf800a84275a1c" kind="variable"><name>clean</name></member>
-    <member refid="structtext_1_1_header_1ada552b11e4b3d283d3757b719696b746" kind="variable"><name>cleanDescription</name></member>
-    <member refid="structtext_1_1_header_1a4324e77ea66e8f3610f7d7f3d6d52725" kind="variable"><name>dirty</name></member>
-    <member refid="structtext_1_1_header_1afe29a9a4d70bd98cd44b309bf0b6ef9e" kind="variable"><name>dirtyDescription</name></member>
-    <member refid="structtext_1_1_header_1a252859c6a33834cf04e3d503c55994a4" kind="variable"><name>modifiedMark</name></member>
-    <member refid="structtext_1_1_header_1adba21dc16a8b2990dad27b149f0d41c0" kind="variable"><name>timelineNone</name></member>
-    <member refid="structtext_1_1_header_1ac66dc6dfcbc20fd80394efb7e2125cc4" kind="variable"><name>inSync</name></member>
-    <member refid="structtext_1_1_header_1ac697c583349fd8faa42b36c5b3a880d8" kind="variable"><name>inSyncDescription</name></member>
-    <member refid="structtext_1_1_header_1ace68cd58c836a27cd4c933fa5f57df0a" kind="variable"><name>ahead</name></member>
-    <member refid="structtext_1_1_header_1a6076fa42b6cdad2e4907d1b6db5952e7" kind="variable"><name>aheadDescription</name></member>
-    <member refid="structtext_1_1_header_1a0dd434dbce90b6d89ff2471b37d93c56" kind="variable"><name>behind</name></member>
-    <member refid="structtext_1_1_header_1a05a0025ea1e780f5b392c497beb9a439" kind="variable"><name>behindDescription</name></member>
-    <member refid="structtext_1_1_header_1a0ee5157ce7e6701865641274dbe4c495" kind="variable"><name>diverged</name></member>
-    <member refid="structtext_1_1_header_1a2efe71175f1448df5a1f8aec3875c19c" kind="variable"><name>noRemoteDescription</name></member>
-    <member refid="structtext_1_1_header_1acbe9d0b7a0f55e0c4103548eeb7ce2e5" kind="variable"><name>aheadMark</name></member>
-    <member refid="structtext_1_1_header_1a237e419efe64844fcc001cc74b18438e" kind="variable"><name>behindMark</name></member>
-    <member refid="structtext_1_1_header_1a82ee7511a1995f1b4b18d74710d43132" kind="variable"><name>divergedAheadMark</name></member>
-    <member refid="structtext_1_1_header_1a194957e015fd1fbb6141c019c4808bc3" kind="variable"><name>divergedBehindMark</name></member>
-    <member refid="structtext_1_1_header_1a2688c1604a57fb2a74bcc163b9101b26" kind="variable"><name>ready</name></member>
-    <member refid="structtext_1_1_header_1ade02012a5ccf1411d6cf2a7cf4ef0805" kind="variable"><name>notRepo</name></member>
-    <member refid="structtext_1_1_header_1ae3ddaa9b7cbbaa2bc376a676a92152ac" kind="variable"><name>conflicted</name></member>
-    <member refid="structtext_1_1_header_1a0574a761f01e2a48fe9c1d27ad5d9ba8" kind="variable"><name>merging</name></member>
-    <member refid="structtext_1_1_header_1a6a3229906d3ea1fc63e6e772c0ce43ac" kind="variable"><name>rebasing</name></member>
-    <member refid="structtext_1_1_header_1a925e9363df7771480d20b5a5c3ff7b4a" kind="variable"><name>dirtyOperation</name></member>
-    <member refid="structtext_1_1_header_1ac26432aedc439733c15677aa79a8af49" kind="variable"><name>timeTravel</name></member>
-    <member refid="structtext_1_1_header_1a4bf1f07ab927c7e61241abe515c04f9e" kind="variable"><name>detached</name></member>
-    <member refid="structtext_1_1_header_1aab2a1bab90720ae63db70a7fd2f62a23" kind="variable"><name>detachedAt</name></member>
-    <member refid="structtext_1_1_header_1a1b73a4b5b9dee48931ab94c03cc773ba" kind="variable"><name>pinnedAt</name></member>
-    <member refid="structtext_1_1_header_1ad86e073007d07080d054c575804b24d4" kind="variable"><name>viewingCommit</name></member>
-    <member refid="structtext_1_1_header_1ab1d04034ae15a1eeb74376e8d6b62752" kind="variable"><name>commitDateFormat</name></member>
-    <member refid="structtext_1_1_header_1a040eb072afb64fdf580b8d2ce6cc911c" kind="variable"><name>notOnBranch</name></member>
-    <member refid="structtext_1_1_header_1a041ec4c5695d05e208acd62017e67416" kind="variable"><name>spinnerFrames</name></member>
-    <member refid="structtext_1_1_header_1a82d4b8a7bbd5502e26161b3fb5d31fef" kind="variable"><name>syncing</name></member>
-    <member refid="structtext_1_1_header_1a96a9cc5a988e890c681fb7cfc8a7a843" kind="variable"><name>checkingLocalState</name></member>
-    <member refid="structtext_1_1_header_1a89b5fefe941612a57e4b75e141e1a21b" kind="variable"><name>fetchingRemoteUpdates</name></member>
+  <compound refid="struct_files_pane_1_1_folder_entry" kind="struct"><name>FilesPane::FolderEntry</name>
+    <member refid="struct_files_pane_1_1_folder_entry_1a2bfb696f969c8ad9d8e4b84c19f55af0" kind="variable"><name>name</name></member>
+    <member refid="struct_files_pane_1_1_folder_entry_1a5130f1fddc22e21fe162a40db87c016b" kind="variable"><name>folders</name></member>
+    <member refid="struct_files_pane_1_1_folder_entry_1a356329a5d25c55df71a3d0b86a8e527d" kind="variable"><name>files</name></member>
+    <member refid="struct_files_pane_1_1_folder_entry_1aaf1d20bc1180be04939fd3f5a96c4523" kind="variable"><name>addedCount</name></member>
+    <member refid="struct_files_pane_1_1_folder_entry_1a6a277ef4b4a3e9b8c491c0db155f7a53" kind="variable"><name>modifiedCount</name></member>
+    <member refid="struct_files_pane_1_1_folder_entry_1a3070c86a77ffb49a4f2c0296fe3d5f41" kind="variable"><name>deletedCount</name></member>
   </compound>
   <compound refid="class_help_modal" kind="class"><name>HelpModal</name>
-    <member refid="class_help_modal_1a6f6e29bc5484ca2006462e75d92fa249" kind="variable"><name>onClose</name></member>
-    <member refid="class_help_modal_1a0616cda4b5037d604a50c2f3895df62d" kind="variable"><name>maxWidth</name></member>
-    <member refid="class_help_modal_1a867dc030730308c74afebe761d8c537d" kind="variable"><name>maxHeight</name></member>
-    <member refid="class_help_modal_1a2babdbadd2538879f787d95b58f81ef3" kind="variable"><name>marginCells</name></member>
     <member refid="class_help_modal_1aca697c7cf1a614c59e856abc42df3ffa" kind="variable"><name>reader</name></member>
-    <member refid="class_help_modal_1a9a6aebd288f3d5800180598f47afdde1" kind="function"><name>HelpModal</name></member>
+    <member refid="class_help_modal_1ac2adeab3a9c2e9144b2ef7f5887507d8" kind="function"><name>HelpModal</name></member>
     <member refid="class_help_modal_1aae37a1240ecd776f04a4efa8d1572b63" kind="function"><name>~HelpModal</name></member>
     <member refid="class_help_modal_1aa8fd0c84a62ff01351d4d011a6a1a674" kind="function"><name>paint</name></member>
     <member refid="class_help_modal_1a439e9a0ac960903cbc24ab4702492ae4" kind="function"><name>resized</name></member>
     <member refid="class_help_modal_1a082ffdd39c3bd9a766ca22b696059097" kind="function"><name>focusGained</name></member>
     <member refid="class_help_modal_1a9465b5f1d4484db8ccf1837d06e7512d" kind="function"><name>keyPressed</name></member>
-    <member refid="class_help_modal_1a8fd81eb60ad4da9556cc0b44d1ebbb10" kind="function"><name>getModalBounds</name></member>
-  </compound>
-  <compound refid="structmap_1_1_history_modal" kind="struct"><name>map::HistoryModal</name>
-    <member refid="structmap_1_1_history_modal_1a15415b7c33ea7dad0c4b4b415df1635e" kind="enum"><name>value</name></member>
-    <member refid="structmap_1_1_history_modal_1a15415b7c33ea7dad0c4b4b415df1635ea5ddcc7b6488e39424df95ca3e3e89977" kind="enumvalue"><name>none</name></member>
-    <member refid="structmap_1_1_history_modal_1a15415b7c33ea7dad0c4b4b415df1635ea4243d235210abb9395eef0b0eede571d" kind="enumvalue"><name>commitInspect</name></member>
-    <member refid="structmap_1_1_history_modal_1a15415b7c33ea7dad0c4b4b415df1635eae004769ed26fdfe26fd47379045d5d37" kind="enumvalue"><name>help</name></member>
-    <member refid="structmap_1_1_history_modal_1a0f8b67a406ed164a0f8e475e98254b96" kind="function"><name>HistoryModal</name></member>
-    <member refid="structmap_1_1_history_modal_1a834005498b8c28199200f08e97816d75" kind="function"><name>getInstance</name></member>
+    <member refid="class_help_modal_1a92cb905c954738eb5e87c2179e7f0f94" kind="function"><name>getModalBounds</name></member>
   </compound>
   <compound refid="class_history_view" kind="class"><name>HistoryView</name>
-    <member refid="class_history_view_1a30e3b801a85631d1c2fb7e5f5dba017e" kind="variable"><name>dividerWidth</name></member>
-    <member refid="class_history_view_1aeef75b6e0667a486bc9d7785c14116b3" kind="variable"><name>searchRows</name></member>
-    <member refid="class_history_view_1a5b862d5058cdae7b73cb8f6c739f237e" kind="variable"><name>defaultMinLeftWidth</name></member>
-    <member refid="class_history_view_1a4aac305a73025e3e32c4f11c1b53a6e6" kind="variable"><name>defaultMinRightWidth</name></member>
     <member refid="class_history_view_1ae30eed40b53cbef29a5d683728075afe" kind="variable"><name>events</name></member>
-    <member refid="class_history_view_1a4d2490acdef685f6c18a62ff95d6712c" kind="variable"><name>timelineRow</name></member>
-    <member refid="class_history_view_1a7992226072f8f5ed3b302c8b28f9acab" kind="variable"><name>filesRow</name></member>
-    <member refid="class_history_view_1afea9b09e9619b1710f925232db195732" kind="variable"><name>viewerRow</name></member>
+    <member refid="class_history_view_1adfbbad1a75f29b988a0e91845d0d787b" kind="variable"><name>navigation</name></member>
+    <member refid="class_history_view_1aa5d8a410d5f57218eca476b1f5ba971e" kind="variable"><name>rootState</name></member>
+    <member refid="class_history_view_1a516c7ad338e2e8d1b3e43668aae78a58" kind="variable"><name>leftUuid</name></member>
+    <member refid="class_history_view_1a839b316ff016395c4c503a94c6f8beb9" kind="variable"><name>rightUuid</name></member>
     <member refid="class_history_view_1ac8cba88d21151d5e0722ae71fda13cbf" kind="variable"><name>timelinePane</name></member>
     <member refid="class_history_view_1ab6138d8c5f1c2733fd0a82829a8a7fd6" kind="variable"><name>filesPane</name></member>
     <member refid="class_history_view_1a37d4fdbc20ee6fad3edec2fb06402438" kind="variable"><name>viewerPane</name></member>
-    <member refid="class_history_view_1a8e74e7be0212bd369d590834f94322e5" kind="variable"><name>searchInput</name></member>
+    <member refid="class_history_view_1a664da1589ad72cead91910bcfe8d7d0a" kind="variable"><name>searchBar</name></member>
     <member refid="class_history_view_1ae8b82837db0c61fc0ec6384432c3324a" kind="variable"><name>commitModal</name></member>
     <member refid="class_history_view_1aab519003fa364aca7646391c76ddb179" kind="variable"><name>helpModal</name></member>
-    <member refid="class_history_view_1a48a6d7fe2879b44fec0828b6d65cbac7" kind="variable"><name>splitRatio</name></member>
-    <member refid="class_history_view_1a3464dc02a8bbf0f4b5d6244cc0b48375" kind="variable"><name>dividerX</name></member>
-    <member refid="class_history_view_1aacd3c8c9acf6319df2400e55abf70287" kind="variable"><name>isDraggingDivider</name></member>
-    <member refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" kind="function"><name>HistoryView</name></member>
+    <member refid="class_history_view_1adde2c2a72d96d7d7a8045ad856196c4a" kind="function"><name>HistoryView</name></member>
     <member refid="class_history_view_1a57c3851bb81d1636dda90b09f085dcad" kind="function"><name>~HistoryView</name></member>
     <member refid="class_history_view_1ad79bef96002e58a50b34ef5563175037" kind="function"><name>resized</name></member>
     <member refid="class_history_view_1abc2539689128bb57d3e2157f1994c746" kind="function"><name>focusGained</name></member>
-    <member refid="class_history_view_1a0ed53f94493d76919264c60b4a01a1cf" kind="function"><name>mouseDown</name></member>
-    <member refid="class_history_view_1a641d36735f8c32efa4d5a330646946d8" kind="function"><name>mouseDrag</name></member>
-    <member refid="class_history_view_1a61e339db5baf6a6f44d3f41c8b72af16" kind="function"><name>mouseUp</name></member>
-    <member refid="class_history_view_1ae44fc6044957a91758b1226988c6f1b1" kind="function"><name>setSearchDocument</name></member>
-    <member refid="class_history_view_1ae2674bf5ecb95bc130cb1660d3b93812" kind="function"><name>commitFilter</name></member>
-    <member refid="class_history_view_1a6d7ebb1939b90514dc842011471e8c7e" kind="function"><name>setSplitOffset</name></member>
-    <member refid="class_history_view_1ac04a09c2efd57d7313bb5b74f2d69926" kind="function"><name>resetSplit</name></member>
-    <member refid="class_history_view_1a5641c863c7d8259826d0319a78759f05" kind="function"><name>selectTop</name></member>
-    <member refid="class_history_view_1a947e991f7246e7b460195d5e7f2d71b8" kind="function"><name>selectBottom</name></member>
-    <member refid="class_history_view_1a52afdbc9128e88abc5981b11a04fb82f" kind="function"><name>scrollHalfPage</name></member>
+    <member refid="class_history_view_1aa4a3d200115eb403e85fb887b9ef308b" kind="function"><name>createChild</name></member>
+    <member refid="class_history_view_1a562cd43bd1ed37457d13d20d0d26e743" kind="function"><name>createChild</name></member>
     <member refid="class_history_view_1acb36d6166bb616d54376179513b73d21" kind="function"><name>valueTreePropertyChanged</name></member>
     <member refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" kind="function"><name>registerEvents</name></member>
+    <member refid="class_history_view_1a182fe15def57a23f09e7672833de30fb" kind="function"><name>setPaneAssignments</name></member>
+    <member refid="class_history_view_1a7f0f36b6f291cbb5d1aad56158678d48" kind="function"><name>setPaneTitles</name></member>
     <member refid="class_history_view_1ad2af1d4fa987eaa0c2a67352cb94accc" kind="function"><name>setFocus</name></member>
-    <member refid="class_history_view_1a842a8fb1871b3979160fa6aab55e4064" kind="function"><name>updatePaneFocusStates</name></member>
-    <member refid="class_history_view_1acfecf7dd8a525ab3127c0cc015ddb3a4" kind="function"><name>updatePanesFromState</name></member>
-    <member refid="class_history_view_1acaa84ef7be66731e3d4d627b4043f39d" kind="function"><name>triggerPreview</name></member>
-    <member refid="class_history_view_1a8e288a1f39f917a1d7028fa77f17502e" kind="function"><name>computeClampedLeftWidth</name></member>
-    <member refid="class_history_view_1a8d1933da27cb0a8317a16b79900a5628" kind="function"><name>getMetricOr</name></member>
+    <member refid="class_history_view_1a1995e13ff43e175b5df5eac7d0756ce1" kind="function"><name>setSplitProportion</name></member>
+    <member refid="class_history_view_1a64556be0d672f909f3ac6ef19cdc83e7" kind="function"><name>resetSplitProportion</name></member>
+    <member refid="class_history_view_1a8f119a99c385fc020507fcd844947d7b" kind="function"><name>isLeftPaneFocused</name></member>
   </compound>
   <compound refid="class_input_view" kind="class"><name>InputView</name>
     <member refid="class_input_view_1a61ba3ec6e0894e7e531e34d72c1c57d1" kind="variable"><name>editor</name></member>
-    <member refid="class_input_view_1a26abde45234e2c5085fb5b95554d708b" kind="function"><name>InputView</name></member>
-    <member refid="class_input_view_1a5a264cfc224a7108605128a03e3ade11" kind="function"><name>~InputView</name></member>
+    <member refid="class_input_view_1ad40c9956a5db3754ea65b7331f214a78" kind="function"><name>InputView</name></member>
+    <member refid="class_input_view_1a7a321aa4cee4957bce205d6244cdc900" kind="function"><name>~InputView</name></member>
+    <member refid="class_input_view_1af9d2ed6fcc44b9f4be14fa787888f677" kind="function"><name>paint</name></member>
     <member refid="class_input_view_1ab36f50185bdbd76d5439ac10c2082414" kind="function"><name>resized</name></member>
     <member refid="class_input_view_1a00ef58bae1973923f2dd0628a9e8c884" kind="function"><name>focusGained</name></member>
-    <member refid="class_input_view_1a4e0cd4860b9de26c9b8d3c9130ebf667" kind="function"><name>setDocument</name></member>
+    <member refid="class_input_view_1a18143fcf8f751421a62f8bd58bf1d0d8" kind="function"><name>focusOfChildComponentChanged</name></member>
+    <member refid="class_input_view_1a507b82d5cf944d5ec47a2b69cee7ee49" kind="function"><name>setDocument</name></member>
     <member refid="class_input_view_1aae78b41cd4ae6c457f5fedcd0bfcc3db" kind="function"><name>getText</name></member>
+    <member refid="class_input_view_1a74e377075de6f1c877f7a98860606fbc" kind="function"><name>valueTreePropertyChanged</name></member>
   </compound>
   <compound refid="class_menu_view" kind="class"><name>MenuView</name>
     <member refid="class_menu_view_1a5e5cb00ca3f021ea5dc3a35fd28692da" kind="variable"><name>keys</name></member>
@@ -616,160 +171,21 @@
     <member refid="class_menu_view_1a22a68ffec1a8c083ad2eb26bfd84924e" kind="function"><name>selectNextRow</name></member>
     <member refid="class_menu_view_1a922e0103b9b8077002cd26e00275b77e" kind="function"><name>updateContent</name></member>
   </compound>
-  <compound refid="structmap_1_1_operation" kind="struct"><name>map::Operation</name>
-    <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4" kind="enum"><name>value</name></member>
-    <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a461932d4d9be5693ea0fbc0848ab4352" kind="enumvalue"><name>notRepo</name></member>
-    <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4ab1484bd8c4565c26232ab23cf05128ea" kind="enumvalue"><name>normal</name></member>
-    <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a9a3ec9c37fcacd2ca8a02d5258d1974d" kind="enumvalue"><name>merging</name></member>
-    <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a5de5311b60a15a18449a7b553d1f1f1c" kind="enumvalue"><name>conflicted</name></member>
-    <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4afeccfff44547945bdbb5506590686a9f" kind="enumvalue"><name>rebasing</name></member>
-    <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a23f7286223cfcdf16647acf3981e3847" kind="enumvalue"><name>timeTraveling</name></member>
-    <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a1804fb2a1f4b09d60dfbdb507071ca04" kind="enumvalue"><name>dirtyOperation</name></member>
-    <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4adb0209764d7b02cc0201b86a3306f432" kind="enumvalue"><name>rewinding</name></member>
-    <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a78027322167af43c706456817c9e71df" kind="enumvalue"><name>pinned</name></member>
-    <member refid="structmap_1_1_operation_1ac227144a88968d9777c9fda064eb741e" kind="function"><name>Operation</name></member>
-    <member refid="structmap_1_1_operation_1aee2c853bf5e13faabefdc0823699d7d3" kind="function"><name>getInstance</name></member>
-  </compound>
-  <compound refid="structmap_1_1_pane" kind="struct"><name>map::Pane</name>
-    <member refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24da" kind="enum"><name>value</name></member>
-    <member refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" kind="enumvalue"><name>records</name></member>
-    <member refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa51fa46b94d5115180d24b02f65ed3481" kind="enumvalue"><name>text</name></member>
-    <member refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daab2af3bd928f6ee1d88b26ef5db64d04a" kind="enumvalue"><name>files</name></member>
-    <member refid="structmap_1_1_pane_1a0f918ed075cbb39e15636771d450d950" kind="function"><name>Pane</name></member>
-    <member refid="structmap_1_1_pane_1a442a28f741dedfe32dfb90ada15cd7ac" kind="function"><name>getInstance</name></member>
-  </compound>
-  <compound refid="structtext_1_1_preferences" kind="struct"><name>text::Preferences</name>
-    <member refid="structtext_1_1_preferences_1afcb11304f1f98fd76be7a2a952291c72" kind="variable"><name>on</name></member>
-    <member refid="structtext_1_1_preferences_1a1690fe04d76d21cc02800c5eefef4a8a" kind="variable"><name>off</name></member>
-    <member refid="structtext_1_1_preferences_1a6fa34ea5b200598bceac2702a72f2132" kind="variable"><name>minutes</name></member>
-  </compound>
-  <compound refid="struct_t_i_t_git_processor_1_1_preview_request" kind="struct"><name>TITGitProcessor::PreviewRequest</name>
-    <member refid="struct_t_i_t_git_processor_1_1_preview_request_1a4ed5b2b26b996667e80247b0cee281dd" kind="variable"><name>hash</name></member>
-    <member refid="struct_t_i_t_git_processor_1_1_preview_request_1a5e7bbcba4dcda324073ecc67a189df61" kind="variable"><name>path</name></member>
-    <member refid="struct_t_i_t_git_processor_1_1_preview_request_1acc5ee00af4af35df51648c30ceefae0c" kind="variable"><name>oldPath</name></member>
-    <member refid="struct_t_i_t_git_processor_1_1_preview_request_1a57ae60557fd3d4d8d6afb400eb79134d" kind="variable"><name>isUnsaved</name></member>
-    <member refid="struct_t_i_t_git_processor_1_1_preview_request_1a49c5710737f96b8f61d8cfc2bb7063be" kind="variable"><name>isUntracked</name></member>
-    <member refid="struct_t_i_t_git_processor_1_1_preview_request_1ae7c5787b41f648b5d0113ca4990ae284" kind="variable"><name>isCompare</name></member>
-    <member refid="struct_t_i_t_git_processor_1_1_preview_request_1ab87c7351f79345f37c26962db0c91fa2" kind="variable"><name>isDirty</name></member>
-    <member refid="struct_t_i_t_git_processor_1_1_preview_request_1a390691b45e7debfd76b768e9e90aad98" kind="variable"><name>isFullFile</name></member>
-    <member refid="struct_t_i_t_git_processor_1_1_preview_request_1a4b05a859f88035b3eb6884358712b47b" kind="variable"><name>isIgnoreWhitespace</name></member>
-    <member refid="struct_t_i_t_git_processor_1_1_preview_request_1ad41253cb7689e0f9ea2d27bb1009e30a" kind="variable"><name>isBinary</name></member>
-    <member refid="struct_t_i_t_git_processor_1_1_preview_request_1aa355742daf7202a746ce97828859ad77" kind="variable"><name>isSplit</name></member>
-    <member refid="struct_t_i_t_git_processor_1_1_preview_request_1ac36b019f96c514b5def72be38c2b5074" kind="variable"><name>viewerWidth</name></member>
-  </compound>
-  <compound refid="structtext_1_1_reading" kind="struct"><name>text::Reading</name>
-    <member refid="structtext_1_1_reading_1aaf57aef0bcff38424246375ae2592f25" kind="variable"><name>dateFormat</name></member>
-    <member refid="structtext_1_1_reading_1a56d081929863244e939c530c8d29e4be" kind="variable"><name>addedMark</name></member>
-    <member refid="structtext_1_1_reading_1a9bdc37c45e7ef081f0113b95eb339c91" kind="variable"><name>deletedMark</name></member>
-    <member refid="structtext_1_1_reading_1a09153b02830662af565d138f4fd0d5b6" kind="variable"><name>copySuccess</name></member>
-    <member refid="structtext_1_1_reading_1a3e1dd85c8529593a9025c70b1a5aeadd" kind="variable"><name>noCommitMatches</name></member>
-    <member refid="structtext_1_1_reading_1aedf71e6000d60b4dc917fb656dfbd5ce" kind="variable"><name>hashPlaceholder</name></member>
-    <member refid="structtext_1_1_reading_1a7ab2c17e478f29a049646b012c2822ea" kind="variable"><name>historyProgress</name></member>
-    <member refid="structtext_1_1_reading_1a855bccc8d8fd186c5d1d4ea5868e936a" kind="variable"><name>unsavedChanges</name></member>
-    <member refid="structtext_1_1_reading_1a1960e4379d6fa8f2ccfc736092535a19" kind="variable"><name>unsavedBadge</name></member>
-    <member refid="structtext_1_1_reading_1a9fa20969f67a766b7708bc11ed78722b" kind="variable"><name>currentBadge</name></member>
-    <member refid="structtext_1_1_reading_1a02058042bca37e9d3fef78e7776f7f22" kind="variable"><name>noCommitsYet</name></member>
-    <member refid="structtext_1_1_reading_1a4c2c831b8ad2826c4fe81021db5820ba" kind="variable"><name>timelineTitle</name></member>
-    <member refid="structtext_1_1_reading_1a09b2b5f7148981c412073f20e35bdd2e" kind="variable"><name>filesTitle</name></member>
-    <member refid="structtext_1_1_reading_1a3677c3fde3a19bbd493093ada2b3aa1b" kind="variable"><name>filesInspectTitle</name></member>
-    <member refid="structtext_1_1_reading_1a94c8a93fa9a000ca433f0d66c14ae764" kind="variable"><name>viewerTitle</name></member>
-    <member refid="structtext_1_1_reading_1ae6a9823558324bce7ea7c64c95435954" kind="variable"><name>allFilesToggle</name></member>
-    <member refid="structtext_1_1_reading_1a0a7dd576ea3c01eabdc79de0ccaf84bd" kind="variable"><name>changedFilesToggle</name></member>
-    <member refid="structtext_1_1_reading_1aaea6b294ea778d3780fb5262ce0c6697" kind="variable"><name>fullMessageHint</name></member>
-    <member refid="structtext_1_1_reading_1ad6fee1c44bfede4e93d0fc20d7c97d41" kind="variable"><name>splitDiffBadge</name></member>
-    <member refid="structtext_1_1_reading_1a13d4f9dee63f24d9e098efb1b31b4ffe" kind="variable"><name>inlineDiffBadge</name></member>
-    <member refid="structtext_1_1_reading_1ad6ccdc9de695d6a9027ed9b4cad655c8" kind="variable"><name>fullFileBadge</name></member>
-    <member refid="structtext_1_1_reading_1abe1b72e7db0029b036af63230a8ac7ae" kind="variable"><name>compareBadge</name></member>
-    <member refid="structtext_1_1_reading_1aa08dee6395a073781a11f1e69950c520" kind="variable"><name>fileHistoryBanner</name></member>
-    <member refid="structtext_1_1_reading_1a3d14e17e3c5e9c7794ac6feccf9f1c3d" kind="variable"><name>binaryFileBadge</name></member>
-    <member refid="structtext_1_1_reading_1a4c8c8174fa4ca37f8c826afab051ec47" kind="variable"><name>largeFileBadge</name></member>
-    <member refid="structtext_1_1_reading_1ac76840f1512836d383d110251444df42" kind="variable"><name>copiedToast</name></member>
-    <member refid="structtext_1_1_reading_1a39ec35039c957afbac36da90b310d670" kind="variable"><name>commitDetailsTitle</name></member>
-    <member refid="structtext_1_1_reading_1af0b3712336c40cbb997fad6d806a20e7" kind="variable"><name>helpModalTitle</name></member>
-    <member refid="structtext_1_1_reading_1a1301aa1b67136e615e2a4bbac87dfb4e" kind="variable"><name>renamedArrow</name></member>
-    <member refid="structtext_1_1_reading_1a46ec199c8e7107d845d62a0572159c1a" kind="variable"><name>stateHistoryFooter</name></member>
-    <member refid="structtext_1_1_reading_1af6e347cffd656d38100430f713246d8d" kind="variable"><name>stateInspectFooter</name></member>
-  </compound>
-  <compound refid="structtext_1_1_rebase" kind="struct"><name>text::Rebase</name>
-    <member refid="structtext_1_1_rebase_1ab759879a388ccf84f63022a8f0454bb8" kind="variable"><name>pick</name></member>
-    <member refid="structtext_1_1_rebase_1a864b49c8d51e6da04c1474759e45eb53" kind="variable"><name>squash</name></member>
-    <member refid="structtext_1_1_rebase_1abd4de068c7f2de87decc92fbff680440" kind="variable"><name>fixup</name></member>
-    <member refid="structtext_1_1_rebase_1a9102aba828f218123703909d657e6c40" kind="variable"><name>reword</name></member>
-    <member refid="structtext_1_1_rebase_1aa0068bf4b52d55b9cd1b9825666d22cd" kind="variable"><name>drop</name></member>
-  </compound>
-  <compound refid="structmap_1_1_remote" kind="struct"><name>map::Remote</name>
-    <member refid="structmap_1_1_remote_1a3c1048d06f6328ab0fdc7794f5dfa6c7" kind="enum"><name>value</name></member>
-    <member refid="structmap_1_1_remote_1a3c1048d06f6328ab0fdc7794f5dfa6c7ae38b0938a82e90ab05da7ec5a94d269d" kind="enumvalue"><name>noRemote</name></member>
-    <member refid="structmap_1_1_remote_1a3c1048d06f6328ab0fdc7794f5dfa6c7a623397ab61acc39728985b3c808d36df" kind="enumvalue"><name>hasRemote</name></member>
-    <member refid="structmap_1_1_remote_1a7b4a7cc98439782ef23e93c895d5b68c" kind="function"><name>Remote</name></member>
-    <member refid="structmap_1_1_remote_1a1eed45d7a54d1c369f757c3f7f9b93f2" kind="function"><name>getInstance</name></member>
-  </compound>
-  <compound refid="structtext_1_1_repository" kind="struct"><name>text::Repository</name>
-    <member refid="structtext_1_1_repository_1ab0d84aad280d0f721d1f815d7ed39a7f" kind="variable"><name>initialBranchName</name></member>
-    <member refid="structtext_1_1_repository_1a46be39cc3daf3ef3fcc067a2f5bd8317" kind="variable"><name>defaultBranch</name></member>
-    <member refid="structtext_1_1_repository_1ac44af5686d5c76c8f7e3fd267069166f" kind="variable"><name>repositoryName</name></member>
-    <member refid="structtext_1_1_repository_1a30b9745c236738a0f34378f8fde9a421" kind="variable"><name>directoryNameEmpty</name></member>
-    <member refid="structtext_1_1_repository_1ae9639a62d2334e33862d53106db72771" kind="variable"><name>repositoryUrl</name></member>
-    <member refid="structtext_1_1_repository_1a2e2595c9fcca6fd24edcd17cd6b72f1e" kind="variable"><name>urlEmpty</name></member>
-    <member refid="structtext_1_1_repository_1ae9405326ef4149d1286af32e3bfbc889" kind="variable"><name>urlInvalid</name></member>
-    <member refid="structtext_1_1_repository_1a6e79938c72cf46ce9fada68873975094" kind="variable"><name>remoteUrl</name></member>
-    <member refid="structtext_1_1_repository_1a542d44995014f9d4658f81736da16b39" kind="variable"><name>newRemoteUrl</name></member>
-    <member refid="structtext_1_1_repository_1a9ed870e00198f1814abb571ad0eaad98" kind="variable"><name>remoteUrlEmpty</name></member>
-    <member refid="structtext_1_1_repository_1a43b7a69603f5cc35c9d610871e9c5659" kind="variable"><name>remoteUrlInvalid</name></member>
-    <member refid="structtext_1_1_repository_1a743c53596d7cb9c2800f3c124be199cd" kind="variable"><name>sshPrefix</name></member>
-    <member refid="structtext_1_1_repository_1ad3d58f358143c80ccb2981cfa25c8295" kind="variable"><name>httpPrefix</name></member>
-    <member refid="structtext_1_1_repository_1ab048cb574818168b7885304445ef00a2" kind="variable"><name>httpsPrefix</name></member>
-    <member refid="structtext_1_1_repository_1a32fb2e9c9ed7dd24da9fd7e773eaa7c0" kind="variable"><name>pathPrefix</name></member>
-    <member refid="structtext_1_1_repository_1a1336d875f33e93843f70df3f4459bd8e" kind="variable"><name>homePrefix</name></member>
-    <member refid="structtext_1_1_repository_1ab1aacf86ab568c4890f24784a6bfc436" kind="variable"><name>repositorySuffix</name></member>
-    <member refid="structtext_1_1_repository_1ac1270bf701532fe23c56aad7eb39f167" kind="variable"><name>pathSeparator</name></member>
-    <member refid="structtext_1_1_repository_1a48e43beb2e1da4f35c9a726882634fb5" kind="variable"><name>userSeparator</name></member>
+  <compound refid="class_search_bar" kind="class"><name>SearchBar</name>
+    <member refid="class_search_bar_1a7533b60cc91e8bcf67f50db4f6c4361c" kind="variable"><name>editor</name></member>
+    <member refid="class_search_bar_1ad0e7800237d705326f28d95462ce6675" kind="variable"><name>filterValue</name></member>
+    <member refid="class_search_bar_1a56cf88f30db41cdf22b15b948f98616d" kind="function"><name>SearchBar</name></member>
+    <member refid="class_search_bar_1a317f4fd0b0b5639e6477bf33c3848b13" kind="function"><name>~SearchBar</name></member>
+    <member refid="class_search_bar_1abd9731ed4d55d41ee5d35d92de9247b2" kind="function"><name>resized</name></member>
+    <member refid="class_search_bar_1aeea7e6253fc2f3638cc21f1968a0f90e" kind="function"><name>focusGained</name></member>
+    <member refid="class_search_bar_1a24d0945d11c3cd4c90aa8bfd7cf71e6a" kind="function"><name>setDocument</name></member>
+    <member refid="class_search_bar_1a9e8044767c30967c485273e181936b93" kind="function"><name>valueTreePropertyChanged</name></member>
+    <member refid="class_search_bar_1a6982f1d1b5aeab14ff9c11d7a87d9566" kind="function"><name>valueChanged</name></member>
   </compound>
   <compound refid="class_separator" kind="class"><name>Separator</name>
     <member refid="class_separator_1a5166e7829f1492ed2cef6eec48e07c6e" kind="function"><name>Separator</name></member>
     <member refid="class_separator_1a8e5f5867bfaa63ecda01fbd0a532c631" kind="function"><name>~Separator</name></member>
     <member refid="class_separator_1a459e8f78c4aab2bcf204258376978307" kind="function"><name>paint</name></member>
-  </compound>
-  <compound refid="structtext_1_1_setup" kind="struct"><name>text::Setup</name>
-    <member refid="structtext_1_1_setup_1add90a158f1091d8507cbe342cc7ca75a" kind="variable"><name>welcomeTitle</name></member>
-    <member refid="structtext_1_1_setup_1a9cf14a0017119ec56a6a0bde9b696176" kind="variable"><name>welcomeBody</name></member>
-    <member refid="structtext_1_1_setup_1ac4a225e28e0673ebe0660c3322c70b66" kind="variable"><name>continueButton</name></member>
-    <member refid="structtext_1_1_setup_1a687814f29665e68381f72ec658fddbe5" kind="variable"><name>gitFound</name></member>
-    <member refid="structtext_1_1_setup_1a36012376bf8c95ad443c27b8a51788b9" kind="variable"><name>gitMissing</name></member>
-    <member refid="structtext_1_1_setup_1a8cc409a646b380324194230bfaafc4b3" kind="variable"><name>sshFound</name></member>
-    <member refid="structtext_1_1_setup_1a07576b884eb55041e8d833ccdbf48238" kind="variable"><name>sshMissing</name></member>
-    <member refid="structtext_1_1_setup_1ada292eae4af5933f29e0ddee6fc81f6b" kind="variable"><name>installTools</name></member>
-    <member refid="structtext_1_1_setup_1a905b16d0a5fbeebfbe0e1a3ff53e4abf" kind="variable"><name>recheck</name></member>
-    <member refid="structtext_1_1_setup_1a5ed590bf364ba82c08486663dcb02a76" kind="variable"><name>emailPrompt</name></member>
-    <member refid="structtext_1_1_setup_1a386d11e3b3e245f5fc1dc38eb019a22a" kind="variable"><name>emailInvalid</name></member>
-    <member refid="structtext_1_1_setup_1a8f98eb23508ef6313501e4d6616c87be" kind="variable"><name>emailMark</name></member>
-    <member refid="structtext_1_1_setup_1a60174613abe13985d2c2e5c391f94e1a" kind="variable"><name>domainMark</name></member>
-    <member refid="structtext_1_1_setup_1a0e8e22deb36d44d96efeb257841f66dd" kind="variable"><name>generateTitle</name></member>
-    <member refid="structtext_1_1_setup_1a14de3ac4de4befc4425fde22f178459c" kind="variable"><name>keyTitle</name></member>
-    <member refid="structtext_1_1_setup_1a1696116d8558d770864417e014a80e43" kind="variable"><name>keyCopied</name></member>
-    <member refid="structtext_1_1_setup_1a84206728786fe76c8d13a6909d914890" kind="variable"><name>providers</name></member>
-    <member refid="structtext_1_1_setup_1a552c0f38419bd1a89b54ab47724ccce0" kind="variable"><name>sshConfigBlock</name></member>
-    <member refid="structtext_1_1_setup_1a5957b3424692794c17304bd0ae24c47e" kind="variable"><name>addKeysToAgent</name></member>
-    <member refid="structtext_1_1_setup_1a636e245a4db593544ef84533218f5339" kind="variable"><name>identityFile</name></member>
-    <member refid="structtext_1_1_setup_1a74c68e0dd0b9b8b35d8f8903de323361" kind="variable"><name>configWritten</name></member>
-    <member refid="structtext_1_1_setup_1a82631965008ccc648007586bd90d11d1" kind="variable"><name>configFailed</name></member>
-    <member refid="structtext_1_1_setup_1af3b20b3d36c42aec063f57f4d4e588f3" kind="variable"><name>errorTitle</name></member>
-    <member refid="structtext_1_1_setup_1a2f9dbf8349a5019ab3eec23793d93960" kind="variable"><name>errorHint</name></member>
-    <member refid="structtext_1_1_setup_1a856505437301d3f5354e15da6eca1382" kind="variable"><name>goBack</name></member>
-    <member refid="structtext_1_1_setup_1a52e95d6eb33a8c5c3361d8d459cf8277" kind="variable"><name>completeTitle</name></member>
-    <member refid="structtext_1_1_setup_1aeef608a35b34fa4754138ba3f160f796" kind="variable"><name>completeBody</name></member>
-  </compound>
-  <compound refid="structmap_1_1_setup_step" kind="struct"><name>map::SetupStep</name>
-    <member refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41e" kind="enum"><name>value</name></member>
-    <member refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41eaa9ac1a090e55aacb530619f1a5f856e0" kind="enumvalue"><name>welcome</name></member>
-    <member refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ea088edf7fa82692dcd1242edc65427afd" kind="enumvalue"><name>prerequisites</name></member>
-    <member refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41eac81fa1020426b0d497d059d33f0e9a45" kind="enumvalue"><name>email</name></member>
-    <member refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ead2e277ef142a4afcbdbd449fdc15bb79" kind="enumvalue"><name>generate</name></member>
-    <member refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ea2a272a582e36a4d5982bc535e04e4566" kind="enumvalue"><name>displayKey</name></member>
-    <member refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ea64ed96948a13fa20b1dc8305abcb9f2f" kind="enumvalue"><name>complete</name></member>
-    <member refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ea2fba76bab8fcd0f2aeead4801d3ce9de" kind="enumvalue"><name>error</name></member>
-    <member refid="structmap_1_1_setup_step_1ab46dc9c6f219e0eec9cbb1ed90463314" kind="function"><name>SetupStep</name></member>
-    <member refid="structmap_1_1_setup_step_1a6dea0c028f69e3e85b314449ef7b17fa" kind="function"><name>getInstance</name></member>
   </compound>
   <compound refid="class_spinner" kind="class"><name>Spinner</name>
     <member refid="class_spinner_1a1fc32fb6ae407f5bdc3b180ff64477f4" kind="variable"><name>value</name></member>
@@ -791,51 +207,32 @@
     <member refid="class_text_view_1a187fa817dc72bef75b6f5fa2ab18cf90" kind="function"><name>focusGained</name></member>
     <member refid="class_text_view_1aa4ccea1317f6df732f402ecc9b9d2156" kind="function"><name>setText</name></member>
   </compound>
-  <compound refid="structmap_1_1_timeline" kind="struct"><name>map::Timeline</name>
-    <member refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2a" kind="enum"><name>value</name></member>
-    <member refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aaa732dc3816b6a96d8c040329bdb5de55" kind="enumvalue"><name>none</name></member>
-    <member refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aab5c03cee72ac7ce6680d7d5085516938" kind="enumvalue"><name>inSync</name></member>
-    <member refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aa5bd0727d9f339824e422373e7d28a5be" kind="enumvalue"><name>ahead</name></member>
-    <member refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aad688c5e8d62deac2d6d8b7905b641930" kind="enumvalue"><name>behind</name></member>
-    <member refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aa8697952f0ad7ec6a87296dc8aacf13ce" kind="enumvalue"><name>diverged</name></member>
-    <member refid="structmap_1_1_timeline_1a8619fade8d84db26572d6440120e89ca" kind="function"><name>Timeline</name></member>
-    <member refid="structmap_1_1_timeline_1ae9bb4e7aad02788846f493fb7ed6646a" kind="function"><name>getInstance</name></member>
-  </compound>
   <compound refid="class_timeline_pane" kind="class"><name>TimelinePane</name>
-    <member refid="class_timeline_pane_1a57cb0ab655f491bf278800491896e9c4" kind="variable"><name>onCommitSelected</name></member>
-    <member refid="class_timeline_pane_1af0dbe05484e4b07e884982c9460e3146" kind="variable"><name>onInspectFiles</name></member>
-    <member refid="class_timeline_pane_1a03ebee8addbd9b075718ce0ab7c8f6c0" kind="variable"><name>onOpenCommitDetails</name></member>
-    <member refid="class_timeline_pane_1a1d031f762d20586e2851c1aef946ff81" kind="variable"><name>borderCells</name></member>
     <member refid="class_timeline_pane_1a11166fc19d96a3001848f4cf11a7f9fc" kind="variable"><name>rowHeight</name></member>
     <member refid="class_timeline_pane_1abef1baeeeb57a17a61021bbce7e7af54" kind="variable"><name>shaWidth</name></member>
     <member refid="class_timeline_pane_1ac72392fddc3721453cc37b7792212158" kind="variable"><name>minHexPrefix</name></member>
     <member refid="class_timeline_pane_1a9d20c1d744b0ad608275130a35888be7" kind="variable"><name>maxHexPrefix</name></member>
     <member refid="class_timeline_pane_1a1d4bd721e97c086ffb3232f6d464b97e" kind="variable"><name>shaBoost</name></member>
-    <member refid="class_timeline_pane_1ad92c54c10278230b3496c991d2377027" kind="variable"><name>rootState</name></member>
     <member refid="class_timeline_pane_1aa1d7f82c8a759a37d48b4a3a0023af50" kind="variable"><name>list</name></member>
-    <member refid="class_timeline_pane_1a625e942224b05e49439974170e1ac2db" kind="variable"><name>filterQuery</name></member>
     <member refid="class_timeline_pane_1a7dbb2d36f6e9c0aa81776281a1be361c" kind="variable"><name>filteredIndices</name></member>
     <member refid="class_timeline_pane_1afd640ad748683b0269cca2b2d2072003" kind="variable"><name>fuzzySlab</name></member>
-    <member refid="class_timeline_pane_1a452056ac474b708d568d0e039098bd91" kind="function"><name>TimelinePane</name></member>
-    <member refid="class_timeline_pane_1a3ada0dd263460ee3e8ec5719a8747f01" kind="function"><name>~TimelinePane</name></member>
+    <member refid="class_timeline_pane_1a107ec8c3ffe5d691a344f658df896324" kind="variable"><name>events</name></member>
+    <member refid="class_timeline_pane_1a0f9b8204106662889487c1d24876928f" kind="variable"><name>navigation</name></member>
+    <member refid="class_timeline_pane_1a2c1b1e8b16597504f2a3a0b1a9c8b30e" kind="function"><name>TimelinePane</name></member>
+    <member refid="class_timeline_pane_1a6b4670ece6ea9f59304df40870c61be7" kind="function"><name>~TimelinePane</name></member>
     <member refid="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" kind="function"><name>paint</name></member>
     <member refid="class_timeline_pane_1ad0513f02c872c5043172ecf8cb74ce31" kind="function"><name>resized</name></member>
     <member refid="class_timeline_pane_1ab9beab43ac3ae67f54c73a585b1e9a55" kind="function"><name>keyPressed</name></member>
-    <member refid="class_timeline_pane_1ac34d6b254785d86a386e8d7a6cf7cc5b" kind="function"><name>updateContent</name></member>
-    <member refid="class_timeline_pane_1a605a185ab2a1b7acf0fb0ee74f811682" kind="function"><name>setFilter</name></member>
-    <member refid="class_timeline_pane_1a66025e57aaa34f9d6553d66882d4f849" kind="function"><name>getSelectedCommit</name></member>
-    <member refid="class_timeline_pane_1a5b25fa37701fa4b3d213e4720174253d" kind="function"><name>getFilteredCount</name></member>
-    <member refid="class_timeline_pane_1a7977e42803da8de5f5a6cf9be5266383" kind="function"><name>selectTop</name></member>
-    <member refid="class_timeline_pane_1ab0b032a0e4e12bf604b376e8d90c6a7d" kind="function"><name>selectBottom</name></member>
-    <member refid="class_timeline_pane_1aa4438cd416b2c7304ed201361b279295" kind="function"><name>scrollHalfPage</name></member>
-    <member refid="class_timeline_pane_1af78ed3b7722e71287da75be042410d95" kind="function"><name>moveSelection</name></member>
     <member refid="class_timeline_pane_1a0668f8c643812ae8afd2678cfa02f9e9" kind="function"><name>getNumRows</name></member>
     <member refid="class_timeline_pane_1a76f3e75f11afb90d27be66a7474e14e8" kind="function"><name>paintListBoxItem</name></member>
     <member refid="class_timeline_pane_1a9b480124f881511c87f6366831a58894" kind="function"><name>selectedRowsChanged</name></member>
     <member refid="class_timeline_pane_1a7461308256d7905a520228a665c69410" kind="function"><name>listBoxItemClicked</name></member>
     <member refid="class_timeline_pane_1a8810abec88e4187543e7881487b93769" kind="function"><name>returnKeyPressed</name></member>
-    <member refid="class_timeline_pane_1ac0c9463165f235a43fedd423f5a3216c" kind="function"><name>getSourceTree</name></member>
-    <member refid="class_timeline_pane_1a2e48d17a57d5b94fd575c7857059c0d7" kind="function"><name>isHexPrefixQuery</name></member>
+    <member refid="class_timeline_pane_1acea567456331a02de353d362ba2d3564" kind="function"><name>valueTreePropertyChanged</name></member>
+    <member refid="class_timeline_pane_1a68783156b90033f7ca34ffddf3dd8104" kind="function"><name>registerEvents</name></member>
+    <member refid="class_timeline_pane_1afddbf397203a4e794dfa867553703d42" kind="function"><name>setContent</name></member>
+    <member refid="class_timeline_pane_1af78ed3b7722e71287da75be042410d95" kind="function"><name>moveSelection</name></member>
+    <member refid="class_timeline_pane_1a1ca96aa915e53d75443944271b65f350" kind="function"><name>isHexPrefixQuery</name></member>
   </compound>
   <compound refid="class_t_i_t_git_processor" kind="class"><name>TITGitProcessor</name>
     <member refid="class_t_i_t_git_processor_1a3f25c1b2806d21893e236b7c6bbf120d" kind="variable"><name>numVersions</name></member>
@@ -886,7 +283,6 @@
     <member refid="class_t_i_t_git_processor_1a032179cb96c647cf8a85dfec6d843c33" kind="variable"><name>upstreamField</name></member>
     <member refid="class_t_i_t_git_processor_1a77937bbb57d3277dab4a8a033167eb55" kind="variable"><name>trackField</name></member>
     <member refid="class_t_i_t_git_processor_1a928851f794e7551d309b01d0998c6ee3" kind="variable"><name>lineEnding</name></member>
-    <member refid="class_t_i_t_git_processor_1a2eba34fe9229aff644fd9c0b070efea0" kind="variable"><name>minHttpUrlLength</name></member>
     <member refid="class_t_i_t_git_processor_1a7373d226b4950121d6b3739d865c1fcf" kind="variable"><name>titTag</name></member>
     <member refid="class_t_i_t_git_processor_1afb2cbb72291ee31707ea2d438728285f" kind="variable"><name>gitTag</name></member>
     <member refid="class_t_i_t_git_processor_1a098b3688a930ac2c7fc028880c1fa3fe" kind="variable"><name>model</name></member>
@@ -903,21 +299,21 @@
     <member refid="class_t_i_t_git_processor_1a889b1fe9f9c1d415ab96a0cde416e83a" kind="function"><name>run</name></member>
     <member refid="class_t_i_t_git_processor_1aee53867a7dbe69d3d55ae79e87df0d21" kind="function"><name>update</name></member>
     <member refid="class_t_i_t_git_processor_1a60f20bc9a0a2c27cb32e2ccf6b599e51" kind="function"><name>cancel</name></member>
-    <member refid="class_t_i_t_git_processor_1aae8ee5bb4d821f386482e568f3cd15b1" kind="function"><name>applyShellExit</name></member>
+    <member refid="class_t_i_t_git_processor_1aeb51a19cf33f8dce0209415558b934de" kind="function"><name>setShellExit</name></member>
     <member refid="class_t_i_t_git_processor_1a79317746432d115a86869516ceb1c6dd" kind="function"><name>setCommitMessage</name></member>
     <member refid="class_t_i_t_git_processor_1a43e85bbfb4fa23b7eb07f5976867d977" kind="function"><name>read</name></member>
     <member refid="class_t_i_t_git_processor_1a7f2105f313cb623e2df8a31d0e5f7154" kind="function"><name>readChanges</name></member>
     <member refid="class_t_i_t_git_processor_1a52d677496fe133cd159714b381b33bd0" kind="function"><name>readIncomingOutgoing</name></member>
-    <member refid="class_t_i_t_git_processor_1a5ba32fbf13dc1dbf13a454dd08c8b8aa" kind="function"><name>readPatch</name></member>
     <member refid="class_t_i_t_git_processor_1a2ae68220e797f8b4031584bcfedde61f" kind="function"><name>readConflicts</name></member>
     <member refid="class_t_i_t_git_processor_1a204e555e5861abe45441289fa4646043" kind="function"><name>readBranches</name></member>
     <member refid="class_t_i_t_git_processor_1a105be427c9a7c56821909f00c9b60684" kind="function"><name>readRebase</name></member>
     <member refid="class_t_i_t_git_processor_1ae4b260d69806b6b43cd308d81e36f313" kind="function"><name>readVersions</name></member>
+    <member refid="class_t_i_t_git_processor_1a1830c6fb3c43290c6061569975cd1681" kind="function"><name>readCommitFiles</name></member>
     <member refid="class_t_i_t_git_processor_1aa42541a7a927fd6dab2e5abbb7b6f3e2" kind="function"><name>readAllFiles</name></member>
     <member refid="class_t_i_t_git_processor_1a3c252d04e7b281d1dff3e4c215611405" kind="function"><name>readFileHistory</name></member>
     <member refid="class_t_i_t_git_processor_1a5fc9d27c96b1b8027c467bcb7bf62946" kind="function"><name>readCompare</name></member>
-    <member refid="class_t_i_t_git_processor_1ae851b36c311a64668edceec94bf28504" kind="function"><name>readFilePreview</name></member>
-    <member refid="class_t_i_t_git_processor_1a4d4f35609318c490b92d3c6e5472f9c5" kind="function"><name>applyRecords</name></member>
+    <member refid="class_t_i_t_git_processor_1a008bca74187510d00a1a99ee117775dc" kind="function"><name>readFilePreview</name></member>
+    <member refid="class_t_i_t_git_processor_1a4989aca78ecf569e49e06d680d21a6fd" kind="function"><name>setRecords</name></member>
     <member refid="class_t_i_t_git_processor_1a0aebca95e95ae64159866a4a2627b860" kind="function"><name>setMarker</name></member>
     <member refid="class_t_i_t_git_processor_1abc95a9635d301072e5eea63cfac3d4b7" kind="function"><name>setRebaseAction</name></member>
     <member refid="class_t_i_t_git_processor_1a509dac559b9cff5d63d9d4a48ec15869" kind="function"><name>setRebaseMessage</name></member>
@@ -929,39 +325,39 @@
     <member refid="class_t_i_t_git_processor_1a4aecdde612da317c8f86a48556b3c485" kind="function"><name>setLfsFilters</name></member>
     <member refid="class_t_i_t_git_processor_1a84c3d6ffd4b1bfbc3459de0f801bea17" kind="function"><name>isEmptyDirectory</name></member>
     <member refid="class_t_i_t_git_processor_1a76e8873fd79e1be1e04afc9718304b4f" kind="function"><name>addSshKey</name></member>
-    <member refid="class_t_i_t_git_processor_1aa2595e3a6ba7719e7972de60213694e7" kind="function"><name>formatSplitDiff</name></member>
-    <member refid="class_t_i_t_git_processor_1a1dd3a38da75e2a421a4332d428df0a06" kind="function"><name>getRepositoryDirectory</name></member>
-    <member refid="class_t_i_t_git_processor_1aa028611c7481186ee704e96912b9db0d" kind="function"><name>getPushLine</name></member>
-    <member refid="class_t_i_t_git_processor_1ac37762e8d044e1e4e7de34876547007e" kind="function"><name>getForcePushLine</name></member>
-    <member refid="class_t_i_t_git_processor_1ada0404ec9152b6f525b694fbc5f2807a" kind="function"><name>getReplaceLocalLines</name></member>
-    <member refid="class_t_i_t_git_processor_1aec0306e47d897dddad202a991b5b90e0" kind="function"><name>getUpstream</name></member>
-    <member refid="class_t_i_t_git_processor_1aea7d591e864b253c13dcb3e4361b7698" kind="function"><name>getRewindLines</name></member>
-    <member refid="class_t_i_t_git_processor_1af137e2a50a152f6e6ebecabdcff77315" kind="function"><name>getLine</name></member>
-    <member refid="class_t_i_t_git_processor_1ad344f6059e7f28dd39f0294dcd012d8f" kind="function"><name>getStashLines</name></member>
-    <member refid="class_t_i_t_git_processor_1ae7b9461a114724e5eea9886f4b0779b5" kind="function"><name>getDirtyLines</name></member>
-    <member refid="class_t_i_t_git_processor_1a131ac27de1b2f5ca7b1e51279a20eceb" kind="function"><name>getDiscardLines</name></member>
-    <member refid="class_t_i_t_git_processor_1a26fee162d73c1c81484037ffc76450ec" kind="function"><name>getReturnLines</name></member>
-    <member refid="class_t_i_t_git_processor_1aacccc40fb5fda8e46e0a847ba1319072" kind="function"><name>getReturnMergeLines</name></member>
-    <member refid="class_t_i_t_git_processor_1ae76326504252b76b6933b69c72477bb5" kind="function"><name>getDirtyAbortLines</name></member>
-    <member refid="class_t_i_t_git_processor_1a83f7104c68eedce06cda9958383d4dc1" kind="function"><name>getTimeTravelLines</name></member>
-    <member refid="class_t_i_t_git_processor_1a55b2b4287bf21de283d6e17a6905d6b9" kind="function"><name>getConflictLines</name></member>
-    <member refid="class_t_i_t_git_processor_1a71688043d161e4e7b09113cee13e10e9" kind="function"><name>getConflictAbortLines</name></member>
-    <member refid="class_t_i_t_git_processor_1a66910c6fe442428f88a81a4f0f99b549" kind="function"><name>getRebaseRange</name></member>
-    <member refid="class_t_i_t_git_processor_1a7d600a4745965a030992a31562cd7497" kind="function"><name>getRebaseLine</name></member>
-    <member refid="class_t_i_t_git_processor_1a16401a3a216a10d08353658e9cbf3c5a" kind="function"><name>getDirtyMarkerLines</name></member>
-    <member refid="class_t_i_t_git_processor_1a57008b59188ad9ad385343e61f6cbb77" kind="function"><name>getTimeTravelMarkerLines</name></member>
-    <member refid="class_t_i_t_git_processor_1a8f6f99edb462a8b8fdc1368b2c478f62" kind="function"><name>getPinMarkerLines</name></member>
-    <member refid="class_t_i_t_git_processor_1a179942a69484a46a8b91b9cfc1376b60" kind="function"><name>getRemoteLines</name></member>
-    <member refid="class_t_i_t_git_processor_1afcef55eae1ebc055f8f9ba248cd2e080" kind="function"><name>getResetLines</name></member>
-    <member refid="class_t_i_t_git_processor_1a991cc5473500ae4ba4165b7d7e69dd98" kind="function"><name>getMergeAbortLines</name></member>
-    <member refid="class_t_i_t_git_processor_1a2f26fd97f49a43027e2ce4c1d4833ecf" kind="function"><name>getRepositoryName</name></member>
-    <member refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" kind="function"><name>isValidUrl</name></member>
-    <member refid="class_t_i_t_git_processor_1a32221cca7d5b39dc58edd4fcfe3156b2" kind="function"><name>getSshKey</name></member>
-    <member refid="class_t_i_t_git_processor_1ab89472af0de63f5c4f506d2fda30c643" kind="function"><name>getPublicKey</name></member>
-    <member refid="class_t_i_t_git_processor_1a436e6f8558cb5f515a3c805f4bad9175" kind="function"><name>addSshConfig</name></member>
-    <member refid="class_t_i_t_git_processor_1a3a3df32a0154aa9ce3343b826f5c1d07" kind="function"><name>getShortHash</name></member>
+    <member refid="class_t_i_t_git_processor_1a7320ca9f711efb07faa8e4d96a7f34f3" kind="function"><name>getSplitDiff</name></member>
+    <member refid="class_t_i_t_git_processor_1a86f3bcf77add123aed591d1986ebca03" kind="function"><name>getRepositoryDirectory</name></member>
+    <member refid="class_t_i_t_git_processor_1a8a691610cb45ce1107618cc90c99256b" kind="function"><name>getPushLine</name></member>
+    <member refid="class_t_i_t_git_processor_1a684786f195d760a5901f0a3c6e26bdba" kind="function"><name>getForcePushLine</name></member>
+    <member refid="class_t_i_t_git_processor_1a5c3d68b89c85196b9c2bed349278c792" kind="function"><name>getReplaceLocalLines</name></member>
+    <member refid="class_t_i_t_git_processor_1a3b41ba120a709cf3f39bb0fad5cf295c" kind="function"><name>getUpstream</name></member>
+    <member refid="class_t_i_t_git_processor_1a18502d4425627a72048ceb72b5d05376" kind="function"><name>getRewindLines</name></member>
+    <member refid="class_t_i_t_git_processor_1a9fe4dd2acffcb6ad75bcd66f371ec20b" kind="function"><name>getLine</name></member>
+    <member refid="class_t_i_t_git_processor_1a520953c14dc40758c652e288356fc823" kind="function"><name>getStashLines</name></member>
+    <member refid="class_t_i_t_git_processor_1ac77f5e4e8835b7c9b4c67fd2af068e54" kind="function"><name>getDirtyLines</name></member>
+    <member refid="class_t_i_t_git_processor_1a4897e98cc82b077f82c7c29c68804253" kind="function"><name>getDiscardLines</name></member>
+    <member refid="class_t_i_t_git_processor_1aba7f5fab31c6148a4197cf7261d38e5f" kind="function"><name>getReturnLines</name></member>
+    <member refid="class_t_i_t_git_processor_1a2964ff514d5a235ddf0561712fe653f7" kind="function"><name>getReturnMergeLines</name></member>
+    <member refid="class_t_i_t_git_processor_1a969d6e1309f60bc8243e4f995dcd0d13" kind="function"><name>getDirtyAbortLines</name></member>
+    <member refid="class_t_i_t_git_processor_1a1081c59f613406dae416a18e2f018bbc" kind="function"><name>getTimeTravelLines</name></member>
+    <member refid="class_t_i_t_git_processor_1abcb77c17b415364f61f1f539160016e3" kind="function"><name>getConflictLines</name></member>
+    <member refid="class_t_i_t_git_processor_1a8f8be93ba0b52f63ba336dde7e5a08fc" kind="function"><name>getConflictAbortLines</name></member>
+    <member refid="class_t_i_t_git_processor_1a18ba0b338ef020fcd3f6688d0d184f22" kind="function"><name>getRebaseRange</name></member>
+    <member refid="class_t_i_t_git_processor_1ad0307860e47f87ec0f93219f6c2956c1" kind="function"><name>getRebaseLine</name></member>
+    <member refid="class_t_i_t_git_processor_1aaa4900282fa3a6eeaaa8e2aaa0597bd6" kind="function"><name>getDirtyMarkerLines</name></member>
+    <member refid="class_t_i_t_git_processor_1ac964d767808923f68c96f268d400fb94" kind="function"><name>getTimeTravelMarkerLines</name></member>
+    <member refid="class_t_i_t_git_processor_1af83ac3ab61a591017cad36b9037601bd" kind="function"><name>getPinMarkerLines</name></member>
+    <member refid="class_t_i_t_git_processor_1aaa716f6aa29eded6ef4d41e723568b00" kind="function"><name>getRemoteLines</name></member>
+    <member refid="class_t_i_t_git_processor_1a099d166362036084c09a1f1e5ac69126" kind="function"><name>getResetLines</name></member>
+    <member refid="class_t_i_t_git_processor_1a93d7fce72ddf3402539606b4cd89c802" kind="function"><name>getMergeAbortLines</name></member>
+    <member refid="class_t_i_t_git_processor_1a53ecd6826a169049e71b2ddeeb152474" kind="function"><name>getRepositoryName</name></member>
+    <member refid="class_t_i_t_git_processor_1adcdc677d56b0fa61a6016a029b41e50f" kind="function"><name>isValidUrl</name></member>
+    <member refid="class_t_i_t_git_processor_1ada5a6492cceb603292de3308cbf29825" kind="function"><name>getSshKey</name></member>
+    <member refid="class_t_i_t_git_processor_1a81c4e8ead64942ff67955756ac25d880" kind="function"><name>getPublicKey</name></member>
+    <member refid="class_t_i_t_git_processor_1a4325e051b8cf5adfa7fdb5548fd98cea" kind="function"><name>addSshConfig</name></member>
+    <member refid="class_t_i_t_git_processor_1a124c27d9bbf8fcaa671338ddc0f20081" kind="function"><name>getShortHash</name></member>
     <member refid="class_t_i_t_git_processor_1a2dd9d02ab8fa32c56c12890ac9db1568" kind="function"><name>addJob</name></member>
-    <member refid="class_t_i_t_git_processor_1ae38bb6f0307ff14e90312cd39d896591" kind="function"><name>applyPendingCommandLine</name></member>
+    <member refid="class_t_i_t_git_processor_1abcd257d67e1492a205606161d1f40ba0" kind="function"><name>runNextCommandLine</name></member>
     <member refid="class_t_i_t_git_processor_1a03248b8efd684754b515a8ae788c3a98" kind="function"><name>setDirectory</name></member>
     <member refid="class_t_i_t_git_processor_1a8732557e345541da03c9be7cddd21041" kind="function"><name>registerFeedCompletion</name></member>
     <member refid="class_t_i_t_git_processor_1ab85d1cb29bd172ba8fe07007dab87727" kind="function"><name>setGit</name></member>
@@ -974,37 +370,39 @@
     <member refid="class_t_i_t_git_processor_1a219efbb2ae91e7dbee4a53cc08243280" kind="function"><name>storeValue</name></member>
     <member refid="class_t_i_t_git_processor_1afd4e2dccf65a5e44daa1bf398f5482a2" kind="function"><name>storeValue</name></member>
     <member refid="class_t_i_t_git_processor_1a6153267e95c867af33d9700f9946e5d3" kind="function"><name>addRecord</name></member>
+    <member refid="class_t_i_t_git_processor_1adbbbaccdbe62409b149cbe9da2e9560d" kind="function"><name>flushRecords</name></member>
     <member refid="class_t_i_t_git_processor_1a3927e87c94ba616497e3f6e60b7d800e" kind="function"><name>addCommits</name></member>
     <member refid="class_t_i_t_git_processor_1aa34906d074f0a47547e806bc056cf255" kind="function"><name>addFiles</name></member>
     <member refid="class_t_i_t_git_processor_1ae0844cbf1f2c1a8c42d099ad84ed0c35" kind="function"><name>addConflictFile</name></member>
     <member refid="class_t_i_t_git_processor_1a4dd084e69595b6d66cba6c602b01ab18" kind="function"><name>addBranch</name></member>
     <member refid="class_t_i_t_git_processor_1a2745b84b3dd8e57024ba9157748b38a5" kind="function"><name>getHistoryText</name></member>
     <member refid="class_t_i_t_git_processor_1a4539c4ee6c477daaf3c22eaeb0661d66" kind="function"><name>addUnsavedChanges</name></member>
-    <member refid="class_t_i_t_git_processor_1affc200361e6a981589b80f19ea9be29c" kind="function"><name>emitFileEntries</name></member>
-    <member refid="class_t_i_t_git_processor_1ad13a51368a24106bd97e728571d9e01b" kind="function"><name>getGitEnvironment</name></member>
-    <member refid="class_t_i_t_git_processor_1a892952f656c0fa84d2f8152b1361a45a" kind="function"><name>getOperation</name></member>
-    <member refid="class_t_i_t_git_processor_1aeb3c61f6bdb290df7936bf97ddc05cc4" kind="function"><name>getCurrentBranch</name></member>
-    <member refid="class_t_i_t_git_processor_1a2714db296033a201fa2b0c9f79f35498" kind="function"><name>removeStaleMarkers</name></member>
-    <member refid="class_t_i_t_git_processor_1ad30c7af0f7aeeccb844adc1a58493ff8" kind="function"><name>getCommitCounts</name></member>
-    <member refid="class_t_i_t_git_processor_1ae46a0eca2dc25ba68cba8b673cfb570f" kind="function"><name>getLeftRightCounts</name></member>
-    <member refid="class_t_i_t_git_processor_1aca8adc4a39f193fd52d669beaaa5fc7f" kind="function"><name>hasSshKey</name></member>
-    <member refid="class_t_i_t_git_processor_1a5145689fd6ff6211b04c27f2f999e093" kind="function"><name>hasUpstream</name></member>
-    <member refid="class_t_i_t_git_processor_1adcdade33335592a7e19f0f53319afe22" kind="function"><name>isLfsReady</name></member>
-    <member refid="class_t_i_t_git_processor_1aceba92edbcfccfa287de378e399d8117" kind="function"><name>getResult</name></member>
-    <member refid="class_t_i_t_git_processor_1a74a68e72d70e1d38abf348dd68f87387" kind="function"><name>getOutput</name></member>
-    <member refid="class_t_i_t_git_processor_1abac8e669fa442aa78bedee2d78f5d496" kind="function"><name>getOutputText</name></member>
-    <member refid="class_t_i_t_git_processor_1a72dd9473b38471cb91be4cda7e69ad1f" kind="function"><name>getArguments</name></member>
-    <member refid="class_t_i_t_git_processor_1aa36bd5ff7d2417731c901622d1802807" kind="function"><name>getSeparator</name></member>
-    <member refid="class_t_i_t_git_processor_1ae42314d3a55cb56f76b19064d87b7b14" kind="function"><name>getRecords</name></member>
-    <member refid="class_t_i_t_git_processor_1a879d49480722a173e09cbee477531858" kind="function"><name>getFields</name></member>
-    <member refid="class_t_i_t_git_processor_1ac51416f6eda3a6edd81c7a6ed9b53bb8" kind="function"><name>getBody</name></member>
-    <member refid="class_t_i_t_git_processor_1add48b659b4c606d9e5df349154312bd0" kind="function"><name>getRecord</name></member>
-    <member refid="class_t_i_t_git_processor_1ae80d2eb25cb7332cfb474fba721c3c52" kind="function"><name>setChildren</name></member>
-    <member refid="class_t_i_t_git_processor_1a7382f88086d429686e9caefa1268fd57" kind="function"><name>getBranchDetails</name></member>
+    <member refid="class_t_i_t_git_processor_1ae938279b1a7b4afa311299c75968df4e" kind="function"><name>addFileEntries</name></member>
+    <member refid="class_t_i_t_git_processor_1ab963a58f60f57e9b55720e972e6fe0b0" kind="function"><name>getGitEnvironment</name></member>
+    <member refid="class_t_i_t_git_processor_1a5fa6a30fbdf9631f660e91975e2eeab3" kind="function"><name>getOperation</name></member>
+    <member refid="class_t_i_t_git_processor_1a5ef517639f4e1146823e6d6400f0d74d" kind="function"><name>getCurrentBranch</name></member>
+    <member refid="class_t_i_t_git_processor_1a56d59cd85c00b15cc4c8171ddd9a4f54" kind="function"><name>removeStaleMarkers</name></member>
+    <member refid="class_t_i_t_git_processor_1ac30d30e7b4b64dc16b1f0003a14c7712" kind="function"><name>getCommitCounts</name></member>
+    <member refid="class_t_i_t_git_processor_1aaea846d14bd8451f9024b3ee98d1ece8" kind="function"><name>getLeftRightCounts</name></member>
+    <member refid="class_t_i_t_git_processor_1a4b63c50d570628c62e09d44a4979480b" kind="function"><name>hasSshKey</name></member>
+    <member refid="class_t_i_t_git_processor_1ac3c3c547a78f77913b04c5cc695f211c" kind="function"><name>hasUpstream</name></member>
+    <member refid="class_t_i_t_git_processor_1a75e4d22ec672737c85339f4ac8a3cab3" kind="function"><name>isLfsReady</name></member>
+    <member refid="class_t_i_t_git_processor_1afe2a5b19483048a75695b56e2476639c" kind="function"><name>getResult</name></member>
+    <member refid="class_t_i_t_git_processor_1a025bb7f0c401f4f696b6215642b9c240" kind="function"><name>getOutput</name></member>
+    <member refid="class_t_i_t_git_processor_1a0be07c1f8c34ac4522bce92abd341b3c" kind="function"><name>getOutputText</name></member>
+    <member refid="class_t_i_t_git_processor_1af8afd721d40232bed1695d739e8c2066" kind="function"><name>getArguments</name></member>
+    <member refid="class_t_i_t_git_processor_1aedee3b6b4077027ec1ce36323f59489f" kind="function"><name>getSeparator</name></member>
+    <member refid="class_t_i_t_git_processor_1a12850148b8bf0499c6c8d693baa7de4f" kind="function"><name>getRecords</name></member>
+    <member refid="class_t_i_t_git_processor_1a3edaceceb4cccf115b4fe86fc6d346cb" kind="function"><name>getFields</name></member>
+    <member refid="class_t_i_t_git_processor_1aca82f8abf21936bad3405032bc24a345" kind="function"><name>getBody</name></member>
+    <member refid="class_t_i_t_git_processor_1a7612bbfd0f7c936eda27bf7668ce7970" kind="function"><name>getRecord</name></member>
+    <member refid="class_t_i_t_git_processor_1ad193ff6c3e6140ce815419faffda1022" kind="function"><name>setChildren</name></member>
+    <member refid="class_t_i_t_git_processor_1ab6cb840811c8c9baafcce5b8d309e849" kind="function"><name>getBranchDetails</name></member>
     <member refid="class_t_i_t_git_processor_1abe4dc438fce7f02caa96aa633d404377" kind="function"><name>getFirstMatch</name></member>
-    <member refid="class_t_i_t_git_processor_1a999fbb2185198ad37b7cf9ff10960511" kind="function"><name>parseFileEntries</name></member>
-    <member refid="class_t_i_t_git_processor_1ad81f9e2ca9e89f4047f9ea573b013710" kind="function"><name>buildPreviewCommand</name></member>
-    <member refid="class_t_i_t_git_processor_1aa61094ea9c66f21c0fd7f59dffb506a8" kind="function"><name>formatSizeBytes</name></member>
+    <member refid="class_t_i_t_git_processor_1aa8cccb5e30f000dca89e87b4e6f6d03e" kind="function"><name>getDiffTotals</name></member>
+    <member refid="class_t_i_t_git_processor_1ae1f35031d204ffbfad6b3d18b88b5303" kind="function"><name>getFileEntries</name></member>
+    <member refid="class_t_i_t_git_processor_1af87189a56fc42bf0e01588fab77ac0d4" kind="function"><name>getPreviewLine</name></member>
+    <member refid="class_t_i_t_git_processor_1a1b3a988b0ddb19c7f03c3070837154b7" kind="function"><name>getSizeText</name></member>
   </compound>
   <compound refid="class_t_i_t_model" kind="class"><name>TITModel</name>
     <member refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" kind="function"><name>TITModel</name></member>
@@ -1014,25 +412,30 @@
     <member refid="class_t_i_t_model_1a3ddb48332aa458a7c2a4b2596e5cd90a" kind="function"><name>setInterval</name></member>
     <member refid="class_t_i_t_model_1a3d0884a7bd9b072c71641af102e201d6" kind="function"><name>setChild</name></member>
     <member refid="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" kind="function"><name>loadFromPath</name></member>
-    <member refid="class_t_i_t_model_1a9f039d75f0f14e1b009bb5050b116eff" kind="function"><name>getInstance</name></member>
-    <member refid="class_t_i_t_model_1ab6c6ea92cafa5431679ce704d238d95d" kind="function"><name>getDefaultGitValues</name></member>
-    <member refid="class_t_i_t_model_1a8dc49e6ebeb0a3f8185d0bdbe1490b8b" kind="function"><name>getGitTexts</name></member>
-    <member refid="class_t_i_t_model_1a881f5fb195248b2555edcfbd31b4cac3" kind="function"><name>getDefaultPreferences</name></member>
-    <member refid="class_t_i_t_model_1adfb1158907e723000d907eb7ecb2587f" kind="function"><name>getConfigFile</name></member>
-    <member refid="class_t_i_t_model_1a20f4413cbc37ce732b7871a68de08943" kind="function"><name>getOrCreateConfigTree</name></member>
-    <member refid="class_t_i_t_model_1ac9f09431b272a4c0b90e2c41b3dc9dca" kind="function"><name>getConfigTable</name></member>
-    <member refid="class_t_i_t_model_1a2e42397d0a6622ab762c12b878e0a60d" kind="function"><name>getKeysTree</name></member>
-    <member refid="class_t_i_t_model_1a5c24de194bbfca38b8fb65e72aef3774" kind="function"><name>getStyleTree</name></member>
-    <member refid="class_t_i_t_model_1a03f1af57b4cd5c8a5dbe2656f21bd6b2" kind="function"><name>getDefaultStyleTree</name></member>
-    <member refid="class_t_i_t_model_1a16593b144d3c8acfcdf75acf47da527e" kind="function"><name>getOrCreateDefaultThemeText</name></member>
+    <member refid="class_t_i_t_model_1af747b69b0039d2f30842be945a707501" kind="function"><name>getInstance</name></member>
+    <member refid="class_t_i_t_model_1a33809075fb8fcb6e4fcdeea20f51e21f" kind="function"><name>getDefaultGitValues</name></member>
+    <member refid="class_t_i_t_model_1adb8baa39bdd408415d84ddb72d56415f" kind="function"><name>getGitTexts</name></member>
+    <member refid="class_t_i_t_model_1ae629eae3932410439a93b774926f9fac" kind="function"><name>getDefaultPreferences</name></member>
+    <member refid="class_t_i_t_model_1a4b543960c862dbda1ce7fea907160def" kind="function"><name>getActiveCommit</name></member>
+    <member refid="class_t_i_t_model_1a0b13bf112b4aa56969bfeb9c20876d21" kind="function"><name>getActiveFile</name></member>
+    <member refid="class_t_i_t_model_1a4c583cbfaa424e95db325ddd2eea1c1c" kind="function"><name>getConfigFile</name></member>
+    <member refid="class_t_i_t_model_1afb643ffcb49a7d1bd0b6b54fb029efb7" kind="function"><name>getOrCreateConfigTree</name></member>
+    <member refid="class_t_i_t_model_1a5830fcb557a7c5fbe8036e9f525c119a" kind="function"><name>getConfigTable</name></member>
+    <member refid="class_t_i_t_model_1a4b834b08ff986f82fe367c2834d5cb3d" kind="function"><name>getKeysTree</name></member>
+    <member refid="class_t_i_t_model_1a76583a948377bba6a1b82b0afee1c9a0" kind="function"><name>getStyleTree</name></member>
+    <member refid="class_t_i_t_model_1adeefa23eebc7489785a075be8f878481" kind="function"><name>getDefaultStyleTree</name></member>
+    <member refid="class_t_i_t_model_1ad4eb1a9ede76e26715ac2b18e720a028" kind="function"><name>getOrCreateDefaultThemeText</name></member>
   </compound>
   <compound refid="class_t_i_t_processor" kind="class"><name>TITProcessor</name>
     <member refid="class_t_i_t_processor_1a62ebf3b8bb3c83d317502c240b3d2251" kind="variable"><name>confirmTimeoutMs</name></member>
+    <member refid="class_t_i_t_processor_1a9fd602364e5179154a3e798e817ed2dc" kind="variable"><name>defaultDescriptionIndent</name></member>
+    <member refid="class_t_i_t_processor_1a1a2404953039d3705e69775dcb3339e0" kind="variable"><name>defaultMinSplitDiffWidth</name></member>
+    <member refid="class_t_i_t_processor_1ae0e5e3f0a4911d2a303b334e16dd29eb" kind="variable"><name>toastPreviewLength</name></member>
     <member refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" kind="variable"><name>model</name></member>
     <member refid="class_t_i_t_processor_1a98ca4d57edbe738040b1717a8a5c46d8" kind="variable"><name>git</name></member>
-    <member refid="class_t_i_t_processor_1aa477429b377d3adfd688ee4c01f8bd95" kind="variable"><name>pendingInputCommand</name></member>
     <member refid="class_t_i_t_processor_1a45e2702bc2b51cf40148886a9e7e6353" kind="variable"><name>events</name></member>
     <member refid="class_t_i_t_processor_1a9ac9e473cacf9a52a5c47c9cb554f000" kind="variable"><name>commands</name></member>
+    <member refid="class_t_i_t_processor_1aab12f59f48043c2cdcd457db7d2d277a" kind="variable"><name>inputCommands</name></member>
     <member refid="class_t_i_t_processor_1a4492b159f8114ed3cf9cdf61e948bbcb" kind="variable"><name>confirmations</name></member>
     <member refid="class_t_i_t_processor_1aa767212ed1244476dfb454c34179564a" kind="variable"><name>confirmedCommands</name></member>
     <member refid="class_t_i_t_processor_1a6e4bcb9f258b044b392acc275bebff84" kind="function"><name>TITProcessor</name></member>
@@ -1069,6 +472,7 @@
     <member refid="class_t_i_t_processor_1a96923f030d709722aba7a99997188f85" kind="function"><name>setConfirmation</name></member>
     <member refid="class_t_i_t_processor_1abbf7cac88e38875519b8d2fd21594d76" kind="function"><name>setPreferenceAutoUpdate</name></member>
     <member refid="class_t_i_t_processor_1a03fd34a70f8f65782f8710b9e7063f3d" kind="function"><name>cancelMode</name></member>
+    <member refid="class_t_i_t_processor_1a4bfc2067f87aff9f7c47092d3ba0b489" kind="function"><name>readSelectedCommitFiles</name></member>
     <member refid="class_t_i_t_processor_1a58159dac60bfe9a9988c95eb48200328" kind="function"><name>timerCallback</name></member>
     <member refid="class_t_i_t_processor_1ae67655ae448ad5cb37cd023e3d4f3107" kind="function"><name>valueTreePropertyChanged</name></member>
     <member refid="class_t_i_t_processor_1a1a65838dfb8e2b7c964245ac73fbde22" kind="function"><name>valueTreeChildAdded</name></member>
@@ -1102,6 +506,7 @@
     <member refid="class_t_i_t_run_processor_1aaca90d69218d6f96579f4e9fde25c72b" kind="function"><name>restart</name></member>
     <member refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" kind="function"><name>clearHistory</name></member>
     <member refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" kind="function"><name>run</name></member>
+    <member refid="class_t_i_t_run_processor_1a5b00dfa5408a7c8949b525e3e22719a3" kind="function"><name>addOutput</name></member>
     <member refid="class_t_i_t_run_processor_1a0aab39a9b14cf7bdd6bfa5f18e12bd5c" kind="function"><name>close</name></member>
     <member refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" kind="function"><name>writePendingData</name></member>
     <member refid="class_t_i_t_run_processor_1a66a5f91565cd69fbc9a3b005d41a87f1" kind="function"><name>start</name></member>
@@ -1116,24 +521,29 @@
     <member refid="class_t_i_t_run_processor_1a0d58eb0ca551c244264c702e3229e3f0" kind="function"><name>addInput</name></member>
     <member refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" kind="function"><name>setPendingInput</name></member>
     <member refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" kind="function"><name>prepare</name></member>
+    <member refid="class_t_i_t_run_processor_1ad0fe7f38803def5aaa9b240e2fe43705" kind="function"><name>resetBuffer</name></member>
     <member refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" kind="function"><name>getWinsize</name></member>
-    <member refid="class_t_i_t_run_processor_1a6fe951fd19a40db6845b5818be7b00e6" kind="function"><name>createTTY</name></member>
+    <member refid="class_t_i_t_run_processor_1aa1abb0391688d637b4ef1caf827a4aec" kind="function"><name>createTTY</name></member>
   </compound>
   <compound refid="class_t_i_t_style" kind="class"><name>TITStyle</name>
     <member refid="class_t_i_t_style_1ae1deb933a487dde875e93c4cdac825fa" kind="variable"><name>state</name></member>
     <member refid="class_t_i_t_style_1abc2fd8c0afc94bbb84c73a43f4ede889" kind="function"><name>TITStyle</name></member>
     <member refid="class_t_i_t_style_1a4218ca121c5157186644d66ed13f5eb9" kind="function"><name>~TITStyle</name></member>
     <member refid="class_t_i_t_style_1a74b208845146b8c7c282d04ec2c077ef" kind="function"><name>drawLabel</name></member>
+    <member refid="class_t_i_t_style_1a58fa5e9e7ed8d98b579408285beeab12" kind="function"><name>getLineGraphics</name></member>
+    <member refid="class_t_i_t_style_1a926f6123be63f9d364fe4b4681a9f678" kind="function"><name>getTokenColourId</name></member>
+    <member refid="class_t_i_t_style_1a5516e7a591f7d251a3cd398435e5d33e" kind="function"><name>addTokenRuns</name></member>
   </compound>
   <compound refid="class_t_i_t_view" kind="class"><name>TITView</name>
+    <member refid="class_t_i_t_view_1a775913df3cc1dd814e17777efb981561" kind="variable"><name>events</name></member>
     <member refid="class_t_i_t_view_1a4c017ffc2144cbd2acea12fe7a74f61e" kind="variable"><name>commandIds</name></member>
     <member refid="class_t_i_t_view_1a43208a374f1e6479c11f8224c3da003b" kind="variable"><name>panel</name></member>
     <member refid="class_t_i_t_view_1af8f381aec67f0ea3d082db823dc2dbd7" kind="variable"><name>editor</name></member>
+    <member refid="class_t_i_t_view_1a317aa1eef7c26e2f6e9951907f4c49b7" kind="variable"><name>consolePane</name></member>
     <member refid="class_t_i_t_view_1a9b6b69f7306191bdf7c595cc9b6bd237" kind="variable"><name>consoleView</name></member>
     <member refid="class_t_i_t_view_1a5bf3967491f552d3c406c97a2359822b" kind="variable"><name>inputView</name></member>
     <member refid="class_t_i_t_view_1ad2c67b9307f44b02dd256187317d3b0c" kind="variable"><name>historyView</name></member>
     <member refid="class_t_i_t_view_1a555db81d9834cd59e224f5b855a9f517" kind="variable"><name>messageBox</name></member>
-    <member refid="class_t_i_t_view_1a775913df3cc1dd814e17777efb981561" kind="variable"><name>events</name></member>
     <member refid="class_t_i_t_view_1ae84c43071df78c48f15fe5cabb0dee80" kind="function"><name>TITView</name></member>
     <member refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf" kind="function"><name>~TITView</name></member>
     <member refid="class_t_i_t_view_1a4863d92f31fb8ba598677efe884a35f9" kind="function"><name>paint</name></member>
@@ -1151,200 +561,86 @@
     <member refid="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" kind="function"><name>setActiveView</name></member>
     <member refid="class_t_i_t_view_1af101a00d5db2bf7805ff8b0f4e1ffa33" kind="function"><name>showMessageBox</name></member>
     <member refid="class_t_i_t_view_1af3c0441e18d92324134a482abdcc3e8d" kind="function"><name>valueTreePropertyChanged</name></member>
-    <member refid="class_t_i_t_view_1a1214191e0aa7cf0fda864dd04720c4b7" kind="function"><name>isInputMode</name></member>
-    <member refid="class_t_i_t_view_1a151f8b70f024e165ddc169b587b62ca2" kind="function"><name>isSubmitCommand</name></member>
+    <member refid="class_t_i_t_view_1aeee82c1a0e20dc0c7c28a1af164f8d18" kind="function"><name>isInputMode</name></member>
+    <member refid="class_t_i_t_view_1a5c6897a828f4ce9f6aa9ee992efb5316" kind="function"><name>isSingleLineInputMode</name></member>
+    <member refid="class_t_i_t_view_1a2b3f1c67d08a114ede2053983165035b" kind="function"><name>isSubmitCommand</name></member>
   </compound>
   <compound refid="class_viewer_pane" kind="class"><name>ViewerPane</name>
-    <member refid="class_viewer_pane_1af98a6fc51f13455d16f43876d55835f0" kind="variable"><name>onLayoutModeChanged</name></member>
-    <member refid="class_viewer_pane_1af2203fd4f18e07fa6bb51ccbbbba748e" kind="variable"><name>onCopySha</name></member>
-    <member refid="class_viewer_pane_1a502715f275cc17af3454969e8ad64bac" kind="variable"><name>borderCells</name></member>
-    <member refid="class_viewer_pane_1a5776d81f705e28b104191d6f5eb94fbe" kind="variable"><name>defaultMinSplitWidth</name></member>
-    <member refid="class_viewer_pane_1ae6cb640c9457ac3a60c34625e8ecdedf" kind="variable"><name>rootState</name></member>
-    <member refid="class_viewer_pane_1a051b66c9a7efb542addc76e3e273c0de" kind="variable"><name>currentCommit</name></member>
-    <member refid="class_viewer_pane_1a0789f3aa03ee36040f5afd5d98176119" kind="variable"><name>currentFile</name></member>
+    <member refid="class_viewer_pane_1a5ad000b80d7d7a449fefff45aed02db4" kind="variable"><name>metadataCardHeight</name></member>
     <member refid="class_viewer_pane_1ab25892b1cfb6847cc01900ff3b666a36" kind="variable"><name>consoleView</name></member>
     <member refid="class_viewer_pane_1af39fbb30dfcbe22ecb6fe95c92fde8a7" kind="variable"><name>splitEditor</name></member>
-    <member refid="class_viewer_pane_1a3297fd689096f230ce63eb7c13fb3440" kind="variable"><name>showingSplit</name></member>
-    <member refid="class_viewer_pane_1aa59b2237dd6b5eec55e863bc9dd3dc58" kind="variable"><name>lastEffectiveSplit</name></member>
-    <member refid="class_viewer_pane_1a06bd6a4f51894eca7b378997aada9fd0" kind="variable"><name>lastInnerWidth</name></member>
-    <member refid="class_viewer_pane_1acaccfb70626d188f25747713b7ad3e04" kind="function"><name>ViewerPane</name></member>
-    <member refid="class_viewer_pane_1a3e4ed903b161fe7c69483ac374bce15b" kind="function"><name>~ViewerPane</name></member>
+    <member refid="class_viewer_pane_1aabd89b6967f24f1db97d11d537b7b59c" kind="variable"><name>events</name></member>
+    <member refid="class_viewer_pane_1a845a939133d11545f4c540279fbc6b5b" kind="variable"><name>navigation</name></member>
+    <member refid="class_viewer_pane_1a1808aedf20157f6f6ac990db5273031f" kind="function"><name>ViewerPane</name></member>
+    <member refid="class_viewer_pane_1a04be4a59f8c22b2dc1f6b77aa02e55f9" kind="function"><name>~ViewerPane</name></member>
     <member refid="class_viewer_pane_1af595157d2c0fb2795bb5cee393fed4b5" kind="function"><name>paint</name></member>
     <member refid="class_viewer_pane_1a64c7cb468a30077929fad3eff4a65d2e" kind="function"><name>resized</name></member>
     <member refid="class_viewer_pane_1a1dc2b8c92b13ab3fa6e8397e4586fc6a" kind="function"><name>focusGained</name></member>
     <member refid="class_viewer_pane_1ab577ad50e3fc31cf3cae71e5c0a9e8ca" kind="function"><name>mouseDown</name></member>
-    <member refid="class_viewer_pane_1a5eeb896f56ec389d62d546d92a8e4707" kind="function"><name>setTarget</name></member>
-    <member refid="class_viewer_pane_1a54b3361fa310be331cc6ae1ed1a4f500" kind="function"><name>setSplitContent</name></member>
-    <member refid="class_viewer_pane_1ade90808a6038781ff10afb098951596a" kind="function"><name>showConsoleMode</name></member>
-    <member refid="class_viewer_pane_1a352a06968b6808d8084f89023d138e04" kind="function"><name>updateStubVisibility</name></member>
-    <member refid="class_viewer_pane_1a64e8d75314d7f16e6daec2cf96d04e92" kind="function"><name>isSplitEffective</name></member>
-    <member refid="class_viewer_pane_1a469e757b6552e9c4694553cc451bb912" kind="function"><name>getInnerWidth</name></member>
-    <member refid="class_viewer_pane_1a447f1743375fda72896fd3c4dd146c51" kind="function"><name>getMinSplitWidth</name></member>
-    <member refid="class_viewer_pane_1a8bd39da41a13415a7a8f774dd039563f" kind="function"><name>updateTitle</name></member>
+    <member refid="class_viewer_pane_1a1547935396e805a2df100b676af0f554" kind="function"><name>valueTreePropertyChanged</name></member>
+    <member refid="class_viewer_pane_1a9ab783a87c6f82e50756c6f938e69e69" kind="function"><name>registerEvents</name></member>
+    <member refid="class_viewer_pane_1af3abf51efdb5532ed619d429df3486b1" kind="function"><name>setEditors</name></member>
+    <member refid="class_viewer_pane_1ab58b56d301d1e7bf5a0be3976e234c94" kind="function"><name>jumpToPattern</name></member>
   </compound>
-  <compound refid="structmap_1_1_working_tree" kind="struct"><name>map::WorkingTree</name>
-    <member refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18" kind="enum"><name>value</name></member>
-    <member refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18aaaa78ec24cf71e758b484710c974622c" kind="enumvalue"><name>clean</name></member>
-    <member refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" kind="enumvalue"><name>dirty</name></member>
-    <member refid="structmap_1_1_working_tree_1a2b21fb0072c2c58dda0683502f5e8104" kind="function"><name>WorkingTree</name></member>
-    <member refid="structmap_1_1_working_tree_1a7026026ba6f1db9d31e6413fd790f287" kind="function"><name>getInstance</name></member>
+  <compound refid="namespacejam" kind="namespace"><name>jam</name>
   </compound>
-  <compound refid="namespace_project_info" kind="namespace"><name>ProjectInfo</name>
-    <member refid="namespace_project_info_1a50f49d766351ea9313f67b3f30aa014d" kind="variable"><name>projectName</name></member>
-    <member refid="namespace_project_info_1a9b435df60395ecec1378ecbaba7ccb75" kind="variable"><name>companyName</name></member>
-    <member refid="namespace_project_info_1a75557edf46fa8becc81d2bff04c4c24b" kind="variable"><name>legalCompanyName</name></member>
-    <member refid="namespace_project_info_1a7e092322572cc0554d2ee7e6963b22fe" kind="variable"><name>versionString</name></member>
-    <member refid="namespace_project_info_1a3dfad1d1308874f47f13297fa6e93c49" kind="variable"><name>versionNumber</name></member>
-    <member refid="namespace_project_info_1a53f184d022499b38a6958b0ea2e88ab9" kind="variable"><name>productWebsite</name></member>
-    <member refid="namespace_project_info_1a9f61dfba4aab183c0a33c730776e3227" kind="variable"><name>companyEmail</name></member>
-    <member refid="namespace_project_info_1a8bc2cb4961d15c8b81888e1dafbeca41" kind="variable"><name>presetExtension</name></member>
-    <member refid="namespace_project_info_1aa30ca45a1228a1a11b2ecb2f3177ef06" kind="variable"><name>presetDefault</name></member>
+  <compound refid="namespacejam_1_1_model" kind="namespace"><name>jam::Model</name>
   </compound>
-  <compound refid="namespacestd" kind="namespace"><name>std</name>
+  <compound refid="namespacejuce" kind="namespace"><name>juce</name>
   </compound>
-  <compound refid="_banner_view_8cpp" kind="file"><name>BannerView.cpp</name>
+  <compound refid="namespacejuce_1_1_value" kind="namespace"><name>juce::Value</name>
+  </compound>
+  <compound refid="namespacejuce_1_1_value_tree" kind="namespace"><name>juce::ValueTree</name>
   </compound>
   <compound refid="_banner_view_8h" kind="file"><name>BannerView.h</name>
   </compound>
-  <compound refid="_branch_view_8cpp" kind="file"><name>BranchView.cpp</name>
-  </compound>
   <compound refid="_branch_view_8h" kind="file"><name>BranchView.h</name>
-  </compound>
-  <compound refid="_commit_inspect_modal_8cpp" kind="file"><name>CommitInspectModal.cpp</name>
   </compound>
   <compound refid="_commit_inspect_modal_8h" kind="file"><name>CommitInspectModal.h</name>
   </compound>
-  <compound refid="_conflict_view_8cpp" kind="file"><name>ConflictView.cpp</name>
-  </compound>
   <compound refid="_conflict_view_8h" kind="file"><name>ConflictView.h</name>
   </compound>
-  <compound refid="_console_view_8cpp" kind="file"><name>ConsoleView.cpp</name>
+  <compound refid="_console_document_8h" kind="file"><name>ConsoleDocument.h</name>
   </compound>
   <compound refid="_console_view_8h" kind="file"><name>ConsoleView.h</name>
   </compound>
-  <compound refid="_files_pane_8cpp" kind="file"><name>FilesPane.cpp</name>
-  </compound>
   <compound refid="_files_pane_8h" kind="file"><name>FilesPane.h</name>
-  </compound>
-  <compound refid="_files_8h" kind="file"><name>Files.h</name>
-  </compound>
-  <compound refid="_generated_8cpp" kind="file"><name>Generated.cpp</name>
-  </compound>
-  <compound refid="_generated_8h" kind="file"><name>Generated.h</name>
-  </compound>
-  <compound refid="_identifiers_8h" kind="file"><name>Identifiers.h</name>
-  </compound>
-  <compound refid="_project_info_8h" kind="file"><name>ProjectInfo.h</name>
-  </compound>
-  <compound refid="_text_8h" kind="file"><name>Text.h</name>
-  </compound>
-  <compound refid="_help_modal_8cpp" kind="file"><name>HelpModal.cpp</name>
   </compound>
   <compound refid="_help_modal_8h" kind="file"><name>HelpModal.h</name>
   </compound>
-  <compound refid="_history_view_8cpp" kind="file"><name>HistoryView.cpp</name>
-  </compound>
   <compound refid="_history_view_8h" kind="file"><name>HistoryView.h</name>
   </compound>
-  <compound refid="_input_view_8cpp" kind="file"><name>InputView.cpp</name>
-  </compound>
   <compound refid="_input_view_8h" kind="file"><name>InputView.h</name>
-  </compound>
-  <compound refid="_logo_8cpp" kind="file"><name>Logo.cpp</name>
-    <member refid="_logo_8cpp_1aa4f64d5682262d98f401c260e40268ad" kind="function"><name>getLogo</name></member>
   </compound>
   <compound refid="_logo_8h" kind="file"><name>Logo.h</name>
     <member refid="_logo_8h_1ac2c2d3662780ec54977a5162d6445d82" kind="function"><name>getLogo</name></member>
   </compound>
-  <compound refid="_main_8cpp" kind="file"><name>Main.cpp</name>
-    <member refid="_main_8cpp_1a7eacf8422a0bf113fc72a4ecc24fac25" kind="variable"><name>flagArgIndex</name></member>
-    <member refid="_main_8cpp_1ab112c8dd220252b8308c8882da65e1b1" kind="variable"><name>flagOnlyArgumentCount</name></member>
-    <member refid="_main_8cpp_1a7acf77a34105a7f2515653c4864271fe" kind="variable"><name>bannerRows</name></member>
-    <member refid="_main_8cpp_1a9e829d663254bc1194b28d474a86f897" kind="function"><name>printError</name></member>
-    <member refid="_main_8cpp_1a2bbde775f6db9f0e32cf9455a2ead1b7" kind="function"><name>writeVersion</name></member>
-    <member refid="_main_8cpp_1a25aaece57190448f6fa002b2a0ee1320" kind="function"><name>writeHelp</name></member>
-    <member refid="_main_8cpp_1a7d9675f37abf4a300b3410d104c8a77b" kind="function"><name>isTerminalInput</name></member>
-    <member refid="_main_8cpp_1a6f06085b02e0ad301adcc85196bbb128" kind="function"><name>isTerminalOutput</name></member>
-    <member refid="_main_8cpp_1ae9d877f9869f83faff0544aedad5fc64" kind="function"><name>getFlags</name></member>
-    <member refid="_main_8cpp_1a1e67ae682da8e9bfbdcf6f117d1abcf3" kind="function"><name>getFlagWord</name></member>
-    <member refid="_main_8cpp_1afb02b5626c49184a9490e83715fd7d5c" kind="function"><name>runArguments</name></member>
-  </compound>
-  <compound refid="_menu_view_8cpp" kind="file"><name>MenuView.cpp</name>
-  </compound>
   <compound refid="_menu_view_8h" kind="file"><name>MenuView.h</name>
   </compound>
-  <compound refid="_separator_8cpp" kind="file"><name>Separator.cpp</name>
+  <compound refid="_search_bar_8h" kind="file"><name>SearchBar.h</name>
   </compound>
   <compound refid="_separator_8h" kind="file"><name>Separator.h</name>
   </compound>
-  <compound refid="_spinner_8cpp" kind="file"><name>Spinner.cpp</name>
-  </compound>
   <compound refid="_spinner_8h" kind="file"><name>Spinner.h</name>
-  </compound>
-  <compound refid="_text_view_8cpp" kind="file"><name>TextView.cpp</name>
   </compound>
   <compound refid="_text_view_8h" kind="file"><name>TextView.h</name>
   </compound>
-  <compound refid="_timeline_pane_8cpp" kind="file"><name>TimelinePane.cpp</name>
-  </compound>
   <compound refid="_timeline_pane_8h" kind="file"><name>TimelinePane.h</name>
-  </compound>
-  <compound refid="_t_i_t_git_processor_8cpp" kind="file"><name>TITGitProcessor.cpp</name>
-    <member refid="_t_i_t_git_processor_8cpp_1a24481653e7a08dffa6be3ca9b66e77a9" kind="variable"><name>nullTerminatorBytes</name></member>
   </compound>
   <compound refid="_t_i_t_git_processor_8h" kind="file"><name>TITGitProcessor.h</name>
   </compound>
-  <compound refid="_t_i_t_model_8cpp" kind="file"><name>TITModel.cpp</name>
-    <member refid="_t_i_t_model_8cpp_1a72c50197830e4ac9d7cba437f106ffe2" kind="variable"><name>menuModesText</name></member>
-    <member refid="_t_i_t_model_8cpp_1a5489909958ce8205108b6812f17e9b04" kind="variable"><name>allMenuModesText</name></member>
-    <member refid="_t_i_t_model_8cpp_1aa67907b320687fa50edf4d7469a0b8f4" kind="variable"><name>cancelModesText</name></member>
-    <member refid="_t_i_t_model_8cpp_1a3af6818c6f70fea369430ff941111183" kind="variable"><name>commandModes</name></member>
-    <member refid="_t_i_t_model_8cpp_1ab438e113f3da37c527e6b0ffa5dcfc6e" kind="function"><name>toKeyType</name></member>
-    <member refid="_t_i_t_model_8cpp_1a67c321bf0984966d61f03d30b3d0c167" kind="function"><name>setStyleTree</name></member>
-  </compound>
   <compound refid="_t_i_t_model_8h" kind="file"><name>TITModel.h</name>
-  </compound>
-  <compound refid="_t_i_t_processor_8cpp" kind="file"><name>TITProcessor.cpp</name>
-    <member refid="_t_i_t_processor_8cpp_1a1abed603f7d198d97974221b19b16065" kind="function"><name>getOperationText</name></member>
-    <member refid="_t_i_t_processor_8cpp_1a64da8b481bee7af9b9c8b70f63c346ae" kind="function"><name>getBranchText</name></member>
-    <member refid="_t_i_t_processor_8cpp_1a22e8ffcf387e43365d131017a148677a" kind="function"><name>getRemoteText</name></member>
-    <member refid="_t_i_t_processor_8cpp_1a8bf19f35ca851d96502595e1f11e5cb3" kind="function"><name>getWorkingTreeText</name></member>
-    <member refid="_t_i_t_processor_8cpp_1aff519d7dfca8dad95546fccd7dc003ad" kind="function"><name>getTimelineText</name></member>
-    <member refid="_t_i_t_processor_8cpp_1ada1311f5e834042bcfb1f73889c0f97d" kind="function"><name>getTimelineDescription</name></member>
-    <member refid="_t_i_t_processor_8cpp_1aa0891e2dd4f18f58a26cdc3e02089abf" kind="function"><name>getLfsText</name></member>
-    <member refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" kind="function"><name>getFooterHint</name></member>
-    <member refid="_t_i_t_processor_8cpp_1ae3f726250fa522c5da9f58fd5de8c35c" kind="function"><name>setHeaderRow</name></member>
-    <member refid="_t_i_t_processor_8cpp_1a8e3bd57eccbe6eadbcc32930dfe4af08" kind="function"><name>addMenuItem</name></member>
-    <member refid="_t_i_t_processor_8cpp_1a4d49922637d3fbe56b6cb48b007c7bda" kind="function"><name>addMenuSeparator</name></member>
-    <member refid="_t_i_t_processor_8cpp_1a747d66bbea5fc1d12b80052139bcc8c8" kind="function"><name>addNormalMenuItems</name></member>
-    <member refid="_t_i_t_processor_8cpp_1a0947d5c32efc25354d84a9a8a4f1e23d" kind="function"><name>formatText</name></member>
   </compound>
   <compound refid="_t_i_t_processor_8h" kind="file"><name>TITProcessor.h</name>
   </compound>
-  <compound refid="_t_i_t_processor_history_8cpp" kind="file"><name>TITProcessorHistory.cpp</name>
-    <member refid="_t_i_t_processor_history_8cpp_1a61746d24adb701aa5be1a6b9eceda5ab" kind="function"><name>getActiveCommit</name></member>
-    <member refid="_t_i_t_processor_history_8cpp_1a82515ce51fb6c5eb34804e0c7bae3fb5" kind="function"><name>getActiveFile</name></member>
-  </compound>
-  <compound refid="_t_i_t_run_processor_8cpp" kind="file"><name>TITRunProcessor.cpp</name>
-    <member refid="_t_i_t_run_processor_8cpp_1adfa8d1393c1981da9bd529ae20ee7e49" kind="variable"><name>virtualBlockSize</name></member>
-  </compound>
   <compound refid="_t_i_t_run_processor_8h" kind="file"><name>TITRunProcessor.h</name>
-  </compound>
-  <compound refid="_t_i_t_style_8cpp" kind="file"><name>TITStyle.cpp</name>
-    <member refid="_t_i_t_style_8cpp_1accbfad66aa8c64592c8b2651ebf63d48" kind="function"><name>getOperationColourId</name></member>
-    <member refid="_t_i_t_style_8cpp_1a984dc79a761b508920c04a6e04447a01" kind="function"><name>getTimelineColourId</name></member>
-    <member refid="_t_i_t_style_8cpp_1a4681268bf864257af870e0dc88a6b45c" kind="function"><name>getHeaderColourId</name></member>
   </compound>
   <compound refid="_t_i_t_style_8h" kind="file"><name>TITStyle.h</name>
   </compound>
-  <compound refid="_t_i_t_view_8cpp" kind="file"><name>TITView.cpp</name>
-  </compound>
   <compound refid="_t_i_t_view_8h" kind="file"><name>TITView.h</name>
-  </compound>
-  <compound refid="_viewer_pane_8cpp" kind="file"><name>ViewerPane.cpp</name>
   </compound>
   <compound refid="_viewer_pane_8h" kind="file"><name>ViewerPane.h</name>
   </compound>
-  <compound refid="dir_84fc5dba3506812825191c0c043e3c97" kind="dir"><name>generated</name>
+  <compound refid="dir_74389ed8173ad57b461b9d623a1f3867" kind="dir"><name>Source</name>
   </compound>
 </doxygenindex>

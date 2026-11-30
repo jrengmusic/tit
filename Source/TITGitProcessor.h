@@ -377,9 +377,14 @@ public:
     static juce::String getRepositoryName (const juce::String& url);
 
     /**
-     * @brief Checks whether @p url is a well-formed SSH or HTTPS git URL.
-     * @param url  Candidate remote URL.
-     * @return True when @p url is valid.
+     * @brief Checks whether @p url is a valid remote or local git repository address.
+     *
+     * Accepts scheme URLs (`https://`, `http://`, `ssh://`, `git://`, `file:///`),
+     * SCP-style SSH (`user@host:path`), and local paths (`/`, `~/`, `./`, `../`),
+     * rejecting empty strings, bare prefixes, and whitespace.
+     *
+     * @param url  Candidate remote or repository URL.
+     * @return True when @p url matches a valid git address pattern.
      */
     static bool isValidUrl (const juce::String& url);
 
@@ -525,8 +530,6 @@ private:
     static constexpr int upstreamField { 6 };
     static constexpr int trackField { 7 };
     static constexpr const char* lineEnding { "\n" };
-    static constexpr int minHttpUrlLength { 8 };
-
     const juce::Identifier titTag { jam::Format::toType (Id::tit) };
     const juce::Identifier gitTag { jam::Format::toType (Id::git) };
     TITModel& model;

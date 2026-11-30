@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_files_pane_1_1_folder_entry" kind="struct" language="C++" prot="private">
+    <compoundname>FilesPane::FolderEntry</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_files_pane_1_1_folder_entry_1a2bfb696f969c8ad9d8e4b84c19f55af0" prot="public" static="no" mutable="no">
+        <type>juce::String</type>
+        <definition>juce::String FilesPane::FolderEntry::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>FilesPane::FolderEntry::name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/FilesPane.h" line="49" column="22" bodyfile="Source/FilesPane.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_files_pane_1_1_folder_entry_1a5130f1fddc22e21fe162a40db87c016b" prot="public" static="no" mutable="no">
+        <type>std::map&lt; juce::String, std::unique_ptr&lt; FolderEntry &gt; &gt;</type>
+        <definition>std::map&lt;juce::String, std::unique_ptr&lt;FolderEntry&gt; &gt; FilesPane::FolderEntry::folders</definition>
+        <argsstring></argsstring>
+        <name>folders</name>
+        <qualifiedname>FilesPane::FolderEntry::folders</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/FilesPane.h" line="50" column="18" bodyfile="Source/FilesPane.h" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_files_pane_1_1_folder_entry_1a356329a5d25c55df71a3d0b86a8e527d" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; juce::ValueTree &gt;</type>
+        <definition>std::vector&lt;juce::ValueTree&gt; FilesPane::FolderEntry::files</definition>
+        <argsstring></argsstring>
+        <name>files</name>
+        <qualifiedname>FilesPane::FolderEntry::files</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/FilesPane.h" line="51" column="21" bodyfile="Source/FilesPane.h" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_files_pane_1_1_folder_entry_1aaf1d20bc1180be04939fd3f5a96c4523" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int FilesPane::FolderEntry::addedCount</definition>
+        <argsstring></argsstring>
+        <name>addedCount</name>
+        <qualifiedname>FilesPane::FolderEntry::addedCount</qualifiedname>
+        <initializer>{ 0 }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/FilesPane.h" line="52" column="13" bodyfile="Source/FilesPane.h" bodystart="52" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_files_pane_1_1_folder_entry_1a6a277ef4b4a3e9b8c491c0db155f7a53" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int FilesPane::FolderEntry::modifiedCount</definition>
+        <argsstring></argsstring>
+        <name>modifiedCount</name>
+        <qualifiedname>FilesPane::FolderEntry::modifiedCount</qualifiedname>
+        <initializer>{ 0 }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/FilesPane.h" line="53" column="13" bodyfile="Source/FilesPane.h" bodystart="53" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_files_pane_1_1_folder_entry_1a3070c86a77ffb49a4f2c0296fe3d5f41" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int FilesPane::FolderEntry::deletedCount</definition>
+        <argsstring></argsstring>
+        <name>deletedCount</name>
+        <qualifiedname>FilesPane::FolderEntry::deletedCount</qualifiedname>
+        <initializer>{ 0 }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/FilesPane.h" line="54" column="13" bodyfile="Source/FilesPane.h" bodystart="54" bodyend="54"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/FilesPane.h" line="47" column="5" bodyfile="Source/FilesPane.h" bodystart="48" bodyend="55"/>
+    <listofallmembers>
+      <member refid="struct_files_pane_1_1_folder_entry_1aaf1d20bc1180be04939fd3f5a96c4523" prot="public" virt="non-virtual"><scope>FilesPane::FolderEntry</scope><name>addedCount</name></member>
+      <member refid="struct_files_pane_1_1_folder_entry_1a3070c86a77ffb49a4f2c0296fe3d5f41" prot="public" virt="non-virtual"><scope>FilesPane::FolderEntry</scope><name>deletedCount</name></member>
+      <member refid="struct_files_pane_1_1_folder_entry_1a356329a5d25c55df71a3d0b86a8e527d" prot="public" virt="non-virtual"><scope>FilesPane::FolderEntry</scope><name>files</name></member>
+      <member refid="struct_files_pane_1_1_folder_entry_1a5130f1fddc22e21fe162a40db87c016b" prot="public" virt="non-virtual"><scope>FilesPane::FolderEntry</scope><name>folders</name></member>
+      <member refid="struct_files_pane_1_1_folder_entry_1a6a277ef4b4a3e9b8c491c0db155f7a53" prot="public" virt="non-virtual"><scope>FilesPane::FolderEntry</scope><name>modifiedCount</name></member>
+      <member refid="struct_files_pane_1_1_folder_entry_1a2bfb696f969c8ad9d8e4b84c19f55af0" prot="public" virt="non-virtual"><scope>FilesPane::FolderEntry</scope><name>name</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

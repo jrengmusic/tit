@@ -135,6 +135,7 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 | @user-module | jam_audio_devices     | JAM Audio Device Abstractions                                                                    |
 | @user-module | jam_subprocess        | JUCE-based subprocess launcher with streaming output and byte-cap truncation                     |
 | @user-module | jam_fuzzy             | Fuzzy search (Levenshtein) and fzf-algorithm matching engine                                     |
+| @user-module | jam_syntax_tree       | Programming-language tokenizers and parsers over jam::Document                                   |
 +--------------+-----------------------+--------------------------------------------------------------------------------------------------+
 
 ## program module
@@ -165,6 +166,7 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 | jamAudioDevices     | jam_audio_devices     |
 | jamSubprocess       | jam_subprocess        |
 | jamFuzzy            | jam_fuzzy             |
+| jamSyntaxTree       | jam_syntax_tree       |
 +---------------------+-----------------------+
 
 ## program user module

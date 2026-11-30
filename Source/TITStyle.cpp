@@ -26,7 +26,7 @@ static int getTimelineColourId (const juce::ValueTree& git)
 
 static int getHeaderColourId (const juce::ValueTree& git, const juce::Identifier& rowType, bool isRight)
 {
-    static const auto resolvers ([]
+    static const auto headerColours ([]
     {
         jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, int (const juce::ValueTree&, bool)> map;
 
@@ -82,7 +82,7 @@ static int getHeaderColourId (const juce::ValueTree& git, const juce::Identifier
         return map;
     }());
 
-    return resolvers.contains (rowType) ? resolvers.get (rowType, git, isRight) : static_cast<int> (juce::Label::textColourId);
+    return headerColours.contains (rowType) ? headerColours.get (rowType, git, isRight) : static_cast<int> (juce::Label::textColourId);
 }
 
 TITStyle::TITStyle (juce::ValueTree stateToUse)
@@ -110,4 +110,175 @@ void TITStyle::drawLabel (juce::Graphics& g, juce::Label& label)
         g.setFont (getLabelFont (label));
         g.drawText (label.getText(), label.getLocalBounds(), label.getJustificationType(), true);
     }
+}
+
+static bool hasExplicitColour (const jam::AttributedString& cells, juce::Range<int> span)
+{
+    for (int index { span.getStart() }; index < span.getEnd(); ++index)
+        if (cells.at (index).colourId != jam::AttributedChar::colourIdNone)
+            return true;
+
+    return false;
+}
+
+static int getCellLengthBytes (const jam::AttributedString& cells, int index)
+{
+    if (cells.at (index).widthClass == jam::AttributedChar::spacerTail)
+        return 0;
+
+    int bytes { 0 };
+    cells.applyToCodepoints (index, [&bytes] (char32_t cp)
+    {
+        bytes += static_cast<int> (juce::CharPointer_UTF8::getBytesRequiredFor (static_cast<juce::juce_wchar> (cp)));
+    });
+    return bytes;
+}
+
+static int getKeywordColourId (int key)
+{
+    static const jam::HashMap<int, int> keywordColours {
+        { map::ConsoleKeyword::tokenFatal,        map::ColourId::consoleErrorColourId   },
+        { map::ConsoleKeyword::tokenError,        map::ColourId::consoleErrorColourId   },
+        { map::ConsoleKeyword::tokenRejected,     map::ColourId::consoleErrorColourId   },
+        { map::ConsoleKeyword::tokenConflict,     map::ColourId::consoleErrorColourId   },
+        { map::ConsoleKeyword::tokenFailed,       map::ColourId::consoleErrorColourId   },
+        { map::ConsoleKeyword::tokenAborted,      map::ColourId::consoleErrorColourId   },
+        { map::ConsoleKeyword::tokenWarning,      map::ColourId::consoleWarningColourId },
+        { map::ConsoleKeyword::tokenHint,         map::ColourId::consoleHintColourId    },
+        { map::ConsoleKeyword::tokenDiverged,     map::ColourId::consoleWarningColourId },
+        { map::ConsoleKeyword::tokenBehind,       map::ColourId::consoleWarningColourId },
+        { map::ConsoleKeyword::tokenDone,         map::ColourId::consoleSuccessColourId },
+        { map::ConsoleKeyword::tokenEverything,   map::ColourId::consoleSuccessColourId },
+        { map::ConsoleKeyword::tokenSuccessfully, map::ColourId::consoleSuccessColourId },
+        { map::ConsoleKeyword::tokenAlready,      map::ColourId::consoleSuccessColourId },
+        { map::ConsoleKeyword::tokenRemote,       map::ColourId::consoleRemoteColourId  },
+        { map::ConsoleKeyword::tokenHead,         map::ColourId::consoleRemoteColourId  },
+        { map::ConsoleKeyword::tokenOrigin,       map::ColourId::consoleRemoteColourId  },
+        { map::ConsoleKeyword::tokenBranch,       map::ColourId::consoleRemoteColourId  },
+        { map::ConsoleKeyword::tokenTag,          map::ColourId::consoleRemoteColourId  },
+        { map::ConsoleKeyword::tokenStash,        map::ColourId::consoleRemoteColourId  },
+        { map::ConsoleKeyword::tokenCommit,       map::ColourId::consoleRemoteColourId  },
+        { map::ConsoleKeyword::tokenMerge,        map::ColourId::consoleRemoteColourId  },
+        { map::ConsoleKeyword::tokenRebase,       map::ColourId::consoleRemoteColourId  },
+        { map::ConsoleKeyword::tokenPush,         map::ColourId::consoleRemoteColourId  },
+        { map::ConsoleKeyword::tokenPull,         map::ColourId::consoleRemoteColourId  },
+        { map::ConsoleKeyword::tokenFetch,        map::ColourId::consoleRemoteColourId  },
+    };
+
+    return keywordColours.contains (key) ? keywordColours.at (key) : 0;
+}
+
+int TITStyle::getTokenColourId (const jam::Document::Token& token)
+{
+    static const jam::HashMap<int, int> tokenColours {
+        { ConsoleDocument::command,        map::ColourId::consoleCommandColourId     },
+        { ConsoleDocument::finishSuccess,  map::ColourId::consoleSuccessColourId     },
+        { ConsoleDocument::finishFailure,  map::ColourId::consoleErrorColourId       },
+        { ConsoleDocument::diffAdded,      map::ColourId::consoleDiffAddedColourId   },
+        { ConsoleDocument::diffRemoved,    map::ColourId::consoleDiffRemovedColourId },
+        { ConsoleDocument::diffHunk,       map::ColourId::consoleDiffHunkColourId    },
+        { ConsoleDocument::hash,           map::ColourId::consoleHashColourId        },
+        { map::SyntaxTokenType::number,    map::ColourId::consoleNumberColourId      },
+        { map::SyntaxTokenType::string,    map::ColourId::consoleStringColourId      },
+    };
+
+    if (token.type == map::SyntaxTokenType::keyword and token.contains (Id::key))
+        return getKeywordColourId (*token.get<int> (Id::key));
+
+    return tokenColours.contains (token.type) ? tokenColours.at (token.type) : 0;
+}
+
+static void addSpanRuns (jam::AttributedGraphics& graphics, const jam::AttributedString& cells,
+                         const jam::Document::Numbers& advances, const jam::GlyphArrangement::Fonts& fonts,
+                         const jam::GlyphAtlas::Metrics& metrics, const juce::LookAndFeel& laf,
+                         int rowStart, juce::Range<int> span, float indent, float rowTop, float right, int colourId)
+{
+    if (not span.isEmpty())
+    {
+        const auto offsetX { static_cast<float> (jam::GlyphArrangement::getAdvance (advances, { rowStart, span.getStart() })) };
+        const bool shouldTint { colourId != 0 and not hasExplicitColour (cells, span) };
+        const auto tintColour { shouldTint ? laf.findColour (colourId) : juce::Colour {} };
+
+        for (auto& run : jam::GlyphArrangement::getInstance()->getDrawRuns (cells, span.getStart(), span.getEnd(),
+                                                                            { indent + offsetX, rowTop },
+                                                                            fonts, metrics, advances, right, laf, {}))
+        {
+            if (shouldTint)
+                run.colour = tintColour;
+
+            graphics.runs.add (std::move (run));
+        }
+    }
+}
+
+static std::pair<int, size_t> getCellForByte (const jam::AttributedString& cells, int cellCursor, size_t byteCursor, int rowEnd, size_t targetByte)
+{
+    while (cellCursor < rowEnd and byteCursor < targetByte)
+    {
+        byteCursor += static_cast<size_t> (getCellLengthBytes (cells, cellCursor));
+        ++cellCursor;
+    }
+
+    return { cellCursor, byteCursor };
+}
+
+void TITStyle::addTokenRuns (jam::AttributedGraphics& graphics, const jam::AttributedString& cells, const jam::Document::Numbers& advances,
+                             juce::Range<int> rowSpan, float indent, float rowTop, float right, bool isFilled) const
+{
+    const auto rowText { jam::AnsiDocument::getText (cells, rowSpan) };
+    const auto document { ConsoleDocument::parse (rowText) };
+    const auto& tokens { *document->getRoot()->get<jam::Array<jam::Document::Token>> (Id::tokens) };
+    const auto fonts { getMonoFonts() };
+    const auto metrics { getMonoMetrics() };
+    int cellCursor { rowSpan.getStart() };
+    size_t byteCursor { 0 };
+    int emittedCell { rowSpan.getStart() };
+
+    for (const auto& token : tokens)
+    {
+        if (const auto colourId { getTokenColourId (token) }; colourId != 0)
+        {
+            const auto [tokenStart, startBytes] { getCellForByte (cells, cellCursor, byteCursor, rowSpan.getEnd(), token.offset()) };
+            const auto [tokenEnd, endBytes] { getCellForByte (cells, tokenStart, startBytes, rowSpan.getEnd(), token.span.getEnd()) };
+
+            cellCursor = tokenEnd;
+            byteCursor = endBytes;
+            addSpanRuns (graphics, cells, advances, fonts, metrics, *this, rowSpan.getStart(), { emittedCell, tokenStart }, indent, rowTop, 0.0f, 0);
+            addSpanRuns (graphics, cells, advances, fonts, metrics, *this, rowSpan.getStart(), { tokenStart, tokenEnd }, indent, rowTop,
+                         tokenEnd == rowSpan.getEnd() and isFilled ? right : 0.0f, colourId);
+            emittedCell = tokenEnd;
+        }
+    }
+
+    addSpanRuns (graphics, cells, advances, fonts, metrics, *this, rowSpan.getStart(), { emittedCell, rowSpan.getEnd() },
+                 indent, rowTop, isFilled ? right : 0.0f, 0);
+}
+
+std::optional<jam::AttributedGraphics> TITStyle::getLineGraphics (const jam::Document::Element& line, float, float width, float) const
+{
+    if (static_cast<int> (state.getProperty (Id::mode)) == map::EditorMode::console
+        and line.isType<jam::AttributedString> (Id::cells)
+        and line.isType<jam::Document::Numbers> (Id::advances)
+        and line.isType<jam::Document::Tokens> (Id::row)
+        and not jam::AnsiDocument::isGridLine (line))
+    {
+        jam::AttributedGraphics graphics;
+        const auto& cells { *line.get<jam::AttributedString> (Id::cells) };
+        const auto& advances { *line.get<jam::Document::Numbers> (Id::advances) };
+        const auto indent { getLineIndent (line) };
+        const auto isFilled { line.get<bool> (Id::isFilled, false) };
+        float rowTop { 0.0f };
+
+        for (const auto& row : *line.get<jam::Document::Tokens> (Id::row))
+        {
+            addTokenRuns (graphics, cells, advances,
+                          { static_cast<int> (row.offset()), static_cast<int> (row.span.getEnd()) },
+                          indent, rowTop, width, isFilled);
+            rowTop += static_cast<float> (*row.get<double> (Id::height));
+        }
+
+        return graphics;
+    }
+
+    return {};
 }

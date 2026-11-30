@@ -1,6 +1,6 @@
 /**
  * @file SearchBar.h
- * @brief Dedicated fuzzy search input bar backed by `juce::TextEditor` and `juce::Value`.
+ * @brief Single-line prompt search bar for filtering git commit history.
  */
 
 #pragma once
@@ -9,38 +9,53 @@
 
 /**
  * @class SearchBar
- * @brief Stateless inline filter input bound directly to `Id::filterText` via `juce::Value`.
+ * @brief Single-line `jam::TextEditor` in `map::EditorMode::prompt` synced to `Id::filterText`.
  */
 class SearchBar : public juce::Component,
                   public jam::Model::Component<SearchBar>,
-                  private juce::TextEditor::Listener,
+                  private juce::ValueTree::Listener,
                   private juce::Value::Listener
 {
 public:
     /**
-     * @brief Constructs the search bar bound to `Id::filterText` on @p stateToUse.
-     * @param stateToUse  Root `TITModel::state` tree.
+     * @brief Constructs the search bar and binds its `jam::TextEditor` to @p stateToUse.
+     * @param stateToUse  Shared application `ValueTree` owning `Id::filterText`.
      */
     explicit SearchBar (juce::ValueTree stateToUse);
 
-    /** @brief Destructor detaching `juce::Value` and `juce::TextEditor` listeners. */
+    /** @brief Detaches `ValueTree` and `juce::Value` listeners. */
     ~SearchBar() override;
 
-    /** @brief Lays out the `juce::TextEditor` inside the search bar bounds. */
+    /** @brief Lays out the `jam::TextEditor` across the full component bounds. */
     void resized() override;
 
     /**
-     * @brief Forwards keyboard focus to the `juce::TextEditor`.
+     * @brief Forwards keyboard focus to the inner `jam::TextEditor`.
      * @param cause  Reason for the focus change.
      */
     void focusGained (FocusChangeType cause) override;
+
 private:
-    void textEditorTextChanged (juce::TextEditor& textEditor) override;
-    void textEditorReturnKeyPressed (juce::TextEditor& textEditor) override;
-    void textEditorEscapeKeyPressed (juce::TextEditor& textEditor) override;
+    /**
+     * @brief Replaces the editor document with @p initialText in `map::EditorMode::prompt`.
+     * @param initialText  Initial filter text to prefill.
+     */
+    void setDocument (const juce::String& initialText);
+
+    /**
+     * @brief Syncs `editor.state[Id::text]` changes back to `Id::filterText`.
+     * @param tree      Modified `ValueTree`.
+     * @param property  Identifier of the changed property.
+     */
+    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+
+    /**
+     * @brief Syncs external `Id::filterText` updates into the `jam::TextEditor` document.
+     * @param value  Changed `juce::Value`.
+     */
     void valueChanged (juce::Value& value) override;
 
-    juce::TextEditor editor;
+    jam::TextEditor editor;
     juce::Value filterValue;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (SearchBar)

@@ -2,7 +2,7 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="class_t_i_t_model" kind="class" language="C++" prot="public">
     <compoundname>TITModel</compoundname>
-    <basecompoundref refid="classjam_1_1Model" prot="public" virt="non-virtual">jam::Model</basecompoundref>
+    <basecompoundref prot="public" virt="non-virtual">jam::Model</basecompoundref>
     <includes refid="_t_i_t_model_8h" local="no">TITModel.h</includes>
     <sectiondef kind="public-func">
       <memberdef kind="function" id="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -18,77 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITModel.h" line="22" column="5" bodyfile="TITModel.cpp" bodystart="8" bodyend="65"/>
-        <references refid="namespaceId_1a0602c0282052d562b6bf83e5adf22c61" compoundref="_generated_8cpp" startline="147" endline="147">Id::activeModal</references>
-        <references refid="structjam_1_1ModelLayout_1a749e1f042253c4b43ce79d78ca2befd9">jam::ModelLayout::addParameters</references>
-        <references refid="namespaceId_1aa5e66a323e7bf8805036d116f378e22e" compoundref="_generated_8cpp" startline="152" endline="152">Id::allFiles</references>
-        <references refid="classjuce_1_1ValueTree_1a98d6f83140f913101a059e611b7dfade">juce::ValueTree::appendChild</references>
-        <references refid="namespaceId_1a67ab3194407c0d7c424fcf11cd9c74cc" compoundref="_generated_8cpp" startline="64" endline="64">Id::argumentPrefix</references>
-        <references refid="namespaceId_1a1d975ee648f68bb4cc396bb12dcea145" compoundref="_generated_8cpp" startline="65" endline="65">Id::argumentSuffix</references>
-        <references refid="namespaceId_1a6ca0380a73666f79e4420e9308189855" compoundref="_generated_8cpp" startline="154" endline="154">Id::badge</references>
-        <references refid="namespaceId_1a8006424465e298e80c8ac50a7299e845" compoundref="_generated_8cpp" startline="82" endline="82">Id::base</references>
-        <references refid="namespaceId_1af9b6c18dc68649d33a866189cc4554fe" compoundref="_generated_8cpp" startline="77" endline="77">Id::branches</references>
-        <references refid="namespaceId_1ac5c7908cf281126cba794d759bc8362f" compoundref="_generated_8cpp" startline="95" endline="95">Id::clonePath</references>
-        <references refid="namespaceId_1a1e53df7bbf90a563104cab9becc29db3" compoundref="_generated_8cpp" startline="50" endline="50">Id::commandLines</references>
-        <references refid="namespaceId_1a91b4581525e737e9e839874cc4c1c9b3" compoundref="_generated_8cpp" startline="141" endline="141">Id::compareTarget</references>
-        <references refid="namespaceId_1ae464c3bb1cfa07795b079fd452b9232e" compoundref="_generated_8cpp" startline="76" endline="76">Id::conflict</references>
-        <references refid="namespaceId_1adea1a2ab6acf45850b174d29a4f50ed2" compoundref="_generated_8cpp" startline="47" endline="47">Id::console</references>
-        <references refid="classjam_1_1Model_1ac250f7a4c969aa2d05602b9805dd63ce">jam::Model::createAndAddParameter</references>
-        <references refid="namespaceId_1a50660f8dedd9f81210c5439a7eaab832" compoundref="_generated_8cpp" startline="146" endline="146">Id::fileHistoryPath</references>
-        <references refid="namespaceId_1abcb6cc8af4130d95667ba706f70829ee" compoundref="_generated_8cpp" startline="155" endline="155">Id::fileType</references>
-        <references refid="namespaceId_1aa17f1c27ac3ebc47fa0d6ec2652623bd" compoundref="_generated_8cpp" startline="148" endline="148">Id::filterText</references>
-        <references refid="namespaceId_1ae2fa470e662b7e61c0c36e56e37edacd">Id::focusedPane</references>
-        <references refid="class_t_i_t_model_1ab6c6ea92cafa5431679ce704d238d95d" compoundref="_t_i_t_model_8cpp" startline="67" endline="88">getDefaultGitValues</references>
-        <references refid="class_t_i_t_model_1a881f5fb195248b2555edcfbd31b4cac3" compoundref="_t_i_t_model_8cpp" startline="109" endline="112">getDefaultPreferences</references>
-        <references refid="class_t_i_t_model_1a8dc49e6ebeb0a3f8185d0bdbe1490b8b" compoundref="_t_i_t_model_8cpp" startline="90" endline="107">getGitTexts</references>
-        <references refid="structjam_1_1MarkdownDocument_1a3274601229f0d8f5f67a57ecbad0d864">jam::MarkdownDocument::getOrCreate</references>
-        <references refid="classjam_1_1Model_1a322c866d6fc435eb6799562d6d6db8b1">jam::Model::getOrCreateChildWithName</references>
-        <references refid="namespaceId_1a934002dfab36fe1e35022560457d1f85" compoundref="_generated_8cpp" startline="30" endline="30">Id::git</references>
-        <references refid="namespaceId_1a8ece91879556dc6477a1c92b75640c51" compoundref="_generated_8cpp" startline="31" endline="31">Id::gitEnvironment</references>
-        <references refid="namespaceId_1a047f8ff05f7cc44743e36d5564934d84" compoundref="_generated_8cpp" startline="56" endline="56">Id::history</references>
-        <references refid="namespaceId_1a4e52dfd9e080e5e0c111181710c3478d" compoundref="_generated_8cpp" startline="138" endline="138">Id::historyState</references>
-        <references refid="namespaceId_1af2c278ae46ec07ff019881932407b711" compoundref="_generated_8cpp" startline="153" endline="153">Id::isActive</references>
-        <references refid="namespaceId_1adbd97769b1facfe7174e6756b884dbe4" compoundref="_generated_8cpp" startline="142" endline="142">Id::isAllFilesMode</references>
-        <references refid="namespaceId_1a0b6593fef7ea05ac6c8f897ac994272f" compoundref="_generated_8cpp" startline="52" endline="52">Id::isClearConfirmActive</references>
-        <references refid="namespaceId_1a5002b27f54255952a697a87b10a7b1d3" compoundref="_generated_8cpp" startline="140" endline="140">Id::isCompareMode</references>
-        <references refid="namespaceId_1ab5d503467b039155524aa4bc6ed48d27" compoundref="_generated_8cpp" startline="149" endline="149">Id::isFilterLocked</references>
-        <references refid="namespaceId_1a07d3467134f87fc87212957255f36b31" compoundref="_generated_8cpp" startline="143" endline="143">Id::isFullFileMode</references>
-        <references refid="namespaceId_1a7162576f97171f5cc7a6537c134530d6" compoundref="_generated_8cpp" startline="145" endline="145">Id::isIgnoreWhitespace</references>
-        <references refid="namespaceId_1a4c4d30516333229befa677c51bb7285f" compoundref="_generated_8cpp" startline="51" endline="51">Id::isQuitConfirmActive</references>
-        <references refid="namespaceId_1ad68a02843f242df763e5dff9e3d2c968" compoundref="_generated_8cpp" startline="144" endline="144">Id::isSplitDiff</references>
-        <references refid="namespaceId_1ae2e224db2aa9235f95ec3858590b958e" compoundref="_generated_8cpp" startline="139" endline="139">Id::isZoomed</references>
-        <references refid="namespaceId_1a64897fddd127851873b22a4bb078f8f4" compoundref="_generated_8cpp" startline="93" endline="93">Id::lastActivity</references>
-        <references refid="namespaceId_1aa69f7fa7d593317b0ce5d8e26e67d46b" compoundref="_generated_8cpp" startline="151" endline="151">Id::metadataStub</references>
-        <references refid="namespaceId_1a87a14765b01e623627392462616f3b8d">Id::mode</references>
-        <references refid="classjam_1_1Model_1afbe837fa9d9c8086381333783bb1db3b">jam::Model::Model</references>
-        <references refid="structmap_1_1_history_modal_1a15415b7c33ea7dad0c4b4b415df1635ea5ddcc7b6488e39424df95ca3e3e89977" compoundref="_identifiers_8h" startline="323">map::HistoryModal::none</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a461932d4d9be5693ea0fbc0848ab4352" compoundref="_identifiers_8h" startline="256">map::Operation::notRepo</references>
-        <references refid="namespaceId_1a1c39a371918a4ca340e506d5ab295250" compoundref="_generated_8cpp" startline="62" endline="62">Id::numCommits</references>
-        <references refid="namespaceId_1a16a3b45a9c1abd64a2cbb04fe73a3855" compoundref="_generated_8cpp" startline="55" endline="55">Id::numShellExits</references>
-        <references refid="namespaceId_1ab508301ca0ffc0a075b726cb7ddcaf67" compoundref="_generated_8cpp" startline="32" endline="32">Id::operation</references>
-        <references refid="namespaceId_1ab7862d63577bf46b1f511b130266fb38" compoundref="_generated_8cpp" startline="83" endline="83">Id::ours</references>
-        <references refid="namespacefiles_1a64566dcedc058134eeef95a19c158554" compoundref="_generated_8cpp" startline="189" endline="189">files::parameters</references>
-        <references refid="namespaceId_1a2e88183cd93630efc199f197488c100a" compoundref="_generated_8cpp" startline="61" endline="61">Id::patch</references>
-        <references refid="namespaceId_1ac0d6bb21fb6eb483624e52f9002294ab">Id::path</references>
-        <references refid="namespaceId_1a6fc02fa8e5df345c7c5389c5d75e4d08" compoundref="_generated_8cpp" startline="57" endline="57">Id::reading</references>
-        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a0d1f3d4895fc9ede0cc690c1777b3571" compoundref="_identifiers_8h" startline="184">map::GitEnvironment::ready</references>
-        <references refid="namespaceId_1a3b255dd5f8dc7fbe2a922982e4183205" compoundref="_generated_8cpp" startline="80" endline="80">Id::rebase</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" compoundref="_identifiers_8h" startline="302">map::Pane::records</references>
-        <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="58" endline="58">Id::selectedIndex</references>
-        <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
-        <references refid="namespaceId_1a6169523466bc4892cbc0439a68707489" compoundref="_generated_8cpp" startline="94" endline="94">Id::setupStep</references>
-        <references refid="namespaceId_1a3f6d0e029bcacafb33747d550c4275e4">Id::shellExited</references>
-        <references refid="namespaceId_1a6f24a9f4a5467c866975397306a1f79f" compoundref="_generated_8cpp" startline="156" endline="156">Id::sizeInfo</references>
-        <references refid="namespaceId_1a0373df11a0741f497b13b791d42c06e9" compoundref="_identifiers_8h" startline="67">Id::source</references>
-        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aa1437de9a492ebea492b5673929be7a6">map::EditorMode::startup</references>
-        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
-        <references refid="namespaceId_1aa7c5dd0deb7d402fbe8769e2f21bc780" compoundref="_generated_8cpp" startline="84" endline="84">Id::theirs</references>
-        <references refid="namespaceId_1a7350eae465d008c19a38a89f53d2bc3c" compoundref="_generated_8cpp" startline="150" endline="150">Id::toastMessage</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41eaa9ac1a090e55aacb530619f1a5f856e0" compoundref="_identifiers_8h" startline="371">map::SetupStep::welcome</references>
-        <references refid="namespaceId_1a17ad69c1be9cb5252e4f85157dc2b4db">Id::winsize</references>
-        <referencedby refid="class_t_i_t_model_1a9f039d75f0f14e1b009bb5050b116eff" compoundref="_t_i_t_model_8cpp" startline="3" endline="6">getInstance</referencedby>
-        <referencedby refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b">~TITModel</referencedby>
+        <location file="Source/TITModel.h" line="22" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -103,33 +33,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITModel.h" line="25" column="5"/>
-        <references refid="class_t_i_t_model_1adfb1158907e723000d907eb7ecb2587f" compoundref="_t_i_t_model_8cpp" startline="114" endline="117">getConfigFile</references>
-        <references refid="class_t_i_t_model_1ac9f09431b272a4c0b90e2c41b3dc9dca" compoundref="_t_i_t_model_8cpp" startline="143" endline="151">getConfigTable</references>
-        <references refid="class_t_i_t_model_1ab6c6ea92cafa5431679ce704d238d95d" compoundref="_t_i_t_model_8cpp" startline="67" endline="88">getDefaultGitValues</references>
-        <references refid="class_t_i_t_model_1a881f5fb195248b2555edcfbd31b4cac3" compoundref="_t_i_t_model_8cpp" startline="109" endline="112">getDefaultPreferences</references>
-        <references refid="class_t_i_t_model_1a03f1af57b4cd5c8a5dbe2656f21bd6b2" compoundref="_t_i_t_model_8cpp" startline="317" endline="320">getDefaultStyleTree</references>
-        <references refid="class_t_i_t_model_1a8dc49e6ebeb0a3f8185d0bdbe1490b8b" compoundref="_t_i_t_model_8cpp" startline="90" endline="107">getGitTexts</references>
-        <references refid="class_t_i_t_model_1a9f039d75f0f14e1b009bb5050b116eff" compoundref="_t_i_t_model_8cpp" startline="3" endline="6">getInstance</references>
-        <references refid="class_t_i_t_model_1a2e42397d0a6622ab762c12b878e0a60d" compoundref="_t_i_t_model_8cpp" startline="275" endline="291">getKeysTree</references>
-        <references refid="class_t_i_t_model_1a20f4413cbc37ce732b7871a68de08943" compoundref="_t_i_t_model_8cpp" startline="124" endline="141">getOrCreateConfigTree</references>
-        <references refid="class_t_i_t_model_1a16593b144d3c8acfcdf75acf47da527e" compoundref="_t_i_t_model_8cpp" startline="322" endline="328">getOrCreateDefaultThemeText</references>
-        <references refid="class_t_i_t_model_1aebabe61bde90824548d3b14c724a711c" compoundref="_t_i_t_model_8cpp" startline="119" endline="122">getPreference</references>
-        <references refid="class_t_i_t_model_1a5c24de194bbfca38b8fb65e72aef3774" compoundref="_t_i_t_model_8cpp" startline="310" endline="315">getStyleTree</references>
-        <references refid="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" compoundref="_t_i_t_model_8cpp" startline="330" endline="358">loadFromPath</references>
-        <references refid="class_t_i_t_model_1a3d0884a7bd9b072c71641af102e201d6" compoundref="_t_i_t_model_8cpp" startline="360" endline="364">setChild</references>
-        <references refid="class_t_i_t_model_1a3ddb48332aa458a7c2a4b2596e5cd90a" compoundref="_t_i_t_model_8cpp" startline="381" endline="388">setInterval</references>
-        <references refid="class_t_i_t_model_1af49b2ef0491fed1b2bf20bf15fda67d0" compoundref="_t_i_t_model_8cpp" startline="366" endline="379">setPreference</references>
-        <references refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" compoundref="_t_i_t_model_8cpp" startline="8" endline="65">TITModel</references>
+        <location file="Source/TITModel.h" line="25" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_model_1aebabe61bde90824548d3b14c724a711c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1var" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::var</ref></type>
+        <type>juce::var</type>
         <definition>juce::var TITModel::getPreference</definition>
         <argsstring>(const juce::Identifier &amp;key) const</argsstring>
         <name>getPreference</name>
         <qualifiedname>TITModel::getPreference</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
+          <type>const juce::Identifier &amp;</type>
           <declname>key</declname>
         </param>
         <briefdescription>
@@ -141,7 +54,7 @@
 <parametername>key</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Preference identifier (<computeroutput><ref refid="namespaceId_1a55a3476367e15893366c478574ffceb0" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::autoUpdate</ref></computeroutput>, <computeroutput><ref refid="namespaceId_1a05b8de340b3d580dd17be7626889aad0" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::updateInterval</ref></computeroutput>, <computeroutput><ref refid="namespaceId_1ab3c8e78ca17ec27510527ae792fe3af9" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::historyCount</ref></computeroutput>). </para>
+<para>Preference identifier (<computeroutput>Id::autoUpdate</computeroutput>, <computeroutput>Id::updateInterval</computeroutput>, <computeroutput>Id::historyCount</computeroutput>). </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -151,16 +64,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITModel.h" line="51" column="15" bodyfile="TITModel.cpp" bodystart="119" bodyend="122"/>
-        <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
-        <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
-        <references refid="namespaceId_1a7f5fbb390ae772b42dccf836da2d1566" compoundref="_generated_8cpp" startline="87" endline="87">Id::preferences</references>
-        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <referencedby refid="class_t_i_t_git_processor_1a2dd9d02ab8fa32c56c12890ac9db1568" compoundref="_t_i_t_git_processor_8cpp" startline="86" endline="104">TITGitProcessor::addJob</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a3c252d04e7b281d1dff3e4c215611405" compoundref="_t_i_t_git_processor_8cpp" startline="539" endline="550">TITGitProcessor::readFileHistory</referencedby>
-        <referencedby refid="class_t_i_t_model_1a3ddb48332aa458a7c2a4b2596e5cd90a" compoundref="_t_i_t_model_8cpp" startline="381" endline="388">setInterval</referencedby>
-        <referencedby refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b">~TITModel</referencedby>
+        <location file="Source/TITModel.h" line="75" column="15"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_model_1af49b2ef0491fed1b2bf20bf15fda67d0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -169,11 +73,11 @@
         <name>setPreference</name>
         <qualifiedname>TITModel::setPreference</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
+          <type>const juce::Identifier &amp;</type>
           <declname>key</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>const juce::String &amp;</type>
           <declname>text</declname>
         </param>
         <briefdescription>
@@ -201,16 +105,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITModel.h" line="58" column="10" bodyfile="TITModel.cpp" bodystart="366" bodyend="379"/>
-        <references refid="structjam_1_1MarkdownWriter_1ac935356326efa9be5df79224274a91a9">jam::MarkdownWriter::defaultLineWrap</references>
-        <references refid="class_t_i_t_model_1adfb1158907e723000d907eb7ecb2587f" compoundref="_t_i_t_model_8cpp" startline="114" endline="117">getConfigFile</references>
-        <references refid="structjam_1_1MarkdownWriter_1afa15e9b166d3a7830a48c90ef8924f8e">jam::MarkdownWriter::getText</references>
-        <references refid="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" compoundref="_t_i_t_model_8cpp" startline="330" endline="358">loadFromPath</references>
-        <references refid="namespaceId_1a7f5fbb390ae772b42dccf836da2d1566" compoundref="_generated_8cpp" startline="87" endline="87">Id::preferences</references>
-        <references refid="namespacefiles_1ad179350303a9d0915f5666876140deee" compoundref="_generated_8cpp" startline="188" endline="188">files::titcUser</references>
-        <references refid="namespaceId_1aa31dd51a36cc1b369f63f498441108e8">Id::value</references>
-        <referencedby refid="class_t_i_t_model_1a3ddb48332aa458a7c2a4b2596e5cd90a" compoundref="_t_i_t_model_8cpp" startline="381" endline="388">setInterval</referencedby>
-        <referencedby refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b">~TITModel</referencedby>
+        <location file="Source/TITModel.h" line="82" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_model_1a3ddb48332aa458a7c2a4b2596e5cd90a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -223,7 +118,7 @@
           <declname>delta</declname>
         </param>
         <briefdescription>
-<para>Adjusts <computeroutput><ref refid="namespaceId_1a05b8de340b3d580dd17be7626889aad0" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::updateInterval</ref></computeroutput> by <computeroutput>delta</computeroutput> minutes, clamped to <computeroutput>[1, 60]</computeroutput>. </para>
+<para>Adjusts <computeroutput>Id::updateInterval</computeroutput> by <computeroutput>delta</computeroutput> minutes, clamped to <computeroutput>[1, 60]</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -239,12 +134,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITModel.h" line="64" column="10" bodyfile="TITModel.cpp" bodystart="381" bodyend="388"/>
-        <references refid="class_t_i_t_model_1aebabe61bde90824548d3b14c724a711c" compoundref="_t_i_t_model_8cpp" startline="119" endline="122">getPreference</references>
-        <references refid="namespacejuce_1a595f2864812b76f88ed833402d0dfc93">juce::jlimit</references>
-        <references refid="class_t_i_t_model_1af49b2ef0491fed1b2bf20bf15fda67d0" compoundref="_t_i_t_model_8cpp" startline="366" endline="379">setPreference</references>
-        <references refid="namespaceId_1a05b8de340b3d580dd17be7626889aad0" compoundref="_generated_8cpp" startline="89" endline="89">Id::updateInterval</references>
-        <referencedby refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b">~TITModel</referencedby>
+        <location file="Source/TITModel.h" line="88" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_model_1a3d0884a7bd9b072c71641af102e201d6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -253,11 +143,11 @@
         <name>setChild</name>
         <qualifiedname>TITModel::setChild</qualifiedname>
         <param>
-          <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
+          <type>juce::ValueTree</type>
           <declname>child</declname>
         </param>
         <briefdescription>
-<para>Replaces any existing child of <computeroutput><ref refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">state</ref></computeroutput> matching <computeroutput>child&apos;s</computeroutput> type and appends <computeroutput>child</computeroutput>. </para>
+<para>Replaces any existing child of <computeroutput>state</computeroutput> matching <computeroutput>child&apos;s</computeroutput> type and appends <computeroutput>child</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -273,14 +163,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITModel.h" line="70" column="10" bodyfile="TITModel.cpp" bodystart="360" bodyend="364"/>
-        <references refid="classjuce_1_1ValueTree_1a98d6f83140f913101a059e611b7dfade">juce::ValueTree::appendChild</references>
-        <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
-        <references refid="classjuce_1_1ValueTree_1ac7027d954636d660784dcf930caa89ca">juce::ValueTree::getType</references>
-        <references refid="classjuce_1_1ValueTree_1a290ee6cda9cfffd1ef393a68e8068c5b">juce::ValueTree::removeChild</references>
-        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
-        <referencedby refid="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" compoundref="_t_i_t_model_8cpp" startline="330" endline="358">loadFromPath</referencedby>
-        <referencedby refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b">~TITModel</referencedby>
+        <location file="Source/TITModel.h" line="94" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -289,45 +172,19 @@
         <name>loadFromPath</name>
         <qualifiedname>TITModel::loadFromPath</qualifiedname>
         <briefdescription>
-<para>Loads and validates <computeroutput>~/.config/tit/user.md</computeroutput> and <computeroutput>~/.config/tit/theme.md</computeroutput> into <computeroutput><ref refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">state</ref></computeroutput>. </para>
+<para>Loads and validates <computeroutput>~/.config/tit/user.md</computeroutput> and <computeroutput>~/.config/tit/theme.md</computeroutput> into <computeroutput>state</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITModel.h" line="73" column="10" bodyfile="TITModel.cpp" bodystart="330" bodyend="358"/>
-        <references refid="classjuce_1_1ValueTree_1a98d6f83140f913101a059e611b7dfade">juce::ValueTree::appendChild</references>
-        <references refid="classjuce_1_1String_1a128e862810bc5e3f16cb70c3c9751867">juce::String::charToString</references>
-        <references refid="class_t_i_t_model_1adfb1158907e723000d907eb7ecb2587f" compoundref="_t_i_t_model_8cpp" startline="114" endline="117">getConfigFile</references>
-        <references refid="class_t_i_t_model_1ac9f09431b272a4c0b90e2c41b3dc9dca" compoundref="_t_i_t_model_8cpp" startline="143" endline="151">getConfigTable</references>
-        <references refid="class_t_i_t_model_1a03f1af57b4cd5c8a5dbe2656f21bd6b2" compoundref="_t_i_t_model_8cpp" startline="317" endline="320">getDefaultStyleTree</references>
-        <references refid="class_t_i_t_model_1a2e42397d0a6622ab762c12b878e0a60d" compoundref="_t_i_t_model_8cpp" startline="275" endline="291">getKeysTree</references>
-        <references refid="class_t_i_t_model_1a20f4413cbc37ce732b7871a68de08943" compoundref="_t_i_t_model_8cpp" startline="124" endline="141">getOrCreateConfigTree</references>
-        <references refid="class_t_i_t_model_1a16593b144d3c8acfcdf75acf47da527e" compoundref="_t_i_t_model_8cpp" startline="322" endline="328">getOrCreateDefaultThemeText</references>
-        <references refid="class_t_i_t_model_1a5c24de194bbfca38b8fb65e72aef3774" compoundref="_t_i_t_model_8cpp" startline="310" endline="315">getStyleTree</references>
-        <references refid="classjuce_1_1StringArray_1a023d7cf3115d23d25beac528f26690b1">juce::StringArray::joinIntoString</references>
-        <references refid="namespaceId_1a923824df85fae849385f49331c64d910">Id::keys</references>
-        <references refid="namespaceId_1a0e0b9ef1fb687c4c7c73d2bd7213ac01">Id::message</references>
-        <references refid="structChars_1a4691bc69052e757e7325970098922899">Chars::newline</references>
-        <references refid="namespaceId_1a7f5fbb390ae772b42dccf836da2d1566" compoundref="_generated_8cpp" startline="87" endline="87">Id::preferences</references>
-        <references refid="classjuce_1_1StringArray_1a0b4288682d5cb4bc1a66b76d4ec3b1f1">juce::StringArray::removeEmptyStrings</references>
-        <references refid="class_t_i_t_model_1a3d0884a7bd9b072c71641af102e201d6" compoundref="_t_i_t_model_8cpp" startline="360" endline="364">setChild</references>
-        <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
-        <references refid="classjam_1_1Model_1afd1a5ee11f1e480cb14c0027d6b617b7">jam::Model::setValuesFrom</references>
-        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
-        <references refid="namespacefiles_1a78c744fa38b4b9215af6d1d5e644c498">files::theme</references>
-        <references refid="namespaceId_1a4a38d78a03e872e51e67115cf2c8ef26" compoundref="_generated_8cpp" startline="27" endline="27">Id::tit</references>
-        <references refid="namespacefiles_1ad179350303a9d0915f5666876140deee" compoundref="_generated_8cpp" startline="188" endline="188">files::titcUser</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <referencedby refid="class_t_i_t_view_1a033db8a0ed72540cfea99571d3dfb4d3" compoundref="_t_i_t_view_8cpp" startline="105" endline="112">TITView::fileChanged</referencedby>
-        <referencedby refid="class_t_i_t_model_1af49b2ef0491fed1b2bf20bf15fda67d0" compoundref="_t_i_t_model_8cpp" startline="366" endline="379">setPreference</referencedby>
-        <referencedby refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b">~TITModel</referencedby>
+        <location file="Source/TITModel.h" line="97" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="class_t_i_t_model_1a9f039d75f0f14e1b009bb5050b116eff" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="class_t_i_t_model_1af747b69b0039d2f30842be945a707501" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref> *</type>
-        <definition>TITModel * TITModel::getInstance</definition>
+        <definition>static TITModel * TITModel::getInstance</definition>
         <argsstring>() noexcept</argsstring>
         <name>getInstance</name>
         <qualifiedname>TITModel::getInstance</qualifiedname>
@@ -335,20 +192,17 @@
 <para>Returns the active <computeroutput><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref></computeroutput> shared instance, or <computeroutput>nullptr</computeroutput> if none exists. </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>Active <computeroutput><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref></computeroutput> pointer, or <computeroutput>nullptr</computeroutput>. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITModel.h" line="28" column="21" bodyfile="TITModel.cpp" bodystart="3" bodyend="6"/>
-        <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
-        <references refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" compoundref="_t_i_t_model_8cpp" startline="8" endline="65">TITModel</references>
-        <referencedby refid="class_t_i_t_view_1a033db8a0ed72540cfea99571d3dfb4d3" compoundref="_t_i_t_view_8cpp" startline="105" endline="112">TITView::fileChanged</referencedby>
-        <referencedby refid="class_banner_view_1a405b0e43d0afe08e7cae4bf39555927c" compoundref="_banner_view_8cpp" startline="9" endline="35">BannerView::getImageBounds</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a2943f00a02e54a312afae0c00ae45082" compoundref="_t_i_t_git_processor_8cpp" startline="5" endline="13">TITGitProcessor::TITGitProcessor</referencedby>
-        <referencedby refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b">~TITModel</referencedby>
+        <location file="Source/TITModel.h" line="30" column="21"/>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1ab6c6ea92cafa5431679ce704d238d95d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>const std::array&lt; std::pair&lt; <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>, int &gt;, 15 &gt; &amp;</type>
-        <definition>const std::array&lt; std::pair&lt; juce::Identifier, int &gt;, 15 &gt; &amp; TITModel::getDefaultGitValues</definition>
+      <memberdef kind="function" id="class_t_i_t_model_1a33809075fb8fcb6e4fcdeea20f51e21f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const std::array&lt; std::pair&lt; juce::Identifier, int &gt;, 15 &gt; &amp;</type>
+        <definition>static const std::array&lt; std::pair&lt; juce::Identifier, int &gt;, 15 &gt; &amp; TITModel::getDefaultGitValues</definition>
         <argsstring>()</argsstring>
         <name>getDefaultGitValues</name>
         <qualifiedname>TITModel::getDefaultGitValues</qualifiedname>
@@ -356,89 +210,120 @@
 <para>Returns the default integer git state parameter pairs. </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>Fixed array of <computeroutput>(identifier, defaultValue)</computeroutput> pairs. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITModel.h" line="31" column="29" bodyfile="TITModel.cpp" bodystart="67" bodyend="88"/>
-        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18aaaa78ec24cf71e758b484710c974622c" compoundref="_identifiers_8h" startline="205">map::WorkingTree::clean</references>
-        <references refid="namespaceId_1a55a2c4baff3d624fdd55b2b2f11e669e" compoundref="_generated_8cpp" startline="36" endline="36">Id::commitsAhead</references>
-        <references refid="namespaceId_1aa38734e4c8bf21a3ddda886a0ee74959" compoundref="_generated_8cpp" startline="37" endline="37">Id::commitsBehind</references>
-        <references refid="namespaceId_1a1d6b486cce0dc3e0a19915cb06fe1f53" compoundref="_generated_8cpp" startline="81" endline="81">Id::hasOriginalStash</references>
-        <references refid="namespaceId_1a392d30ed41102f5bf3bd0dbcb01f6206" compoundref="_generated_8cpp" startline="41" endline="41">Id::hasUpstream</references>
-        <references refid="namespaceId_1af3f99fac5ec6de92698452ec2c42719e" compoundref="_generated_8cpp" startline="42" endline="42">Id::isDetached</references>
-        <references refid="namespaceId_1ae132e94db98cba51ab9ed629a68a796e" compoundref="_generated_8cpp" startline="97" endline="97">Id::isLfsBinaryAvailable</references>
-        <references refid="namespaceId_1a82c5e404231507c5fd341bb3133e45a0" compoundref="_generated_8cpp" startline="45" endline="45">Id::isLfsReady</references>
-        <references refid="namespaceId_1ab9e9d1d74a537c54babc582f3e575684" compoundref="_generated_8cpp" startline="72" endline="72">Id::isMerging</references>
-        <references refid="namespaceId_1a6420df24e8ee049163eb359613f6939e" compoundref="_generated_8cpp" startline="73" endline="73">Id::isRebasing</references>
-        <references refid="namespaceId_1a0c35260d5b090505b82f24e0e1e8a398" compoundref="_generated_8cpp" startline="43" endline="43">Id::isTitTimeTravel</references>
-        <references refid="namespaceId_1a0c84211c41371a3f2528d41df91d8e2a" compoundref="_generated_8cpp" startline="44" endline="44">Id::isUsingLfs</references>
-        <references refid="namespaceId_1a59721c7d72de8d5b0926a75a547c0d13" compoundref="_generated_8cpp" startline="34" endline="34">Id::modifiedCount</references>
-        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aaa732dc3816b6a96d8c040329bdb5de55" compoundref="_identifiers_8h" startline="227">map::Timeline::none</references>
-        <references refid="structmap_1_1_remote_1a3c1048d06f6328ab0fdc7794f5dfa6c7ae38b0938a82e90ab05da7ec5a94d269d" compoundref="_identifiers_8h" startline="282">map::Remote::noRemote</references>
-        <references refid="namespaceId_1a3e26df02a5aae7ff15fa7d742dd6bf59" compoundref="_generated_8cpp" startline="38" endline="38">Id::remote</references>
-        <references refid="namespaceId_1abc39e42a52aa0dd33b87d4f95911ee3c" compoundref="_generated_8cpp" startline="35" endline="35">Id::timeline</references>
-        <references refid="namespaceId_1acde70031fe3db5aea5f901cb658753a9" compoundref="_generated_8cpp" startline="33" endline="33">Id::workingTree</references>
-        <referencedby refid="class_t_i_t_git_processor_1ab85d1cb29bd172ba8fe07007dab87727" compoundref="_t_i_t_git_processor_8cpp" startline="877" endline="898">TITGitProcessor::setGit</referencedby>
-        <referencedby refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" compoundref="_t_i_t_model_8cpp" startline="8" endline="65">TITModel</referencedby>
-        <referencedby refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b">~TITModel</referencedby>
+        <location file="Source/TITModel.h" line="36" column="29"/>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1a8dc49e6ebeb0a3f8185d0bdbe1490b8b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>const std::array&lt; <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>, 11 &gt; &amp;</type>
-        <definition>const std::array&lt; juce::Identifier, 11 &gt; &amp; TITModel::getGitTexts</definition>
+      <memberdef kind="function" id="class_t_i_t_model_1adb8baa39bdd408415d84ddb72d56415f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const std::array&lt; juce::Identifier, 11 &gt; &amp;</type>
+        <definition>static const std::array&lt; juce::Identifier, 11 &gt; &amp; TITModel::getGitTexts</definition>
         <argsstring>()</argsstring>
         <name>getGitTexts</name>
         <qualifiedname>TITModel::getGitTexts</qualifiedname>
         <briefdescription>
-<para>Returns the list of text parameter identifiers under the <computeroutput><ref refid="namespaceId_1a934002dfab36fe1e35022560457d1f85" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::git</ref></computeroutput> subtree. </para>
+<para>Returns the list of text parameter identifiers under the <computeroutput>Id::git</computeroutput> subtree. </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>Fixed array of text parameter identifiers. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITModel.h" line="34" column="29" bodyfile="TITModel.cpp" bodystart="90" bodyend="107"/>
-        <references refid="namespaceId_1a321074d88251159b1548ccaf9d4349ef" compoundref="_generated_8cpp" startline="75" endline="75">Id::commitDate</references>
-        <references refid="namespaceId_1ab35fe16e8110c1736221bc2ced8ecc42" compoundref="_generated_8cpp" startline="39" endline="39">Id::currentBranch</references>
-        <references refid="namespaceId_1ad4cd013d80685482aff1cc272f8ff269" compoundref="_generated_8cpp" startline="40" endline="40">Id::currentHash</references>
-        <references refid="namespaceId_1ad39cd95a23c2237192a765492232eaa0" compoundref="_generated_8cpp" startline="71" endline="71">Id::headHash</references>
-        <references refid="namespaceId_1a40adeaa859dfa572606f8a5f5d4db9c1" compoundref="_generated_8cpp" startline="74" endline="74">Id::mergeName</references>
-        <references refid="namespaceId_1a14873654c952f8321c8ca700402add3d" compoundref="_generated_8cpp" startline="68" endline="68">Id::originalBranch</references>
-        <references refid="namespaceId_1a5746bd7e048d6c7090e984e040d5a61c" compoundref="_generated_8cpp" startline="69" endline="69">Id::originalHead</references>
-        <references refid="namespaceId_1a37e57820aaba27120992add7d151c344" compoundref="_generated_8cpp" startline="70" endline="70">Id::pinOriginalHead</references>
-        <references refid="namespaceId_1a1e6931a7b42e38581d2b4f35b27dd025" compoundref="_generated_8cpp" startline="96" endline="96">Id::remoteHead</references>
-        <references refid="namespaceId_1aed4dff1a44bdab9664c6b9638c5375e9" compoundref="_generated_8cpp" startline="53" endline="53">Id::remoteUrl</references>
-        <references refid="namespaceId_1a9127b9f4a1cee61530eca674fcf45ab7" compoundref="_generated_8cpp" startline="67" endline="67">Id::titStash</references>
-        <referencedby refid="class_t_i_t_git_processor_1ab85d1cb29bd172ba8fe07007dab87727" compoundref="_t_i_t_git_processor_8cpp" startline="877" endline="898">TITGitProcessor::setGit</referencedby>
-        <referencedby refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" compoundref="_t_i_t_model_8cpp" startline="8" endline="65">TITModel</referencedby>
-        <referencedby refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b">~TITModel</referencedby>
+        <location file="Source/TITModel.h" line="42" column="29"/>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1a881f5fb195248b2555edcfbd31b4cac3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-        <definition>juce::ValueTree TITModel::getDefaultPreferences</definition>
+      <memberdef kind="function" id="class_t_i_t_model_1ae629eae3932410439a93b774926f9fac" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>juce::ValueTree</type>
+        <definition>static juce::ValueTree TITModel::getDefaultPreferences</definition>
         <argsstring>()</argsstring>
         <name>getDefaultPreferences</name>
         <qualifiedname>TITModel::getDefaultPreferences</qualifiedname>
         <briefdescription>
-<para>Builds a default <computeroutput><ref refid="namespaceId_1a7f5fbb390ae772b42dccf836da2d1566" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::preferences</ref></computeroutput> <computeroutput>ValueTree</computeroutput> from embedded <computeroutput>Source/user.md</computeroutput>. </para>
+<para>Builds a default <computeroutput>Id::preferences</computeroutput> <computeroutput>ValueTree</computeroutput> from embedded <computeroutput>Source/user.md</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>Default preferences <computeroutput>ValueTree</computeroutput>. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITModel.h" line="37" column="28" bodyfile="TITModel.cpp" bodystart="109" bodyend="112"/>
-        <references refid="class_t_i_t_model_1ac9f09431b272a4c0b90e2c41b3dc9dca" compoundref="_t_i_t_model_8cpp" startline="143" endline="151">getConfigTable</references>
-        <references refid="namespaceId_1a7f5fbb390ae772b42dccf836da2d1566" compoundref="_generated_8cpp" startline="87" endline="87">Id::preferences</references>
-        <references refid="namespacefiles_1ad179350303a9d0915f5666876140deee" compoundref="_generated_8cpp" startline="188" endline="188">files::titcUser</references>
-        <referencedby refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" compoundref="_t_i_t_model_8cpp" startline="8" endline="65">TITModel</referencedby>
-        <referencedby refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b">~TITModel</referencedby>
+        <location file="Source/TITModel.h" line="48" column="28"/>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1adfb1158907e723000d907eb7ecb2587f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref></type>
-        <definition>juce::File TITModel::getConfigFile</definition>
+      <memberdef kind="function" id="class_t_i_t_model_1a4b543960c862dbda1ce7fea907160def" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>juce::ValueTree</type>
+        <definition>static juce::ValueTree TITModel::getActiveCommit</definition>
+        <argsstring>(const juce::ValueTree &amp;state)</argsstring>
+        <name>getActiveCommit</name>
+        <qualifiedname>TITModel::getActiveCommit</qualifiedname>
+        <param>
+          <type>const juce::ValueTree &amp;</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+<para>Returns the currently selected commit <computeroutput>ValueTree</computeroutput> from the active History source. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>state</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Root <computeroutput>TITModel::state</computeroutput> tree. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Selected commit <computeroutput>ValueTree</computeroutput>, or invalid tree if none. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TITModel.h" line="55" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_model_1a0b13bf112b4aa56969bfeb9c20876d21" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>juce::ValueTree</type>
+        <definition>static juce::ValueTree TITModel::getActiveFile</definition>
+        <argsstring>(const juce::ValueTree &amp;state)</argsstring>
+        <name>getActiveFile</name>
+        <qualifiedname>TITModel::getActiveFile</qualifiedname>
+        <param>
+          <type>const juce::ValueTree &amp;</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+<para>Returns the currently selected file <computeroutput>ValueTree</computeroutput> from the active commit or <computeroutput>allFiles</computeroutput> tree. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>state</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Root <computeroutput>TITModel::state</computeroutput> tree. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Selected file <computeroutput>ValueTree</computeroutput>, or invalid tree if none. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TITModel.h" line="62" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_model_1a4c583cbfaa424e95db325ddd2eea1c1c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>juce::File</type>
+        <definition>static juce::File TITModel::getConfigFile</definition>
         <argsstring>(const juce::String &amp;fileName)</argsstring>
         <name>getConfigFile</name>
         <qualifiedname>TITModel::getConfigFile</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>const juce::String &amp;</type>
           <declname>fileName</declname>
         </param>
         <briefdescription>
@@ -454,32 +339,24 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The resolved <computeroutput><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref></computeroutput>. </para>
+<simplesect kind="return"><para>The resolved <computeroutput>juce::File</computeroutput>. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITModel.h" line="44" column="23" bodyfile="TITModel.cpp" bodystart="114" bodyend="117"/>
-        <references refid="namespacefiles_1a43af72a0682c9b08bff1ef3963eafeaf" compoundref="_generated_8cpp" startline="187" endline="187">files::configDirectory</references>
-        <references refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31">juce::File::getChildFile</references>
-        <references refid="classjuce_1_1File_1a3e0950b0d0dbe71a8bc4a7ed3c7ab067">juce::File::getSpecialLocation</references>
-        <references refid="classjuce_1_1File_1a6efe0648697f59af5952171d5e7b0317afc7a0751112d5d2a2b7a5d139e65b967">juce::File::userHomeDirectory</references>
-        <referencedby refid="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" compoundref="_t_i_t_model_8cpp" startline="330" endline="358">loadFromPath</referencedby>
-        <referencedby refid="class_t_i_t_model_1af49b2ef0491fed1b2bf20bf15fda67d0" compoundref="_t_i_t_model_8cpp" startline="366" endline="379">setPreference</referencedby>
-        <referencedby refid="class_t_i_t_view_1ae84c43071df78c48f15fe5cabb0dee80" compoundref="_t_i_t_view_8cpp" startline="3" endline="45">TITView::TITView</referencedby>
-        <referencedby refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b">~TITModel</referencedby>
+        <location file="Source/TITModel.h" line="68" column="23"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="class_t_i_t_model_1a20f4413cbc37ce732b7871a68de08943" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::pair&lt; <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref>, <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &gt;</type>
-        <definition>std::pair&lt; juce::ValueTree, juce::String &gt; TITModel::getOrCreateConfigTree</definition>
+      <memberdef kind="function" id="class_t_i_t_model_1afb643ffcb49a7d1bd0b6b54fb029efb7" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::pair&lt; juce::ValueTree, juce::String &gt;</type>
+        <definition>static std::pair&lt; juce::ValueTree, juce::String &gt; TITModel::getOrCreateConfigTree</definition>
         <argsstring>(const juce::File &amp;file, const jam::ConfigDocument &amp;defaultDocument, const std::function&lt; juce::String()&gt; &amp;getDefaultText, const std::function&lt; juce::ValueTree(const jam::ConfigDocument &amp;)&gt; &amp;getTree, juce::ValueTree defaultTree)</argsstring>
         <name>getOrCreateConfigTree</name>
         <qualifiedname>TITModel::getOrCreateConfigTree</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref> &amp;</type>
+          <type>const juce::File &amp;</type>
           <declname>file</declname>
         </param>
         <param>
@@ -487,15 +364,15 @@
           <declname>defaultDocument</declname>
         </param>
         <param>
-          <type>const std::function&lt; <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref>()&gt; &amp;</type>
+          <type>const std::function&lt; juce::String()&gt; &amp;</type>
           <declname>getDefaultText</declname>
         </param>
         <param>
-          <type>const std::function&lt; <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref>(const jam::ConfigDocument &amp;)&gt; &amp;</type>
+          <type>const std::function&lt; juce::ValueTree(const jam::ConfigDocument &amp;)&gt; &amp;</type>
           <declname>getTree</declname>
         </param>
         <param>
-          <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
+          <type>juce::ValueTree</type>
           <declname>defaultTree</declname>
         </param>
         <briefdescription>
@@ -504,14 +381,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITModel.h" line="76" column="22" bodyfile="TITModel.cpp" bodystart="124" bodyend="141"/>
-        <references refid="structjam_1_1Document_1_1Validator_1a1275a95db9c777fcceff5c574c561ae0">jam::Document::Validator::isValid</references>
-        <referencedby refid="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" compoundref="_t_i_t_model_8cpp" startline="330" endline="358">loadFromPath</referencedby>
-        <referencedby refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b">~TITModel</referencedby>
+        <location file="Source/TITModel.h" line="100" column="22"/>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1ac9f09431b272a4c0b90e2c41b3dc9dca" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-        <definition>juce::ValueTree TITModel::getConfigTable</definition>
+      <memberdef kind="function" id="class_t_i_t_model_1a5830fcb557a7c5fbe8036e9f525c119a" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>juce::ValueTree</type>
+        <definition>static juce::ValueTree TITModel::getConfigTable</definition>
         <argsstring>(const jam::ConfigDocument &amp;document, const juce::Identifier &amp;tableId)</argsstring>
         <name>getConfigTable</name>
         <qualifiedname>TITModel::getConfigTable</qualifiedname>
@@ -520,7 +394,7 @@
           <declname>document</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
+          <type>const juce::Identifier &amp;</type>
           <declname>tableId</declname>
         </param>
         <briefdescription>
@@ -529,17 +403,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITModel.h" line="81" column="28" bodyfile="TITModel.cpp" bodystart="143" bodyend="151"/>
-        <references refid="namespaceId_1a117038aedba6725434506d0641db4f13">Id::config</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <referencedby refid="class_t_i_t_model_1a881f5fb195248b2555edcfbd31b4cac3" compoundref="_t_i_t_model_8cpp" startline="109" endline="112">getDefaultPreferences</referencedby>
-        <referencedby refid="class_t_i_t_model_1a2e42397d0a6622ab762c12b878e0a60d" compoundref="_t_i_t_model_8cpp" startline="275" endline="291">getKeysTree</referencedby>
-        <referencedby refid="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" compoundref="_t_i_t_model_8cpp" startline="330" endline="358">loadFromPath</referencedby>
-        <referencedby refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b">~TITModel</referencedby>
+        <location file="Source/TITModel.h" line="105" column="28"/>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1a2e42397d0a6622ab762c12b878e0a60d" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-        <definition>juce::ValueTree TITModel::getKeysTree</definition>
+      <memberdef kind="function" id="class_t_i_t_model_1a4b834b08ff986f82fe367c2834d5cb3d" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>juce::ValueTree</type>
+        <definition>static juce::ValueTree TITModel::getKeysTree</definition>
         <argsstring>(const jam::ConfigDocument &amp;document)</argsstring>
         <name>getKeysTree</name>
         <qualifiedname>TITModel::getKeysTree</qualifiedname>
@@ -553,20 +421,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITModel.h" line="82" column="28" bodyfile="TITModel.cpp" bodystart="275" bodyend="291"/>
-        <references refid="_t_i_t_model_8cpp_1a3af6818c6f70fea369430ff941111183" compoundref="_t_i_t_model_8cpp" startline="168" endline="273">commandModes</references>
-        <references refid="class_t_i_t_model_1ac9f09431b272a4c0b90e2c41b3dc9dca" compoundref="_t_i_t_model_8cpp" startline="143" endline="151">getConfigTable</references>
-        <references refid="namespaceId_1a923824df85fae849385f49331c64d910">Id::keys</references>
-        <references refid="namespaceId_1a87a14765b01e623627392462616f3b8d">Id::mode</references>
-        <references refid="_t_i_t_model_8cpp_1ab438e113f3da37c527e6b0ffa5dcfc6e" compoundref="_t_i_t_model_8cpp" startline="156" endline="166">toKeyType</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <references refid="namespaceId_1aa31dd51a36cc1b369f63f498441108e8">Id::value</references>
-        <referencedby refid="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" compoundref="_t_i_t_model_8cpp" startline="330" endline="358">loadFromPath</referencedby>
-        <referencedby refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b">~TITModel</referencedby>
+        <location file="Source/TITModel.h" line="106" column="28"/>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1a5c24de194bbfca38b8fb65e72aef3774" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-        <definition>juce::ValueTree TITModel::getStyleTree</definition>
+      <memberdef kind="function" id="class_t_i_t_model_1a76583a948377bba6a1b82b0afee1c9a0" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>juce::ValueTree</type>
+        <definition>static juce::ValueTree TITModel::getStyleTree</definition>
         <argsstring>(const jam::ConfigDocument &amp;document)</argsstring>
         <name>getStyleTree</name>
         <qualifiedname>TITModel::getStyleTree</qualifiedname>
@@ -580,20 +439,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITModel.h" line="83" column="28" bodyfile="TITModel.cpp" bodystart="310" bodyend="315"/>
-        <references refid="namespaceId_1a117038aedba6725434506d0641db4f13">Id::config</references>
-        <references refid="class_t_i_t_model_1a03f1af57b4cd5c8a5dbe2656f21bd6b2" compoundref="_t_i_t_model_8cpp" startline="317" endline="320">getDefaultStyleTree</references>
-        <references refid="structjam_1_1CssDocument_1aac194aadc90dd1ff45d1a9b8be1dd142">jam::CssDocument::getSheetType</references>
-        <references refid="structjam_1_1CssDocument_1a636de94289d4f564d604c08c3f32728f">jam::CssDocument::parse</references>
-        <references refid="_t_i_t_model_8cpp_1a67c321bf0984966d61f03d30b3d0c167" compoundref="_t_i_t_model_8cpp" startline="293" endline="308">setStyleTree</references>
-        <references refid="namespacefiles_1af9cee358b02a31fced5538c286eb56a1">files::styleSheet</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <referencedby refid="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" compoundref="_t_i_t_model_8cpp" startline="330" endline="358">loadFromPath</referencedby>
-        <referencedby refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b">~TITModel</referencedby>
+        <location file="Source/TITModel.h" line="107" column="28"/>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1a03f1af57b4cd5c8a5dbe2656f21bd6b2" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-        <definition>juce::ValueTree TITModel::getDefaultStyleTree</definition>
+      <memberdef kind="function" id="class_t_i_t_model_1adeefa23eebc7489785a075be8f878481" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>juce::ValueTree</type>
+        <definition>static juce::ValueTree TITModel::getDefaultStyleTree</definition>
         <argsstring>()</argsstring>
         <name>getDefaultStyleTree</name>
         <qualifiedname>TITModel::getDefaultStyleTree</qualifiedname>
@@ -603,19 +453,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITModel.h" line="84" column="28" bodyfile="TITModel.cpp" bodystart="317" bodyend="320"/>
-        <references refid="namespaceId_1a117038aedba6725434506d0641db4f13">Id::config</references>
-        <references refid="structjam_1_1CssDocument_1a4c3e9012d7a06715408407b9adc6e727">jam::CssDocument::getOrCreate</references>
-        <references refid="structjam_1_1CssDocument_1aac194aadc90dd1ff45d1a9b8be1dd142">jam::CssDocument::getSheetType</references>
-        <references refid="namespacefiles_1af9cee358b02a31fced5538c286eb56a1">files::styleSheet</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <referencedby refid="class_t_i_t_model_1a5c24de194bbfca38b8fb65e72aef3774" compoundref="_t_i_t_model_8cpp" startline="310" endline="315">getStyleTree</referencedby>
-        <referencedby refid="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" compoundref="_t_i_t_model_8cpp" startline="330" endline="358">loadFromPath</referencedby>
-        <referencedby refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b">~TITModel</referencedby>
+        <location file="Source/TITModel.h" line="108" column="28"/>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1a16593b144d3c8acfcdf75acf47da527e" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
-        <definition>const juce::String &amp; TITModel::getOrCreateDefaultThemeText</definition>
+      <memberdef kind="function" id="class_t_i_t_model_1ad4eb1a9ede76e26715ac2b18e720a028" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const juce::String &amp;</type>
+        <definition>static const juce::String &amp; TITModel::getOrCreateDefaultThemeText</definition>
         <argsstring>()</argsstring>
         <name>getOrCreateDefaultThemeText</name>
         <qualifiedname>TITModel::getOrCreateDefaultThemeText</qualifiedname>
@@ -625,19 +467,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITModel.h" line="85" column="31" bodyfile="TITModel.cpp" bodystart="322" bodyend="328"/>
-        <references refid="classjuce_1_1String_1a128e862810bc5e3f16cb70c3c9751867">juce::String::charToString</references>
-        <references refid="structjam_1_1CssDocument_1a4c3e9012d7a06715408407b9adc6e727">jam::CssDocument::getOrCreate</references>
-        <references refid="structjam_1_1MarkdownWriter_1afa15e9b166d3a7830a48c90ef8924f8e">jam::MarkdownWriter::getText</references>
-        <references refid="structChars_1a4691bc69052e757e7325970098922899">Chars::newline</references>
-        <references refid="namespacefiles_1af9cee358b02a31fced5538c286eb56a1">files::styleSheet</references>
-        <references refid="namespacefiles_1a78c744fa38b4b9215af6d1d5e644c498">files::theme</references>
-        <referencedby refid="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" compoundref="_t_i_t_model_8cpp" startline="330" endline="358">loadFromPath</referencedby>
-        <referencedby refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b">~TITModel</referencedby>
+        <location file="Source/TITModel.h" line="109" column="31"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Single source of truth <computeroutput><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></computeroutput> (<computeroutput>TIT</computeroutput>) for git state, preferences, key bindings, and theme styles. </para>
+<para>Single source of truth <computeroutput>juce::ValueTree</computeroutput> (<computeroutput>TIT</computeroutput>) for git state, preferences, key bindings, and theme styles. </para>
     </briefdescription>
     <detaileddescription>
 <para>Loads parameter schemas from <computeroutput>Source/parameters.md</computeroutput>, validates <computeroutput>~/.config/tit/user.md</computeroutput> and <computeroutput>~/.config/tit/theme.md</computeroutput> on disk with per-property fallback to embedded defaults, and exposes atomic parameter storage for background processors. </para>
@@ -651,13 +485,6 @@
       </node>
       <node id="2">
         <label>jam::Model</label>
-        <link refid="classjam_1_1Model" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="3" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>juce::ValueTree::Listener</label>
-        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
     </inheritancegraph>
     <collaborationgraph>
@@ -667,145 +494,31 @@
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="4">
-        <label>jam::AnyMap&lt; typename TypeOfCriticalSectionToUse &gt;</label>
-        <link refid="classjam_1_1AnyMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="5" relation="public-inheritance">
-        </childnode>
-        <childnode refid="6" relation="usage">
-          <edgelabel>entries</edgelabel>
-        </childnode>
-        <childnode refid="7" relation="usage">
-          <edgelabel>types</edgelabel>
-        </childnode>
-      </node>
-      <node id="7">
-        <label>jam::HashMap&lt; juce::Identifier, jam::AnyMap::Trait &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="10">
-        <label>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; ParameterAdapter &gt; &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="6">
-        <label>jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; void, Deleter &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
       <node id="2">
         <label>jam::Model</label>
-        <link refid="classjam_1_1Model" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="3" relation="public-inheritance">
-        </childnode>
-        <childnode refid="4" relation="usage">
-          <edgelabel>params</edgelabel>
-        </childnode>
-        <childnode refid="8" relation="usage">
-          <edgelabel>state</edgelabel>
-        </childnode>
-        <childnode refid="9" relation="usage">
-          <edgelabel>valueTreeChanging</edgelabel>
-        </childnode>
-        <childnode refid="10" relation="usage">
-          <edgelabel>adapters</edgelabel>
-        </childnode>
-      </node>
-      <node id="9">
-        <label>juce::CriticalSection</label>
-        <link refid="classjuce_1_1CriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="5">
-        <label>juce::DummyCriticalSection</label>
-        <link refid="classjuce_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="8">
-        <label>juce::ValueTree</label>
-        <link refid="classjuce_1_1ValueTree" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="3">
-        <label>juce::ValueTree::Listener</label>
-        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
     </collaborationgraph>
-    <location file="TITModel.h" line="18" column="1" bodyfile="TITModel.h" bodystart="19" bodyend="89"/>
+    <location file="Source/TITModel.h" line="18" column="1" bodyfile="Source/TITModel.h" bodystart="19" bodyend="113"/>
     <listofallmembers>
-      <member refid="classjam_1_1Model_1ad6b6050547be2d2a2cc168153dbf3384" prot="private" virt="non-virtual"><scope>TITModel</scope><name>adapters</name></member>
-      <member refid="classjam_1_1Model_1a20c192be5cae95af1e9afcc50901e73a" prot="public" virt="non-virtual"><scope>TITModel</scope><name>addChildrenFrom</name></member>
-      <member refid="classjam_1_1Model_1ae5d4d70e706dcc558cf21923125a9176" prot="public" virt="non-virtual"><scope>TITModel</scope><name>addListener</name></member>
-      <member refid="classjam_1_1Model_1a33f5acd69f6437087508af293bf6c85a" prot="public" virt="non-virtual"><scope>TITModel</scope><name>addParameterAdapter</name></member>
-      <member refid="classjam_1_1Model_1ae0cb2cc2b04acb47eb9760d92dcedc46" prot="public" virt="non-virtual"><scope>TITModel</scope><name>appendChild</name></member>
-      <member refid="classjam_1_1Model_1abec66a5e5e341df5a42edbe29ee854ef" prot="public" virt="non-virtual"><scope>TITModel</scope><name>applyFunctionRecursively</name></member>
-      <member refid="classjam_1_1Model_1a314f6e896821356520303b7573c48423" prot="public" virt="non-virtual"><scope>TITModel</scope><name>applyFunctionRecursively</name></member>
-      <member refid="classjam_1_1Model_1a3ed123f7c9c6436f41f452d901af4dba" prot="public" virt="non-virtual"><scope>TITModel</scope><name>attach</name></member>
-      <member refid="classjam_1_1Model_1a0d1165a7ea673857286c5d08e2a9cc9d" prot="public" virt="non-virtual"><scope>TITModel</scope><name>buildUniqueNodeMap</name></member>
-      <member refid="classjam_1_1Model_1ac250f7a4c969aa2d05602b9805dd63ce" prot="public" virt="non-virtual"><scope>TITModel</scope><name>createAndAddParameter</name></member>
-      <member refid="classjam_1_1Model_1a18b3c394b364e643b78edc5d6b0351ae" prot="public" virt="non-virtual"><scope>TITModel</scope><name>findAndRemoveChild</name></member>
-      <member refid="classjam_1_1Model_1a9eb2e927e025645e46609f37aa6f9304" prot="public" virt="non-virtual"><scope>TITModel</scope><name>flush</name></member>
-      <member refid="classjam_1_1Model_1aca2af1e2651acc75ee5be91435d2c434" prot="public" virt="non-virtual"><scope>TITModel</scope><name>forEachProperty</name></member>
-      <member refid="classjam_1_1Model_1af982080085c49090570d065f1ff2506e" prot="public" virt="non-virtual"><scope>TITModel</scope><name>fromFiles</name></member>
-      <member refid="classjam_1_1Model_1a7f02a97f0aa8e2d69cf84fc9d006484e" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getChildWithID</name></member>
-      <member refid="classjam_1_1Model_1aecef6b658fc1de8bd8642ce3c0011036" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getChildWithName</name></member>
-      <member refid="classjam_1_1Model_1a6fc5e6f42695dfdedb8564b7e21da8f7" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getChildWithName</name></member>
-      <member refid="class_t_i_t_model_1adfb1158907e723000d907eb7ecb2587f" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getConfigFile</name></member>
-      <member refid="class_t_i_t_model_1ac9f09431b272a4c0b90e2c41b3dc9dca" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getConfigTable</name></member>
-      <member refid="class_t_i_t_model_1ab6c6ea92cafa5431679ce704d238d95d" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getDefaultGitValues</name></member>
-      <member refid="class_t_i_t_model_1a881f5fb195248b2555edcfbd31b4cac3" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getDefaultPreferences</name></member>
-      <member refid="class_t_i_t_model_1a03f1af57b4cd5c8a5dbe2656f21bd6b2" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getDefaultStyleTree</name></member>
-      <member refid="class_t_i_t_model_1a8dc49e6ebeb0a3f8185d0bdbe1490b8b" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getGitTexts</name></member>
-      <member refid="classjam_1_1Model_1a79cce52c9ceec1401fe2198aab902942" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getGroupId</name></member>
-      <member refid="class_t_i_t_model_1a9f039d75f0f14e1b009bb5050b116eff" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getInstance</name></member>
-      <member refid="classjam_1_1Model_1aae1e12fc9077155368fc2ccc635b4bc1" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getInt</name></member>
-      <member refid="classjam_1_1Model_1a9d225eeff2565fc96addfd769c787eeb" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getInt16</name></member>
-      <member refid="class_t_i_t_model_1a2e42397d0a6622ab762c12b878e0a60d" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getKeysTree</name></member>
-      <member refid="classjam_1_1Model_1a322c866d6fc435eb6799562d6d6db8b1" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getOrCreateChildWithName</name></member>
-      <member refid="classjam_1_1Model_1a146fb95140bdad880fea06bd3a48ccbf" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getOrCreateChildWithName</name></member>
-      <member refid="class_t_i_t_model_1a20f4413cbc37ce732b7871a68de08943" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getOrCreateConfigTree</name></member>
-      <member refid="class_t_i_t_model_1a16593b144d3c8acfcdf75acf47da527e" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getOrCreateDefaultThemeText</name></member>
-      <member refid="classjam_1_1Model_1a7ec2529e24ab07f42c0bd51be30a8529" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getParameter</name></member>
+      <member refid="class_t_i_t_model_1a4b543960c862dbda1ce7fea907160def" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getActiveCommit</name></member>
+      <member refid="class_t_i_t_model_1a0b13bf112b4aa56969bfeb9c20876d21" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getActiveFile</name></member>
+      <member refid="class_t_i_t_model_1a4c583cbfaa424e95db325ddd2eea1c1c" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getConfigFile</name></member>
+      <member refid="class_t_i_t_model_1a5830fcb557a7c5fbe8036e9f525c119a" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getConfigTable</name></member>
+      <member refid="class_t_i_t_model_1a33809075fb8fcb6e4fcdeea20f51e21f" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getDefaultGitValues</name></member>
+      <member refid="class_t_i_t_model_1ae629eae3932410439a93b774926f9fac" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getDefaultPreferences</name></member>
+      <member refid="class_t_i_t_model_1adeefa23eebc7489785a075be8f878481" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getDefaultStyleTree</name></member>
+      <member refid="class_t_i_t_model_1adb8baa39bdd408415d84ddb72d56415f" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getGitTexts</name></member>
+      <member refid="class_t_i_t_model_1af747b69b0039d2f30842be945a707501" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getInstance</name></member>
+      <member refid="class_t_i_t_model_1a4b834b08ff986f82fe367c2834d5cb3d" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getKeysTree</name></member>
+      <member refid="class_t_i_t_model_1afb643ffcb49a7d1bd0b6b54fb029efb7" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getOrCreateConfigTree</name></member>
+      <member refid="class_t_i_t_model_1ad4eb1a9ede76e26715ac2b18e720a028" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getOrCreateDefaultThemeText</name></member>
       <member refid="class_t_i_t_model_1aebabe61bde90824548d3b14c724a711c" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getPreference</name></member>
-      <member refid="classjam_1_1Model_1ad37ac05ef036ebe52d46f3909de8fa99" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getRawParameterValue</name></member>
-      <member refid="class_t_i_t_model_1a5c24de194bbfca38b8fb65e72aef3774" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getStyleTree</name></member>
-      <member refid="classjam_1_1Model_1abe937e02011833b8cf8f20bfb650ac9d" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getTreeProperty</name></member>
-      <member refid="classjam_1_1Model_1a3466c9f9fcd9a4baa862bb400562e7b7" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getTreePropertyAsValue</name></member>
-      <member refid="classjam_1_1Model_1ac922db931cd481a9cf483c90e4de2543" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getType</name></member>
-      <member refid="classjam_1_1Model_1a91dc367954c0e066ce3af757919617da" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getValue</name></member>
-      <member refid="classjam_1_1Model_1a329bb238c23cd2d7e7b2a369f723e4a0" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getValue</name></member>
-      <member refid="classjam_1_1Model_1ae73d7fc4bd6d69d633c3d4499cd410f9" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getValueFromChildWithID</name></member>
-      <member refid="classjam_1_1Model_1abfe9e19f01304a4c27dcfc5435a2d736" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getValueFromChildWithProperty</name></member>
-      <member refid="classjam_1_1Model_1a710fd55b83d2e5657e48d49ce5225ea2" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getXml</name></member>
+      <member refid="class_t_i_t_model_1a76583a948377bba6a1b82b0afee1c9a0" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getStyleTree</name></member>
       <member refid="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" prot="public" virt="non-virtual"><scope>TITModel</scope><name>loadFromPath</name></member>
-      <member refid="classjam_1_1Model_1ac97ca5f948d0f494b0e9945d385c88f2" prot="public" virt="non-virtual"><scope>TITModel</scope><name>loadState</name></member>
-      <member refid="classjam_1_1Model_1abd38aa125a4885469d76dd8dbd15b2d7" prot="public" virt="non-virtual"><scope>TITModel</scope><name>loadState</name></member>
-      <member refid="classjam_1_1Model_1afbe837fa9d9c8086381333783bb1db3b" prot="public" virt="non-virtual"><scope>TITModel</scope><name>Model</name></member>
-      <member refid="classjam_1_1Model_1aca68b3505d4b767cfd67c9950f825bdc" prot="public" virt="non-virtual"><scope>TITModel</scope><name>Model</name></member>
-      <member refid="classjam_1_1Model_1ac2b1be0ad517b16b39bf38e7abb35c68" prot="public" virt="non-virtual"><scope>TITModel</scope><name>Model</name></member>
-      <member refid="classjam_1_1Model_1a9be603e3c0a76e1f0b6c263066993b63" prot="public" virt="non-virtual"><scope>TITModel</scope><name>params</name></member>
-      <member refid="classjam_1_1Model_1acbf5ef1a6e71240468f17fe707532bec" prot="public" virt="non-virtual"><scope>TITModel</scope><name>removeChild</name></member>
-      <member refid="classjam_1_1Model_1a688b7625ae8b2a4d4d1f1643a6b3aa41" prot="public" virt="non-virtual"><scope>TITModel</scope><name>removeListener</name></member>
-      <member refid="classjam_1_1Model_1a73bb2822ba0b1211ca9e290d57c5cd2d" prot="public" virt="non-virtual"><scope>TITModel</scope><name>replaceState</name></member>
       <member refid="class_t_i_t_model_1a3d0884a7bd9b072c71641af102e201d6" prot="public" virt="non-virtual"><scope>TITModel</scope><name>setChild</name></member>
       <member refid="class_t_i_t_model_1a3ddb48332aa458a7c2a4b2596e5cd90a" prot="public" virt="non-virtual"><scope>TITModel</scope><name>setInterval</name></member>
       <member refid="class_t_i_t_model_1af49b2ef0491fed1b2bf20bf15fda67d0" prot="public" virt="non-virtual"><scope>TITModel</scope><name>setPreference</name></member>
-      <member refid="classjam_1_1Model_1a3263920ba9cd2e5633d714a49c0a5000" prot="public" virt="non-virtual"><scope>TITModel</scope><name>setTreeProperty</name></member>
-      <member refid="classjam_1_1Model_1af7401e3c38ecf3fb0428369ebb822283" prot="public" virt="non-virtual"><scope>TITModel</scope><name>setValue</name></member>
-      <member refid="classjam_1_1Model_1afd1a5ee11f1e480cb14c0027d6b617b7" prot="public" virt="non-virtual"><scope>TITModel</scope><name>setValuesFrom</name></member>
-      <member refid="classjam_1_1Model_1a12033159c1e0fb41d3712a322fc7f029" prot="public" virt="non-virtual"><scope>TITModel</scope><name>setValuesFrom</name></member>
-      <member refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857" prot="public" virt="non-virtual"><scope>TITModel</scope><name>state</name></member>
-      <member refid="classjam_1_1Model_1ab9d206b5e6392086ee3f494e38313852" prot="public" virt="non-virtual"><scope>TITModel</scope><name>storeValue</name></member>
-      <member refid="classjam_1_1Model_1affd4d08b7250cb1fd61518193388ac93" prot="public" virt="non-virtual"><scope>TITModel</scope><name>storeValue</name></member>
       <member refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" prot="public" virt="non-virtual"><scope>TITModel</scope><name>TITModel</name></member>
-      <member refid="classjam_1_1Model_1a6ec69ae045254c97f81b6e816d41cb71" prot="public" virt="non-virtual"><scope>TITModel</scope><name>toStrings</name></member>
-      <member refid="classjam_1_1Model_1a6603b442da324d4976ab137907a98985" prot="public" virt="non-virtual"><scope>TITModel</scope><name>UniqueNodeMap</name></member>
-      <member refid="classjam_1_1Model_1a054cb31f8f0b13e8ea67953e5fa59a41" prot="private" virt="non-virtual"><scope>TITModel</scope><name>updateAdapterConnections</name></member>
-      <member refid="classjam_1_1Model_1a495677a2122cc1dbb67c416ddfd51e17" prot="private" virt="non-virtual"><scope>TITModel</scope><name>valueTreeChanging</name></member>
-      <member refid="classjam_1_1Model_1af47cced4e2e104409035766e12796fd3" prot="public" virt="virtual"><scope>TITModel</scope><name>valueTreeChildAdded</name></member>
-      <member refid="classjuce_1_1ValueTree_1_1Listener_1a5fb2f9f798c9ebb48235ba15759fd48b" prot="public" virt="virtual"><scope>TITModel</scope><name>valueTreeChildOrderChanged</name></member>
-      <member refid="classjuce_1_1ValueTree_1_1Listener_1a09dc85f9c71389f2801c9a7bc582ae1b" prot="public" virt="virtual"><scope>TITModel</scope><name>valueTreeChildRemoved</name></member>
-      <member refid="classjuce_1_1ValueTree_1_1Listener_1a2e39febd013de0ff7da23a5b574055db" prot="public" virt="virtual"><scope>TITModel</scope><name>valueTreeParentChanged</name></member>
-      <member refid="classjam_1_1Model_1ab664f3dda27392cd40724b87549d0b6c" prot="public" virt="virtual"><scope>TITModel</scope><name>valueTreePropertyChanged</name></member>
-      <member refid="classjam_1_1Model_1a51c3ae7bee8cfe7096ca93c13355c27a" prot="public" virt="virtual"><scope>TITModel</scope><name>valueTreeRedirected</name></member>
-      <member refid="classjam_1_1Model_1a5e0284f87a2a71c84edd644b75f4d07f" prot="public" virt="non-virtual"><scope>TITModel</scope><name>writeToXml</name></member>
-      <member refid="classjuce_1_1ValueTree_1_1Listener_1ab78745617b47f3b12726c0de220e8d9b" prot="public" virt="virtual"><scope>TITModel</scope><name>~Listener</name></member>
-      <member refid="classjam_1_1Model_1afb01105d951530920a004ca01b5c54c1" prot="public" virt="non-virtual"><scope>TITModel</scope><name>~Model</name></member>
       <member refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b" prot="public" virt="non-virtual"><scope>TITModel</scope><name>~TITModel</name></member>
     </listofallmembers>
   </compounddef>

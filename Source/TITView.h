@@ -113,6 +113,9 @@ private:
     /** @brief Returns true when @p mode is a text-input `map::EditorMode`. */
     static bool isInputMode (int mode) noexcept;
 
+    /** @brief Returns true when @p mode uses single-line `map::EditorMode::prompt` input. */
+    static bool isSingleLineInputMode (int mode) noexcept;
+
     /** @brief Returns true when @p commandId submits `InputView` text. */
     static bool isSubmitCommand (juce::CommandID commandId) noexcept;
 
@@ -120,6 +123,7 @@ private:
     jam::SharedInstance<map::CommandId> commandIds { std::in_place };
     std::unique_ptr<jam::ViewPanel> panel;
     std::unique_ptr<jam::ViewPanel> editor;
+    jam::PaneComponent consolePane;
     ConsoleView consoleView;
     InputView inputView;
     HistoryView historyView;

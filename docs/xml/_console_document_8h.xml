@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_console_document_8h" kind="file" language="C++">
+    <compoundname>ConsoleDocument.h</compoundname>
+    <includes local="no">JuceHeader.h</includes>
+    <includes local="yes">generated/Generated.h</includes>
+    <includedby refid="_t_i_t_style_8h" local="yes">Source/TITStyle.h</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>Source/ConsoleDocument.h</label>
+        <link refid="_console_document_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>JuceHeader.h</label>
+      </node>
+      <node id="3">
+        <label>generated/Generated.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>Source/ConsoleDocument.h</label>
+        <link refid="_console_document_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Source/TITStyle.h</label>
+        <link refid="_t_i_t_style_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Source/TITView.h</label>
+        <link refid="_t_i_t_view_8h"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="struct_console_document" prot="public">ConsoleDocument</innerclass>
+    <briefdescription>
+<para>Git console output tokenizer subclassing <computeroutput>jam::CodeDocument</computeroutput>. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;JuceHeader.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;generated/Generated.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="struct_console_document" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_console_document" kindref="compound">ConsoleDocument</ref><sp/>:<sp/>jam::CodeDocument</highlight></codeline>
+<codeline lineno="15"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="17" refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012" kindref="member">TokenType</ref></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="19" refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a2c08f5dfcf3443553b16677efd212ff8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a2c08f5dfcf3443553b16677efd212ff8" kindref="member">command</ref><sp/>=<sp/>map::SyntaxTokenType::base<sp/>+<sp/>1,<sp/></highlight></codeline>
+<codeline lineno="20" refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a0a3d9236f4812e9f53064d5424a7647b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a0a3d9236f4812e9f53064d5424a7647b" kindref="member">finishSuccess</ref>,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="21" refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a9e592b3f335cbc7d37318148579c4da8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a9e592b3f335cbc7d37318148579c4da8" kindref="member">finishFailure</ref>,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="22" refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a96f8a58dbe0d680c7d6131a2fc614b55" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a96f8a58dbe0d680c7d6131a2fc614b55" kindref="member">diffAdded</ref>,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="23" refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a972570b9fbb5490c9c7c761abd8196bd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a972570b9fbb5490c9c7c761abd8196bd" kindref="member">diffRemoved</ref>,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="24" refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a97a718f59e3a7e52cccb8f4fee3c6242" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a97a718f59e3a7e52cccb8f4fee3c6242" kindref="member">diffHunk</ref>,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="25" refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a307f0455b9ea5494d4e82cbf300bfd92" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a307f0455b9ea5494d4e82cbf300bfd92" kindref="member">hash</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33" refid="struct_console_document_1a15293cd5616c583fd558efce8719e317" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::unique_ptr&lt;ConsoleDocument&gt;<sp/><ref refid="struct_console_document_1a15293cd5616c583fd558efce8719e317" kindref="member">parse</ref><sp/>(std::string_view<sp/>lineText);</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39" refid="struct_console_document_1a66c0bfae976ae83e8d026be45abbf004" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vocabulary&amp;<sp/><ref refid="struct_console_document_1a66c0bfae976ae83e8d026be45abbf004" kindref="member">getVocabulary</ref>()<sp/></highlight><highlight class="keyword">const<sp/>override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45" refid="struct_console_document_1a362cdf14ab756318dbfc96af6b28ea8f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>jam::Bimap&lt;int&gt;&amp;<sp/><ref refid="struct_console_document_1a362cdf14ab756318dbfc96af6b28ea8f" kindref="member">getKeywords</ref>()<sp/></highlight><highlight class="keyword">const<sp/>override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight></codeline>
+<codeline lineno="53" refid="struct_console_document_1a8de3f8f9871f75cb383da673e75393a9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="struct_console_document_1a8de3f8f9871f75cb383da673e75393a9" kindref="member">getToken</ref><sp/>(Cursor&amp;<sp/>cursor,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>segmentType)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::optional&lt;int&gt;<sp/>getLineTokenType<sp/>(std::string_view<sp/>source);</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>getHashLength<sp/>(std::string_view<sp/>source,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>offset);</highlight></codeline>
+<codeline lineno="70"><highlight class="normal">};</highlight></codeline>
+    </programlisting>
+    <location file="Source/ConsoleDocument.h"/>
+  </compounddef>
+</doxygen>

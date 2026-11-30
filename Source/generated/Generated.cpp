@@ -44,6 +44,7 @@ namespace Id
     const juce::Identifier isUsingLfs             { juce::String::fromUTF8 ("isUsingLfs") };
     const juce::Identifier isLfsReady             { juce::String::fromUTF8 ("isLfsReady") };
     const juce::Identifier isRunning              { juce::String::fromUTF8 ("isRunning") };
+    const juce::Identifier exitCode               { juce::String::fromUTF8 ("exitCode") };
     const juce::Identifier console                { juce::String::fromUTF8 ("console") };
     const juce::Identifier shortcut               { juce::String::fromUTF8 ("shortcut") };
     const juce::Identifier emoji                  { juce::String::fromUTF8 ("emoji") };
@@ -163,6 +164,8 @@ namespace Id
     const juce::Identifier modalMargin            { juce::String::fromUTF8 ("modalMargin") };
     const juce::Identifier treeIndent             { juce::String::fromUTF8 ("treeIndent") };
     const juce::Identifier searchRows             { juce::String::fromUTF8 ("searchRows") };
+    const juce::Identifier singleLineInputRows    { juce::String::fromUTF8 ("singleLineInputRows") };
+    const juce::Identifier paneBorderCells        { juce::String::fromUTF8 ("paneBorderCells") };
     const juce::Identifier splitStep              { juce::String::fromUTF8 ("splitStep") };
     const juce::Identifier historyMatrix          { juce::String::fromUTF8 ("historyMatrix") };
     const juce::Identifier navigationCommand      { juce::String::fromUTF8 ("navigationCommand") };

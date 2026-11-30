@@ -111,9 +111,50 @@
 
 ## SPRINT HISTORY
 
-## Sprint 28: `SIGBUS` & Pane Focus Fix, CSS-Driven `StyleCustom::getMonoMetrics()`, `InputView` / `jam::TextEditor` Core Parity, Hardware Terminal Cursor & Dual-Repo Independent Audit ✅
+## SPRINT HISTORY
+
+## Sprint 29: Console Overhaul, EVE Cursor Hardening, `map::EditorMode::prompt` One-Liner SSOT, Remote/Repo URL Validator, Independent Audit Remediation & `tit` Doxygen ✅
 
 **Date:** 2026-11-30
+**Duration:** not recorded
+
+### Agents Participated
+- TELECASTER: Implemented `ConsoleView` 1-cell rounded border (`consolePane`) + `ConsoleDocument` zero-copy LAF highlighting + chain echo/finish banners, fixed phantom startup `shellExited`, hardened EVE `TerminalProcessor` cursor restore on `OSC 133 A`, added `config` (`/`) mode, unified all single-line inputs and `SearchBar` onto `jam::TextEditor` `map::EditorMode::prompt`, implemented SSOT remote/repository URL validation with live footer feedback and Enter lock, fixed `prompt` cursor end-of-line clamping, filtered and remediated all independent audit findings across `tit` and `jam`, created `Doxyfile` and completed zero-warning Doxygen across all 24 `tit` headers + touched `jam` headers, and synced `ARCHITECTURE.md` and `SPEC.md`.
+- Independent read-only Auditor subagents (**TIT Code Auditor**, **JAM Code Auditor**): Unbiased contract audit against `MANIFESTO.md`, `CODING.md`, `NAMES.md`, `SPEC.md`, and `ARCHITECTURE.md` across all touched `tit` and `jam` files.
+
+### Files Modified (29 total across `tit` and `jam`)
+- `jam/cast/{core,gui,style,terminal}.md` (+ regenerated `jam/generated/jam_{Core,Gui,Style}.h`) — added rounded box corners (`boxRound*`, sorted alphabetically), `EditorMode::prompt = 36`, `console*ColourId` (`0x4a00020..0x4a0002b`), and `deleteBackward` `prompt` binding.
+- `jam/jam_terminal/processor/jam_TerminalProcessor.{h,cpp}` — added `write()` (with `reply` drain, `syncOutput` gate, `Id::cursor`/`Id::isWrapPending` publish, and `jassert`), restored `cursorVisible` + `defaultShape` on `OSC 133 A`.
+- `jam/jam_terminal/style/jam_StyleTerminal.cpp` — switched `drawPaneOutline()` to rounded box corners.
+- `jam/jam_gui/widgets/jam_TextEditor.{h,cpp}` — added `map::EditorMode::prompt` (direct typing, bar caret, hidden `statusBar`, `Id::text` sync at `InsertLine`/`Id::mode` boundaries, `setText()` helper, `isTextInputActive()` end-of-line cursor clamp) and updated Doxygen.
+- `jam/jam_gui/windows/jam_TerminalComponentPeer.cpp` — routed hardware steady-bar cursor via `editor->isTextInputActive()`.
+- `tit/Source/ConsoleDocument.{h,cpp}`, `tit/Source/TITStyle.{h,cpp}`, `tit/Source/style.css` — added `ConsoleDocument` (`jam::CodeDocument`) + zero-copy `TITStyle::getLineGraphics()` highlighting (`applyToCodepoints`, `HashMap` keyword colours, `headerColours`/`tintColour` naming), plus `paneBorderCells`/`singleLineInputRows` metrics.
+- `tit/Source/TITRunProcessor.{h,cpp}`, `tit/Source/TITGitProcessor.{h,cpp}` — added `addOutput()`, once-per-chain buffer clear, `$ <command>` echo, finish/abort banners, `cancel()`/`setShellExit()` race fix, and table-driven `isValidUrl()` SSOT validator.
+- `tit/Source/InputView.{h,cpp}`, `tit/Source/SearchBar.{h,cpp}`, `tit/Source/TITView.{h,cpp}`, `tit/Source/TITProcessor.{h,cpp}`, `tit/Source/TITModel.cpp` — unified single-line inputs and `SearchBar` on `jam::TextEditor::setText()` + `prompt` mode, mirrored live `Id::text`, added `config` (`/`) mode, gated `remoteUrlSubmit`/`repositoryUrlSubmit` on `isValidUrl()` in `isCommandActive()`/`performInput()`/`getFooterHint()`, renamed `inputHandlers` → `inputCommands`, deduplicated `isInputMode()`, and removed double `setActiveView()`.
+- `tit/Doxyfile`, `tit/Source/{BranchView,ConflictView,ConsoleView,Separator,Spinner,TextView}.h`, `tit/cast/{identifiers,text,spell}.md`, `tit/ARCHITECTURE.md`, `tit/SPEC.md` — initialized `tit` Doxygen (`WARN_AS_ERROR=YES`, 0 warnings, `docs/xml/` + `docs/tagfile.xml`), cleaned dead `cast/text.md` entries, and synced docs.
+
+### Alignment Check
+- [x] BLESSED principles followed
+- [x] NAMES.md adhered
+- [x] MANIFESTO.md principles applied
+
+### Problems Solved
+- Prevented broken TUI subprocesses from leaving EVE terminal with a hidden cursor (`OSC 133 A` cursor restore).
+- Eliminated phantom startup `✗ Failed (exit 1)` (`Id::shellExited` init) and `cancel()`/`setShellExit()` duplicate finish-line race.
+- Fixed `TextEditor::setCursor()` clipping `prompt` mode cursor at `cells.size() - 1` after arrow navigation.
+- Fixed `TerminalProcessor::write()` reply FIFO leak and `TITStyle::getCellLengthBytes()` per-cell heap allocation + `widthClass` bug.
+
+### State for Continuation
+- Verify `tit` build (`cmake --build Builds/Debug -j8`) and Doxygen (`doxygen Doxyfile`) both exit `0`; working trees in `tit` and `jam` are uncommitted awaiting ARCHITECT commit.
+- Next sprint: review provisional two-pane History Explorer UX (`Source/HistoryView.*`, `SPEC.md` §5.11, `ARCHITECTURE.md`) with ARCHITECT.
+
+### Debts Paid
+- None
+
+### Debts Deferred
+- None
+
+---
 **Status:** Complete & Audited (`cast cast/spell.md --debug` exit `0`, Doxygen `WARN_AS_ERROR=YES` exit `0`)
 
 ### Work Completed

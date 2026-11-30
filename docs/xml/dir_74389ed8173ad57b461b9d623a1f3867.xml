@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_74389ed8173ad57b461b9d623a1f3867" kind="dir">
+    <compoundname>Source</compoundname>
+    <innerfile refid="_banner_view_8h">BannerView.h</innerfile>
+    <innerfile refid="_branch_view_8h">BranchView.h</innerfile>
+    <innerfile refid="_commit_inspect_modal_8h">CommitInspectModal.h</innerfile>
+    <innerfile refid="_conflict_view_8h">ConflictView.h</innerfile>
+    <innerfile refid="_console_document_8h">ConsoleDocument.h</innerfile>
+    <innerfile refid="_console_view_8h">ConsoleView.h</innerfile>
+    <innerfile refid="_files_pane_8h">FilesPane.h</innerfile>
+    <innerfile refid="_help_modal_8h">HelpModal.h</innerfile>
+    <innerfile refid="_history_view_8h">HistoryView.h</innerfile>
+    <innerfile refid="_input_view_8h">InputView.h</innerfile>
+    <innerfile refid="_logo_8h">Logo.h</innerfile>
+    <innerfile refid="_menu_view_8h">MenuView.h</innerfile>
+    <innerfile refid="_search_bar_8h">SearchBar.h</innerfile>
+    <innerfile refid="_separator_8h">Separator.h</innerfile>
+    <innerfile refid="_spinner_8h">Spinner.h</innerfile>
+    <innerfile refid="_text_view_8h">TextView.h</innerfile>
+    <innerfile refid="_timeline_pane_8h">TimelinePane.h</innerfile>
+    <innerfile refid="_t_i_t_git_processor_8h">TITGitProcessor.h</innerfile>
+    <innerfile refid="_t_i_t_model_8h">TITModel.h</innerfile>
+    <innerfile refid="_t_i_t_processor_8h">TITProcessor.h</innerfile>
+    <innerfile refid="_t_i_t_run_processor_8h">TITRunProcessor.h</innerfile>
+    <innerfile refid="_t_i_t_style_8h">TITStyle.h</innerfile>
+    <innerfile refid="_t_i_t_view_8h">TITView.h</innerfile>
+    <innerfile refid="_viewer_pane_8h">ViewerPane.h</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/"/>
+  </compounddef>
+</doxygen>

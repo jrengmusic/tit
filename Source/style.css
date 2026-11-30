@@ -98,6 +98,18 @@
     --Ansi--colour1ColourId: var(--diffRemoved);
     --Ansi--colour2ColourId: var(--diffAdded);
     --Ansi--colour6ColourId: var(--caribbeanBlue);
+    --Console--commandColourId: var(--blueBikini);
+    --Console--successColourId: var(--emeraldGreen);
+    --Console--errorColourId: var(--preciousPersimmon);
+    --Console--warningColourId: var(--safflower);
+    --Console--hintColourId: var(--paradiso);
+    --Console--remoteColourId: var(--caribbeanBlue);
+    --Console--hashColourId: var(--safflower);
+    --Console--numberColourId: var(--blueBikini);
+    --Console--stringColourId: var(--brighterMutedTeal);
+    --Console--diffAddedColourId: var(--diffAdded);
+    --Console--diffRemovedColourId: var(--diffRemoved);
+    --Console--diffHunkColourId: var(--caribbeanBlue);
     --Markdown--textFontId: var(--text);
     --Markdown--boldFontId: var(--textSemibold);
     --Markdown--italicFontId: var(--textItalic);
@@ -177,6 +189,8 @@
     modalMargin: 2;
     treeIndent: 2;
     searchRows: 1;
+    singleLineInputRows: 3;
+    paneBorderCells: 1;
     splitStep: 4;
     menuWidth: 42;
     bannerPadding: 6;

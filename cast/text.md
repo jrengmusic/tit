@@ -81,8 +81,18 @@
 | tooSmall              | `Terminal too small. Resize to >= 70 × 20.`                                                             |             |
 | consoleRunning        | `↑↓ scroll  │  Esc abort`                                                                               |             |
 | consoleComplete       | `↑↓ scroll  │  Esc back`                                                                                |             |
+| consolePromptPrefix   | `$ `                                                                                                    |             |
+| consoleSuccessPrefix  | `✓`                                                                                                     |             |
+| consoleFailurePrefix  | `✗`                                                                                                     |             |
+| consoleDiffHunkPrefix | `@@`                                                                                                    |             |
+| consoleDiffAddPrefix  | `+`                                                                                                     |             |
+| consoleDiffDelPrefix  | `-`                                                                                                     |             |
+| consoleDone           | `✓ Done — Esc to return to main menu`                                                                   |             |
+| consoleFailed         | `✗ Failed (exit %s) — Esc to return to main menu`                                                       |             |
+| consoleAborted        | `✗ Aborted — Esc to return to main menu`                                                                |             |
 | confirmation          | `←→ select  │  Enter confirm  │  Esc cancel`                                                            |             |
 | input                 | `Enter submit  │  Esc back`                                                                             |             |
+| invalidUrl            | `Invalid URL (https://, git@host:repo, /path)  │  Esc back`                                             |             |
 | history               | `↑↓ navigate  │  Enter time travel  │  y copy hash  │  Tab details  │  Esc back`                        |             |
 | readingText           | `↑↓ scroll  │  v visual  │  Tab commits  │  Esc back`                                                   |             |
 | search                | `Search history:`                                                                                       |             |
@@ -413,29 +423,33 @@
 @brief Texts of init, clone, and the remote.
 ```
 
-+--------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------+
-| name               | value                                                                                                                                                       | description |
-+====================+=============================================================================================================================================================+=============+
-| initialBranchName  | `Initial branch name:`                                                                                                                                      |             |
-| defaultBranch      | `main`                                                                                                                                                      |             |
-| repositoryName     | `Repository name:`                                                                                                                                          |             |
-| directoryNameEmpty | `Directory name cannot be empty`                                                                                                                            |             |
-| repositoryUrl      | `Repository URL:`                                                                                                                                           |             |
-| urlEmpty           | `Repository URL cannot be empty`                                                                                                                            |             |
-| urlInvalid         | `Invalid URL format. Try: git@github.com:user/repo.git`                                                                                                     |             |
-| remoteUrl          | `Remote URL:`                                                                                                                                               |             |
-| newRemoteUrl       | `New remote URL:`                                                                                                                                           |             |
-| remoteUrlEmpty     | `Remote URL cannot be empty`                                                                                                                                |             |
-| remoteUrlInvalid   | `Invalid format. Expected:\n  • SSH: git@github.com:user/repo.git\n  • HTTPS: https://github.com/user/repo.git\n  • Local: /path/to/repo or ~/path/to/repo` |             |
-| sshPrefix          | `git@`                                                                                                                                                      |             |
-| httpPrefix         | `http://`                                                                                                                                                   |             |
-| httpsPrefix        | `https://`                                                                                                                                                  |             |
-| pathPrefix         | `/`                                                                                                                                                         |             |
-| homePrefix         | `~`                                                                                                                                                         |             |
-| repositorySuffix   | `.git`                                                                                                                                                      |             |
-| pathSeparator      | `/`                                                                                                                                                         |             |
-| userSeparator      | `@`                                                                                                                                                         |             |
-+--------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------+
++--------------------+---------------------------------------------------------+-------------+
+| name               | value                                                   | description |
++====================+=========================================================+=============+
+| initialBranchName  | `Initial branch name:`                                  |             |
+| defaultBranch      | `main`                                                  |             |
+| repositoryName     | `Repository name:`                                      |             |
+| directoryNameEmpty | `Directory name cannot be empty`                        |             |
+| repositoryUrl      | `Repository URL:`                                       |             |
+| urlEmpty           | `Repository URL cannot be empty`                        |             |
+| urlInvalid         | `Invalid URL format. Try: git@github.com:user/repo.git` |             |
+| remoteUrl          | `Remote URL:`                                           |             |
+| newRemoteUrl       | `New remote URL:`                                       |             |
+| remoteUrlEmpty     | `Remote URL cannot be empty`                            |             |
+| schemeSeparator    | `://`                                                   |             |
+| httpPrefix         | `http://`                                               |             |
+| httpsPrefix        | `https://`                                              |             |
+| sshSchemePrefix    | `ssh://`                                                |             |
+| gitSchemePrefix    | `git://`                                                |             |
+| fileSchemePrefix   | `file://`                                               |             |
+| pathPrefix         | `/`                                                     |             |
+| homePathPrefix     | `~/`                                                    |             |
+| relativePathPrefix | `./`                                                    |             |
+| parentPathPrefix   | `../`                                                   |             |
+| repositorySuffix   | `.git`                                                  |             |
+| pathSeparator      | `/`                                                     |             |
+| userSeparator      | `@`                                                     |             |
++--------------------+---------------------------------------------------------+-------------+
 
 ## preferences
 

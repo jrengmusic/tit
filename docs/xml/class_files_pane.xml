@@ -2,98 +2,12 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="class_files_pane" kind="class" language="C++" prot="public">
     <compoundname>FilesPane</compoundname>
-    <basecompoundref refid="classjam_1_1PaneComponent" prot="public" virt="non-virtual">jam::PaneComponent</basecompoundref>
+    <basecompoundref prot="public" virt="non-virtual">juce::Component</basecompoundref>
+    <basecompoundref prot="public" virt="non-virtual">jam::Model::Component&lt; FilesPane &gt;</basecompoundref>
+    <basecompoundref prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
     <includes refid="_files_pane_8h" local="no">FilesPane.h</includes>
-    <innerclass refid="struct_files_pane_1_1_folder_node" prot="private">FilesPane::FolderNode</innerclass>
-    <innerclass refid="class_files_pane_1_1_file_tree_item" prot="public">FilesPane::FileTreeItem</innerclass>
-    <sectiondef kind="public-attrib">
-      <memberdef kind="variable" id="class_files_pane_1a590349d5782b207d01fe011124fe84ff" prot="public" static="no" mutable="no">
-        <type>std::function&lt; void(<ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref>)&gt;</type>
-        <definition>std::function&lt;void (juce::ValueTree)&gt; FilesPane::onFileSelected</definition>
-        <argsstring></argsstring>
-        <name>onFileSelected</name>
-        <qualifiedname>FilesPane::onFileSelected</qualifiedname>
-        <briefdescription>
-<para>Invoked when a file row is highlighted. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="FilesPane.h" line="60" column="19" bodyfile="FilesPane.h" bodystart="60" bodyend="-1"/>
-        <referencedby refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" compoundref="_history_view_8cpp" startline="3" endline="95">HistoryView::HistoryView</referencedby>
-        <referencedby refid="class_files_pane_1_1_file_tree_item_1a0d98b63fce6b6217e833f8855a44e379" compoundref="_files_pane_8cpp" startline="61" endline="68">FilesPane::FileTreeItem::itemSelectionChanged</referencedby>
-      </memberdef>
-      <memberdef kind="variable" id="class_files_pane_1abf03c1959689a33c672430c82808320b" prot="public" static="no" mutable="no">
-        <type>std::function&lt; void(<ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref>)&gt;</type>
-        <definition>std::function&lt;void (juce::ValueTree)&gt; FilesPane::onOpenViewer</definition>
-        <argsstring></argsstring>
-        <name>onOpenViewer</name>
-        <qualifiedname>FilesPane::onOpenViewer</qualifiedname>
-        <briefdescription>
-<para>Invoked on <computeroutput>Enter</computeroutput>, <computeroutput>l</computeroutput>, or double-click on a file to enter State 2 <computeroutput><ref refid="class_viewer_pane" kindref="compound">ViewerPane</ref></computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="FilesPane.h" line="63" column="19" bodyfile="FilesPane.h" bodystart="63" bodyend="-1"/>
-        <referencedby refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" compoundref="_history_view_8cpp" startline="3" endline="95">HistoryView::HistoryView</referencedby>
-        <referencedby refid="class_files_pane_1_1_file_tree_item_1acd906f85e51b8614ade468fb56a953d6" compoundref="_files_pane_8cpp" startline="70" endline="76">FilesPane::FileTreeItem::itemDoubleClicked</referencedby>
-        <referencedby refid="class_files_pane_1a2c6e1c41d99494a6190a36aeca1fb2a6" compoundref="_files_pane_8cpp" startline="166" endline="230">keyPressed</referencedby>
-      </memberdef>
-      <memberdef kind="variable" id="class_files_pane_1a42657e6e3c881e5c3e2ae937fe4a98a9" prot="public" static="no" mutable="no">
-        <type>std::function&lt; void()&gt;</type>
-        <definition>std::function&lt;void ()&gt; FilesPane::onFocusTimeline</definition>
-        <argsstring></argsstring>
-        <name>onFocusTimeline</name>
-        <qualifiedname>FilesPane::onFocusTimeline</qualifiedname>
-        <briefdescription>
-<para>Invoked on <computeroutput><ref refid="juce__UnityPluginInterface_8h_1a2ee4d4f298ba1bf1bc2f45c681c40ca3" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">h</ref></computeroutput> at root level in State 1 to return focus to <computeroutput><ref refid="class_timeline_pane" kindref="compound">TimelinePane</ref></computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="FilesPane.h" line="66" column="19" bodyfile="FilesPane.h" bodystart="66" bodyend="-1"/>
-        <referencedby refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" compoundref="_history_view_8cpp" startline="3" endline="95">HistoryView::HistoryView</referencedby>
-        <referencedby refid="class_files_pane_1a2c6e1c41d99494a6190a36aeca1fb2a6" compoundref="_files_pane_8cpp" startline="166" endline="230">keyPressed</referencedby>
-      </memberdef>
-    </sectiondef>
+    <innerclass refid="struct_files_pane_1_1_folder_entry" prot="private">FilesPane::FolderEntry</innerclass>
     <sectiondef kind="private-static-attrib">
-      <memberdef kind="variable" id="class_files_pane_1a86a71ddd0bf7da1c90466851aecee51d" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int FilesPane::borderCells</definition>
-        <argsstring></argsstring>
-        <name>borderCells</name>
-        <qualifiedname>FilesPane::borderCells</qualifiedname>
-        <initializer>{ 1 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="FilesPane.h" line="87" column="26" bodyfile="FilesPane.h" bodystart="87" bodyend="87"/>
-        <referencedby refid="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" compoundref="_files_pane_8cpp" startline="114" endline="148">paint</referencedby>
-        <referencedby refid="class_files_pane_1aa502b15deebe09b8ce39e22af0096257" compoundref="_files_pane_8cpp" startline="150" endline="164">resized</referencedby>
-      </memberdef>
-      <memberdef kind="variable" id="class_files_pane_1a16e0274f0b162e29a000ead15a16cef7" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int FilesPane::treeIndent</definition>
-        <argsstring></argsstring>
-        <name>treeIndent</name>
-        <qualifiedname>FilesPane::treeIndent</qualifiedname>
-        <initializer>{ 2 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="FilesPane.h" line="88" column="26" bodyfile="FilesPane.h" bodystart="88" bodyend="88"/>
-        <referencedby refid="class_files_pane_1a5cf36a6206d7c07d58ffa986f7ae03c3" compoundref="_files_pane_8cpp" startline="95" endline="107">FilesPane</referencedby>
-      </memberdef>
       <memberdef kind="variable" id="class_files_pane_1ad82ce998c7a2ef85aa19d64d4c01a459" prot="private" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
         <definition>int FilesPane::rowHeight</definition>
@@ -107,49 +21,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="FilesPane.h" line="89" column="26" bodyfile="FilesPane.h" bodystart="89" bodyend="89"/>
-        <referencedby refid="class_files_pane_1_1_file_tree_item_1a05cfb11937e075dd22eb4445e7bbf072" compoundref="_files_pane_8cpp" startline="17" endline="17">FilesPane::FileTreeItem::getItemHeight</referencedby>
+        <location file="Source/FilesPane.h" line="65" column="26" bodyfile="Source/FilesPane.h" bodystart="65" bodyend="65"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="class_files_pane_1a6d9ccf6c850e552e03818a19e80e1ccd" prot="private" static="no" mutable="no">
-        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-        <definition>juce::ValueTree FilesPane::rootState</definition>
-        <argsstring></argsstring>
-        <name>rootState</name>
-        <qualifiedname>FilesPane::rootState</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="FilesPane.h" line="91" column="21" bodyfile="FilesPane.h" bodystart="91" bodyend="-1"/>
-        <referencedby refid="class_files_pane_1a5cf36a6206d7c07d58ffa986f7ae03c3" compoundref="_files_pane_8cpp" startline="95" endline="107">FilesPane</referencedby>
-        <referencedby refid="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" compoundref="_files_pane_8cpp" startline="114" endline="148">paint</referencedby>
-        <referencedby refid="class_files_pane_1a727693ea682c93c1056cb3b80adae580" compoundref="_files_pane_8cpp" startline="288" endline="359">rebuildTree</referencedby>
-      </memberdef>
-      <memberdef kind="variable" id="class_files_pane_1a0d981c9fc7936c363f8e00dcc7283d6b" prot="private" static="no" mutable="no">
-        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-        <definition>juce::ValueTree FilesPane::currentCommit</definition>
-        <argsstring></argsstring>
-        <name>currentCommit</name>
-        <qualifiedname>FilesPane::currentCommit</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="FilesPane.h" line="92" column="21" bodyfile="FilesPane.h" bodystart="92" bodyend="-1"/>
-        <referencedby refid="class_files_pane_1a7158934fecc3ebe5d29e9fcc30ce21aa" compoundref="_files_pane_8cpp" startline="413" endline="419">getHeaderRows</referencedby>
-        <referencedby refid="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" compoundref="_files_pane_8cpp" startline="114" endline="148">paint</referencedby>
-        <referencedby refid="class_files_pane_1a727693ea682c93c1056cb3b80adae580" compoundref="_files_pane_8cpp" startline="288" endline="359">rebuildTree</referencedby>
-        <referencedby refid="class_files_pane_1a1a1a4379d307855ee729194610667f46" compoundref="_files_pane_8cpp" startline="232" endline="239">setCommit</referencedby>
-        <referencedby refid="class_files_pane_1a1c4d057a3d6506c2040533c419a30173" compoundref="_files_pane_8cpp" startline="405" endline="411">updateTitle</referencedby>
-      </memberdef>
       <memberdef kind="variable" id="class_files_pane_1a8890df885b760f8cc8baa92383bb688c" prot="private" static="no" mutable="no">
-        <type><ref refid="classjuce_1_1TreeView" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::TreeView</ref></type>
+        <type>juce::TreeView</type>
         <definition>juce::TreeView FilesPane::tree</definition>
         <argsstring></argsstring>
         <name>tree</name>
@@ -160,19 +37,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="FilesPane.h" line="93" column="20" bodyfile="FilesPane.h" bodystart="93" bodyend="-1"/>
-        <referencedby refid="class_files_pane_1a5cf36a6206d7c07d58ffa986f7ae03c3" compoundref="_files_pane_8cpp" startline="95" endline="107">FilesPane</referencedby>
-        <referencedby refid="class_files_pane_1acf8c377cd04e8f7c660b634834a4b599" compoundref="_files_pane_8cpp" startline="256" endline="262">getSelectedFile</referencedby>
-        <referencedby refid="class_files_pane_1a2c6e1c41d99494a6190a36aeca1fb2a6" compoundref="_files_pane_8cpp" startline="166" endline="230">keyPressed</referencedby>
-        <referencedby refid="class_files_pane_1a727693ea682c93c1056cb3b80adae580" compoundref="_files_pane_8cpp" startline="288" endline="359">rebuildTree</referencedby>
-        <referencedby refid="class_files_pane_1aa502b15deebe09b8ce39e22af0096257" compoundref="_files_pane_8cpp" startline="150" endline="164">resized</referencedby>
-        <referencedby refid="class_files_pane_1a102bae6c5b1f0d08ef2c3d25ec7c08cb" compoundref="_files_pane_8cpp" startline="281" endline="286">scrollHalfPage</referencedby>
-        <referencedby refid="class_files_pane_1a7cfc316d30735ff5d18c34479ff6a482" compoundref="_files_pane_8cpp" startline="270" endline="279">selectBottom</referencedby>
-        <referencedby refid="class_files_pane_1a2212952c26cb3f6d0205715b74c4dc65" compoundref="_files_pane_8cpp" startline="264" endline="268">selectTop</referencedby>
-        <referencedby refid="class_files_pane_1a1fa34b99c2bf289746e1ae0c607b8fc1" compoundref="_files_pane_8cpp" startline="109" endline="112">~FilesPane</referencedby>
+        <location file="Source/FilesPane.h" line="67" column="20" bodyfile="Source/FilesPane.h" bodystart="67" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_files_pane_1a8d515c476fa53b74ed8815378bb18fed" prot="private" static="no" mutable="no">
-        <type>std::unique_ptr&lt; <ref refid="classjuce_1_1TreeViewItem" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::TreeViewItem</ref> &gt;</type>
+        <type>std::unique_ptr&lt; juce::TreeViewItem &gt;</type>
         <definition>std::unique_ptr&lt;juce::TreeViewItem&gt; FilesPane::rootItem</definition>
         <argsstring></argsstring>
         <name>rootItem</name>
@@ -183,28 +51,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="FilesPane.h" line="94" column="21" bodyfile="FilesPane.h" bodystart="94" bodyend="-1"/>
-        <referencedby refid="class_files_pane_1a2c6e1c41d99494a6190a36aeca1fb2a6" compoundref="_files_pane_8cpp" startline="166" endline="230">keyPressed</referencedby>
-        <referencedby refid="class_files_pane_1a727693ea682c93c1056cb3b80adae580" compoundref="_files_pane_8cpp" startline="288" endline="359">rebuildTree</referencedby>
-      </memberdef>
-      <memberdef kind="variable" id="class_files_pane_1a9c60c8a7845f196421a2ec8fd010261f" prot="private" static="no" mutable="no">
-        <type><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
-        <definition>juce::String FilesPane::filterQuery</definition>
-        <argsstring></argsstring>
-        <name>filterQuery</name>
-        <qualifiedname>FilesPane::filterQuery</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="FilesPane.h" line="95" column="18" bodyfile="FilesPane.h" bodystart="95" bodyend="-1"/>
-        <referencedby refid="class_files_pane_1a727693ea682c93c1056cb3b80adae580" compoundref="_files_pane_8cpp" startline="288" endline="359">rebuildTree</referencedby>
-        <referencedby refid="class_files_pane_1a4cf6f0fca115cd267082266c46386f37" compoundref="_files_pane_8cpp" startline="249" endline="254">setFilter</referencedby>
+        <location file="Source/FilesPane.h" line="68" column="21" bodyfile="Source/FilesPane.h" bodystart="68" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_files_pane_1a11c4fe9e25b89f1bcaa28ae1c571161b" prot="private" static="no" mutable="no">
-        <type><ref refid="structjam_1_1Fuzzy_1_1Slab" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Fuzzy::Slab</ref></type>
+        <type>jam::Fuzzy::Slab</type>
         <definition>jam::Fuzzy::Slab FilesPane::fuzzySlab</definition>
         <argsstring></argsstring>
         <name>fuzzySlab</name>
@@ -215,74 +65,58 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="FilesPane.h" line="96" column="22" bodyfile="FilesPane.h" bodystart="96" bodyend="-1"/>
-        <referencedby refid="class_files_pane_1a727693ea682c93c1056cb3b80adae580" compoundref="_files_pane_8cpp" startline="288" endline="359">rebuildTree</referencedby>
+        <location file="Source/FilesPane.h" line="69" column="22" bodyfile="Source/FilesPane.h" bodystart="69" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_files_pane_1a62daaf267409cd9178eb14d1a302d597" prot="private" static="no" mutable="no">
-        <type>bool</type>
-        <definition>bool FilesPane::inspectMode</definition>
+      <memberdef kind="variable" id="class_files_pane_1a7a80b1d7393ac996d60f998158fb629a" prot="private" static="no" mutable="no">
+        <type>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(juce::ValueTree &amp;)&gt;</type>
+        <definition>jam::Function::Map&lt;juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&amp;)&gt; FilesPane::events</definition>
         <argsstring></argsstring>
-        <name>inspectMode</name>
-        <qualifiedname>FilesPane::inspectMode</qualifiedname>
-        <initializer>{ false }</initializer>
+        <name>events</name>
+        <qualifiedname>FilesPane::events</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="FilesPane.h" line="97" column="10" bodyfile="FilesPane.h" bodystart="97" bodyend="97"/>
-        <referencedby refid="class_files_pane_1a7158934fecc3ebe5d29e9fcc30ce21aa" compoundref="_files_pane_8cpp" startline="413" endline="419">getHeaderRows</referencedby>
-        <referencedby refid="class_files_pane_1a2c6e1c41d99494a6190a36aeca1fb2a6" compoundref="_files_pane_8cpp" startline="166" endline="230">keyPressed</referencedby>
-        <referencedby refid="class_files_pane_1a9c9160b6ddedd746008d47a375ec8c2d" compoundref="_files_pane_8cpp" startline="241" endline="247">setInspectState</referencedby>
-        <referencedby refid="class_files_pane_1a1c4d057a3d6506c2040533c419a30173" compoundref="_files_pane_8cpp" startline="405" endline="411">updateTitle</referencedby>
+        <location file="Source/FilesPane.h" line="70" column="24" bodyfile="Source/FilesPane.h" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_files_pane_1aac4b8f72e9b4aaf1c29beff73fc354e1" prot="private" static="no" mutable="no">
+        <type>jam::Function::Map&lt; int, jam::Function::pointerCapacity, void()&gt;</type>
+        <definition>jam::Function::Map&lt;int, jam::Function::pointerCapacity, void ()&gt; FilesPane::navigation</definition>
+        <argsstring></argsstring>
+        <name>navigation</name>
+        <qualifiedname>FilesPane::navigation</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/FilesPane.h" line="71" column="24" bodyfile="Source/FilesPane.h" bodystart="71" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="class_files_pane_1a5cf36a6206d7c07d58ffa986f7ae03c3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_files_pane_1ad7878068d81a6cd66479720897bee26f" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>FilesPane::FilesPane</definition>
-        <argsstring>(TITModel &amp;modelToUse, juce::ValueTree paneRowToUse, juce::ValueTree rootStateToUse)</argsstring>
+        <argsstring>(juce::ValueTree stateToUse)</argsstring>
         <name>FilesPane</name>
         <qualifiedname>FilesPane::FilesPane</qualifiedname>
         <param>
-          <type><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref> &amp;</type>
-          <declname>modelToUse</declname>
-        </param>
-        <param>
-          <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-          <declname>paneRowToUse</declname>
-        </param>
-        <param>
-          <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-          <declname>rootStateToUse</declname>
+          <type>juce::ValueTree</type>
+          <declname>stateToUse</declname>
         </param>
         <briefdescription>
-<para>Constructs the files pane bound to <computeroutput>modelToUse</computeroutput> and <computeroutput>rootStateToUse</computeroutput>. </para>
+<para>Constructs the files view bound to <computeroutput>stateToUse</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>modelToUse</parametername>
+<parametername>stateToUse</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Owning <computeroutput><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref></computeroutput>. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>paneRowToUse</parametername>
-</parameternamelist>
-<parameterdescription>
-<para><computeroutput>ValueTree</computeroutput> row adopted by <computeroutput><ref refid="classjam_1_1PaneComponent" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::PaneComponent</ref></computeroutput>. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>rootStateToUse</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Root <computeroutput><ref refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">TITModel::state</ref></computeroutput> tree. </para>
+<para>Root <computeroutput>TITModel::state</computeroutput> tree. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -290,22 +124,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="FilesPane.h" line="24" column="5" bodyfile="FilesPane.cpp" bodystart="95" bodyend="107"/>
-        <references refid="classjuce_1_1Component_1a7cc925a367e95b3807255f8b4a94dddd">juce::Component::addAndMakeVisible</references>
-        <references refid="classjuce_1_1TreeView_1a1fd544bf427602065b3fd47efc6e8903ad06ce8017047a1c8724139f0c92b9032">juce::TreeView::backgroundColourId</references>
-        <references refid="structtext_1_1_reading_1a09b2b5f7148981c412073f20e35bdd2e" compoundref="_text_8h" startline="143" endline="143">text::Reading::filesTitle</references>
-        <references refid="classjam_1_1PaneComponent_1a22550c599d596267655975cd4e388eab">jam::PaneComponent::PaneComponent</references>
-        <references refid="class_files_pane_1a6d9ccf6c850e552e03818a19e80e1ccd" compoundref="_files_pane_8h" startline="91">rootState</references>
-        <references refid="classjuce_1_1Component_1ab4a634bff4274ede3c56d86fdfcfcde3">juce::Component::setColour</references>
-        <references refid="classjuce_1_1TreeView_1a285ef0cdc3a6530c0e389df7276ae58c">juce::TreeView::setDefaultOpenness</references>
-        <references refid="classjuce_1_1TreeView_1acb1de8e822e09b4ffae3b9b70986d637">juce::TreeView::setIndentSize</references>
-        <references refid="classjuce_1_1Component_1a8a7af7334f6136ed745b82a1b55d93d1">juce::Component::setName</references>
-        <references refid="classjuce_1_1TreeView_1afe2ed7ddc87fd8840f218ae18d361198">juce::TreeView::setRootItemVisible</references>
-        <references refid="classjuce_1_1Component_1ab7ddcb4bf8a7c6534f6e1d9a22e6330b">juce::Component::setWantsKeyboardFocus</references>
-        <references refid="namespacejuce_1_1Colours_1a2d59beef8fef5d9b43c030dc5968a2bb">juce::Colours::transparentBlack</references>
-        <references refid="class_files_pane_1a8890df885b760f8cc8baa92383bb688c" compoundref="_files_pane_8h" startline="93">tree</references>
-        <references refid="class_files_pane_1a16e0274f0b162e29a000ead15a16cef7" compoundref="_files_pane_8h" startline="88" endline="88">treeIndent</references>
-        <referencedby refid="class_files_pane_1_1_file_tree_item_1a22f2c33b3f6ecde10e8198dfae800d1e" compoundref="_files_pane_8cpp" startline="6" endline="14">FilesPane::FileTreeItem::FileTreeItem</referencedby>
+        <location file="Source/FilesPane.h" line="24" column="14"/>
       </memberdef>
       <memberdef kind="function" id="class_files_pane_1a1fa34b99c2bf289746e1ae0c607b8fc1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -314,329 +133,153 @@
         <name>~FilesPane</name>
         <qualifiedname>FilesPane::~FilesPane</qualifiedname>
         <briefdescription>
-<para>Destructor detaching the root <computeroutput><ref refid="classjuce_1_1TreeViewItem" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::TreeViewItem</ref></computeroutput>. </para>
+<para>Destructor detaching the root <computeroutput>juce::TreeViewItem</computeroutput> and <computeroutput>ValueTree</computeroutput> listener. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="FilesPane.h" line="27" column="5" bodyfile="FilesPane.cpp" bodystart="109" bodyend="112"/>
-        <references refid="classjuce_1_1TreeView_1afcc347c24db7b4d8c7a58a2a31d56265">juce::TreeView::setRootItem</references>
-        <references refid="class_files_pane_1a8890df885b760f8cc8baa92383bb688c" compoundref="_files_pane_8h" startline="93">tree</references>
+        <location file="Source/FilesPane.h" line="27" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+      <memberdef kind="function" id="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void FilesPane::paint</definition>
         <argsstring>(juce::Graphics &amp;g) override</argsstring>
         <name>paint</name>
         <qualifiedname>FilesPane::paint</qualifiedname>
-        <reimplements refid="classjuce_1_1Component_1aee2f4baa8b5e05a1a8ff099ef33e23ba">paint</reimplements>
         <param>
-          <type><ref refid="classjuce_1_1Graphics" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Graphics</ref> &amp;</type>
+          <type>juce::Graphics &amp;</type>
           <declname>g</declname>
         </param>
         <briefdescription>
-<para>Paints the pane border, optional State 1 commit header, and <computeroutput>[t]</computeroutput> toggle footer. </para>
+<para>Paints optional State 1 commit header and <computeroutput>[t]</computeroutput> toggle footer. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>g</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target graphics context. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="FilesPane.h" line="30" column="10" bodyfile="FilesPane.cpp" bodystart="114" bodyend="148"/>
-        <references refid="structtext_1_1_reading_1ae6a9823558324bce7ea7c64c95435954" compoundref="_text_8h" startline="146" endline="146">text::Reading::allFilesToggle</references>
-        <references refid="namespaceId_1ae95cb5a29aadc2c0e869aebcc6aadf10" compoundref="_generated_8cpp" startline="124" endline="124">Id::author</references>
-        <references refid="class_files_pane_1a86a71ddd0bf7da1c90466851aecee51d" compoundref="_files_pane_8h" startline="87" endline="87">borderCells</references>
-        <references refid="classjuce_1_1Justification_1a02e14cfe87bf4e39860535ae248ca9bea2525652240ea7affe21433329d3ebde0">juce::Justification::centredLeft</references>
-        <references refid="structtext_1_1_reading_1a0a7dd576ea3c01eabdc79de0ccaf84bd" compoundref="_text_8h" startline="147" endline="147">text::Reading::changedFilesToggle</references>
-        <references refid="class_files_pane_1a0d981c9fc7936c363f8e00dcc7283d6b" compoundref="_files_pane_8h" startline="92">currentCommit</references>
-        <references refid="classjuce_1_1Component_1ab858d73201f7fed14b04f1f79e5c9b58">juce::Component::findColour</references>
-        <references refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6da13d4a1b475eb394facb71bb441c13b3a">jam::PaneComponent::focusedOutlineColourId</references>
-        <references refid="structtext_1_1_reading_1aaea6b294ea778d3780fb5262ce0c6697" compoundref="_text_8h" startline="148" endline="148">text::Reading::fullMessageHint</references>
-        <references refid="class_files_pane_1a7158934fecc3ebe5d29e9fcc30ce21aa" compoundref="_files_pane_8cpp" startline="413" endline="419">getHeaderRows</references>
-        <references refid="classjuce_1_1Component_1ad886e26b7514369fe38fdc03074b7c80">juce::Component::getLocalBounds</references>
-        <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
-        <references refid="namespaceId_1adbd97769b1facfe7174e6756b884dbe4" compoundref="_generated_8cpp" startline="142" endline="142">Id::isAllFilesMode</references>
-        <references refid="classjuce_1_1ValueTree_1a7991357c397ad012f10005087e7b5fdd">juce::ValueTree::isValid</references>
-        <references refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6da5d007feb8a19f1323315536e3e119aa6">jam::PaneComponent::outlineColourId</references>
-        <references refid="classjam_1_1PaneComponent_1a3cc88b058f70c78a382d5276ac45e843">jam::PaneComponent::paint</references>
-        <references refid="classjuce_1_1Rectangle_1a9db6f220642e3c609844998a4ba511cc">juce::Rectangle&lt; typename ValueType &gt;::reduced</references>
-        <references refid="namespaceId_1af226246f53eafe27d51242dde573111e" compoundref="_generated_8cpp" startline="126" endline="126">Id::relativeDate</references>
-        <references refid="class_files_pane_1a6d9ccf6c850e552e03818a19e80e1ccd" compoundref="_files_pane_8h" startline="91">rootState</references>
-        <references refid="namespaceId_1af81a5269175e035c036c778ef623df8e" compoundref="_generated_8cpp" startline="122" endline="122">Id::shortHash</references>
-        <references refid="namespaceId_1ae1ce27f5881f753fed311f71adf08e8d" compoundref="_generated_8cpp" startline="128" endline="128">Id::subject</references>
-        <references refid="classjuce_1_1var_1a9124185792334ed563f6026a93b5cdd8">juce::var::toString</references>
-        <references refid="namespacejuce_1_1Colours_1ac8b3c59d761af74ec07480b7acf1ecc8">juce::Colours::white</references>
+        <location file="Source/FilesPane.h" line="33" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_files_pane_1aa502b15deebe09b8ce39e22af0096257" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+      <memberdef kind="function" id="class_files_pane_1aa502b15deebe09b8ce39e22af0096257" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void FilesPane::resized</definition>
         <argsstring>() override</argsstring>
         <name>resized</name>
         <qualifiedname>FilesPane::resized</qualifiedname>
-        <reimplements refid="classjuce_1_1Component_1a1b5706b03c4fbbc2ac36f81ae131481f">resized</reimplements>
         <briefdescription>
-<para>Lays out the <computeroutput><ref refid="classjuce_1_1TreeView" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::TreeView</ref></computeroutput> between the header and footer hints. </para>
+<para>Lays out the <computeroutput>juce::TreeView</computeroutput> between the header and footer hints. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="FilesPane.h" line="33" column="10" bodyfile="FilesPane.cpp" bodystart="150" bodyend="164"/>
-        <references refid="class_files_pane_1a86a71ddd0bf7da1c90466851aecee51d" compoundref="_files_pane_8h" startline="87" endline="87">borderCells</references>
-        <references refid="class_files_pane_1a7158934fecc3ebe5d29e9fcc30ce21aa" compoundref="_files_pane_8cpp" startline="413" endline="419">getHeaderRows</references>
-        <references refid="classjuce_1_1Component_1ad886e26b7514369fe38fdc03074b7c80">juce::Component::getLocalBounds</references>
-        <references refid="classjuce_1_1Rectangle_1a9db6f220642e3c609844998a4ba511cc">juce::Rectangle&lt; typename ValueType &gt;::reduced</references>
-        <references refid="classjam_1_1PaneComponent_1aaa56e52c9257cb73b80b40b144da948e">jam::PaneComponent::resized</references>
-        <references refid="classjuce_1_1Component_1ab0878fbc1094b820133124bdd2452630">juce::Component::setBounds</references>
-        <references refid="class_files_pane_1a8890df885b760f8cc8baa92383bb688c" compoundref="_files_pane_8h" startline="93">tree</references>
-        <referencedby refid="class_files_pane_1a1a1a4379d307855ee729194610667f46" compoundref="_files_pane_8cpp" startline="232" endline="239">setCommit</referencedby>
-        <referencedby refid="class_files_pane_1a9c9160b6ddedd746008d47a375ec8c2d" compoundref="_files_pane_8cpp" startline="241" endline="247">setInspectState</referencedby>
+        <location file="Source/FilesPane.h" line="36" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_files_pane_1a2c6e1c41d99494a6190a36aeca1fb2a6" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+      <memberdef kind="function" id="class_files_pane_1a2c6e1c41d99494a6190a36aeca1fb2a6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>bool FilesPane::keyPressed</definition>
         <argsstring>(const juce::KeyPress &amp;key) override</argsstring>
         <name>keyPressed</name>
         <qualifiedname>FilesPane::keyPressed</qualifiedname>
-        <reimplements refid="classjuce_1_1Component_1a8e5d67f475076b225e157dcab0895f4d">keyPressed</reimplements>
         <param>
-          <type>const <ref refid="classjuce_1_1KeyPress" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::KeyPress</ref> &amp;</type>
+          <type>const juce::KeyPress &amp;</type>
           <declname>key</declname>
         </param>
         <briefdescription>
 <para>Handles Vim/arrow tree navigation and State 1/2 transitions. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The key press event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True when the key press was consumed. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="FilesPane.h" line="36" column="10" bodyfile="FilesPane.cpp" bodystart="166" bodyend="230"/>
-        <references refid="classjuce_1_1KeyPress_1aabde953b5d66d93e89af4c579dc010c8">juce::KeyPress::downKey</references>
-        <references refid="classjuce_1_1TreeView_1a081a3f1043653ec2f577c4fce7a72c7d">juce::TreeView::getSelectedItem</references>
-        <references refid="class_files_pane_1a62daaf267409cd9178eb14d1a302d597" compoundref="_files_pane_8h" startline="97" endline="97">inspectMode</references>
-        <references refid="classjuce_1_1KeyPress_1ad862492c20a2d87ab968617adf8937b1">juce::KeyPress::leftKey</references>
-        <references refid="classjuce_1_1TreeView_1a2644d23283aeebcf09b88e675ebebcd6">juce::TreeView::moveSelectedRow</references>
-        <references refid="class_files_pane_1a42657e6e3c881e5c3e2ae937fe4a98a9" compoundref="_files_pane_8h" startline="66">onFocusTimeline</references>
-        <references refid="class_files_pane_1abf03c1959689a33c672430c82808320b" compoundref="_files_pane_8h" startline="63">onOpenViewer</references>
-        <references refid="classjuce_1_1KeyPress_1ad01ab10eb339733e313bea6de3d68001">juce::KeyPress::returnKey</references>
-        <references refid="classjuce_1_1KeyPress_1a67fb229a6e10f952b5cf9b8a219ac47b">juce::KeyPress::rightKey</references>
-        <references refid="class_files_pane_1a8d515c476fa53b74ed8815378bb18fed" compoundref="_files_pane_8h" startline="94">rootItem</references>
-        <references refid="class_files_pane_1a7cfc316d30735ff5d18c34479ff6a482" compoundref="_files_pane_8cpp" startline="270" endline="279">selectBottom</references>
-        <references refid="class_files_pane_1a8890df885b760f8cc8baa92383bb688c" compoundref="_files_pane_8h" startline="93">tree</references>
-        <references refid="classjuce_1_1KeyPress_1a31d8ad7937707465ddac3628b973a778">juce::KeyPress::upKey</references>
-      </memberdef>
-      <memberdef kind="function" id="class_files_pane_1a1a1a4379d307855ee729194610667f46" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void FilesPane::setCommit</definition>
-        <argsstring>(const juce::ValueTree &amp;commitTree)</argsstring>
-        <name>setCommit</name>
-        <qualifiedname>FilesPane::setCommit</qualifiedname>
-        <param>
-          <type>const <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
-          <declname>commitTree</declname>
-        </param>
-        <briefdescription>
-<para>Rebuilds the compacted file tree for <computeroutput>commitTree</computeroutput> (or <computeroutput><ref refid="namespaceId_1aa5e66a323e7bf8805036d116f378e22e" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::allFiles</ref></computeroutput> when toggled). </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="FilesPane.h" line="39" column="10" bodyfile="FilesPane.cpp" bodystart="232" bodyend="239"/>
-        <references refid="class_files_pane_1a0d981c9fc7936c363f8e00dcc7283d6b" compoundref="_files_pane_8h" startline="92">currentCommit</references>
-        <references refid="class_files_pane_1a727693ea682c93c1056cb3b80adae580" compoundref="_files_pane_8cpp" startline="288" endline="359">rebuildTree</references>
-        <references refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308">juce::Component::repaint</references>
-        <references refid="class_files_pane_1aa502b15deebe09b8ce39e22af0096257" compoundref="_files_pane_8cpp" startline="150" endline="164">resized</references>
-        <references refid="class_files_pane_1a1c4d057a3d6506c2040533c419a30173" compoundref="_files_pane_8cpp" startline="405" endline="411">updateTitle</references>
-        <referencedby refid="class_history_view_1a1d737889d5839f2137d4f84428c34db7" compoundref="_history_view_8cpp" startline="3" endline="95">HistoryView::HistoryView</referencedby>
-        <referencedby refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="324" endline="411">HistoryView::registerEvents</referencedby>
-        <referencedby refid="class_history_view_1acfecf7dd8a525ab3127c0cc015ddb3a4" compoundref="_history_view_8cpp" startline="285" endline="291">HistoryView::updatePanesFromState</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="class_files_pane_1a9c9160b6ddedd746008d47a375ec8c2d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void FilesPane::setInspectState</definition>
-        <argsstring>(bool isInspectState)</argsstring>
-        <name>setInspectState</name>
-        <qualifiedname>FilesPane::setInspectState</qualifiedname>
-        <param>
-          <type>bool</type>
-          <declname>isInspectState</declname>
-        </param>
-        <briefdescription>
-<para>Updates State 1 vs State 2 presentation without resetting tree scroll or selection. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="FilesPane.h" line="42" column="10" bodyfile="FilesPane.cpp" bodystart="241" bodyend="247"/>
-        <references refid="class_files_pane_1a62daaf267409cd9178eb14d1a302d597" compoundref="_files_pane_8h" startline="97" endline="97">inspectMode</references>
-        <references refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308">juce::Component::repaint</references>
-        <references refid="class_files_pane_1aa502b15deebe09b8ce39e22af0096257" compoundref="_files_pane_8cpp" startline="150" endline="164">resized</references>
-        <references refid="class_files_pane_1a1c4d057a3d6506c2040533c419a30173" compoundref="_files_pane_8cpp" startline="405" endline="411">updateTitle</references>
-        <referencedby refid="class_history_view_1ad79bef96002e58a50b34ef5563175037" compoundref="_history_view_8cpp" startline="102" endline="168">HistoryView::resized</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="class_files_pane_1a4cf6f0fca115cd267082266c46386f37" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void FilesPane::setFilter</definition>
-        <argsstring>(const juce::String &amp;query)</argsstring>
-        <name>setFilter</name>
-        <qualifiedname>FilesPane::setFilter</qualifiedname>
-        <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
-          <declname>query</declname>
-        </param>
-        <briefdescription>
-<para>Applies a <computeroutput>jam_fuzzy</computeroutput> path filter, pruning non-matching directories. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="FilesPane.h" line="45" column="10" bodyfile="FilesPane.cpp" bodystart="249" bodyend="254"/>
-        <references refid="class_files_pane_1a9c60c8a7845f196421a2ec8fd010261f" compoundref="_files_pane_8h" startline="95">filterQuery</references>
-        <references refid="class_files_pane_1a727693ea682c93c1056cb3b80adae580" compoundref="_files_pane_8cpp" startline="288" endline="359">rebuildTree</references>
-        <references refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308">juce::Component::repaint</references>
-        <referencedby refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="324" endline="411">HistoryView::registerEvents</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="class_files_pane_1acf8c377cd04e8f7c660b634834a4b599" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-        <definition>juce::ValueTree FilesPane::getSelectedFile</definition>
-        <argsstring>() const</argsstring>
-        <name>getSelectedFile</name>
-        <qualifiedname>FilesPane::getSelectedFile</qualifiedname>
-        <briefdescription>
-<para>Returns the currently selected file <computeroutput>ValueTree</computeroutput>, or invalid if a folder is selected. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="FilesPane.h" line="48" column="21" bodyfile="FilesPane.cpp" bodystart="256" bodyend="262"/>
-        <references refid="classjuce_1_1TreeView_1a081a3f1043653ec2f577c4fce7a72c7d">juce::TreeView::getSelectedItem</references>
-        <references refid="class_files_pane_1a8890df885b760f8cc8baa92383bb688c" compoundref="_files_pane_8h" startline="93">tree</references>
-        <referencedby refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="324" endline="411">HistoryView::registerEvents</referencedby>
-        <referencedby refid="class_history_view_1acfecf7dd8a525ab3127c0cc015ddb3a4" compoundref="_history_view_8cpp" startline="285" endline="291">HistoryView::updatePanesFromState</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="class_files_pane_1a2212952c26cb3f6d0205715b74c4dc65" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void FilesPane::selectTop</definition>
-        <argsstring>()</argsstring>
-        <name>selectTop</name>
-        <qualifiedname>FilesPane::selectTop</qualifiedname>
-        <briefdescription>
-<para>Selects the first visible tree row (<computeroutput>gg</computeroutput>). </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="FilesPane.h" line="51" column="10" bodyfile="FilesPane.cpp" bodystart="264" bodyend="268"/>
-        <references refid="classjuce_1_1TreeView_1a1a8774bde7c6a76f62425b724dfc2e43">juce::TreeView::getItemOnRow</references>
-        <references refid="class_files_pane_1a8890df885b760f8cc8baa92383bb688c" compoundref="_files_pane_8h" startline="93">tree</references>
-        <referencedby refid="class_history_view_1a5641c863c7d8259826d0319a78759f05" compoundref="_history_view_8cpp" startline="231" endline="237">HistoryView::selectTop</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="class_files_pane_1a7cfc316d30735ff5d18c34479ff6a482" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void FilesPane::selectBottom</definition>
-        <argsstring>()</argsstring>
-        <name>selectBottom</name>
-        <qualifiedname>FilesPane::selectBottom</qualifiedname>
-        <briefdescription>
-<para>Selects the last visible tree row (<computeroutput>G</computeroutput>). </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="FilesPane.h" line="54" column="10" bodyfile="FilesPane.cpp" bodystart="270" bodyend="279"/>
-        <references refid="classjuce_1_1TreeView_1a1a8774bde7c6a76f62425b724dfc2e43">juce::TreeView::getItemOnRow</references>
-        <references refid="classjuce_1_1TreeView_1a2b0a893f8e6c1371d3ce4f2d2a6b9ac8">juce::TreeView::getNumRowsInTree</references>
-        <references refid="class_files_pane_1a8890df885b760f8cc8baa92383bb688c" compoundref="_files_pane_8h" startline="93">tree</references>
-        <referencedby refid="class_files_pane_1a2c6e1c41d99494a6190a36aeca1fb2a6" compoundref="_files_pane_8cpp" startline="166" endline="230">keyPressed</referencedby>
-        <referencedby refid="class_history_view_1a947e991f7246e7b460195d5e7f2d71b8" compoundref="_history_view_8cpp" startline="239" endline="245">HistoryView::selectBottom</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="class_files_pane_1a102bae6c5b1f0d08ef2c3d25ec7c08cb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void FilesPane::scrollHalfPage</definition>
-        <argsstring>(int direction)</argsstring>
-        <name>scrollHalfPage</name>
-        <qualifiedname>FilesPane::scrollHalfPage</qualifiedname>
-        <param>
-          <type>int</type>
-          <declname>direction</declname>
-        </param>
-        <briefdescription>
-<para>Moves tree selection by half a viewport (<computeroutput>Ctrl-d</computeroutput> / <computeroutput>Ctrl-u</computeroutput>). </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="FilesPane.h" line="57" column="10" bodyfile="FilesPane.cpp" bodystart="281" bodyend="286"/>
-        <references refid="classjuce_1_1Component_1a5b7a932d5731db79424fbc8acd247805">juce::Component::getHeight</references>
-        <references refid="namespacejuce_1a50060cafc2432519b7611476410dbe22">juce::jmax</references>
-        <references refid="classjuce_1_1TreeView_1a2644d23283aeebcf09b88e675ebebcd6">juce::TreeView::moveSelectedRow</references>
-        <references refid="class_files_pane_1a8890df885b760f8cc8baa92383bb688c" compoundref="_files_pane_8h" startline="93">tree</references>
-        <referencedby refid="class_history_view_1a52afdbc9128e88abc5981b11a04fb82f" compoundref="_history_view_8cpp" startline="247" endline="253">HistoryView::scrollHalfPage</referencedby>
+        <location file="Source/FilesPane.h" line="43" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
-      <memberdef kind="function" id="class_files_pane_1a727693ea682c93c1056cb3b80adae580" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_files_pane_1a14fb4d302087d994cfcab58d9fab7859" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void FilesPane::rebuildTree</definition>
-        <argsstring>()</argsstring>
-        <name>rebuildTree</name>
-        <qualifiedname>FilesPane::rebuildTree</qualifiedname>
+        <definition>void FilesPane::valueTreePropertyChanged</definition>
+        <argsstring>(juce::ValueTree &amp;tree, const juce::Identifier &amp;property) override</argsstring>
+        <name>valueTreePropertyChanged</name>
+        <qualifiedname>FilesPane::valueTreePropertyChanged</qualifiedname>
+        <param>
+          <type>juce::ValueTree &amp;</type>
+          <declname>tree</declname>
+        </param>
+        <param>
+          <type>const juce::Identifier &amp;</type>
+          <declname>property</declname>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="FilesPane.h" line="81" column="10" bodyfile="FilesPane.cpp" bodystart="288" bodyend="359"/>
-        <references refid="namespaceId_1aa5e66a323e7bf8805036d116f378e22e" compoundref="_generated_8cpp" startline="152" endline="152">Id::allFiles</references>
-        <references refid="class_files_pane_1af786f1c4fe2b43fd5363dd47232205bc" compoundref="_files_pane_8cpp" startline="361" endline="375">compactSingleChildFolders</references>
-        <references refid="class_files_pane_1a0d981c9fc7936c363f8e00dcc7283d6b" compoundref="_files_pane_8h" startline="92">currentCommit</references>
-        <references refid="class_files_pane_1a9c60c8a7845f196421a2ec8fd010261f" compoundref="_files_pane_8h" startline="95">filterQuery</references>
-        <references refid="classjuce_1_1StringArray_1a9f1df0af6ebd58043c8995e9cb3e3ac5">juce::StringArray::fromTokens</references>
-        <references refid="class_files_pane_1a11c4fe9e25b89f1bcaa28ae1c571161b" compoundref="_files_pane_8h" startline="96">fuzzySlab</references>
-        <references refid="classjuce_1_1ValueTree_1a4d635ee9293e16a674c1d9c271364ac2">juce::ValueTree::getChild</references>
-        <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
-        <references refid="classjuce_1_1TreeView_1a1a8774bde7c6a76f62425b724dfc2e43">juce::TreeView::getItemOnRow</references>
-        <references refid="classjuce_1_1ValueTree_1a5862b376b4cf88dec5302297a3a0732c">juce::ValueTree::getNumChildren</references>
-        <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
-        <references refid="namespaceId_1a3f6204ca8d39b2591e10dc6cf112e0fc">Id::id</references>
-        <references refid="namespaceId_1adbd97769b1facfe7174e6756b884dbe4" compoundref="_generated_8cpp" startline="142" endline="142">Id::isAllFilesMode</references>
-        <references refid="classjuce_1_1ValueTree_1a7991357c397ad012f10005087e7b5fdd">juce::ValueTree::isValid</references>
-        <references refid="structjam_1_1Fuzzy_1_1Pattern_1a0a36dc8d86bc18050d44c67fd7838c42">jam::Fuzzy::Pattern::parse</references>
-        <references refid="class_files_pane_1a1eba546b5bcd5911f64a62826cde309f" compoundref="_files_pane_8cpp" startline="377" endline="403">populateNode</references>
-        <references refid="class_files_pane_1a8d515c476fa53b74ed8815378bb18fed" compoundref="_files_pane_8h" startline="94">rootItem</references>
-        <references refid="class_files_pane_1a6d9ccf6c850e552e03818a19e80e1ccd" compoundref="_files_pane_8h" startline="91">rootState</references>
-        <references refid="classjuce_1_1TreeView_1afcc347c24db7b4d8c7a58a2a31d56265">juce::TreeView::setRootItem</references>
-        <references refid="namespaceId_1a2d9c7fe1a2baee6f01f9db8864474ce0">Id::status</references>
-        <references refid="structtext_1_1_git_1a5f463c993fe2491f2c2b2c79964ad243" compoundref="_text_8h" startline="390" endline="390">text::Git::statusAdded</references>
-        <references refid="structtext_1_1_git_1a8d6d79b25622ab9e963e9df67e9fb2fa" compoundref="_text_8h" startline="392" endline="392">text::Git::statusDeleted</references>
-        <references refid="classjuce_1_1String_1a288d9b6ad31a5825d00aa76bfd998ca8">juce::String::toStdString</references>
-        <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <references refid="class_files_pane_1a8890df885b760f8cc8baa92383bb688c" compoundref="_files_pane_8h" startline="93">tree</references>
-        <references refid="classjuce_1_1String_1a1680f336545ec14d3b8a63c938eecfb3">juce::String::trim</references>
-        <referencedby refid="class_files_pane_1a1a1a4379d307855ee729194610667f46" compoundref="_files_pane_8cpp" startline="232" endline="239">setCommit</referencedby>
-        <referencedby refid="class_files_pane_1a4cf6f0fca115cd267082266c46386f37" compoundref="_files_pane_8cpp" startline="249" endline="254">setFilter</referencedby>
+        <location file="Source/FilesPane.h" line="57" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_files_pane_1a1eba546b5bcd5911f64a62826cde309f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_files_pane_1a6d22055f9a6984edb2740f5c48677add" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void FilesPane::populateNode</definition>
-        <argsstring>(FolderNode &amp;node, juce::TreeViewItem &amp;parentItem)</argsstring>
-        <name>populateNode</name>
-        <qualifiedname>FilesPane::populateNode</qualifiedname>
+        <definition>void FilesPane::registerEvents</definition>
+        <argsstring>()</argsstring>
+        <name>registerEvents</name>
+        <qualifiedname>FilesPane::registerEvents</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/FilesPane.h" line="58" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_files_pane_1a4574c08307420befbdfe04c313db1ae3" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void FilesPane::setTree</definition>
+        <argsstring>()</argsstring>
+        <name>setTree</name>
+        <qualifiedname>FilesPane::setTree</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/FilesPane.h" line="59" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_files_pane_1acbdc15b3b8ced34567525461db709526" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void FilesPane::populateFolder</definition>
+        <argsstring>(FolderEntry &amp;folder, juce::TreeViewItem &amp;parentItem)</argsstring>
+        <name>populateFolder</name>
+        <qualifiedname>FilesPane::populateFolder</qualifiedname>
         <param>
-          <type><ref refid="struct_files_pane_1_1_folder_node" kindref="compound">FolderNode</ref> &amp;</type>
-          <declname>node</declname>
+          <type>FolderEntry &amp;</type>
+          <declname>folder</declname>
         </param>
         <param>
-          <type><ref refid="classjuce_1_1TreeViewItem" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::TreeViewItem</ref> &amp;</type>
+          <type>juce::TreeViewItem &amp;</type>
           <declname>parentItem</declname>
         </param>
         <briefdescription>
@@ -645,29 +288,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="FilesPane.h" line="82" column="10" bodyfile="FilesPane.cpp" bodystart="377" bodyend="403"/>
-        <references refid="classjuce_1_1StringArray_1aa73d26821acfb994327d27619703c8fc">juce::StringArray::add</references>
-        <references refid="classjuce_1_1TreeViewItem_1aafd879f1c88f91f02f1bf1e22d8f2e60">juce::TreeViewItem::addSubItem</references>
-        <references refid="namespaceId_1a94c76264661561d772dc084f543c4d73">Id::attribute</references>
-        <references refid="class_files_pane_1_1_file_tree_item_1a22f2c33b3f6ecde10e8198dfae800d1e" compoundref="_files_pane_8cpp" startline="6" endline="14">FilesPane::FileTreeItem::FileTreeItem</references>
-        <references refid="namespaceId_1a3f6204ca8d39b2591e10dc6cf112e0fc">Id::id</references>
-        <references refid="classjuce_1_1StringArray_1a023d7cf3115d23d25beac528f26690b1">juce::StringArray::joinIntoString</references>
-        <references refid="namespaceId_1aeba64aa93d12bcd2762e228deffc4a01" compoundref="_generated_8cpp" startline="134" endline="134">Id::oldPath</references>
-        <references refid="class_files_pane_1a1eba546b5bcd5911f64a62826cde309f" compoundref="_files_pane_8cpp" startline="377" endline="403">populateNode</references>
-        <references refid="structtext_1_1_reading_1a1301aa1b67136e615e2a4bbac87dfb4e" compoundref="_text_8h" startline="159" endline="159">text::Reading::renamedArrow</references>
-        <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
-        <referencedby refid="class_files_pane_1a1eba546b5bcd5911f64a62826cde309f" compoundref="_files_pane_8cpp" startline="377" endline="403">populateNode</referencedby>
-        <referencedby refid="class_files_pane_1a727693ea682c93c1056cb3b80adae580" compoundref="_files_pane_8cpp" startline="288" endline="359">rebuildTree</referencedby>
+        <location file="Source/FilesPane.h" line="60" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_files_pane_1af786f1c4fe2b43fd5363dd47232205bc" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_files_pane_1a9a77d7582c3baf145b11a05def683884" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void FilesPane::compactSingleChildFolders</definition>
-        <argsstring>(FolderNode &amp;node)</argsstring>
+        <argsstring>(FolderEntry &amp;folder)</argsstring>
         <name>compactSingleChildFolders</name>
         <qualifiedname>FilesPane::compactSingleChildFolders</qualifiedname>
         <param>
-          <type><ref refid="struct_files_pane_1_1_folder_node" kindref="compound">FolderNode</ref> &amp;</type>
-          <declname>node</declname>
+          <type>FolderEntry &amp;</type>
+          <declname>folder</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -675,35 +306,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="FilesPane.h" line="83" column="10" bodyfile="FilesPane.cpp" bodystart="361" bodyend="375"/>
-        <references refid="class_files_pane_1af786f1c4fe2b43fd5363dd47232205bc" compoundref="_files_pane_8cpp" startline="361" endline="375">compactSingleChildFolders</references>
-        <referencedby refid="class_files_pane_1af786f1c4fe2b43fd5363dd47232205bc" compoundref="_files_pane_8cpp" startline="361" endline="375">compactSingleChildFolders</referencedby>
-        <referencedby refid="class_files_pane_1a727693ea682c93c1056cb3b80adae580" compoundref="_files_pane_8cpp" startline="288" endline="359">rebuildTree</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="class_files_pane_1a1c4d057a3d6506c2040533c419a30173" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void FilesPane::updateTitle</definition>
-        <argsstring>()</argsstring>
-        <name>updateTitle</name>
-        <qualifiedname>FilesPane::updateTitle</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="FilesPane.h" line="84" column="10" bodyfile="FilesPane.cpp" bodystart="405" bodyend="411"/>
-        <references refid="class_files_pane_1a0d981c9fc7936c363f8e00dcc7283d6b" compoundref="_files_pane_8h" startline="92">currentCommit</references>
-        <references refid="structtext_1_1_reading_1a3677c3fde3a19bbd493093ada2b3aa1b" compoundref="_text_8h" startline="144" endline="144">text::Reading::filesInspectTitle</references>
-        <references refid="structtext_1_1_reading_1a09b2b5f7148981c412073f20e35bdd2e" compoundref="_text_8h" startline="143" endline="143">text::Reading::filesTitle</references>
-        <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
-        <references refid="class_files_pane_1a62daaf267409cd9178eb14d1a302d597" compoundref="_files_pane_8h" startline="97" endline="97">inspectMode</references>
-        <references refid="classjuce_1_1ValueTree_1a7991357c397ad012f10005087e7b5fdd">juce::ValueTree::isValid</references>
-        <references refid="classjuce_1_1Component_1a8a7af7334f6136ed745b82a1b55d93d1">juce::Component::setName</references>
-        <references refid="namespaceId_1af81a5269175e035c036c778ef623df8e" compoundref="_generated_8cpp" startline="122" endline="122">Id::shortHash</references>
-        <references refid="classjuce_1_1var_1a9124185792334ed563f6026a93b5cdd8">juce::var::toString</references>
-        <referencedby refid="class_files_pane_1a1a1a4379d307855ee729194610667f46" compoundref="_files_pane_8cpp" startline="232" endline="239">setCommit</referencedby>
-        <referencedby refid="class_files_pane_1a9c9160b6ddedd746008d47a375ec8c2d" compoundref="_files_pane_8cpp" startline="241" endline="247">setInspectState</referencedby>
+        <location file="Source/FilesPane.h" line="61" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_files_pane_1a7158934fecc3ebe5d29e9fcc30ce21aa" prot="private" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>int</type>
@@ -717,18 +320,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="FilesPane.h" line="85" column="9" bodyfile="FilesPane.cpp" bodystart="413" bodyend="419"/>
-        <references refid="class_files_pane_1a0d981c9fc7936c363f8e00dcc7283d6b" compoundref="_files_pane_8h" startline="92">currentCommit</references>
-        <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
-        <references refid="namespaceId_1a4ca92e026117b6761b30d24e17fc4fb5" compoundref="_generated_8cpp" startline="129" endline="129">Id::hasBody</references>
-        <references refid="class_files_pane_1a62daaf267409cd9178eb14d1a302d597" compoundref="_files_pane_8h" startline="97" endline="97">inspectMode</references>
-        <references refid="classjuce_1_1ValueTree_1a7991357c397ad012f10005087e7b5fdd">juce::ValueTree::isValid</references>
-        <referencedby refid="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" compoundref="_files_pane_8cpp" startline="114" endline="148">paint</referencedby>
-        <referencedby refid="class_files_pane_1aa502b15deebe09b8ce39e22af0096257" compoundref="_files_pane_8cpp" startline="150" endline="164">resized</referencedby>
+        <location file="Source/FilesPane.h" line="63" column="9"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Displays changed or all tracked files in a compacted <computeroutput><ref refid="classjuce_1_1TreeView" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::TreeView</ref></computeroutput> inside a <computeroutput><ref refid="classjam_1_1PaneComponent" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::PaneComponent</ref></computeroutput>. </para>
+<para>Projects changed or all tracked files from <computeroutput>TITModel::state</computeroutput> in a compacted <computeroutput>juce::TreeView</computeroutput>. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
@@ -738,28 +334,19 @@
         <link refid="class_files_pane"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-      </node>
-      <node id="3">
-        <label>jam::OwnedComponent</label>
-        <link refid="classjam_1_1OwnedComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="4" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="2">
-        <label>jam::PaneComponent</label>
-        <link refid="classjam_1_1PaneComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="3" relation="public-inheritance">
         </childnode>
-      </node>
-      <node id="4">
-        <label>juce::Component</label>
-        <link refid="classjuce_1_1Component" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="5" relation="public-inheritance">
+        <childnode refid="4" relation="private-inheritance">
         </childnode>
       </node>
-      <node id="5">
-        <label>juce::MouseListener</label>
-        <link refid="classjuce_1_1MouseListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      <node id="3">
+        <label>jam::Model::Component&lt; FilesPane &gt;</label>
+      </node>
+      <node id="2">
+        <label>juce::Component</label>
+      </node>
+      <node id="4">
+        <label>juce::ValueTree::Listener</label>
       </node>
     </inheritancegraph>
     <collaborationgraph>
@@ -768,499 +355,40 @@
         <link refid="class_files_pane"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="12" relation="usage">
-          <edgelabel>currentCommit</edgelabel>
-          <edgelabel>rootState</edgelabel>
+        <childnode refid="3" relation="public-inheritance">
         </childnode>
-        <childnode refid="19" relation="usage">
-          <edgelabel>tree</edgelabel>
-        </childnode>
-        <childnode refid="24" relation="usage">
-          <edgelabel>rootItem</edgelabel>
-        </childnode>
-        <childnode refid="26" relation="usage">
-          <edgelabel>filterQuery</edgelabel>
-        </childnode>
-        <childnode refid="27" relation="usage">
-          <edgelabel>fuzzySlab</edgelabel>
-        </childnode>
-      </node>
-      <node id="8">
-        <label>jam::AnyMap&lt; typename TypeOfCriticalSectionToUse &gt;</label>
-        <link refid="classjam_1_1AnyMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="9" relation="public-inheritance">
-        </childnode>
-        <childnode refid="10" relation="usage">
-          <edgelabel>entries</edgelabel>
-        </childnode>
-        <childnode refid="11" relation="usage">
-          <edgelabel>types</edgelabel>
-        </childnode>
-      </node>
-      <node id="28">
-        <label>jam::Array&lt; int16_t &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="9" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="29">
-        <label>jam::Array&lt; int32_t &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="9" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="30">
-        <label>jam::Array&lt; juce::juce_wchar &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="9" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="27">
-        <label>jam::Fuzzy::Slab</label>
-        <link refid="structjam_1_1Fuzzy_1_1Slab" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="28" relation="usage">
-          <edgelabel>i16</edgelabel>
-        </childnode>
-        <childnode refid="29" relation="usage">
-          <edgelabel>i32</edgelabel>
-        </childnode>
-        <childnode refid="30" relation="usage">
-          <edgelabel>characters</edgelabel>
-        </childnode>
-      </node>
-      <node id="18">
-        <label>jam::HashMap&lt; int, juce::Justification &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="17">
-        <label>jam::HashMap&lt; int, std::unique_ptr&lt; jam::ButtonMenu &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="11">
-        <label>jam::HashMap&lt; juce::Identifier, jam::AnyMap::Trait &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="14">
-        <label>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; ParameterAdapter &gt; &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="10">
-        <label>jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; void, Deleter &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="6">
-        <label>jam::Model</label>
-        <link refid="classjam_1_1Model" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="7" relation="public-inheritance">
-        </childnode>
-        <childnode refid="8" relation="usage">
-          <edgelabel>params</edgelabel>
-        </childnode>
-        <childnode refid="12" relation="usage">
-          <edgelabel>state</edgelabel>
-        </childnode>
-        <childnode refid="13" relation="usage">
-          <edgelabel>valueTreeChanging</edgelabel>
-        </childnode>
-        <childnode refid="14" relation="usage">
-          <edgelabel>adapters</edgelabel>
+        <childnode refid="4" relation="private-inheritance">
         </childnode>
       </node>
       <node id="3">
-        <label>jam::OwnedComponent</label>
-        <link refid="classjam_1_1OwnedComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="4" relation="public-inheritance">
-        </childnode>
-        <childnode refid="6" relation="usage">
-          <edgelabel>model</edgelabel>
-        </childnode>
+        <label>jam::Model::Component&lt; FilesPane &gt;</label>
       </node>
       <node id="2">
-        <label>jam::PaneComponent</label>
-        <link refid="classjam_1_1PaneComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="3" relation="public-inheritance">
-        </childnode>
-        <childnode refid="15" relation="usage">
-          <edgelabel>segment</edgelabel>
-        </childnode>
-        <childnode refid="17" relation="usage">
-          <edgelabel>cornerMenus</edgelabel>
-        </childnode>
-        <childnode refid="18" relation="usage">
-          <edgelabel>cornerJustifications</edgelabel>
-        </childnode>
-      </node>
-      <node id="15">
-        <label>jam::SharedInstance&lt; map::Segment &gt;</label>
-        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="16" relation="usage">
-          <edgelabel>object</edgelabel>
-        </childnode>
+        <label>juce::Component</label>
       </node>
       <node id="4">
-        <label>juce::Component</label>
-        <link refid="classjuce_1_1Component" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="5" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="13">
-        <label>juce::CriticalSection</label>
-        <link refid="classjuce_1_1CriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="23">
-        <label>juce::DragAndDropTarget</label>
-        <link refid="classjuce_1_1DragAndDropTarget" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="9">
-        <label>juce::DummyCriticalSection</label>
-        <link refid="classjuce_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="22">
-        <label>juce::FileDragAndDropTarget</label>
-        <link refid="classjuce_1_1FileDragAndDropTarget" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="5">
-        <label>juce::MouseListener</label>
-        <link refid="classjuce_1_1MouseListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="20">
-        <label>juce::SettableTooltipClient</label>
-        <link refid="classjuce_1_1SettableTooltipClient" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="21" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="26">
-        <label>juce::String</label>
-        <link refid="classjuce_1_1String" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="21">
-        <label>juce::TooltipClient</label>
-        <link refid="classjuce_1_1TooltipClient" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="19">
-        <label>juce::TreeView</label>
-        <link refid="classjuce_1_1TreeView" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="4" relation="public-inheritance">
-        </childnode>
-        <childnode refid="20" relation="public-inheritance">
-        </childnode>
-        <childnode refid="22" relation="public-inheritance">
-        </childnode>
-        <childnode refid="23" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="25">
-        <label>juce::TreeViewItem</label>
-        <link refid="classjuce_1_1TreeViewItem" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="12">
-        <label>juce::ValueTree</label>
-        <link refid="classjuce_1_1ValueTree" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="7">
         <label>juce::ValueTree::Listener</label>
-        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="16">
-        <label>std::shared_ptr&lt; ObjectType &gt;</label>
-      </node>
-      <node id="24">
-        <label>std::unique_ptr&lt; juce::TreeViewItem &gt;</label>
-        <childnode refid="25" relation="usage">
-          <edgelabel>ptr</edgelabel>
-        </childnode>
       </node>
     </collaborationgraph>
-    <location file="FilesPane.h" line="15" column="1" bodyfile="FilesPane.h" bodystart="16" bodyend="100"/>
+    <location file="Source/FilesPane.h" line="15" column="1" bodyfile="Source/FilesPane.h" bodystart="18" bodyend="74"/>
     <listofallmembers>
-      <member refid="classjuce_1_1Component_1a7cc925a367e95b3807255f8b4a94dddd" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>addAndMakeVisible</name></member>
-      <member refid="classjuce_1_1Component_1ac79decdfaf538a2bdef2f818a280bb8e" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>addAndMakeVisible</name></member>
-      <member refid="classjuce_1_1Component_1acf24ca650946a5b313120e2a78f4213b" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>addChildAndSetID</name></member>
-      <member refid="classjuce_1_1Component_1aed11b73938f89474ec0941fa89e36310" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>addChildComponent</name></member>
-      <member refid="classjuce_1_1Component_1a7b757ec814b15ca554c61354b6cd0cc7" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>addChildComponent</name></member>
-      <member refid="classjuce_1_1Component_1a7bbbfd5c9c1683dd4abab248633deaff" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>addComponentListener</name></member>
-      <member refid="classjuce_1_1Component_1a8d7bd030d40b26625000318c5198189a" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>addKeyListener</name></member>
-      <member refid="classjuce_1_1Component_1a83d88112e12fc448b2f1a5d835446aab" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>addMouseListener</name></member>
-      <member refid="classjuce_1_1Component_1a4d1ee673617aaed30a0f1789489f884a" prot="public" virt="virtual"><scope>FilesPane</scope><name>addToDesktop</name></member>
-      <member refid="classjuce_1_1Component_1a04c9bcc41c777bc510efb302b79cd892" prot="public" virt="virtual"><scope>FilesPane</scope><name>alphaChanged</name></member>
-      <member refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6da0833c8a814cdcba5299960bcf6040a33" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>backgroundColourId</name></member>
-      <member refid="classjuce_1_1Component_1aad3e09eb0d65ae052c4c7978c31046b1" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>beginDragAutoRepeat</name></member>
-      <member refid="class_files_pane_1a86a71ddd0bf7da1c90466851aecee51d" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>borderCells</name></member>
-      <member refid="classjuce_1_1Component_1ac1f6364a21760c9bd4c56bca5e5377bf" prot="public" virt="virtual"><scope>FilesPane</scope><name>broughtToFront</name></member>
-      <member refid="classjuce_1_1Component_1a88b588249d10f8fcca565fc4ac8b356f" prot="public" virt="virtual"><scope>FilesPane</scope><name>canModalEventBeSentToComponent</name></member>
-      <member refid="classjuce_1_1Component_1ae1dfd55a32af6f6bd9a52dea968e5581" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>centreWithSize</name></member>
-      <member refid="classjuce_1_1Component_1a65cf474b3bf20ecfb2054517c01fe6cf" prot="public" virt="virtual"><scope>FilesPane</scope><name>childBoundsChanged</name></member>
-      <member refid="classjuce_1_1Component_1a217eb567bcceb7e0bd343b635a4755a9" prot="public" virt="virtual"><scope>FilesPane</scope><name>childrenChanged</name></member>
-      <member refid="classjuce_1_1Component_1a75ec7a43ed773d35c3309ce028559de8" prot="public" virt="virtual"><scope>FilesPane</scope><name>colourChanged</name></member>
-      <member refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6d" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>ColourIds</name></member>
-      <member refid="class_files_pane_1af786f1c4fe2b43fd5363dd47232205bc" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>compactSingleChildFolders</name></member>
-      <member refid="classjuce_1_1Component_1a8eca44b2145f084bd354edc8db696ad7" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>Component</name></member>
-      <member refid="classjuce_1_1Component_1af5adb3418df9abb2bf8a5b5376ac3a01" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>Component</name></member>
-      <member refid="classjuce_1_1Component_1a0063f788f01484e821535209c6938537" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>contains</name></member>
-      <member refid="classjuce_1_1Component_1ad135c1cba96deed34a67c1d78c3ddc5a" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>contains</name></member>
-      <member refid="classjuce_1_1Component_1a188277f08097547aeed9abcfb0057d02" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>copyAllExplicitColoursTo</name></member>
-      <member refid="classjam_1_1PaneComponent_1a6519ffa054a5a5ba06773f548e91cb23" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>cornerJustifications</name></member>
-      <member refid="classjam_1_1PaneComponent_1ae3acdc5c94cce5c9add7e4e6c2d50bf6" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>cornerMenus</name></member>
-      <member refid="classjam_1_1PaneComponent_1af160453b0a079b869e9d9ae0b31b7139" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>cornerSize</name></member>
-      <member refid="classjam_1_1PaneComponent_1abac3d33e594c0856a747525c8a899abb" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>cornerZoneExtent</name></member>
-      <member refid="classjuce_1_1Component_1a95bb57df0447483de6127661178b69a2" prot="public" virt="virtual"><scope>FilesPane</scope><name>createAccessibilityHandler</name></member>
-      <member refid="classjuce_1_1Component_1a1fc9aaf708e5349095e17ff746348457" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>createComponentSnapshot</name></member>
-      <member refid="classjuce_1_1Component_1a89ae12304d481943462a2b22436287d5" prot="public" virt="virtual"><scope>FilesPane</scope><name>createFocusTraverser</name></member>
-      <member refid="classjuce_1_1Component_1a91bf4b1d9837aca8688f5c7266d0aa7a" prot="public" virt="virtual"><scope>FilesPane</scope><name>createKeyboardFocusTraverser</name></member>
-      <member refid="class_files_pane_1a0d981c9fc7936c363f8e00dcc7283d6b" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>currentCommit</name></member>
-      <member refid="classjuce_1_1Component_1a0be5d779a36fd22ee741e969f0a16bd6" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>deleteAllChildren</name></member>
-      <member refid="classjuce_1_1Component_1a8d9436fe29f1d4fa595be11dee5b7961" prot="public" virt="virtual"><scope>FilesPane</scope><name>enablementChanged</name></member>
-      <member refid="classjuce_1_1Component_1ab5751ead80ad245c08895b8bddbd7680" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>enterModalState</name></member>
-      <member refid="classjuce_1_1Component_1a4343b1aa375e7870b8d07eb25147c0b2" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>exitModalState</name></member>
-      <member refid="class_files_pane_1a5cf36a6206d7c07d58ffa986f7ae03c3" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>FilesPane</name></member>
-      <member refid="class_files_pane_1a9c60c8a7845f196421a2ec8fd010261f" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>filterQuery</name></member>
-      <member refid="classjuce_1_1Component_1a0e1a6a4c70b52ae625601960589b0112" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>findChildWithID</name></member>
-      <member refid="classjuce_1_1Component_1ab858d73201f7fed14b04f1f79e5c9b58" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>findColour</name></member>
-      <member refid="classjuce_1_1Component_1a4710209bc05c2bdd2317126a05964054" prot="public" virt="virtual"><scope>FilesPane</scope><name>findControlAtPoint</name></member>
-      <member refid="classjuce_1_1Component_1a5da2a3cd0b7688a98efd62d65ef9cd4d" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>findFocusContainer</name></member>
-      <member refid="classjuce_1_1Component_1aebc08e14047fa4a725920a8929f66e90" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>findKeyboardFocusContainer</name></member>
-      <member refid="classjuce_1_1Component_1ab452f1f9f154bce888a866b8f0f3adde" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>findParentComponentOfClass</name></member>
-      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8aaa0c7a109e37a0b15bfbae4e09df19073" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>focusChangedByMouseClick</name></member>
-      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8aa0802de503d9e83fa04db2b61a60222fa" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>focusChangedByTabKey</name></member>
-      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8aa44f0ae2dc6812f8480beb1eccd9f8edd" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>focusChangedDirectly</name></member>
-      <member refid="classjuce_1_1Component_1aa764d0b8a16859e800a79e7cca6f4d4b" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>FocusChangeDirection</name></member>
-      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8a" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>FocusChangeType</name></member>
-      <member refid="classjuce_1_1Component_1a8fac6e7ef1cc754a3264f2770f96dfdf" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>FocusContainerType</name></member>
-      <member refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6dae273cb53ffd2c124863ad70f413b173c" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>focusedBackgroundColourId</name></member>
-      <member refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6da13d4a1b475eb394facb71bb441c13b3a" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>focusedOutlineColourId</name></member>
-      <member refid="classjuce_1_1Component_1a9366eba1030cc683c2445c93b45083ea" prot="public" virt="virtual"><scope>FilesPane</scope><name>focusGained</name></member>
-      <member refid="classjuce_1_1Component_1aeb4900a31b1e512d4b6dd4531c0e883f" prot="public" virt="virtual"><scope>FilesPane</scope><name>focusGainedWithDirection</name></member>
-      <member refid="classjuce_1_1Component_1a61e988d57f0b52edd3f8320d67bf9ce2" prot="public" virt="virtual"><scope>FilesPane</scope><name>focusLost</name></member>
-      <member refid="classjuce_1_1Component_1a635edd8a9ef190099f3aa1023f342163" prot="public" virt="virtual"><scope>FilesPane</scope><name>focusOfChildComponentChanged</name></member>
+      <member refid="class_files_pane_1a9a77d7582c3baf145b11a05def683884" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>compactSingleChildFolders</name></member>
+      <member refid="class_files_pane_1a7a80b1d7393ac996d60f998158fb629a" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>events</name></member>
+      <member refid="class_files_pane_1ad7878068d81a6cd66479720897bee26f" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>FilesPane</name></member>
       <member refid="class_files_pane_1a11c4fe9e25b89f1bcaa28ae1c571161b" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>fuzzySlab</name></member>
-      <member refid="classjuce_1_1Component_1a861fb2ec2cd56732e46f818c28029151" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getAccessibilityHandler</name></member>
-      <member refid="classjuce_1_1Component_1a81bf838a2c85a59f2240988d18df937b" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getAlpha</name></member>
-      <member refid="classjuce_1_1Component_1a5ebab47d46f8d67881c4189bbb0e7ea9" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getApproximateScaleFactorForComponent</name></member>
-      <member refid="classjuce_1_1Component_1a47d3c5649acb07be6e7cb9e8a609c66e" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getBottom</name></member>
-      <member refid="classjuce_1_1Component_1a8a69adc111c2e30a48f0f01004bc5754" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getBounds</name></member>
-      <member refid="classjuce_1_1Component_1a0828613016832c82866bb28e1221cfa9" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getBoundsInParent</name></member>
-      <member refid="classjuce_1_1Component_1acba6708c8c5742509e95fd1d84492431" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getCachedComponentImage</name></member>
-      <member refid="classjuce_1_1Component_1aa7195794eb5f3fc3666537be9160eedf" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getChildComponent</name></member>
-      <member refid="classjuce_1_1Component_1aee9b64eb905cd35f38e7bfd9242f4b75" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getChildren</name></member>
-      <member refid="classjuce_1_1Component_1af422dddbe5cea14c642c7cdad474f256" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getComponentAt</name></member>
-      <member refid="classjuce_1_1Component_1ad40d5dc42b9a54a31711e4afe315e5d7" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getComponentAt</name></member>
-      <member refid="classjuce_1_1Component_1a48da13115c67ea0402f2955e5b40cd8c" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getComponentAt</name></member>
-      <member refid="classjuce_1_1Component_1ab9e4854d1401eb610e699e703317e7d4" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getComponentEffect</name></member>
-      <member refid="classjuce_1_1Component_1ae7d466d08dfb5b04c2359950d0cc61cd" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getComponentID</name></member>
-      <member refid="classjam_1_1PaneComponent_1a781adc4a36e51b6693f8096e8e573014" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getCorner</name></member>
-      <member refid="classjam_1_1PaneComponent_1a100fce848184c63e8bb9b12540e902e3" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>getCornerMenuIconShape</name></member>
-      <member refid="classjuce_1_1Component_1ad26c9d8273fc6efce072b4ab7b5fc44b" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getCurrentlyFocusedComponent</name></member>
-      <member refid="classjuce_1_1Component_1af69c76dcc83457932faeda609d23f8dc" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getCurrentlyModalComponent</name></member>
-      <member refid="classjuce_1_1Component_1aa5e59f62418294a04f5aa89a422bdede" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getDescription</name></member>
-      <member refid="classjuce_1_1Component_1ad76437b43c97c0da1020584f83dbbfa3" prot="public" virt="virtual"><scope>FilesPane</scope><name>getDesktopScaleFactor</name></member>
-      <member refid="classjam_1_1PaneComponent_1ae774bcf4a24a2424dbfb3a12df68cf09" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getEdge</name></member>
-      <member refid="classjuce_1_1Component_1a61746e7e6eed7a9b1c906f62863f373d" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getExplicitFocusOrder</name></member>
       <member refid="class_files_pane_1a7158934fecc3ebe5d29e9fcc30ce21aa" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>getHeaderRows</name></member>
-      <member refid="classjuce_1_1Component_1a5b7a932d5731db79424fbc8acd247805" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getHeight</name></member>
-      <member refid="classjuce_1_1Component_1a88e09219d4ea9e02d35e519910d6c2ef" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getHelpText</name></member>
-      <member refid="classjuce_1_1Component_1a5319d7aff41cdcaab4cec75f4366fdfe" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getIndexOfChildComponent</name></member>
-      <member refid="classjuce_1_1Component_1a91ac6ce4559a3ae2916cfc6038486bd2" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getInterceptsMouseClicks</name></member>
-      <member refid="classjuce_1_1Component_1a5ee47109487d424a2183bb96583e7ac5" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getLocalArea</name></member>
-      <member refid="classjuce_1_1Component_1a4c72e1d0a9551b929a7bc821f218d583" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getLocalArea</name></member>
-      <member refid="classjuce_1_1Component_1ad886e26b7514369fe38fdc03074b7c80" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getLocalBounds</name></member>
-      <member refid="classjuce_1_1Component_1a691f50778f5c95633d16386e43972659" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getLocalPoint</name></member>
-      <member refid="classjuce_1_1Component_1a400f38e402d08f7b48ddc6822caba872" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getLocalPoint</name></member>
-      <member refid="classjuce_1_1Component_1ad55f2def99fd7d05f6a71ef505e1a43b" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getLookAndFeel</name></member>
-      <member refid="classjuce_1_1Component_1a9e9ed60ca769fec975be0422e17771f5" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getMouseClickGrabsKeyboardFocus</name></member>
-      <member refid="classjuce_1_1Component_1aadd8c51764dfe1bc783e75d9db9e659e" prot="public" virt="virtual"><scope>FilesPane</scope><name>getMouseCursor</name></member>
-      <member refid="classjuce_1_1Component_1a928b93c97b1f768dc5d5567867c3daa5" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getMouseXYRelative</name></member>
-      <member refid="classjuce_1_1Component_1afcf312f334d4236f335e40da9dabc934" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getName</name></member>
-      <member refid="classjuce_1_1Component_1a3d625890b17bbb95be95b357388702f5" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getNumChildComponents</name></member>
-      <member refid="classjuce_1_1Component_1a2c9aba5566991dd0ae4f8a08af144693" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getNumCurrentlyModalComponents</name></member>
-      <member refid="classjuce_1_1Component_1a3c12bd5015ba92302218485f30410326" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getParentComponent</name></member>
-      <member refid="classjuce_1_1Component_1af98643759ffd0041e9d9a141ff624da4" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getParentHeight</name></member>
-      <member refid="classjuce_1_1Component_1abf129e6ea5d7d7c500d1e576d69a4b87" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getParentMonitorArea</name></member>
-      <member refid="classjuce_1_1Component_1ad97bc006524760c15051a4ae87078221" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getParentWidth</name></member>
-      <member refid="classjuce_1_1Component_1ad13a2ae74f3e252382a58cf3e1e92a58" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getPeer</name></member>
-      <member refid="classjuce_1_1Component_1a56f3175c80b86f25f9298798bc4951b6" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getPosition</name></member>
-      <member refid="classjuce_1_1Component_1ad4adb892000b19ebaf0a9b3b2ee0de6a" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getPositioner</name></member>
-      <member refid="classjuce_1_1Component_1a96a23a7449685d037d8284b18bd9f115" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getProperties</name></member>
-      <member refid="classjuce_1_1Component_1a76057a160282f00fbb237b2116d976a4" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getProperties</name></member>
-      <member refid="classjuce_1_1Component_1af6d233ceaba85b8e07fda92a0c497425" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getRight</name></member>
-      <member refid="classjuce_1_1Component_1a90515286f36d1a4ac148eed78575c83f" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getScreenBounds</name></member>
-      <member refid="classjuce_1_1Component_1adb0eb5140270debae6b5677da07208fc" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getScreenPosition</name></member>
-      <member refid="classjuce_1_1Component_1a498f66e1c0713a97a110ef9b26c97a06" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getScreenX</name></member>
-      <member refid="classjuce_1_1Component_1a3ba2d8019db6a8e1af2085120f52a605" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getScreenY</name></member>
-      <member refid="class_files_pane_1acf8c377cd04e8f7c660b634834a4b599" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getSelectedFile</name></member>
-      <member refid="classjuce_1_1Component_1a3608be9beaa50ab2631662e4ed27eda7" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getTitle</name></member>
-      <member refid="classjuce_1_1Component_1a1ae53e428bcf27364f85c17290b7dcef" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getTopLevelComponent</name></member>
-      <member refid="classjuce_1_1Component_1a0af216b2700b73bd72692cc1d9865862" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getTransform</name></member>
-      <member refid="classjuce_1_1Component_1ad0ae1847969cde001545ec02a1d5b360" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getViewportIgnoreDragFlag</name></member>
-      <member refid="classjuce_1_1Component_1acee8ceae1aba30f259f1f5df5aed049d" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getWantsKeyboardFocus</name></member>
-      <member refid="classjuce_1_1Component_1ac109beb72e9dafdc724da22b8cb883c0" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getWidth</name></member>
-      <member refid="classjuce_1_1Component_1a3cd89280b3300f41bd466b8bdee8d257" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getWindowHandle</name></member>
-      <member refid="classjuce_1_1Component_1a6123617cab9d2d3f845902ea75c31814" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getX</name></member>
-      <member refid="classjuce_1_1Component_1aa3b86cc30f7794e19d1319b94ce831be" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>getY</name></member>
-      <member refid="classjuce_1_1Component_1a252b2f1df8d4c6002b31548c128f0bf6" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>giveAwayKeyboardFocus</name></member>
-      <member refid="classjuce_1_1Component_1a5d3e328e9134d2a336d649b2657bb8d8" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>grabKeyboardFocus</name></member>
-      <member refid="classjuce_1_1Component_1aa4881c3c7756f4bbba1a6e21e35e233d" prot="public" virt="virtual"><scope>FilesPane</scope><name>handleCommandMessage</name></member>
-      <member refid="classjuce_1_1Component_1a15ac0055ccf4b3fe8672888f39633ed9" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>hasFocusOutline</name></member>
-      <member refid="classjuce_1_1Component_1a837a836f8747415983a6861bbd7498af" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>hasKeyboardFocus</name></member>
-      <member refid="classjuce_1_1Component_1a0f886e435a8eb6b8eb186609f364f289" prot="public" virt="virtual"><scope>FilesPane</scope><name>hitTest</name></member>
-      <member refid="classjuce_1_1Component_1a141cb6fe3de0a3bbec35fe39499aae9e" prot="public" virt="virtual"><scope>FilesPane</scope><name>inputAttemptWhenModal</name></member>
-      <member refid="class_files_pane_1a62daaf267409cd9178eb14d1a302d597" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>inspectMode</name></member>
-      <member refid="classjuce_1_1Component_1af215330457ff0deb2ed19d0056a62b26" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>invalidateAccessibilityHandler</name></member>
-      <member refid="classjuce_1_1Component_1a6f01cc73d1ec9659ff344315e5cbe6aa" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>invalidateCachedImageResources</name></member>
-      <member refid="classjuce_1_1Component_1a17294dde2e6a1ddeb45ddcf2eede6ed1" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isAccessible</name></member>
-      <member refid="classjuce_1_1Component_1a5332d39cb9faa185b002859f00865df4" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isAlwaysOnTop</name></member>
-      <member refid="classjuce_1_1Component_1a84a9d0703bef594f5d6affb0fdfc0757" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isBroughtToFrontOnMouseClick</name></member>
-      <member refid="classjuce_1_1Component_1a04c5272d3f216423818a0265b2da0d00" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isColourSpecified</name></member>
-      <member refid="classjuce_1_1Component_1a83a8035d965040eb491d106747899799" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isCurrentlyBlockedByAnotherModalComponent</name></member>
-      <member refid="classjuce_1_1Component_1af1c8576d80384e2d502bd6a05b1540fe" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isCurrentlyModal</name></member>
-      <member refid="classjuce_1_1Component_1ac936a5feadcb2a6f46d84e30e3483d17" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isEnabled</name></member>
-      <member refid="classjuce_1_1Component_1ac560662f8aba5a430f96d7986262503d" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isFocusContainer</name></member>
-      <member refid="classjuce_1_1Component_1aa24707eaa3440890e7d28838e6b1cc5a" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isKeyboardFocusContainer</name></member>
-      <member refid="classjuce_1_1Component_1a119d6eee118aca81af113f00b75497ae" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isMouseButtonDown</name></member>
-      <member refid="classjuce_1_1Component_1a9a395e3a065f8b702bbf7019eaf5606c" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isMouseButtonDownAnywhere</name></member>
-      <member refid="classjuce_1_1Component_1abac64674667262f9d3d7fd365b9c70e0" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isMouseOver</name></member>
-      <member refid="classjuce_1_1Component_1a2b336a5c5280dc82dc99d8ed1ba05749" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isMouseOverOrDragging</name></member>
-      <member refid="classjuce_1_1Component_1a92e991ac858aee5c340427ef3f888e50" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isOnDesktop</name></member>
-      <member refid="classjuce_1_1Component_1a53e31728c79c297ab73113b4153aa1ef" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isOpaque</name></member>
-      <member refid="classjuce_1_1Component_1ab5d0123f377bf953f3b7362ab7d2f132" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isPaintingUnclipped</name></member>
-      <member refid="classjuce_1_1Component_1aa776ecb6c825eecbc8b58b7ae329975f" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isParentOf</name></member>
-      <member refid="classjuce_1_1Component_1a6be8f086c546deff3b8865df2c00d16b" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isShowing</name></member>
-      <member refid="classjuce_1_1Component_1a5f594d0c2538fe6b839c906bbb4d262d" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isTransformed</name></member>
-      <member refid="classjuce_1_1Component_1a38e3667e21d7f9ac222699597e8930e7" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>isVisible</name></member>
-      <member refid="class_files_pane_1a2c6e1c41d99494a6190a36aeca1fb2a6" prot="public" virt="virtual"><scope>FilesPane</scope><name>keyPressed</name></member>
-      <member refid="classjuce_1_1Component_1a87b407d67bd47cb238114cc55f74474b" prot="public" virt="virtual"><scope>FilesPane</scope><name>keyStateChanged</name></member>
-      <member refid="classjam_1_1PaneComponent_1a998fa543ca0c283a338863a017d4fa2c" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>lineThickness</name></member>
-      <member refid="classjuce_1_1Component_1a9f02070fbc6984642898d657a37f0dd3" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>localAreaToGlobal</name></member>
-      <member refid="classjuce_1_1Component_1ab5a932015f46a85bb803282d97e0d5a0" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>localAreaToGlobal</name></member>
-      <member refid="classjuce_1_1Component_1acd96b47d21fb902a8155dbf75b112acf" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>localPointToGlobal</name></member>
-      <member refid="classjuce_1_1Component_1aca7ef1076cad3b7ea920e53a0e4c6d9d" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>localPointToGlobal</name></member>
-      <member refid="classjuce_1_1Component_1a4fa8b36a84a2f14884bf747861d3af14" prot="public" virt="virtual"><scope>FilesPane</scope><name>lookAndFeelChanged</name></member>
-      <member refid="classjuce_1_1Component_1a6f8d23a3dfcc0c2263ee7a35f62bbb98" prot="public" virt="virtual"><scope>FilesPane</scope><name>minimisationStateChanged</name></member>
-      <member refid="classjam_1_1PaneComponent_1a009019c028de788ca38a655954641ee1" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>minimumPaneExtent</name></member>
-      <member refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>model</name></member>
-      <member refid="classjuce_1_1Component_1af012ae5941d04dcb93a15b7d2b2bf2e5" prot="public" virt="virtual"><scope>FilesPane</scope><name>modifierKeysChanged</name></member>
-      <member refid="classjuce_1_1Component_1abbc89da2d3a8bcc6a19564fafe14c022" prot="public" virt="virtual"><scope>FilesPane</scope><name>mouseDoubleClick</name></member>
-      <member refid="classjam_1_1PaneComponent_1af80cdc8f30425731ab3faca356323537" prot="public" virt="virtual"><scope>FilesPane</scope><name>mouseDown</name></member>
-      <member refid="classjuce_1_1Component_1a0fcca5205b830b29437ce7ab919c8a03" prot="public" virt="virtual"><scope>FilesPane</scope><name>mouseDrag</name></member>
-      <member refid="classjam_1_1PaneComponent_1a134e8f326d5aaec12deccc3fe32109cf" prot="public" virt="virtual"><scope>FilesPane</scope><name>mouseEnter</name></member>
-      <member refid="classjam_1_1PaneComponent_1af8c170be522613e5f7ed23d912e29125" prot="public" virt="virtual"><scope>FilesPane</scope><name>mouseExit</name></member>
-      <member refid="classjuce_1_1Component_1a035ac341fe3bdfbd192e4e52e65a6321" prot="public" virt="virtual"><scope>FilesPane</scope><name>mouseMagnify</name></member>
-      <member refid="classjam_1_1PaneComponent_1a8e663ab88c6ee39e8f2095492dd50847" prot="public" virt="virtual"><scope>FilesPane</scope><name>mouseMove</name></member>
-      <member refid="classjuce_1_1Component_1a7bcba00dd9de0243c64a3bdd243e546c" prot="public" virt="virtual"><scope>FilesPane</scope><name>mouseUp</name></member>
-      <member refid="classjuce_1_1Component_1ac4e550aa5f0067f2673a74a2f78bec4e" prot="public" virt="virtual"><scope>FilesPane</scope><name>mouseWheelMove</name></member>
-      <member refid="classjam_1_1OwnedComponent_1ac40ed7c9e48bc0e5f2fd8a36b2b0accf" prot="public" virt="virtual"><scope>FilesPane</scope><name>moved</name></member>
-      <member refid="classjuce_1_1Component_1a0158694e8f42b7cbe83071d319f472d5" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>moveKeyboardFocusToSibling</name></member>
-      <member refid="class_files_pane_1a590349d5782b207d01fe011124fe84ff" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>onFileSelected</name></member>
-      <member refid="class_files_pane_1a42657e6e3c881e5c3e2ae937fe4a98a9" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>onFocusTimeline</name></member>
-      <member refid="class_files_pane_1abf03c1959689a33c672430c82808320b" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>onOpenViewer</name></member>
-      <member refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6da5d007feb8a19f1323315536e3e119aa6" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>outlineColourId</name></member>
-      <member refid="classjam_1_1OwnedComponent_1a5c9c9d8979e96001f9a6875cd37bd2ad" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>OwnedComponent</name></member>
-      <member refid="classjam_1_1OwnedComponent_1a9ace6ee541f3ac5a11c84d65b16d693a" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>OwnedComponent</name></member>
-      <member refid="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" prot="public" virt="virtual"><scope>FilesPane</scope><name>paint</name></member>
-      <member refid="classjuce_1_1Component_1a04cb5e9c37e2c043d5ebad5d7708aac9" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>paintEntireComponent</name></member>
-      <member refid="classjuce_1_1Component_1a41c4182ac0b65c685145e270cf70b287" prot="public" virt="virtual"><scope>FilesPane</scope><name>paintOverChildren</name></member>
-      <member refid="classjam_1_1PaneComponent_1a22550c599d596267655975cd4e388eab" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>PaneComponent</name></member>
-      <member refid="classjam_1_1PaneComponent_1a9ba85c6a8282afff08cc4d777a65b06d" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>PaneComponent</name></member>
-      <member refid="classjuce_1_1Component_1ac7d4178571f7cfb6087175ccaf295a94" prot="public" virt="virtual"><scope>FilesPane</scope><name>parentHierarchyChanged</name></member>
-      <member refid="classjuce_1_1Component_1a57ddce458149e0c61b5dc30bcde65bc7" prot="public" virt="virtual"><scope>FilesPane</scope><name>parentSizeChanged</name></member>
-      <member refid="class_files_pane_1a1eba546b5bcd5911f64a62826cde309f" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>populateNode</name></member>
-      <member refid="classjuce_1_1Component_1a875c0680228d0b246f87f8a038ff6b4b" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>postCommandMessage</name></member>
-      <member refid="classjuce_1_1Component_1a41cf3620107ee85c793ef658e81f7175" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>proportionOfHeight</name></member>
-      <member refid="classjuce_1_1Component_1a06269c7e4691852353960e510265374f" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>proportionOfWidth</name></member>
-      <member refid="classjuce_1_1Component_1a5256dfe10e8d0fe855955f84da070f4d" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>reallyContains</name></member>
-      <member refid="classjuce_1_1Component_1afaa7c01bd839da26e1c8ed6276511929" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>reallyContains</name></member>
-      <member refid="class_files_pane_1a727693ea682c93c1056cb3b80adae580" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>rebuildTree</name></member>
-      <member refid="classjam_1_1OwnedComponent_1aeb7c5f64b1e019464873b6e8863b6009" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>registerParameters</name></member>
-      <member refid="classjuce_1_1Component_1aab256cd1d4ebc06d15bd4e46c720cc2c" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>removeAllChildren</name></member>
-      <member refid="classjuce_1_1Component_1aa5c55b1b36db653dfd5a8d2b6555f98b" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>removeChildComponent</name></member>
-      <member refid="classjuce_1_1Component_1ac17f54978ca3b11ca258c91a1682b078" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>removeChildComponent</name></member>
-      <member refid="classjuce_1_1Component_1aa87d640771e8185ef3f4f6ff1844a3b2" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>removeColour</name></member>
-      <member refid="classjuce_1_1Component_1a14b57c983629aa6c61b1471e4a7601a6" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>removeComponentListener</name></member>
-      <member refid="classjuce_1_1Component_1a39181675b0bda44aa2a32a2b5773e759" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>removeFromDesktop</name></member>
-      <member refid="classjuce_1_1Component_1af3f592f985fd53ebe13bdd1d29019749" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>removeKeyListener</name></member>
-      <member refid="classjuce_1_1Component_1a92ac247aa6af5c14971143789ef12a7e" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>removeMouseListener</name></member>
-      <member refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>repaint</name></member>
-      <member refid="classjuce_1_1Component_1a3cc6d9cdf49c4aa3cd96e04c184026ed" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>repaint</name></member>
-      <member refid="classjuce_1_1Component_1a2941de5459d6e640ac1e7657517c0553" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>repaint</name></member>
-      <member refid="class_files_pane_1aa502b15deebe09b8ce39e22af0096257" prot="public" virt="virtual"><scope>FilesPane</scope><name>resized</name></member>
+      <member refid="class_files_pane_1a2c6e1c41d99494a6190a36aeca1fb2a6" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>keyPressed</name></member>
+      <member refid="class_files_pane_1aac4b8f72e9b4aaf1c29beff73fc354e1" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>navigation</name></member>
+      <member refid="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>paint</name></member>
+      <member refid="class_files_pane_1acbdc15b3b8ced34567525461db709526" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>populateFolder</name></member>
+      <member refid="class_files_pane_1a6d22055f9a6984edb2740f5c48677add" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>registerEvents</name></member>
+      <member refid="class_files_pane_1aa502b15deebe09b8ce39e22af0096257" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>resized</name></member>
       <member refid="class_files_pane_1a8d515c476fa53b74ed8815378bb18fed" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>rootItem</name></member>
-      <member refid="class_files_pane_1a6d9ccf6c850e552e03818a19e80e1ccd" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>rootState</name></member>
       <member refid="class_files_pane_1ad82ce998c7a2ef85aa19d64d4c01a459" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>rowHeight</name></member>
-      <member refid="classjuce_1_1Component_1aa3901d48aea078a30bfdf63f3652ac42" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>runModalLoop</name></member>
-      <member refid="class_files_pane_1a102bae6c5b1f0d08ef2c3d25ec7c08cb" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>scrollHalfPage</name></member>
-      <member refid="classjam_1_1PaneComponent_1a027ec2cccabd8e63cc227366f89ce711" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>segment</name></member>
-      <member refid="class_files_pane_1a7cfc316d30735ff5d18c34479ff6a482" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>selectBottom</name></member>
-      <member refid="class_files_pane_1a2212952c26cb3f6d0205715b74c4dc65" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>selectTop</name></member>
-      <member refid="classjuce_1_1Component_1a747ecd4dd166ec1c6f5508a1e6eab9c5" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>sendLookAndFeelChange</name></member>
-      <member refid="classjuce_1_1Component_1a25a51c7896cf01093ff7af26ed0f3ec7" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setAccessible</name></member>
-      <member refid="classjuce_1_1Component_1a78f5c06806c3d0cc9a3330b16e1cee7f" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setAlpha</name></member>
-      <member refid="classjuce_1_1Component_1a7f2af71c2c981fb7c43d7262563d185f" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setAlwaysOnTop</name></member>
-      <member refid="classjuce_1_1Component_1ab0878fbc1094b820133124bdd2452630" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setBounds</name></member>
-      <member refid="classjuce_1_1Component_1a7a916faf0263292e88d89419ff709239" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setBounds</name></member>
-      <member refid="classjuce_1_1Component_1a288e82a5acae9c1389e594a1f1832e76" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setBoundsInset</name></member>
-      <member refid="classjuce_1_1Component_1afe69542dfb3d274a4519b3bc53162fe9" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setBoundsRelative</name></member>
-      <member refid="classjuce_1_1Component_1ac01cfcc312051afb4467ab3067969466" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setBoundsRelative</name></member>
-      <member refid="classjuce_1_1Component_1a9a0f1e7f54c5c9bacebc3dd028f71525" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setBoundsToFit</name></member>
-      <member refid="classjuce_1_1Component_1a239b0ed188460aed4382c670b5afb5e5" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setBroughtToFrontOnMouseClick</name></member>
-      <member refid="classjuce_1_1Component_1aaee47f5eae3503983f5761e6b7768615" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setBufferedToImage</name></member>
-      <member refid="classjuce_1_1Component_1afa6b11822a8f9aae17f7d08b73b8a2de" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setCachedComponentImage</name></member>
-      <member refid="classjuce_1_1Component_1a86f714a4ee23934ffb92e8cb7cc9dd5c" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setCentrePosition</name></member>
-      <member refid="classjuce_1_1Component_1a968a81c9078c32928f52ad63da2c751b" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setCentrePosition</name></member>
-      <member refid="classjuce_1_1Component_1a2d3dec0f18b45f9e5308205b3728cf3a" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setCentreRelative</name></member>
-      <member refid="classjuce_1_1Component_1ab4a634bff4274ede3c56d86fdfcfcde3" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setColour</name></member>
-      <member refid="class_files_pane_1a1a1a4379d307855ee729194610667f46" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setCommit</name></member>
-      <member refid="classjuce_1_1Component_1adb681d4dba945fd23faa006fa5c4b1c2" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setComponentEffect</name></member>
-      <member refid="classjuce_1_1Component_1a190b586046ade66445e0ed23c2e9587f" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setComponentID</name></member>
-      <member refid="classjam_1_1PaneComponent_1ae0dfd48559c6f37ef16cc4b0e9a5beb1" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>setCornerButtons</name></member>
-      <member refid="classjam_1_1PaneComponent_1aaddf00beff3b1f419b9553e87fa90834" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>setCornerHover</name></member>
-      <member refid="classjam_1_1PaneComponent_1ab20fa0c0f557a151af2fe41ac6753037" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setCornerMenuAction</name></member>
-      <member refid="classjam_1_1PaneComponent_1a6de6216f9b2f51c31df5b29744c1510f" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setCornerMenuFactory</name></member>
-      <member refid="classjuce_1_1Component_1a842845eee5be204fa512b13e0ef13a4b" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setDescription</name></member>
-      <member refid="classjuce_1_1Component_1a8a3928e0a8124fc44a24dfc11afbaf91" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setEnabled</name></member>
-      <member refid="classjuce_1_1Component_1ad5b9e906fd9222cc67686bb080cbae58" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setExplicitFocusOrder</name></member>
-      <member refid="class_files_pane_1a4cf6f0fca115cd267082266c46386f37" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setFilter</name></member>
-      <member refid="classjuce_1_1Component_1a54d2dd432e5d4ba549c6e66349a0c13b" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setFocusContainerType</name></member>
-      <member refid="classjuce_1_1Component_1ab76b1a1cbac597be27c63b081f62c1ca" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setHasFocusOutline</name></member>
-      <member refid="classjuce_1_1Component_1ad84ab870f0f31829fac6d9714ecf4558" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setHelpText</name></member>
-      <member refid="class_files_pane_1a9c9160b6ddedd746008d47a375ec8c2d" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setInspectState</name></member>
-      <member refid="classjuce_1_1Component_1a2b0bfe259bcbc2e4f87d972aba0d0f1c" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setInterceptsMouseClicks</name></member>
-      <member refid="classjuce_1_1Component_1a07777e2f034b1c47efc66967f98bdfa0" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setLookAndFeel</name></member>
-      <member refid="classjuce_1_1Component_1abae9ee1cc71155087c5096b45cac9e39" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setMouseClickGrabsKeyboardFocus</name></member>
-      <member refid="classjuce_1_1Component_1a86eae51f335c478f4638746b15f9d1ec" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setMouseCursor</name></member>
-      <member refid="classjuce_1_1Component_1a8a7af7334f6136ed745b82a1b55d93d1" prot="public" virt="virtual"><scope>FilesPane</scope><name>setName</name></member>
-      <member refid="classjuce_1_1Component_1a862fe9788d2f2a16f9ad2bb7d8f2e0ec" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setOpaque</name></member>
-      <member refid="classjuce_1_1Component_1a7e94e31b62cbc8fb6b45b2a6343bdd18" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setPaintingIsUnclipped</name></member>
-      <member refid="classjuce_1_1Component_1a4add225c19023c515716f92d019393ae" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setPositioner</name></member>
-      <member refid="classjuce_1_1Component_1a16cfaf51a53a0189ea7570e48eb8eb61" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setRepaintsOnMouseActivity</name></member>
-      <member refid="classjuce_1_1Component_1ab11f2db9935bf7a7c1e2661007ffdeb7" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setSize</name></member>
-      <member refid="classjuce_1_1Component_1a51b89d7bd4d43ef495f21ceab8c008e6" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setTitle</name></member>
-      <member refid="classjuce_1_1Component_1add1c618e3d0e20b9e62869a66002325d" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setTopLeftPosition</name></member>
-      <member refid="classjuce_1_1Component_1a0661a33109295bb9e08412a7334e7db8" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setTopLeftPosition</name></member>
-      <member refid="classjuce_1_1Component_1a754ab9b1b4d61c3a336c3d59e64c12fc" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setTopRightPosition</name></member>
-      <member refid="classjuce_1_1Component_1a90974e83bd3d35520231ed8912cca171" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setTopRightPosition</name></member>
-      <member refid="classjuce_1_1Component_1a10e1f90d330f51fcc2010219c02051c9" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setTransform</name></member>
-      <member refid="classjuce_1_1Component_1ad661b379b482222e0d59da5c7b6b07a1" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setViewportIgnoreDragFlag</name></member>
-      <member refid="classjuce_1_1Component_1ac85c5bf98ad6ffc1a252cad38f1aca40" prot="public" virt="virtual"><scope>FilesPane</scope><name>setVisible</name></member>
-      <member refid="classjuce_1_1Component_1ab7ddcb4bf8a7c6534f6e1d9a22e6330b" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>setWantsKeyboardFocus</name></member>
-      <member refid="classjuce_1_1Component_1a66265db6f483d493d0f3ccdddad65b25" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>toBack</name></member>
-      <member refid="classjuce_1_1Component_1a253c1e1027791f67f7aa6e4261ca604f" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>toBehind</name></member>
-      <member refid="classjuce_1_1Component_1a68b9958705577cf5ed361210b29f3a4e" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>toFront</name></member>
+      <member refid="class_files_pane_1a4574c08307420befbdfe04c313db1ae3" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>setTree</name></member>
       <member refid="class_files_pane_1a8890df885b760f8cc8baa92383bb688c" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>tree</name></member>
-      <member refid="class_files_pane_1a16e0274f0b162e29a000ead15a16cef7" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>treeIndent</name></member>
-      <member refid="classjuce_1_1Component_1a3473c2f12f1da1cad74ce2e7f38b2239" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>unfocusAllComponents</name></member>
-      <member refid="classjuce_1_1Component_1aceedc525d7b689b85d3f60027418131c" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>updateMouseCursor</name></member>
-      <member refid="class_files_pane_1a1c4d057a3d6506c2040533c419a30173" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>updateTitle</name></member>
-      <member refid="classjuce_1_1Component_1ab854fa4dae56ad80bf408dbbe6310bdb" prot="public" virt="virtual"><scope>FilesPane</scope><name>userTriedToCloseWindow</name></member>
-      <member refid="classjuce_1_1Component_1a7affbdd36141b5e8dfbfc13fc5c4d128" prot="public" virt="virtual"><scope>FilesPane</scope><name>visibilityChanged</name></member>
-      <member refid="classjuce_1_1Component_1af05a47b1a669b0af6d0ad39f71a8de75" prot="public" virt="virtual"><scope>FilesPane</scope><name>windowControlClickedClose</name></member>
-      <member refid="classjuce_1_1Component_1ac3252468bfe619eabc2b58bce21f44c2" prot="public" virt="virtual"><scope>FilesPane</scope><name>windowControlClickedMaximise</name></member>
-      <member refid="classjuce_1_1Component_1afa8f7596bbb458085d52c24707932d14" prot="public" virt="virtual"><scope>FilesPane</scope><name>windowControlClickedMinimise</name></member>
-      <member refid="classjuce_1_1Component_1a02e7a20532c82a435105e26d9ffd8657" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>WindowControlKind</name></member>
-      <member refid="classjuce_1_1Component_1a8f874a0cbd6600cd6d2ce5584b8e95e3" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>withDefaultMetrics</name></member>
-      <member refid="classjuce_1_1Component_1ac12a29e18888b4666c8c85b14887c62e" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>~Component</name></member>
+      <member refid="class_files_pane_1a14fb4d302087d994cfcab58d9fab7859" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>valueTreePropertyChanged</name></member>
       <member refid="class_files_pane_1a1fa34b99c2bf289746e1ae0c607b8fc1" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>~FilesPane</name></member>
-      <member refid="classjuce_1_1MouseListener_1a49d55c29b4537826f1d2d1edb3231630" prot="public" virt="virtual"><scope>FilesPane</scope><name>~MouseListener</name></member>
-      <member refid="classjam_1_1OwnedComponent_1ac8c4e9a325946b1c7932089366ef36de" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>~OwnedComponent</name></member>
-      <member refid="classjam_1_1PaneComponent_1a72b7394ef3e662391bc51a842bfc6d83" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>~PaneComponent</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

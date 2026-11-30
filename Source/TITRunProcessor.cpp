@@ -245,6 +245,23 @@ void TITRunProcessor::setPendingInput()
 
     device.requestProcess();
 }
+
+void TITRunProcessor::addOutput (std::string_view text)
+{
+    if (not device.isOpen())
+        prepare();
+
+    restart ([this, text]
+    {
+        if (const auto winsize { getWinsize() }; winsize.isValid() and terminalBuffer.getNumBytes() == 0)
+            prepare (winsize);
+
+        terminalProcessor.write (text, terminalBuffer, swap, images, liveSlots, *jam::Colours::getInstance(), events);
+    });
+
+    triggerAsyncUpdate();
+}
+
 void TITRunProcessor::run (const juce::String& commandLine)
 {
     if (not device.isOpen())
@@ -254,13 +271,8 @@ void TITRunProcessor::run (const juce::String& commandLine)
     {
         const auto winsize { getWinsize() };
 
-        if (winsize.isValid())
-        {
-            if (terminalBuffer.getNumBytes() == 0)
-                prepare (winsize);
-            else
-                resetBuffer (winsize);
-        }
+        if (winsize.isValid() and terminalBuffer.getNumBytes() == 0)
+            prepare (winsize);
 
         const auto tokens (juce::StringArray::fromTokens (commandLine, true));
         const auto vblankMilliseconds { juce::RelativeTime::seconds (1.0 / jam::CpuGraphicsEngine::getRefreshRateHz()).inMilliseconds() };

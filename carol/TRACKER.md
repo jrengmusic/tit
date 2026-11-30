@@ -61,7 +61,7 @@ This tracker replaces the retired multi-part `PLAN-tit-*` documents. The current
 |---|---|---|---|
 | Menu model, execution, shortcuts, preferences, quit/modal confirmations | **Done** | `Source/MenuView.{h,cpp}`, `Source/TITView.{h,cpp}`, `Source/TITProcessor.{h,cpp}` | Stage 3 complete |
 | Lock-free Console View (`SPEC` §5.3) | **Done** | `Source/ConsoleView.{h,cpp}`, `Source/TITView.cpp`, `Source/TITProcessor.cpp` | Mounted in `TITView`; foreground git commands stream via `runGit()` |
-| Text Input View (`SPEC` §5.5) | **Done** | `Source/InputView.{h,cpp}`, `Source/TITView.cpp`, `Source/TITProcessor.cpp` | Mounted in `TITView`; submit commands dispatch through `inputHandlers` `Function::Map` |
+| Text Input View (`SPEC` §5.5) | **Done** | `Source/InputView.{h,cpp}`, `Source/TITModel.cpp`, `Source/TITView.cpp`, `Source/TITProcessor.cpp`, `Source/style.css`, `Source/user.md` | Full `jam::TextEditor` vim core parity (`INSERT`/`NORMAL`/`VISUAL`/`V-BLOCK`), arrows + `hjkl`, Backspace, `Shift+Return`/`Ctrl+J` newline, `Enter` submit, `Esc` `INSERT → NORMAL → menu`, `DECSCUSR` pipe/block hardware cursor, bordered outline & high-contrast selection |
 | Two-Pane Git History Explorer (`SPEC` §5.11) | **Done (Provisional UX)** | `Source/HistoryView.{h,cpp}`, `Source/TimelinePane.{h,cpp}`, `Source/FilesPane.{h,cpp}`, `Source/ViewerPane.{h,cpp}`, `Source/SearchBar.{h,cpp}`, `Source/CommitInspectModal.{h,cpp}`, `Source/HelpModal.{h,cpp}` | Built on `jam::MatrixComponent` (`browse`/`inspect`), `ctrl+h`/`ctrl+l`/`tab`, `ctrl+w` split/zoom, `/` fuzzy search, `]c`/`[c`/`n`/`N`, lazy cached file lists; UX design to be discussed further next sprint |
 | Branch Picker (`SPEC` §5.7–5.8) | **Unwired (Stage 4b)** | `Source/BranchView.{h,cpp}`, `Source/TextView.{h,cpp}` | Backend ready; awaiting Stage 4b wiring |
 | Conflict Resolver (`SPEC` §5.12) | **Unwired (Stage 4b)** | `Source/ConflictView.{h,cpp}` | Backend ready; awaiting Stage 4b wiring |
@@ -69,8 +69,7 @@ This tracker replaces the retired multi-part `PLAN-tit-*` documents. The current
 
 ---
 
-## 3. Recommended Next Sprint Order (Aligned with Sprint 27 Log)
-
+## 3. Recommended Next Sprint Order (Aligned with Sprint 28 Log)
 1. **History Explorer UX Review:** Discuss and refine the provisional Stage 4 two-pane History Explorer design with ARCHITECT before freezing `SPEC.md` §5.11.
 2. **Stage 4b — Branch Picker, Conflict Resolver, Interactive Rebase & Setup/Auto-Update:** Wire `BranchView`, `ConflictView`, interactive rebase UI, setup wizard, clear-input confirmation, and periodic auto-update timer.
 3. **Stage 5 — Runtime QC Sweep:** Run `tests/switch-state.sh` across all 34 states and check off `tests/QC-coverage-matrix.md` (94 cases).

@@ -2,9 +2,11 @@
 
 TITView::TITView (TITProcessor& processorToUse)
     : jam::TerminalView (processorToUse, std::make_unique<TITStyle> (processorToUse.getModel().state))
+    , consolePane (*TITModel::getInstance(), state.getChildWithName (jam::Format::toType (Id::console)))
     , consoleView (state.getChildWithName (jam::Format::toType (Id::console)),
                    processorToUse.getConsoleGetters(),
                    processorToUse.getConsoleEvents())
+    , inputView (state)
     , historyView (*TITModel::getInstance(), state, processorToUse.getPatchGetters(), processorToUse.getPatchEvents())
 {
     jam::Registry::Registration registration;
@@ -36,7 +38,8 @@ TITView::TITView (TITProcessor& processorToUse)
     }
 
     consoleView.setMode (map::EditorMode::reader);
-    addChildComponent (consoleView);
+    consolePane.addAndMakeVisible (consoleView);
+    addChildComponent (consolePane);
     addChildComponent (inputView);
     addChildComponent (historyView);
 
@@ -80,8 +83,12 @@ void TITView::resized()
     if (editor != nullptr)
         editor->setBounds (contentBounds);
 
-    consoleView.setBounds (contentBounds);
-    inputView.setBounds (contentBounds);
+    const auto borderCells { lookAndFeel->getMetric (Id::paneBorderCells) };
+    const auto singleLineInputRows { lookAndFeel->getMetric (Id::singleLineInputRows) };
+    const auto mode { static_cast<int> (state.getProperty (Id::mode)) };
+    consolePane.setBounds (contentBounds);
+    consoleView.setBounds (consolePane.getLocalBounds().reduced (borderCells));
+    inputView.setBounds (isSingleLineInputMode (mode) ? contentBounds.withSizeKeepingCentre (contentBounds.getWidth(), singleLineInputRows) : contentBounds);
     historyView.setBounds (contentBounds);
     setActiveView();
     repaint();
@@ -208,16 +215,17 @@ void TITView::registerEvents()
         {
             showMessageBox();
         }
+        else if (isInputMode (mode))
+        {
+            inputView.setDocument ({}, isSingleLineInputMode (mode) ? map::EditorMode::prompt : map::EditorMode::insert);
+            resized();
+        }
         else
         {
-            if (isInputMode (mode))
-                inputView.setDocument();
-
             setActiveView();
         }
     });
 }
-
 void TITView::setHeaderRowsVisible (bool shouldBeVisible)
 {
     if (auto* header { panel != nullptr ? panel->findChildWithID (jam::Format::toType (Id::header).toString()) : nullptr })
@@ -239,7 +247,7 @@ void TITView::setActiveView()
     const auto showHistory { visible and (mode == map::EditorMode::history or mode == map::EditorMode::search) };
     const auto showMenu { visible and not showConsole and not showInput and not showHistory };
 
-    consoleView.setVisible (showConsole);
+    consolePane.setVisible (showConsole);
     inputView.setVisible (showInput);
     historyView.setVisible (showHistory);
 
@@ -261,10 +269,13 @@ void TITView::setActiveView()
 
 bool TITView::isInputMode (int mode) noexcept
 {
-    static const jam::HashMap<int, bool> inputModes {
-        { map::EditorMode::input, true },
+    return isSingleLineInputMode (mode) or mode == map::EditorMode::input or mode == map::EditorMode::rebaseReword;
+}
+
+bool TITView::isSingleLineInputMode (int mode) noexcept
+{
+    static const jam::HashMap<int, bool> singleLineModes {
         { map::EditorMode::branchName, true },
-        { map::EditorMode::rebaseReword, true },
         { map::EditorMode::email, true },
         { map::EditorMode::initialBranchName, true },
         { map::EditorMode::repositoryName, true },
@@ -272,7 +283,7 @@ bool TITView::isInputMode (int mode) noexcept
         { map::EditorMode::remoteUrl, true },
     };
 
-    return inputModes.contains (mode);
+    return singleLineModes.contains (mode);
 }
 
 bool TITView::isSubmitCommand (juce::CommandID commandId) noexcept

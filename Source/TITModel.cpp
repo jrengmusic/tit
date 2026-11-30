@@ -46,7 +46,7 @@ TITModel::TITModel()
     {
         auto chainRow { getOrCreateChildWithName (jam::Format::toType (type)) };
 
-        createAndAddParameter<jam::Parameter<int>> (chainRow, Id::shellExited, 0);
+        createAndAddParameter<jam::Parameter<int>> (chainRow, Id::shellExited, 1);
         createAndAddParameter<jam::Parameter<int>> (chainRow, Id::numShellExits, 0);
         createAndAddParameter<jam::Parameter<int64_t>> (chainRow, Id::winsize, int64_t { 0 });
     }
@@ -179,6 +179,7 @@ static juce::Identifier toKeyType (std::string_view name)
 }
 
 static constexpr std::pair<std::string_view, const char*> commandModes[] {
+    { "config", "menuNotRepo menuNormal menuMerging menuRebasing menuTimeTraveling menuDirtyOperation menuPinned" },
     { "init", "menuNotRepo" },
     { "clone", "menuNotRepo" },
     { "init here", "menuInitializeLocation" },

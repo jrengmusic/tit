@@ -1,9 +1,16 @@
 #include "InputView.h"
 
-InputView::InputView()
+InputView::InputView (juce::ValueTree stateToUse)
+    : jam::Model::Component<InputView> (stateToUse)
 {
     setWantsKeyboardFocus (true);
     addAndMakeVisible (editor);
+    editor.state.addListener (this);
+}
+
+InputView::~InputView()
+{
+    editor.state.removeListener (this);
 }
 
 void InputView::paint (juce::Graphics& g)
@@ -17,7 +24,9 @@ void InputView::paint (juce::Graphics& g)
 
 void InputView::resized()
 {
-    static constexpr int borderCells { 1 };
+    jassert (dynamic_cast<jam::StyleCustom*> (&getLookAndFeel()) != nullptr);
+
+    const auto borderCells { static_cast<jam::StyleCustom&> (getLookAndFeel()).getMetric (Id::paneBorderCells) };
     editor.setBounds (getLocalBounds().reduced (borderCells));
 }
 
@@ -25,22 +34,32 @@ void InputView::focusGained (FocusChangeType)
 {
     editor.grabKeyboardFocus();
 }
+
 void InputView::focusOfChildComponentChanged (FocusChangeType)
 {
     repaint();
 }
 
-void InputView::setDocument (const juce::String& initialText)
+void InputView::setDocument (const juce::String& initialText, int editorMode)
 {
-    const std::string text { (initialText + juce::String::charToString (Chars::newline)).toStdString() };
-    auto document { std::make_unique<jam::AnsiDocument>() };
-    document->addLines (text.data(), static_cast<int> (text.size()));
-    editor.setLiveBlock (std::move (document));
-    editor.setDefaultMode (map::EditorMode::normal);
-    editor.setMode (map::EditorMode::insert);
+    editor.setText (initialText, editorMode);
+
+    if (state.getProperty (Id::text).toString().compare (initialText) != 0)
+        state.setProperty (Id::text, initialText, nullptr);
 }
 
 juce::String InputView::getText() const
 {
     return editor.getTextInRange ({ 0, editor.getTotalNumChars() }).trim();
+}
+
+void InputView::valueTreePropertyChanged (juce::ValueTree&, const juce::Identifier& property)
+{
+    if (property == Id::text)
+    {
+        const auto next { editor.state.getProperty (Id::text).toString() };
+
+        if (state.getProperty (Id::text).toString().compare (next) != 0)
+            state.setProperty (Id::text, next, nullptr);
+    }
 }

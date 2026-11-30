@@ -15,4 +15,5 @@ version: 0.0.1
 | isUpdating        | bool   | 0       |     |
 | footer            | string |         | 512 |
 | isRemoteReachable | bool   | 1       |     |
+| exitCode          | int    | 0       |     |
 +-------------------+--------+---------+-----+

@@ -24,6 +24,8 @@ void TITGitProcessor::run (const juce::StringArray& commandLines, const juce::St
 {
     pendingCommandLines = commandLines;
     pendingFallbackCommandLines = fallbackCommandLines;
+    console.clearHistory();
+    model.storeValue (titTag, Id::exitCode, 0);
     model.storeValue (titTag, Id::isRunning, 1);
     model.flush();
     runNextCommandLine();
@@ -44,24 +46,45 @@ void TITGitProcessor::update()
 
 void TITGitProcessor::setShellExit()
 {
-    if (console.close() != 0)
-        pendingCommandLines = std::exchange (pendingFallbackCommandLines, {});
+    if (model.getParameter<jam::Parameter<int>> (titTag, Id::isRunning)->getValue() != 0)
+    {
+        const auto exitCode { console.close() };
 
-    runNextCommandLine();
+        model.storeValue (titTag, Id::exitCode, exitCode);
+
+        if (exitCode != 0)
+            pendingCommandLines = std::exchange (pendingFallbackCommandLines, {});
+
+        runNextCommandLine();
+    }
 }
+
+static constexpr std::string_view consoleLineBreak { Chars::carriageReturnNewline };
 
 void TITGitProcessor::runNextCommandLine()
 {
+    static constexpr const char* formatPlaceholder { "%s" };
+
     if (pendingCommandLines.isEmpty())
     {
+        const auto exitCode { model.getParameter<jam::Parameter<int>> (titTag, Id::exitCode)->getValue() };
+        const auto finishText { exitCode == 0
+                                    ? juce::String::fromUTF8 (text::Footer::consoleDone)
+                                    : juce::String::fromUTF8 (text::Footer::consoleFailed).replace (formatPlaceholder, juce::String { exitCode }) };
+        const std::string finishLine { std::string { consoleLineBreak } + finishText.toStdString() + std::string { consoleLineBreak } };
+
+        console.addOutput (finishLine);
+        model.storeValue (titTag, Id::message, "", 0);
         model.storeValue (titTag, Id::isRunning, 0);
         addJob();
     }
     else
     {
         const auto commandLine { pendingCommandLines[0] };
+        const std::string echoLine { std::string { text::Footer::consolePromptPrefix } + commandLine.toStdString() + std::string { consoleLineBreak } };
 
         pendingCommandLines.remove (0);
+        console.addOutput (echoLine);
         model.storeValue (titTag, Id::message, commandLine.toRawUTF8(), static_cast<int> (commandLine.getNumBytesAsUTF8()));
         console.run (commandLine);
     }
@@ -72,9 +95,14 @@ void TITGitProcessor::cancel()
     pendingCommandLines.clear();
     pendingFallbackCommandLines.clear();
     console.close();
-    model.storeValue (titTag, Id::message, text::Footer::aborted, static_cast<int> (juce::String { text::Footer::aborted }.getNumBytesAsUTF8()));
-}
 
+    const std::string abortLine { std::string { consoleLineBreak } + std::string { text::Footer::consoleAborted } + std::string { consoleLineBreak } };
+
+    console.addOutput (abortLine);
+    model.storeValue (titTag, Id::isRunning, 0);
+    model.storeValue (titTag, Id::message, text::Footer::aborted, static_cast<int> (juce::String { text::Footer::aborted }.getNumBytesAsUTF8()));
+    model.flush();
+}
 void TITGitProcessor::setCommitMessage (const juce::String& message)
 {
     juce::File { model.state[Id::directory].toString() }.getChildFile (files::gitDirectory).getChildFile (files::commitMessage).replaceWithText (message, false, false, lineEnding);
@@ -307,6 +335,7 @@ void TITGitProcessor::registerFeedCompletion()
             pendingRecords.removeAllChildren (nullptr);
             model.state.getChildWithName (jam::Format::toType (Id::metadataStub)).setProperty (Id::isActive, false, nullptr);
             model.state.setProperty (Id::splitPreviewText, juce::String {}, nullptr);
+            patch.clearHistory();
             patch.run (cmd);
         }
     });
@@ -1561,9 +1590,46 @@ bool TITGitProcessor::isEmptyDirectory() const
 
 bool TITGitProcessor::isValidUrl (const juce::String& url)
 {
-    if (url.startsWith (text::Repository::sshPrefix)) return url.containsChar (Chars::colon);
-    if (url.startsWith (text::Repository::httpPrefix) or url.startsWith (text::Repository::httpsPrefix)) return url.length() > minHttpUrlLength;
-    return url.startsWith (text::Repository::pathPrefix) or url.startsWith (text::Repository::homePrefix);
+    static constexpr std::array<std::string_view, 4> schemePrefixes { {
+        text::Repository::httpPrefix, text::Repository::httpsPrefix,
+        text::Repository::sshSchemePrefix, text::Repository::gitSchemePrefix
+    } };
+    static constexpr std::array<std::string_view, 4> pathPrefixes { {
+        text::Repository::homePathPrefix, text::Repository::relativePathPrefix,
+        text::Repository::parentPathPrefix, text::Repository::pathPrefix
+    } };
+
+    const auto trimmed { url.trim() };
+    const auto hasWhitespace { std::any_of (trimmed.toRawUTF8(), trimmed.toRawUTF8() + trimmed.getNumBytesAsUTF8(),
+                                            [] (char ch) { return juce::CharacterFunctions::isWhitespace (static_cast<juce::juce_wchar> (static_cast<unsigned char> (ch))); }) };
+
+    if (trimmed.isEmpty() or hasWhitespace)
+        return false;
+
+    const auto matchesScheme { std::any_of (schemePrefixes.begin(), schemePrefixes.end(), [&trimmed] (std::string_view p) { return trimmed.startsWith (p.data()); }) };
+
+    if (matchesScheme)
+    {
+        const auto rest { trimmed.fromFirstOccurrenceOf (text::Repository::schemeSeparator, false, false) };
+        const auto slash { rest.indexOf (text::Repository::pathSeparator) };
+        return slash > 0 and slash + 1 < rest.length();
+    }
+
+    if (trimmed.startsWith (text::Repository::fileSchemePrefix))
+    {
+        const auto rest { trimmed.fromFirstOccurrenceOf (text::Repository::schemeSeparator, false, false) };
+        return rest.startsWith (text::Repository::pathPrefix) and rest.length() > 1;
+    }
+
+    const auto matchesLocal { std::any_of (pathPrefixes.begin(), pathPrefixes.end(), [&trimmed] (std::string_view p)
+                                           { return trimmed.startsWith (p.data()) and trimmed.length() > static_cast<int> (p.size()); }) };
+
+    const auto at { trimmed.indexOf (text::Repository::userSeparator) };
+    const auto colon { trimmed.indexOfChar (Chars::colon) };
+    const auto slash { trimmed.indexOf (text::Repository::pathSeparator) };
+    const auto matchesScp { at > 0 and colon > at + 1 and colon + 1 < trimmed.length() and (slash < 0 or slash > colon) };
+
+    return matchesLocal or matchesScp;
 }
 
 juce::String TITGitProcessor::getRepositoryName (const juce::String& url)

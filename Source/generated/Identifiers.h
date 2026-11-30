@@ -48,6 +48,7 @@ extern const juce::Identifier isTitTimeTravel;
 extern const juce::Identifier isUsingLfs;
 extern const juce::Identifier isLfsReady;
 extern const juce::Identifier isRunning;
+extern const juce::Identifier exitCode;
 extern const juce::Identifier console;
 extern const juce::Identifier shortcut;
 extern const juce::Identifier emoji;
@@ -167,6 +168,8 @@ extern const juce::Identifier modalMaxHeight;
 extern const juce::Identifier modalMargin;
 extern const juce::Identifier treeIndent;
 extern const juce::Identifier searchRows;
+extern const juce::Identifier singleLineInputRows;
+extern const juce::Identifier paneBorderCells;
 extern const juce::Identifier splitStep;
 extern const juce::Identifier historyMatrix;
 extern const juce::Identifier navigationCommand;
@@ -688,6 +691,73 @@ struct Confirmation : public jam::Bimap<int>
     static Confirmation* getInstance() noexcept
     {
         return jam::SharedInstance<Confirmation>::getInstance();
+    }
+};
+/** @brief Git console keyword set. */
+struct ConsoleKeyword : public jam::Bimap<int>
+{
+    ConsoleKeyword() : jam::Bimap<int> { {
+            { tokenFatal,        juce::String::fromUTF8 ("fatal") },
+            { tokenError,        juce::String::fromUTF8 ("error") },
+            { tokenRejected,     juce::String::fromUTF8 ("rejected") },
+            { tokenConflict,     juce::String::fromUTF8 ("CONFLICT") },
+            { tokenFailed,       juce::String::fromUTF8 ("Failed") },
+            { tokenAborted,      juce::String::fromUTF8 ("Aborted") },
+            { tokenWarning,      juce::String::fromUTF8 ("warning") },
+            { tokenHint,         juce::String::fromUTF8 ("hint") },
+            { tokenDiverged,     juce::String::fromUTF8 ("diverged") },
+            { tokenBehind,       juce::String::fromUTF8 ("behind") },
+            { tokenDone,         juce::String::fromUTF8 ("Done") },
+            { tokenEverything,   juce::String::fromUTF8 ("Everything") },
+            { tokenSuccessfully, juce::String::fromUTF8 ("Successfully") },
+            { tokenAlready,      juce::String::fromUTF8 ("Already") },
+            { tokenRemote,       juce::String::fromUTF8 ("remote") },
+            { tokenHead,         juce::String::fromUTF8 ("HEAD") },
+            { tokenOrigin,       juce::String::fromUTF8 ("origin") },
+            { tokenBranch,       juce::String::fromUTF8 ("branch") },
+            { tokenTag,          juce::String::fromUTF8 ("tag") },
+            { tokenStash,        juce::String::fromUTF8 ("stash") },
+            { tokenCommit,       juce::String::fromUTF8 ("commit") },
+            { tokenMerge,        juce::String::fromUTF8 ("merge") },
+            { tokenRebase,       juce::String::fromUTF8 ("rebase") },
+            { tokenPush,         juce::String::fromUTF8 ("push") },
+            { tokenPull,         juce::String::fromUTF8 ("pull") },
+            { tokenFetch,        juce::String::fromUTF8 ("fetch") },
+    } } {}
+
+    enum value : int
+    {
+        tokenFatal        = 0,
+        tokenError        = 1,
+        tokenRejected     = 2,
+        tokenConflict     = 3,
+        tokenFailed       = 4,
+        tokenAborted      = 5,
+        tokenWarning      = 6,
+        tokenHint         = 7,
+        tokenDiverged     = 8,
+        tokenBehind       = 9,
+        tokenDone         = 10,
+        tokenEverything   = 11,
+        tokenSuccessfully = 12,
+        tokenAlready      = 13,
+        tokenRemote       = 14,
+        tokenHead         = 15,
+        tokenOrigin       = 16,
+        tokenBranch       = 17,
+        tokenTag          = 18,
+        tokenStash        = 19,
+        tokenCommit       = 20,
+        tokenMerge        = 21,
+        tokenRebase       = 22,
+        tokenPush         = 23,
+        tokenPull         = 24,
+        tokenFetch        = 25,
+    };
+
+    static ConsoleKeyword* getInstance() noexcept
+    {
+        return jam::SharedInstance<ConsoleKeyword>::getInstance();
     }
 };
 

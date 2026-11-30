@@ -3,7 +3,7 @@ return {
     debug = {
       database = "/Users/jreng/Documents/Poems/dev/tit/Builds/Debug/compile_commands.json",
       flags = {
-        "-DCAST_COMMIT=\\\"dcd5a7a\\\"",
+        "-DCAST_COMMIT=\\\"03ee198\\\"",
         "-DDEBUG=1",
         "-DDONT_SET_USING_JUCE_NAMESPACE=1",
         "-DHAVE_FREETYPE",
@@ -24,6 +24,7 @@ return {
         "-DJUCE_MODULE_AVAILABLE_jam_mermaid_diagram=1",
         "-DJUCE_MODULE_AVAILABLE_jam_style=1",
         "-DJUCE_MODULE_AVAILABLE_jam_subprocess=1",
+        "-DJUCE_MODULE_AVAILABLE_jam_syntax_tree=1",
         "-DJUCE_MODULE_AVAILABLE_jam_terminal=1",
         "-DJUCE_MODULE_AVAILABLE_jam_tui=1",
         "-DJUCE_MODULE_AVAILABLE_jam_web=1",
@@ -192,6 +193,10 @@ return {
         {
           name = "jam_fuzzy",
           root = "/Users/jreng/Documents/Poems/dev/jam/jam_fuzzy",
+        },
+        {
+          name = "jam_syntax_tree",
+          root = "/Users/jreng/Documents/Poems/dev/jam/jam_syntax_tree",
         },
       },
       root = "/Users/jreng/Documents/Poems/dev/jam",

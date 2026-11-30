@@ -1,0 +1,314 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_console_document" kind="struct" language="C++" prot="public">
+    <compoundname>ConsoleDocument</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">jam::CodeDocument</basecompoundref>
+    <includes refid="_console_document_8h" local="no">ConsoleDocument.h</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012" prot="public" static="no" strong="no">
+        <type></type>
+        <name>TokenType</name>
+        <qualifiedname>ConsoleDocument::TokenType</qualifiedname>
+        <enumvalue id="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a2c08f5dfcf3443553b16677efd212ff8" prot="public">
+          <name>command</name>
+          <initializer>= map::SyntaxTokenType::base + 1</initializer>
+          <briefdescription>
+<para>Echoed command header line starting with <computeroutput>$ </computeroutput>. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a0a3d9236f4812e9f53064d5424a7647b" prot="public">
+          <name>finishSuccess</name>
+          <briefdescription>
+<para>Chain completion line starting with <computeroutput>✓</computeroutput>. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a9e592b3f335cbc7d37318148579c4da8" prot="public">
+          <name>finishFailure</name>
+          <briefdescription>
+<para>Chain failure or abort line starting with <computeroutput>✗</computeroutput>. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a96f8a58dbe0d680c7d6131a2fc614b55" prot="public">
+          <name>diffAdded</name>
+          <briefdescription>
+<para>Diff addition line starting with <computeroutput>+</computeroutput>. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a972570b9fbb5490c9c7c761abd8196bd" prot="public">
+          <name>diffRemoved</name>
+          <briefdescription>
+<para>Diff removal line starting with <computeroutput>-</computeroutput>. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a97a718f59e3a7e52cccb8f4fee3c6242" prot="public">
+          <name>diffHunk</name>
+          <briefdescription>
+<para>Diff hunk header line starting with <computeroutput>@@</computeroutput>. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a307f0455b9ea5494d4e82cbf300bfd92" prot="public">
+          <name>hash</name>
+          <briefdescription>
+<para>Lowercase 7-to-40 character hexadecimal commit SHA. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Git console token types extending <computeroutput>map::SyntaxTokenType</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConsoleDocument.h" line="17" column="5" bodyfile="Source/ConsoleDocument.h" bodystart="18" bodyend="26"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="struct_console_document_1a15293cd5616c583fd558efce8719e317" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::unique_ptr&lt; <ref refid="struct_console_document" kindref="compound">ConsoleDocument</ref> &gt;</type>
+        <definition>static std::unique_ptr&lt; ConsoleDocument &gt; ConsoleDocument::parse</definition>
+        <argsstring>(std::string_view lineText)</argsstring>
+        <name>parse</name>
+        <qualifiedname>ConsoleDocument::parse</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>lineText</declname>
+        </param>
+        <briefdescription>
+<para>Tokenizes one plain console line into a <computeroutput><ref refid="struct_console_document" kindref="compound">ConsoleDocument</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lineText</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Plain UTF-8 line text extracted from <computeroutput>jam::AnsiDocument::getText()</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Parsed document whose root holds <computeroutput>Id::tokens</computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConsoleDocument.h" line="33" column="28"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_console_document_1a66c0bfae976ae83e8d026be45abbf004" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const Vocabulary &amp;</type>
+        <definition>const Vocabulary &amp; ConsoleDocument::getVocabulary</definition>
+        <argsstring>() const override</argsstring>
+        <name>getVocabulary</name>
+        <qualifiedname>ConsoleDocument::getVocabulary</qualifiedname>
+        <briefdescription>
+<para>Returns the byte-classification vocabulary shared by console lines. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Reference to the static console <computeroutput>Vocabulary</computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConsoleDocument.h" line="39" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_console_document_1a362cdf14ab756318dbfc96af6b28ea8f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const jam::Bimap&lt; int &gt; &amp;</type>
+        <definition>const jam::Bimap&lt; int &gt; &amp; ConsoleDocument::getKeywords</definition>
+        <argsstring>() const override</argsstring>
+        <name>getKeywords</name>
+        <qualifiedname>ConsoleDocument::getKeywords</qualifiedname>
+        <briefdescription>
+<para>Returns the <computeroutput>map::ConsoleKeyword</computeroutput> bimap for git status and command keywords. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Reference to the static console keyword bimap. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConsoleDocument.h" line="45" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_console_document_1a8de3f8f9871f75cb383da673e75393a9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t ConsoleDocument::getToken</definition>
+        <argsstring>(Cursor &amp;cursor, int segmentType) override</argsstring>
+        <name>getToken</name>
+        <qualifiedname>ConsoleDocument::getToken</qualifiedname>
+        <param>
+          <type>Cursor &amp;</type>
+          <declname>cursor</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>segmentType</declname>
+        </param>
+        <briefdescription>
+<para>Lexes line-level git prefixes and commit SHAs before delegating to <computeroutput>jam::CodeDocument::getToken()</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cursor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Cursor at the current byte offset. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>segmentType</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Segment classification from <computeroutput><ref refid="struct_console_document_1a66c0bfae976ae83e8d026be45abbf004" kindref="member">getVocabulary()</ref></computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Consumed token length in bytes. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConsoleDocument.h" line="53" column="12"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="struct_console_document_1abfc19fb22c6aeb01820affbfe030cbca" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; int &gt;</type>
+        <definition>static std::optional&lt; int &gt; ConsoleDocument::getLineTokenType</definition>
+        <argsstring>(std::string_view source)</argsstring>
+        <name>getLineTokenType</name>
+        <qualifiedname>ConsoleDocument::getLineTokenType</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>source</declname>
+        </param>
+        <briefdescription>
+<para>Matches a full-line console prefix (<computeroutput>$ </computeroutput>, <computeroutput>✓</computeroutput>, <computeroutput>✗</computeroutput>, <computeroutput>@@</computeroutput>, <computeroutput>+</computeroutput>, <computeroutput>-</computeroutput>). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>source</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Full line text. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Matching <computeroutput><ref refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012" kindref="member">TokenType</ref></computeroutput>, or empty when no line prefix matches. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConsoleDocument.h" line="61" column="26"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_console_document_1a7cf21cc40da764fa898b4d851a5f6c1c" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>static size_t ConsoleDocument::getHashLength</definition>
+        <argsstring>(std::string_view source, size_t offset)</argsstring>
+        <name>getHashLength</name>
+        <qualifiedname>ConsoleDocument::getHashLength</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>offset</declname>
+        </param>
+        <briefdescription>
+<para>Measures a word-bounded lowercase hexadecimal SHA at <computeroutput>offset</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>source</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Full line text. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>offset</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Starting byte offset. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Byte length in <computeroutput>[7, 40]</computeroutput> when a valid SHA starts at <computeroutput>offset</computeroutput>, otherwise <computeroutput>0</computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConsoleDocument.h" line="69" column="19"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Classifies one plain git console line into syntax and git-status tokens for LAF materialisation. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ConsoleDocument</label>
+        <link refid="struct_console_document"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>jam::CodeDocument</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ConsoleDocument</label>
+        <link refid="struct_console_document"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>jam::CodeDocument</label>
+      </node>
+    </collaborationgraph>
+    <location file="Source/ConsoleDocument.h" line="14" column="1" bodyfile="Source/ConsoleDocument.h" bodystart="15" bodyend="70"/>
+    <listofallmembers>
+      <member refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a2c08f5dfcf3443553b16677efd212ff8" prot="public" virt="non-virtual"><scope>ConsoleDocument</scope><name>command</name></member>
+      <member refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a96f8a58dbe0d680c7d6131a2fc614b55" prot="public" virt="non-virtual"><scope>ConsoleDocument</scope><name>diffAdded</name></member>
+      <member refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a97a718f59e3a7e52cccb8f4fee3c6242" prot="public" virt="non-virtual"><scope>ConsoleDocument</scope><name>diffHunk</name></member>
+      <member refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a972570b9fbb5490c9c7c761abd8196bd" prot="public" virt="non-virtual"><scope>ConsoleDocument</scope><name>diffRemoved</name></member>
+      <member refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a9e592b3f335cbc7d37318148579c4da8" prot="public" virt="non-virtual"><scope>ConsoleDocument</scope><name>finishFailure</name></member>
+      <member refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a0a3d9236f4812e9f53064d5424a7647b" prot="public" virt="non-virtual"><scope>ConsoleDocument</scope><name>finishSuccess</name></member>
+      <member refid="struct_console_document_1a7cf21cc40da764fa898b4d851a5f6c1c" prot="private" virt="non-virtual"><scope>ConsoleDocument</scope><name>getHashLength</name></member>
+      <member refid="struct_console_document_1a362cdf14ab756318dbfc96af6b28ea8f" prot="public" virt="non-virtual"><scope>ConsoleDocument</scope><name>getKeywords</name></member>
+      <member refid="struct_console_document_1abfc19fb22c6aeb01820affbfe030cbca" prot="private" virt="non-virtual"><scope>ConsoleDocument</scope><name>getLineTokenType</name></member>
+      <member refid="struct_console_document_1a8de3f8f9871f75cb383da673e75393a9" prot="public" virt="non-virtual"><scope>ConsoleDocument</scope><name>getToken</name></member>
+      <member refid="struct_console_document_1a66c0bfae976ae83e8d026be45abbf004" prot="public" virt="non-virtual"><scope>ConsoleDocument</scope><name>getVocabulary</name></member>
+      <member refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a307f0455b9ea5494d4e82cbf300bfd92" prot="public" virt="non-virtual"><scope>ConsoleDocument</scope><name>hash</name></member>
+      <member refid="struct_console_document_1a15293cd5616c583fd558efce8719e317" prot="public" virt="non-virtual"><scope>ConsoleDocument</scope><name>parse</name></member>
+      <member refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012" prot="public" virt="non-virtual"><scope>ConsoleDocument</scope><name>TokenType</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -5,18 +5,16 @@ SearchBar::SearchBar (juce::ValueTree stateToUse)
     , filterValue (state.getPropertyAsValue (Id::filterText, nullptr))
 {
     setWantsKeyboardFocus (true);
-    editor.setMultiLine (false);
-    editor.setReturnKeyStartsNewLine (false);
-    editor.addListener (this);
-    filterValue.addListener (this);
-    editor.setText (filterValue.toString(), false);
     addAndMakeVisible (editor);
+    setDocument (filterValue.toString());
+    editor.state.addListener (this);
+    filterValue.addListener (this);
 }
 
 SearchBar::~SearchBar()
 {
     filterValue.removeListener (this);
-    editor.removeListener (this);
+    editor.state.removeListener (this);
 }
 
 void SearchBar::resized()
@@ -29,29 +27,26 @@ void SearchBar::focusGained (FocusChangeType)
     editor.grabKeyboardFocus();
 }
 
-void SearchBar::textEditorTextChanged (juce::TextEditor& textEditor)
+void SearchBar::setDocument (const juce::String& initialText)
 {
-    filterValue.setValue (textEditor.getText());
+    editor.setText (initialText, map::EditorMode::prompt);
 }
 
-void SearchBar::textEditorReturnKeyPressed (juce::TextEditor& textEditor)
+void SearchBar::valueTreePropertyChanged (juce::ValueTree&, const juce::Identifier& property)
 {
-    const auto text { textEditor.getText() };
+    if (property == Id::text)
+    {
+        const auto next { editor.state.getProperty (Id::text).toString() };
 
-    filterValue.setValue (text);
-    state.setProperty (Id::isFilterLocked, text.isNotEmpty(), nullptr);
-    state.setProperty (Id::mode, static_cast<int> (map::EditorMode::history), nullptr);
-}
-
-void SearchBar::textEditorEscapeKeyPressed (juce::TextEditor&)
-{
-    state.setProperty (Id::mode, static_cast<int> (map::EditorMode::history), nullptr);
+        if (filterValue.toString().compare (next) != 0)
+            filterValue.setValue (next);
+    }
 }
 
 void SearchBar::valueChanged (juce::Value& value)
 {
     const auto next { value.toString() };
 
-    if (editor.getText().compare (next) != 0)
-        editor.setText (next, false);
+    if (editor.state.getProperty (Id::text).toString().compare (next) != 0)
+        setDocument (next);
 }
