@@ -109,11 +109,12 @@ This file is written with the default values on the first run of titc. Edit a va
 | repository url submit      | string | return   | Clone the repository.                              |
 | remote url submit          | string | return   | Set the remote.                                    |
 | email submit               | string | return   | Make the SSH key.                                  |
-| cancel                     | string | escape   | Stop, close, or go back.                           |
-| input submit               | string | return   | Submit the text.                                   |
-| default mode               | string | escape   | Leave visual mode.                                 |
-| insert before              | string | i        | Insert before the cursor.                          |
-| insert after               | string | a        | Insert after the cursor.                           |
+| cancel                     | string | escape              | Stop, close, or go back.                           |
+| input submit               | string | return              | Submit the text.                                   |
+| split line                 | string | shift+return ctrl+j | Insert a newline in the editor.                    |
+| default mode               | string | escape              | Leave visual mode.                                 |
+| insert before              | string | i                   | Insert before the cursor.                          |
+| insert after               | string | a                   | Insert after the cursor.                           |
 | insert line start          | string | I        | Insert at the start of the line.                   |
 | insert line end            | string | A        | Insert at the end of the line.                     |
 | open line below            | string | o        | Open a line below.                                 |

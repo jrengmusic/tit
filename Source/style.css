@@ -19,7 +19,6 @@
     --emeraldGreen: #4ECB71;
     --brighterMutedTeal: #7EB8C5;
     --darkText: #0D1418;
-    --terminalText: #999999;
     --diffAdded: #5A9C7A;
     --diffRemoved: #B07070;
 }
@@ -50,8 +49,16 @@
     --Markdown--tagColourId: var(--cyan);
     --Markdown--tagBackgroundColourId: var(--black);
     --TextEditor--backgroundColourId: var(--blank);
-    --TextEditor--textColourId: var(--terminalText);
-    --TextEditor--highlightColourId: var(--brighterMutedTeal);
+    --TextEditor--textColourId: var(--dolphin);
+    --TextEditor--highlightColourId: var(--mediterranea);
+    --TextEditorStatusBar--backgroundColourId: var(--trappedDarkness);
+    --TextEditorStatusBar--textColourId: var(--dolphin);
+    --TextEditorStatusBar--normalColourId: var(--caribbeanBlue);
+    --TextEditorStatusBar--visualColourId: var(--safflower);
+    --TextEditorStatusBar--openColourId: var(--blueBikini);
+    --TextEditorStatusBar--insertColourId: var(--emeraldGreen);
+    --TextEditorStatusBar--labelTextColourId: var(--darkText);
+    --TextEditorStatusBar--rulerColourId: var(--dark);
     --HeaderView--backgroundColourId: var(--blank);
     --HeaderView--textColourId: var(--paradiso);
     --HeaderView--labelColourId: var(--dolphin);

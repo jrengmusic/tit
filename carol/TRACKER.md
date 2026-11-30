@@ -1,9 +1,8 @@
 # TIT — Live Feature & Continuation Tracker
 
 **SSOT Priority:** Codebase > `ARCHITECTURE.md` > `SPEC.md`  
-**Last Audited:** 2026-11-30 (after Sprint 27)  
-**Build Status:** `cast cast/spell.md --debug` clean (exit `0`, zero warnings, installed to `~/.local/bin/tit`), Doxygen clean (0 warnings across all 12 touched headers), startup `< 1s` (`731ms` Debug verified via `scout`)
-
+**Last Audited:** 2026-11-30 (after Sprint 28)  
+**Build Status:** `cast cast/spell.md --debug` clean (exit `0`, zero warnings, installed to `~/.local/bin/tit`), Doxygen clean (0 warnings across all touched headers), startup `< 1s` (`731ms` Debug verified via `scout`)
 This tracker replaces the retired multi-part `PLAN-tit-*` documents. The current implementation (`jam_gui` universal `ViewPanel` HTML/FlexBox + `jam::MatrixComponent` + `jam_tui` + `TITStyle` + `TerminalGraphicsContext::drawImage` seam + `CpuGraphicsEngine`) **is the vision**. Every status below is audited directly against `Source/` and `../jam/`.
 
 ---

@@ -111,8 +111,35 @@
 
 ## SPRINT HISTORY
 
-## Sprint 27: Stage 4 — Lock-Free `ConsoleView`/`InputView`, Two-Pane `HistoryView`, 1-Cell Scrollbar, `< 1s` Startup (`scout`), Independent Audit Remediation & Doxygen Pass ✅
+## Sprint 28: `SIGBUS` & Pane Focus Fix, CSS-Driven `StyleCustom::getMonoMetrics()`, `InputView` / `jam::TextEditor` Core Parity, Hardware Terminal Cursor & Dual-Repo Independent Audit ✅
 
+**Date:** 2026-11-30
+**Status:** Complete & Audited (`cast cast/spell.md --debug` exit `0`, Doxygen `WARN_AS_ERROR=YES` exit `0`)
+
+### Work Completed
+1. **Crash & Focus Fixes (`tit`):**
+   - Fixed `SIGBUS` on startup (`TITView::valueTreePropertyChanged` hitting uninitialized `events`) by ordering `events`/`navigation` before child components in `Source/TITView.h` and `Source/HistoryView.h`.
+   - Fixed `ctrl+h`/`ctrl+l` stuck on left pane + `juce_Component.cpp:3036` assert by keying `HistoryView::setFocus()` on `map::Pane::*` (static zero-allocation target map), syncing `resized()` on `Id::focusedPane` change for zoom mode, and deduplicating `HistoryView::isLeftPaneFocused()`.
+2. **CSS-Driven `StyleCustom::getMonoMetrics()` Seam (`jam`, preserving EVE):**
+   - Reverted hardcoded `StyleTerminal::getMonoMetrics()` override that broke GUI-mode EVE pixel metrics.
+   - Implemented `StyleCustom::getMonoMetrics()` using `StyleManager::getWidthClass (sheet) == AttributedChar::narrow` (matching `StyleMarkdown`): `fontSize: 1em` sheets (`tit`, `TerminalPage`) resolve to `{ 1.0f, 1.0f, 1.0f }`; pixel sheets (EVE, GUI apps) keep `Typeface` pixel metrics.
+3. **`InputView` & `jam::TextEditor` Full Core Parity (`tit` & `jam`):**
+   - Registered `TextEditor` commands once in `TextEditor::TextEditor()` (seeding default keys when empty, removing dead `setLiveBlock()` registration) and added arrow-key bindings (`"cursor left/down/up/right"`) for `insert normal visual` in `TextEditor::getDefaultKeys()`.
+   - Updated `CommandManager::setKeyPresses()` to unquote only double-quoted multi-word tokens (preserving Vim `'` / `"` bindings).
+   - Added Kitty `CSI u` decoding (`TerminalKeyboard::decodeCsiU()`, handling `:3` release events, `:shiftedCodepoint`, PUA rejection, and `Ctrl`/`Alt`/`Cmd` text suppression).
+   - Merged `jam::TextEditor::getDefaultKeys()` with `Source/user.md` (overlaying disk `user.md` onto embedded defaults in O(N) via `TITModel::getKeysTree()`): `Enter` submits, `Shift+Return` / `Ctrl+J` inserts newline (`split line`), `Esc` transitions `INSERT → NORMAL` and returns to menu from `NORMAL`.
+   - Styled `InputView` with `StyleCustom::drawPaneBackground`/`drawPaneOutline`, `focusOfChildComponentChanged()` repaint, all 8 `--TextEditorStatusBar--*` colour IDs, and high-contrast selection (`dolphin` on `mediterranea`, removing dead `--terminalText`).
+4. **Hardware Terminal Cursor & Safe Selection Highlight (`jam`):**
+   - Added `TerminalEncoder::writeCursorPosition()` (`CUP`) and `writeCursorShape()` (`DECSCUSR`) with precondition assertions.
+   - Wired `TerminalComponentPeer::performAnyPendingRepaintsNow()` to emit native `DECSCUSR` (`steadyBar` in `INSERT`, `steadyBlock` in `NORMAL`/`VISUAL`/`TERMINAL`) + `CUP` + `DECTCEM` clipped to peer & editor bounds, restoring `defaultShape` on exit.
+   - Added `AttributedString::setBackground()` (in-place `bgColourId` update preserving grapheme clusters, wide-char `spacerTail`, and OSC 8 hyperlinks) and used it in `TerminalGraphicsContext::fillCells()` (`shouldTintText = true` for `fillRect`, `false` for `fillPath`) so `VISUAL` / `V-BLOCK` selection renders over text cleanly.
+5. **Dual Independent Read-Only Audits, Doxygen & Docs:**
+   - Spawned independent read-only Auditors for `tit` and `jam`; filtered and fixed all critical/major contract violations, code smells, and Doxygen gaps.
+   - Updated `SPEC.md` §5.5, `ARCHITECTURE.md`, `carol/TRACKER.md`, and `carol/SPRINT-LOG.md`. History UX review remains scheduled for next sprint.
+
+---
+
+## Sprint 27: Stage 4 — Lock-Free `ConsoleView`/`InputView`, Two-Pane `HistoryView`, 1-Cell Scrollbar, `< 1s` Startup (`scout`), Independent Audit Remediation & Doxygen Pass ✅
 **Date:** 2026-11-30
 **Duration:** not recorded
 

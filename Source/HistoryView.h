@@ -55,7 +55,10 @@ private:
     void setFocus();
     void setSplitProportion (float delta);
     void resetSplitProportion();
+    bool isLeftPaneFocused() const noexcept;
 
+    jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
+    jam::Function::Map<int, jam::Function::pointerCapacity, void ()> navigation;
     juce::ValueTree rootState;
     jam::UUID leftUuid;
     jam::UUID rightUuid { jam::UUID::none() };
@@ -65,8 +68,6 @@ private:
     SearchBar searchBar;
     CommitInspectModal commitModal;
     HelpModal helpModal;
-    jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
-    jam::Function::Map<int, jam::Function::pointerCapacity, void ()> navigation;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (HistoryView)
 };

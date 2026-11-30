@@ -76,16 +76,13 @@ void HistoryView::resized()
     {
         const auto area { getLocalBounds() };
         const auto isZoomed { static_cast<bool> (rootState.getProperty (Id::isZoomed, false)) };
-        const auto isState2 { static_cast<int> (rootState.getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect };
-        const auto focused { static_cast<int> (rootState.getProperty (Id::focusedPane, static_cast<int> (map::Pane::records))) };
+        const auto isLeftFocused { isLeftPaneFocused() };
 
         auto& leftSlot { MatrixComponent::get (leftUuid) };
         auto& rightSlot { MatrixComponent::get (rightUuid) };
 
         if (isZoomed)
         {
-            const auto isLeftFocused { (isState2 and focused == map::Pane::files) or (not isState2 and focused == map::Pane::records) };
-
             leftSlot.setVisible (isLeftFocused);
             rightSlot.setVisible (not isLeftFocused);
             (isLeftFocused ? leftSlot : rightSlot).setBounds (area);
@@ -104,7 +101,6 @@ void HistoryView::resized()
         {
             const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
             const auto rows { style.getMetric (Id::searchRows) };
-            const auto isLeftFocused { (isState2 and focused == map::Pane::files) or (not isState2 and focused == map::Pane::records) };
             const auto target { (isLeftFocused ? leftSlot : rightSlot).getBounds().reduced (1) };
 
             searchBar.setBounds (target.withTop (juce::jmax (target.getY(), target.getBottom() - rows)));
@@ -146,7 +142,7 @@ void HistoryView::registerEvents()
     events.add (Id::historyState, [this] (const juce::Identifier&, juce::ValueTree&) { setPaneAssignments(); resized(); setFocus(); });
     events.add (Id::isZoomed, [this] (const juce::Identifier&, juce::ValueTree&) { resized(); });
     events.add (Id::activeModal, [this] (const juce::Identifier&, juce::ValueTree&) { resized(); setFocus(); });
-    events.add (Id::focusedPane, [this] (const juce::Identifier&, juce::ValueTree&) { setFocus(); });
+    events.add (Id::focusedPane, [this] (const juce::Identifier&, juce::ValueTree&) { resized(); setFocus(); });
     events.add (Id::selectedIndex, [this] (const juce::Identifier&, juce::ValueTree&) { setPaneTitles(); });
     events.add (Id::isFullFileMode, [this] (const juce::Identifier&, juce::ValueTree&) { setPaneTitles(); });
     events.add (Id::isSplitDiff, [this] (const juce::Identifier&, juce::ValueTree&) { setPaneTitles(); });
@@ -249,20 +245,32 @@ void HistoryView::setFocus()
                 return;
             }
         }
-
-        const auto isState2 { static_cast<int> (rootState.getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect };
         const auto focused { static_cast<int> (rootState.getProperty (Id::focusedPane, static_cast<int> (map::Pane::records))) };
-        const auto isLeftFocused { (isState2 and focused == map::Pane::files) or (not isState2 and focused == map::Pane::records) };
-        const std::array<juce::Component*, 3> panes { &timelinePane, &filesPane, &viewerPane };
-
         if (leftUuid != jam::UUID::none() and rightUuid != jam::UUID::none())
         {
-            setFocusedChild (isLeftFocused ? leftUuid : rightUuid);
-            panes.at (static_cast<size_t> (juce::jlimit (0, 2, focused)))->grabKeyboardFocus();
+            setFocusedChild (isLeftPaneFocused() ? leftUuid : rightUuid);
+
+            static const jam::HashMap<int, std::function<juce::Component* (HistoryView&)>> targets {
+                { map::Pane::records, [] (HistoryView& view) -> juce::Component* { return &view.timelinePane; } },
+                { map::Pane::files, [] (HistoryView& view) -> juce::Component* { return &view.filesPane; } },
+                { map::Pane::text, [] (HistoryView& view) -> juce::Component* { return &view.viewerPane; } },
+            };
+
+            jassert (targets.contains (focused));
+            targets.at (focused) (*this)->grabKeyboardFocus();
+
             MatrixComponent::get (leftUuid).repaint();
             MatrixComponent::get (rightUuid).repaint();
         }
     }
+}
+
+bool HistoryView::isLeftPaneFocused() const noexcept
+{
+    const auto isState2 { static_cast<int> (rootState.getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect };
+    const auto focused { static_cast<int> (rootState.getProperty (Id::focusedPane, static_cast<int> (map::Pane::records))) };
+
+    return (isState2 and focused == map::Pane::files) or (not isState2 and focused == map::Pane::records);
 }
 
 void HistoryView::setSplitProportion (float delta)

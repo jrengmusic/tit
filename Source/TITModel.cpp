@@ -269,6 +269,7 @@ static constexpr std::pair<std::string_view, const char*> commandModes[] {
     { "email submit", "email" },
     { "cancel", cancelModesText },
     { "input submit", "input" },
+    { "split line", "insert" },
     { "default mode", "visual open" },
     { "insert before", "normal" },
     { "insert after", "normal" },
@@ -287,7 +288,22 @@ static constexpr std::pair<std::string_view, const char*> commandModes[] {
 juce::ValueTree TITModel::getKeysTree (const jam::ConfigDocument& document)
 {
     const auto table { getConfigTable (document, Id::keys) };
+    const auto defaultTable { getConfigTable (*jam::ConfigDocument::getOrCreate (juce::Identifier { files::titcUser }), Id::keys) };
+    jam::HashMap<juce::Identifier, bool> overridden;
+
+    for (const auto& [name, modes] : commandModes)
+    {
+        const auto keyType { toKeyType (name) };
+
+        if (table.hasProperty (keyType) or defaultTable.hasProperty (keyType))
+            overridden.addOrReplace (keyType, true);
+    }
+
     juce::ValueTree keys { jam::Format::toType (Id::keys) };
+
+    for (const auto& child : jam::TextEditor::getDefaultKeys())
+        if (not overridden.contains (jam::Format::toType (child.getType())))
+            keys.appendChild (child.createCopy(), nullptr);
 
     keys.appendChild (juce::ValueTree { jam::Format::toType (juce::Identifier { "quit" }), { { Id::value, "ctrl+c" } } }, nullptr);
 
@@ -297,6 +313,8 @@ juce::ValueTree TITModel::getKeysTree (const jam::ConfigDocument& document)
 
         if (table.hasProperty (keyType))
             keys.appendChild (juce::ValueTree { keyType, { { Id::value, table.getProperty (keyType) }, { Id::mode, modes } } }, nullptr);
+        else if (defaultTable.hasProperty (keyType))
+            keys.appendChild (juce::ValueTree { keyType, { { Id::value, defaultTable.getProperty (keyType) }, { Id::mode, modes } } }, nullptr);
     }
 
     return keys;

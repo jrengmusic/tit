@@ -17,7 +17,8 @@
 #include "Spinner.h"
 /**
  * @class TITView
- * @brief Stateless root terminal view that hosts declarative `ViewPanel` layouts and routes commands.
+ * @brief Stateless root terminal view that hosts declarative `ViewPanel` layouts, central views
+ *        (`ConsoleView`, `InputView`, `HistoryView`), and routes commands.
  * Registers TIT components into `jam::Registry`, watches `~/.config/tit/` for live
  * config/theme reloads, enforces the minimum terminal size gate, and opens scoped
  * `jam::MessageBox` dialogs reactively when `Id::mode` enters `map::EditorMode::confirmation`.
@@ -106,13 +107,16 @@ private:
 
     /** @brief Opens a scoped `jam::MessageBox` from the `Id::confirmation` subtree. */
     void showMessageBox();
-
     /** @brief Dispatches `ValueTree` property changes through the `events` LUT. */
     void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
 
+    /** @brief Returns true when @p mode is a text-input `map::EditorMode`. */
     static bool isInputMode (int mode) noexcept;
+
+    /** @brief Returns true when @p commandId submits `InputView` text. */
     static bool isSubmitCommand (juce::CommandID commandId) noexcept;
 
+    jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
     jam::SharedInstance<map::CommandId> commandIds { std::in_place };
     std::unique_ptr<jam::ViewPanel> panel;
     std::unique_ptr<jam::ViewPanel> editor;
@@ -120,8 +124,6 @@ private:
     InputView inputView;
     HistoryView historyView;
     juce::ScopedMessageBox messageBox;
-    jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
-
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TITView)
 };

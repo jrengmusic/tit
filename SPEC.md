@@ -675,18 +675,14 @@ TIT supports Git LFS. LFS has no menu item and no key.
 
 **Rules:**
 
-- Each input is a `jam::TextEditor` that opens in `insert` mode.
+- Each input is a `jam::TextEditor` that opens immediately in `insert` mode inside a 1-cell `drawPaneOutline` border.
 - The commit message and the reword are multi-line editors with the vim core.
-- The vim core has the normal, insert, and visual modes.
-- The vim core has the operators `d` `c` `x` `p` `P` and the insert keys `i` `a` `I` `A` `o` `O`.
-- The vim core has undo `u` and redo `ctrl+r`.
-- Enter in normal mode submits the text. Enter in insert mode of a multi-line editor adds a line.
-- Escape in insert mode or visual mode goes to normal mode.
+- The vim core has the normal, insert, and visual (character, line, block) modes with native hardware terminal cursors (`DECSCUSR` steady bar in `insert`, steady block in `normal`/`visual`).
+- In `insert` mode, arrow keys navigate freely in all directions, `Backspace` deletes backward, `Shift+Return` (or `Ctrl+J`) inserts a newline (`split line`), and `Escape` returns to `normal` mode.
+- In `normal` mode, `hjkl` and arrow keys navigate, the operators `d` `c` `x` `p` `P` and insert keys `i` `a` `I` `A` `o` `O` edit, `u` / `ctrl+r` undo/redo, and `Escape` returns to the menu (or cancels the input).
+- `Enter` submits the text in both `insert` and `normal` modes.
 - A paste arrives whole. `ctrl+v` and `alt+v` insert the text of the clipboard at the caret.
 - A bracketed paste inserts its text whole.
-- Escape in normal mode on a text that is not empty: the footer shows `Press ESC again to clear input (2s timeout)`.
-- A second Escape within 2 seconds clears the text.
-- Escape in normal mode on an empty text: closes the input.
 - An empty commit message shows `Commit message cannot be empty` in the footer.
 
 **Footer of an input:** `Enter submit  │  Esc back`.
