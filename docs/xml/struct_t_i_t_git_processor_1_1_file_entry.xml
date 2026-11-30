@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_t_i_t_git_processor_1_1_file_entry" kind="struct" language="C++" prot="private">
+    <compoundname>TITGitProcessor::FileEntry</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1a0012f881537a80c7a3fa7c1333429fea" prot="public" static="no" mutable="no">
+        <type><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
+        <definition>juce::String TITGitProcessor::FileEntry::status</definition>
+        <argsstring></argsstring>
+        <name>status</name>
+        <qualifiedname>TITGitProcessor::FileEntry::status</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITGitProcessor.h" line="152" column="22" bodyfile="TITGitProcessor.h" bodystart="152" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1a7dc9f78df5ad45e15cffb63a0db5d994" prot="public" static="no" mutable="no">
+        <type><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
+        <definition>juce::String TITGitProcessor::FileEntry::path</definition>
+        <argsstring></argsstring>
+        <name>path</name>
+        <qualifiedname>TITGitProcessor::FileEntry::path</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITGitProcessor.h" line="153" column="22" bodyfile="TITGitProcessor.h" bodystart="153" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1a1970ac44e62991646d26dcbc8f2d8f3e" prot="public" static="no" mutable="no">
+        <type><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
+        <definition>juce::String TITGitProcessor::FileEntry::oldPath</definition>
+        <argsstring></argsstring>
+        <name>oldPath</name>
+        <qualifiedname>TITGitProcessor::FileEntry::oldPath</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITGitProcessor.h" line="154" column="22" bodyfile="TITGitProcessor.h" bodystart="154" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1a7792802403d65102064517d3856095d0" prot="public" static="no" mutable="no">
+        <type><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
+        <definition>juce::String TITGitProcessor::FileEntry::added</definition>
+        <argsstring></argsstring>
+        <name>added</name>
+        <qualifiedname>TITGitProcessor::FileEntry::added</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITGitProcessor.h" line="155" column="22" bodyfile="TITGitProcessor.h" bodystart="155" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1a620092c8d48df843954ccad9833bffa5" prot="public" static="no" mutable="no">
+        <type><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
+        <definition>juce::String TITGitProcessor::FileEntry::deleted</definition>
+        <argsstring></argsstring>
+        <name>deleted</name>
+        <qualifiedname>TITGitProcessor::FileEntry::deleted</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITGitProcessor.h" line="156" column="22" bodyfile="TITGitProcessor.h" bodystart="156" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1aa58269717502b87a351009fb3f7467ad" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool TITGitProcessor::FileEntry::isBinary</definition>
+        <argsstring></argsstring>
+        <name>isBinary</name>
+        <qualifiedname>TITGitProcessor::FileEntry::isBinary</qualifiedname>
+        <initializer>{ false }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITGitProcessor.h" line="157" column="14" bodyfile="TITGitProcessor.h" bodystart="157" bodyend="157"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>TITGitProcessor::FileEntry</label>
+        <link refid="struct_t_i_t_git_processor_1_1_file_entry"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>added</edgelabel>
+          <edgelabel>deleted</edgelabel>
+          <edgelabel>oldPath</edgelabel>
+          <edgelabel>path</edgelabel>
+          <edgelabel>status</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>juce::String</label>
+        <link refid="classjuce_1_1String" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+    </collaborationgraph>
+    <location file="TITGitProcessor.h" line="150" column="5" bodyfile="TITGitProcessor.h" bodystart="151" bodyend="158"/>
+    <listofallmembers>
+      <member refid="struct_t_i_t_git_processor_1_1_file_entry_1a7792802403d65102064517d3856095d0" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>added</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_file_entry_1a620092c8d48df843954ccad9833bffa5" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>deleted</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_file_entry_1aa58269717502b87a351009fb3f7467ad" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>isBinary</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_file_entry_1a1970ac44e62991646d26dcbc8f2d8f3e" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>oldPath</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_file_entry_1a7dc9f78df5ad45e15cffb63a0db5d994" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>path</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_file_entry_1a0012f881537a80c7a3fa7c1333429fea" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>status</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

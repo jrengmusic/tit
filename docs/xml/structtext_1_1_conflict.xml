@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="251" column="39" bodyfile="generated/Text.h" bodystart="251" bodyend="251"/>
+        <location file="generated/Text.h" line="166" column="39" bodyfile="generated/Text.h" bodystart="166" bodyend="166"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_conflict_1a5f87cb457b19f4e10251db3b286ff542" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="252" column="39" bodyfile="generated/Text.h" bodystart="252" bodyend="252"/>
+        <location file="generated/Text.h" line="167" column="39" bodyfile="generated/Text.h" bodystart="167" bodyend="167"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_conflict_1a60ded8c8ae957364ed7cf64918be87c4" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="253" column="39" bodyfile="generated/Text.h" bodystart="253" bodyend="253"/>
+        <location file="generated/Text.h" line="168" column="39" bodyfile="generated/Text.h" bodystart="168" bodyend="168"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_conflict_1a372dcfe33bda93b3d90b227339cfd09e" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -62,7 +62,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="254" column="39" bodyfile="generated/Text.h" bodystart="254" bodyend="254"/>
+        <location file="generated/Text.h" line="169" column="39" bodyfile="generated/Text.h" bodystart="169" bodyend="169"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_conflict_1a99fd2ff5fe1ec0eebb08984a16ebda53" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -77,7 +77,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="255" column="39" bodyfile="generated/Text.h" bodystart="255" bodyend="255"/>
+        <location file="generated/Text.h" line="170" column="39" bodyfile="generated/Text.h" bodystart="170" bodyend="170"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_conflict_1af798f243c751f844708caf4e05527eca" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -92,7 +92,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="256" column="39" bodyfile="generated/Text.h" bodystart="256" bodyend="256"/>
+        <location file="generated/Text.h" line="171" column="39" bodyfile="generated/Text.h" bodystart="171" bodyend="171"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_conflict_1ae2da07ece005e8da542e03a8a93cbc44" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -107,7 +107,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="257" column="39" bodyfile="generated/Text.h" bodystart="257" bodyend="257"/>
+        <location file="generated/Text.h" line="172" column="39" bodyfile="generated/Text.h" bodystart="172" bodyend="172"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_conflict_1ad557e82f7239e8932f2a049526ed0cac" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -122,8 +122,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="258" column="39" bodyfile="generated/Text.h" bodystart="258" bodyend="258"/>
-        <referencedby refid="class_t_i_t_git_processor_1ae0844cbf1f2c1a8c42d099ad84ed0c35" compoundref="_t_i_t_git_processor_8cpp" startline="364" endline="385">TITGitProcessor::addConflictFile</referencedby>
+        <location file="generated/Text.h" line="173" column="39" bodyfile="generated/Text.h" bodystart="173" bodyend="173"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae0844cbf1f2c1a8c42d099ad84ed0c35" compoundref="_t_i_t_git_processor_8cpp" startline="795" endline="816">TITGitProcessor::addConflictFile</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_conflict_1a480b882bbd934bb4f969231296d7b730" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -138,8 +138,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="259" column="39" bodyfile="generated/Text.h" bodystart="259" bodyend="259"/>
-        <referencedby refid="class_t_i_t_git_processor_1ae0844cbf1f2c1a8c42d099ad84ed0c35" compoundref="_t_i_t_git_processor_8cpp" startline="364" endline="385">TITGitProcessor::addConflictFile</referencedby>
+        <location file="generated/Text.h" line="174" column="39" bodyfile="generated/Text.h" bodystart="174" bodyend="174"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae0844cbf1f2c1a8c42d099ad84ed0c35" compoundref="_t_i_t_git_processor_8cpp" startline="795" endline="816">TITGitProcessor::addConflictFile</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -147,7 +147,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="generated/Text.h" line="249" column="1" bodyfile="generated/Text.h" bodystart="250" bodyend="260"/>
+    <location file="generated/Text.h" line="164" column="1" bodyfile="generated/Text.h" bodystart="165" bodyend="175"/>
     <listofallmembers>
       <member refid="structtext_1_1_conflict_1ae2ebdb30efe72a789703e252449b2a1d" prot="public" virt="non-virtual"><scope>text::Conflict</scope><name>base</name></member>
       <member refid="structtext_1_1_conflict_1a5f87cb457b19f4e10251db3b286ff542" prot="public" virt="non-virtual"><scope>text::Conflict</scope><name>current</name></member>

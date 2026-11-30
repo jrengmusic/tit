@@ -2,6 +2,10 @@
 
 TITView::TITView (TITProcessor& processorToUse)
     : jam::TerminalView (processorToUse, std::make_unique<TITStyle> (processorToUse.getModel().state))
+    , consoleView (state.getChildWithName (jam::Format::toType (Id::console)),
+                   processorToUse.getConsoleGetters(),
+                   processorToUse.getConsoleEvents())
+    , historyView (*TITModel::getInstance(), state, processorToUse.getPatchGetters(), processorToUse.getPatchEvents())
 {
     jam::Registry::Registration registration;
     registration.components = [] (jam::Registry& registry)
@@ -12,6 +16,7 @@ TITView::TITView (TITProcessor& processorToUse)
         registry.registerComponent<MenuView> (Id::menu);
         registry.registerComponent<BannerView> (Id::banner);
     };
+
     initialiseRegistry (registration);
     registerEvents();
     commandManager->registerAllCommandsForTarget (this);
@@ -30,10 +35,14 @@ TITView::TITView (TITProcessor& processorToUse)
         addAndMakeVisible (*editor);
     }
 
+    consoleView.setMode (map::EditorMode::reader);
+    addChildComponent (consoleView);
+    addChildComponent (inputView);
+    addChildComponent (historyView);
+
     const auto git { state.getChildWithName (jam::Format::toType (Id::git)) };
     setHeaderRowsVisible (static_cast<int> (git.getProperty (Id::operation)) != map::Operation::notRepo);
 }
-
 void TITView::paint (juce::Graphics& g)
 {
     g.fillAll (findColour (map::ColourId::headerViewBackgroundColourId));
@@ -47,6 +56,7 @@ void TITView::paint (juce::Graphics& g)
 
 void TITView::resized()
 {
+    static constexpr int editorVerticalPadding { 1 };
     auto area { getLocalBounds() };
     const auto visible { isSpaceAvailable() };
 
@@ -65,13 +75,16 @@ void TITView::resized()
         }
     }
 
+    const auto contentBounds { area.reduced (0, editorVerticalPadding) };
+
     if (editor != nullptr)
-    if (editor != nullptr)
-    {
-        static constexpr int editorVerticalPadding { 1 };
-        editor->setVisible (visible);
-        editor->setBounds (area.reduced (0, editorVerticalPadding));
-    }
+        editor->setBounds (contentBounds);
+
+    consoleView.setBounds (contentBounds);
+    inputView.setBounds (contentBounds);
+    historyView.setBounds (contentBounds);
+    setActiveView();
+    repaint();
 }
 
 void TITView::focusGained (FocusChangeType)
@@ -116,7 +129,18 @@ void TITView::getCommandInfo (juce::CommandID commandID, juce::ApplicationComman
 
 bool TITView::perform (const InvocationInfo& info)
 {
-    static_cast<TITProcessor&> (processor).perform (info.commandID);
+    auto& titProcessor { static_cast<TITProcessor&> (processor) };
+
+    if (isSubmitCommand (info.commandID))
+    {
+        const auto text { inputView.getText() };
+        titProcessor.performInput (info.commandID, jam::Strings::getView (text));
+    }
+    else
+    {
+        titProcessor.perform (info.commandID);
+    }
+
     return true;
 }
 
@@ -178,8 +202,19 @@ void TITView::registerEvents()
 
     events.add (Id::mode, [this] (const juce::Identifier&, juce::ValueTree&)
     {
-        if (static_cast<int> (state.getProperty (Id::mode)) == map::EditorMode::confirmation)
+        const auto mode { static_cast<int> (state.getProperty (Id::mode)) };
+
+        if (mode == map::EditorMode::confirmation)
+        {
             showMessageBox();
+        }
+        else
+        {
+            if (isInputMode (mode))
+                inputView.setDocument();
+
+            setActiveView();
+        }
     });
 }
 
@@ -193,6 +228,67 @@ void TITView::setHeaderRowsVisible (bool shouldBeVisible)
                 row->setVisible (shouldBeVisible);
         }
     }
+}
+
+void TITView::setActiveView()
+{
+    const auto visible { isSpaceAvailable() };
+    const auto mode { static_cast<int> (state.getProperty (Id::mode)) };
+    const auto showConsole { visible and mode == map::EditorMode::console };
+    const auto showInput { visible and isInputMode (mode) };
+    const auto showHistory { visible and (mode == map::EditorMode::history or mode == map::EditorMode::search) };
+    const auto showMenu { visible and not showConsole and not showInput and not showHistory };
+
+    consoleView.setVisible (showConsole);
+    inputView.setVisible (showInput);
+    historyView.setVisible (showHistory);
+
+    if (editor != nullptr)
+        editor->setVisible (showMenu);
+
+    if (isShowing())
+    {
+        if (showConsole)
+            consoleView.grabKeyboardFocus();
+        else if (showInput)
+            inputView.grabKeyboardFocus();
+        else if (showHistory)
+            historyView.grabKeyboardFocus();
+        else if (showMenu)
+            focusGained (FocusChangeType::focusChangedDirectly);
+    }
+}
+
+bool TITView::isInputMode (int mode) noexcept
+{
+    static const jam::HashMap<int, bool> inputModes {
+        { map::EditorMode::input, true },
+        { map::EditorMode::branchName, true },
+        { map::EditorMode::rebaseReword, true },
+        { map::EditorMode::email, true },
+        { map::EditorMode::initialBranchName, true },
+        { map::EditorMode::repositoryName, true },
+        { map::EditorMode::repositoryUrl, true },
+        { map::EditorMode::remoteUrl, true },
+    };
+
+    return inputModes.contains (mode);
+}
+
+bool TITView::isSubmitCommand (juce::CommandID commandId) noexcept
+{
+    static const jam::HashMap<juce::CommandID, bool> submitCommands {
+        { map::CommandId::inputSubmit, true },
+        { map::CommandId::newBranchNameSubmit, true },
+        { map::CommandId::rewordSubmit, true },
+        { map::CommandId::emailSubmit, true },
+        { map::CommandId::initialBranchNameSubmit, true },
+        { map::CommandId::repositoryNameSubmit, true },
+        { map::CommandId::repositoryUrlSubmit, true },
+        { map::CommandId::remoteUrlSubmit, true },
+    };
+
+    return submitCommands.contains (commandId);
 }
 
 void TITView::valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property)

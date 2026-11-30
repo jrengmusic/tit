@@ -25,13 +25,21 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
+        <enumvalue id="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daab2af3bd928f6ee1d88b26ef5db64d04a" prot="public">
+          <name>files</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="255" column="5" bodyfile="generated/Identifiers.h" bodystart="256" bodyend="259"/>
+        <location file="generated/Identifiers.h" line="300" column="5" bodyfile="generated/Identifiers.h" bodystart="301" bodyend="305"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -47,11 +55,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="250" column="5" bodyfile="generated/Identifiers.h" bodystart="250" bodyend="253"/>
+        <location file="generated/Identifiers.h" line="294" column="5" bodyfile="generated/Identifiers.h" bodystart="294" bodyend="298"/>
         <references refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d">jam::Bimap&lt; int &gt;::Bimap</references>
         <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" compoundref="_identifiers_8h" startline="257">records</references>
-        <referencedby refid="structmap_1_1_pane_1a442a28f741dedfe32dfb90ada15cd7ac" compoundref="_identifiers_8h" startline="261" endline="264">getInstance</referencedby>
+        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" compoundref="_identifiers_8h" startline="302">records</references>
+        <referencedby refid="structmap_1_1_pane_1a442a28f741dedfe32dfb90ada15cd7ac" compoundref="_identifiers_8h" startline="307" endline="310">getInstance</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -67,9 +75,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="261" column="17" bodyfile="generated/Identifiers.h" bodystart="261" bodyend="264"/>
+        <location file="generated/Identifiers.h" line="307" column="17" bodyfile="generated/Identifiers.h" bodystart="307" bodyend="310"/>
         <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
-        <references refid="structmap_1_1_pane_1a0f918ed075cbb39e15636771d450d950" compoundref="_identifiers_8h" startline="250" endline="253">Pane</references>
+        <references refid="structmap_1_1_pane_1a0f918ed075cbb39e15636771d450d950" compoundref="_identifiers_8h" startline="294" endline="298">Pane</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -115,11 +123,12 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="generated/Identifiers.h" line="248" column="1" bodyfile="generated/Identifiers.h" bodystart="249" bodyend="265"/>
+    <location file="generated/Identifiers.h" line="292" column="1" bodyfile="generated/Identifiers.h" bodystart="293" bodyend="311"/>
     <listofallmembers>
       <member refid="classjam_1_1Bimap_1a7501b0f4d75ed7f108044179e60597fb" prot="public" virt="non-virtual"><scope>map::Pane</scope><name>add</name></member>
       <member refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d" prot="public" virt="non-virtual"><scope>map::Pane</scope><name>Bimap</name></member>
       <member refid="classjam_1_1Bimap_1a76e07973f0e99e66a92b5bc856d73ad1" prot="public" virt="non-virtual"><scope>map::Pane</scope><name>contains</name></member>
+      <member refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daab2af3bd928f6ee1d88b26ef5db64d04a" prot="public" virt="non-virtual"><scope>map::Pane</scope><name>files</name></member>
       <member refid="classjam_1_1Bimap_1a56764cea841e79acb325f42e4625d94b" prot="public" virt="non-virtual"><scope>map::Pane</scope><name>find</name></member>
       <member refid="classjam_1_1Bimap_1ac808bd5e726f74f35198b371c929558c" prot="public" virt="non-virtual"><scope>map::Pane</scope><name>get</name></member>
       <member refid="classjam_1_1Bimap_1a8a78d01d2df575b61598ed4d53a5e6fc" prot="public" virt="non-virtual"><scope>map::Pane</scope><name>getDefault</name></member>

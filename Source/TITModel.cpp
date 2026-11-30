@@ -15,10 +15,22 @@ TITModel::TITModel()
     state.setProperty (Id::commandLines, juce::String {}, nullptr);
     state.setProperty (Id::source, jam::Format::toType (Id::history).toString(), nullptr);
     state.setProperty (Id::focusedPane, static_cast<int> (map::Pane::records), nullptr);
+    state.setProperty (Id::historyState, static_cast<int> (map::HistoryState::browse), nullptr);
+    state.setProperty (Id::isZoomed, false, nullptr);
+    state.setProperty (Id::isCompareMode, false, nullptr);
+    state.setProperty (Id::compareTarget, juce::String {}, nullptr);
+    state.setProperty (Id::isAllFilesMode, false, nullptr);
+    state.setProperty (Id::isFullFileMode, false, nullptr);
+    state.setProperty (Id::isSplitDiff, false, nullptr);
+    state.setProperty (Id::isIgnoreWhitespace, false, nullptr);
+    state.setProperty (Id::fileHistoryPath, juce::String {}, nullptr);
+    state.setProperty (Id::activeModal, static_cast<int> (map::HistoryModal::none), nullptr);
+    state.setProperty (Id::filterText, juce::String {}, nullptr);
+    state.setProperty (Id::isFilterLocked, false, nullptr);
+    state.setProperty (Id::toastMessage, juce::String {}, nullptr);
     state.setProperty (Id::lastActivity, juce::int64 { 0 }, nullptr);
     state.setProperty (Id::setupStep, static_cast<int> (map::SetupStep::welcome), nullptr);
     state.setProperty (Id::clonePath, juce::String {}, nullptr);
-
     auto gitRow { getOrCreateChildWithName (jam::Format::toType (Id::git)) };
 
     createAndAddParameter<jam::Parameter<int>> (gitRow, Id::gitEnvironment, static_cast<int> (map::GitEnvironment::ready));
@@ -47,6 +59,8 @@ TITModel::TITModel()
     state.appendChild (juce::ValueTree { jam::Format::toType (Id::conflict), { { Id::selectedIndex, 0 } } }, nullptr);
     state.appendChild (juce::ValueTree { jam::Format::toType (Id::branches), { { Id::selectedIndex, 0 } } }, nullptr);
     state.appendChild (juce::ValueTree { jam::Format::toType (Id::rebase), { { Id::selectedIndex, 0 } } }, nullptr);
+    state.appendChild (juce::ValueTree { jam::Format::toType (Id::allFiles), { { Id::selectedIndex, 0 } } }, nullptr);
+    state.appendChild (juce::ValueTree { jam::Format::toType (Id::metadataStub), { { Id::isActive, false }, { Id::badge, {} }, { Id::path, {} }, { Id::fileType, {} }, { Id::sizeInfo, {} } } }, nullptr);
     state.appendChild (getDefaultPreferences(), nullptr);
 }
 
@@ -132,14 +146,39 @@ juce::ValueTree TITModel::getConfigTable (const jam::ConfigDocument& document, c
     auto table { tables.getChildWithName (jam::Format::toType (tableId)) };
 
     tables.removeChild (table, nullptr);
-    tables.removeChild (table, nullptr);
     return table;
 }
 
-static constexpr const char* menuModesText { "menuNotRepo menuNormal menuMerging menuConflicted menuRebasing menuTimeTraveling menuDirtyOperation menuPinned" };
-static constexpr const char* allMenuModesText { "menuNotRepo menuNormal menuMerging menuConflicted menuRebasing menuTimeTraveling menuDirtyOperation menuPinned startup menuConfig menuPreferences menuInitializeLocation menuCloneLocation setupWizard" };
+juce::ValueTree TITModel::getActiveCommit (const juce::ValueTree& stateTree)
+{
+    const auto source { stateTree.getChildWithName (juce::Identifier { stateTree.getProperty (Id::source).toString() }) };
+
+    return source.getChild (static_cast<int> (source.getProperty (Id::selectedIndex, 0)));
+}
+
+juce::ValueTree TITModel::getActiveFile (const juce::ValueTree& stateTree)
+{
+    const auto isAll { static_cast<bool> (stateTree.getProperty (Id::isAllFilesMode, false)) };
+    const auto parent { isAll ? stateTree.getChildWithName (jam::Format::toType (Id::allFiles))
+                              : getActiveCommit (stateTree) };
+
+    return parent.getChild (static_cast<int> (parent.getProperty (Id::selectedIndex, 0)));
+}
+
 static constexpr const char* cancelModesText { "console input terminal history search conflictResolve branchPicker branchName rebaseList rebaseReword menuConfig menuPreferences menuInitializeLocation menuCloneLocation setupWizard email initialBranchName repositoryName repositoryUrl remoteUrl" };
-static constexpr std::array<std::pair<const char*, const char*>, 82> commandModes {{
+static juce::Identifier toKeyType (std::string_view name)
+{
+    std::string tag { name };
+
+    std::transform (tag.begin(), tag.end(), tag.begin(), [] (unsigned char ch)
+    {
+        return static_cast<char> (ch == Chars::space ? Chars::underscore : std::toupper (ch));
+    });
+
+    return juce::Identifier { jam::Strings::fromView (tag) };
+}
+
+static constexpr std::pair<std::string_view, const char*> commandModes[] {
     { "init", "menuNotRepo" },
     { "clone", "menuNotRepo" },
     { "init here", "menuInitializeLocation" },
@@ -182,6 +221,30 @@ static constexpr std::array<std::pair<const char*, const char*>, 82> commandMode
     { "time travel", "history" },
     { "pin", "history" },
     { "rebase interactive", "history" },
+    { "history focus left", "history" },
+    { "history focus right", "history" },
+    { "history focus next", "history" },
+    { "history shrink left", "history" },
+    { "history grow left", "history" },
+    { "history reset split", "history" },
+    { "history zoom", "history" },
+    { "history toggle all files", "history" },
+    { "history toggle full file", "history" },
+    { "history toggle split diff", "history" },
+    { "history toggle whitespace", "history" },
+    { "history toggle compare", "history" },
+    { "history file history", "history" },
+    { "history commit details", "history" },
+    { "history help", "history" },
+    { "history copy commit", "history" },
+    { "history next hunk", "history" },
+    { "history prev hunk", "history" },
+    { "history next match", "history" },
+    { "history prev match", "history" },
+    { "history top", "history" },
+    { "history bottom", "history" },
+    { "history half page down", "history" },
+    { "history half page up", "history" },
     { "search submit", "search" },
     { "conflict space", "conflictResolve" },
     { "conflict enter", "conflictResolve" },
@@ -220,8 +283,7 @@ static constexpr std::array<std::pair<const char*, const char*>, 82> commandMode
     { "paste before", "normal visual" },
     { "undo", "normal" },
     { "redo", "normal" },
-}};
-
+};
 juce::ValueTree TITModel::getKeysTree (const jam::ConfigDocument& document)
 {
     const auto table { getConfigTable (document, Id::keys) };
@@ -231,7 +293,7 @@ juce::ValueTree TITModel::getKeysTree (const jam::ConfigDocument& document)
 
     for (const auto& [name, modes] : commandModes)
     {
-        const auto keyType { jam::Format::toType (juce::Identifier { name }) };
+        const auto keyType { toKeyType (name) };
 
         if (table.hasProperty (keyType))
             keys.appendChild (juce::ValueTree { keyType, { { Id::value, table.getProperty (keyType) }, { Id::mode, modes } } }, nullptr);

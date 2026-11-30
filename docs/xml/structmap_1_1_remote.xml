@@ -31,7 +31,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="236" column="5" bodyfile="generated/Identifiers.h" bodystart="237" bodyend="240"/>
+        <location file="generated/Identifiers.h" line="280" column="5" bodyfile="generated/Identifiers.h" bodystart="281" bodyend="284"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -47,12 +47,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="231" column="5" bodyfile="generated/Identifiers.h" bodystart="231" bodyend="234"/>
+        <location file="generated/Identifiers.h" line="275" column="5" bodyfile="generated/Identifiers.h" bodystart="275" bodyend="278"/>
         <references refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d">jam::Bimap&lt; int &gt;::Bimap</references>
         <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
-        <references refid="structmap_1_1_remote_1a3c1048d06f6328ab0fdc7794f5dfa6c7a623397ab61acc39728985b3c808d36df" compoundref="_identifiers_8h" startline="239">hasRemote</references>
-        <references refid="structmap_1_1_remote_1a3c1048d06f6328ab0fdc7794f5dfa6c7ae38b0938a82e90ab05da7ec5a94d269d" compoundref="_identifiers_8h" startline="238">noRemote</references>
-        <referencedby refid="structmap_1_1_remote_1a1eed45d7a54d1c369f757c3f7f9b93f2" compoundref="_identifiers_8h" startline="242" endline="245">getInstance</referencedby>
+        <references refid="structmap_1_1_remote_1a3c1048d06f6328ab0fdc7794f5dfa6c7a623397ab61acc39728985b3c808d36df" compoundref="_identifiers_8h" startline="283">hasRemote</references>
+        <references refid="structmap_1_1_remote_1a3c1048d06f6328ab0fdc7794f5dfa6c7ae38b0938a82e90ab05da7ec5a94d269d" compoundref="_identifiers_8h" startline="282">noRemote</references>
+        <referencedby refid="structmap_1_1_remote_1a1eed45d7a54d1c369f757c3f7f9b93f2" compoundref="_identifiers_8h" startline="286" endline="289">getInstance</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -68,9 +68,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="242" column="19" bodyfile="generated/Identifiers.h" bodystart="242" bodyend="245"/>
+        <location file="generated/Identifiers.h" line="286" column="19" bodyfile="generated/Identifiers.h" bodystart="286" bodyend="289"/>
         <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
-        <references refid="structmap_1_1_remote_1a7b4a7cc98439782ef23e93c895d5b68c" compoundref="_identifiers_8h" startline="231" endline="234">Remote</references>
+        <references refid="structmap_1_1_remote_1a7b4a7cc98439782ef23e93c895d5b68c" compoundref="_identifiers_8h" startline="275" endline="278">Remote</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -117,7 +117,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="generated/Identifiers.h" line="229" column="1" bodyfile="generated/Identifiers.h" bodystart="230" bodyend="246"/>
+    <location file="generated/Identifiers.h" line="273" column="1" bodyfile="generated/Identifiers.h" bodystart="274" bodyend="290"/>
     <listofallmembers>
       <member refid="classjam_1_1Bimap_1a7501b0f4d75ed7f108044179e60597fb" prot="public" virt="non-virtual"><scope>map::Remote</scope><name>add</name></member>
       <member refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d" prot="public" virt="non-virtual"><scope>map::Remote</scope><name>Bimap</name></member>

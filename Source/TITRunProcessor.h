@@ -86,6 +86,7 @@ private:
     void addInput (const char* bytes, int size);
     void setPendingInput();
     void prepare (jam::TerminalWinsize winsize);
+    void resetBuffer (jam::TerminalWinsize winsize);
     jam::TerminalWinsize getWinsize() const;
 
     static std::unique_ptr<jam::TerminalTTY> createTTY();

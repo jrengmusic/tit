@@ -2,7 +2,7 @@
 
 **Purpose:** Single source of truth for project structure, patterns, and contracts.
 
-**Status:** EVOLVING (Stages 0–3 verified: Core Engine, Header/Footer, Menu/Banner, Commands/Confirmations/Preferences)
+**Status:** EVOLVING (Stages 0–4 built & audited: Core Engine, Header/Footer, Menu/Banner, Commands/Confirmations/Preferences, ConsoleView/InputView & Two-Pane History Explorer; History UX review scheduled next sprint)
 
 **Last Updated:** 2026-11-30
 
@@ -88,6 +88,8 @@ Main.cpp (Application : public jam::TerminalApp — CLI dispatch + TerminalWindo
 | Style / LookAndFeel | `Source/TITStyle.h/.cpp`, `Source/style.css` | `TITStyle : public jam::StyleTerminal`; resolves header and footer `ColourId` by row type; inherits bold shortcut rendering (`popupMenuShortcutTextColourId`) and `StyleCustom::getMetric()`. | `TITModel` (`ValueTree`), `jam_terminal`, `jam_style` |
 | Declarative Layouts | `Source/layout/PanelLayout.html`, `Source/layout/ViewLayout.html` | W3C HTML + FlexBox layouts for `#HEADER`/`#FOOTER` chrome and 50-50 `#menu`/`#banner` view split. | `Source/style.css`, `jam_gui` |
 | Menu & Banner Views | `Source/MenuView.h/.cpp`, `Source/BannerView.h/.cpp` | `MenuView`: `juce::ListBox` + `ListBoxModel` painting via `StyleTerminal::drawPopupMenuItem()`, centered to `menuWidth` and row count, `↑`/`↓`/`j`/`k` navigation skipping separators. `BannerView`: pure `g.drawImage()` rendering quantized `{ 256, 512 }` SVG from `getLogo()` centered by `TerminalWinsize` cell aspect; `TerminalGraphicsContext::drawImage()` routes to OSC 1337 inline images (`TerminalComponentPeer::shouldUseInlineImages()`) or `jam::Svg::drawBraille()`. | `TITModel`, `Logo`, `jam_style`, `jam_terminal` |
+| Console & Input Views | `Source/ConsoleView.h/.cpp`, `Source/InputView.h/.cpp` | Lock-free PTY output console (`TITGitProcessor::console`) and modal text input (`TITProcessor::inputHandlers`). | `TITModel`, `jam_gui`, `jam_terminal` |
+| History Explorer (Provisional UX — Next-Sprint Review) | `Source/HistoryView.h/.cpp`, `Source/TimelinePane.h/.cpp`, `Source/FilesPane.h/.cpp`, `Source/ViewerPane.h/.cpp`, `Source/SearchBar.h/.cpp`, `Source/CommitInspectModal.h/.cpp`, `Source/HelpModal.h/.cpp` | Stateless two-pane `jam::MatrixComponent` + `jam::PaneComponent` sliding window (`map::HistoryState::browse` / `inspect`), `juce::Value`-bound `SearchBar`, `StyleCustom::getMetric()` split clamping (`minLeftWidth`/`minRightWidth`), and `TITModel::getActiveCommit`/`getActiveFile` SSOT lookups. Provisional design adopted from superseded Stage 4 plan; scheduled for UX review with ARCHITECT next sprint. | `TITModel`, `ConsoleView`, `jam_fuzzy`, `jam_gui`, `jam_style` |
 | Chrome Widgets | `Source/Separator.h/.cpp`, `Source/Spinner.h/.cpp` | Leaf components registered into `jam::Registry` for `PanelLayout.html` (`Separator` line, `Spinner` driven by `spinnerInterval` metric). | `jam_style` |
 | Generated Vocabulary | `Source/generated/`, `cast/*.md` | Cast-generated `Id::*`, `files::*`, `text::*`, `map::*`, `ProjectInfo`, `HELP.md`, `CMakeLists.txt`. | `cast` |
 

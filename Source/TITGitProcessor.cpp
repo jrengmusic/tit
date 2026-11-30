@@ -16,23 +16,18 @@ void TITGitProcessor::prepare()
 {
     records.prepare (recordsCapacity);
     console.prepare();
-    patch.prepare();
-
-    for (auto& version : versions)
-        version.prepare();
 
     directoryAttachment.emplace (*model.getParameter<jam::ParameterText> (titTag, Id::directory), [this] (const juce::var&) { addJob(); });
 }
+
 void TITGitProcessor::run (const juce::StringArray& commandLines, const juce::StringArray& fallbackCommandLines)
 {
     pendingCommandLines = commandLines;
     pendingFallbackCommandLines = fallbackCommandLines;
     model.storeValue (titTag, Id::isRunning, 1);
     model.flush();
-    console.clearHistory();
-    applyPendingCommandLine();
+    runNextCommandLine();
 }
-
 void TITGitProcessor::update()
 {
     model.storeValue (titTag, Id::isUpdating, 1);
@@ -47,15 +42,15 @@ void TITGitProcessor::update()
     });
 }
 
-void TITGitProcessor::applyShellExit()
+void TITGitProcessor::setShellExit()
 {
     if (console.close() != 0)
         pendingCommandLines = std::exchange (pendingFallbackCommandLines, {});
 
-    applyPendingCommandLine();
+    runNextCommandLine();
 }
 
-void TITGitProcessor::applyPendingCommandLine()
+void TITGitProcessor::runNextCommandLine()
 {
     if (pendingCommandLines.isEmpty())
     {
@@ -94,7 +89,12 @@ void TITGitProcessor::addJob()
         setGit (directory);
 
         if (model.getParameter<jam::Parameter<int>> (gitTag, Id::operation)->getValue() != map::Operation::notRepo)
+        {
+            if (model.getParameter<jam::Parameter<int>> (gitTag, Id::workingTree)->getValue() == map::WorkingTree::dirty)
+                addUnsavedChanges (directory);
+
             addCommits (getHistoryText (directory, count), {}, text::Git::showPatch, {});
+        }
 
         addRecord (recordLevel, jam::Format::toType (Id::history), {});
     });
@@ -142,28 +142,10 @@ void TITGitProcessor::readChanges()
 {
     pool.addJob ([this, directory = juce::File { model.state[Id::directory].toString() }]
     {
-        const auto space { juce::String::charToString (Chars::space) };
-        const auto emptyFile { directory.getChildFile (files::gitDirectory).getChildFile (files::emptyFile) };
-
-        emptyFile.create();
-        addRecord (recordLevel, jam::Format::toType (Id::commit), { { Id::value, text::Header::dirtyDescription }, { Id::patch, text::Git::changes }, { Id::selectedIndex, 0 } });
-        addFiles (getOutputText (directory, jam::ChildProcess::getArguments (text::Git::changesCounts)), text::Git::changes);
-
-        for (const auto& path : juce::StringArray::fromLines (juce::String { getOutputText (directory, jam::ChildProcess::getArguments (text::Git::untrackedFiles)) }.trim()))
-            addRecord (childLevel, jam::Format::toType (Id::file), { { Id::id, path }, { Id::attribute, text::Reading::addedMark }, { Id::value, path }, { Id::patch, juce::StringArray { text::Git::untrackedPatch, emptyFile.getRelativePathFrom (directory).quoted(), path.quoted() }.joinIntoString (space) } });
-
+        addUnsavedChanges (directory);
         addRecord (recordLevel, jam::Format::toType (Id::reading), {});
     });
 }
-
-void TITGitProcessor::readPatch (const juce::String& commandLine)
-{
-    patch.clearHistory();
-
-    if (commandLine.isNotEmpty())
-        patch.run (commandLine);
-}
-
 void TITGitProcessor::readConflicts (const juce::StringArray& labels)
 {
     pool.addJob ([this, labels, directory = juce::File { model.state[Id::directory].toString() }]
@@ -222,7 +204,7 @@ void TITGitProcessor::readVersions (const juce::StringArray& patchLines)
     }
 }
 
-void TITGitProcessor::applyRecords()
+void TITGitProcessor::setRecords()
 {
     juce::StringArray names;
 
@@ -244,11 +226,20 @@ void TITGitProcessor::applyRecords()
                 const auto record { getRecord (names) };
 
                 if (feedCompletion.contains (record.getType()))
+                {
+                    if (record.getNumProperties() > 0)
+                        pendingRecords.appendChild (record, nullptr);
+
                     feedCompletion.get (record.getType());
+                }
                 else if (names[levelName].getIntValue() == childLevel)
+                {
                     pendingRecords.getChild (pendingRecords.getNumChildren() - 1).appendChild (record, nullptr);
+                }
                 else
+                {
                     pendingRecords.appendChild (record, nullptr);
+                }
 
                 names.clear();
             }
@@ -266,7 +257,7 @@ void TITGitProcessor::applyRecords()
 
 void TITGitProcessor::registerFeedCompletion()
 {
-    for (const auto& type : { Id::reading, Id::conflict, Id::branches, Id::rebase })
+    for (const auto& type : { Id::reading, Id::conflict, Id::branches, Id::rebase, Id::allFiles })
         feedCompletion.add (jam::Format::toType (type), [this] (const juce::Identifier& id)
         {
             setChildren (model.state.getChildWithName (id), pendingRecords);
@@ -276,6 +267,84 @@ void TITGitProcessor::registerFeedCompletion()
     {
         setChildren (model.state.getChildWithName (id), pendingRecords);
         model.storeValue (titTag, Id::isCacheReady, 1);
+    });
+
+    feedCompletion.add (jam::Format::toType (Id::metadataStub), [this] (const juce::Identifier&)
+    {
+        if (pendingRecords.getNumChildren() > 0)
+        {
+            const auto record { pendingRecords.getChild (0) };
+            auto stub { model.state.getChildWithName (jam::Format::toType (Id::metadataStub)) };
+
+            pendingRecords.removeAllChildren (nullptr);
+            stub.setProperty (Id::badge, record.getProperty (Id::badge), nullptr);
+            stub.setProperty (Id::path, record.getProperty (Id::path), nullptr);
+            stub.setProperty (Id::fileType, record.getProperty (Id::fileType), nullptr);
+            stub.setProperty (Id::sizeInfo, record.getProperty (Id::sizeInfo), nullptr);
+            stub.setProperty (Id::isActive, true, nullptr);
+            patch.clearHistory();
+        }
+    });
+
+    feedCompletion.add (jam::Format::toType (Id::splitPreviewText), [this] (const juce::Identifier&)
+    {
+        if (pendingRecords.getNumChildren() > 0)
+        {
+            const auto text { pendingRecords.getChild (0).getProperty (Id::text).toString() };
+
+            pendingRecords.removeAllChildren (nullptr);
+            model.state.getChildWithName (jam::Format::toType (Id::metadataStub)).setProperty (Id::isActive, false, nullptr);
+            model.state.setProperty (Id::splitPreviewText, text, nullptr);
+        }
+    });
+
+    feedCompletion.add (jam::Format::toType (Id::previewCommand), [this] (const juce::Identifier&)
+    {
+        if (pendingRecords.getNumChildren() > 0)
+        {
+            const auto cmd { pendingRecords.getChild (0).getProperty (Id::command).toString() };
+
+            pendingRecords.removeAllChildren (nullptr);
+            model.state.getChildWithName (jam::Format::toType (Id::metadataStub)).setProperty (Id::isActive, false, nullptr);
+            model.state.setProperty (Id::splitPreviewText, juce::String {}, nullptr);
+            patch.run (cmd);
+        }
+    });
+
+    feedCompletion.add (jam::Format::toType (Id::commitFiles), [this] (const juce::Identifier&)
+    {
+        if (pendingRecords.getNumChildren() > 0)
+        {
+            auto loaded { pendingRecords.getChild (0) };
+            const auto hash { loaded.getProperty (Id::id).toString() };
+
+            pendingRecords.removeAllChildren (nullptr);
+
+            for (const auto& sourceId : { Id::history, Id::reading })
+            {
+                auto source { model.state.getChildWithName (jam::Format::toType (sourceId)) };
+
+                for (int index { 0 }; index < source.getNumChildren(); ++index)
+                {
+                    auto commit { source.getChild (index) };
+
+                    if (commit.getProperty (Id::id).toString().compare (hash) == 0)
+                    {
+                        commit.removeAllChildren (nullptr);
+
+                        for (int childIndex { 0 }; childIndex < loaded.getNumChildren(); ++childIndex)
+                            commit.appendChild (loaded.getChild (childIndex).createCopy(), nullptr);
+
+                        commit.setProperty (Id::filesChanged, loaded.getProperty (Id::filesChanged), nullptr);
+                        commit.setProperty (Id::insertions, loaded.getProperty (Id::insertions), nullptr);
+                        commit.setProperty (Id::deletions, loaded.getProperty (Id::deletions), nullptr);
+                        commit.setProperty (Id::isLoaded, 1, nullptr);
+                        commit.setProperty (Id::selectedIndex, 0, nullptr);
+                        source.sendPropertyChangeMessage (Id::selectedIndex);
+                    }
+                }
+            }
+        }
     });
 }
 
@@ -316,8 +385,57 @@ void TITGitProcessor::addRecord (int level, const juce::Identifier& type, const 
         }
 
         records.writeString ({});
-        records.flush();
-        model.storeValue (titTag, Id::numRecords, model.getParameter<jam::Parameter<int>> (titTag, Id::numRecords)->getValue() + 1);
+
+        if (feedCompletion.contains (type))
+            flushRecords();
+    }
+}
+
+void TITGitProcessor::flushRecords()
+{
+    records.flush();
+    model.storeValue (titTag, Id::numRecords, model.getParameter<jam::Parameter<int>> (titTag, Id::numRecords)->getValue() + 1);
+}
+
+void TITGitProcessor::addUnsavedChanges (const juce::File& directory)
+{
+    const auto emptyFile { directory.getChildFile (files::gitDirectory).getChildFile (files::emptyFile) };
+    auto entries { getFileEntries (getOutputText (directory, jam::ChildProcess::getArguments (text::Git::changesCounts))) };
+    const auto untracked { juce::StringArray::fromLines (juce::String { getOutputText (directory, jam::ChildProcess::getArguments (text::Git::untrackedFiles)) }.trim()) };
+
+    emptyFile.create();
+
+    for (const auto& path : untracked)
+    {
+        if (path.isNotEmpty())
+            entries.push_back ({ text::Git::statusAdded, path, {}, text::Reading::addedMark, "0", false });
+    }
+
+    if (not entries.empty())
+    {
+        const auto [insertions, deletions] { getDiffTotals (entries) };
+
+        addRecord (recordLevel, jam::Format::toType (Id::commit),
+                   { { Id::id, juce::String {} },
+                     { Id::shortHash, text::Reading::unsavedBadge },
+                     { Id::parents, juce::String {} },
+                     { Id::author, juce::String {} },
+                     { Id::email, juce::String {} },
+                     { Id::isoDate, juce::String {} },
+                     { Id::relativeDate, "now" },
+                     { Id::refs, juce::String {} },
+                     { Id::subject, text::Reading::unsavedChanges },
+                     { Id::body, juce::String {} },
+                     { Id::hasBody, 0 },
+                     { Id::filesChanged, static_cast<int> (entries.size()) },
+                     { Id::insertions, insertions },
+                     { Id::deletions, deletions },
+                     { Id::isUnsaved, 1 },
+                     { Id::attribute, "now" },
+                     { Id::value, text::Reading::unsavedChanges },
+                     { Id::patch, text::Git::changes },
+                     { Id::selectedIndex, 0 } });
+        addFileEntries (entries, text::Git::changes);
     }
 }
 
@@ -328,37 +446,485 @@ void TITGitProcessor::addCommits (std::string_view output, const juce::String& a
     for (const auto record : getRecords (output))
     {
         const auto fields (getFields (record));
-        const auto commitLine { patchLine + space + fields[hashField] };
 
-        addRecord (recordLevel, jam::Format::toType (Id::commit),
-                   { { Id::id, fields[hashField] },
-                     { Id::attribute, attributePrefix + juce::Time::fromISO8601 (fields[dateField]).formatted (text::Reading::dateFormat) },
-                     { Id::value, fields[valueField] },
-                     { Id::patch, commitLine },
-                     { Id::selectedIndex, 0 } });
+        if (fields.size() >= numCommitFields)
+        {
+            const auto commitLine { patchLine + space + fields[hashField] };
+            const auto entries { path.isEmpty() ? getFileEntries (getBody (record)) : std::vector<FileEntry> {} };
+            const auto [insertions, deletions] { getDiffTotals (entries) };
+            const auto bodyText { fields[bodyField].trim() };
 
-        if (path.isEmpty())
-            addFiles (getBody (record), commitLine);
-        else
-            addRecord (childLevel, jam::Format::toType (Id::file), { { Id::id, path }, { Id::value, path }, { Id::patch, commitLine } });
+            addRecord (recordLevel, jam::Format::toType (Id::commit),
+                       { { Id::id, fields[hashField] },
+                         { Id::shortHash, fields[shortHashLogField] },
+                         { Id::parents, fields[parentsField] },
+                         { Id::author, fields[authorLogField] },
+                         { Id::email, fields[emailField] },
+                         { Id::isoDate, fields[dateField] },
+                         { Id::relativeDate, fields[relativeDateField] },
+                         { Id::refs, fields[refsField] },
+                         { Id::subject, fields[subjectLogField] },
+                         { Id::body, bodyText },
+                         { Id::hasBody, bodyText.isNotEmpty() ? 1 : 0 },
+                         { Id::filesChanged, static_cast<int> (entries.size()) },
+                         { Id::insertions, insertions },
+                         { Id::deletions, deletions },
+                         { Id::isUnsaved, 0 },
+                         { Id::attribute, attributePrefix + juce::Time::fromISO8601 (fields[dateField]).formatted (text::Reading::dateFormat) },
+                         { Id::value, fields[shortHashLogField] + space + fields[subjectLogField] },
+                         { Id::patch, commitLine },
+                         { Id::selectedIndex, 0 } });
+
+            if (path.isEmpty())
+                addFileEntries (entries, commitLine);
+            else
+                addRecord (childLevel, jam::Format::toType (Id::file),
+                           { { Id::id, path }, { Id::value, path }, { Id::status, text::Git::statusModified }, { Id::patch, commitLine } });
+        }
     }
 }
-
 void TITGitProcessor::addFiles (std::string_view counts, const juce::String& patchLine)
+{
+    addFileEntries (getFileEntries (counts), patchLine);
+}
+
+std::pair<int, int> TITGitProcessor::getDiffTotals (const std::vector<FileEntry>& entries)
+{
+    int insertions { 0 };
+    int deletions { 0 };
+
+    for (const auto& entry : entries)
+    {
+        insertions += entry.added.getIntValue();
+        deletions += entry.deleted.getIntValue();
+    }
+
+    return { insertions, deletions };
+}
+
+void TITGitProcessor::addFileEntries (const std::vector<FileEntry>& entries, const juce::String& patchLine)
 {
     const auto space { juce::String::charToString (Chars::space) };
 
-    for (const auto& line : juce::StringArray::fromLines (jam::Strings::fromView (counts).trim()))
+    for (const auto& entry : entries)
     {
-        const auto fields (juce::StringArray::fromTokens (line, juce::String::charToString (Chars::tab), {}));
+        const auto stats { entry.isBinary ? juce::String { text::Reading::binaryFileBadge }
+                                          : text::Reading::addedMark + entry.added + space + text::Reading::deletedMark + entry.deleted };
 
-        if (fields.size() == numCountFields)
-            addRecord (childLevel, jam::Format::toType (Id::file),
-                       { { Id::id, fields[pathField] },
-                         { Id::attribute, text::Reading::addedMark + fields[addedField] + space + text::Reading::deletedMark + fields[deletedField] },
-                         { Id::value, fields[pathField] },
-                         { Id::patch, juce::StringArray { patchLine, text::Git::pathOption, fields[pathField].quoted() }.joinIntoString (space) } });
+        addRecord (childLevel, jam::Format::toType (Id::file),
+                   { { Id::id, entry.path },
+                     { Id::value, entry.path },
+                     { Id::status, entry.status },
+                     { Id::oldPath, entry.oldPath },
+                     { Id::added, entry.added },
+                     { Id::deleted, entry.deleted },
+                     { Id::isBinary, entry.isBinary ? 1 : 0 },
+                     { Id::attribute, stats },
+                     { Id::patch, juce::StringArray { patchLine, text::Git::pathOption, entry.path.quoted() }.joinIntoString (space) } });
     }
+}
+
+std::vector<TITGitProcessor::FileEntry> TITGitProcessor::getFileEntries (std::string_view body)
+{
+    std::vector<FileEntry> entries;
+    std::unordered_map<std::string, size_t> indexByPath;
+    const auto tab { juce::String::charToString (Chars::tab) };
+
+    for (const auto& line : juce::StringArray::fromLines (jam::Strings::fromView (body).trim()))
+    {
+        if (line.startsWithChar (':'))
+        {
+            const auto parts (juce::StringArray::fromTokens (line, tab, {}));
+
+            if (parts.size() >= 2)
+            {
+                const auto meta (juce::StringArray::fromTokens (parts[0], false));
+                const auto rawStatus { meta.size() >= 5 ? meta[4] : juce::String { text::Git::statusModified } };
+                const auto status { rawStatus.substring (0, 1) };
+                const auto isRename { status.compare (text::Git::statusRenamed) == 0 and parts.size() >= 3 };
+                const auto filePath { isRename ? parts[2] : parts[1] };
+                const auto oldFilePath { isRename ? parts[1] : juce::String {} };
+
+                indexByPath[filePath.toStdString()] = entries.size();
+                entries.push_back ({ status, filePath, oldFilePath, "0", "0", false });
+            }
+        }
+        else
+        {
+            const auto fields (juce::StringArray::fromTokens (line, tab, {}));
+
+            if (fields.size() == numCountFields)
+            {
+                const auto isBin { fields[addedField].compare ("-") == 0 and fields[deletedField].compare ("-") == 0 };
+                auto filePath { fields[pathField] };
+                const auto arrowIdx { filePath.indexOf (" => ") };
+
+                if (arrowIdx >= 0)
+                {
+                    const auto braceOpen { filePath.indexOfChar ('{') };
+                    const auto braceClose { filePath.indexOfChar ('}') };
+
+                    if (braceOpen >= 0 and braceClose > braceOpen)
+                        filePath = filePath.substring (0, braceOpen) + filePath.substring (arrowIdx + 4, braceClose) + filePath.substring (braceClose + 1);
+                    else
+                        filePath = filePath.substring (arrowIdx + 4);
+                }
+
+                if (const auto existingEntry { indexByPath.find (filePath.toStdString()) }; existingEntry != indexByPath.end())
+                {
+                    const auto& [matchedPath, entryIndex] { *existingEntry };
+
+                    entries.at (entryIndex).added = isBin ? "0" : fields[addedField];
+                    entries.at (entryIndex).deleted = isBin ? "0" : fields[deletedField];
+                    entries.at (entryIndex).isBinary = isBin;
+                }
+                else
+                {
+                    indexByPath[filePath.toStdString()] = entries.size();
+                    entries.push_back ({ text::Git::statusModified, filePath, {}, isBin ? "0" : fields[addedField], isBin ? "0" : fields[deletedField], isBin });
+                }
+            }
+        }
+    }
+
+    return entries;
+}
+
+void TITGitProcessor::readCommitFiles (const juce::String& hash)
+{
+    if (hash.isNotEmpty())
+    {
+        pool.addJob ([this, hash, directory = juce::File { model.state[Id::directory].toString() }]
+        {
+            const auto space { juce::String::charToString (Chars::space) };
+            const auto entries { getFileEntries (getOutputText (directory, getArguments (text::Git::commitFiles, hash))) };
+            const auto [insertions, deletions] { getDiffTotals (entries) };
+            const auto commitLine { juce::String { text::Git::showPatch } + space + hash };
+
+            addRecord (recordLevel, jam::Format::toType (Id::commit),
+                       { { Id::id, hash },
+                         { Id::filesChanged, static_cast<int> (entries.size()) },
+                         { Id::insertions, insertions },
+                         { Id::deletions, deletions } });
+            addFileEntries (entries, commitLine);
+            addRecord (recordLevel, jam::Format::toType (Id::commitFiles), {});
+        });
+    }
+}
+
+void TITGitProcessor::readAllFiles (const juce::String& rev)
+{
+    pool.addJob ([this, rev, directory = juce::File { model.state[Id::directory].toString() }]
+    {
+        const auto target { rev.isEmpty() ? juce::String { text::Git::headName } : rev };
+        const auto output { getOutputText (directory, getArguments (text::Git::lsTree, target)) };
+
+        for (const auto& path : juce::StringArray::fromLines (jam::Strings::fromView (output).trim()))
+        {
+            if (path.isNotEmpty())
+                addRecord (recordLevel, jam::Format::toType (Id::file),
+                           { { Id::id, path }, { Id::value, path }, { Id::status, juce::String {} } });
+        }
+
+        addRecord (recordLevel, jam::Format::toType (Id::allFiles), {});
+    });
+}
+
+void TITGitProcessor::readFileHistory (const juce::String& path)
+{
+    pool.addJob ([this, path, count = model.getPreference (Id::historyCount).toString(), directory = juce::File { model.state[Id::directory].toString() }]
+    {
+        auto args { getArguments (text::Git::fileHistoryLog, count) };
+
+        args.add (std::string_view { text::Git::pathOption });
+        args.add (path.toStdString());
+        addCommits (getOutputText (directory, args), {}, text::Git::showPatch, {});
+        addRecord (recordLevel, jam::Format::toType (Id::reading), {});
+    });
+}
+
+void TITGitProcessor::readCompare (const juce::String& hash, bool isDirty)
+{
+    pool.addJob ([this, hash, isDirty, directory = juce::File { model.state[Id::directory].toString() }]
+    {
+        const auto space { juce::String::charToString (Chars::space) };
+        auto args { getArguments (text::Git::compareCounts, hash) };
+
+        if (not isDirty)
+            args.add (std::string_view { text::Git::headName });
+
+        const auto entries { getFileEntries (getOutputText (directory, args)) };
+        const auto [insertions, deletions] { getDiffTotals (entries) };
+        const auto diffBase { isDirty ? juce::String { text::Git::compareDiff } + space + hash
+                                      : juce::String { text::Git::compareDiff } + space + hash + space + text::Git::headName };
+
+        addRecord (recordLevel, jam::Format::toType (Id::commit),
+                   { { Id::id, hash },
+                     { Id::shortHash, getShortHash (hash) },
+                     { Id::subject, juce::String { text::Reading::compareBadge }
+                                        .replaceFirstOccurrenceOf (text::Reading::hashPlaceholder, getShortHash (hash))
+                                        .replaceFirstOccurrenceOf (text::Reading::hashPlaceholder, isDirty ? text::Reading::unsavedBadge : text::Git::headName) },
+                     { Id::filesChanged, static_cast<int> (entries.size()) },
+                     { Id::insertions, insertions },
+                     { Id::deletions, deletions },
+                     { Id::isUnsaved, isDirty ? 1 : 0 },
+                     { Id::patch, diffBase },
+                     { Id::selectedIndex, 0 } });
+        addFileEntries (entries, diffBase);
+        addRecord (recordLevel, jam::Format::toType (Id::reading), {});
+    });
+}
+
+void TITGitProcessor::readFilePreview (int minSplitDiffWidth)
+{
+    const auto commit { TITModel::getActiveCommit (model.state) };
+    const auto file { TITModel::getActiveFile (model.state) };
+
+    if (commit.isValid() and file.isValid())
+    {
+        const auto hash { commit.getProperty (Id::id).toString() };
+        const auto path { file.getProperty (Id::id).toString() };
+        const auto isUnsaved { static_cast<int> (commit.getProperty (Id::isUnsaved, 0)) != 0 };
+        const auto isUntracked { isUnsaved and file.getProperty (Id::added).toString().compare (text::Reading::addedMark) == 0 };
+        const auto isCompare { static_cast<bool> (model.state.getProperty (Id::isCompareMode, false)) };
+        const auto isDirty { static_cast<int> (model.state.getChildWithName (jam::Format::toType (Id::git)).getProperty (Id::workingTree)) == map::WorkingTree::dirty };
+        const auto isFullFile { static_cast<bool> (model.state.getProperty (Id::isFullFileMode, false)) };
+        const auto isIgnoreWhitespace { static_cast<bool> (model.state.getProperty (Id::isIgnoreWhitespace, false)) };
+        const auto isBinary { static_cast<int> (file.getProperty (Id::isBinary, 0)) != 0 };
+        const auto viewerWidth { static_cast<int> (model.state.getProperty (Id::viewerWidth, 0)) };
+        const auto isSplit { not isFullFile and static_cast<bool> (model.state.getProperty (Id::isSplitDiff, true)) and viewerWidth >= minSplitDiffWidth };
+        const auto directory { juce::File { model.state[Id::directory].toString() } };
+        const auto myId { ++previewRequestId };
+
+        pool.addJob ([this, myId, directory, hash, path, isUnsaved, isUntracked, isCompare, isDirty, isFullFile, isIgnoreWhitespace, isBinary, isSplit, viewerWidth]
+        {
+            if (previewRequestId.load() == myId)
+            {
+                juce::int64 fileBytes { 0 };
+
+                if (isUnsaved or isUntracked)
+                    fileBytes = directory.getChildFile (path).getSize();
+                else if (hash.isNotEmpty() and path.isNotEmpty())
+                    fileBytes = getOutput (directory, getArguments (text::Git::catFileSize, hash + ":" + path)).value_or ("0").getLargeIntValue();
+
+                const auto isLarge { fileBytes > maxPreviewBytes };
+
+                if (isBinary or isLarge)
+                {
+                    const auto badge { isBinary ? juce::String { text::Reading::binaryFileBadge } : juce::String { text::Reading::largeFileBadge } };
+                    const auto ext { juce::File { path }.getFileExtension().toUpperCase() };
+
+                    addRecord (recordLevel, jam::Format::toType (Id::metadataStub),
+                               { { Id::badge, badge },
+                                 { Id::path, path },
+                                 { Id::fileType, ext.isEmpty() ? juce::String { "FILE" } : ext },
+                                 { Id::sizeInfo, getSizeText (fileBytes) } });
+                }
+                else if (isFullFile and (isUnsaved or isUntracked))
+                {
+                    const auto content { directory.getChildFile (path).loadFileAsString() };
+                    const auto lineCount { juce::StringArray::fromLines (content).size() };
+
+                    if (lineCount > maxPreviewLines)
+                    {
+                        const auto ext { juce::File { path }.getFileExtension().toUpperCase() };
+
+                        addRecord (recordLevel, jam::Format::toType (Id::metadataStub),
+                                   { { Id::badge, juce::String { text::Reading::largeFileBadge } },
+                                     { Id::path, path },
+                                     { Id::fileType, ext.isEmpty() ? juce::String { "FILE" } : ext },
+                                     { Id::sizeInfo, getSizeText (fileBytes) } });
+                    }
+                    else
+                    {
+                        addRecord (recordLevel, jam::Format::toType (Id::splitPreviewText), { { Id::text, content } });
+                    }
+                }
+                else if (isSplit and not isFullFile)
+                {
+                    const auto cmd { getPreviewLine (directory, hash, path, isUnsaved, isUntracked, isCompare, isDirty, isFullFile, isIgnoreWhitespace) };
+                    const auto output { getOutputText (directory, jam::ChildProcess::getArguments (jam::Strings::getView (cmd))) };
+                    const auto lineCount { static_cast<int> (std::count (output.begin(), output.end(), static_cast<char> (Chars::newline))) };
+
+                    if (lineCount > maxPreviewLines)
+                    {
+                        const auto ext { juce::File { path }.getFileExtension().toUpperCase() };
+
+                        addRecord (recordLevel, jam::Format::toType (Id::metadataStub),
+                                   { { Id::badge, juce::String { text::Reading::largeFileBadge } },
+                                     { Id::path, path },
+                                     { Id::fileType, ext.isEmpty() ? juce::String { "FILE" } : ext },
+                                     { Id::sizeInfo, getSizeText (fileBytes) } });
+                    }
+                    else
+                    {
+                        addRecord (recordLevel, jam::Format::toType (Id::splitPreviewText),
+                                   { { Id::text, jam::Strings::fromView (getSplitDiff (output, viewerWidth)) } });
+                    }
+                }
+                else
+                {
+                    const auto cmd { getPreviewLine (directory, hash, path, isUnsaved, isUntracked, isCompare, isDirty, isFullFile, isIgnoreWhitespace) };
+
+                    addRecord (recordLevel, jam::Format::toType (Id::previewCommand), { { Id::command, cmd } });
+                }
+            }
+        });
+    }
+}
+
+juce::String TITGitProcessor::getPreviewLine (const juce::File& directory, const juce::String& hash, const juce::String& path,
+                                              bool isUnsaved, bool isUntracked, bool isCompare, bool isDirty,
+                                              bool isFullFile, bool isIgnoreWhitespace)
+{
+    const auto space { juce::String::charToString (Chars::space) };
+    const auto ws { isIgnoreWhitespace ? space + text::Git::ignoreWhitespaceOption : juce::String {} };
+
+    if (isFullFile)
+        return juce::String { text::Git::showStage } + space + (hash + ":" + path).quoted();
+
+    if (isCompare)
+    {
+        const auto target { isDirty ? juce::String {} : space + text::Git::headName };
+
+        return juce::String { text::Git::compareDiff } + ws + space + hash + target + space + text::Git::pathOption + space + path.quoted();
+    }
+
+    if (isUntracked)
+    {
+        const auto emptyFile { directory.getChildFile (files::gitDirectory).getChildFile (files::emptyFile) };
+
+        return juce::StringArray { text::Git::untrackedPatch, emptyFile.getRelativePathFrom (directory).quoted(), path.quoted() }.joinIntoString (space);
+    }
+
+    if (isUnsaved)
+        return juce::String { text::Git::changes } + ws + space + text::Git::pathOption + space + path.quoted();
+
+    return juce::String { text::Git::showPatch } + ws + space + hash + space + text::Git::pathOption + space + path.quoted();
+}
+
+juce::String TITGitProcessor::getSizeText (juce::int64 bytes)
+{
+    static constexpr juce::int64 kibibyte { 1024 };
+    static constexpr juce::int64 mebibyte { kibibyte * kibibyte };
+
+    if (bytes >= mebibyte)
+        return juce::String (static_cast<double> (bytes) / static_cast<double> (mebibyte), 2) + " MB";
+
+    if (bytes >= kibibyte)
+        return juce::String (static_cast<double> (bytes) / static_cast<double> (kibibyte), 1) + " KB";
+
+    return juce::String { bytes } + " B";
+}
+
+std::string TITGitProcessor::getSplitDiff (std::string_view unifiedDiff, int totalWidth)
+{
+    static constexpr int minSplitColumnWidth { 20 };
+    static constexpr int splitSeparatorWidth { 3 };
+
+    const int colWidth { juce::jmax (minSplitColumnWidth, (totalWidth - splitSeparatorWidth) / 2) };
+    const std::string csi { Chars::csiIntroducer };
+    const std::string resetSeq { csi + "0m" };
+    const std::string redSeq { csi + "31m" };
+    const std::string greenSeq { csi + "32m" };
+    const std::string cyanSeq { csi + "36m" };
+    const std::string boldSeq { csi + "1m" };
+    const std::string sep { std::string { static_cast<char> (Chars::space) } + Chars::boxVertical + static_cast<char> (Chars::space) };
+
+    std::string result;
+    std::vector<std::string> removed;
+    std::vector<std::string> added;
+
+    auto stripAnsi = [] (std::string_view line) -> std::string
+    {
+        std::string clean;
+        clean.reserve (line.size());
+
+        for (size_t index { 0 }; index < line.size(); ++index)
+        {
+            if (line.at (index) == Chars::csiIntroducer[0] and index + 1 < line.size() and line.at (index + 1) == Chars::csiIntroducer[1])
+            {
+                index += 2;
+
+                while (index < line.size() and line.at (index) != 'm')
+                    ++index;
+            }
+            else
+            {
+                clean.push_back (line.at (index));
+            }
+        }
+
+        return clean;
+    };
+
+    auto padOrClip = [colWidth] (std::string_view text) -> std::string
+    {
+        std::string out { text.substr (0, static_cast<size_t> (colWidth)) };
+
+        if (static_cast<int> (out.size()) < colWidth)
+            out.append (static_cast<size_t> (colWidth - static_cast<int> (out.size())), static_cast<char> (Chars::space));
+
+        return out;
+    };
+
+    auto flushPair = [&removed, &added, &result, &padOrClip, &redSeq, &greenSeq, &resetSeq, &sep, colWidth]
+    {
+        const auto count { std::max (removed.size(), added.size()) };
+
+        for (size_t index { 0 }; index < count; ++index)
+        {
+            const auto left { index < removed.size() ? padOrClip (removed.at (index)) : std::string (static_cast<size_t> (colWidth), static_cast<char> (Chars::space)) };
+            const auto right { index < added.size() ? padOrClip (added.at (index)) : std::string (static_cast<size_t> (colWidth), static_cast<char> (Chars::space)) };
+
+            if (index < removed.size())
+                result += redSeq + left + resetSeq;
+            else
+                result += left;
+
+            result += sep;
+
+            if (index < added.size())
+                result += greenSeq + right + resetSeq;
+            else
+                result += right;
+
+            result.push_back (static_cast<char> (Chars::newline));
+        }
+
+        removed.clear();
+        added.clear();
+    };
+
+    size_t pos { 0 };
+
+    while (pos < unifiedDiff.size())
+    {
+        const auto end { unifiedDiff.find (static_cast<char> (Chars::newline), pos) };
+        const auto rawLine { end == std::string_view::npos ? unifiedDiff.substr (pos) : unifiedDiff.substr (pos, end - pos) };
+        const auto line { stripAnsi (rawLine) };
+
+        if (not line.empty() and line.at (0) == '-' and not (line.size() >= 3 and line.at (1) == '-' and line.at (2) == '-'))
+            removed.push_back (line);
+        else if (not line.empty() and line.at (0) == '+' and not (line.size() >= 3 and line.at (1) == '+' and line.at (2) == '+'))
+            added.push_back (line);
+        else
+        {
+            flushPair();
+
+            if (line.size() >= 2 and line.at (0) == '@' and line.at (1) == '@')
+                result += cyanSeq + line + resetSeq + static_cast<char> (Chars::newline);
+            else if (line.rfind ("diff ", 0) == 0 or line.rfind ("--- ", 0) == 0 or line.rfind ("+++ ", 0) == 0)
+                result += boldSeq + line + resetSeq + static_cast<char> (Chars::newline);
+            else
+                result += padOrClip (line) + sep + padOrClip (line) + static_cast<char> (Chars::newline);
+        }
+
+        pos = end == std::string_view::npos ? unifiedDiff.size() : end + 1;
+    }
+
+    flushPair();
+    return result;
 }
 
 void TITGitProcessor::addConflictFile (const juce::String& record, const juce::StringArray& labels)

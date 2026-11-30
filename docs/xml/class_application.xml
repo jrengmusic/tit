@@ -112,11 +112,11 @@
         <inbodydescription>
         </inbodydescription>
         <location file="Main.cpp" line="150" column="10" bodyfile="Main.cpp" bodystart="150" bodyend="159"/>
-        <references refid="structtext_1_1_git_1a93c6349b7ceded5b977475d687e5c802" compoundref="_text_8h" startline="446" endline="446">text::Git::editorValue</references>
-        <references refid="structtext_1_1_git_1ac123f086a83afae97c4f5dbe69179dfb" compoundref="_text_8h" startline="445" endline="445">text::Git::editorVariable</references>
+        <references refid="structtext_1_1_git_1a93c6349b7ceded5b977475d687e5c802" compoundref="_text_8h" startline="363" endline="363">text::Git::editorValue</references>
+        <references refid="structtext_1_1_git_1ac123f086a83afae97c4f5dbe69179dfb" compoundref="_text_8h" startline="362" endline="362">text::Git::editorVariable</references>
         <references refid="class_application_1a0c43910d43a15130523447d304ef3c2c" compoundref="_main_8cpp" startline="170" endline="170">shouldOverwrite</references>
-        <references refid="structtext_1_1_git_1a72fa872022ba67748e6b769b3d350293" compoundref="_text_8h" startline="388" endline="388">text::Git::terminalPromptValue</references>
-        <references refid="structtext_1_1_git_1a1a8f85930259a72cdb5c14a0a0599e7a" compoundref="_text_8h" startline="387" endline="387">text::Git::terminalPromptVariable</references>
+        <references refid="structtext_1_1_git_1a72fa872022ba67748e6b769b3d350293" compoundref="_text_8h" startline="305" endline="305">text::Git::terminalPromptValue</references>
+        <references refid="structtext_1_1_git_1a1a8f85930259a72cdb5c14a0a0599e7a" compoundref="_text_8h" startline="304" endline="304">text::Git::terminalPromptVariable</references>
       </memberdef>
       <memberdef kind="function" id="class_application_1acd3dc7e690e2b8eac2024cf08c317d16" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -133,7 +133,7 @@
         <location file="Main.cpp" line="161" column="10" bodyfile="Main.cpp" bodystart="161" bodyend="167"/>
         <references refid="structBinaryData_1_1Raw_1a50f1331dd30f0df2d6614a9c67be4a66">BinaryData::Raw::data</references>
         <references refid="structBinaryData_1_1Raw_1aba1e79d5ef693005937990ddf2fe3363">BinaryData::Raw::exists</references>
-        <references refid="namespacefiles_1a31a6f9db22c5da6487ed16618c548bc6" compoundref="_generated_8cpp" startline="127" endline="127">files::screenErase</references>
+        <references refid="namespacefiles_1a31a6f9db22c5da6487ed16618c548bc6" compoundref="_generated_8cpp" startline="171" endline="171">files::screenErase</references>
         <references refid="structBinaryData_1_1Raw_1aa6b91267d82ca52f42b607aa0064a05d">BinaryData::Raw::size</references>
       </memberdef>
     </sectiondef>

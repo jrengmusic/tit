@@ -1,0 +1,248 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_t_i_t_git_processor_1_1_preview_request" kind="struct" language="C++" prot="public">
+    <compoundname>TITGitProcessor::PreviewRequest</compoundname>
+    <includes refid="_t_i_t_git_processor_8h" local="no">TITGitProcessor.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_preview_request_1a4ed5b2b26b996667e80247b0cee281dd" prot="public" static="no" mutable="no">
+        <type><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
+        <definition>juce::String TITGitProcessor::PreviewRequest::hash</definition>
+        <argsstring></argsstring>
+        <name>hash</name>
+        <qualifiedname>TITGitProcessor::PreviewRequest::hash</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITGitProcessor.h" line="32" column="22" bodyfile="TITGitProcessor.h" bodystart="32" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad81f9e2ca9e89f4047f9ea573b013710" compoundref="_t_i_t_git_processor_8cpp" startline="653" endline="684">TITGitProcessor::buildPreviewCommand</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1ae851b36c311a64668edceec94bf28504" compoundref="_t_i_t_git_processor_8cpp" startline="581" endline="651">TITGitProcessor::readFilePreview</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a54b36f2d49d61cb532ef4cc8ec73eab9" compoundref="_t_i_t_processor_history_8cpp" startline="29" endline="64">TITProcessor::requestFilePreview</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_preview_request_1a5e7bbcba4dcda324073ecc67a189df61" prot="public" static="no" mutable="no">
+        <type><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
+        <definition>juce::String TITGitProcessor::PreviewRequest::path</definition>
+        <argsstring></argsstring>
+        <name>path</name>
+        <qualifiedname>TITGitProcessor::PreviewRequest::path</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITGitProcessor.h" line="33" column="22" bodyfile="TITGitProcessor.h" bodystart="33" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad81f9e2ca9e89f4047f9ea573b013710" compoundref="_t_i_t_git_processor_8cpp" startline="653" endline="684">TITGitProcessor::buildPreviewCommand</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1ae851b36c311a64668edceec94bf28504" compoundref="_t_i_t_git_processor_8cpp" startline="581" endline="651">TITGitProcessor::readFilePreview</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a54b36f2d49d61cb532ef4cc8ec73eab9" compoundref="_t_i_t_processor_history_8cpp" startline="29" endline="64">TITProcessor::requestFilePreview</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_preview_request_1acc5ee00af4af35df51648c30ceefae0c" prot="public" static="no" mutable="no">
+        <type><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
+        <definition>juce::String TITGitProcessor::PreviewRequest::oldPath</definition>
+        <argsstring></argsstring>
+        <name>oldPath</name>
+        <qualifiedname>TITGitProcessor::PreviewRequest::oldPath</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITGitProcessor.h" line="34" column="22" bodyfile="TITGitProcessor.h" bodystart="34" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_processor_1a54b36f2d49d61cb532ef4cc8ec73eab9" compoundref="_t_i_t_processor_history_8cpp" startline="29" endline="64">TITProcessor::requestFilePreview</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_preview_request_1a57ae60557fd3d4d8d6afb400eb79134d" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool TITGitProcessor::PreviewRequest::isUnsaved</definition>
+        <argsstring></argsstring>
+        <name>isUnsaved</name>
+        <qualifiedname>TITGitProcessor::PreviewRequest::isUnsaved</qualifiedname>
+        <initializer>{ false }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITGitProcessor.h" line="35" column="14" bodyfile="TITGitProcessor.h" bodystart="35" bodyend="35"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad81f9e2ca9e89f4047f9ea573b013710" compoundref="_t_i_t_git_processor_8cpp" startline="653" endline="684">TITGitProcessor::buildPreviewCommand</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1ae851b36c311a64668edceec94bf28504" compoundref="_t_i_t_git_processor_8cpp" startline="581" endline="651">TITGitProcessor::readFilePreview</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a54b36f2d49d61cb532ef4cc8ec73eab9" compoundref="_t_i_t_processor_history_8cpp" startline="29" endline="64">TITProcessor::requestFilePreview</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_preview_request_1a49c5710737f96b8f61d8cfc2bb7063be" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool TITGitProcessor::PreviewRequest::isUntracked</definition>
+        <argsstring></argsstring>
+        <name>isUntracked</name>
+        <qualifiedname>TITGitProcessor::PreviewRequest::isUntracked</qualifiedname>
+        <initializer>{ false }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITGitProcessor.h" line="36" column="14" bodyfile="TITGitProcessor.h" bodystart="36" bodyend="36"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad81f9e2ca9e89f4047f9ea573b013710" compoundref="_t_i_t_git_processor_8cpp" startline="653" endline="684">TITGitProcessor::buildPreviewCommand</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1ae851b36c311a64668edceec94bf28504" compoundref="_t_i_t_git_processor_8cpp" startline="581" endline="651">TITGitProcessor::readFilePreview</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a54b36f2d49d61cb532ef4cc8ec73eab9" compoundref="_t_i_t_processor_history_8cpp" startline="29" endline="64">TITProcessor::requestFilePreview</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_preview_request_1ae7c5787b41f648b5d0113ca4990ae284" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool TITGitProcessor::PreviewRequest::isCompare</definition>
+        <argsstring></argsstring>
+        <name>isCompare</name>
+        <qualifiedname>TITGitProcessor::PreviewRequest::isCompare</qualifiedname>
+        <initializer>{ false }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITGitProcessor.h" line="37" column="14" bodyfile="TITGitProcessor.h" bodystart="37" bodyend="37"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad81f9e2ca9e89f4047f9ea573b013710" compoundref="_t_i_t_git_processor_8cpp" startline="653" endline="684">TITGitProcessor::buildPreviewCommand</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a54b36f2d49d61cb532ef4cc8ec73eab9" compoundref="_t_i_t_processor_history_8cpp" startline="29" endline="64">TITProcessor::requestFilePreview</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_preview_request_1ab87c7351f79345f37c26962db0c91fa2" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool TITGitProcessor::PreviewRequest::isDirty</definition>
+        <argsstring></argsstring>
+        <name>isDirty</name>
+        <qualifiedname>TITGitProcessor::PreviewRequest::isDirty</qualifiedname>
+        <initializer>{ false }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITGitProcessor.h" line="38" column="14" bodyfile="TITGitProcessor.h" bodystart="38" bodyend="38"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad81f9e2ca9e89f4047f9ea573b013710" compoundref="_t_i_t_git_processor_8cpp" startline="653" endline="684">TITGitProcessor::buildPreviewCommand</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a54b36f2d49d61cb532ef4cc8ec73eab9" compoundref="_t_i_t_processor_history_8cpp" startline="29" endline="64">TITProcessor::requestFilePreview</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_preview_request_1a390691b45e7debfd76b768e9e90aad98" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool TITGitProcessor::PreviewRequest::isFullFile</definition>
+        <argsstring></argsstring>
+        <name>isFullFile</name>
+        <qualifiedname>TITGitProcessor::PreviewRequest::isFullFile</qualifiedname>
+        <initializer>{ false }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITGitProcessor.h" line="39" column="14" bodyfile="TITGitProcessor.h" bodystart="39" bodyend="39"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad81f9e2ca9e89f4047f9ea573b013710" compoundref="_t_i_t_git_processor_8cpp" startline="653" endline="684">TITGitProcessor::buildPreviewCommand</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1ae851b36c311a64668edceec94bf28504" compoundref="_t_i_t_git_processor_8cpp" startline="581" endline="651">TITGitProcessor::readFilePreview</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a54b36f2d49d61cb532ef4cc8ec73eab9" compoundref="_t_i_t_processor_history_8cpp" startline="29" endline="64">TITProcessor::requestFilePreview</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_preview_request_1a4b05a859f88035b3eb6884358712b47b" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool TITGitProcessor::PreviewRequest::isIgnoreWhitespace</definition>
+        <argsstring></argsstring>
+        <name>isIgnoreWhitespace</name>
+        <qualifiedname>TITGitProcessor::PreviewRequest::isIgnoreWhitespace</qualifiedname>
+        <initializer>{ false }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITGitProcessor.h" line="40" column="14" bodyfile="TITGitProcessor.h" bodystart="40" bodyend="40"/>
+        <referencedby refid="class_t_i_t_git_processor_1ad81f9e2ca9e89f4047f9ea573b013710" compoundref="_t_i_t_git_processor_8cpp" startline="653" endline="684">TITGitProcessor::buildPreviewCommand</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a54b36f2d49d61cb532ef4cc8ec73eab9" compoundref="_t_i_t_processor_history_8cpp" startline="29" endline="64">TITProcessor::requestFilePreview</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_preview_request_1ad41253cb7689e0f9ea2d27bb1009e30a" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool TITGitProcessor::PreviewRequest::isBinary</definition>
+        <argsstring></argsstring>
+        <name>isBinary</name>
+        <qualifiedname>TITGitProcessor::PreviewRequest::isBinary</qualifiedname>
+        <initializer>{ false }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITGitProcessor.h" line="41" column="14" bodyfile="TITGitProcessor.h" bodystart="41" bodyend="41"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae851b36c311a64668edceec94bf28504" compoundref="_t_i_t_git_processor_8cpp" startline="581" endline="651">TITGitProcessor::readFilePreview</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a54b36f2d49d61cb532ef4cc8ec73eab9" compoundref="_t_i_t_processor_history_8cpp" startline="29" endline="64">TITProcessor::requestFilePreview</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_preview_request_1aa355742daf7202a746ce97828859ad77" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool TITGitProcessor::PreviewRequest::isSplit</definition>
+        <argsstring></argsstring>
+        <name>isSplit</name>
+        <qualifiedname>TITGitProcessor::PreviewRequest::isSplit</qualifiedname>
+        <initializer>{ false }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITGitProcessor.h" line="42" column="14" bodyfile="TITGitProcessor.h" bodystart="42" bodyend="42"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae851b36c311a64668edceec94bf28504" compoundref="_t_i_t_git_processor_8cpp" startline="581" endline="651">TITGitProcessor::readFilePreview</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a54b36f2d49d61cb532ef4cc8ec73eab9" compoundref="_t_i_t_processor_history_8cpp" startline="29" endline="64">TITProcessor::requestFilePreview</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_preview_request_1ac36b019f96c514b5def72be38c2b5074" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int TITGitProcessor::PreviewRequest::viewerWidth</definition>
+        <argsstring></argsstring>
+        <name>viewerWidth</name>
+        <qualifiedname>TITGitProcessor::PreviewRequest::viewerWidth</qualifiedname>
+        <initializer>{ 0 }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="TITGitProcessor.h" line="43" column="13" bodyfile="TITGitProcessor.h" bodystart="43" bodyend="43"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae851b36c311a64668edceec94bf28504" compoundref="_t_i_t_git_processor_8cpp" startline="581" endline="651">TITGitProcessor::readFilePreview</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a54b36f2d49d61cb532ef4cc8ec73eab9" compoundref="_t_i_t_processor_history_8cpp" startline="29" endline="64">TITProcessor::requestFilePreview</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>TITGitProcessor::PreviewRequest</label>
+        <link refid="struct_t_i_t_git_processor_1_1_preview_request"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>hash</edgelabel>
+          <edgelabel>oldPath</edgelabel>
+          <edgelabel>path</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>juce::String</label>
+        <link refid="classjuce_1_1String" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+    </collaborationgraph>
+    <location file="TITGitProcessor.h" line="30" column="5" bodyfile="TITGitProcessor.h" bodystart="31" bodyend="44"/>
+    <listofallmembers>
+      <member refid="struct_t_i_t_git_processor_1_1_preview_request_1a4ed5b2b26b996667e80247b0cee281dd" prot="public" virt="non-virtual"><scope>TITGitProcessor::PreviewRequest</scope><name>hash</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_preview_request_1ad41253cb7689e0f9ea2d27bb1009e30a" prot="public" virt="non-virtual"><scope>TITGitProcessor::PreviewRequest</scope><name>isBinary</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_preview_request_1ae7c5787b41f648b5d0113ca4990ae284" prot="public" virt="non-virtual"><scope>TITGitProcessor::PreviewRequest</scope><name>isCompare</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_preview_request_1ab87c7351f79345f37c26962db0c91fa2" prot="public" virt="non-virtual"><scope>TITGitProcessor::PreviewRequest</scope><name>isDirty</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_preview_request_1a390691b45e7debfd76b768e9e90aad98" prot="public" virt="non-virtual"><scope>TITGitProcessor::PreviewRequest</scope><name>isFullFile</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_preview_request_1a4b05a859f88035b3eb6884358712b47b" prot="public" virt="non-virtual"><scope>TITGitProcessor::PreviewRequest</scope><name>isIgnoreWhitespace</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_preview_request_1aa355742daf7202a746ce97828859ad77" prot="public" virt="non-virtual"><scope>TITGitProcessor::PreviewRequest</scope><name>isSplit</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_preview_request_1a57ae60557fd3d4d8d6afb400eb79134d" prot="public" virt="non-virtual"><scope>TITGitProcessor::PreviewRequest</scope><name>isUnsaved</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_preview_request_1a49c5710737f96b8f61d8cfc2bb7063be" prot="public" virt="non-virtual"><scope>TITGitProcessor::PreviewRequest</scope><name>isUntracked</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_preview_request_1acc5ee00af4af35df51648c30ceefae0c" prot="public" virt="non-virtual"><scope>TITGitProcessor::PreviewRequest</scope><name>oldPath</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_preview_request_1a5e7bbcba4dcda324073ecc67a189df61" prot="public" virt="non-virtual"><scope>TITGitProcessor::PreviewRequest</scope><name>path</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_preview_request_1ac36b019f96c514b5def72be38c2b5074" prot="public" virt="non-virtual"><scope>TITGitProcessor::PreviewRequest</scope><name>viewerWidth</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -243,6 +243,7 @@ juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_terminal")         # VT 
 juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_tui")              # Terminal user interface components, painted through the terminal graphics context
 juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_audio_devices")    # JAM Audio Device Abstractions
 juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_subprocess")       # JUCE-based subprocess launcher with streaming output and byte-cap truncation
+juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_fuzzy")            # Fuzzy search (Levenshtein) and fzf-algorithm matching engine
 
 message(STATUS "CAST: user modules added from ${CMAKE_CURRENT_SOURCE_DIR}/../jam")
 
@@ -349,6 +350,7 @@ jam_terminal
 jam_tui
 jam_audio_devices
 jam_subprocess
+jam_fuzzy
 )
 
 target_link_libraries(${PROJECT_NAME}
@@ -376,6 +378,7 @@ jam_terminal
 jam_tui
 jam_audio_devices
 jam_subprocess
+jam_fuzzy
     PUBLIC
         juce::juce_recommended_config_flags
 )

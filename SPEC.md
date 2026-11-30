@@ -1057,7 +1057,8 @@ Manual Detached (dirty)
 **Every diff in TIT** marks the changed characters inside a changed line, and shows the function name of each hunk.
 **Entry:**
 
-- **History (`h`)** is the single hierarchical browser entry: browse top-level commits, then drill down to changed files and per-file diffs (no separate `File(s) history` menu item; Stage 4 UI design pending).
+- **History (`h`)** is the single hierarchical browser entry: browse top-level commits, then drill down to changed files and per-file diffs (no separate `File(s) history` menu item).
+- **Stage 4 Provisional History Explorer Decision (adopted from superseded Stage 4 plan; subject to next-sprint design review):** Implemented as a two-pane sliding window (`jam::MatrixComponent`) with `browse` (`[1] TIMELINE` + `[2] FILES`) and `inspect` (`[1] FILES` + `[2] VIEWER`) states, synthetic `UNSAVED` top row when dirty, on-demand cached per-commit file loading (`readCommitFiles`), fuzzy filter bar (`/`), side-by-side/inline diff and full-file viewer (`s`/`v`/`w`/`c`/`t`/`H`/`K`/`?`), and Vim pane focus (`ctrl+h`/`ctrl+l`/`tab`, `ctrl+w` split/zoom). ARCHITECT and TELECASTER will review and refine this History Explorer design in the next sprint.
 - TIT has no blame.
 
 **The cache.** At the start, TIT reads the last 100 commits into a cache. The user row `history count` sets the count (Section 7).

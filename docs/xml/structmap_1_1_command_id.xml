@@ -129,14 +129,6 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea218bc370d5451d462f41a426f1ae91ed" prot="public">
-          <name>fileHistory</name>
-          <initializer>= 0x4a00016</initializer>
-          <briefdescription>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
         <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3a301a8094abc6860d54017165261864" prot="public">
           <name>viewChanges</name>
           <initializer>= 0x4a00017</initializer>
@@ -601,13 +593,205 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea079056405c97248f69bd25183b3f5237" prot="public">
+          <name>historyFocusLeft</name>
+          <initializer>= 0x4a00054</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea038ff6c271e8426f46f8b37d4fbb51c9" prot="public">
+          <name>historyFocusRight</name>
+          <initializer>= 0x4a00055</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1c2faaa5213de2f61c70a0777bf82bb3" prot="public">
+          <name>historyFocusNext</name>
+          <initializer>= 0x4a00056</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead81ebb4857ae62c1deaf8c8ba7b3cc2b" prot="public">
+          <name>historyShrinkLeft</name>
+          <initializer>= 0x4a00057</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9bd5d88825daffe494a5efc21426ddbe" prot="public">
+          <name>historyGrowLeft</name>
+          <initializer>= 0x4a00058</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab8344cdede3ed16c1c2baf76ba608cd2" prot="public">
+          <name>historyResetSplit</name>
+          <initializer>= 0x4a00059</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea947797048529cec6b94556f6421e38b8" prot="public">
+          <name>historyZoom</name>
+          <initializer>= 0x4a0005a</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea810958b5857f69cb19b0622a7907253c" prot="public">
+          <name>historyToggleAllFiles</name>
+          <initializer>= 0x4a0005b</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea46d7715db577cd541b4422145b2b1dfb" prot="public">
+          <name>historyToggleFullFile</name>
+          <initializer>= 0x4a0005c</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab3c833c43feb9db8c094c5e107929689" prot="public">
+          <name>historyToggleSplitDiff</name>
+          <initializer>= 0x4a0005d</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9d8afbf055746845d22e79761c9f8d25" prot="public">
+          <name>historyToggleWhitespace</name>
+          <initializer>= 0x4a0005e</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaabbde982c60f528150c6927c9da2c611" prot="public">
+          <name>historyToggleCompare</name>
+          <initializer>= 0x4a0005f</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead938717598fe7d664fb3dbac5325400b" prot="public">
+          <name>historyFileHistory</name>
+          <initializer>= 0x4a00060</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa97fdfecbb353a58072e7e2a8fe00058" prot="public">
+          <name>historyCommitDetails</name>
+          <initializer>= 0x4a00061</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7da4dd403d685bcedb10aab4e9b4e6a0" prot="public">
+          <name>historyHelp</name>
+          <initializer>= 0x4a00062</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6c407f058658d53c2b983e99ae369c5f" prot="public">
+          <name>historyCopyCommit</name>
+          <initializer>= 0x4a00063</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eadf1edc6b22ef0e3375f3e975ce8437ba" prot="public">
+          <name>historyNextHunk</name>
+          <initializer>= 0x4a00064</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eae8622a0f44419af30d877372d646ac0f" prot="public">
+          <name>historyPrevHunk</name>
+          <initializer>= 0x4a00065</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab3cadc8c038a93a2911a6cf5e5e0d7d4" prot="public">
+          <name>historyNextMatch</name>
+          <initializer>= 0x4a00066</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea02cddd4c8ea2e7bc463be8dbfdffa035" prot="public">
+          <name>historyPrevMatch</name>
+          <initializer>= 0x4a00067</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eac72b94f6bc2182ee18a21fedf5b4a894" prot="public">
+          <name>historyTop</name>
+          <initializer>= 0x4a00068</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea57ca058cf1f90deb8873c2969b8d8d31" prot="public">
+          <name>historyBottom</name>
+          <initializer>= 0x4a00069</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafe56ab362cdcc31bbd8da724c116a2a3" prot="public">
+          <name>historyHalfPageDown</name>
+          <initializer>= 0x4a0006a</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eacf4c755f9f670e22a8b3b98588c9da4c" prot="public">
+          <name>historyHalfPageUp</name>
+          <initializer>= 0x4a0006b</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="398" column="5" bodyfile="generated/Identifiers.h" bodystart="399" bodyend="474"/>
+        <location file="generated/Identifiers.h" line="488" column="5" bodyfile="generated/Identifiers.h" bodystart="489" bodyend="587"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -623,83 +807,106 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="321" column="5" bodyfile="generated/Identifiers.h" bodystart="321" bodyend="396"/>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea2d81ee31c35316441dce49aa374e6272" compoundref="_identifiers_8h" startline="403">abortMerge</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea743f0f129bc10ac8ff85824837459be6" compoundref="_identifiers_8h" startline="432">addRemote</references>
+        <location file="generated/Identifiers.h" line="388" column="5" bodyfile="generated/Identifiers.h" bodystart="388" bodyend="486"/>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea2d81ee31c35316441dce49aa374e6272" compoundref="_identifiers_8h" startline="493">abortMerge</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea743f0f129bc10ac8ff85824837459be6" compoundref="_identifiers_8h" startline="521">addRemote</references>
         <references refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d">jam::Bimap&lt; int, juce::Identifier &gt;::Bimap</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa68f8a8fe1763a85bd232181b9e1af8e" compoundref="_identifiers_8h" startline="436">branchPicker</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea282de302b5fabbb4a55a09edf94df9b9" compoundref="_identifiers_8h" startline="438">branchPickerAdd</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa1bb1a3ebd47e40a69b3ca3fc4f06eb7" compoundref="_identifiers_8h" startline="440">branchPickerDelete</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3149746fe069a58c7f668f1251aabc58" compoundref="_identifiers_8h" startline="437">branchPickerEnter</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea35892cf51fbf89e8a48750e9a33dd9f6" compoundref="_identifiers_8h" startline="439">branchPickerMerge</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea932637f706ad4138819a6f6a875f0246" compoundref="_identifiers_8h" startline="441">branchPickerRebase</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9a5a47bce591f69153ab8468d91e28ee" compoundref="_identifiers_8h" startline="412">cancel</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea49dadd45c42b5d70e4f5fcd8b930c108" compoundref="_identifiers_8h" startline="457">clone</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea316b1276959b56fd95d4951bdb76432e" compoundref="_identifiers_8h" startline="460">cloneHere</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf1258b1f66fb732ec18b164b4f9b3bd0" compoundref="_identifiers_8h" startline="461">cloneSubdir</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea52618c13c95d2bac289f593b58b8e1e6" compoundref="_identifiers_8h" startline="406">commit</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea8bf30f7a9cff8a2414879dccc98cb969" compoundref="_identifiers_8h" startline="407">commitPush</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf4bcc5560eaec52bf124383487dbdeb8" compoundref="_identifiers_8h" startline="452">config</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea79dbba25ca3cb61679d45449584f9d7a" compoundref="_identifiers_8h" startline="435">conflictEnter</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaaf3b093aca41aeb98189175d8a2e7677" compoundref="_identifiers_8h" startline="434">conflictSpace</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9d0edda106653e3d92a74d74fbf81102" compoundref="_identifiers_8h" startline="423">copyFullHash</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea23a6c6bc2bddcddb200f467b54d05a20" compoundref="_identifiers_8h" startline="422">copyHash</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7e3587f6798bd9fb0e384e93146087bf" compoundref="_identifiers_8h" startline="427">dirtyAbort</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea34c5231af12904ca390a523dfb485806" compoundref="_identifiers_8h" startline="426">dirtyContinue</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafb9733fdaffbfaddebfd58c4766ebd2e" compoundref="_identifiers_8h" startline="425">dirtyPullMerge</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6e3d04878ed82cbc9186e71a039d8765" compoundref="_identifiers_8h" startline="466">emailSubmit</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea218bc370d5451d462f41a426f1ae91ed" compoundref="_identifiers_8h" startline="415">fileHistory</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafcd84b57482783a39b9eacb8baa53185" compoundref="_identifiers_8h" startline="402">finalizeMerge</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eae0bec02af82c0a3c1122ab5047aaa35c" compoundref="_identifiers_8h" startline="409">forcePush</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1172d7f0aef3bfd02b4a78638dd12de6" compoundref="_identifiers_8h" startline="419">functionHistory</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaaf5f7c86cc70f65c76121ada4fe953e8" compoundref="_identifiers_8h" startline="414">history</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7935d52186957dfb0f17ceac9bf65fbd" compoundref="_identifiers_8h" startline="418">historyTab</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafdc37bc870830254d4d56493084bacc1" compoundref="_identifiers_8h" startline="417">incomingOutgoing</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea5e63cbefbcb14432c35cb82482eac4f7" compoundref="_identifiers_8h" startline="456">init</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9e8d65ca8ff8dd984108d9fb7aeeeaec" compoundref="_identifiers_8h" startline="458">initHere</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea26c38009b9b34289c73a45149475ded7" compoundref="_identifiers_8h" startline="462">initialBranchNameSubmit</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eabffa2ed21eceece9b7651ef92f2f6b2b" compoundref="_identifiers_8h" startline="459">initSubdir</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea586702134a2f69d4af02fdfcc5f79fea" compoundref="_identifiers_8h" startline="413">inputSubmit</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea00399c8e3fc6078e1516da4611595cc0" compoundref="_identifiers_8h" startline="442">newBranchNameSubmit</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea5a5a8991af015130fff488ef2f07e931" compoundref="_identifiers_8h" startline="430">pin</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab83196f8677775af812d71380ecfa693" compoundref="_identifiers_8h" startline="453">preferences</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea028afbbe7540d69b672731a3d0895d93" compoundref="_identifiers_8h" startline="468">preferencesAutoUpdate</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea0461e8f12cdc48f624233cd8e85826f6" compoundref="_identifiers_8h" startline="471">preferencesDecrement</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea995b5f7a3758ba5a29929069a6eecabe" compoundref="_identifiers_8h" startline="473">preferencesDecrementTen</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea4cc64460a64c41f4562287c8ceaa7d0b" compoundref="_identifiers_8h" startline="470">preferencesIncrement</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eabedcde61607319200bbecf8121a84aed" compoundref="_identifiers_8h" startline="472">preferencesIncrementTen</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea0a31e707aabcbc3e88b3947c7b90fbb7" compoundref="_identifiers_8h" startline="469">preferencesInterval</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab2e12e406bd4c53c3f0607a1a544a841" compoundref="_identifiers_8h" startline="411">pullMerge</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7d988df4c44b0fec68a9230ff9c0012d" compoundref="_identifiers_8h" startline="433">pullRebase</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1cd396d3207d752d514f834fdbc9fd22" compoundref="_identifiers_8h" startline="400">push</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa0944df9bfaf957bdbdd57af098c6ab9" compoundref="_identifiers_8h" startline="401">pushAutoSync</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6513168ae4dbaf0105d7aee4b855131f" compoundref="_identifiers_8h" startline="405">rebaseAbort</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab39e3c741ccddd210ea8856e9c65d339" compoundref="_identifiers_8h" startline="450">rebaseApply</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea82ddeee3d59120258f517e4c263db270" compoundref="_identifiers_8h" startline="404">rebaseContinue</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaad98e49969341d42a951794eaee5d802" compoundref="_identifiers_8h" startline="447">rebaseDrop</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafb8536b9af8ed8c405b0edec7c6dbec1" compoundref="_identifiers_8h" startline="445">rebaseFixup</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab7ab62a1bd78ac7c7b82c18278592e26" compoundref="_identifiers_8h" startline="443">rebaseInteractive</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea091bd88f6c80edfbacf2f796e6fb64c0" compoundref="_identifiers_8h" startline="448">rebaseMoveDown</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab64aafff7a4351bc93c247d7b82f43b1" compoundref="_identifiers_8h" startline="449">rebaseMoveUp</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea4501a796e29a93124522c5c21cc31306" compoundref="_identifiers_8h" startline="446">rebaseReword</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea597d2aec13cf4575d9952d39ee5b28ee" compoundref="_identifiers_8h" startline="444">rebaseSquash</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea559e8e2479c8e8223e21202340d3d08b" compoundref="_identifiers_8h" startline="465">remoteUrlSubmit</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3930d07dbd79ab16207af834936254eb" compoundref="_identifiers_8h" startline="455">removeRemote</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea932eeff0fee527fd57283fda8162d8a4" compoundref="_identifiers_8h" startline="410">replaceLocal</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea13b6739270c004ee7f48101c61d1e8a0" compoundref="_identifiers_8h" startline="463">repositoryNameSubmit</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead124c055904ee8b5a13e8880dcf6c843" compoundref="_identifiers_8h" startline="464">repositoryUrlSubmit</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea886252260c72594c3ef779a28be1fbda" compoundref="_identifiers_8h" startline="408">resetDiscardChanges</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf7162fed8fd08cccd634c7f8fcd665fc" compoundref="_identifiers_8h" startline="424">rewind</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eac26dfaa7de8e9fe54f063d596276f77a" compoundref="_identifiers_8h" startline="451">rewordSubmit</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea8b2d6b8bef4b8513cb36799ad63d75eb" compoundref="_identifiers_8h" startline="420">searchHistory</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1df94c4ae03d549d62367b044801af1f" compoundref="_identifiers_8h" startline="421">searchSubmit</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7c9d42c3d68624b732d57b016941455a" compoundref="_identifiers_8h" startline="467">setupWizardEnter</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9b54294f0a907e3c7e638707ab71ee0f" compoundref="_identifiers_8h" startline="454">switchRemote</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea53982798f28d304cc7583cabdc8fe402" compoundref="_identifiers_8h" startline="428">timeTravel</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead53c2d880aae2f0638f7e756dcbcb686" compoundref="_identifiers_8h" startline="429">timeTravelReturn</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea772eaa71947f0bff063b481173ce62bc" compoundref="_identifiers_8h" startline="431">unpin</references>
-        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3a301a8094abc6860d54017165261864" compoundref="_identifiers_8h" startline="416">viewChanges</references>
-        <referencedby refid="structmap_1_1_command_id_1ad7a5fcdce79507fa535135054eda81d3" compoundref="_identifiers_8h" startline="476" endline="479">getInstance</referencedby>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa68f8a8fe1763a85bd232181b9e1af8e" compoundref="_identifiers_8h" startline="525">branchPicker</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea282de302b5fabbb4a55a09edf94df9b9" compoundref="_identifiers_8h" startline="527">branchPickerAdd</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa1bb1a3ebd47e40a69b3ca3fc4f06eb7" compoundref="_identifiers_8h" startline="529">branchPickerDelete</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3149746fe069a58c7f668f1251aabc58" compoundref="_identifiers_8h" startline="526">branchPickerEnter</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea35892cf51fbf89e8a48750e9a33dd9f6" compoundref="_identifiers_8h" startline="528">branchPickerMerge</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea932637f706ad4138819a6f6a875f0246" compoundref="_identifiers_8h" startline="530">branchPickerRebase</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9a5a47bce591f69153ab8468d91e28ee" compoundref="_identifiers_8h" startline="502">cancel</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea49dadd45c42b5d70e4f5fcd8b930c108" compoundref="_identifiers_8h" startline="546">clone</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea316b1276959b56fd95d4951bdb76432e" compoundref="_identifiers_8h" startline="549">cloneHere</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf1258b1f66fb732ec18b164b4f9b3bd0" compoundref="_identifiers_8h" startline="550">cloneSubdir</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea52618c13c95d2bac289f593b58b8e1e6" compoundref="_identifiers_8h" startline="496">commit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea8bf30f7a9cff8a2414879dccc98cb969" compoundref="_identifiers_8h" startline="497">commitPush</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf4bcc5560eaec52bf124383487dbdeb8" compoundref="_identifiers_8h" startline="541">config</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea79dbba25ca3cb61679d45449584f9d7a" compoundref="_identifiers_8h" startline="524">conflictEnter</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaaf3b093aca41aeb98189175d8a2e7677" compoundref="_identifiers_8h" startline="523">conflictSpace</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9d0edda106653e3d92a74d74fbf81102" compoundref="_identifiers_8h" startline="512">copyFullHash</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea23a6c6bc2bddcddb200f467b54d05a20" compoundref="_identifiers_8h" startline="511">copyHash</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7e3587f6798bd9fb0e384e93146087bf" compoundref="_identifiers_8h" startline="516">dirtyAbort</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea34c5231af12904ca390a523dfb485806" compoundref="_identifiers_8h" startline="515">dirtyContinue</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafb9733fdaffbfaddebfd58c4766ebd2e" compoundref="_identifiers_8h" startline="514">dirtyPullMerge</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6e3d04878ed82cbc9186e71a039d8765" compoundref="_identifiers_8h" startline="555">emailSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafcd84b57482783a39b9eacb8baa53185" compoundref="_identifiers_8h" startline="492">finalizeMerge</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eae0bec02af82c0a3c1122ab5047aaa35c" compoundref="_identifiers_8h" startline="499">forcePush</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1172d7f0aef3bfd02b4a78638dd12de6" compoundref="_identifiers_8h" startline="508">functionHistory</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaaf5f7c86cc70f65c76121ada4fe953e8" compoundref="_identifiers_8h" startline="504">history</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea57ca058cf1f90deb8873c2969b8d8d31" compoundref="_identifiers_8h" startline="584">historyBottom</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa97fdfecbb353a58072e7e2a8fe00058" compoundref="_identifiers_8h" startline="576">historyCommitDetails</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6c407f058658d53c2b983e99ae369c5f" compoundref="_identifiers_8h" startline="578">historyCopyCommit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead938717598fe7d664fb3dbac5325400b" compoundref="_identifiers_8h" startline="575">historyFileHistory</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea079056405c97248f69bd25183b3f5237" compoundref="_identifiers_8h" startline="563">historyFocusLeft</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1c2faaa5213de2f61c70a0777bf82bb3" compoundref="_identifiers_8h" startline="565">historyFocusNext</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea038ff6c271e8426f46f8b37d4fbb51c9" compoundref="_identifiers_8h" startline="564">historyFocusRight</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9bd5d88825daffe494a5efc21426ddbe" compoundref="_identifiers_8h" startline="567">historyGrowLeft</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafe56ab362cdcc31bbd8da724c116a2a3" compoundref="_identifiers_8h" startline="585">historyHalfPageDown</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eacf4c755f9f670e22a8b3b98588c9da4c" compoundref="_identifiers_8h" startline="586">historyHalfPageUp</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7da4dd403d685bcedb10aab4e9b4e6a0" compoundref="_identifiers_8h" startline="577">historyHelp</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eadf1edc6b22ef0e3375f3e975ce8437ba" compoundref="_identifiers_8h" startline="579">historyNextHunk</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab3cadc8c038a93a2911a6cf5e5e0d7d4" compoundref="_identifiers_8h" startline="581">historyNextMatch</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eae8622a0f44419af30d877372d646ac0f" compoundref="_identifiers_8h" startline="580">historyPrevHunk</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea02cddd4c8ea2e7bc463be8dbfdffa035" compoundref="_identifiers_8h" startline="582">historyPrevMatch</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab8344cdede3ed16c1c2baf76ba608cd2" compoundref="_identifiers_8h" startline="568">historyResetSplit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead81ebb4857ae62c1deaf8c8ba7b3cc2b" compoundref="_identifiers_8h" startline="566">historyShrinkLeft</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7935d52186957dfb0f17ceac9bf65fbd" compoundref="_identifiers_8h" startline="507">historyTab</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea810958b5857f69cb19b0622a7907253c" compoundref="_identifiers_8h" startline="570">historyToggleAllFiles</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaabbde982c60f528150c6927c9da2c611" compoundref="_identifiers_8h" startline="574">historyToggleCompare</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea46d7715db577cd541b4422145b2b1dfb" compoundref="_identifiers_8h" startline="571">historyToggleFullFile</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab3c833c43feb9db8c094c5e107929689" compoundref="_identifiers_8h" startline="572">historyToggleSplitDiff</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9d8afbf055746845d22e79761c9f8d25" compoundref="_identifiers_8h" startline="573">historyToggleWhitespace</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eac72b94f6bc2182ee18a21fedf5b4a894" compoundref="_identifiers_8h" startline="583">historyTop</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea947797048529cec6b94556f6421e38b8" compoundref="_identifiers_8h" startline="569">historyZoom</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafdc37bc870830254d4d56493084bacc1" compoundref="_identifiers_8h" startline="506">incomingOutgoing</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea5e63cbefbcb14432c35cb82482eac4f7" compoundref="_identifiers_8h" startline="545">init</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9e8d65ca8ff8dd984108d9fb7aeeeaec" compoundref="_identifiers_8h" startline="547">initHere</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea26c38009b9b34289c73a45149475ded7" compoundref="_identifiers_8h" startline="551">initialBranchNameSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eabffa2ed21eceece9b7651ef92f2f6b2b" compoundref="_identifiers_8h" startline="548">initSubdir</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea586702134a2f69d4af02fdfcc5f79fea" compoundref="_identifiers_8h" startline="503">inputSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea00399c8e3fc6078e1516da4611595cc0" compoundref="_identifiers_8h" startline="531">newBranchNameSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea5a5a8991af015130fff488ef2f07e931" compoundref="_identifiers_8h" startline="519">pin</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab83196f8677775af812d71380ecfa693" compoundref="_identifiers_8h" startline="542">preferences</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea028afbbe7540d69b672731a3d0895d93" compoundref="_identifiers_8h" startline="557">preferencesAutoUpdate</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea0461e8f12cdc48f624233cd8e85826f6" compoundref="_identifiers_8h" startline="560">preferencesDecrement</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea995b5f7a3758ba5a29929069a6eecabe" compoundref="_identifiers_8h" startline="562">preferencesDecrementTen</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea4cc64460a64c41f4562287c8ceaa7d0b" compoundref="_identifiers_8h" startline="559">preferencesIncrement</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eabedcde61607319200bbecf8121a84aed" compoundref="_identifiers_8h" startline="561">preferencesIncrementTen</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea0a31e707aabcbc3e88b3947c7b90fbb7" compoundref="_identifiers_8h" startline="558">preferencesInterval</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab2e12e406bd4c53c3f0607a1a544a841" compoundref="_identifiers_8h" startline="501">pullMerge</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7d988df4c44b0fec68a9230ff9c0012d" compoundref="_identifiers_8h" startline="522">pullRebase</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1cd396d3207d752d514f834fdbc9fd22" compoundref="_identifiers_8h" startline="490">push</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa0944df9bfaf957bdbdd57af098c6ab9" compoundref="_identifiers_8h" startline="491">pushAutoSync</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6513168ae4dbaf0105d7aee4b855131f" compoundref="_identifiers_8h" startline="495">rebaseAbort</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab39e3c741ccddd210ea8856e9c65d339" compoundref="_identifiers_8h" startline="539">rebaseApply</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea82ddeee3d59120258f517e4c263db270" compoundref="_identifiers_8h" startline="494">rebaseContinue</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaad98e49969341d42a951794eaee5d802" compoundref="_identifiers_8h" startline="536">rebaseDrop</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafb8536b9af8ed8c405b0edec7c6dbec1" compoundref="_identifiers_8h" startline="534">rebaseFixup</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab7ab62a1bd78ac7c7b82c18278592e26" compoundref="_identifiers_8h" startline="532">rebaseInteractive</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea091bd88f6c80edfbacf2f796e6fb64c0" compoundref="_identifiers_8h" startline="537">rebaseMoveDown</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab64aafff7a4351bc93c247d7b82f43b1" compoundref="_identifiers_8h" startline="538">rebaseMoveUp</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea4501a796e29a93124522c5c21cc31306" compoundref="_identifiers_8h" startline="535">rebaseReword</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea597d2aec13cf4575d9952d39ee5b28ee" compoundref="_identifiers_8h" startline="533">rebaseSquash</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea559e8e2479c8e8223e21202340d3d08b" compoundref="_identifiers_8h" startline="554">remoteUrlSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3930d07dbd79ab16207af834936254eb" compoundref="_identifiers_8h" startline="544">removeRemote</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea932eeff0fee527fd57283fda8162d8a4" compoundref="_identifiers_8h" startline="500">replaceLocal</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea13b6739270c004ee7f48101c61d1e8a0" compoundref="_identifiers_8h" startline="552">repositoryNameSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead124c055904ee8b5a13e8880dcf6c843" compoundref="_identifiers_8h" startline="553">repositoryUrlSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea886252260c72594c3ef779a28be1fbda" compoundref="_identifiers_8h" startline="498">resetDiscardChanges</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaf7162fed8fd08cccd634c7f8fcd665fc" compoundref="_identifiers_8h" startline="513">rewind</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eac26dfaa7de8e9fe54f063d596276f77a" compoundref="_identifiers_8h" startline="540">rewordSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea8b2d6b8bef4b8513cb36799ad63d75eb" compoundref="_identifiers_8h" startline="509">searchHistory</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1df94c4ae03d549d62367b044801af1f" compoundref="_identifiers_8h" startline="510">searchSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7c9d42c3d68624b732d57b016941455a" compoundref="_identifiers_8h" startline="556">setupWizardEnter</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9b54294f0a907e3c7e638707ab71ee0f" compoundref="_identifiers_8h" startline="543">switchRemote</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea53982798f28d304cc7583cabdc8fe402" compoundref="_identifiers_8h" startline="517">timeTravel</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead53c2d880aae2f0638f7e756dcbcb686" compoundref="_identifiers_8h" startline="518">timeTravelReturn</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea772eaa71947f0bff063b481173ce62bc" compoundref="_identifiers_8h" startline="520">unpin</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea3a301a8094abc6860d54017165261864" compoundref="_identifiers_8h" startline="505">viewChanges</references>
+        <referencedby refid="structmap_1_1_command_id_1ad7a5fcdce79507fa535135054eda81d3" compoundref="_identifiers_8h" startline="589" endline="592">getInstance</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -715,8 +922,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="476" column="22" bodyfile="generated/Identifiers.h" bodystart="476" bodyend="479"/>
-        <references refid="structmap_1_1_command_id_1a5304f5894826d93970c073defd458f3e" compoundref="_identifiers_8h" startline="321" endline="396">CommandId</references>
+        <location file="generated/Identifiers.h" line="589" column="22" bodyfile="generated/Identifiers.h" bodystart="589" bodyend="592"/>
+        <references refid="structmap_1_1_command_id_1a5304f5894826d93970c073defd458f3e" compoundref="_identifiers_8h" startline="388" endline="486">CommandId</references>
         <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
       </memberdef>
     </sectiondef>
@@ -763,7 +970,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="generated/Identifiers.h" line="319" column="1" bodyfile="generated/Identifiers.h" bodystart="320" bodyend="480"/>
+    <location file="generated/Identifiers.h" line="386" column="1" bodyfile="generated/Identifiers.h" bodystart="387" bodyend="593"/>
     <listofallmembers>
       <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea2d81ee31c35316441dce49aa374e6272" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>abortMerge</name></member>
       <member refid="classjam_1_1Bimap_1a7501b0f4d75ed7f108044179e60597fb" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>add</name></member>
@@ -792,7 +999,6 @@
       <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea34c5231af12904ca390a523dfb485806" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>dirtyContinue</name></member>
       <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafb9733fdaffbfaddebfd58c4766ebd2e" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>dirtyPullMerge</name></member>
       <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6e3d04878ed82cbc9186e71a039d8765" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>emailSubmit</name></member>
-      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea218bc370d5451d462f41a426f1ae91ed" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>fileHistory</name></member>
       <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafcd84b57482783a39b9eacb8baa53185" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>finalizeMerge</name></member>
       <member refid="classjam_1_1Bimap_1a56764cea841e79acb325f42e4625d94b" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>find</name></member>
       <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eae0bec02af82c0a3c1122ab5047aaa35c" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>forcePush</name></member>
@@ -802,7 +1008,31 @@
       <member refid="structmap_1_1_command_id_1ad7a5fcdce79507fa535135054eda81d3" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>getInstance</name></member>
       <member refid="classjam_1_1Bimap_1af0819562408ce706adae6bc69043639f" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>getKeyAt</name></member>
       <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaaf5f7c86cc70f65c76121ada4fe953e8" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>history</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea57ca058cf1f90deb8873c2969b8d8d31" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyBottom</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaa97fdfecbb353a58072e7e2a8fe00058" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyCommitDetails</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6c407f058658d53c2b983e99ae369c5f" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyCopyCommit</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead938717598fe7d664fb3dbac5325400b" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyFileHistory</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea079056405c97248f69bd25183b3f5237" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyFocusLeft</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea1c2faaa5213de2f61c70a0777bf82bb3" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyFocusNext</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea038ff6c271e8426f46f8b37d4fbb51c9" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyFocusRight</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9bd5d88825daffe494a5efc21426ddbe" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyGrowLeft</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafe56ab362cdcc31bbd8da724c116a2a3" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyHalfPageDown</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eacf4c755f9f670e22a8b3b98588c9da4c" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyHalfPageUp</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7da4dd403d685bcedb10aab4e9b4e6a0" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyHelp</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eadf1edc6b22ef0e3375f3e975ce8437ba" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyNextHunk</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab3cadc8c038a93a2911a6cf5e5e0d7d4" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyNextMatch</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eae8622a0f44419af30d877372d646ac0f" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyPrevHunk</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea02cddd4c8ea2e7bc463be8dbfdffa035" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyPrevMatch</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab8344cdede3ed16c1c2baf76ba608cd2" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyResetSplit</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead81ebb4857ae62c1deaf8c8ba7b3cc2b" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyShrinkLeft</name></member>
       <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea7935d52186957dfb0f17ceac9bf65fbd" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyTab</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea810958b5857f69cb19b0622a7907253c" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyToggleAllFiles</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eaabbde982c60f528150c6927c9da2c611" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyToggleCompare</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea46d7715db577cd541b4422145b2b1dfb" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyToggleFullFile</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eab3c833c43feb9db8c094c5e107929689" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyToggleSplitDiff</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9d8afbf055746845d22e79761c9f8d25" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyToggleWhitespace</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eac72b94f6bc2182ee18a21fedf5b4a894" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyTop</name></member>
+      <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea947797048529cec6b94556f6421e38b8" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>historyZoom</name></member>
       <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafdc37bc870830254d4d56493084bacc1" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>incomingOutgoing</name></member>
       <member refid="classjam_1_1Bimap_1af1f7979d3325b425a37886a83a7522fb" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>indexOf</name></member>
       <member refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea5e63cbefbcb14432c35cb82482eac4f7" prot="public" virt="non-virtual"><scope>map::CommandId</scope><name>init</name></member>

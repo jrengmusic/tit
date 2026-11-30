@@ -127,7 +127,8 @@
         <references refid="classjam_1_1TextEditor_1af9c1fceace8a02baa4af934670e87193">jam::TextEditor::setDefaultMode</references>
         <references refid="classjam_1_1TextEditor_1a3cdd919731ec5449b0a515b778debb8d">jam::TextEditor::setLiveBlock</references>
         <references refid="classjam_1_1TextEditor_1a0ae792ad28c78997c5967d0fa3c4f476">jam::TextEditor::setMode</references>
-        <referencedby refid="class_history_view_1ae44fc6044957a91758b1226988c6f1b1" compoundref="_history_view_8cpp" startline="66" endline="69">HistoryView::setSearchDocument</referencedby>
+        <referencedby refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" compoundref="_t_i_t_view_8cpp" startline="201" endline="228">TITView::registerEvents</referencedby>
+        <referencedby refid="class_history_view_1ae44fc6044957a91758b1226988c6f1b1" compoundref="_history_view_8cpp" startline="197" endline="200">HistoryView::setSearchDocument</referencedby>
         <referencedby refid="class_input_view_1a5a264cfc224a7108605128a03e3ade11">~InputView</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_input_view_1aae78b41cd4ae6c457f5fedcd0bfcc3db" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
@@ -146,7 +147,8 @@
         <references refid="class_input_view_1a61ba3ec6e0894e7e531e34d72c1c57d1" compoundref="_input_view_8h" startline="18">editor</references>
         <references refid="classjam_1_1TextEditor_1a030c7e1e19731ff7932b80675b148f4c">jam::TextEditor::getTextInRange</references>
         <references refid="classjam_1_1TextEditor_1af48e42dc9a2f09b5e91eb19413f41a11">jam::TextEditor::getTotalNumChars</references>
-        <referencedby refid="class_history_view_1ad8549e99e12b971f44fad74d32315b9b" compoundref="_history_view_8cpp" startline="71" endline="74">HistoryView::getSearchText</referencedby>
+        <referencedby refid="class_history_view_1ae2674bf5ecb95bc130cb1660d3b93812" compoundref="_history_view_8cpp" startline="202" endline="212">HistoryView::commitFilter</referencedby>
+        <referencedby refid="class_t_i_t_view_1a31ae7f12a2a4d47d510fa0d2897d3bd9" compoundref="_t_i_t_view_8cpp" startline="130" endline="154">TITView::perform</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

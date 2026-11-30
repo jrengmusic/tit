@@ -8,6 +8,22 @@
     <basecompoundref refid="classjuce_1_1ValueTree_1_1Listener" prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
     <includes refid="_menu_view_8h" local="no">MenuView.h</includes>
     <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_menu_view_1a5e5cb00ca3f021ea5dc3a35fd28692da" prot="private" static="no" mutable="no">
+        <type><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt; int, <ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>, void()&gt;</type>
+        <definition>jam::Function::Map&lt;int, jam::Function::pointerCapacity, void ()&gt; MenuView::keys</definition>
+        <argsstring></argsstring>
+        <name>keys</name>
+        <qualifiedname>MenuView::keys</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="MenuView.h" line="83" column="24" bodyfile="MenuView.h" bodystart="83" bodyend="-1"/>
+        <referencedby refid="class_menu_view_1ac58cdeafd891fadf74de9ac6e52abddd" compoundref="_menu_view_8cpp" startline="36" endline="50">keyPressed</referencedby>
+        <referencedby refid="class_menu_view_1a7a681d4adeea0da794176082f9612c47" compoundref="_menu_view_8cpp" startline="85" endline="100">registerKeys</referencedby>
+      </memberdef>
       <memberdef kind="variable" id="class_menu_view_1ab74213bc7f4d8d6fa3c58bdd176c1063" prot="private" static="no" mutable="no">
         <type><ref refid="classjuce_1_1ListBox" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ListBox</ref></type>
         <definition>juce::ListBox MenuView::list</definition>
@@ -21,10 +37,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="MenuView.h" line="30" column="19" bodyfile="MenuView.h" bodystart="30" bodyend="30"/>
-        <referencedby refid="class_menu_view_1a56e295d58afed820591daa0fc49d3b8a" compoundref="_menu_view_8cpp" startline="3" endline="18">MenuView</referencedby>
-        <referencedby refid="class_menu_view_1ad6b24b64b120a9523fe924fdd988f383" compoundref="_menu_view_8cpp" startline="25" endline="32">resized</referencedby>
-        <referencedby refid="class_menu_view_1a03163c4241d128a8d4d1613ede60ab41" compoundref="_menu_view_8cpp" startline="116" endline="125">syncList</referencedby>
+        <location file="MenuView.h" line="84" column="19" bodyfile="MenuView.h" bodystart="84" bodyend="84"/>
+        <referencedby refid="class_menu_view_1a56e295d58afed820591daa0fc49d3b8a" compoundref="_menu_view_8cpp" startline="3" endline="20">MenuView</referencedby>
+        <referencedby refid="class_menu_view_1a7a681d4adeea0da794176082f9612c47" compoundref="_menu_view_8cpp" startline="85" endline="100">registerKeys</referencedby>
+        <referencedby refid="class_menu_view_1ad6b24b64b120a9523fe924fdd988f383" compoundref="_menu_view_8cpp" startline="27" endline="34">resized</referencedby>
+        <referencedby refid="class_menu_view_1a922e0103b9b8077002cd26e00275b77e" compoundref="_menu_view_8cpp" startline="124" endline="133">updateContent</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -35,26 +52,27 @@
         <name>MenuView</name>
         <qualifiedname>MenuView::MenuView</qualifiedname>
         <briefdescription>
+<para>Constructs the menu view and binds it to <computeroutput><ref refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">TITModel::state</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="MenuView.h" line="13" column="5" bodyfile="MenuView.cpp" bodystart="3" bodyend="18"/>
+        <location file="MenuView.h" line="27" column="5" bodyfile="MenuView.cpp" bodystart="3" bodyend="20"/>
         <references refid="classjuce_1_1Component_1a7cc925a367e95b3807255f8b4a94dddd">juce::Component::addAndMakeVisible</references>
         <references refid="classjuce_1_1ListBox_1a9d5d8bf4e60dbb8994567e9e4187271faab541c44a35b8d71864336eef960fb8e">juce::ListBox::backgroundColourId</references>
         <references refid="classjuce_1_1Component_1a8eca44b2145f084bd354edc8db696ad7">juce::Component::Component</references>
-        <references refid="class_menu_view_1ab74213bc7f4d8d6fa3c58bdd176c1063" compoundref="_menu_view_8h" startline="30" endline="30">list</references>
-        <references refid="class_menu_view_1a56e295d58afed820591daa0fc49d3b8a" compoundref="_menu_view_8cpp" startline="3" endline="18">MenuView</references>
+        <references refid="class_menu_view_1ab74213bc7f4d8d6fa3c58bdd176c1063" compoundref="_menu_view_8h" startline="84" endline="84">list</references>
+        <references refid="class_menu_view_1a56e295d58afed820591daa0fc49d3b8a" compoundref="_menu_view_8cpp" startline="3" endline="20">MenuView</references>
+        <references refid="class_menu_view_1a7a681d4adeea0da794176082f9612c47" compoundref="_menu_view_8cpp" startline="85" endline="100">registerKeys</references>
         <references refid="classjuce_1_1Component_1ab4a634bff4274ede3c56d86fdfcfcde3">juce::Component::setColour</references>
         <references refid="classjuce_1_1Component_1a2b0bfe259bcbc2e4f87d972aba0d0f1c">juce::Component::setInterceptsMouseClicks</references>
         <references refid="classjuce_1_1Component_1a862fe9788d2f2a16f9ad2bb7d8f2e0ec">juce::Component::setOpaque</references>
-        <references refid="classjuce_1_1ListBox_1a71124821d3d9a3ac7ccd8f88882f9ac6">juce::ListBox::setOutlineThickness</references>
         <references refid="classjuce_1_1ListBox_1a24d4ab4c5e0c7f93d88694354f3a011c">juce::ListBox::setRowHeight</references>
         <references refid="classjuce_1_1Component_1ab7ddcb4bf8a7c6534f6e1d9a22e6330b">juce::Component::setWantsKeyboardFocus</references>
-        <references refid="class_menu_view_1a03163c4241d128a8d4d1613ede60ab41" compoundref="_menu_view_8cpp" startline="116" endline="125">syncList</references>
         <references refid="namespacejuce_1_1Colours_1a2d59beef8fef5d9b43c030dc5968a2bb">juce::Colours::transparentBlack</references>
-        <referencedby refid="class_menu_view_1a56e295d58afed820591daa0fc49d3b8a" compoundref="_menu_view_8cpp" startline="3" endline="18">MenuView</referencedby>
+        <references refid="class_menu_view_1a922e0103b9b8077002cd26e00275b77e" compoundref="_menu_view_8cpp" startline="124" endline="133">updateContent</references>
+        <referencedby refid="class_menu_view_1a56e295d58afed820591daa0fc49d3b8a" compoundref="_menu_view_8cpp" startline="3" endline="20">MenuView</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_menu_view_1a169bb15bd3fa447674c6fb25686d22e6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -63,12 +81,13 @@
         <name>~MenuView</name>
         <qualifiedname>MenuView::~MenuView</qualifiedname>
         <briefdescription>
+<para>Detaches the <computeroutput>ValueTree</computeroutput> listener from <computeroutput><ref refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">TITModel::state</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="MenuView.h" line="14" column="5" bodyfile="MenuView.cpp" bodystart="20" bodyend="23"/>
+        <location file="MenuView.h" line="30" column="5" bodyfile="MenuView.cpp" bodystart="22" bodyend="25"/>
       </memberdef>
       <memberdef kind="function" id="class_menu_view_1ad6b24b64b120a9523fe924fdd988f383" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -78,21 +97,22 @@
         <qualifiedname>MenuView::resized</qualifiedname>
         <reimplements refid="classjuce_1_1Component_1a1b5706b03c4fbbc2ac36f81ae131481f">resized</reimplements>
         <briefdescription>
+<para>Centres the internal <computeroutput><ref refid="classjuce_1_1ListBox" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ListBox</ref></computeroutput> to <computeroutput><ref refid="namespaceId_1a35b1f056e62f2638f35a61261aafa2f7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::menuWidth</ref></computeroutput> and the current row count. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="MenuView.h" line="16" column="10" bodyfile="MenuView.cpp" bodystart="25" bodyend="32"/>
+        <location file="MenuView.h" line="33" column="10" bodyfile="MenuView.cpp" bodystart="27" bodyend="34"/>
         <references refid="classjuce_1_1Component_1ad886e26b7514369fe38fdc03074b7c80">juce::Component::getLocalBounds</references>
         <references refid="classjuce_1_1Component_1ad55f2def99fd7d05f6a71ef505e1a43b">juce::Component::getLookAndFeel</references>
-        <references refid="class_menu_view_1a9d64022eb1e3951b5a1764be5302e590" compoundref="_menu_view_8cpp" startline="57" endline="60">getNumRows</references>
+        <references refid="class_menu_view_1a9d64022eb1e3951b5a1764be5302e590" compoundref="_menu_view_8cpp" startline="52" endline="55">getNumRows</references>
         <references refid="classjuce_1_1ListBox_1aca314b975c983e1be6ee0bf583bb7211">juce::ListBox::getRowHeight</references>
         <references refid="namespacejuce_1a31dc5897289f074362c29fe54016f2dd">juce::jmin</references>
-        <references refid="class_menu_view_1ab74213bc7f4d8d6fa3c58bdd176c1063" compoundref="_menu_view_8h" startline="30" endline="30">list</references>
-        <references refid="namespaceId_1a35b1f056e62f2638f35a61261aafa2f7" compoundref="_generated_8cpp" startline="103" endline="103">Id::menuWidth</references>
+        <references refid="class_menu_view_1ab74213bc7f4d8d6fa3c58bdd176c1063" compoundref="_menu_view_8h" startline="84" endline="84">list</references>
+        <references refid="namespaceId_1a35b1f056e62f2638f35a61261aafa2f7" compoundref="_generated_8cpp" startline="101" endline="101">Id::menuWidth</references>
         <references refid="classjuce_1_1Component_1ab0878fbc1094b820133124bdd2452630">juce::Component::setBounds</references>
-        <referencedby refid="class_menu_view_1a03163c4241d128a8d4d1613ede60ab41" compoundref="_menu_view_8cpp" startline="116" endline="125">syncList</referencedby>
+        <referencedby refid="class_menu_view_1a922e0103b9b8077002cd26e00275b77e" compoundref="_menu_view_8cpp" startline="124" endline="133">updateContent</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_menu_view_1ac58cdeafd891fadf74de9ac6e52abddd" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -106,18 +126,28 @@
           <declname>key</declname>
         </param>
         <briefdescription>
+<para>Dispatches menu navigation and activation keys through the key LUT. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The key press to handle. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True when the key matched a registered menu action. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="MenuView.h" line="17" column="10" bodyfile="MenuView.cpp" bodystart="34" bodyend="55"/>
-        <references refid="classjuce_1_1KeyPress_1aabde953b5d66d93e89af4c579dc010c8">juce::KeyPress::downKey</references>
-        <references refid="class_menu_view_1ad3263061ccc684b9635a5dc324501f90" compoundref="_menu_view_8cpp" startline="100" endline="114">invokeSelected</references>
-        <references refid="class_menu_view_1a7c07a17b153670e2007fa3aa6f9fee29" compoundref="_menu_view_8cpp" startline="78" endline="98">moveSelection</references>
-        <references refid="classjuce_1_1KeyPress_1ad01ab10eb339733e313bea6de3d68001">juce::KeyPress::returnKey</references>
-        <references refid="classjuce_1_1KeyPress_1abc5ed5282648ef48eb14bcdcd63bd4f4">juce::KeyPress::spaceKey</references>
-        <references refid="classjuce_1_1KeyPress_1a31d8ad7937707465ddac3628b973a778">juce::KeyPress::upKey</references>
+        <location file="MenuView.h" line="40" column="10" bodyfile="MenuView.cpp" bodystart="36" bodyend="50"/>
+        <references refid="classjam_1_1HashMap_1a62292e586b9c399c8013b9a18a5b11c8">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::contains</references>
+        <references refid="structjam_1_1Function_1_1Map_1af9fdde9da6fe4521cb50e87d02c974be">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::get</references>
+        <references refid="class_menu_view_1a5e5cb00ca3f021ea5dc3a35fd28692da" compoundref="_menu_view_8h" startline="83">keys</references>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -129,15 +159,16 @@
         <qualifiedname>MenuView::getNumRows</qualifiedname>
         <reimplements refid="classjuce_1_1ListBoxModel_1a4acd14009a01e69f82e4a5989c578664">getNumRows</reimplements>
         <briefdescription>
+<para>Returns the number of rows in the active <computeroutput><ref refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::menu</ref></computeroutput> subtree. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="MenuView.h" line="20" column="9" bodyfile="MenuView.cpp" bodystart="57" bodyend="60"/>
+        <location file="MenuView.h" line="44" column="9" bodyfile="MenuView.cpp" bodystart="52" bodyend="55"/>
         <references refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe">Id::menu</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <referencedby refid="class_menu_view_1ad6b24b64b120a9523fe924fdd988f383" compoundref="_menu_view_8cpp" startline="25" endline="32">resized</referencedby>
+        <referencedby refid="class_menu_view_1ad6b24b64b120a9523fe924fdd988f383" compoundref="_menu_view_8cpp" startline="27" endline="34">resized</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_menu_view_1ab3c81160f53c056a4f9c32ba82ebf136" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -167,20 +198,100 @@
           <declname>rowIsSelected</declname>
         </param>
         <briefdescription>
+<para>Paints a single menu row or separator via <computeroutput>LookAndFeel::drawPopupMenuItem()</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>rowNumber</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Zero-based row index. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>g</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target graphics context. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>width</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Row width in terminal cells. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>height</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Row height in terminal cells. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rowIsSelected</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>True when the row is currently highlighted. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="MenuView.h" line="21" column="10" bodyfile="MenuView.cpp" bodystart="62" bodyend="76"/>
+        <location file="MenuView.h" line="54" column="10" bodyfile="MenuView.cpp" bodystart="57" bodyend="71"/>
         <references refid="structjuce_1_1PopupMenu_1_1LookAndFeelMethods_1ae8a46c152423883c60ae76547740ed8d">juce::PopupMenu::LookAndFeelMethods::drawPopupMenuItem</references>
         <references refid="classjuce_1_1Component_1ad55f2def99fd7d05f6a71ef505e1a43b">juce::Component::getLookAndFeel</references>
-        <references refid="namespaceId_1a2c7cc983d8b1431d8db49fd5b93a5d23" compoundref="_generated_8cpp" startline="115" endline="115">Id::isEnabled</references>
+        <references refid="namespaceId_1a2c7cc983d8b1431d8db49fd5b93a5d23" compoundref="_generated_8cpp" startline="113" endline="113">Id::isEnabled</references>
         <references refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe">Id::menu</references>
-        <references refid="namespaceId_1a2f1bc3c335ec697d5b5e90c4853b538f" compoundref="_generated_8cpp" startline="111" endline="111">Id::separator</references>
+        <references refid="namespaceId_1a2f1bc3c335ec697d5b5e90c4853b538f" compoundref="_generated_8cpp" startline="109" endline="109">Id::separator</references>
         <references refid="namespaceId_1af43e322ddaa7d710373c1d55874af00b" compoundref="_generated_8cpp" startline="48" endline="48">Id::shortcut</references>
         <references refid="namespaceId_1a287c150cdfda5a8e2deb30b6d987d638">Id::text</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+      </memberdef>
+      <memberdef kind="function" id="class_menu_view_1ab451e2b58fa8604f8177c90417682508" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void MenuView::returnKeyPressed</definition>
+        <argsstring>(int lastRowSelected) override</argsstring>
+        <name>returnKeyPressed</name>
+        <qualifiedname>MenuView::returnKeyPressed</qualifiedname>
+        <reimplements refid="classjuce_1_1ListBoxModel_1a0de9c01b9e05e8749de82a204df801f5">returnKeyPressed</reimplements>
+        <param>
+          <type>int</type>
+          <declname>lastRowSelected</declname>
+        </param>
+        <briefdescription>
+<para>Invokes the <computeroutput><ref refid="namespaceId_1a1538a142ed265f60c8fcf1703a106a7d" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::command</ref></computeroutput> of the selected enabled menu item. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lastRowSelected</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Zero-based index of the activated row. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="MenuView.h" line="60" column="10" bodyfile="MenuView.cpp" bodystart="73" bodyend="83"/>
+        <references refid="namespaceId_1a1538a142ed265f60c8fcf1703a106a7d">Id::command</references>
+        <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
+        <references refid="namespaceId_1a2c7cc983d8b1431d8db49fd5b93a5d23" compoundref="_generated_8cpp" startline="113" endline="113">Id::isEnabled</references>
+        <references refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe">Id::menu</references>
+        <references refid="namespaceId_1a2f1bc3c335ec697d5b5e90c4853b538f" compoundref="_generated_8cpp" startline="109" endline="109">Id::separator</references>
+        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <referencedby refid="class_menu_view_1a7a681d4adeea0da794176082f9612c47" compoundref="_menu_view_8cpp" startline="85" endline="100">registerKeys</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_menu_view_1a3e56075fb514791c4454d493cfb00f93" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -198,17 +309,18 @@
           <declname>property</declname>
         </param>
         <briefdescription>
+<para>Refreshes selection when <computeroutput><ref refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::selectedIndex</ref></computeroutput> changes on <computeroutput><ref refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::menu</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="MenuView.h" line="22" column="10" bodyfile="MenuView.cpp" bodystart="127" bodyend="131"/>
+        <location file="MenuView.h" line="63" column="10" bodyfile="MenuView.cpp" bodystart="135" bodyend="139"/>
         <references refid="classjuce_1_1ValueTree_1a21ae8143e7abb766a9a3b4961d74be2b">juce::ValueTree::hasType</references>
         <references refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe">Id::menu</references>
         <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="58" endline="58">Id::selectedIndex</references>
-        <references refid="class_menu_view_1a03163c4241d128a8d4d1613ede60ab41" compoundref="_menu_view_8cpp" startline="116" endline="125">syncList</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <references refid="class_menu_view_1a922e0103b9b8077002cd26e00275b77e" compoundref="_menu_view_8cpp" startline="124" endline="133">updateContent</references>
       </memberdef>
       <memberdef kind="function" id="class_menu_view_1a9ed9a6b0cc1e7ea07c01b0ed5dd8e2ac" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -226,15 +338,17 @@
           <declname>child</declname>
         </param>
         <briefdescription>
+<para>Refreshes the list when <computeroutput><ref refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::menu</ref></computeroutput> or one of its rows is added. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="MenuView.h" line="23" column="10" bodyfile="MenuView.cpp" bodystart="133" bodyend="137"/>
+        <location file="MenuView.h" line="66" column="10" bodyfile="MenuView.cpp" bodystart="141" bodyend="147"/>
+        <references refid="classjuce_1_1ValueTree_1a21ae8143e7abb766a9a3b4961d74be2b">juce::ValueTree::hasType</references>
         <references refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe">Id::menu</references>
-        <references refid="class_menu_view_1a03163c4241d128a8d4d1613ede60ab41" compoundref="_menu_view_8cpp" startline="116" endline="125">syncList</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <references refid="class_menu_view_1a922e0103b9b8077002cd26e00275b77e" compoundref="_menu_view_8cpp" startline="124" endline="133">updateContent</references>
       </memberdef>
       <memberdef kind="function" id="class_menu_view_1abbc3bf9a171b8981efa6f0c06c0dbcca" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -256,91 +370,112 @@
           <declname>index</declname>
         </param>
         <briefdescription>
+<para>Refreshes the list when a row is removed from <computeroutput><ref refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::menu</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="MenuView.h" line="24" column="10" bodyfile="MenuView.cpp" bodystart="139" bodyend="143"/>
+        <location file="MenuView.h" line="69" column="10" bodyfile="MenuView.cpp" bodystart="149" bodyend="153"/>
         <references refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe">Id::menu</references>
-        <references refid="class_menu_view_1a03163c4241d128a8d4d1613ede60ab41" compoundref="_menu_view_8cpp" startline="116" endline="125">syncList</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <references refid="class_menu_view_1a922e0103b9b8077002cd26e00275b77e" compoundref="_menu_view_8cpp" startline="124" endline="133">updateContent</references>
       </memberdef>
-      <memberdef kind="function" id="class_menu_view_1a7c07a17b153670e2007fa3aa6f9fee29" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_menu_view_1a7a681d4adeea0da794176082f9612c47" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void MenuView::moveSelection</definition>
+        <definition>void MenuView::registerKeys</definition>
+        <argsstring>()</argsstring>
+        <name>registerKeys</name>
+        <qualifiedname>MenuView::registerKeys</qualifiedname>
+        <briefdescription>
+<para>Populates the O(1) key dispatch LUT (<computeroutput>down</computeroutput>/<computeroutput>j</computeroutput>, <computeroutput>up</computeroutput>/<computeroutput>k</computeroutput>, <computeroutput>return</computeroutput>/<computeroutput>space</computeroutput>). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="MenuView.h" line="72" column="10" bodyfile="MenuView.cpp" bodystart="85" bodyend="100"/>
+        <references refid="structjam_1_1Function_1_1Map_1ad53732bb862659c66b8112c75f437248">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::add</references>
+        <references refid="classjuce_1_1KeyPress_1aabde953b5d66d93e89af4c579dc010c8">juce::KeyPress::downKey</references>
+        <references refid="classjuce_1_1ListBox_1a2815a4845f988238bea4093acd257a3c">juce::ListBox::getSelectedRow</references>
+        <references refid="class_menu_view_1a5e5cb00ca3f021ea5dc3a35fd28692da" compoundref="_menu_view_8h" startline="83">keys</references>
+        <references refid="class_menu_view_1ab74213bc7f4d8d6fa3c58bdd176c1063" compoundref="_menu_view_8h" startline="84" endline="84">list</references>
+        <references refid="structChars_1a7bdda74cd2d495339597426fd9213832">Chars::lowerJ</references>
+        <references refid="structChars_1ab844ee67cda6a13414b30a06ee4e2ab2">Chars::lowerK</references>
+        <references refid="classjuce_1_1KeyPress_1ad01ab10eb339733e313bea6de3d68001">juce::KeyPress::returnKey</references>
+        <references refid="class_menu_view_1ab451e2b58fa8604f8177c90417682508" compoundref="_menu_view_8cpp" startline="73" endline="83">returnKeyPressed</references>
+        <references refid="class_menu_view_1a22a68ffec1a8c083ad2eb26bfd84924e" compoundref="_menu_view_8cpp" startline="102" endline="122">selectNextRow</references>
+        <references refid="classjuce_1_1KeyPress_1abc5ed5282648ef48eb14bcdcd63bd4f4">juce::KeyPress::spaceKey</references>
+        <references refid="classjuce_1_1KeyPress_1a31d8ad7937707465ddac3628b973a778">juce::KeyPress::upKey</references>
+        <referencedby refid="class_menu_view_1a56e295d58afed820591daa0fc49d3b8a" compoundref="_menu_view_8cpp" startline="3" endline="20">MenuView</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_menu_view_1a22a68ffec1a8c083ad2eb26bfd84924e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void MenuView::selectNextRow</definition>
         <argsstring>(int delta)</argsstring>
-        <name>moveSelection</name>
-        <qualifiedname>MenuView::moveSelection</qualifiedname>
+        <name>selectNextRow</name>
+        <qualifiedname>MenuView::selectNextRow</qualifiedname>
         <param>
           <type>int</type>
           <declname>delta</declname>
         </param>
         <briefdescription>
+<para>Advances <computeroutput><ref refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::selectedIndex</ref></computeroutput> by <computeroutput>delta</computeroutput>, wrapping and skipping separators. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>delta</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Step direction (<computeroutput>+1</computeroutput> for next row, <computeroutput>-1</computeroutput> for previous row). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="MenuView.h" line="26" column="10" bodyfile="MenuView.cpp" bodystart="78" bodyend="98"/>
+        <location file="MenuView.h" line="78" column="10" bodyfile="MenuView.cpp" bodystart="102" bodyend="122"/>
         <references refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe">Id::menu</references>
         <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="58" endline="58">Id::selectedIndex</references>
-        <references refid="namespaceId_1a2f1bc3c335ec697d5b5e90c4853b538f" compoundref="_generated_8cpp" startline="111" endline="111">Id::separator</references>
+        <references refid="namespaceId_1a2f1bc3c335ec697d5b5e90c4853b538f" compoundref="_generated_8cpp" startline="109" endline="109">Id::separator</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <referencedby refid="class_menu_view_1ac58cdeafd891fadf74de9ac6e52abddd" compoundref="_menu_view_8cpp" startline="34" endline="55">keyPressed</referencedby>
+        <referencedby refid="class_menu_view_1a7a681d4adeea0da794176082f9612c47" compoundref="_menu_view_8cpp" startline="85" endline="100">registerKeys</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_menu_view_1ad3263061ccc684b9635a5dc324501f90" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_menu_view_1a922e0103b9b8077002cd26e00275b77e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void MenuView::invokeSelected</definition>
+        <definition>void MenuView::updateContent</definition>
         <argsstring>()</argsstring>
-        <name>invokeSelected</name>
-        <qualifiedname>MenuView::invokeSelected</qualifiedname>
+        <name>updateContent</name>
+        <qualifiedname>MenuView::updateContent</qualifiedname>
         <briefdescription>
+<para>Synchronizes <computeroutput><ref refid="classjuce_1_1ListBox" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ListBox</ref></computeroutput> row count, bounds, selection, and paint state with <computeroutput><ref refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::menu</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="MenuView.h" line="27" column="10" bodyfile="MenuView.cpp" bodystart="100" bodyend="114"/>
-        <references refid="namespaceId_1a1538a142ed265f60c8fcf1703a106a7d">Id::command</references>
-        <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
-        <references refid="namespaceId_1a2c7cc983d8b1431d8db49fd5b93a5d23" compoundref="_generated_8cpp" startline="115" endline="115">Id::isEnabled</references>
-        <references refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe">Id::menu</references>
-        <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="58" endline="58">Id::selectedIndex</references>
-        <references refid="namespaceId_1a2f1bc3c335ec697d5b5e90c4853b538f" compoundref="_generated_8cpp" startline="111" endline="111">Id::separator</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <referencedby refid="class_menu_view_1ac58cdeafd891fadf74de9ac6e52abddd" compoundref="_menu_view_8cpp" startline="34" endline="55">keyPressed</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="class_menu_view_1a03163c4241d128a8d4d1613ede60ab41" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void MenuView::syncList</definition>
-        <argsstring>()</argsstring>
-        <name>syncList</name>
-        <qualifiedname>MenuView::syncList</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="MenuView.h" line="28" column="10" bodyfile="MenuView.cpp" bodystart="116" bodyend="125"/>
-        <references refid="class_menu_view_1ab74213bc7f4d8d6fa3c58bdd176c1063" compoundref="_menu_view_8h" startline="30" endline="30">list</references>
+        <location file="MenuView.h" line="81" column="10" bodyfile="MenuView.cpp" bodystart="124" bodyend="133"/>
+        <references refid="class_menu_view_1ab74213bc7f4d8d6fa3c58bdd176c1063" compoundref="_menu_view_8h" startline="84" endline="84">list</references>
         <references refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe">Id::menu</references>
         <references refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308">juce::Component::repaint</references>
-        <references refid="class_menu_view_1ad6b24b64b120a9523fe924fdd988f383" compoundref="_menu_view_8cpp" startline="25" endline="32">resized</references>
+        <references refid="class_menu_view_1ad6b24b64b120a9523fe924fdd988f383" compoundref="_menu_view_8cpp" startline="27" endline="34">resized</references>
         <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="58" endline="58">Id::selectedIndex</references>
         <references refid="classjuce_1_1ListBox_1ad87d1e492f1e5e66a728909c7f74ba6d">juce::ListBox::selectRow</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
         <references refid="classjuce_1_1ListBox_1ac633bee35542dc29b756193154843254">juce::ListBox::updateContent</references>
-        <referencedby refid="class_menu_view_1a56e295d58afed820591daa0fc49d3b8a" compoundref="_menu_view_8cpp" startline="3" endline="18">MenuView</referencedby>
-        <referencedby refid="class_menu_view_1a9ed9a6b0cc1e7ea07c01b0ed5dd8e2ac" compoundref="_menu_view_8cpp" startline="133" endline="137">valueTreeChildAdded</referencedby>
-        <referencedby refid="class_menu_view_1abbc3bf9a171b8981efa6f0c06c0dbcca" compoundref="_menu_view_8cpp" startline="139" endline="143">valueTreeChildRemoved</referencedby>
-        <referencedby refid="class_menu_view_1a3e56075fb514791c4454d493cfb00f93" compoundref="_menu_view_8cpp" startline="127" endline="131">valueTreePropertyChanged</referencedby>
+        <referencedby refid="class_menu_view_1a56e295d58afed820591daa0fc49d3b8a" compoundref="_menu_view_8cpp" startline="3" endline="20">MenuView</referencedby>
+        <referencedby refid="class_menu_view_1a9ed9a6b0cc1e7ea07c01b0ed5dd8e2ac" compoundref="_menu_view_8cpp" startline="141" endline="147">valueTreeChildAdded</referencedby>
+        <referencedby refid="class_menu_view_1abbc3bf9a171b8981efa6f0c06c0dbcca" compoundref="_menu_view_8cpp" startline="149" endline="153">valueTreeChildRemoved</referencedby>
+        <referencedby refid="class_menu_view_1a3e56075fb514791c4454d493cfb00f93" compoundref="_menu_view_8cpp" startline="135" endline="139">valueTreePropertyChanged</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>Displays and navigates the active <computeroutput><ref refid="namespaceId_1a709de465327525cc1cd444ca7a6873fe" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::menu</ref></computeroutput> tree via <computeroutput><ref refid="classjuce_1_1ListBox" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ListBox</ref></computeroutput>. </para>
     </briefdescription>
     <detaileddescription>
+<para>Paints each row through <computeroutput>LookAndFeel::drawPopupMenuItem()</computeroutput>, skips separator rows during keyboard navigation (<computeroutput>j</computeroutput>/<computeroutput>k</computeroutput>/arrows), and invokes the selected command through <computeroutput><ref refid="classjam_1_1CommandManager" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::CommandManager</ref></computeroutput> on Return or Space. </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="1">
@@ -390,8 +525,21 @@
         <childnode refid="6" relation="private-inheritance">
         </childnode>
         <childnode refid="7" relation="usage">
+          <edgelabel>keys</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
           <edgelabel>list</edgelabel>
         </childnode>
+      </node>
+      <node id="7">
+        <label>jam::Function::Map&lt; int, jam::Function::pointerCapacity, void()&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>jam::HashMap&lt; KeyType, std::variant&lt; Overload&lt; KeyType, capacity, Signatures &gt;::Slot... &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
       <node id="4">
         <label>jam::Model::Component&lt; MenuView &gt;</label>
@@ -402,12 +550,12 @@
         <childnode refid="3" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="7">
+      <node id="9">
         <label>juce::ListBox</label>
         <link refid="classjuce_1_1ListBox" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="8" relation="public-inheritance">
+        <childnode refid="10" relation="public-inheritance">
         </childnode>
       </node>
       <node id="5">
@@ -418,13 +566,13 @@
         <label>juce::MouseListener</label>
         <link refid="classjuce_1_1MouseListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="8">
+      <node id="10">
         <label>juce::SettableTooltipClient</label>
         <link refid="classjuce_1_1SettableTooltipClient" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="9" relation="public-inheritance">
+        <childnode refid="11" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="9">
+      <node id="11">
         <label>juce::TooltipClient</label>
         <link refid="classjuce_1_1TooltipClient" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
@@ -433,7 +581,7 @@
         <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
     </collaborationgraph>
-    <location file="MenuView.h" line="6" column="1" bodyfile="MenuView.h" bodystart="11" bodyend="34"/>
+    <location file="MenuView.h" line="19" column="1" bodyfile="MenuView.h" bodystart="24" bodyend="88"/>
     <listofallmembers>
       <member refid="classjuce_1_1Component_1a7cc925a367e95b3807255f8b4a94dddd" prot="public" virt="non-virtual"><scope>MenuView</scope><name>addAndMakeVisible</name></member>
       <member refid="classjuce_1_1Component_1ac79decdfaf538a2bdef2f818a280bb8e" prot="public" virt="non-virtual"><scope>MenuView</scope><name>addAndMakeVisible</name></member>
@@ -555,7 +703,6 @@
       <member refid="classjuce_1_1Component_1a141cb6fe3de0a3bbec35fe39499aae9e" prot="public" virt="virtual"><scope>MenuView</scope><name>inputAttemptWhenModal</name></member>
       <member refid="classjuce_1_1Component_1af215330457ff0deb2ed19d0056a62b26" prot="public" virt="non-virtual"><scope>MenuView</scope><name>invalidateAccessibilityHandler</name></member>
       <member refid="classjuce_1_1Component_1a6f01cc73d1ec9659ff344315e5cbe6aa" prot="public" virt="non-virtual"><scope>MenuView</scope><name>invalidateCachedImageResources</name></member>
-      <member refid="class_menu_view_1ad3263061ccc684b9635a5dc324501f90" prot="private" virt="non-virtual"><scope>MenuView</scope><name>invokeSelected</name></member>
       <member refid="classjuce_1_1Component_1a17294dde2e6a1ddeb45ddcf2eede6ed1" prot="public" virt="non-virtual"><scope>MenuView</scope><name>isAccessible</name></member>
       <member refid="classjuce_1_1Component_1a5332d39cb9faa185b002859f00865df4" prot="public" virt="non-virtual"><scope>MenuView</scope><name>isAlwaysOnTop</name></member>
       <member refid="classjuce_1_1Component_1a84a9d0703bef594f5d6affb0fdfc0757" prot="public" virt="non-virtual"><scope>MenuView</scope><name>isBroughtToFrontOnMouseClick</name></member>
@@ -577,6 +724,7 @@
       <member refid="classjuce_1_1Component_1a5f594d0c2538fe6b839c906bbb4d262d" prot="public" virt="non-virtual"><scope>MenuView</scope><name>isTransformed</name></member>
       <member refid="classjuce_1_1Component_1a38e3667e21d7f9ac222699597e8930e7" prot="public" virt="non-virtual"><scope>MenuView</scope><name>isVisible</name></member>
       <member refid="class_menu_view_1ac58cdeafd891fadf74de9ac6e52abddd" prot="public" virt="virtual"><scope>MenuView</scope><name>keyPressed</name></member>
+      <member refid="class_menu_view_1a5e5cb00ca3f021ea5dc3a35fd28692da" prot="private" virt="non-virtual"><scope>MenuView</scope><name>keys</name></member>
       <member refid="classjuce_1_1Component_1a87b407d67bd47cb238114cc55f74474b" prot="public" virt="virtual"><scope>MenuView</scope><name>keyStateChanged</name></member>
       <member refid="class_menu_view_1ab74213bc7f4d8d6fa3c58bdd176c1063" prot="private" virt="non-virtual"><scope>MenuView</scope><name>list</name></member>
       <member refid="classjuce_1_1ListBoxModel_1a5d7b1f1395b036feb546ce5d63541285" prot="private" virt="virtual"><scope>MenuView</scope><name>listBoxItemClicked</name></member>
@@ -602,7 +750,6 @@
       <member refid="classjuce_1_1Component_1ac4e550aa5f0067f2673a74a2f78bec4e" prot="public" virt="virtual"><scope>MenuView</scope><name>mouseWheelMove</name></member>
       <member refid="classjuce_1_1Component_1a06c8aa291c5209b045b0a2955291da47" prot="public" virt="virtual"><scope>MenuView</scope><name>moved</name></member>
       <member refid="classjuce_1_1Component_1a0158694e8f42b7cbe83071d319f472d5" prot="public" virt="non-virtual"><scope>MenuView</scope><name>moveKeyboardFocusToSibling</name></member>
-      <member refid="class_menu_view_1a7c07a17b153670e2007fa3aa6f9fee29" prot="private" virt="non-virtual"><scope>MenuView</scope><name>moveSelection</name></member>
       <member refid="classjuce_1_1Component_1aee2f4baa8b5e05a1a8ff099ef33e23ba" prot="public" virt="virtual"><scope>MenuView</scope><name>paint</name></member>
       <member refid="classjuce_1_1Component_1a04cb5e9c37e2c043d5ebad5d7708aac9" prot="public" virt="non-virtual"><scope>MenuView</scope><name>paintEntireComponent</name></member>
       <member refid="class_menu_view_1ab3c81160f53c056a4f9c32ba82ebf136" prot="private" virt="virtual"><scope>MenuView</scope><name>paintListBoxItem</name></member>
@@ -615,6 +762,7 @@
       <member refid="classjuce_1_1Component_1a5256dfe10e8d0fe855955f84da070f4d" prot="public" virt="non-virtual"><scope>MenuView</scope><name>reallyContains</name></member>
       <member refid="classjuce_1_1Component_1afaa7c01bd839da26e1c8ed6276511929" prot="public" virt="non-virtual"><scope>MenuView</scope><name>reallyContains</name></member>
       <member refid="classjuce_1_1ListBoxModel_1a3a9e4f1aa9184e686b9d83a57599c6be" prot="private" virt="virtual"><scope>MenuView</scope><name>refreshComponentForRow</name></member>
+      <member refid="class_menu_view_1a7a681d4adeea0da794176082f9612c47" prot="private" virt="non-virtual"><scope>MenuView</scope><name>registerKeys</name></member>
       <member refid="classjuce_1_1Component_1aab256cd1d4ebc06d15bd4e46c720cc2c" prot="public" virt="non-virtual"><scope>MenuView</scope><name>removeAllChildren</name></member>
       <member refid="classjuce_1_1Component_1aa5c55b1b36db653dfd5a8d2b6555f98b" prot="public" virt="non-virtual"><scope>MenuView</scope><name>removeChildComponent</name></member>
       <member refid="classjuce_1_1Component_1ac17f54978ca3b11ca258c91a1682b078" prot="public" virt="non-virtual"><scope>MenuView</scope><name>removeChildComponent</name></member>
@@ -627,9 +775,10 @@
       <member refid="classjuce_1_1Component_1a3cc6d9cdf49c4aa3cd96e04c184026ed" prot="public" virt="non-virtual"><scope>MenuView</scope><name>repaint</name></member>
       <member refid="classjuce_1_1Component_1a2941de5459d6e640ac1e7657517c0553" prot="public" virt="non-virtual"><scope>MenuView</scope><name>repaint</name></member>
       <member refid="class_menu_view_1ad6b24b64b120a9523fe924fdd988f383" prot="public" virt="virtual"><scope>MenuView</scope><name>resized</name></member>
-      <member refid="classjuce_1_1ListBoxModel_1a0de9c01b9e05e8749de82a204df801f5" prot="private" virt="virtual"><scope>MenuView</scope><name>returnKeyPressed</name></member>
+      <member refid="class_menu_view_1ab451e2b58fa8604f8177c90417682508" prot="private" virt="virtual"><scope>MenuView</scope><name>returnKeyPressed</name></member>
       <member refid="classjuce_1_1Component_1aa3901d48aea078a30bfdf63f3652ac42" prot="public" virt="non-virtual"><scope>MenuView</scope><name>runModalLoop</name></member>
       <member refid="classjuce_1_1ListBoxModel_1a82addfd179f2a2aff37ea9b08d6479a6" prot="private" virt="virtual"><scope>MenuView</scope><name>selectedRowsChanged</name></member>
+      <member refid="class_menu_view_1a22a68ffec1a8c083ad2eb26bfd84924e" prot="private" virt="non-virtual"><scope>MenuView</scope><name>selectNextRow</name></member>
       <member refid="classjuce_1_1Component_1a747ecd4dd166ec1c6f5508a1e6eab9c5" prot="public" virt="non-virtual"><scope>MenuView</scope><name>sendLookAndFeelChange</name></member>
       <member refid="classjuce_1_1Component_1a25a51c7896cf01093ff7af26ed0f3ec7" prot="public" virt="non-virtual"><scope>MenuView</scope><name>setAccessible</name></member>
       <member refid="classjuce_1_1Component_1a78f5c06806c3d0cc9a3330b16e1cee7f" prot="public" virt="non-virtual"><scope>MenuView</scope><name>setAlpha</name></member>
@@ -674,11 +823,11 @@
       <member refid="classjuce_1_1Component_1ad661b379b482222e0d59da5c7b6b07a1" prot="public" virt="non-virtual"><scope>MenuView</scope><name>setViewportIgnoreDragFlag</name></member>
       <member refid="classjuce_1_1Component_1ac85c5bf98ad6ffc1a252cad38f1aca40" prot="public" virt="virtual"><scope>MenuView</scope><name>setVisible</name></member>
       <member refid="classjuce_1_1Component_1ab7ddcb4bf8a7c6534f6e1d9a22e6330b" prot="public" virt="non-virtual"><scope>MenuView</scope><name>setWantsKeyboardFocus</name></member>
-      <member refid="class_menu_view_1a03163c4241d128a8d4d1613ede60ab41" prot="private" virt="non-virtual"><scope>MenuView</scope><name>syncList</name></member>
       <member refid="classjuce_1_1Component_1a66265db6f483d493d0f3ccdddad65b25" prot="public" virt="non-virtual"><scope>MenuView</scope><name>toBack</name></member>
       <member refid="classjuce_1_1Component_1a253c1e1027791f67f7aa6e4261ca604f" prot="public" virt="non-virtual"><scope>MenuView</scope><name>toBehind</name></member>
       <member refid="classjuce_1_1Component_1a68b9958705577cf5ed361210b29f3a4e" prot="public" virt="non-virtual"><scope>MenuView</scope><name>toFront</name></member>
       <member refid="classjuce_1_1Component_1a3473c2f12f1da1cad74ce2e7f38b2239" prot="public" virt="non-virtual"><scope>MenuView</scope><name>unfocusAllComponents</name></member>
+      <member refid="class_menu_view_1a922e0103b9b8077002cd26e00275b77e" prot="private" virt="non-virtual"><scope>MenuView</scope><name>updateContent</name></member>
       <member refid="classjuce_1_1Component_1aceedc525d7b689b85d3f60027418131c" prot="public" virt="non-virtual"><scope>MenuView</scope><name>updateMouseCursor</name></member>
       <member refid="classjuce_1_1Component_1ab854fa4dae56ad80bf408dbbe6310bdb" prot="public" virt="virtual"><scope>MenuView</scope><name>userTriedToCloseWindow</name></member>
       <member refid="class_menu_view_1a9ed9a6b0cc1e7ea07c01b0ed5dd8e2ac" prot="private" virt="virtual"><scope>MenuView</scope><name>valueTreeChildAdded</name></member>

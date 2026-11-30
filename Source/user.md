@@ -62,6 +62,30 @@ This file is written with the default values on the first run of titc. Edit a va
 | function history           | string | F        | Show the history of one function of the file.      |
 | time travel                | string | return   | Time travel to the selected commit.                |
 | pin                        | string | p        | Pin the branch at the selected commit.             |
+| history focus left         | string | ctrl+h   | Focus left pane in History Explorer.               |
+| history focus right        | string | ctrl+l   | Focus right pane in History Explorer.              |
+| history focus next         | string | ctrl+w w | Cycle focus between panes in History Explorer.     |
+| history shrink left        | string | ctrl+w < | Shrink left pane by 4 columns.                     |
+| history grow left          | string | ctrl+w > | Grow left pane by 4 columns.                       |
+| history reset split        | string | ctrl+w = | Reset History Explorer split to 50/50.             |
+| history zoom               | string | z        | Toggle 100% zoom on focused History pane.          |
+| history toggle all files   | string | t        | Toggle Changed Files and All Files in Files pane.  |
+| history toggle full file   | string | v        | Toggle Diff and Full File in Viewer pane.          |
+| history toggle split diff  | string | s        | Toggle Split Diff and Inline Diff in Viewer pane.  |
+| history toggle whitespace  | string | w        | Toggle ignore whitespace in Viewer diff.           |
+| history toggle compare     | string | c        | Toggle Compare-With-Current in History Explorer.   |
+| history file history       | string | H        | Filter Timeline to selected file history.          |
+| history commit details     | string | K        | Open Commit Details modal.                         |
+| history help               | string | ?        | Open History Explorer Help modal.                  |
+| history copy commit        | string | yc       | Copy full commit message to clipboard.             |
+| history next hunk          | string | ]c       | Jump to next diff hunk in Viewer.                  |
+| history prev hunk          | string | [c       | Jump to previous diff hunk in Viewer.              |
+| history next match         | string | n        | Jump to next search match in Viewer.               |
+| history prev match         | string | N        | Jump to previous search match in Viewer.           |
+| history top                | string | gg       | Jump to top of focused History pane.               |
+| history bottom             | string | G        | Jump to bottom of focused History pane.            |
+| history half page down     | string | ctrl+d   | Scroll half page down in focused History pane.     |
+| history half page up       | string | ctrl+u   | Scroll half page up in focused History pane.       |
 | rebase interactive         | string | i        | Rewrite the unpushed commits.                      |
 | search submit              | string | return   | Start the request.                                 |
 | conflict space             | string | spacebar | Choose this version for the file.                  |

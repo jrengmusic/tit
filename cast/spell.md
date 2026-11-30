@@ -220,6 +220,30 @@
 |                                               |                           | > > > - [list]: @code:name-entry                               |                  |
 |                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
+| > > > - [list]: @identifiers:HistoryModal     | - [list]: @code:linebreak | @code:namespace                                                | @Identifiers     |
+|                                               |                           | - name: map                                                    |                  |
+| > > - [list]: @identifiers:HistoryModal       |                           |                                                                |                  |
+|                                               |                           | @code:bimap                                                    |                  |
+|                                               |                           | - name: HistoryModal                                           |                  |
+|                                               |                           | - [description]: Modal overlays of the history explorer.       |                  |
+|                                               |                           | - base: @bimap                                                 |                  |
+|                                               |                           | - keyType: int                                                 |                  |
+|                                               |                           | - valueType: juce::String                                      |                  |
+|                                               |                           | > > > - [list]: @code:name-entry                               |                  |
+|                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
++-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
+| > > > - [list]: @identifiers:HistoryState     | - [list]: @code:linebreak | @code:namespace                                                | @Identifiers     |
+|                                               |                           | - name: map                                                    |                  |
+| > > - [list]: @identifiers:HistoryState       |                           |                                                                |                  |
+|                                               |                           | @code:bimap                                                    |                  |
+|                                               |                           | - name: HistoryState                                           |                  |
+|                                               |                           | - [description]: Layout states of the history explorer.        |                  |
+|                                               |                           | - base: @bimap                                                 |                  |
+|                                               |                           | - keyType: int                                                 |                  |
+|                                               |                           | - valueType: juce::String                                      |                  |
+|                                               |                           | > > > - [list]: @code:name-entry                               |                  |
+|                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
++-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
 | > > > - [list]: @identifiers:ConflictPane     | - [list]: @code:linebreak | @code:namespace                                                | @Identifiers     |
 |                                               |                           | - name: map                                                    |                  |
 | > > - [list]: @identifiers:ConflictPane       |                           |                                                                |                  |

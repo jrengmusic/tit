@@ -55,7 +55,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="181" column="5" bodyfile="generated/Identifiers.h" bodystart="182" bodyend="188"/>
+        <location file="generated/Identifiers.h" line="225" column="5" bodyfile="generated/Identifiers.h" bodystart="226" bodyend="232"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -71,15 +71,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="173" column="5" bodyfile="generated/Identifiers.h" bodystart="173" bodyend="179"/>
-        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aa5bd0727d9f339824e422373e7d28a5be" compoundref="_identifiers_8h" startline="185">ahead</references>
-        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aad688c5e8d62deac2d6d8b7905b641930" compoundref="_identifiers_8h" startline="186">behind</references>
+        <location file="generated/Identifiers.h" line="217" column="5" bodyfile="generated/Identifiers.h" bodystart="217" bodyend="223"/>
+        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aa5bd0727d9f339824e422373e7d28a5be" compoundref="_identifiers_8h" startline="229">ahead</references>
+        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aad688c5e8d62deac2d6d8b7905b641930" compoundref="_identifiers_8h" startline="230">behind</references>
         <references refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d">jam::Bimap&lt; int &gt;::Bimap</references>
-        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aa8697952f0ad7ec6a87296dc8aacf13ce" compoundref="_identifiers_8h" startline="187">diverged</references>
+        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aa8697952f0ad7ec6a87296dc8aacf13ce" compoundref="_identifiers_8h" startline="231">diverged</references>
         <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
-        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aab5c03cee72ac7ce6680d7d5085516938" compoundref="_identifiers_8h" startline="184">inSync</references>
-        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aaa732dc3816b6a96d8c040329bdb5de55" compoundref="_identifiers_8h" startline="183">none</references>
-        <referencedby refid="structmap_1_1_timeline_1ae9bb4e7aad02788846f493fb7ed6646a" compoundref="_identifiers_8h" startline="190" endline="193">getInstance</referencedby>
+        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aab5c03cee72ac7ce6680d7d5085516938" compoundref="_identifiers_8h" startline="228">inSync</references>
+        <references refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aaa732dc3816b6a96d8c040329bdb5de55" compoundref="_identifiers_8h" startline="227">none</references>
+        <referencedby refid="structmap_1_1_timeline_1ae9bb4e7aad02788846f493fb7ed6646a" compoundref="_identifiers_8h" startline="234" endline="237">getInstance</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -95,9 +95,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="190" column="21" bodyfile="generated/Identifiers.h" bodystart="190" bodyend="193"/>
+        <location file="generated/Identifiers.h" line="234" column="21" bodyfile="generated/Identifiers.h" bodystart="234" bodyend="237"/>
         <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
-        <references refid="structmap_1_1_timeline_1a8619fade8d84db26572d6440120e89ca" compoundref="_identifiers_8h" startline="173" endline="179">Timeline</references>
+        <references refid="structmap_1_1_timeline_1a8619fade8d84db26572d6440120e89ca" compoundref="_identifiers_8h" startline="217" endline="223">Timeline</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -144,7 +144,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="generated/Identifiers.h" line="171" column="1" bodyfile="generated/Identifiers.h" bodystart="172" bodyend="194"/>
+    <location file="generated/Identifiers.h" line="215" column="1" bodyfile="generated/Identifiers.h" bodystart="216" bodyend="238"/>
     <listofallmembers>
       <member refid="classjam_1_1Bimap_1a7501b0f4d75ed7f108044179e60597fb" prot="public" virt="non-virtual"><scope>map::Timeline</scope><name>add</name></member>
       <member refid="structmap_1_1_timeline_1a37bcafcfd4abfab7242b650ef0f2cc2aa5bd0727d9f339824e422373e7d28a5be" prot="public" virt="non-virtual"><scope>map::Timeline</scope><name>ahead</name></member>

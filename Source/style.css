@@ -79,9 +79,12 @@
     --PopupMenu--shortcutTextColourId: var(--blueBikini);
     --FooterView--backgroundColourId: var(--blank);
     --FooterView--textColourId: var(--lagoon);
+    --PaneComponent--backgroundColourId: var(--blank);
+    --PaneComponent--focusedBackgroundColourId: var(--blank);
+    --PaneComponent--outlineColourId: var(--mediterranea);
+    --PaneComponent--focusedOutlineColourId: var(--caribbeanBlue);
     --AlertWindow--backgroundColourId: var(--trappedDarkness);
     --AlertWindow--textColourId: var(--paradiso);
-    --TextButton--buttonColourId: var(--dark);
     --TextButton--buttonOnColourId: var(--brighterMutedTeal);
     --TextButton--textColourOffId: var(--paradiso);
     --TextButton--textColourOnId: var(--darkText);
@@ -157,17 +160,23 @@
     metadataIconSize: 1.125em;
     metadataIconStroke: 0.109375em;
     tagPaddingHorizontal: 0.56875em;
-    tagPaddingVertical: 0.21875em;
-    tagRadius: 0.618em;
     minColumns: 70;
     minRows: 20;
+    minLeftWidth: 24;
+    minRightWidth: 30;
+    minSplitDiffWidth: 100;
+    modalMaxWidth: 74;
+    modalMaxHeight: 18;
+    modalMargin: 2;
+    treeIndent: 2;
+    searchRows: 1;
+    splitStep: 4;
     menuWidth: 42;
     bannerPadding: 6;
     bannerWidthRatio: 0.5;
     descriptionIndent: 3;
     spinnerInterval: 100;
 }
-
 @font-face {
     font-family: "--text";
     --typefaceName: system-ui;

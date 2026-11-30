@@ -129,9 +129,9 @@
         <inbodydescription>
         </inbodydescription>
         <location file="BannerView.h" line="41" column="15" bodyfile="BannerView.cpp" bodystart="9" bodyend="35"/>
-        <references refid="namespaceId_1aa9e7e0deda5d5e37ec1b6bb7ffa7ba07" compoundref="_generated_8cpp" startline="104" endline="104">Id::bannerPadding</references>
+        <references refid="namespaceId_1aa9e7e0deda5d5e37ec1b6bb7ffa7ba07" compoundref="_generated_8cpp" startline="102" endline="102">Id::bannerPadding</references>
         <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
-        <references refid="class_t_i_t_model_1af747b69b0039d2f30842be945a707501" compoundref="_t_i_t_model_8h" startline="11" endline="11">TITModel::getInstance</references>
+        <references refid="class_t_i_t_model_1a9f039d75f0f14e1b009bb5050b116eff" compoundref="_t_i_t_model_8cpp" startline="3" endline="6">TITModel::getInstance</references>
         <references refid="classjuce_1_1Component_1ad886e26b7514369fe38fdc03074b7c80">juce::Component::getLocalBounds</references>
         <references refid="classjuce_1_1Component_1ad55f2def99fd7d05f6a71ef505e1a43b">juce::Component::getLookAndFeel</references>
         <references refid="namespacejuce_1a595f2864812b76f88ed833402d0dfc93">juce::jlimit</references>

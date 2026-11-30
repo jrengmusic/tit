@@ -108,6 +108,59 @@
 | @id  | yes                    | `yes`                    |             |
 | @id  | no                     | `no`                     |             |
 | @id  | cancel                 | `cancel`                 |             |
+| @id  | minLeftWidth           | `minLeftWidth`           |             |
+| @id  | minRightWidth          | `minRightWidth`          |             |
+| @id  | minSplitDiffWidth      | `minSplitDiffWidth`      |             |
+| @id  | shortHash              | `shortHash`              |             |
+| @id  | parents                | `parents`                |             |
+| @id  | author                 | `author`                 |             |
+| @id  | isoDate                | `isoDate`                |             |
+| @id  | relativeDate           | `relativeDate`           |             |
+| @id  | refs                   | `refs`                   |             |
+| @id  | subject                | `subject`                |             |
+| @id  | hasBody                | `hasBody`                |             |
+| @id  | filesChanged           | `filesChanged`           |             |
+| @id  | insertions             | `insertions`             |             |
+| @id  | deletions              | `deletions`              |             |
+| @id  | isUnsaved              | `isUnsaved`              |             |
+| @id  | oldPath                | `oldPath`                |             |
+| @id  | added                  | `added`                  |             |
+| @id  | deleted                | `deleted`                |             |
+| @id  | isBinary               | `isBinary`               |             |
+| @id  | historyState           | `historyState`           |             |
+| @id  | isZoomed               | `isZoomed`               |             |
+| @id  | isCompareMode          | `isCompareMode`          |             |
+| @id  | compareTarget          | `compareTarget`          |             |
+| @id  | isAllFilesMode         | `isAllFilesMode`         |             |
+| @id  | isFullFileMode         | `isFullFileMode`         |             |
+| @id  | isSplitDiff            | `isSplitDiff`            |             |
+| @id  | isIgnoreWhitespace     | `isIgnoreWhitespace`     |             |
+| @id  | fileHistoryPath        | `fileHistoryPath`        |             |
+| @id  | activeModal            | `activeModal`            |             |
+| @id  | filterText             | `filterText`             |             |
+| @id  | isFilterLocked         | `isFilterLocked`         |             |
+| @id  | toastMessage           | `toastMessage`           |             |
+| @id  | metadataStub           | `metadataStub`           |             |
+| @id  | allFiles               | `allFiles`               |             |
+| @id  | isActive               | `isActive`               |             |
+| @id  | badge                  | `badge`                  |             |
+| @id  | fileType               | `fileType`               |             |
+| @id  | sizeInfo               | `sizeInfo`               |             |
+| @id  | previewCommand         | `previewCommand`         |             |
+| @id  | viewerWidth            | `viewerWidth`            |             |
+| @id  | splitPreviewText       | `splitPreviewText`       |             |
+| @id  | clipboardText          | `clipboardText`          |             |
+| @id  | modalMaxWidth          | `modalMaxWidth`          |             |
+| @id  | modalMaxHeight         | `modalMaxHeight`         |             |
+| @id  | modalMargin            | `modalMargin`            |             |
+| @id  | treeIndent             | `treeIndent`             |             |
+| @id  | searchRows             | `searchRows`             |             |
+| @id  | splitStep              | `splitStep`              |             |
+| @id  | historyMatrix          | `historyMatrix`          |             |
+| @id  | navigationCommand      | `navigationCommand`      |             |
+| @id  | navigationSeq          | `navigationSeq`          |             |
+| @id  | commitFiles            | `commitFiles`            |             |
+| @id  | isLoaded               | `isLoaded`               |             |
 +------+------------------------+--------------------------+-------------+
 
 ## GitEnvironment
@@ -198,7 +251,36 @@
 +=========+=====+
 | records | 0   |
 | text    | 1   |
+| files   | 2   |
 +---------+-----+
+
+## HistoryState
+
+```
+@brief The active layout state of the History Explorer.
+```
+
++---------+-----+
+| name    | key |
++=========+=====+
+| browse  | 0   |
++---------+-----+
+| inspect | 1   |
++---------+-----+
+
+## HistoryModal
+
+```
+@brief Modal overlays of the history explorer.
+```
+
++---------------+-----+
+| name          | key |
++===============+=====+
+| none          | 0   |
+| commitInspect | 1   |
+| help          | 2   |
++---------------+-----+
 
 ## ConflictPane
 
@@ -315,6 +397,30 @@
 | preferencesDecrement    | 0x4a00051 | `preferencesDecrement`    |
 | preferencesIncrementTen | 0x4a00052 | `preferencesIncrementTen` |
 | preferencesDecrementTen | 0x4a00053 | `preferencesDecrementTen` |
+| historyFocusLeft        | 0x4a00054 | `historyFocusLeft`        |
+| historyFocusRight       | 0x4a00055 | `historyFocusRight`       |
+| historyFocusNext        | 0x4a00056 | `historyFocusNext`        |
+| historyShrinkLeft       | 0x4a00057 | `historyShrinkLeft`       |
+| historyGrowLeft         | 0x4a00058 | `historyGrowLeft`         |
+| historyResetSplit       | 0x4a00059 | `historyResetSplit`       |
+| historyZoom             | 0x4a0005a | `historyZoom`             |
+| historyToggleAllFiles   | 0x4a0005b | `historyToggleAllFiles`   |
+| historyToggleFullFile   | 0x4a0005c | `historyToggleFullFile`   |
+| historyToggleSplitDiff  | 0x4a0005d | `historyToggleSplitDiff`  |
+| historyToggleWhitespace | 0x4a0005e | `historyToggleWhitespace` |
+| historyToggleCompare    | 0x4a0005f | `historyToggleCompare`    |
+| historyFileHistory      | 0x4a00060 | `historyFileHistory`      |
+| historyCommitDetails    | 0x4a00061 | `historyCommitDetails`    |
+| historyHelp             | 0x4a00062 | `historyHelp`             |
+| historyCopyCommit       | 0x4a00063 | `historyCopyCommit`       |
+| historyNextHunk         | 0x4a00064 | `historyNextHunk`         |
+| historyPrevHunk         | 0x4a00065 | `historyPrevHunk`         |
+| historyNextMatch        | 0x4a00066 | `historyNextMatch`        |
+| historyPrevMatch        | 0x4a00067 | `historyPrevMatch`        |
+| historyTop              | 0x4a00068 | `historyTop`              |
+| historyBottom           | 0x4a00069 | `historyBottom`           |
+| historyHalfPageDown     | 0x4a0006a | `historyHalfPageDown`     |
+| historyHalfPageUp       | 0x4a0006b | `historyHalfPageUp`       |
 +-------------------------+-----------+---------------------------+
 
 ## Confirmation

@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="322" column="39" bodyfile="generated/Text.h" bodystart="322" bodyend="322"/>
+        <location file="generated/Text.h" line="239" column="39" bodyfile="generated/Text.h" bodystart="239" bodyend="239"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_repository_1a46be39cc3daf3ef3fcc067a2f5bd8317" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="323" column="39" bodyfile="generated/Text.h" bodystart="323" bodyend="323"/>
+        <location file="generated/Text.h" line="240" column="39" bodyfile="generated/Text.h" bodystart="240" bodyend="240"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_repository_1ac44af5686d5c76c8f7e3fd267069166f" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="324" column="39" bodyfile="generated/Text.h" bodystart="324" bodyend="324"/>
+        <location file="generated/Text.h" line="241" column="39" bodyfile="generated/Text.h" bodystart="241" bodyend="241"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_repository_1a30b9745c236738a0f34378f8fde9a421" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -62,7 +62,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="325" column="39" bodyfile="generated/Text.h" bodystart="325" bodyend="325"/>
+        <location file="generated/Text.h" line="242" column="39" bodyfile="generated/Text.h" bodystart="242" bodyend="242"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_repository_1ae9639a62d2334e33862d53106db72771" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -77,7 +77,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="326" column="39" bodyfile="generated/Text.h" bodystart="326" bodyend="326"/>
+        <location file="generated/Text.h" line="243" column="39" bodyfile="generated/Text.h" bodystart="243" bodyend="243"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_repository_1a2e2595c9fcca6fd24edcd17cd6b72f1e" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -92,7 +92,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="327" column="39" bodyfile="generated/Text.h" bodystart="327" bodyend="327"/>
+        <location file="generated/Text.h" line="244" column="39" bodyfile="generated/Text.h" bodystart="244" bodyend="244"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_repository_1ae9405326ef4149d1286af32e3bfbc889" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -107,7 +107,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="328" column="39" bodyfile="generated/Text.h" bodystart="328" bodyend="328"/>
+        <location file="generated/Text.h" line="245" column="39" bodyfile="generated/Text.h" bodystart="245" bodyend="245"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_repository_1a6e79938c72cf46ce9fada68873975094" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -122,7 +122,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="329" column="39" bodyfile="generated/Text.h" bodystart="329" bodyend="329"/>
+        <location file="generated/Text.h" line="246" column="39" bodyfile="generated/Text.h" bodystart="246" bodyend="246"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_repository_1a542d44995014f9d4658f81736da16b39" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -137,7 +137,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="330" column="39" bodyfile="generated/Text.h" bodystart="330" bodyend="330"/>
+        <location file="generated/Text.h" line="247" column="39" bodyfile="generated/Text.h" bodystart="247" bodyend="247"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_repository_1a9ed870e00198f1814abb571ad0eaad98" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -152,7 +152,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="331" column="39" bodyfile="generated/Text.h" bodystart="331" bodyend="331"/>
+        <location file="generated/Text.h" line="248" column="39" bodyfile="generated/Text.h" bodystart="248" bodyend="248"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_repository_1a43b7a69603f5cc35c9d610871e9c5659" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -167,7 +167,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="332" column="39" bodyfile="generated/Text.h" bodystart="332" bodyend="332"/>
+        <location file="generated/Text.h" line="249" column="39" bodyfile="generated/Text.h" bodystart="249" bodyend="249"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_repository_1a743c53596d7cb9c2800f3c124be199cd" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -182,8 +182,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="333" column="39" bodyfile="generated/Text.h" bodystart="333" bodyend="333"/>
-        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="996" endline="1001">TITGitProcessor::isValidUrl</referencedby>
+        <location file="generated/Text.h" line="250" column="39" bodyfile="generated/Text.h" bodystart="250" bodyend="250"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="1427" endline="1432">TITGitProcessor::isValidUrl</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_repository_1ad3d58f358143c80ccb2981cfa25c8295" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -198,8 +198,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="334" column="39" bodyfile="generated/Text.h" bodystart="334" bodyend="334"/>
-        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="996" endline="1001">TITGitProcessor::isValidUrl</referencedby>
+        <location file="generated/Text.h" line="251" column="39" bodyfile="generated/Text.h" bodystart="251" bodyend="251"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="1427" endline="1432">TITGitProcessor::isValidUrl</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_repository_1ab048cb574818168b7885304445ef00a2" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -214,8 +214,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="335" column="39" bodyfile="generated/Text.h" bodystart="335" bodyend="335"/>
-        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="996" endline="1001">TITGitProcessor::isValidUrl</referencedby>
+        <location file="generated/Text.h" line="252" column="39" bodyfile="generated/Text.h" bodystart="252" bodyend="252"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="1427" endline="1432">TITGitProcessor::isValidUrl</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_repository_1a32fb2e9c9ed7dd24da9fd7e773eaa7c0" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -230,8 +230,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="336" column="39" bodyfile="generated/Text.h" bodystart="336" bodyend="336"/>
-        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="996" endline="1001">TITGitProcessor::isValidUrl</referencedby>
+        <location file="generated/Text.h" line="253" column="39" bodyfile="generated/Text.h" bodystart="253" bodyend="253"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="1427" endline="1432">TITGitProcessor::isValidUrl</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_repository_1a1336d875f33e93843f70df3f4459bd8e" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -246,8 +246,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="337" column="39" bodyfile="generated/Text.h" bodystart="337" bodyend="337"/>
-        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="996" endline="1001">TITGitProcessor::isValidUrl</referencedby>
+        <location file="generated/Text.h" line="254" column="39" bodyfile="generated/Text.h" bodystart="254" bodyend="254"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="1427" endline="1432">TITGitProcessor::isValidUrl</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_repository_1ab1aacf86ab568c4890f24784a6bfc436" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -262,8 +262,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="338" column="39" bodyfile="generated/Text.h" bodystart="338" bodyend="338"/>
-        <referencedby refid="class_t_i_t_git_processor_1a2f26fd97f49a43027e2ce4c1d4833ecf" compoundref="_t_i_t_git_processor_8cpp" startline="1003" endline="1009">TITGitProcessor::getRepositoryName</referencedby>
+        <location file="generated/Text.h" line="255" column="39" bodyfile="generated/Text.h" bodystart="255" bodyend="255"/>
+        <referencedby refid="class_t_i_t_git_processor_1a2f26fd97f49a43027e2ce4c1d4833ecf" compoundref="_t_i_t_git_processor_8cpp" startline="1434" endline="1440">TITGitProcessor::getRepositoryName</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_repository_1ac1270bf701532fe23c56aad7eb39f167" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -278,8 +278,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="339" column="39" bodyfile="generated/Text.h" bodystart="339" bodyend="339"/>
-        <referencedby refid="class_t_i_t_git_processor_1a2f26fd97f49a43027e2ce4c1d4833ecf" compoundref="_t_i_t_git_processor_8cpp" startline="1003" endline="1009">TITGitProcessor::getRepositoryName</referencedby>
+        <location file="generated/Text.h" line="256" column="39" bodyfile="generated/Text.h" bodystart="256" bodyend="256"/>
+        <referencedby refid="class_t_i_t_git_processor_1a2f26fd97f49a43027e2ce4c1d4833ecf" compoundref="_t_i_t_git_processor_8cpp" startline="1434" endline="1440">TITGitProcessor::getRepositoryName</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_repository_1a48e43beb2e1da4f35c9a726882634fb5" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -294,8 +294,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="340" column="39" bodyfile="generated/Text.h" bodystart="340" bodyend="340"/>
-        <referencedby refid="class_t_i_t_git_processor_1a2f26fd97f49a43027e2ce4c1d4833ecf" compoundref="_t_i_t_git_processor_8cpp" startline="1003" endline="1009">TITGitProcessor::getRepositoryName</referencedby>
+        <location file="generated/Text.h" line="257" column="39" bodyfile="generated/Text.h" bodystart="257" bodyend="257"/>
+        <referencedby refid="class_t_i_t_git_processor_1a2f26fd97f49a43027e2ce4c1d4833ecf" compoundref="_t_i_t_git_processor_8cpp" startline="1434" endline="1440">TITGitProcessor::getRepositoryName</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -303,7 +303,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="generated/Text.h" line="320" column="1" bodyfile="generated/Text.h" bodystart="321" bodyend="341"/>
+    <location file="generated/Text.h" line="237" column="1" bodyfile="generated/Text.h" bodystart="238" bodyend="258"/>
     <listofallmembers>
       <member refid="structtext_1_1_repository_1a46be39cc3daf3ef3fcc067a2f5bd8317" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>defaultBranch</name></member>
       <member refid="structtext_1_1_repository_1a30b9745c236738a0f34378f8fde9a421" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>directoryNameEmpty</name></member>

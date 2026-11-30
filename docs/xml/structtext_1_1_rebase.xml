@@ -17,10 +17,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="282" column="39" bodyfile="generated/Text.h" bodystart="282" bodyend="282"/>
-        <referencedby refid="class_t_i_t_git_processor_1a105be427c9a7c56821909f00c9b60684" compoundref="_t_i_t_git_processor_8cpp" startline="196" endline="212">TITGitProcessor::readRebase</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1abc95a9635d301072e5eea63cfac3d4b7" compoundref="_t_i_t_git_processor_8cpp" startline="928" endline="935">TITGitProcessor::setRebaseAction</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a9633712d7bcc8011ed1d1cab2b81df0b" compoundref="_t_i_t_git_processor_8cpp" startline="959" endline="984">TITGitProcessor::setRebaseFiles</referencedby>
+        <location file="generated/Text.h" line="199" column="39" bodyfile="generated/Text.h" bodystart="199" bodyend="199"/>
+        <referencedby refid="class_t_i_t_git_processor_1a105be427c9a7c56821909f00c9b60684" compoundref="_t_i_t_git_processor_8cpp" startline="199" endline="215">TITGitProcessor::readRebase</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1abc95a9635d301072e5eea63cfac3d4b7" compoundref="_t_i_t_git_processor_8cpp" startline="1359" endline="1366">TITGitProcessor::setRebaseAction</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a9633712d7bcc8011ed1d1cab2b81df0b" compoundref="_t_i_t_git_processor_8cpp" startline="1390" endline="1415">TITGitProcessor::setRebaseFiles</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_rebase_1a864b49c8d51e6da04c1474759e45eb53" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -35,7 +35,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="283" column="39" bodyfile="generated/Text.h" bodystart="283" bodyend="283"/>
+        <location file="generated/Text.h" line="200" column="39" bodyfile="generated/Text.h" bodystart="200" bodyend="200"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_rebase_1abd4de068c7f2de87decc92fbff680440" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -50,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="284" column="39" bodyfile="generated/Text.h" bodystart="284" bodyend="284"/>
+        <location file="generated/Text.h" line="201" column="39" bodyfile="generated/Text.h" bodystart="201" bodyend="201"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_rebase_1a9102aba828f218123703909d657e6c40" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -65,9 +65,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="285" column="39" bodyfile="generated/Text.h" bodystart="285" bodyend="285"/>
-        <referencedby refid="class_t_i_t_git_processor_1a9633712d7bcc8011ed1d1cab2b81df0b" compoundref="_t_i_t_git_processor_8cpp" startline="959" endline="984">TITGitProcessor::setRebaseFiles</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a509dac559b9cff5d63d9d4a48ec15869" compoundref="_t_i_t_git_processor_8cpp" startline="937" endline="944">TITGitProcessor::setRebaseMessage</referencedby>
+        <location file="generated/Text.h" line="202" column="39" bodyfile="generated/Text.h" bodystart="202" bodyend="202"/>
+        <referencedby refid="class_t_i_t_git_processor_1a9633712d7bcc8011ed1d1cab2b81df0b" compoundref="_t_i_t_git_processor_8cpp" startline="1390" endline="1415">TITGitProcessor::setRebaseFiles</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a509dac559b9cff5d63d9d4a48ec15869" compoundref="_t_i_t_git_processor_8cpp" startline="1368" endline="1375">TITGitProcessor::setRebaseMessage</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_rebase_1aa0068bf4b52d55b9cd1b9825666d22cd" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -82,7 +82,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="286" column="39" bodyfile="generated/Text.h" bodystart="286" bodyend="286"/>
+        <location file="generated/Text.h" line="203" column="39" bodyfile="generated/Text.h" bodystart="203" bodyend="203"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -90,7 +90,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="generated/Text.h" line="280" column="1" bodyfile="generated/Text.h" bodystart="281" bodyend="287"/>
+    <location file="generated/Text.h" line="197" column="1" bodyfile="generated/Text.h" bodystart="198" bodyend="204"/>
     <listofallmembers>
       <member refid="structtext_1_1_rebase_1aa0068bf4b52d55b9cd1b9825666d22cd" prot="public" virt="non-virtual"><scope>text::Rebase</scope><name>drop</name></member>
       <member refid="structtext_1_1_rebase_1abd4de068c7f2de87decc92fbff680440" prot="public" virt="non-virtual"><scope>text::Rebase</scope><name>fixup</name></member>

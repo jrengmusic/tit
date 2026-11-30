@@ -134,6 +134,7 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 | @user-module | jam_tui               | Terminal user interface components, painted through the terminal graphics context                |
 | @user-module | jam_audio_devices     | JAM Audio Device Abstractions                                                                    |
 | @user-module | jam_subprocess        | JUCE-based subprocess launcher with streaming output and byte-cap truncation                     |
+| @user-module | jam_fuzzy             | Fuzzy search (Levenshtein) and fzf-algorithm matching engine                                     |
 +--------------+-----------------------+--------------------------------------------------------------------------------------------------+
 
 ## program module
@@ -163,6 +164,7 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 | jamTui              | jam_tui               |
 | jamAudioDevices     | jam_audio_devices     |
 | jamSubprocess       | jam_subprocess        |
+| jamFuzzy            | jam_fuzzy             |
 +---------------------+-----------------------+
 
 ## program user module

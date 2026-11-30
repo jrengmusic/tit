@@ -80,7 +80,7 @@
         </inbodydescription>
         <location file="TITStyle.h" line="11" column="10" bodyfile="TITStyle.cpp" bodystart="93" bodyend="113"/>
         <references refid="classjuce_1_1Label_1a3514f3dd83f249e6e7f786c910b89657a6f527cb4173167f0464b311a2dbcac5c">juce::Label::backgroundColourId</references>
-        <references refid="namespaceId_1aa96de46dae264dd113ab610f346b83ed" compoundref="_generated_8cpp" startline="114" endline="114">Id::footer</references>
+        <references refid="namespaceId_1aa96de46dae264dd113ab610f346b83ed" compoundref="_generated_8cpp" startline="112" endline="112">Id::footer</references>
         <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa9e8f2153757052c11cf9076010b97dcb">map::ColourId::footerViewBackgroundColourId</references>
         <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
         <references refid="_t_i_t_style_8cpp_1a4681268bf864257af870e0dc88a6b45c" compoundref="_t_i_t_style_8cpp" startline="27" endline="86">getHeaderColourId</references>
@@ -693,9 +693,9 @@
       <member refid="classjam_1_1StyleCustom_1a3ce0839fd7c40e8b945f81e931aad927" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawLineNumber</name></member>
       <member refid="classjuce_1_1LookAndFeel__V4_1a7d300866b9e9d3d3361ce396f18415e4" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawMenuBarBackground</name></member>
       <member refid="classjuce_1_1LookAndFeel__V4_1a152a502bdcf4e1a08d86582efb878c3e" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawMenuBarItem</name></member>
-      <member refid="classjam_1_1StyleCustom_1a0477d99eacacb788236321cdf50aeb5f" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPaneBackground</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a207f471311fff24c8f8656654e651e0d" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPaneBackground</name></member>
       <member refid="classjam_1_1StyleCustom_1a7cdcee88d3a5af52e6973b58ed1e7a57" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPaneEdge</name></member>
-      <member refid="classjam_1_1StyleCustom_1a0a1ce19690360ab1e48fc4dd15af28d2" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPaneOutline</name></member>
+      <member refid="classjam_1_1StyleTerminal_1adeaea2800a8ed9a417f60353b0f58d21" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPaneOutline</name></member>
       <member refid="classjuce_1_1LookAndFeel__V4_1a15e08b46826705d4521a3ac11c009a42" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawPointer</name></member>
       <member refid="classjam_1_1StyleTerminal_1a0083b587d86636c9bb279bee560771b5" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPopupMenuBackground</name></member>
       <member refid="classjuce_1_1LookAndFeel__V2_1a1e93263d082a40f8c900ccb7d6810bdc" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPopupMenuBackgroundWithOptions</name></member>
@@ -729,7 +729,7 @@
       <member refid="classjuce_1_1LookAndFeel__V4_1acd8a22fc98e5ea0e261c065d83a5a7f3" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawTickBox</name></member>
       <member refid="classjuce_1_1LookAndFeel__V4_1a064eecb436ef4a5278248e1602046d91" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawToggleButton</name></member>
       <member refid="classjuce_1_1LookAndFeel__V4_1addb59dd20eca272f05e385d524d10bce" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawTooltip</name></member>
-      <member refid="classjuce_1_1LookAndFeel__V3_1a16651cb16e226038f3ba131d8c48d566" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawTreeviewPlusMinusBox</name></member>
+      <member refid="classjam_1_1StyleTerminal_1abbb8dd9f03f32ac3580e15494c489daf" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawTreeviewPlusMinusBox</name></member>
       <member refid="classjuce_1_1LookAndFeel__V2_1a47d8c83dc6ce9e93a31d8a36a4b50a4a" prot="public" virt="virtual"><scope>TITStyle</scope><name>fillResizableWindowBackground</name></member>
       <member refid="classjuce_1_1LookAndFeel__V2_1a800e19546bf3feff5548889417c63ef3" prot="public" virt="virtual"><scope>TITStyle</scope><name>fillTabButtonShape</name></member>
       <member refid="classjuce_1_1LookAndFeel__V4_1a0e5d53bb73cd5ba6730e88f596fcad0e" prot="public" virt="virtual"><scope>TITStyle</scope><name>fillTextEditorBackground</name></member>

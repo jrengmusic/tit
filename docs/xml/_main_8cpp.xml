@@ -223,7 +223,7 @@
         <references refid="_logo_8cpp_1aa4f64d5682262d98f401c260e40268ad" compoundref="_logo_8cpp" startline="3" endline="15">getLogo</references>
         <references refid="structChars_1a4691bc69052e757e7325970098922899">Chars::newline</references>
         <references refid="namespacefiles_1af9cee358b02a31fced5538c286eb56a1">files::styleSheet</references>
-        <references refid="namespacefiles_1a419118408a0417d17e9f3ea4aff4e8f4" compoundref="_generated_8cpp" startline="126" endline="126">files::titcHelp</references>
+        <references refid="namespacefiles_1a419118408a0417d17e9f3ea4aff4e8f4" compoundref="_generated_8cpp" startline="170" endline="170">files::titcHelp</references>
         <references refid="_main_8cpp_1a25aaece57190448f6fa002b2a0ee1320" compoundref="_main_8cpp" startline="41" endline="64">writeHelp</references>
         <referencedby refid="_main_8cpp_1ae9d877f9869f83faff0544aedad5fc64" compoundref="_main_8cpp" startline="84" endline="99">getFlags</referencedby>
         <referencedby refid="_main_8cpp_1afb02b5626c49184a9490e83715fd7d5c" compoundref="_main_8cpp" startline="111" endline="126">runArguments</referencedby>

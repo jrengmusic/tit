@@ -111,6 +111,59 @@
 
 ## SPRINT HISTORY
 
+## Sprint 27: Stage 4 — Lock-Free `ConsoleView`/`InputView`, Two-Pane `HistoryView`, 1-Cell Scrollbar, `< 1s` Startup (`scout`), Independent Audit Remediation & Doxygen Pass ✅
+
+**Date:** 2026-11-30
+**Duration:** not recorded
+
+### Agents Participated
+- TELECASTER: Stage 4 implementation (`ConsoleView`/`InputView` wiring, two-pane `jam::MatrixComponent` `HistoryView`, `TimelinePane`, `FilesPane`, `ViewerPane`, `SearchBar`, `CommitInspectModal`, `HelpModal`), 1-cell `StyleTerminal` scrollbar fix, `scout` startup profiling and `< 1s` optimization, contract filtering of independent Auditor findings, full remediation, comprehensive header Doxygen pass (0 warnings), and `ARCHITECTURE.md`/`SPEC.md`/`TRACKER.md` updates.
+- Independent read-only Auditor subagent (**CAROL Contract Auditor**): unbiased contract audit against `MANIFESTO.md`, `CODING.md`, `NAMES.md`, `SPEC.md`, and `ARCHITECTURE.md` across all Stage 4 `tit` and `jam` files.
+
+### Files Modified
+**JAM (`~/Documents/Poems/dev/jam/`):**
+- `cast/core.md` (+ regenerated `generated/jam_Core.h`) — added box-drawing and disclosure glyphs (`boxTopLeft`, `boxTopRight`, `boxBottomLeft`, `boxBottomRight`, `boxVertical`, `boxTeeRight`, `triangleRight`, `triangleDown`).
+- `jam_gui/layout/jam_PaneComponent.{h,cpp}` — added `focusOfChildComponentChanged()` -> `repaint()` so focus-aware pane outlines update immediately on keyboard focus transitions.
+- `jam_terminal/style/jam_StyleTerminal.{h,cpp}` — implemented `drawPaneBackground()`, `drawPaneOutline()`, `drawTreeviewPlusMinusBox()`, `getDefaultScrollbarWidth()` (`1`), `getMinimumScrollbarThumbSize()` (`1`), and `drawScrollbar()` (paints 1-cell thumb first on blank cells, then track outside thumb span).
+
+**TIT (`~/Documents/Poems/dev/tit/`):**
+- `project-info.md`, `cast/{identifiers,git,text,spell}.md` (+ regenerated `Source/generated/*`), `Source/style.css`, `Source/user.md` — linked `jam_fuzzy`, added `HistoryState` (`browse`/`inspect`), `HistoryModal`, `commitFiles`/`isLoaded`/`previewCommand`, metadata-only `historyLog`, on-demand `commitFiles`, History CSS metrics & `--PaneComponent--*` colours, and Vim History bindings (`ctrl+h`, `ctrl+l`, `ctrl+w <`/`>`/`=`/`w`, `]c`/`[c`, `n`/`N`, `t`/`v`/`s`/`w`/`c`/`H`/`K`/`?`).
+- `Source/TITRunProcessor.{h,cpp}` — collapsed double reset into `resetBuffer()`, added continuous `triggerAsyncUpdate()` drain in `process() noexcept`, and lazy `prepare()` on first `run()`.
+- `Source/TITGitProcessor.{h,cpp}` — switched `historyLog` to metadata-only + on-demand cached `readCommitFiles()`, batched `flushRecords()`, removed `patch`/`versions` eager startup `prepare()`, removed fake-carrier `PreviewRequest` and `onSplitAnsi` `callAsync` in favor of single `ByteFIFO` -> `feedCompletion` routing, enforced both `maxPreviewBytes` and `maxPreviewLines`, replaced non-portable `cat -- ` with cross-platform `juce::File::loadFileAsString()`, fixed `readChanges()` to reuse `addUnsavedChanges()`, aligned all verb names (`setShellExit`, `runNextCommandLine`, `setRecords`, `addFileEntries`, `getFileEntries`, `getPreviewLine`, `getSizeText`, `getSplitDiff`), replaced raw `[]`/`it`/`.second`/`[&]`/raw ANSI-UTF8 literals, and added comprehensive header Doxygen.
+- `Source/TITProcessor.{h,cpp}` (deleted `Source/TITProcessorHistory.cpp`) — consolidated into one translation unit per `CODING.md`, replaced `performInput()` and `cancelMode()` chains with `inputHandlers` `Function::Map` and ordered step array, moved `pendingInputCommand` into `TITModel` (`Id::command`), removed `StyleManager::getConfig()` from `setHeader()`, gated footer/preview updates to eliminate State 1 header flicker, wired `historyNextHunk`/`historyPrevHunk`/`historyNextMatch`/`historyPrevMatch`, and completed header Doxygen.
+- `Source/TITModel.{h,cpp}` — added SSOT `getActiveCommit()` and `getActiveFile()`, removed dead `menuModesText`/`allMenuModesText` and duplicate `tables.removeChild()`, fixed `getKeysTree()` `UPPER_SNAKE_CASE` identifier conversion, and completed header Doxygen.
+- `Source/HistoryView.{h,cpp}`, `Source/TimelinePane.{h,cpp}`, `Source/FilesPane.{h,cpp}`, `Source/ViewerPane.{h,cpp}`, `Source/SearchBar.{h,cpp}`, `Source/CommitInspectModal.{h,cpp}`, `Source/HelpModal.{h,cpp}`, `Source/TITView.{h,cpp}` — refactored to stateless `jam::MatrixComponent` + `jam::PaneComponent` (`END` pattern) with `StyleCustom::getMetric()` split clamping (`minLeftWidth`/`minRightWidth`), `juce::Value`-bound `SearchBar`, `jam::HashMap` status colour lookup, bounds-checked `.at()`, structured bindings, `.compare()` text checks, and zero-warning Doxygen.
+- `ARCHITECTURE.md`, `SPEC.md`, `carol/TRACKER.md` — synced to Stage 4 codebase SSOT and documented the provisional History Explorer design (from superseded Stage 4 plan) slated for next-sprint design discussion.
+
+### Alignment Check
+- [x] BLESSED principles followed — single `ByteFIFO` -> `feedCompletion` async pipeline, zero fake-carrier structs, zero `callAsync`, zero manual state outside `TITModel`, one-object-one-TU restored.
+- [x] NAMES.md & CODING.md adhered — verb contract (`set*`/`get*`/`add*`/`run*`), `.at()` bounds checking, structured bindings, `jam::HashMap` / `jam::Function::Map` dispatch, explicit lambda captures, `Chars::*` vocabulary.
+- [x] Performance verified (`scout`) — startup to ready menu reduced from `1499ms` to `731ms` (Debug build, `< 1s` target met); `diffcore_rename_extended` and `builtin_diffstat` eliminated from startup path.
+- [x] Doxygen verified — `doxygen` with `WARN_AS_ERROR=YES` exits `0` with zero warnings across all 12 touched headers.
+
+### Problems Solved
+- **Missing 1-cell scrollbar:** `TerminalGraphicsContext::fillCells()` only writes blank cells; drawing the vertical track before the thumb caused the thumb `fillRect()` to be dropped. Painting the thumb first and track outside the thumb span restored crisp 1-cell scrollbars.
+- **Slow startup (`1499ms -> 731ms` Debug):** `scout` profiling pinpointed `git log -M --raw --numstat` (`diffcore_rename_extended` + `builtin_diffstat` + `git_inflate`), 5× eager `TerminalBuffer::prepare()` (65k rows each), and per-record `Id::numRecords` wakeups. Switching to metadata-only `historyLog` + cached on-demand `readCommitFiles()`, lazy `patch`/`versions` prepare, and batched `flushRecords()` cut startup in half.
+- **Header flicker & delayed focus borders:** Gated `requestFilePreview()` to `map::HistoryState::inspect`, skipped no-op `Id::footer` writes, and added `jam::PaneComponent::focusOfChildComponentChanged()` -> `repaint()`.
+- **13 independent Auditor findings resolved:** Merged `TITProcessorHistory.cpp`, removed `PreviewRequest`/`onSplitAnsi`/`callAsync`, clamped split bounds via `minLeftWidth`/`minRightWidth`, added `ctrl+w <` and `]c`/`[c`/`n`/`N`, replaced `"cat -- "`, fixed `readChanges()` blank rows, and cleared all DRY/naming/bounds/branch-chain violations.
+
+### State for Continuation
+- `cast cast/spell.md --debug` passes cleanly (exit `0`, zero warnings, installed to `~/.local/bin/tit`).
+- Next sprint: review and refine the provisional History Explorer UX design with ARCHITECT, then proceed to **Stage 4b** (`BranchView`, `ConflictView`, interactive rebase UI, setup wizard, clear-input confirm, auto-update timer) and **Stage 5** (Runtime QC matrix).
+- Uncommitted working-tree changes span `tit` and `jam`; ARCHITECT to commit manually.
+
+### Debts Paid
+- Removed `StyleManager::getConfig()` layer violation in `TITProcessor::setHeader()` (deferred from Sprint 26).
+- Consolidated `TITProcessor` into a single translation unit and unified all async worker results onto `ByteFIFO` -> `feedCompletion`.
+- Completed comprehensive zero-warning Doxygen across all 12 touched `tit` headers.
+
+### Debts Deferred
+- Clear-input confirmation (`isClearConfirmActive`) → Stage 4b.
+- Auto-update background poll timer (`SPEC` §5.2.7) → Stage 4b.
+- `TITView` `panel->findChildWithID()` (Stage 1 pre-existing; awaits declarative `ViewPanel` visibility binding).
+
+---
+
 ## Sprint 26: Stage 3 — Menu Execution, Shortcuts, Scoped `MessageBox`, Confirmations, Preferences, Audit & Doxygen ✅
 
 **Date:** 2026-11-30

@@ -87,7 +87,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="210" column="5" bodyfile="generated/Identifiers.h" bodystart="211" bodyend="221"/>
+        <location file="generated/Identifiers.h" line="254" column="5" bodyfile="generated/Identifiers.h" bodystart="255" bodyend="265"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -103,19 +103,19 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="198" column="5" bodyfile="generated/Identifiers.h" bodystart="198" bodyend="208"/>
+        <location file="generated/Identifiers.h" line="242" column="5" bodyfile="generated/Identifiers.h" bodystart="242" bodyend="252"/>
         <references refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d">jam::Bimap&lt; int &gt;::Bimap</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a5de5311b60a15a18449a7b553d1f1f1c" compoundref="_identifiers_8h" startline="215">conflicted</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a1804fb2a1f4b09d60dfbdb507071ca04" compoundref="_identifiers_8h" startline="218">dirtyOperation</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a5de5311b60a15a18449a7b553d1f1f1c" compoundref="_identifiers_8h" startline="259">conflicted</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a1804fb2a1f4b09d60dfbdb507071ca04" compoundref="_identifiers_8h" startline="262">dirtyOperation</references>
         <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a9a3ec9c37fcacd2ca8a02d5258d1974d" compoundref="_identifiers_8h" startline="214">merging</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4ab1484bd8c4565c26232ab23cf05128ea" compoundref="_identifiers_8h" startline="213">normal</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a461932d4d9be5693ea0fbc0848ab4352" compoundref="_identifiers_8h" startline="212">notRepo</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a78027322167af43c706456817c9e71df" compoundref="_identifiers_8h" startline="220">pinned</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4afeccfff44547945bdbb5506590686a9f" compoundref="_identifiers_8h" startline="216">rebasing</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4adb0209764d7b02cc0201b86a3306f432" compoundref="_identifiers_8h" startline="219">rewinding</references>
-        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a23f7286223cfcdf16647acf3981e3847" compoundref="_identifiers_8h" startline="217">timeTraveling</references>
-        <referencedby refid="structmap_1_1_operation_1aee2c853bf5e13faabefdc0823699d7d3" compoundref="_identifiers_8h" startline="223" endline="226">getInstance</referencedby>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a9a3ec9c37fcacd2ca8a02d5258d1974d" compoundref="_identifiers_8h" startline="258">merging</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4ab1484bd8c4565c26232ab23cf05128ea" compoundref="_identifiers_8h" startline="257">normal</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a461932d4d9be5693ea0fbc0848ab4352" compoundref="_identifiers_8h" startline="256">notRepo</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a78027322167af43c706456817c9e71df" compoundref="_identifiers_8h" startline="264">pinned</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4afeccfff44547945bdbb5506590686a9f" compoundref="_identifiers_8h" startline="260">rebasing</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4adb0209764d7b02cc0201b86a3306f432" compoundref="_identifiers_8h" startline="263">rewinding</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a23f7286223cfcdf16647acf3981e3847" compoundref="_identifiers_8h" startline="261">timeTraveling</references>
+        <referencedby refid="structmap_1_1_operation_1aee2c853bf5e13faabefdc0823699d7d3" compoundref="_identifiers_8h" startline="267" endline="270">getInstance</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -131,9 +131,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="223" column="22" bodyfile="generated/Identifiers.h" bodystart="223" bodyend="226"/>
+        <location file="generated/Identifiers.h" line="267" column="22" bodyfile="generated/Identifiers.h" bodystart="267" bodyend="270"/>
         <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
-        <references refid="structmap_1_1_operation_1ac227144a88968d9777c9fda064eb741e" compoundref="_identifiers_8h" startline="198" endline="208">Operation</references>
+        <references refid="structmap_1_1_operation_1ac227144a88968d9777c9fda064eb741e" compoundref="_identifiers_8h" startline="242" endline="252">Operation</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -180,7 +180,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="generated/Identifiers.h" line="196" column="1" bodyfile="generated/Identifiers.h" bodystart="197" bodyend="227"/>
+    <location file="generated/Identifiers.h" line="240" column="1" bodyfile="generated/Identifiers.h" bodystart="241" bodyend="271"/>
     <listofallmembers>
       <member refid="classjam_1_1Bimap_1a7501b0f4d75ed7f108044179e60597fb" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>add</name></member>
       <member refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>Bimap</name></member>

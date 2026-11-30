@@ -99,7 +99,7 @@
         <references refid="classjuce_1_1RectanglePlacement_1ac398a0d4134e345f82b913e485c2989ba96561be3051169c3a5688b0ea3421a45">juce::RectanglePlacement::centred</references>
         <references refid="structjam_1_1Svg_1a6a983fbb2d658cd9250615bee4ef831a">jam::Svg::getDrawable</references>
         <references refid="_logo_8cpp_1aa4f64d5682262d98f401c260e40268ad" compoundref="_logo_8cpp" startline="3" endline="15">getLogo</references>
-        <references refid="namespacefiles_1a76763968fcf29b7ba8cde9cfb6fc0686" compoundref="_generated_8cpp" startline="154" endline="154">files::titcLogo</references>
+        <references refid="namespacefiles_1a76763968fcf29b7ba8cde9cfb6fc0686" compoundref="_generated_8cpp" startline="198" endline="198">files::titcLogo</references>
         <referencedby refid="_logo_8cpp_1aa4f64d5682262d98f401c260e40268ad" compoundref="_logo_8cpp" startline="3" endline="15">getLogo</referencedby>
         <referencedby refid="class_banner_view_1a5dbcb6a75fca665c51737225c33401e3" compoundref="_banner_view_8cpp" startline="37" endline="51">BannerView::resized</referencedby>
         <referencedby refid="_main_8cpp_1a25aaece57190448f6fa002b2a0ee1320" compoundref="_main_8cpp" startline="41" endline="64">writeHelp</referencedby>

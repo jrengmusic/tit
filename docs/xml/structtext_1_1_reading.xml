@@ -10,15 +10,15 @@
         <argsstring></argsstring>
         <name>dateFormat</name>
         <qualifiedname>text::Reading::dateFormat</qualifiedname>
-        <initializer>{ &quot;%d-%b %H:%M&quot;                      }</initializer>
+        <initializer>{ &quot;%d-%b %H:%M&quot;                                                                                                                                                                         }</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="239" column="39" bodyfile="generated/Text.h" bodystart="239" bodyend="239"/>
-        <referencedby refid="class_t_i_t_git_processor_1a3927e87c94ba616497e3f6e60b7d800e" compoundref="_t_i_t_git_processor_8cpp" startline="324" endline="345">TITGitProcessor::addCommits</referencedby>
+        <location file="generated/Text.h" line="131" column="39" bodyfile="generated/Text.h" bodystart="131" bodyend="131"/>
+        <referencedby refid="class_t_i_t_git_processor_1a3927e87c94ba616497e3f6e60b7d800e" compoundref="_t_i_t_git_processor_8cpp" startline="377" endline="428">TITGitProcessor::addCommits</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a56d081929863244e939c530c8d29e4be" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -26,16 +26,18 @@
         <argsstring></argsstring>
         <name>addedMark</name>
         <qualifiedname>text::Reading::addedMark</qualifiedname>
-        <initializer>{ &quot;+&quot;                                }</initializer>
+        <initializer>{ &quot;+&quot;                                                                                                                                                                                   }</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="240" column="39" bodyfile="generated/Text.h" bodystart="240" bodyend="240"/>
-        <referencedby refid="class_t_i_t_git_processor_1aa34906d074f0a47547e806bc056cf255" compoundref="_t_i_t_git_processor_8cpp" startline="347" endline="362">TITGitProcessor::addFiles</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a7f2105f313cb623e2df8a31d0e5f7154" compoundref="_t_i_t_git_processor_8cpp" startline="141" endline="157">TITGitProcessor::readChanges</referencedby>
+        <location file="generated/Text.h" line="132" column="39" bodyfile="generated/Text.h" bodystart="132" bodyend="132"/>
+        <referencedby refid="class_t_i_t_git_processor_1a4539c4ee6c477daaf3c22eaeb0661d66" compoundref="_t_i_t_git_processor_8cpp" startline="327" endline="375">TITGitProcessor::addUnsavedChanges</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1affc200361e6a981589b80f19ea9be29c" compoundref="_t_i_t_git_processor_8cpp" startline="435" endline="455">TITGitProcessor::emitFileEntries</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a7f2105f313cb623e2df8a31d0e5f7154" compoundref="_t_i_t_git_processor_8cpp" startline="144" endline="160">TITGitProcessor::readChanges</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a54b36f2d49d61cb532ef4cc8ec73eab9" compoundref="_t_i_t_processor_history_8cpp" startline="29" endline="64">TITProcessor::requestFilePreview</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a9bdc37c45e7ef081f0113b95eb339c91" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -43,15 +45,15 @@
         <argsstring></argsstring>
         <name>deletedMark</name>
         <qualifiedname>text::Reading::deletedMark</qualifiedname>
-        <initializer>{ &quot;-&quot;                                }</initializer>
+        <initializer>{ &quot;-&quot;                                                                                                                                                                                   }</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="241" column="39" bodyfile="generated/Text.h" bodystart="241" bodyend="241"/>
-        <referencedby refid="class_t_i_t_git_processor_1aa34906d074f0a47547e806bc056cf255" compoundref="_t_i_t_git_processor_8cpp" startline="347" endline="362">TITGitProcessor::addFiles</referencedby>
+        <location file="generated/Text.h" line="133" column="39" bodyfile="generated/Text.h" bodystart="133" bodyend="133"/>
+        <referencedby refid="class_t_i_t_git_processor_1affc200361e6a981589b80f19ea9be29c" compoundref="_t_i_t_git_processor_8cpp" startline="435" endline="455">TITGitProcessor::emitFileEntries</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a09153b02830662af565d138f4fd0d5b6" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -59,14 +61,14 @@
         <argsstring></argsstring>
         <name>copySuccess</name>
         <qualifiedname>text::Reading::copySuccess</qualifiedname>
-        <initializer>{ &quot;\xe2\x9c\x93 Copied to clipboard&quot; }</initializer>
+        <initializer>{ &quot;\xe2\x9c\x93 Copied to clipboard&quot;                                                                                                                                                    }</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="242" column="39" bodyfile="generated/Text.h" bodystart="242" bodyend="242"/>
+        <location file="generated/Text.h" line="134" column="39" bodyfile="generated/Text.h" bodystart="134" bodyend="134"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a3e1dd85c8529593a9025c70b1a5aeadd" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -74,15 +76,16 @@
         <argsstring></argsstring>
         <name>noCommitMatches</name>
         <qualifiedname>text::Reading::noCommitMatches</qualifiedname>
-        <initializer>{ &quot;No commit matches&quot;                }</initializer>
+        <initializer>{ &quot;No commit matches&quot;                                                                                                                                                                   }</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="243" column="39" bodyfile="generated/Text.h" bodystart="243" bodyend="243"/>
-        <referencedby refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="76" endline="96">HistoryView::registerEvents</referencedby>
+        <location file="generated/Text.h" line="135" column="39" bodyfile="generated/Text.h" bodystart="135" bodyend="135"/>
+        <referencedby refid="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" compoundref="_timeline_pane_8cpp" startline="15" endline="39">TimelinePane::paint</referencedby>
+        <referencedby refid="class_history_view_1a0301d4534a528ed203ba8d88ee106ca4" compoundref="_history_view_8cpp" startline="324" endline="411">HistoryView::registerEvents</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1aedf71e6000d60b4dc917fb656dfbd5ce" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -90,16 +93,19 @@
         <argsstring></argsstring>
         <name>hashPlaceholder</name>
         <qualifiedname>text::Reading::hashPlaceholder</qualifiedname>
-        <initializer>{ &quot;%s&quot;                               }</initializer>
+        <initializer>{ &quot;%s&quot;                                                                                                                                                                                  }</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="244" column="39" bodyfile="generated/Text.h" bodystart="244" bodyend="244"/>
-        <referencedby refid="class_t_i_t_git_processor_1ae0844cbf1f2c1a8c42d099ad84ed0c35" compoundref="_t_i_t_git_processor_8cpp" startline="364" endline="385">TITGitProcessor::addConflictFile</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a7382f88086d429686e9caefa1268fd57" compoundref="_t_i_t_git_processor_8cpp" startline="406" endline="425">TITGitProcessor::getBranchDetails</referencedby>
+        <location file="generated/Text.h" line="136" column="39" bodyfile="generated/Text.h" bodystart="136" bodyend="136"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae0844cbf1f2c1a8c42d099ad84ed0c35" compoundref="_t_i_t_git_processor_8cpp" startline="795" endline="816">TITGitProcessor::addConflictFile</referencedby>
+        <referencedby refid="class_t_i_t_processor_1af0fe8c9639cea1083cb961a10e02cd63" compoundref="_t_i_t_processor_history_8cpp" startline="66" endline="75">TITProcessor::copyToClipboardWithToast</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a7382f88086d429686e9caefa1268fd57" compoundref="_t_i_t_git_processor_8cpp" startline="837" endline="856">TITGitProcessor::getBranchDetails</referencedby>
+        <referencedby refid="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" compoundref="_timeline_pane_8cpp" startline="15" endline="39">TimelinePane::paint</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a5fc9d27c96b1b8027c467bcb7bf62946" compoundref="_t_i_t_git_processor_8cpp" startline="552" endline="579">TITGitProcessor::readCompare</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a7ab2c17e478f29a049646b012c2822ea" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -107,29 +113,404 @@
         <argsstring></argsstring>
         <name>historyProgress</name>
         <qualifiedname>text::Reading::historyProgress</qualifiedname>
-        <initializer>{ &quot;History %s/%s&quot;                    }</initializer>
+        <initializer>{ &quot;History %s/%s&quot;                                                                                                                                                                       }</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="245" column="39" bodyfile="generated/Text.h" bodystart="245" bodyend="245"/>
+        <location file="generated/Text.h" line="137" column="39" bodyfile="generated/Text.h" bodystart="137" bodyend="137"/>
       </memberdef>
-      <memberdef kind="variable" id="structtext_1_1_reading_1a534f3d0b2f7bc5994fb775fe9ceadcf7" prot="public" static="yes" constexpr="yes" mutable="no">
+      <memberdef kind="variable" id="structtext_1_1_reading_1a855bccc8d8fd186c5d1d4ea5868e936a" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
-        <definition>const char* const text::Reading::fileHistoryProgress</definition>
+        <definition>const char* const text::Reading::unsavedChanges</definition>
         <argsstring></argsstring>
-        <name>fileHistoryProgress</name>
-        <qualifiedname>text::Reading::fileHistoryProgress</qualifiedname>
-        <initializer>{ &quot;Files %s/%s&quot;                      }</initializer>
+        <name>unsavedChanges</name>
+        <qualifiedname>text::Reading::unsavedChanges</qualifiedname>
+        <initializer>{ &quot;Unsaved Changes&quot;                                                                                                                                                                     }</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="246" column="39" bodyfile="generated/Text.h" bodystart="246" bodyend="246"/>
+        <location file="generated/Text.h" line="138" column="39" bodyfile="generated/Text.h" bodystart="138" bodyend="138"/>
+        <referencedby refid="class_t_i_t_git_processor_1a4539c4ee6c477daaf3c22eaeb0661d66" compoundref="_t_i_t_git_processor_8cpp" startline="327" endline="375">TITGitProcessor::addUnsavedChanges</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a1960e4379d6fa8f2ccfc736092535a19" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::unsavedBadge</definition>
+        <argsstring></argsstring>
+        <name>unsavedBadge</name>
+        <qualifiedname>text::Reading::unsavedBadge</qualifiedname>
+        <initializer>{ &quot;UNSAVED&quot;                                                                                                                                                                             }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="139" column="39" bodyfile="generated/Text.h" bodystart="139" bodyend="139"/>
+        <referencedby refid="class_t_i_t_git_processor_1a4539c4ee6c477daaf3c22eaeb0661d66" compoundref="_t_i_t_git_processor_8cpp" startline="327" endline="375">TITGitProcessor::addUnsavedChanges</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a5fc9d27c96b1b8027c467bcb7bf62946" compoundref="_t_i_t_git_processor_8cpp" startline="552" endline="579">TITGitProcessor::readCompare</referencedby>
+        <referencedby refid="class_t_i_t_processor_1abc3f2f656ac78aee22594b53d0ae5d7e" compoundref="_t_i_t_processor_history_8cpp" startline="77" endline="200">TITProcessor::registerHistoryCommands</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a9fa20969f67a766b7708bc11ed78722b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::currentBadge</definition>
+        <argsstring></argsstring>
+        <name>currentBadge</name>
+        <qualifiedname>text::Reading::currentBadge</qualifiedname>
+        <initializer>{ &quot;Current&quot;                                                                                                                                                                             }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="140" column="39" bodyfile="generated/Text.h" bodystart="140" bodyend="140"/>
+        <referencedby refid="class_timeline_pane_1a76f3e75f11afb90d27be66a7474e14e8" compoundref="_timeline_pane_8cpp" startline="209" endline="247">TimelinePane::paintListBoxItem</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a02058042bca37e9d3fef78e7776f7f22" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::noCommitsYet</definition>
+        <argsstring></argsstring>
+        <name>noCommitsYet</name>
+        <qualifiedname>text::Reading::noCommitsYet</qualifiedname>
+        <initializer>{ &quot;No commits yet&quot;                                                                                                                                                                      }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="141" column="39" bodyfile="generated/Text.h" bodystart="141" bodyend="141"/>
+        <referencedby refid="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" compoundref="_timeline_pane_8cpp" startline="15" endline="39">TimelinePane::paint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a4c2c831b8ad2826c4fe81021db5820ba" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::timelineTitle</definition>
+        <argsstring></argsstring>
+        <name>timelineTitle</name>
+        <qualifiedname>text::Reading::timelineTitle</qualifiedname>
+        <initializer>{ &quot;[1] TIMELINE&quot;                                                                                                                                                                        }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="142" column="39" bodyfile="generated/Text.h" bodystart="142" bodyend="142"/>
+        <referencedby refid="class_timeline_pane_1a452056ac474b708d568d0e039098bd91" compoundref="_timeline_pane_8cpp" startline="3" endline="13">TimelinePane::TimelinePane</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a09b2b5f7148981c412073f20e35bdd2e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::filesTitle</definition>
+        <argsstring></argsstring>
+        <name>filesTitle</name>
+        <qualifiedname>text::Reading::filesTitle</qualifiedname>
+        <initializer>{ &quot;[2] FILES&quot;                                                                                                                                                                           }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="143" column="39" bodyfile="generated/Text.h" bodystart="143" bodyend="143"/>
+        <referencedby refid="class_files_pane_1a5cf36a6206d7c07d58ffa986f7ae03c3" compoundref="_files_pane_8cpp" startline="95" endline="107">FilesPane::FilesPane</referencedby>
+        <referencedby refid="class_files_pane_1a1c4d057a3d6506c2040533c419a30173" compoundref="_files_pane_8cpp" startline="405" endline="411">FilesPane::updateTitle</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a3677c3fde3a19bbd493093ada2b3aa1b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::filesInspectTitle</definition>
+        <argsstring></argsstring>
+        <name>filesInspectTitle</name>
+        <qualifiedname>text::Reading::filesInspectTitle</qualifiedname>
+        <initializer>{ &quot;[1] FILES&quot;                                                                                                                                                                           }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="144" column="39" bodyfile="generated/Text.h" bodystart="144" bodyend="144"/>
+        <referencedby refid="class_files_pane_1a1c4d057a3d6506c2040533c419a30173" compoundref="_files_pane_8cpp" startline="405" endline="411">FilesPane::updateTitle</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a94c8a93fa9a000ca433f0d66c14ae764" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::viewerTitle</definition>
+        <argsstring></argsstring>
+        <name>viewerTitle</name>
+        <qualifiedname>text::Reading::viewerTitle</qualifiedname>
+        <initializer>{ &quot;[2] VIEWER&quot;                                                                                                                                                                          }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="145" column="39" bodyfile="generated/Text.h" bodystart="145" bodyend="145"/>
+        <referencedby refid="class_viewer_pane_1a8bd39da41a13415a7a8f774dd039563f" compoundref="_viewer_pane_8cpp" startline="162" endline="181">ViewerPane::updateTitle</referencedby>
+        <referencedby refid="class_viewer_pane_1acaccfb70626d188f25747713b7ad3e04" compoundref="_viewer_pane_8cpp" startline="3" endline="16">ViewerPane::ViewerPane</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1ae6a9823558324bce7ea7c64c95435954" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::allFilesToggle</definition>
+        <argsstring></argsstring>
+        <name>allFilesToggle</name>
+        <qualifiedname>text::Reading::allFilesToggle</qualifiedname>
+        <initializer>{ &quot;[t] All Files&quot;                                                                                                                                                                       }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="146" column="39" bodyfile="generated/Text.h" bodystart="146" bodyend="146"/>
+        <referencedby refid="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" compoundref="_files_pane_8cpp" startline="114" endline="148">FilesPane::paint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a0a7dd576ea3c01eabdc79de0ccaf84bd" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::changedFilesToggle</definition>
+        <argsstring></argsstring>
+        <name>changedFilesToggle</name>
+        <qualifiedname>text::Reading::changedFilesToggle</qualifiedname>
+        <initializer>{ &quot;[t] Changed Files&quot;                                                                                                                                                                   }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="147" column="39" bodyfile="generated/Text.h" bodystart="147" bodyend="147"/>
+        <referencedby refid="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" compoundref="_files_pane_8cpp" startline="114" endline="148">FilesPane::paint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1aaea6b294ea778d3780fb5262ce0c6697" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::fullMessageHint</definition>
+        <argsstring></argsstring>
+        <name>fullMessageHint</name>
+        <qualifiedname>text::Reading::fullMessageHint</qualifiedname>
+        <initializer>{ &quot;[K: Full Message...]&quot;                                                                                                                                                                }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="148" column="39" bodyfile="generated/Text.h" bodystart="148" bodyend="148"/>
+        <referencedby refid="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" compoundref="_files_pane_8cpp" startline="114" endline="148">FilesPane::paint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1ad6fee1c44bfede4e93d0fc20d7c97d41" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::splitDiffBadge</definition>
+        <argsstring></argsstring>
+        <name>splitDiffBadge</name>
+        <qualifiedname>text::Reading::splitDiffBadge</qualifiedname>
+        <initializer>{ &quot;[Split Diff \xe2\x94\x82 v: Full File]&quot;                                                                                                                                              }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="149" column="39" bodyfile="generated/Text.h" bodystart="149" bodyend="149"/>
+        <referencedby refid="class_viewer_pane_1a8bd39da41a13415a7a8f774dd039563f" compoundref="_viewer_pane_8cpp" startline="162" endline="181">ViewerPane::updateTitle</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a13d4f9dee63f24d9e098efb1b31b4ffe" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::inlineDiffBadge</definition>
+        <argsstring></argsstring>
+        <name>inlineDiffBadge</name>
+        <qualifiedname>text::Reading::inlineDiffBadge</qualifiedname>
+        <initializer>{ &quot;[Inline Diff \xe2\x94\x82 v: Full File]&quot;                                                                                                                                             }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="150" column="39" bodyfile="generated/Text.h" bodystart="150" bodyend="150"/>
+        <referencedby refid="class_viewer_pane_1a8bd39da41a13415a7a8f774dd039563f" compoundref="_viewer_pane_8cpp" startline="162" endline="181">ViewerPane::updateTitle</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1ad6ccdc9de695d6a9027ed9b4cad655c8" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::fullFileBadge</definition>
+        <argsstring></argsstring>
+        <name>fullFileBadge</name>
+        <qualifiedname>text::Reading::fullFileBadge</qualifiedname>
+        <initializer>{ &quot;[Full File \xe2\x94\x82 v: Diff]&quot;                                                                                                                                                    }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="151" column="39" bodyfile="generated/Text.h" bodystart="151" bodyend="151"/>
+        <referencedby refid="class_viewer_pane_1a8bd39da41a13415a7a8f774dd039563f" compoundref="_viewer_pane_8cpp" startline="162" endline="181">ViewerPane::updateTitle</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1abe1b72e7db0029b036af63230a8ac7ae" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::compareBadge</definition>
+        <argsstring></argsstring>
+        <name>compareBadge</name>
+        <qualifiedname>text::Reading::compareBadge</qualifiedname>
+        <initializer>{ &quot;[Compare: %s vs %s]&quot;                                                                                                                                                                 }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="152" column="39" bodyfile="generated/Text.h" bodystart="152" bodyend="152"/>
+        <referencedby refid="class_t_i_t_git_processor_1a5fc9d27c96b1b8027c467bcb7bf62946" compoundref="_t_i_t_git_processor_8cpp" startline="552" endline="579">TITGitProcessor::readCompare</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1aa08dee6395a073781a11f1e69950c520" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::fileHistoryBanner</definition>
+        <argsstring></argsstring>
+        <name>fileHistoryBanner</name>
+        <qualifiedname>text::Reading::fileHistoryBanner</qualifiedname>
+        <initializer>{ &quot;File History: %s&quot;                                                                                                                                                                    }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="153" column="39" bodyfile="generated/Text.h" bodystart="153" bodyend="153"/>
+        <referencedby refid="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" compoundref="_timeline_pane_8cpp" startline="15" endline="39">TimelinePane::paint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a3d14e17e3c5e9c7794ac6feccf9f1c3d" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::binaryFileBadge</definition>
+        <argsstring></argsstring>
+        <name>binaryFileBadge</name>
+        <qualifiedname>text::Reading::binaryFileBadge</qualifiedname>
+        <initializer>{ &quot;[BINARY FILE]&quot;                                                                                                                                                                       }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="154" column="39" bodyfile="generated/Text.h" bodystart="154" bodyend="154"/>
+        <referencedby refid="class_t_i_t_git_processor_1affc200361e6a981589b80f19ea9be29c" compoundref="_t_i_t_git_processor_8cpp" startline="435" endline="455">TITGitProcessor::emitFileEntries</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1ae851b36c311a64668edceec94bf28504" compoundref="_t_i_t_git_processor_8cpp" startline="581" endline="651">TITGitProcessor::readFilePreview</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a4c8c8174fa4ca37f8c826afab051ec47" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::largeFileBadge</definition>
+        <argsstring></argsstring>
+        <name>largeFileBadge</name>
+        <qualifiedname>text::Reading::largeFileBadge</qualifiedname>
+        <initializer>{ &quot;[LARGE FILE]&quot;                                                                                                                                                                        }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="155" column="39" bodyfile="generated/Text.h" bodystart="155" bodyend="155"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae851b36c311a64668edceec94bf28504" compoundref="_t_i_t_git_processor_8cpp" startline="581" endline="651">TITGitProcessor::readFilePreview</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1ac76840f1512836d383d110251444df42" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::copiedToast</definition>
+        <argsstring></argsstring>
+        <name>copiedToast</name>
+        <qualifiedname>text::Reading::copiedToast</qualifiedname>
+        <initializer>{ &quot;Copied %s&quot;                                                                                                                                                                           }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="156" column="39" bodyfile="generated/Text.h" bodystart="156" bodyend="156"/>
+        <referencedby refid="class_t_i_t_processor_1af0fe8c9639cea1083cb961a10e02cd63" compoundref="_t_i_t_processor_history_8cpp" startline="66" endline="75">TITProcessor::copyToClipboardWithToast</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a39ec35039c957afbac36da90b310d670" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::commitDetailsTitle</definition>
+        <argsstring></argsstring>
+        <name>commitDetailsTitle</name>
+        <qualifiedname>text::Reading::commitDetailsTitle</qualifiedname>
+        <initializer>{ &quot;COMMIT DETAILS [K / Esc to close]&quot;                                                                                                                                                   }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="157" column="39" bodyfile="generated/Text.h" bodystart="157" bodyend="157"/>
+        <referencedby refid="class_commit_inspect_modal_1aaf80433e1b48af453b7892051279b5ec" compoundref="_commit_inspect_modal_8cpp" startline="11" endline="26">CommitInspectModal::paint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1af0b3712336c40cbb997fad6d806a20e7" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::helpModalTitle</definition>
+        <argsstring></argsstring>
+        <name>helpModalTitle</name>
+        <qualifiedname>text::Reading::helpModalTitle</qualifiedname>
+        <initializer>{ &quot;HISTORY EXPLORER HELP [\? / Esc to close]&quot;                                                                                                                                           }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="158" column="39" bodyfile="generated/Text.h" bodystart="158" bodyend="158"/>
+        <referencedby refid="class_help_modal_1aa8fd0c84a62ff01351d4d011a6a1a674" compoundref="_help_modal_8cpp" startline="45" endline="59">HelpModal::paint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a1301aa1b67136e615e2a4bbac87dfb4e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::renamedArrow</definition>
+        <argsstring></argsstring>
+        <name>renamedArrow</name>
+        <qualifiedname>text::Reading::renamedArrow</qualifiedname>
+        <initializer>{ &quot;-&gt;&quot;                                                                                                                                                                                  }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="159" column="39" bodyfile="generated/Text.h" bodystart="159" bodyend="159"/>
+        <referencedby refid="class_viewer_pane_1af595157d2c0fb2795bb5cee393fed4b5" compoundref="_viewer_pane_8cpp" startline="18" endline="55">ViewerPane::paint</referencedby>
+        <referencedby refid="class_files_pane_1a1eba546b5bcd5911f64a62826cde309f" compoundref="_files_pane_8cpp" startline="377" endline="403">FilesPane::populateNode</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1a46ec199c8e7107d845d62a0572159c1a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::stateHistoryFooter</definition>
+        <argsstring></argsstring>
+        <name>stateHistoryFooter</name>
+        <qualifiedname>text::Reading::stateHistoryFooter</qualifiedname>
+        <initializer>{ &quot;j/k Move \xe2\x94\x82 l/Enter Inspect \xe2\x94\x82 <ref refid="juce__UnityPluginInterface_8h_1ae9ace15db486f33243a35ce689893fd9" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">y</ref> Copy SHA \xe2\x94\x82 Y Full SHA \xe2\x94\x82 / Filter \xe2\x94\x82 K Message \xe2\x94\x82 H File History \xe2\x94\x82 \? Help&quot; }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="160" column="39" bodyfile="generated/Text.h" bodystart="160" bodyend="160"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="155">getFooterHint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_reading_1af6e347cffd656d38100430f713246d8d" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Reading::stateInspectFooter</definition>
+        <argsstring></argsstring>
+        <name>stateInspectFooter</name>
+        <qualifiedname>text::Reading::stateInspectFooter</qualifiedname>
+        <initializer>{ &quot;h/Esc Back \xe2\x94\x82 j/k Scroll \xe2\x94\x82 <ref refid="juce__UnityPluginInterface_8h_1ae9ace15db486f33243a35ce689893fd9" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">y</ref> Copy Path \xe2\x94\x82 Y Copy sha:path \xe2\x94\x82 v Full File \xe2\x94\x82 s Split \xe2\x94\x82 / Search \xe2\x94\x82 \? Help&quot;   }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="161" column="39" bodyfile="generated/Text.h" bodystart="161" bodyend="161"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="155">getFooterHint</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -137,16 +518,39 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="generated/Text.h" line="237" column="1" bodyfile="generated/Text.h" bodystart="238" bodyend="247"/>
+    <location file="generated/Text.h" line="129" column="1" bodyfile="generated/Text.h" bodystart="130" bodyend="162"/>
     <listofallmembers>
       <member refid="structtext_1_1_reading_1a56d081929863244e939c530c8d29e4be" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>addedMark</name></member>
+      <member refid="structtext_1_1_reading_1ae6a9823558324bce7ea7c64c95435954" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>allFilesToggle</name></member>
+      <member refid="structtext_1_1_reading_1a3d14e17e3c5e9c7794ac6feccf9f1c3d" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>binaryFileBadge</name></member>
+      <member refid="structtext_1_1_reading_1a0a7dd576ea3c01eabdc79de0ccaf84bd" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>changedFilesToggle</name></member>
+      <member refid="structtext_1_1_reading_1a39ec35039c957afbac36da90b310d670" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>commitDetailsTitle</name></member>
+      <member refid="structtext_1_1_reading_1abe1b72e7db0029b036af63230a8ac7ae" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>compareBadge</name></member>
+      <member refid="structtext_1_1_reading_1ac76840f1512836d383d110251444df42" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>copiedToast</name></member>
       <member refid="structtext_1_1_reading_1a09153b02830662af565d138f4fd0d5b6" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>copySuccess</name></member>
+      <member refid="structtext_1_1_reading_1a9fa20969f67a766b7708bc11ed78722b" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>currentBadge</name></member>
       <member refid="structtext_1_1_reading_1aaf57aef0bcff38424246375ae2592f25" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>dateFormat</name></member>
       <member refid="structtext_1_1_reading_1a9bdc37c45e7ef081f0113b95eb339c91" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>deletedMark</name></member>
-      <member refid="structtext_1_1_reading_1a534f3d0b2f7bc5994fb775fe9ceadcf7" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>fileHistoryProgress</name></member>
+      <member refid="structtext_1_1_reading_1aa08dee6395a073781a11f1e69950c520" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>fileHistoryBanner</name></member>
+      <member refid="structtext_1_1_reading_1a3677c3fde3a19bbd493093ada2b3aa1b" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>filesInspectTitle</name></member>
+      <member refid="structtext_1_1_reading_1a09b2b5f7148981c412073f20e35bdd2e" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>filesTitle</name></member>
+      <member refid="structtext_1_1_reading_1ad6ccdc9de695d6a9027ed9b4cad655c8" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>fullFileBadge</name></member>
+      <member refid="structtext_1_1_reading_1aaea6b294ea778d3780fb5262ce0c6697" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>fullMessageHint</name></member>
       <member refid="structtext_1_1_reading_1aedf71e6000d60b4dc917fb656dfbd5ce" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>hashPlaceholder</name></member>
+      <member refid="structtext_1_1_reading_1af0b3712336c40cbb997fad6d806a20e7" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>helpModalTitle</name></member>
       <member refid="structtext_1_1_reading_1a7ab2c17e478f29a049646b012c2822ea" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>historyProgress</name></member>
+      <member refid="structtext_1_1_reading_1a13d4f9dee63f24d9e098efb1b31b4ffe" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>inlineDiffBadge</name></member>
+      <member refid="structtext_1_1_reading_1a4c8c8174fa4ca37f8c826afab051ec47" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>largeFileBadge</name></member>
       <member refid="structtext_1_1_reading_1a3e1dd85c8529593a9025c70b1a5aeadd" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>noCommitMatches</name></member>
+      <member refid="structtext_1_1_reading_1a02058042bca37e9d3fef78e7776f7f22" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>noCommitsYet</name></member>
+      <member refid="structtext_1_1_reading_1a1301aa1b67136e615e2a4bbac87dfb4e" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>renamedArrow</name></member>
+      <member refid="structtext_1_1_reading_1ad6fee1c44bfede4e93d0fc20d7c97d41" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>splitDiffBadge</name></member>
+      <member refid="structtext_1_1_reading_1a46ec199c8e7107d845d62a0572159c1a" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>stateHistoryFooter</name></member>
+      <member refid="structtext_1_1_reading_1af6e347cffd656d38100430f713246d8d" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>stateInspectFooter</name></member>
+      <member refid="structtext_1_1_reading_1a4c2c831b8ad2826c4fe81021db5820ba" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>timelineTitle</name></member>
+      <member refid="structtext_1_1_reading_1a1960e4379d6fa8f2ccfc736092535a19" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>unsavedBadge</name></member>
+      <member refid="structtext_1_1_reading_1a855bccc8d8fd186c5d1d4ea5868e936a" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>unsavedChanges</name></member>
+      <member refid="structtext_1_1_reading_1a94c8a93fa9a000ca433f0d66c14ae764" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>viewerTitle</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

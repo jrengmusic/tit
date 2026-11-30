@@ -98,12 +98,12 @@
         <inbodydescription>
         </inbodydescription>
         <location file="ConflictView.h" line="12" column="5" bodyfile="ConflictView.cpp" bodystart="3" bodyend="22"/>
-        <references refid="namespaceId_1a8006424465e298e80c8ac50a7299e845" compoundref="_generated_8cpp" startline="83" endline="83">Id::base</references>
+        <references refid="namespaceId_1a8006424465e298e80c8ac50a7299e845" compoundref="_generated_8cpp" startline="82" endline="82">Id::base</references>
         <references refid="classjuce_1_1Component_1a8eca44b2145f084bd354edc8db696ad7">juce::Component::Component</references>
         <references refid="class_conflict_view_1ac478a5e8e5c4ce777fa70a89e7c2276a" compoundref="_conflict_view_8cpp" startline="3" endline="22">ConflictView</references>
         <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
-        <references refid="namespaceId_1ab7862d63577bf46b1f511b130266fb38" compoundref="_generated_8cpp" startline="84" endline="84">Id::ours</references>
-        <references refid="namespaceId_1aa7c5dd0deb7d402fbe8769e2f21bc780" compoundref="_generated_8cpp" startline="85" endline="85">Id::theirs</references>
+        <references refid="namespaceId_1ab7862d63577bf46b1f511b130266fb38" compoundref="_generated_8cpp" startline="83" endline="83">Id::ours</references>
+        <references refid="namespaceId_1aa7c5dd0deb7d402fbe8769e2f21bc780" compoundref="_generated_8cpp" startline="84" endline="84">Id::theirs</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
         <references refid="class_conflict_view_1a5dd2afc8a7a7488110a336a32445bfc1" compoundref="_conflict_view_8h" startline="30">versions</references>
         <referencedby refid="class_conflict_view_1ac478a5e8e5c4ce777fa70a89e7c2276a" compoundref="_conflict_view_8cpp" startline="3" endline="22">ConflictView</referencedby>
@@ -179,7 +179,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="ConflictView.h" line="18" column="21" bodyfile="ConflictView.cpp" bodystart="52" bodyend="57"/>
-        <references refid="namespaceId_1ae464c3bb1cfa07795b079fd452b9232e" compoundref="_generated_8cpp" startline="77" endline="77">Id::conflict</references>
+        <references refid="namespaceId_1ae464c3bb1cfa07795b079fd452b9232e" compoundref="_generated_8cpp" startline="76" endline="76">Id::conflict</references>
         <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="58" endline="58">Id::selectedIndex</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
         <referencedby refid="class_conflict_view_1a9148101c955204de16c93cdd8d51eca8" compoundref="_conflict_view_8cpp" startline="59" endline="65">setLabels</referencedby>
@@ -250,8 +250,8 @@
         <inbodydescription>
         </inbodydescription>
         <location file="ConflictView.h" line="25" column="10" bodyfile="ConflictView.cpp" bodystart="42" bodyend="50"/>
-        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fae069d706ab704fbac2e0b5520d03807a" compoundref="_identifiers_8h" startline="279">map::ConflictPane::base</references>
-        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fabe7a616dc8c6a052c8a31c7d454fcefd" compoundref="_identifiers_8h" startline="278">map::ConflictPane::files</references>
+        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fae069d706ab704fbac2e0b5520d03807a" compoundref="_identifiers_8h" startline="346">map::ConflictPane::base</references>
+        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fabe7a616dc8c6a052c8a31c7d454fcefd" compoundref="_identifiers_8h" startline="345">map::ConflictPane::files</references>
         <references refid="namespaceId_1ae2fa470e662b7e61c0c36e56e37edacd">Id::focusedPane</references>
         <references refid="classjuce_1_1Component_1a5d3e328e9134d2a336d649b2657bb8d8">juce::Component::grabKeyboardFocus</references>
         <references refid="class_conflict_view_1a5dd2afc8a7a7488110a336a32445bfc1" compoundref="_conflict_view_8h" startline="30">versions</references>

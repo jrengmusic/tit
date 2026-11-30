@@ -120,6 +120,59 @@ extern const juce::Identifier confirmation;
 extern const juce::Identifier yes;
 extern const juce::Identifier no;
 extern const juce::Identifier cancel;
+extern const juce::Identifier minLeftWidth;
+extern const juce::Identifier minRightWidth;
+extern const juce::Identifier minSplitDiffWidth;
+extern const juce::Identifier shortHash;
+extern const juce::Identifier parents;
+extern const juce::Identifier author;
+extern const juce::Identifier isoDate;
+extern const juce::Identifier relativeDate;
+extern const juce::Identifier refs;
+extern const juce::Identifier subject;
+extern const juce::Identifier hasBody;
+extern const juce::Identifier filesChanged;
+extern const juce::Identifier insertions;
+extern const juce::Identifier deletions;
+extern const juce::Identifier isUnsaved;
+extern const juce::Identifier oldPath;
+extern const juce::Identifier added;
+extern const juce::Identifier deleted;
+extern const juce::Identifier isBinary;
+extern const juce::Identifier historyState;
+extern const juce::Identifier isZoomed;
+extern const juce::Identifier isCompareMode;
+extern const juce::Identifier compareTarget;
+extern const juce::Identifier isAllFilesMode;
+extern const juce::Identifier isFullFileMode;
+extern const juce::Identifier isSplitDiff;
+extern const juce::Identifier isIgnoreWhitespace;
+extern const juce::Identifier fileHistoryPath;
+extern const juce::Identifier activeModal;
+extern const juce::Identifier filterText;
+extern const juce::Identifier isFilterLocked;
+extern const juce::Identifier toastMessage;
+extern const juce::Identifier metadataStub;
+extern const juce::Identifier allFiles;
+extern const juce::Identifier isActive;
+extern const juce::Identifier badge;
+extern const juce::Identifier fileType;
+extern const juce::Identifier sizeInfo;
+extern const juce::Identifier previewCommand;
+extern const juce::Identifier viewerWidth;
+extern const juce::Identifier splitPreviewText;
+extern const juce::Identifier clipboardText;
+extern const juce::Identifier modalMaxWidth;
+extern const juce::Identifier modalMaxHeight;
+extern const juce::Identifier modalMargin;
+extern const juce::Identifier treeIndent;
+extern const juce::Identifier searchRows;
+extern const juce::Identifier splitStep;
+extern const juce::Identifier historyMatrix;
+extern const juce::Identifier navigationCommand;
+extern const juce::Identifier navigationSeq;
+extern const juce::Identifier commitFiles;
+extern const juce::Identifier isLoaded;
 
 /**______________________________END OF NAMESPACE______________________________*/
 }// namespace Id
@@ -252,17 +305,59 @@ struct Pane : public jam::Bimap<int>
     Pane() : jam::Bimap<int> { {
             { records, juce::String::fromUTF8 ("records") },
             { text,    juce::String::fromUTF8 ("text") },
+            { files,   juce::String::fromUTF8 ("files") },
     } } {}
 
     enum value : int
     {
         records = 0,
         text    = 1,
+        files   = 2,
     };
 
     static Pane* getInstance() noexcept
     {
         return jam::SharedInstance<Pane>::getInstance();
+    }
+};
+/** @brief Modal overlays of the history explorer. */
+struct HistoryModal : public jam::Bimap<int>
+{
+    HistoryModal() : jam::Bimap<int> { {
+            { none,          juce::String::fromUTF8 ("none") },
+            { commitInspect, juce::String::fromUTF8 ("commitInspect") },
+            { help,          juce::String::fromUTF8 ("help") },
+    } } {}
+
+    enum value : int
+    {
+        none          = 0,
+        commitInspect = 1,
+        help          = 2,
+    };
+
+    static HistoryModal* getInstance() noexcept
+    {
+        return jam::SharedInstance<HistoryModal>::getInstance();
+    }
+};
+/** @brief The active layout state of the History Explorer. */
+struct HistoryState : public jam::Bimap<int>
+{
+    HistoryState() : jam::Bimap<int> { {
+            { browse,  juce::String::fromUTF8 ("browse") },
+            { inspect, juce::String::fromUTF8 ("inspect") },
+    } } {}
+
+    enum value : int
+    {
+        browse  = 0,
+        inspect = 1,
+    };
+
+    static HistoryState* getInstance() noexcept
+    {
+        return jam::SharedInstance<HistoryState>::getInstance();
     }
 };
 /** @brief The panes of the conflict resolver. */
@@ -394,6 +489,30 @@ struct CommandId : public jam::Bimap<int, juce::Identifier>
             { preferencesDecrement,    juce::Identifier { "preferencesDecrement" } },
             { preferencesIncrementTen, juce::Identifier { "preferencesIncrementTen" } },
             { preferencesDecrementTen, juce::Identifier { "preferencesDecrementTen" } },
+            { historyFocusLeft,        juce::Identifier { "historyFocusLeft" } },
+            { historyFocusRight,       juce::Identifier { "historyFocusRight" } },
+            { historyFocusNext,        juce::Identifier { "historyFocusNext" } },
+            { historyShrinkLeft,       juce::Identifier { "historyShrinkLeft" } },
+            { historyGrowLeft,         juce::Identifier { "historyGrowLeft" } },
+            { historyResetSplit,       juce::Identifier { "historyResetSplit" } },
+            { historyZoom,             juce::Identifier { "historyZoom" } },
+            { historyToggleAllFiles,   juce::Identifier { "historyToggleAllFiles" } },
+            { historyToggleFullFile,   juce::Identifier { "historyToggleFullFile" } },
+            { historyToggleSplitDiff,  juce::Identifier { "historyToggleSplitDiff" } },
+            { historyToggleWhitespace, juce::Identifier { "historyToggleWhitespace" } },
+            { historyToggleCompare,    juce::Identifier { "historyToggleCompare" } },
+            { historyFileHistory,      juce::Identifier { "historyFileHistory" } },
+            { historyCommitDetails,    juce::Identifier { "historyCommitDetails" } },
+            { historyHelp,             juce::Identifier { "historyHelp" } },
+            { historyCopyCommit,       juce::Identifier { "historyCopyCommit" } },
+            { historyNextHunk,         juce::Identifier { "historyNextHunk" } },
+            { historyPrevHunk,         juce::Identifier { "historyPrevHunk" } },
+            { historyNextMatch,        juce::Identifier { "historyNextMatch" } },
+            { historyPrevMatch,        juce::Identifier { "historyPrevMatch" } },
+            { historyTop,              juce::Identifier { "historyTop" } },
+            { historyBottom,           juce::Identifier { "historyBottom" } },
+            { historyHalfPageDown,     juce::Identifier { "historyHalfPageDown" } },
+            { historyHalfPageUp,       juce::Identifier { "historyHalfPageUp" } },
     } } {}
 
     enum value : int
@@ -471,6 +590,30 @@ struct CommandId : public jam::Bimap<int, juce::Identifier>
         preferencesDecrement    = 0x4a00051,
         preferencesIncrementTen = 0x4a00052,
         preferencesDecrementTen = 0x4a00053,
+        historyFocusLeft        = 0x4a00054,
+        historyFocusRight       = 0x4a00055,
+        historyFocusNext        = 0x4a00056,
+        historyShrinkLeft       = 0x4a00057,
+        historyGrowLeft         = 0x4a00058,
+        historyResetSplit       = 0x4a00059,
+        historyZoom             = 0x4a0005a,
+        historyToggleAllFiles   = 0x4a0005b,
+        historyToggleFullFile   = 0x4a0005c,
+        historyToggleSplitDiff  = 0x4a0005d,
+        historyToggleWhitespace = 0x4a0005e,
+        historyToggleCompare    = 0x4a0005f,
+        historyFileHistory      = 0x4a00060,
+        historyCommitDetails    = 0x4a00061,
+        historyHelp             = 0x4a00062,
+        historyCopyCommit       = 0x4a00063,
+        historyNextHunk         = 0x4a00064,
+        historyPrevHunk         = 0x4a00065,
+        historyNextMatch        = 0x4a00066,
+        historyPrevMatch        = 0x4a00067,
+        historyTop              = 0x4a00068,
+        historyBottom           = 0x4a00069,
+        historyHalfPageDown     = 0x4a0006a,
+        historyHalfPageUp       = 0x4a0006b,
     };
 
     static CommandId* getInstance() noexcept

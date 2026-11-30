@@ -30,6 +30,19 @@
     <class kind="class">BranchView</class>
   </compound>
   <compound kind="file">
+    <name>CommitInspectModal.cpp</name>
+    <path></path>
+    <filename>_commit_inspect_modal_8cpp.html</filename>
+    <includes id="_commit_inspect_modal_8h" name="CommitInspectModal.h" local="yes" import="no" module="no" objc="no">CommitInspectModal.h</includes>
+  </compound>
+  <compound kind="file">
+    <name>CommitInspectModal.h</name>
+    <path></path>
+    <filename>_commit_inspect_modal_8h.html</filename>
+    <includes id="_generated_8h" name="Generated.h" local="yes" import="no" module="no" objc="no">generated/Generated.h</includes>
+    <class kind="class">CommitInspectModal</class>
+  </compound>
+  <compound kind="file">
     <name>ConflictView.cpp</name>
     <path></path>
     <filename>_conflict_view_8cpp.html</filename>
@@ -56,6 +69,22 @@
     <filename>_console_view_8h.html</filename>
     <includes id="_generated_8h" name="Generated.h" local="yes" import="no" module="no" objc="no">generated/Generated.h</includes>
     <class kind="class">ConsoleView</class>
+  </compound>
+  <compound kind="file">
+    <name>FilesPane.cpp</name>
+    <path></path>
+    <filename>_files_pane_8cpp.html</filename>
+    <includes id="_files_pane_8h" name="FilesPane.h" local="yes" import="no" module="no" objc="no">FilesPane.h</includes>
+    <class kind="class">FilesPane::FileTreeItem</class>
+  </compound>
+  <compound kind="file">
+    <name>FilesPane.h</name>
+    <path></path>
+    <filename>_files_pane_8h.html</filename>
+    <includes id="_generated_8h" name="Generated.h" local="yes" import="no" module="no" objc="no">generated/Generated.h</includes>
+    <includes id="_t_i_t_model_8h" name="TITModel.h" local="yes" import="no" module="no" objc="no">TITModel.h</includes>
+    <class kind="class">FilesPane</class>
+    <class kind="struct">FilesPane::FolderNode</class>
   </compound>
   <compound kind="file">
     <name>Files.h</name>
@@ -87,9 +116,11 @@
     <class kind="struct">map::Operation</class>
     <class kind="struct">map::Remote</class>
     <class kind="struct">map::Pane</class>
+    <class kind="struct">map::HistoryModal</class>
     <class kind="struct">map::ConflictPane</class>
     <class kind="struct">map::SetupStep</class>
     <class kind="struct">map::CommandId</class>
+    <class kind="struct">map::Confirmation</class>
   </compound>
   <compound kind="file">
     <name>ProjectInfo.h</name>
@@ -104,7 +135,6 @@
     <class kind="struct">text::Diagnostics</class>
     <class kind="struct">text::Header</class>
     <class kind="struct">text::Footer</class>
-    <class kind="struct">text::Confirmation</class>
     <class kind="struct">text::Reading</class>
     <class kind="struct">text::Conflict</class>
     <class kind="struct">text::Branch</class>
@@ -113,6 +143,19 @@
     <class kind="struct">text::Repository</class>
     <class kind="struct">text::Preferences</class>
     <class kind="struct">text::Git</class>
+  </compound>
+  <compound kind="file">
+    <name>HelpModal.cpp</name>
+    <path></path>
+    <filename>_help_modal_8cpp.html</filename>
+    <includes id="_help_modal_8h" name="HelpModal.h" local="yes" import="no" module="no" objc="no">HelpModal.h</includes>
+  </compound>
+  <compound kind="file">
+    <name>HelpModal.h</name>
+    <path></path>
+    <filename>_help_modal_8h.html</filename>
+    <includes id="_generated_8h" name="Generated.h" local="yes" import="no" module="no" objc="no">generated/Generated.h</includes>
+    <class kind="class">HelpModal</class>
   </compound>
   <compound kind="file">
     <name>HistoryView.cpp</name>
@@ -125,8 +168,13 @@
     <path></path>
     <filename>_history_view_8h.html</filename>
     <includes id="_generated_8h" name="Generated.h" local="yes" import="no" module="no" objc="no">generated/Generated.h</includes>
-    <includes id="_console_view_8h" name="ConsoleView.h" local="yes" import="no" module="no" objc="no">ConsoleView.h</includes>
+    <includes id="_t_i_t_model_8h" name="TITModel.h" local="yes" import="no" module="no" objc="no">TITModel.h</includes>
+    <includes id="_timeline_pane_8h" name="TimelinePane.h" local="yes" import="no" module="no" objc="no">TimelinePane.h</includes>
+    <includes id="_files_pane_8h" name="FilesPane.h" local="yes" import="no" module="no" objc="no">FilesPane.h</includes>
+    <includes id="_viewer_pane_8h" name="ViewerPane.h" local="yes" import="no" module="no" objc="no">ViewerPane.h</includes>
     <includes id="_input_view_8h" name="InputView.h" local="yes" import="no" module="no" objc="no">InputView.h</includes>
+    <includes id="_commit_inspect_modal_8h" name="CommitInspectModal.h" local="yes" import="no" module="no" objc="no">CommitInspectModal.h</includes>
+    <includes id="_help_modal_8h" name="HelpModal.h" local="yes" import="no" module="no" objc="no">HelpModal.h</includes>
     <class kind="class">HistoryView</class>
   </compound>
   <compound kind="file">
@@ -308,6 +356,20 @@
     <class kind="class">TextView</class>
   </compound>
   <compound kind="file">
+    <name>TimelinePane.cpp</name>
+    <path></path>
+    <filename>_timeline_pane_8cpp.html</filename>
+    <includes id="_timeline_pane_8h" name="TimelinePane.h" local="yes" import="no" module="no" objc="no">TimelinePane.h</includes>
+  </compound>
+  <compound kind="file">
+    <name>TimelinePane.h</name>
+    <path></path>
+    <filename>_timeline_pane_8h.html</filename>
+    <includes id="_generated_8h" name="Generated.h" local="yes" import="no" module="no" objc="no">generated/Generated.h</includes>
+    <includes id="_t_i_t_model_8h" name="TITModel.h" local="yes" import="no" module="no" objc="no">TITModel.h</includes>
+    <class kind="class">TimelinePane</class>
+  </compound>
+  <compound kind="file">
     <name>TITGitProcessor.cpp</name>
     <path></path>
     <filename>_t_i_t_git_processor_8cpp.html</filename>
@@ -328,6 +390,8 @@
     <includes id="_t_i_t_model_8h" name="TITModel.h" local="yes" import="no" module="no" objc="no">TITModel.h</includes>
     <includes id="_t_i_t_run_processor_8h" name="TITRunProcessor.h" local="yes" import="no" module="no" objc="no">TITRunProcessor.h</includes>
     <class kind="class">TITGitProcessor</class>
+    <class kind="struct">TITGitProcessor::PreviewRequest</class>
+    <class kind="struct">TITGitProcessor::FileEntry</class>
   </compound>
   <compound kind="file">
     <name>TITModel.cpp</name>
@@ -335,10 +399,17 @@
     <filename>_t_i_t_model_8cpp.html</filename>
     <includes id="_t_i_t_model_8h" name="TITModel.h" local="yes" import="no" module="no" objc="no">TITModel.h</includes>
     <member kind="function" static="yes">
-      <type>static void</type>
-      <name>mergeStyleTree</name>
+      <type>static juce::Identifier</type>
+      <name>toKeyType</name>
       <anchorfile>_t_i_t_model_8cpp.html</anchorfile>
-      <anchor>aa48472f531c97ffd3d46264ff5e92f98</anchor>
+      <anchor>ab438e113f3da37c527e6b0ffa5dcfc6e</anchor>
+      <arglist>(std::string_view name)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>setStyleTree</name>
+      <anchorfile>_t_i_t_model_8cpp.html</anchorfile>
+      <anchor>a67c321bf0984966d61f03d30b3d0c167</anchor>
       <arglist>(juce::ValueTree &amp;target, const juce::ValueTree &amp;source)</arglist>
     </member>
     <member kind="variable" static="yes">
@@ -363,10 +434,10 @@
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static constexpr std::pair&lt; const char *, const char * &gt;</type>
+      <type>static constexpr std::pair&lt; std::string_view, const char * &gt;</type>
       <name>commandModes</name>
       <anchorfile>_t_i_t_model_8cpp.html</anchorfile>
-      <anchor>ad0b28d48dc63c3ebbeb4331b18953ace</anchor>
+      <anchor>a3af6818c6f70fea369430ff941111183</anchor>
       <arglist>[]</arglist>
     </member>
   </compound>
@@ -433,10 +504,10 @@
       <arglist>(const juce::ValueTree &amp;git)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::String</type>
+      <type>static std::string_view</type>
       <name>getFooterHint</name>
       <anchorfile>_t_i_t_processor_8cpp.html</anchorfile>
-      <anchor>a0d4f0a2acc14c4b2160af29fdf0cd786</anchor>
+      <anchor>a19742ec6a72491fcc3ff5df97af99008</anchor>
       <arglist>(const juce::ValueTree &amp;state)</arglist>
     </member>
     <member kind="function" static="yes">
@@ -450,8 +521,8 @@
       <type>static void</type>
       <name>addMenuItem</name>
       <anchorfile>_t_i_t_processor_8cpp.html</anchorfile>
-      <anchor>a25d67b6e35a44b46dac171e542843e8a</anchor>
-      <arglist>(juce::ValueTree &amp;menuTree, const jam::ConfigDocument &amp;menuDoc, const char *key, int commandId, bool isEnabled=true, const juce::String &amp;valueSuffix={}, const juce::String &amp;labelOverride={})</arglist>
+      <anchor>a8e3bd57eccbe6eadbcc32930dfe4af08</anchor>
+      <arglist>(juce::ValueTree &amp;menuTree, const jam::ConfigDocument &amp;menuDoc, const char *key, int commandId, bool isEnabled=true, std::string_view valueSuffix={}, std::string_view labelOverride={})</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static void</type>
@@ -462,10 +533,17 @@
     </member>
     <member kind="function" static="yes">
       <type>static void</type>
-      <name>buildNormalMenu</name>
+      <name>addNormalMenuItems</name>
       <anchorfile>_t_i_t_processor_8cpp.html</anchorfile>
-      <anchor>a9be9a8d26fced9dcdb917619e82fdad9</anchor>
+      <anchor>a747d66bbea5fc1d12b80052139bcc8c8</anchor>
       <arglist>(juce::ValueTree &amp;menuTree, const jam::ConfigDocument &amp;menuDoc, const juce::ValueTree &amp;state)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static std::string</type>
+      <name>formatText</name>
+      <anchorfile>_t_i_t_processor_8cpp.html</anchorfile>
+      <anchor>a0947d5c32efc25354d84a9a8a4f1e23d</anchor>
+      <arglist>(std::string_view pattern, std::initializer_list&lt; std::string_view &gt; args)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -476,6 +554,26 @@
     <includes id="_t_i_t_model_8h" name="TITModel.h" local="yes" import="no" module="no" objc="no">TITModel.h</includes>
     <includes id="_t_i_t_git_processor_8h" name="TITGitProcessor.h" local="yes" import="no" module="no" objc="no">TITGitProcessor.h</includes>
     <class kind="class">TITProcessor</class>
+  </compound>
+  <compound kind="file">
+    <name>TITProcessorHistory.cpp</name>
+    <path></path>
+    <filename>_t_i_t_processor_history_8cpp.html</filename>
+    <includes id="_t_i_t_processor_8h" name="TITProcessor.h" local="yes" import="no" module="no" objc="no">TITProcessor.h</includes>
+    <member kind="function" static="yes">
+      <type>static juce::ValueTree</type>
+      <name>getActiveCommit</name>
+      <anchorfile>_t_i_t_processor_history_8cpp.html</anchorfile>
+      <anchor>a61746d24adb701aa5be1a6b9eceda5ab</anchor>
+      <arglist>(const juce::ValueTree &amp;state)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static juce::ValueTree</type>
+      <name>getActiveFile</name>
+      <anchorfile>_t_i_t_processor_history_8cpp.html</anchorfile>
+      <anchor>a82515ce51fb6c5eb34804e0c7bae3fb5</anchor>
+      <arglist>(const juce::ValueTree &amp;state)</arglist>
+    </member>
   </compound>
   <compound kind="file">
     <name>TITRunProcessor.cpp</name>
@@ -537,20 +635,6 @@
     <path></path>
     <filename>_t_i_t_view_8cpp.html</filename>
     <includes id="_t_i_t_view_8h" name="TITView.h" local="yes" import="no" module="no" objc="no">TITView.h</includes>
-    <member kind="function" static="yes">
-      <type>static std::string</type>
-      <name>formatText</name>
-      <anchorfile>_t_i_t_view_8cpp.html</anchorfile>
-      <anchor>a0947d5c32efc25354d84a9a8a4f1e23d</anchor>
-      <arglist>(std::string_view pattern, std::initializer_list&lt; std::string_view &gt; args)</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static const jam::Function::Map&lt; juce::CommandID, jam::Function::pointerCapacity, juce::ScopedMessageBox(juce::Component *, const juce::ValueTree &amp;, std::function&lt; void(int)&gt;)&gt; &amp;</type>
-      <name>getConfirmations</name>
-      <anchorfile>_t_i_t_view_8cpp.html</anchorfile>
-      <anchor>a7a56b1ff30adb61b9c251056d1552065</anchor>
-      <arglist>()</arglist>
-    </member>
   </compound>
   <compound kind="file">
     <name>TITView.h</name>
@@ -560,10 +644,28 @@
     <includes id="_t_i_t_processor_8h" name="TITProcessor.h" local="yes" import="no" module="no" objc="no">TITProcessor.h</includes>
     <includes id="_t_i_t_style_8h" name="TITStyle.h" local="yes" import="no" module="no" objc="no">TITStyle.h</includes>
     <includes id="_banner_view_8h" name="BannerView.h" local="yes" import="no" module="no" objc="no">BannerView.h</includes>
+    <includes id="_console_view_8h" name="ConsoleView.h" local="yes" import="no" module="no" objc="no">ConsoleView.h</includes>
+    <includes id="_history_view_8h" name="HistoryView.h" local="yes" import="no" module="no" objc="no">HistoryView.h</includes>
+    <includes id="_input_view_8h" name="InputView.h" local="yes" import="no" module="no" objc="no">InputView.h</includes>
     <includes id="_menu_view_8h" name="MenuView.h" local="yes" import="no" module="no" objc="no">MenuView.h</includes>
     <includes id="_separator_8h" name="Separator.h" local="yes" import="no" module="no" objc="no">Separator.h</includes>
     <includes id="_spinner_8h" name="Spinner.h" local="yes" import="no" module="no" objc="no">Spinner.h</includes>
     <class kind="class">TITView</class>
+  </compound>
+  <compound kind="file">
+    <name>ViewerPane.cpp</name>
+    <path></path>
+    <filename>_viewer_pane_8cpp.html</filename>
+    <includes id="_viewer_pane_8h" name="ViewerPane.h" local="yes" import="no" module="no" objc="no">ViewerPane.h</includes>
+  </compound>
+  <compound kind="file">
+    <name>ViewerPane.h</name>
+    <path></path>
+    <filename>_viewer_pane_8h.html</filename>
+    <includes id="_generated_8h" name="Generated.h" local="yes" import="no" module="no" objc="no">generated/Generated.h</includes>
+    <includes id="_t_i_t_model_8h" name="TITModel.h" local="yes" import="no" module="no" objc="no">TITModel.h</includes>
+    <includes id="_console_view_8h" name="ConsoleView.h" local="yes" import="no" module="no" objc="no">ConsoleView.h</includes>
+    <class kind="class">ViewerPane</class>
   </compound>
   <compound kind="class">
     <name>Application</name>
@@ -773,6 +875,20 @@
       <anchor>a9a3bb635c3264a4ea609d2aeb69d50f0</anchor>
       <arglist></arglist>
     </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>returnToBranch</name>
+      <anchorfile>structtext_1_1_branch.html</anchorfile>
+      <anchor>aee77cafb512fbc9db371d6d81d54c092</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>returnToBranchFallback</name>
+      <anchorfile>structtext_1_1_branch.html</anchorfile>
+      <anchor>ac76386e672e69ffad15590b9aa6d7ebe</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="class">
     <name>BranchView</name>
@@ -945,12 +1061,6 @@
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
-      <name>fileHistory</name>
-      <anchorfile>structmap_1_1_command_id.html</anchorfile>
-      <anchor>adff7ea23de4d8f617929b519da47876ea218bc370d5451d462f41a426f1ae91ed</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
       <name>viewChanges</name>
       <anchorfile>structmap_1_1_command_id.html</anchorfile>
       <anchor>adff7ea23de4d8f617929b519da47876ea3a301a8094abc6860d54017165261864</anchor>
@@ -1296,6 +1406,150 @@
       <name>preferencesDecrementTen</name>
       <anchorfile>structmap_1_1_command_id.html</anchorfile>
       <anchor>adff7ea23de4d8f617929b519da47876ea995b5f7a3758ba5a29929069a6eecabe</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyFocusLeft</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea079056405c97248f69bd25183b3f5237</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyFocusRight</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea038ff6c271e8426f46f8b37d4fbb51c9</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyFocusNext</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea1c2faaa5213de2f61c70a0777bf82bb3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyShrinkLeft</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ead81ebb4857ae62c1deaf8c8ba7b3cc2b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyGrowLeft</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea9bd5d88825daffe494a5efc21426ddbe</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyResetSplit</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eab8344cdede3ed16c1c2baf76ba608cd2</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyZoom</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea947797048529cec6b94556f6421e38b8</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyToggleAllFiles</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea810958b5857f69cb19b0622a7907253c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyToggleFullFile</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea46d7715db577cd541b4422145b2b1dfb</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyToggleSplitDiff</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eab3c833c43feb9db8c094c5e107929689</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyToggleWhitespace</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea9d8afbf055746845d22e79761c9f8d25</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyToggleCompare</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eaabbde982c60f528150c6927c9da2c611</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyFileHistory</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ead938717598fe7d664fb3dbac5325400b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyCommitDetails</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eaa97fdfecbb353a58072e7e2a8fe00058</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyHelp</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea7da4dd403d685bcedb10aab4e9b4e6a0</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyCopyCommit</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea6c407f058658d53c2b983e99ae369c5f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyNextHunk</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eadf1edc6b22ef0e3375f3e975ce8437ba</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyPrevHunk</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eae8622a0f44419af30d877372d646ac0f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyNextMatch</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eab3cadc8c038a93a2911a6cf5e5e0d7d4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyPrevMatch</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea02cddd4c8ea2e7bc463be8dbfdffa035</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyTop</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eac72b94f6bc2182ee18a21fedf5b4a894</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyBottom</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea57ca058cf1f90deb8873c2969b8d8d31</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyHalfPageDown</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eafe56ab362cdcc31bbd8da724c116a2a3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyHalfPageUp</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eacf4c755f9f670e22a8b3b98588c9da4c</anchor>
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
@@ -1389,12 +1643,6 @@
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
-      <name>fileHistory</name>
-      <anchorfile>structmap_1_1_command_id.html</anchorfile>
-      <anchor>adff7ea23de4d8f617929b519da47876ea218bc370d5451d462f41a426f1ae91ed</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
       <name>viewChanges</name>
       <anchorfile>structmap_1_1_command_id.html</anchorfile>
       <anchor>adff7ea23de4d8f617929b519da47876ea3a301a8094abc6860d54017165261864</anchor>
@@ -1742,6 +1990,150 @@
       <anchor>adff7ea23de4d8f617929b519da47876ea995b5f7a3758ba5a29929069a6eecabe</anchor>
       <arglist></arglist>
     </member>
+    <member kind="enumvalue">
+      <name>historyFocusLeft</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea079056405c97248f69bd25183b3f5237</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyFocusRight</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea038ff6c271e8426f46f8b37d4fbb51c9</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyFocusNext</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea1c2faaa5213de2f61c70a0777bf82bb3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyShrinkLeft</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ead81ebb4857ae62c1deaf8c8ba7b3cc2b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyGrowLeft</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea9bd5d88825daffe494a5efc21426ddbe</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyResetSplit</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eab8344cdede3ed16c1c2baf76ba608cd2</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyZoom</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea947797048529cec6b94556f6421e38b8</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyToggleAllFiles</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea810958b5857f69cb19b0622a7907253c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyToggleFullFile</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea46d7715db577cd541b4422145b2b1dfb</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyToggleSplitDiff</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eab3c833c43feb9db8c094c5e107929689</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyToggleWhitespace</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea9d8afbf055746845d22e79761c9f8d25</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyToggleCompare</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eaabbde982c60f528150c6927c9da2c611</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyFileHistory</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ead938717598fe7d664fb3dbac5325400b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyCommitDetails</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eaa97fdfecbb353a58072e7e2a8fe00058</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyHelp</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea7da4dd403d685bcedb10aab4e9b4e6a0</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyCopyCommit</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea6c407f058658d53c2b983e99ae369c5f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyNextHunk</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eadf1edc6b22ef0e3375f3e975ce8437ba</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyPrevHunk</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eae8622a0f44419af30d877372d646ac0f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyNextMatch</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eab3cadc8c038a93a2911a6cf5e5e0d7d4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyPrevMatch</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea02cddd4c8ea2e7bc463be8dbfdffa035</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyTop</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eac72b94f6bc2182ee18a21fedf5b4a894</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyBottom</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876ea57ca058cf1f90deb8873c2969b8d8d31</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyHalfPageDown</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eafe56ab362cdcc31bbd8da724c116a2a3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>historyHalfPageUp</name>
+      <anchorfile>structmap_1_1_command_id.html</anchorfile>
+      <anchor>adff7ea23de4d8f617929b519da47876eacf4c755f9f670e22a8b3b98588c9da4c</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="function">
       <type></type>
       <name>CommandId</name>
@@ -1757,743 +2149,464 @@
       <arglist>() noexcept</arglist>
     </member>
   </compound>
+  <compound kind="class">
+    <name>CommitInspectModal</name>
+    <filename>class_commit_inspect_modal.html</filename>
+    <base>juce::Component</base>
+    <member kind="function">
+      <type></type>
+      <name>CommitInspectModal</name>
+      <anchorfile>class_commit_inspect_modal.html</anchorfile>
+      <anchor>ae038315122bc90295c8db745620c2d6f</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~CommitInspectModal</name>
+      <anchorfile>class_commit_inspect_modal.html</anchorfile>
+      <anchor>a2cbdd72c269fdfa6a61569e36558f102</anchor>
+      <arglist>() override=default</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>paint</name>
+      <anchorfile>class_commit_inspect_modal.html</anchorfile>
+      <anchor>aaf80433e1b48af453b7892051279b5ec</anchor>
+      <arglist>(juce::Graphics &amp;g) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>resized</name>
+      <anchorfile>class_commit_inspect_modal.html</anchorfile>
+      <anchor>acb9849db3e2c540d4ad247e91a36ef4a</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>focusGained</name>
+      <anchorfile>class_commit_inspect_modal.html</anchorfile>
+      <anchor>ab25b3498b0b442193edd018b0b8722de</anchor>
+      <arglist>(FocusChangeType cause) override</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>keyPressed</name>
+      <anchorfile>class_commit_inspect_modal.html</anchorfile>
+      <anchor>a44e26b6c526f615ea1e906d7fd315520</anchor>
+      <arglist>(const juce::KeyPress &amp;key) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setCommit</name>
+      <anchorfile>class_commit_inspect_modal.html</anchorfile>
+      <anchor>a7140170be28379a0882362cffd7af890</anchor>
+      <arglist>(const juce::ValueTree &amp;commitTree)</arglist>
+    </member>
+    <member kind="variable">
+      <type>std::function&lt; void()&gt;</type>
+      <name>onClose</name>
+      <anchorfile>class_commit_inspect_modal.html</anchorfile>
+      <anchor>a9005b94c82516e533bff84c11439ebab</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>std::function&lt; void(const juce::String &amp;)&gt;</type>
+      <name>onCopyText</name>
+      <anchorfile>class_commit_inspect_modal.html</anchorfile>
+      <anchor>ac75a7c0494db2c901b058fa45d92808c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>juce::Rectangle&lt; int &gt;</type>
+      <name>getModalBounds</name>
+      <anchorfile>class_commit_inspect_modal.html</anchorfile>
+      <anchor>a7c2c649e52b29e786dd6ea72c98843b3</anchor>
+      <arglist>() const noexcept</arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::ValueTree</type>
+      <name>currentCommit</name>
+      <anchorfile>class_commit_inspect_modal.html</anchorfile>
+      <anchor>a1ee8b2ca248ae875598cc420445abb99</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::TextEditor</type>
+      <name>reader</name>
+      <anchorfile>class_commit_inspect_modal.html</anchorfile>
+      <anchor>ac19b6518d0f255fc500625994037ade9</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>maxWidth</name>
+      <anchorfile>class_commit_inspect_modal.html</anchorfile>
+      <anchor>a9403d2580502f895cb1a29788465c828</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>maxHeight</name>
+      <anchorfile>class_commit_inspect_modal.html</anchorfile>
+      <anchor>ad90845e2bf8062dec6a6730e1e1e5f3d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>marginCells</name>
+      <anchorfile>class_commit_inspect_modal.html</anchorfile>
+      <anchor>a56fc087c104180c7a9bf833af1053f8b</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
   <compound kind="struct">
-    <name>text::Confirmation</name>
-    <filename>structtext_1_1_confirmation.html</filename>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>forcePushTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a5c05daa96a84516c1d94fba07bdfe988</anchor>
+    <name>map::Confirmation</name>
+    <filename>structmap_1_1_confirmation.html</filename>
+    <base>jam::Bimap&lt; int &gt;</base>
+    <member kind="enumeration">
+      <type></type>
+      <name>value</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>forcePushExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a46ed563da7437a7406005c2b27910e55</anchor>
+    <member kind="enumvalue">
+      <name>forcePush</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a4ec46fadd438e0e9ab9ec2d72e9d8425</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>forcePushYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>aae6a9f7f3dfe0e3a935076b3f9786fe2</anchor>
+    <member kind="enumvalue">
+      <name>hardReset</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a56c99045a707a82666a2586538ae01d0</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>forcePushNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>abd1f14a93b7430af1651df1519a6fced</anchor>
+    <member kind="enumvalue">
+      <name>pullMerge</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a76a9f1f984fafe4f1ac29206731a5b78</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>hardResetTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a42ddbde1f4d249ae36ef3eed071a25a9</anchor>
+    <member kind="enumvalue">
+      <name>pullMergeDiverged</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a0ab0a6f4b8ef53cbb715aaec811f7a74</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>hardResetExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a7fc058dbf6eecce37955acc7c8cd853a</anchor>
+    <member kind="enumvalue">
+      <name>discardChangesRemoteChoice</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a607d65b07e8d2e7d3c401dbe6f02b7e0</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>hardResetYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>aac9f2a63f990f111f4e3f20ef41ef85d</anchor>
+    <member kind="enumvalue">
+      <name>discardChangesLocal</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a4284deb09cff40ac2909c2fe2224a55b</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>hardResetNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a393fc4d6eadd6437f9740c46f62f0892</anchor>
+    <member kind="enumvalue">
+      <name>rewind</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a5831b8b1cf53e8ad2b0700f604ef10bc</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pullMergeTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a92e335fad1a1bb6b7e40b36668f71b1c</anchor>
+    <member kind="enumvalue">
+      <name>dirtyPull</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797ac262ca26377f2d87f6feb4a8048d0ee9</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pullMergeExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a133b0ae2835f40e8799b3b38a2bd5609</anchor>
+    <member kind="enumvalue">
+      <name>timeTravel</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a1a28b38ec5c56c06c936f331420303a0</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pullMergeYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>ac4c531cda24c4063a9ad7295335cfef4</anchor>
+    <member kind="enumvalue">
+      <name>timeTravelReturn</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797af42df2120232ab0e3807a542091917a0</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pullMergeNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>afcd015f97640e366048951fbf6d97f36</anchor>
+    <member kind="enumvalue">
+      <name>stashNotFound</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797aa37962834282fcf9e8dfca79c984710e</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pullMergeDivergedTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a33d2998dda9d386fcda2d5cb03a16636</anchor>
+    <member kind="enumvalue">
+      <name>timeTravelReturnDirty</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a1beb4c9a6a4d2232f7e55ea666ea58ae</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pullMergeDivergedExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>ad1fbdccdce0c73ebcb7233305ee1a403</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pullMergeDivergedYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>ac2bd8fd66d6ddd3c61bb7030d756c306</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pullMergeDivergedNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a239bff27914ad10d0fbe5cbf941d970d</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>discardChangesRemoteChoiceTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a20fe9098ffe29406eca47a89f4e02e4f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>discardChangesRemoteChoiceExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>aa824d05ff6b3a0cb8a0de48faf22c3d2</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>discardChangesRemoteChoiceYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a70bcce774e1f5ebd8dec114b4e856904</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>discardChangesRemoteChoiceNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a753eae0eec34e93e783d7ce9310db242</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>discardChangesLocalTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a87533e304b156ea747cd0a228118d8ce</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>discardChangesLocalExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>aa7b7e8ca1af57da362f50104a89d04b5</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>discardChangesLocalYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a94cd5dd1c3a967d0ee9c924e9f08210e</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>discardChangesLocalNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a0f8d01fe026c27520142bc1b104e03c7</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>rewindTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>aff59c893183feb32811cf80a6bec86f1</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>rewindExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a9b34235843d456ff9ca031fa28073f32</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>rewindYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a042cd0991edf981ef8ae517c47babb18</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>rewindNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>aefce90a9b4a879bd502748e4472bddd4</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>dirtyPullTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a917d0061034c55d947250325649d4e4f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>dirtyPullExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>aeb19f19f00f1a93fee526609b1f83a7b</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>dirtyPullYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a0c1bbb509f50b1a0244f15c2567b11c9</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>dirtyPullNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a1ecc14179e5edee05bb967c62cdde310</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>timeTravelTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a756e7f92665203e2478f40b71989ce2d</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>timeTravelExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>ad2c2af9b00cf8489baa32ea63115174a</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>timeTravelYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a6a05126ab4682680bc6a2067c71cc772</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>timeTravelNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a19552ea2596bf7aa96c6e1d9f45b677b</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>timeTravelReturnTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a9b769f7618e8336844313dc6a0e9edef</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>timeTravelReturnExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a09dd4afc7ad0cfc7770333c5fe2057d4</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>timeTravelReturnYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a6a265cd57c5008f83c03c2e05678d3d8</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>timeTravelReturnNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>ae27558f62e4ed4d407f38c9d88364b15</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>stashNotFoundTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>aa3306d28a851d1a97d96368727f4131b</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>stashNotFoundExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>ab024478cb25929d22fcb54f43df00e9a</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>stashNotFoundYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>ad9779eba4e10132c7862b3e11bb9d627</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>stashNotFoundNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>abfe1ff5c209280a5b06b517fa9f70f74</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>timeTravelReturnDirtyTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>aba48853acae46dfe1e20ef57e0035cb2</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>timeTravelReturnDirtyExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>adfe6f96e0c21b1b7e04449ef85f4cd02</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>timeTravelReturnDirtyYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a720afce8f4838d8ffe69654c0a06608e</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>timeTravelReturnDirtyNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>af7f26b6b9a193bab33fd3787dcd7b683</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
+    <member kind="enumvalue">
       <name>timeTravelReturnDirtyStash</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a444e3247edd2bd713c297151d8fa0e2e</anchor>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797aabcd927ccc99494d75647b714adbead8</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>branchSwitchDirtyTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a7c21335e4e2afec2c5a314bb2f44b49a</anchor>
+    <member kind="enumvalue">
+      <name>branchSwitchDirty</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797acf5318e5ec558e096066ef565653c5ae</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>branchSwitchDirtyExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a5aa177d0fb2b8a131d0314e7fb9f80a9</anchor>
+    <member kind="enumvalue">
+      <name>branchDelete</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a7118e7f16cbd3c0682e311afb8a9e066</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>branchSwitchDirtyYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a1ba0d5e46e79112312f85ab273fcc04c</anchor>
+    <member kind="enumvalue">
+      <name>mergeBranch</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a4226a54887946e2b974d30546ba8e7fe</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>branchSwitchDirtyNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>ac4aa239e5cbbccfc0ddaee099f456f34</anchor>
+    <member kind="enumvalue">
+      <name>mergeBranchDirty</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797ada613f8748fbb4a6010f0b08bf8d3c04</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>branchDeleteTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a7a25e1cdd0c1ec1429eb67e8fef19c1b</anchor>
+    <member kind="enumvalue">
+      <name>pin</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797ae3b261a358313113c40ae9b7a5c348f3</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>branchDeleteExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>aea9e80cfa11f10b1e4ec0501abca283b</anchor>
+    <member kind="enumvalue">
+      <name>pinDirty</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797ac5c21130d4a15f131569d8922057ac03</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>branchDeleteYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a9e966b640621c33fda6e003d63e64f25</anchor>
+    <member kind="enumvalue">
+      <name>unpin</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a7654859c05886f2997871e8c45e255c2</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>branchDeleteNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>ac4f14311c4ba03f7572f4c1f559e56e6</anchor>
+    <member kind="enumvalue">
+      <name>unpinDirty</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a3cb25e66854ab5530ee6bc947cf6bb87</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>mergeBranchTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a6451b6357df57a6b6993ee8f35d79d17</anchor>
+    <member kind="enumvalue">
+      <name>pullRebase</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a138b41b433b56cf546405a22028b4aca</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>mergeBranchExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a68d86dd0149d7cc189fbbdc076b4f56b</anchor>
+    <member kind="enumvalue">
+      <name>rebaseBranch</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a64190a72c194f62b96682ee08fd8ef5b</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>mergeBranchYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a175538448230fb26c743c715218e5ae9</anchor>
+    <member kind="enumvalue">
+      <name>rebaseBranchDirty</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a663b7de5064183214816e161f9f1a7bc</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>mergeBranchNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a9b8c79391de51d2e40e1cd40a05e6d11</anchor>
+    <member kind="enumvalue">
+      <name>rebaseInteractive</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a3ccd127f2b71f3dc4754ced6e5843474</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>mergeBranchDirtyTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>aa23623eecc432db415839f9758b23539</anchor>
+    <member kind="enumvalue">
+      <name>removeRemote</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a53099e8a776b13f1166993c5ea23d726</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>mergeBranchDirtyExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a5254dacaab997114e5486eeedd3b56d9</anchor>
+    <member kind="enumvalue">
+      <name>branchMismatch</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797aea16b5cd6f1b437347379598842cc1b3</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>mergeBranchDirtyYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a289044dfd854b0acafdf00567bec44a0</anchor>
+    <member kind="enumvalue">
+      <name>forcePush</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a4ec46fadd438e0e9ab9ec2d72e9d8425</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>mergeBranchDirtyNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a14fe6380738f8bbea604e08604479e1e</anchor>
+    <member kind="enumvalue">
+      <name>hardReset</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a56c99045a707a82666a2586538ae01d0</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pinTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a6717dac5ffdd38149758fb9bafdbfc8f</anchor>
+    <member kind="enumvalue">
+      <name>pullMerge</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a76a9f1f984fafe4f1ac29206731a5b78</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pinExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a265ede6d283dce5c95e246824d0c72fe</anchor>
+    <member kind="enumvalue">
+      <name>pullMergeDiverged</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a0ab0a6f4b8ef53cbb715aaec811f7a74</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pinYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a5887f61b1ece1170b95bb3f6c7ab065a</anchor>
+    <member kind="enumvalue">
+      <name>discardChangesRemoteChoice</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a607d65b07e8d2e7d3c401dbe6f02b7e0</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pinNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a1c1d4d62ee2e22247b7ed0985af9a46e</anchor>
+    <member kind="enumvalue">
+      <name>discardChangesLocal</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a4284deb09cff40ac2909c2fe2224a55b</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pinDirtyTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a342d914bb2e493f26dc9eb3b52aa0d68</anchor>
+    <member kind="enumvalue">
+      <name>rewind</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a5831b8b1cf53e8ad2b0700f604ef10bc</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pinDirtyExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a5f276791bfbc6170037fa5a1c3d233ab</anchor>
+    <member kind="enumvalue">
+      <name>dirtyPull</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797ac262ca26377f2d87f6feb4a8048d0ee9</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pinDirtyYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a5760dd9e5382a15cac6a945e47323a93</anchor>
+    <member kind="enumvalue">
+      <name>timeTravel</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a1a28b38ec5c56c06c936f331420303a0</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pinDirtyNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>ae9a75ccd7b909867a0c96a15c6476c47</anchor>
+    <member kind="enumvalue">
+      <name>timeTravelReturn</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797af42df2120232ab0e3807a542091917a0</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>unpinTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a79da7b0d003d792b06f7a819d241fa1c</anchor>
+    <member kind="enumvalue">
+      <name>stashNotFound</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797aa37962834282fcf9e8dfca79c984710e</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>unpinExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>af4ae457599debfbf87642afbebdd1e9b</anchor>
+    <member kind="enumvalue">
+      <name>timeTravelReturnDirty</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a1beb4c9a6a4d2232f7e55ea666ea58ae</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>unpinYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>aff847a042d2d9d1e04608ad1925953aa</anchor>
+    <member kind="enumvalue">
+      <name>timeTravelReturnDirtyStash</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797aabcd927ccc99494d75647b714adbead8</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>unpinNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>ac371008c73b38e6aa7d05b2b56bf10df</anchor>
+    <member kind="enumvalue">
+      <name>branchSwitchDirty</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797acf5318e5ec558e096066ef565653c5ae</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>unpinDirtyTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a00bf1cbb1a5749ac30f5a294279f594f</anchor>
+    <member kind="enumvalue">
+      <name>branchDelete</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a7118e7f16cbd3c0682e311afb8a9e066</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>unpinDirtyExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a015836f8409bfbbc2d45e19f20de7d17</anchor>
+    <member kind="enumvalue">
+      <name>mergeBranch</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a4226a54887946e2b974d30546ba8e7fe</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>unpinDirtyYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>aa0be16c369fda3f2df6184f802702eb7</anchor>
+    <member kind="enumvalue">
+      <name>mergeBranchDirty</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797ada613f8748fbb4a6010f0b08bf8d3c04</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>unpinDirtyNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>aef13651135d330addedcac08744af468</anchor>
+    <member kind="enumvalue">
+      <name>pin</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797ae3b261a358313113c40ae9b7a5c348f3</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pullRebaseTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a79865610a33ed269a55634c8586dacb0</anchor>
+    <member kind="enumvalue">
+      <name>pinDirty</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797ac5c21130d4a15f131569d8922057ac03</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pullRebaseExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a50519d4d37ca29b3200033502ae470c3</anchor>
+    <member kind="enumvalue">
+      <name>unpin</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a7654859c05886f2997871e8c45e255c2</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pullRebaseYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a45db6b9e1ea368093c3a560593271c04</anchor>
+    <member kind="enumvalue">
+      <name>unpinDirty</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a3cb25e66854ab5530ee6bc947cf6bb87</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>pullRebaseNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a9a26d6b5bfbe4ec3f33f2d100a0ff1e2</anchor>
+    <member kind="enumvalue">
+      <name>pullRebase</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a138b41b433b56cf546405a22028b4aca</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>rebaseBranchTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a24a1993a50bc3ad03ffaad18abf4432d</anchor>
+    <member kind="enumvalue">
+      <name>rebaseBranch</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a64190a72c194f62b96682ee08fd8ef5b</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>rebaseBranchExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a4a2e50ef53593858431b63dded46485e</anchor>
+    <member kind="enumvalue">
+      <name>rebaseBranchDirty</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a663b7de5064183214816e161f9f1a7bc</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>rebaseBranchYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a96075bd1d40d546ab4b634cd194c03a9</anchor>
+    <member kind="enumvalue">
+      <name>rebaseInteractive</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a3ccd127f2b71f3dc4754ced6e5843474</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>rebaseBranchNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a268606ea18b4a96e6dfa7afc071d5188</anchor>
+    <member kind="enumvalue">
+      <name>removeRemote</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797a53099e8a776b13f1166993c5ea23d726</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>rebaseBranchDirtyTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>ad3dbbd3bb4d0c168303a54f4f73b325b</anchor>
+    <member kind="enumvalue">
+      <name>branchMismatch</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7acc095cb4ed8f346c7099626ffb797aea16b5cd6f1b437347379598842cc1b3</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>rebaseBranchDirtyExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a2601bb69b48576c2d4df5fb2d01807f2</anchor>
-      <arglist></arglist>
+    <member kind="function">
+      <type></type>
+      <name>Confirmation</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>adbe7f63c0e6929c4ca81daa7ee37b9b1</anchor>
+      <arglist>()</arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>rebaseBranchDirtyYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a3d21ebb6c552e90884eb4358da2f31e5</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>rebaseBranchDirtyNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>afbc749a2379c6c00584e5e91a83d892a</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>rebaseInteractiveTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a8203315addd37767bf1eab17d323af42</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>rebaseInteractiveExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a33da45e3ccb30eab0c2a7319d56c24c4</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>rebaseInteractiveYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a20a8569dc806d204237b56b2f5b151f4</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>rebaseInteractiveNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a246930218143e7eb50e3cf4a6ee2e95e</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>removeRemoteTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a8edfe820348f078f64cbf350fcb47f98</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>removeRemoteExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a68921f3db111fdf60c28b757714615b5</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>removeRemoteYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a8a2553a7dd07bee8f14b71fd1935ec7c</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>removeRemoteNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a51ddd7af0192fa52e1f1ee4506766c33</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>branchMismatchTitle</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a69a33c737f2b3a88901b86aac810f986</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>branchMismatchExplanation</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>ac560c81e16d083278159908823c8fdc3</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>branchMismatchYes</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>a1ec01b3763bd6ee8f1c90ecfb6c7164f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>branchMismatchNo</name>
-      <anchorfile>structtext_1_1_confirmation.html</anchorfile>
-      <anchor>ab197125dd811490a45d082c7626a7c37</anchor>
-      <arglist></arglist>
+    <member kind="function" static="yes">
+      <type>static Confirmation *</type>
+      <name>getInstance</name>
+      <anchorfile>structmap_1_1_confirmation.html</anchorfile>
+      <anchor>aa7eaec9f5cd2b4bf155d17757c048e31</anchor>
+      <arglist>() noexcept</arglist>
     </member>
   </compound>
   <compound kind="struct">
@@ -2786,6 +2899,418 @@
     </member>
   </compound>
   <compound kind="struct">
+    <name>TITGitProcessor::FileEntry</name>
+    <filename>struct_t_i_t_git_processor_1_1_file_entry.html</filename>
+    <member kind="variable">
+      <type>juce::String</type>
+      <name>status</name>
+      <anchorfile>struct_t_i_t_git_processor_1_1_file_entry.html</anchorfile>
+      <anchor>a0012f881537a80c7a3fa7c1333429fea</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>juce::String</type>
+      <name>path</name>
+      <anchorfile>struct_t_i_t_git_processor_1_1_file_entry.html</anchorfile>
+      <anchor>a7dc9f78df5ad45e15cffb63a0db5d994</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>juce::String</type>
+      <name>oldPath</name>
+      <anchorfile>struct_t_i_t_git_processor_1_1_file_entry.html</anchorfile>
+      <anchor>a1970ac44e62991646d26dcbc8f2d8f3e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>juce::String</type>
+      <name>added</name>
+      <anchorfile>struct_t_i_t_git_processor_1_1_file_entry.html</anchorfile>
+      <anchor>a7792802403d65102064517d3856095d0</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>juce::String</type>
+      <name>deleted</name>
+      <anchorfile>struct_t_i_t_git_processor_1_1_file_entry.html</anchorfile>
+      <anchor>a620092c8d48df843954ccad9833bffa5</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>isBinary</name>
+      <anchorfile>struct_t_i_t_git_processor_1_1_file_entry.html</anchorfile>
+      <anchor>aa58269717502b87a351009fb3f7467ad</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>FilesPane</name>
+    <filename>class_files_pane.html</filename>
+    <base>jam::PaneComponent</base>
+    <class kind="struct">FilesPane::FolderNode</class>
+    <class kind="class">FilesPane::FileTreeItem</class>
+    <member kind="function">
+      <type></type>
+      <name>FilesPane</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a5cf36a6206d7c07d58ffa986f7ae03c3</anchor>
+      <arglist>(TITModel &amp;modelToUse, juce::ValueTree paneRowToUse, juce::ValueTree rootStateToUse)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~FilesPane</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a1fa34b99c2bf289746e1ae0c607b8fc1</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>paint</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>ad8da6e2e368fe3fa9241b89807d97834</anchor>
+      <arglist>(juce::Graphics &amp;g) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>resized</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>aa502b15deebe09b8ce39e22af0096257</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>keyPressed</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a2c6e1c41d99494a6190a36aeca1fb2a6</anchor>
+      <arglist>(const juce::KeyPress &amp;key) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setCommit</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a1a1a4379d307855ee729194610667f46</anchor>
+      <arglist>(const juce::ValueTree &amp;commitTree)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setInspectState</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a9c9160b6ddedd746008d47a375ec8c2d</anchor>
+      <arglist>(bool isInspectState)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setFilter</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a4cf6f0fca115cd267082266c46386f37</anchor>
+      <arglist>(const juce::String &amp;query)</arglist>
+    </member>
+    <member kind="function">
+      <type>juce::ValueTree</type>
+      <name>getSelectedFile</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>acf8c377cd04e8f7c660b634834a4b599</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>selectTop</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a2212952c26cb3f6d0205715b74c4dc65</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>selectBottom</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a7cfc316d30735ff5d18c34479ff6a482</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>scrollHalfPage</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a102bae6c5b1f0d08ef2c3d25ec7c08cb</anchor>
+      <arglist>(int direction)</arglist>
+    </member>
+    <member kind="variable">
+      <type>std::function&lt; void(juce::ValueTree)&gt;</type>
+      <name>onFileSelected</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a590349d5782b207d01fe011124fe84ff</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>std::function&lt; void(juce::ValueTree)&gt;</type>
+      <name>onOpenViewer</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>abf03c1959689a33c672430c82808320b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>std::function&lt; void()&gt;</type>
+      <name>onFocusTimeline</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a42657e6e3c881e5c3e2ae937fe4a98a9</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>rebuildTree</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a727693ea682c93c1056cb3b80adae580</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>populateNode</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a1eba546b5bcd5911f64a62826cde309f</anchor>
+      <arglist>(FolderNode &amp;node, juce::TreeViewItem &amp;parentItem)</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>compactSingleChildFolders</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>af786f1c4fe2b43fd5363dd47232205bc</anchor>
+      <arglist>(FolderNode &amp;node)</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>updateTitle</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a1c4d057a3d6506c2040533c419a30173</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>int</type>
+      <name>getHeaderRows</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a7158934fecc3ebe5d29e9fcc30ce21aa</anchor>
+      <arglist>() const noexcept</arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::ValueTree</type>
+      <name>rootState</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a6d9ccf6c850e552e03818a19e80e1ccd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::ValueTree</type>
+      <name>currentCommit</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a0d981c9fc7936c363f8e00dcc7283d6b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::TreeView</type>
+      <name>tree</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a8890df885b760f8cc8baa92383bb688c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>std::unique_ptr&lt; juce::TreeViewItem &gt;</type>
+      <name>rootItem</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a8d515c476fa53b74ed8815378bb18fed</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::String</type>
+      <name>filterQuery</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a9c60c8a7845f196421a2ec8fd010261f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::Fuzzy::Slab</type>
+      <name>fuzzySlab</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a11c4fe9e25b89f1bcaa28ae1c571161b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>bool</type>
+      <name>inspectMode</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a62daaf267409cd9178eb14d1a302d597</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>borderCells</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a86a71ddd0bf7da1c90466851aecee51d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>treeIndent</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>a16e0274f0b162e29a000ead15a16cef7</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>rowHeight</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>ad82ce998c7a2ef85aa19d64d4c01a459</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>FilesPane::FileTreeItem</name>
+    <filename>class_files_pane_1_1_file_tree_item.html</filename>
+    <base>juce::TreeViewItem</base>
+    <member kind="function">
+      <type></type>
+      <name>FileTreeItem</name>
+      <anchorfile>class_files_pane_1_1_file_tree_item.html</anchorfile>
+      <anchor>a22f2c33b3f6ecde10e8198dfae800d1e</anchor>
+      <arglist>(FilesPane &amp;ownerToUse, juce::String labelToUse, juce::ValueTree fileTreeToUse, bool isFolderToUse, juce::String statTextToUse)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>mightContainSubItems</name>
+      <anchorfile>class_files_pane_1_1_file_tree_item.html</anchorfile>
+      <anchor>aad506fe653b28766abf415a2602dfe61</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>getItemHeight</name>
+      <anchorfile>class_files_pane_1_1_file_tree_item.html</anchorfile>
+      <anchor>a05cfb11937e075dd22eb4445e7bbf072</anchor>
+      <arglist>() const override</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>isFolder</name>
+      <anchorfile>class_files_pane_1_1_file_tree_item.html</anchorfile>
+      <anchor>a92e15a4c765974e25b46efcd475ddbee</anchor>
+      <arglist>() const noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>juce::ValueTree</type>
+      <name>getFileTree</name>
+      <anchorfile>class_files_pane_1_1_file_tree_item.html</anchorfile>
+      <anchor>a93f59ddfc01295cd3ff72dfa185e53a3</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>paintItem</name>
+      <anchorfile>class_files_pane_1_1_file_tree_item.html</anchorfile>
+      <anchor>a1337e6354e3943f3af78d30fa45b63f0</anchor>
+      <arglist>(juce::Graphics &amp;g, int width, int height) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>itemSelectionChanged</name>
+      <anchorfile>class_files_pane_1_1_file_tree_item.html</anchorfile>
+      <anchor>a0d98b63fce6b6217e833f8855a44e379</anchor>
+      <arglist>(bool isNowSelected) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>itemDoubleClicked</name>
+      <anchorfile>class_files_pane_1_1_file_tree_item.html</anchorfile>
+      <anchor>acd906f85e51b8614ade468fb56a953d6</anchor>
+      <arglist>(const juce::MouseEvent &amp;) override</arglist>
+    </member>
+    <member kind="function" protection="private" static="yes">
+      <type>static juce::Colour</type>
+      <name>getStatusColour</name>
+      <anchorfile>class_files_pane_1_1_file_tree_item.html</anchorfile>
+      <anchor>a8054b6c298e0a8d9859d40ef8e52cc71</anchor>
+      <arglist>(const juce::String &amp;status) noexcept</arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>FilesPane &amp;</type>
+      <name>owner</name>
+      <anchorfile>class_files_pane_1_1_file_tree_item.html</anchorfile>
+      <anchor>a27294540b7d23cb5cb6c8ebf79bcb7a3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::String</type>
+      <name>label</name>
+      <anchorfile>class_files_pane_1_1_file_tree_item.html</anchorfile>
+      <anchor>a18d2b68616487d74692189fc87361a7a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::ValueTree</type>
+      <name>fileTree</name>
+      <anchorfile>class_files_pane_1_1_file_tree_item.html</anchorfile>
+      <anchor>ab49380ecd025ec791aab2962b216854f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>bool</type>
+      <name>folder</name>
+      <anchorfile>class_files_pane_1_1_file_tree_item.html</anchorfile>
+      <anchor>a3121b41aebbcbb7aa69a5a7a3e28f37e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::String</type>
+      <name>statText</name>
+      <anchorfile>class_files_pane_1_1_file_tree_item.html</anchorfile>
+      <anchor>aa47aa42668c574c3f9867644f6c3c1d0</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>FilesPane::FolderNode</name>
+    <filename>struct_files_pane_1_1_folder_node.html</filename>
+    <member kind="variable">
+      <type>juce::String</type>
+      <name>name</name>
+      <anchorfile>struct_files_pane_1_1_folder_node.html</anchorfile>
+      <anchor>a2c2290b0dd4c0cdba69f6048aa7aef98</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>std::map&lt; juce::String, std::unique_ptr&lt; FolderNode &gt; &gt;</type>
+      <name>folders</name>
+      <anchorfile>struct_files_pane_1_1_folder_node.html</anchorfile>
+      <anchor>afee8f8a83c5aae875d4fb7c2d8115a52</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>std::vector&lt; juce::ValueTree &gt;</type>
+      <name>files</name>
+      <anchorfile>struct_files_pane_1_1_folder_node.html</anchorfile>
+      <anchor>a4db38709191361797ca4c46b02e98c0b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int</type>
+      <name>addedCount</name>
+      <anchorfile>struct_files_pane_1_1_folder_node.html</anchorfile>
+      <anchor>a87482659a3139b26df72353a0b388f73</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int</type>
+      <name>modifiedCount</name>
+      <anchorfile>struct_files_pane_1_1_folder_node.html</anchorfile>
+      <anchor>a57504b1bcc09385c38a7527e107f781f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int</type>
+      <name>deletedCount</name>
+      <anchorfile>struct_files_pane_1_1_folder_node.html</anchorfile>
+      <anchor>ae881808a4f8f5ae3c67921cc5ceb3dfa</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
     <name>text::Footer</name>
     <filename>structtext_1_1_footer.html</filename>
     <member kind="variable" static="yes">
@@ -3038,6 +3563,13 @@
       <name>repositoryInitialized</name>
       <anchorfile>structtext_1_1_footer.html</anchorfile>
       <anchor>a00842e5a3b713841c40a0d14b4ea6d7a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>cancel</name>
+      <anchorfile>structtext_1_1_footer.html</anchorfile>
+      <anchor>ad5cd46261e89d94d0bb625edd6fb7a5d</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -3849,6 +4381,76 @@
       <anchor>a185630f2e9fec9993095d7e2d478c566</anchor>
       <arglist></arglist>
     </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>lsTree</name>
+      <anchorfile>structtext_1_1_git.html</anchorfile>
+      <anchor>a6dceed36591826da381125b5fafec98d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>fileHistoryLog</name>
+      <anchorfile>structtext_1_1_git.html</anchorfile>
+      <anchor>ad405f76f5699c77e89b8c3233c935e0d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>compareDiff</name>
+      <anchorfile>structtext_1_1_git.html</anchorfile>
+      <anchor>adba4d0338b57752497b00c6ba4bd520f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>compareCounts</name>
+      <anchorfile>structtext_1_1_git.html</anchorfile>
+      <anchor>ad5c29af085715668d6bb50e53021be95</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>catFileSize</name>
+      <anchorfile>structtext_1_1_git.html</anchorfile>
+      <anchor>a18b71a40835d73bd7e27c0a1c65ef3f1</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>ignoreWhitespaceOption</name>
+      <anchorfile>structtext_1_1_git.html</anchorfile>
+      <anchor>a6396a81461daac3e024de6b3fd389802</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>statusAdded</name>
+      <anchorfile>structtext_1_1_git.html</anchorfile>
+      <anchor>a5f463c993fe2491f2c2b2c79964ad243</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>statusModified</name>
+      <anchorfile>structtext_1_1_git.html</anchorfile>
+      <anchor>ab4bee28302ca9d560639e846dc4d1930</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>statusDeleted</name>
+      <anchorfile>structtext_1_1_git.html</anchorfile>
+      <anchor>a8d6d79b25622ab9e963e9df67e9fb2fa</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>statusRenamed</name>
+      <anchorfile>structtext_1_1_git.html</anchorfile>
+      <anchor>ade4e4d303eaa2658fe5f9803adcf164a</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="struct">
     <name>map::GitEnvironment</name>
@@ -4230,6 +4832,157 @@
     </member>
   </compound>
   <compound kind="class">
+    <name>HelpModal</name>
+    <filename>class_help_modal.html</filename>
+    <base>juce::Component</base>
+    <member kind="function">
+      <type></type>
+      <name>HelpModal</name>
+      <anchorfile>class_help_modal.html</anchorfile>
+      <anchor>a9a6aebd288f3d5800180598f47afdde1</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~HelpModal</name>
+      <anchorfile>class_help_modal.html</anchorfile>
+      <anchor>aae37a1240ecd776f04a4efa8d1572b63</anchor>
+      <arglist>() override=default</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>paint</name>
+      <anchorfile>class_help_modal.html</anchorfile>
+      <anchor>aa8fd0c84a62ff01351d4d011a6a1a674</anchor>
+      <arglist>(juce::Graphics &amp;g) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>resized</name>
+      <anchorfile>class_help_modal.html</anchorfile>
+      <anchor>a439e9a0ac960903cbc24ab4702492ae4</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>focusGained</name>
+      <anchorfile>class_help_modal.html</anchorfile>
+      <anchor>a082ffdd39c3bd9a766ca22b696059097</anchor>
+      <arglist>(FocusChangeType cause) override</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>keyPressed</name>
+      <anchorfile>class_help_modal.html</anchorfile>
+      <anchor>a9465b5f1d4484db8ccf1837d06e7512d</anchor>
+      <arglist>(const juce::KeyPress &amp;key) override</arglist>
+    </member>
+    <member kind="variable">
+      <type>std::function&lt; void()&gt;</type>
+      <name>onClose</name>
+      <anchorfile>class_help_modal.html</anchorfile>
+      <anchor>a6f6e29bc5484ca2006462e75d92fa249</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>juce::Rectangle&lt; int &gt;</type>
+      <name>getModalBounds</name>
+      <anchorfile>class_help_modal.html</anchorfile>
+      <anchor>a8fd81eb60ad4da9556cc0b44d1ebbb10</anchor>
+      <arglist>() const noexcept</arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::TextEditor</type>
+      <name>reader</name>
+      <anchorfile>class_help_modal.html</anchorfile>
+      <anchor>aca697c7cf1a614c59e856abc42df3ffa</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>maxWidth</name>
+      <anchorfile>class_help_modal.html</anchorfile>
+      <anchor>a0616cda4b5037d604a50c2f3895df62d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>maxHeight</name>
+      <anchorfile>class_help_modal.html</anchorfile>
+      <anchor>a867dc030730308c74afebe761d8c537d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>marginCells</name>
+      <anchorfile>class_help_modal.html</anchorfile>
+      <anchor>a2babdbadd2538879f787d95b58f81ef3</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>map::HistoryModal</name>
+    <filename>structmap_1_1_history_modal.html</filename>
+    <base>jam::Bimap&lt; int &gt;</base>
+    <member kind="enumeration">
+      <type></type>
+      <name>value</name>
+      <anchorfile>structmap_1_1_history_modal.html</anchorfile>
+      <anchor>a15415b7c33ea7dad0c4b4b415df1635e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>none</name>
+      <anchorfile>structmap_1_1_history_modal.html</anchorfile>
+      <anchor>a15415b7c33ea7dad0c4b4b415df1635ea5ddcc7b6488e39424df95ca3e3e89977</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>commitInspect</name>
+      <anchorfile>structmap_1_1_history_modal.html</anchorfile>
+      <anchor>a15415b7c33ea7dad0c4b4b415df1635ea4243d235210abb9395eef0b0eede571d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>help</name>
+      <anchorfile>structmap_1_1_history_modal.html</anchorfile>
+      <anchor>a15415b7c33ea7dad0c4b4b415df1635eae004769ed26fdfe26fd47379045d5d37</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>none</name>
+      <anchorfile>structmap_1_1_history_modal.html</anchorfile>
+      <anchor>a15415b7c33ea7dad0c4b4b415df1635ea5ddcc7b6488e39424df95ca3e3e89977</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>commitInspect</name>
+      <anchorfile>structmap_1_1_history_modal.html</anchorfile>
+      <anchor>a15415b7c33ea7dad0c4b4b415df1635ea4243d235210abb9395eef0b0eede571d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>help</name>
+      <anchorfile>structmap_1_1_history_modal.html</anchorfile>
+      <anchor>a15415b7c33ea7dad0c4b4b415df1635eae004769ed26fdfe26fd47379045d5d37</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>HistoryModal</name>
+      <anchorfile>structmap_1_1_history_modal.html</anchorfile>
+      <anchor>a0f8b67a406ed164a0f8e475e98254b96</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static HistoryModal *</type>
+      <name>getInstance</name>
+      <anchorfile>structmap_1_1_history_modal.html</anchorfile>
+      <anchor>a834005498b8c28199200f08e97816d75</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
     <name>HistoryView</name>
     <filename>class_history_view.html</filename>
     <base>juce::Component</base>
@@ -4238,15 +4991,15 @@
       <type></type>
       <name>HistoryView</name>
       <anchorfile>class_history_view.html</anchorfile>
-      <anchor>a8bd730fb0dbaef744ec9b0ff9ab080e9</anchor>
-      <arglist>(juce::ValueTree stateToUse, jam::Registry::Getters &amp;getters, jam::Registry::Events &amp;events)</arglist>
+      <anchor>a1d737889d5839f2137d4f84428c34db7</anchor>
+      <arglist>(juce::ValueTree stateToUse, jam::Registry::Getters &amp;patchGetters, jam::Registry::Events &amp;patchEvents)</arglist>
     </member>
     <member kind="function">
       <type></type>
       <name>~HistoryView</name>
       <anchorfile>class_history_view.html</anchorfile>
-      <anchor>a595adce361a370e4e63d9958a910e3c3</anchor>
-      <arglist>() override=default</arglist>
+      <anchor>a57c3851bb81d1636dda90b09f085dcad</anchor>
+      <arglist>() override</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -4264,52 +5017,73 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>mouseDown</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>a0ed53f94493d76919264c60b4a01a1cf</anchor>
+      <arglist>(const juce::MouseEvent &amp;event) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>mouseDrag</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>a641d36735f8c32efa4d5a330646946d8</anchor>
+      <arglist>(const juce::MouseEvent &amp;event) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>mouseUp</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>a61e339db5baf6a6f44d3f41c8b72af16</anchor>
+      <arglist>(const juce::MouseEvent &amp;event) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>setSearchDocument</name>
       <anchorfile>class_history_view.html</anchorfile>
       <anchor>ae44fc6044957a91758b1226988c6f1b1</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
-      <type>juce::ValueTree</type>
-      <name>getSource</name>
+      <type>void</type>
+      <name>commitFilter</name>
       <anchorfile>class_history_view.html</anchorfile>
-      <anchor>a6bfc3c8b2cd0d847224bc93e56e819ef</anchor>
-      <arglist>() const</arglist>
+      <anchor>ae2674bf5ecb95bc130cb1660d3b93812</anchor>
+      <arglist>()</arglist>
     </member>
     <member kind="function">
-      <type>juce::ValueTree</type>
-      <name>getCommit</name>
+      <type>void</type>
+      <name>setSplitOffset</name>
       <anchorfile>class_history_view.html</anchorfile>
-      <anchor>a291db07e70bcf4f90f45b531642aa3ba</anchor>
-      <arglist>() const</arglist>
+      <anchor>a6d7ebb1939b90514dc842011471e8c7e</anchor>
+      <arglist>(int deltaCols)</arglist>
     </member>
     <member kind="function">
-      <type>juce::ValueTree</type>
-      <name>getFile</name>
+      <type>void</type>
+      <name>resetSplit</name>
       <anchorfile>class_history_view.html</anchorfile>
-      <anchor>a47b8d1498d0446ca64943abc10e7d1fa</anchor>
-      <arglist>() const</arglist>
+      <anchor>ac04a09c2efd57d7313bb5b74f2d69926</anchor>
+      <arglist>()</arglist>
     </member>
     <member kind="function">
-      <type>juce::String</type>
-      <name>getSearchText</name>
+      <type>void</type>
+      <name>selectTop</name>
       <anchorfile>class_history_view.html</anchorfile>
-      <anchor>ad8549e99e12b971f44fad74d32315b9b</anchor>
-      <arglist>() const</arglist>
+      <anchor>a5641c863c7d8259826d0319a78759f05</anchor>
+      <arglist>()</arglist>
     </member>
-    <member kind="function" static="yes">
-      <type>static bool</type>
-      <name>isHistoryMode</name>
+    <member kind="function">
+      <type>void</type>
+      <name>selectBottom</name>
       <anchorfile>class_history_view.html</anchorfile>
-      <anchor>a608ada1ac8957aad76554ae5335d825f</anchor>
-      <arglist>(int mode)</arglist>
+      <anchor>a947e991f7246e7b460195d5e7f2d71b8</anchor>
+      <arglist>()</arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr int</type>
-      <name>numPanes</name>
+    <member kind="function">
+      <type>void</type>
+      <name>scrollHalfPage</name>
       <anchorfile>class_history_view.html</anchorfile>
-      <anchor>a53f28506d88a7329935e33d8b9a9451d</anchor>
-      <arglist></arglist>
+      <anchor>a52afdbc9128e88abc5981b11a04fb82f</anchor>
+      <arglist>(int direction)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
@@ -4332,6 +5106,41 @@
       <anchor>ad2af1d4fa987eaa0c2a67352cb94accc</anchor>
       <arglist>()</arglist>
     </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>updatePaneFocusStates</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>a842a8fb1871b3979160fa6aab55e4064</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>updatePanesFromState</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>acfecf7dd8a525ab3127c0cc015ddb3a4</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>triggerPreview</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>acaa84ef7be66731e3d4d627b4043f39d</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>int</type>
+      <name>computeClampedLeftWidth</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>a8e288a1f39f917a1d7028fa77f17502e</anchor>
+      <arglist>(int totalWidth) const</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>int</type>
+      <name>getMetricOr</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>a8d1933da27cb0a8317a16b79900a5628</anchor>
+      <arglist>(const juce::Identifier &amp;id, int fallback) const</arglist>
+    </member>
     <member kind="variable" protection="private">
       <type>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(juce::ValueTree &amp;)&gt;</type>
       <name>events</name>
@@ -4340,10 +5149,45 @@
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>ConsoleView</type>
-      <name>textPane</name>
+      <type>juce::ValueTree</type>
+      <name>timelineRow</name>
       <anchorfile>class_history_view.html</anchorfile>
-      <anchor>a5fe2c5e059abe45f4a5067f19c8ecd36</anchor>
+      <anchor>a4d2490acdef685f6c18a62ff95d6712c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::ValueTree</type>
+      <name>filesRow</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>a7992226072f8f5ed3b302c8b28f9acab</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::ValueTree</type>
+      <name>viewerRow</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>afea9b09e9619b1710f925232db195732</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>TimelinePane</type>
+      <name>timelinePane</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>ac8cba88d21151d5e0722ae71fda13cbf</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>FilesPane</type>
+      <name>filesPane</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>ab6138d8c5f1c2733fd0a82829a8a7fd6</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>ViewerPane</type>
+      <name>viewerPane</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>a37d4fdbc20ee6fad3edec2fb06402438</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
@@ -4353,11 +5197,67 @@
       <anchor>a8e74e7be0212bd369d590834f94322e5</anchor>
       <arglist></arglist>
     </member>
+    <member kind="variable" protection="private">
+      <type>CommitInspectModal</type>
+      <name>commitModal</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>ae8b82837db0c61fc0ec6384432c3324a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>HelpModal</type>
+      <name>helpModal</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>aab519003fa364aca7646391c76ddb179</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>float</type>
+      <name>splitRatio</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>a48a6d7fe2879b44fec0828b6d65cbac7</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>int</type>
+      <name>dividerX</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>a3464dc02a8bbf0f4b5d6244cc0b48375</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>bool</type>
+      <name>isDraggingDivider</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>aacd3c8c9acf6319df2400e55abf70287</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>dividerWidth</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>a30e3b801a85631d1c2fb7e5f5dba017e</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="variable" protection="private" static="yes">
       <type>static constexpr int</type>
       <name>searchRows</name>
       <anchorfile>class_history_view.html</anchorfile>
       <anchor>aeef75b6e0667a486bc9d7785c14116b3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>defaultMinLeftWidth</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>a5b862d5058cdae7b73cb8f6c739f237e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>defaultMinRightWidth</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>a4aac305a73025e3e32c4f11c1b53a6e6</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -4465,6 +5365,13 @@
     </member>
     <member kind="function" protection="private">
       <type>void</type>
+      <name>returnKeyPressed</name>
+      <anchorfile>class_menu_view.html</anchorfile>
+      <anchor>ab451e2b58fa8604f8177c90417682508</anchor>
+      <arglist>(int lastRowSelected) override</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
       <name>valueTreePropertyChanged</name>
       <anchorfile>class_menu_view.html</anchorfile>
       <anchor>a3e56075fb514791c4454d493cfb00f93</anchor>
@@ -4486,24 +5393,31 @@
     </member>
     <member kind="function" protection="private">
       <type>void</type>
-      <name>moveSelection</name>
+      <name>registerKeys</name>
       <anchorfile>class_menu_view.html</anchorfile>
-      <anchor>a7c07a17b153670e2007fa3aa6f9fee29</anchor>
+      <anchor>a7a681d4adeea0da794176082f9612c47</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>selectNextRow</name>
+      <anchorfile>class_menu_view.html</anchorfile>
+      <anchor>a22a68ffec1a8c083ad2eb26bfd84924e</anchor>
       <arglist>(int delta)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
-      <name>invokeSelected</name>
+      <name>updateContent</name>
       <anchorfile>class_menu_view.html</anchorfile>
-      <anchor>ad3263061ccc684b9635a5dc324501f90</anchor>
+      <anchor>a922e0103b9b8077002cd26e00275b77e</anchor>
       <arglist>()</arglist>
     </member>
-    <member kind="function" protection="private">
-      <type>void</type>
-      <name>syncList</name>
+    <member kind="variable" protection="private">
+      <type>jam::Function::Map&lt; int, jam::Function::pointerCapacity, void()&gt;</type>
+      <name>keys</name>
       <anchorfile>class_menu_view.html</anchorfile>
-      <anchor>a03163c4241d128a8d4d1613ede60ab41</anchor>
-      <arglist>()</arglist>
+      <anchor>a5e5cb00ca3f021ea5dc3a35fd28692da</anchor>
+      <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
       <type>juce::ListBox</type>
@@ -4671,6 +5585,12 @@
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
+      <name>files</name>
+      <anchorfile>structmap_1_1_pane.html</anchorfile>
+      <anchor>a5776697665590f8b6ee58f30b3ce24daab2af3bd928f6ee1d88b26ef5db64d04a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
       <name>records</name>
       <anchorfile>structmap_1_1_pane.html</anchorfile>
       <anchor>a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db</anchor>
@@ -4680,6 +5600,12 @@
       <name>text</name>
       <anchorfile>structmap_1_1_pane.html</anchorfile>
       <anchor>a5776697665590f8b6ee58f30b3ce24daa51fa46b94d5115180d24b02f65ed3481</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>files</name>
+      <anchorfile>structmap_1_1_pane.html</anchorfile>
+      <anchor>a5776697665590f8b6ee58f30b3ce24daab2af3bd928f6ee1d88b26ef5db64d04a</anchor>
       <arglist></arglist>
     </member>
     <member kind="function">
@@ -4719,6 +5645,94 @@
       <name>minutes</name>
       <anchorfile>structtext_1_1_preferences.html</anchorfile>
       <anchor>a6fa34ea5b200598bceac2702a72f2132</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>TITGitProcessor::PreviewRequest</name>
+    <filename>struct_t_i_t_git_processor_1_1_preview_request.html</filename>
+    <member kind="variable">
+      <type>juce::String</type>
+      <name>hash</name>
+      <anchorfile>struct_t_i_t_git_processor_1_1_preview_request.html</anchorfile>
+      <anchor>a4ed5b2b26b996667e80247b0cee281dd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>juce::String</type>
+      <name>path</name>
+      <anchorfile>struct_t_i_t_git_processor_1_1_preview_request.html</anchorfile>
+      <anchor>a5e7bbcba4dcda324073ecc67a189df61</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>juce::String</type>
+      <name>oldPath</name>
+      <anchorfile>struct_t_i_t_git_processor_1_1_preview_request.html</anchorfile>
+      <anchor>acc5ee00af4af35df51648c30ceefae0c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>isUnsaved</name>
+      <anchorfile>struct_t_i_t_git_processor_1_1_preview_request.html</anchorfile>
+      <anchor>a57ae60557fd3d4d8d6afb400eb79134d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>isUntracked</name>
+      <anchorfile>struct_t_i_t_git_processor_1_1_preview_request.html</anchorfile>
+      <anchor>a49c5710737f96b8f61d8cfc2bb7063be</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>isCompare</name>
+      <anchorfile>struct_t_i_t_git_processor_1_1_preview_request.html</anchorfile>
+      <anchor>ae7c5787b41f648b5d0113ca4990ae284</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>isDirty</name>
+      <anchorfile>struct_t_i_t_git_processor_1_1_preview_request.html</anchorfile>
+      <anchor>ab87c7351f79345f37c26962db0c91fa2</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>isFullFile</name>
+      <anchorfile>struct_t_i_t_git_processor_1_1_preview_request.html</anchorfile>
+      <anchor>a390691b45e7debfd76b768e9e90aad98</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>isIgnoreWhitespace</name>
+      <anchorfile>struct_t_i_t_git_processor_1_1_preview_request.html</anchorfile>
+      <anchor>a4b05a859f88035b3eb6884358712b47b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>isBinary</name>
+      <anchorfile>struct_t_i_t_git_processor_1_1_preview_request.html</anchorfile>
+      <anchor>ad41253cb7689e0f9ea2d27bb1009e30a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>isSplit</name>
+      <anchorfile>struct_t_i_t_git_processor_1_1_preview_request.html</anchorfile>
+      <anchor>aa355742daf7202a746ce97828859ad77</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int</type>
+      <name>viewerWidth</name>
+      <anchorfile>struct_t_i_t_git_processor_1_1_preview_request.html</anchorfile>
+      <anchor>ac36b019f96c514b5def72be38c2b5074</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -4776,9 +5790,170 @@
     </member>
     <member kind="variable" static="yes">
       <type>static constexpr const char *const</type>
-      <name>fileHistoryProgress</name>
+      <name>unsavedChanges</name>
       <anchorfile>structtext_1_1_reading.html</anchorfile>
-      <anchor>a534f3d0b2f7bc5994fb775fe9ceadcf7</anchor>
+      <anchor>a855bccc8d8fd186c5d1d4ea5868e936a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>unsavedBadge</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>a1960e4379d6fa8f2ccfc736092535a19</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>currentBadge</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>a9fa20969f67a766b7708bc11ed78722b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>noCommitsYet</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>a02058042bca37e9d3fef78e7776f7f22</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>timelineTitle</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>a4c2c831b8ad2826c4fe81021db5820ba</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>filesTitle</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>a09b2b5f7148981c412073f20e35bdd2e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>filesInspectTitle</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>a3677c3fde3a19bbd493093ada2b3aa1b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>viewerTitle</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>a94c8a93fa9a000ca433f0d66c14ae764</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>allFilesToggle</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>ae6a9823558324bce7ea7c64c95435954</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>changedFilesToggle</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>a0a7dd576ea3c01eabdc79de0ccaf84bd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>fullMessageHint</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>aaea6b294ea778d3780fb5262ce0c6697</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>splitDiffBadge</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>ad6fee1c44bfede4e93d0fc20d7c97d41</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>inlineDiffBadge</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>a13d4f9dee63f24d9e098efb1b31b4ffe</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>fullFileBadge</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>ad6ccdc9de695d6a9027ed9b4cad655c8</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>compareBadge</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>abe1b72e7db0029b036af63230a8ac7ae</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>fileHistoryBanner</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>aa08dee6395a073781a11f1e69950c520</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>binaryFileBadge</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>a3d14e17e3c5e9c7794ac6feccf9f1c3d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>largeFileBadge</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>a4c8c8174fa4ca37f8c826afab051ec47</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>copiedToast</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>ac76840f1512836d383d110251444df42</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>commitDetailsTitle</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>a39ec35039c957afbac36da90b310d670</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>helpModalTitle</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>af0b3712336c40cbb997fad6d806a20e7</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>renamedArrow</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>a1301aa1b67136e615e2a4bbac87dfb4e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>stateHistoryFooter</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>a46ec199c8e7107d845d62a0572159c1a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>stateInspectFooter</name>
+      <anchorfile>structtext_1_1_reading.html</anchorfile>
+      <anchor>af6e347cffd656d38100430f713246d8d</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -5548,8 +6723,254 @@
     </member>
   </compound>
   <compound kind="class">
+    <name>TimelinePane</name>
+    <filename>class_timeline_pane.html</filename>
+    <base>jam::PaneComponent</base>
+    <base protection="private">juce::ListBoxModel</base>
+    <member kind="function">
+      <type></type>
+      <name>TimelinePane</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a452056ac474b708d568d0e039098bd91</anchor>
+      <arglist>(TITModel &amp;modelToUse, juce::ValueTree paneRowToUse, juce::ValueTree rootStateToUse)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~TimelinePane</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a3ada0dd263460ee3e8ec5719a8747f01</anchor>
+      <arglist>() override=default</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>paint</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a2b2935b0101acef630c892ee3c798255</anchor>
+      <arglist>(juce::Graphics &amp;g) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>resized</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>ad0513f02c872c5043172ecf8cb74ce31</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>keyPressed</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>ab9beab43ac3ae67f54c73a585b1e9a55</anchor>
+      <arglist>(const juce::KeyPress &amp;key) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>updateContent</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>ac34d6b254785d86a386e8d7a6cf7cc5b</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setFilter</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a605a185ab2a1b7acf0fb0ee74f811682</anchor>
+      <arglist>(const juce::String &amp;query)</arglist>
+    </member>
+    <member kind="function">
+      <type>juce::ValueTree</type>
+      <name>getSelectedCommit</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a66025e57aaa34f9d6553d66882d4f849</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>getFilteredCount</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a5b25fa37701fa4b3d213e4720174253d</anchor>
+      <arglist>() const noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>selectTop</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a7977e42803da8de5f5a6cf9be5266383</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>selectBottom</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>ab0b032a0e4e12bf604b376e8d90c6a7d</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>scrollHalfPage</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>aa4438cd416b2c7304ed201361b279295</anchor>
+      <arglist>(int direction)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>moveSelection</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>af78ed3b7722e71287da75be042410d95</anchor>
+      <arglist>(int delta)</arglist>
+    </member>
+    <member kind="variable">
+      <type>std::function&lt; void(juce::ValueTree)&gt;</type>
+      <name>onCommitSelected</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a57cb0ab655f491bf278800491896e9c4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>std::function&lt; void()&gt;</type>
+      <name>onInspectFiles</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>af0dbe05484e4b07e884982c9460e3146</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>std::function&lt; void()&gt;</type>
+      <name>onOpenCommitDetails</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a03ebee8addbd9b075718ce0ab7c8f6c0</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>int</type>
+      <name>getNumRows</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a0668f8c643812ae8afd2678cfa02f9e9</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>paintListBoxItem</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a76f3e75f11afb90d27be66a7474e14e8</anchor>
+      <arglist>(int rowNumber, juce::Graphics &amp;g, int width, int height, bool rowIsSelected) override</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>selectedRowsChanged</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a9b480124f881511c87f6366831a58894</anchor>
+      <arglist>(int lastRowSelected) override</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>listBoxItemClicked</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a7461308256d7905a520228a665c69410</anchor>
+      <arglist>(int row, const juce::MouseEvent &amp;event) override</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>returnKeyPressed</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a8810abec88e4187543e7881487b93769</anchor>
+      <arglist>(int lastRowSelected) override</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>juce::ValueTree</type>
+      <name>getSourceTree</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>ac0c9463165f235a43fedd423f5a3216c</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="private" static="yes">
+      <type>static bool</type>
+      <name>isHexPrefixQuery</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a2e48d17a57d5b94fd575c7857059c0d7</anchor>
+      <arglist>(std::string_view query) noexcept</arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::ValueTree</type>
+      <name>rootState</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>ad92c54c10278230b3496c991d2377027</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::ListBox</type>
+      <name>list</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>aa1d7f82c8a759a37d48b4a3a0023af50</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::String</type>
+      <name>filterQuery</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a625e942224b05e49439974170e1ac2db</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>std::vector&lt; int &gt;</type>
+      <name>filteredIndices</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a7dbb2d36f6e9c0aa81776281a1be361c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::Fuzzy::Slab</type>
+      <name>fuzzySlab</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>afd640ad748683b0269cca2b2d2072003</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>borderCells</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a1d031f762d20586e2851c1aef946ff81</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>rowHeight</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a11166fc19d96a3001848f4cf11a7f9fc</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>shaWidth</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>abef1baeeeb57a17a61021bbce7e7af54</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>minHexPrefix</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>ac72392fddc3721453cc37b7792212158</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>maxHexPrefix</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a9d20c1d744b0ad608275130a35888be7</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>shaBoost</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a1d4bd721e97c086ffb3232f6d464b97e</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="class">
     <name>TITGitProcessor</name>
     <filename>class_t_i_t_git_processor.html</filename>
+    <class kind="struct">TITGitProcessor::PreviewRequest</class>
+    <class kind="struct">TITGitProcessor::FileEntry</class>
     <member kind="function">
       <type></type>
       <name>TITGitProcessor</name>
@@ -5657,6 +7078,34 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>readAllFiles</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>aa42541a7a927fd6dab2e5abbb7b6f3e2</anchor>
+      <arglist>(const juce::String &amp;rev)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readFileHistory</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>a3c252d04e7b281d1dff3e4c215611405</anchor>
+      <arglist>(const juce::String &amp;path)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readCompare</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>a5fc9d27c96b1b8027c467bcb7bf62946</anchor>
+      <arglist>(const juce::String &amp;hash, bool isDirty)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readFilePreview</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>ae851b36c311a64668edceec94bf28504</anchor>
+      <arglist>(const PreviewRequest &amp;request, std::function&lt; void(std::string)&gt; onSplitAnsi={})</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>applyRecords</name>
       <anchorfile>class_t_i_t_git_processor.html</anchorfile>
       <anchor>a4d4f35609318c490b92d3c6e5472f9c5</anchor>
@@ -5738,6 +7187,13 @@
       <anchorfile>class_t_i_t_git_processor.html</anchorfile>
       <anchor>a76e8873fd79e1be1e04afc9718304b4f</anchor>
       <arglist>(const juce::String &amp;email)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static std::string</type>
+      <name>formatSplitDiff</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>aa2595e3a6ba7719e7972de60213694e7</anchor>
+      <arglist>(std::string_view unifiedDiff, int totalWidth)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static juce::File</type>
@@ -6117,6 +7573,20 @@
       <anchor>a2745b84b3dd8e57024ba9157748b38a5</anchor>
       <arglist>(const juce::File &amp;directory, const juce::String &amp;count)</arglist>
     </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>addUnsavedChanges</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>a4539c4ee6c477daaf3c22eaeb0661d66</anchor>
+      <arglist>(const juce::File &amp;directory)</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>emitFileEntries</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>affc200361e6a981589b80f19ea9be29c</anchor>
+      <arglist>(const std::vector&lt; FileEntry &gt; &amp;entries, const juce::String &amp;patchLine)</arglist>
+    </member>
     <member kind="function" protection="private" static="yes">
       <type>static int</type>
       <name>getGitEnvironment</name>
@@ -6264,6 +7734,27 @@
       <anchor>abe4dc438fce7f02caa96aa633d404377</anchor>
       <arglist>(const std::array&lt; std::pair&lt; bool, int &gt;, numEntries &gt; &amp;entries, int defaultValue)</arglist>
     </member>
+    <member kind="function" protection="private" static="yes">
+      <type>static std::vector&lt; FileEntry &gt;</type>
+      <name>parseFileEntries</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>a999fbb2185198ad37b7cf9ff10960511</anchor>
+      <arglist>(std::string_view body)</arglist>
+    </member>
+    <member kind="function" protection="private" static="yes">
+      <type>static juce::String</type>
+      <name>buildPreviewCommand</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>ad81f9e2ca9e89f4047f9ea573b013710</anchor>
+      <arglist>(const juce::File &amp;directory, const PreviewRequest &amp;request)</arglist>
+    </member>
+    <member kind="function" protection="private" static="yes">
+      <type>static juce::String</type>
+      <name>formatSizeBytes</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>aa61094ea9c66f21c0fd7f59dffb506a8</anchor>
+      <arglist>(juce::int64 bytes)</arglist>
+    </member>
     <member kind="variable" protection="private">
       <type>const juce::Identifier</type>
       <name>titTag</name>
@@ -6334,6 +7825,13 @@
       <anchor>ad0e94008564e44db154c7012210e3925</anchor>
       <arglist></arglist>
     </member>
+    <member kind="variable" protection="private">
+      <type>std::atomic&lt; uint64_t &gt;</type>
+      <name>previewRequestId</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>a2ee9bf68aa3700ae9e430dba123f71b4</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="variable" protection="private" static="yes">
       <type>static constexpr int</type>
       <name>threadCount</name>
@@ -6374,6 +7872,20 @@
       <name>recordsCapacity</name>
       <anchorfile>class_t_i_t_git_processor.html</anchorfile>
       <anchor>a6881df1a36415797821147e3b91f5def</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr juce::int64</type>
+      <name>maxPreviewBytes</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>a8ff3a68a5b234885330f0b193fb84ec1</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>maxPreviewLines</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>a8a580e6b81b6b25f9cf82c590045e720</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private" static="yes">
@@ -6427,9 +7939,72 @@
     </member>
     <member kind="variable" protection="private" static="yes">
       <type>static constexpr int</type>
+      <name>shortHashLogField</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>a5d3708c6c9b0b7e1b1ed0a39633caf66</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>parentsField</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>a0d1222de2bb1edf15e84e14857683dff</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>authorLogField</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>a7245679c285e270627962dc5406e3e5f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>emailField</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>a60639ec696d650b664fa1391a1be3e57</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
       <name>dateField</name>
       <anchorfile>class_t_i_t_git_processor.html</anchorfile>
       <anchor>a8d5312a72ba4f94b7032287147e535d1</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>relativeDateField</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>a7e58e1405075535cb21935822df597a7</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>refsField</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>a197b2c7557c5db98ae5f7e0131aac24d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>subjectLogField</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>ac836029bad17b3ee07ff040ad35fedca</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>bodyField</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>a2eab6a743b13a07c72172471b8b1d7bd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>numCommitFields</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>a623cd5d830045cec773963032a07cb29</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private" static="yes">
@@ -6607,6 +8182,13 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>setChild</name>
+      <anchorfile>class_t_i_t_model.html</anchorfile>
+      <anchor>a3d0884a7bd9b072c71641af102e201d6</anchor>
+      <arglist>(juce::ValueTree child)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>loadFromPath</name>
       <anchorfile>class_t_i_t_model.html</anchorfile>
       <anchor>ad612b21c4463efbc919895c239c27e00</anchor>
@@ -6616,7 +8198,7 @@
       <type>static TITModel *</type>
       <name>getInstance</name>
       <anchorfile>class_t_i_t_model.html</anchorfile>
-      <anchor>af747b69b0039d2f30842be945a707501</anchor>
+      <anchor>a9f039d75f0f14e1b009bb5050b116eff</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function" static="yes">
@@ -6646,13 +8228,6 @@
       <anchorfile>class_t_i_t_model.html</anchorfile>
       <anchor>adfb1158907e723000d907eb7ecb2587f</anchor>
       <arglist>(const juce::String &amp;fileName)</arglist>
-    </member>
-    <member kind="function" protection="private">
-      <type>void</type>
-      <name>setChild</name>
-      <anchorfile>class_t_i_t_model.html</anchorfile>
-      <anchor>a3d0884a7bd9b072c71641af102e201d6</anchor>
-      <arglist>(juce::ValueTree child)</arglist>
     </member>
     <member kind="function" protection="private" static="yes">
       <type>static std::pair&lt; juce::ValueTree, juce::String &gt;</type>
@@ -6738,11 +8313,53 @@
       <arglist>() noexcept override</arglist>
     </member>
     <member kind="function">
-      <type>TITGitProcessor &amp;</type>
-      <name>getGit</name>
+      <type>jam::Registry::Getters &amp;</type>
+      <name>getConsoleGetters</name>
       <anchorfile>class_t_i_t_processor.html</anchorfile>
-      <anchor>a8734a3a2afebb1bc0a620dd5c300b3a3</anchor>
+      <anchor>a033df2d6d2b5cef910587cbb10387c78</anchor>
       <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>jam::Registry::Events &amp;</type>
+      <name>getConsoleEvents</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>acb7fc04ed89e71dfd65b9ce8318a9168</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>jam::Registry::Getters &amp;</type>
+      <name>getPatchGetters</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a82b940ac825c85f5a39c66946902e250</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>jam::Registry::Events &amp;</type>
+      <name>getPatchEvents</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a9b4f4fbaef1ab917a0e96c012a9eaaf5</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>requestFilePreview</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a54b36f2d49d61cb532ef4cc8ec73eab9</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>copyToClipboardWithToast</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>af0fe8c9639cea1083cb961a10e02cd63</anchor>
+      <arglist>(const juce::String &amp;value)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>registerHistoryCommands</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>abc3f2f656ac78aee22594b53d0ae5d7e</anchor>
+      <arglist>()</arglist>
     </member>
     <member kind="function">
       <type>std::unique_ptr&lt; juce::Component &gt;</type>
@@ -6759,39 +8376,53 @@
       <arglist>(juce::CommandID commandId) const</arglist>
     </member>
     <member kind="function">
-      <type>juce::CommandID</type>
-      <name>getEffectiveCommandId</name>
-      <anchorfile>class_t_i_t_processor.html</anchorfile>
-      <anchor>a9fbe81004e6ff7071ee5299ea0e2e8c6</anchor>
-      <arglist>(juce::CommandID commandId) const</arglist>
-    </member>
-    <member kind="function">
       <type>void</type>
-      <name>performCommand</name>
+      <name>perform</name>
       <anchorfile>class_t_i_t_processor.html</anchorfile>
-      <anchor>a13b2804bb9ecda8b0f916781a950bb85</anchor>
+      <anchor>aa5d57ec48c46c6657790fe83c43cca90</anchor>
       <arglist>(juce::CommandID commandId)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>performConfirmedCommand</name>
+      <name>performInput</name>
       <anchorfile>class_t_i_t_processor.html</anchorfile>
-      <anchor>abbb0dedcaeef02dc6295db14555a0b10</anchor>
-      <arglist>(juce::CommandID commandId, int dialogResult)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>requestQuit</name>
-      <anchorfile>class_t_i_t_processor.html</anchorfile>
-      <anchor>ad02b1e2f4dc8ae5eb7e31bb1c9952abb</anchor>
-      <arglist>() override</arglist>
+      <anchor>a227bf87a3d8b74f289adcf06a580c500</anchor>
+      <arglist>(juce::CommandID commandId, std::string_view text)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>requestClearConfirm</name>
+      <name>modalStateFinished</name>
       <anchorfile>class_t_i_t_processor.html</anchorfile>
-      <anchor>a6a9eaadac8990115c4d94d5fb5a343e4</anchor>
-      <arglist>()</arglist>
+      <anchor>a9f98fc380cc491a59cb292abfa3bc016</anchor>
+      <arglist>(int returnValue)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>systemRequestedQuit</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a2b0817b8a30c82c0ab84090af5cbe546</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>runGit</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a2bad8e48770f5815d41614218e0c098e</anchor>
+      <arglist>(const juce::StringArray &amp;commandLines, const juce::StringArray &amp;fallbackCommandLines={})</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>juce::ValueTree</type>
+      <name>getGitTree</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a2f62000e9092e4f35c9ba9f145e13544</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>juce::CommandID</type>
+      <name>getCommandId</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a12319878e4bd52dd25ea35ca212489eb</anchor>
+      <arglist>(juce::CommandID commandId) const</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
@@ -6805,6 +8436,34 @@
       <name>registerCommands</name>
       <anchorfile>class_t_i_t_processor.html</anchorfile>
       <anchor>a6f45727a3fa18a271b5c4b12e424b377</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>registerModeCommands</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>af60a328a0a9592d08074211fc1e17984</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>registerConfirmations</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>abc2590a60f48e99aa8f86c9c1f9d2a6d</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>registerConfirmedCommands</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a6fbb91f1afc1358815eafca0842e0f32</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>resetConfirmations</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a667251e971f6fad9fc2d9dedb0b45df9</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function" protection="private">
@@ -6837,6 +8496,13 @@
     </member>
     <member kind="function" protection="private">
       <type>void</type>
+      <name>setConfirmation</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a96923f030d709722aba7a99997188f85</anchor>
+      <arglist>(juce::CommandID commandId, int dialog, std::initializer_list&lt; std::string_view &gt; titleArgs={}, std::initializer_list&lt; std::string_view &gt; explanationArgs={}, bool hasCancel=false)</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
       <name>setPreferenceAutoUpdate</name>
       <anchorfile>class_t_i_t_processor.html</anchorfile>
       <anchor>abbf7cac88e38875519b8d2fd21594d76</anchor>
@@ -6844,9 +8510,9 @@
     </member>
     <member kind="function" protection="private">
       <type>void</type>
-      <name>cancelActiveMode</name>
+      <name>cancelMode</name>
       <anchorfile>class_t_i_t_processor.html</anchorfile>
-      <anchor>a4b8fce3f0fcb7a69031ff9aa1ff69eba</anchor>
+      <anchor>a03fd34a70f8f65782f8710b9e7063f3d</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function" protection="private">
@@ -6885,6 +8551,13 @@
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
+      <type>juce::CommandID</type>
+      <name>pendingInputCommand</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>aa477429b377d3adfd688ee4c01f8bd95</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
       <type>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(juce::ValueTree &amp;)&gt;</type>
       <name>events</name>
       <anchorfile>class_t_i_t_processor.html</anchorfile>
@@ -6896,6 +8569,13 @@
       <name>commands</name>
       <anchorfile>class_t_i_t_processor.html</anchorfile>
       <anchor>a9ac9e473cacf9a52a5c47c9cb554f000</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::Function::Map&lt; juce::CommandID, jam::Function::pointerCapacity, void()&gt;</type>
+      <name>confirmations</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a4492b159f8114ed3cf9cdf61e948bbcb</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
@@ -7357,17 +9037,24 @@
     </member>
     <member kind="function" protection="private">
       <type>void</type>
-      <name>setRepoRows</name>
+      <name>setHeaderRowsVisible</name>
       <anchorfile>class_t_i_t_view.html</anchorfile>
-      <anchor>aac4392495ee3f6923bc370fd5ad206b3</anchor>
-      <arglist>(bool isRepo)</arglist>
+      <anchor>adad2fd10d9ff0c06da38020e65579a45</anchor>
+      <arglist>(bool shouldBeVisible)</arglist>
     </member>
     <member kind="function" protection="private">
-      <type>bool</type>
-      <name>showConfirmation</name>
+      <type>void</type>
+      <name>setActiveView</name>
       <anchorfile>class_t_i_t_view.html</anchorfile>
-      <anchor>ac0b2d90fa8decdec3a083ed7db2b6b78</anchor>
-      <arglist>(juce::CommandID commandToConfirm)</arglist>
+      <anchor>a7e14271f0ca7db72eb7f6050b7a7cb59</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>showMessageBox</name>
+      <anchorfile>class_t_i_t_view.html</anchorfile>
+      <anchor>af101a00d5db2bf7805ff8b0f4e1ffa33</anchor>
+      <arglist>()</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
@@ -7375,6 +9062,20 @@
       <anchorfile>class_t_i_t_view.html</anchorfile>
       <anchor>af3c0441e18d92324134a482abdcc3e8d</anchor>
       <arglist>(juce::ValueTree &amp;tree, const juce::Identifier &amp;property) override</arglist>
+    </member>
+    <member kind="function" protection="private" static="yes">
+      <type>static bool</type>
+      <name>isInputMode</name>
+      <anchorfile>class_t_i_t_view.html</anchorfile>
+      <anchor>a1214191e0aa7cf0fda864dd04720c4b7</anchor>
+      <arglist>(int mode) noexcept</arglist>
+    </member>
+    <member kind="function" protection="private" static="yes">
+      <type>static bool</type>
+      <name>isSubmitCommand</name>
+      <anchorfile>class_t_i_t_view.html</anchorfile>
+      <anchor>a151f8b70f024e165ddc169b587b62ca2</anchor>
+      <arglist>(juce::CommandID commandId) noexcept</arglist>
     </member>
     <member kind="variable" protection="private">
       <type>jam::SharedInstance&lt; map::CommandId &gt;</type>
@@ -7398,10 +9099,31 @@
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>juce::ScopedMessageBox</type>
-      <name>confirmationBox</name>
+      <type>ConsoleView</type>
+      <name>consoleView</name>
       <anchorfile>class_t_i_t_view.html</anchorfile>
-      <anchor>a336ae73fb96d6b0e5338fab474604d1d</anchor>
+      <anchor>a9b6b69f7306191bdf7c595cc9b6bd237</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>InputView</type>
+      <name>inputView</name>
+      <anchorfile>class_t_i_t_view.html</anchorfile>
+      <anchor>a5bf3967491f552d3c406c97a2359822b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>HistoryView</type>
+      <name>historyView</name>
+      <anchorfile>class_t_i_t_view.html</anchorfile>
+      <anchor>ad2c67b9307f44b02dd256187317d3b0c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::ScopedMessageBox</type>
+      <name>messageBox</name>
+      <anchorfile>class_t_i_t_view.html</anchorfile>
+      <anchor>a555db81d9834cd59e224f5b855a9f517</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
@@ -7409,6 +9131,193 @@
       <name>events</name>
       <anchorfile>class_t_i_t_view.html</anchorfile>
       <anchor>a775913df3cc1dd814e17777efb981561</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>ViewerPane</name>
+    <filename>class_viewer_pane.html</filename>
+    <base>jam::PaneComponent</base>
+    <member kind="function">
+      <type></type>
+      <name>ViewerPane</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>acaccfb70626d188f25747713b7ad3e04</anchor>
+      <arglist>(TITModel &amp;modelToUse, juce::ValueTree paneRowToUse, juce::ValueTree rootStateToUse, jam::Registry::Getters &amp;patchGetters, jam::Registry::Events &amp;patchEvents)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~ViewerPane</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>a3e4ed903b161fe7c69483ac374bce15b</anchor>
+      <arglist>() override=default</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>paint</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>af595157d2c0fb2795bb5cee393fed4b5</anchor>
+      <arglist>(juce::Graphics &amp;g) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>resized</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>a64c7cb468a30077929fad3eff4a65d2e</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>focusGained</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>a1dc2b8c92b13ab3fa6e8397e4586fc6a</anchor>
+      <arglist>(FocusChangeType cause) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>mouseDown</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>ab577ad50e3fc31cf3cae71e5c0a9e8ca</anchor>
+      <arglist>(const juce::MouseEvent &amp;event) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setTarget</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>a5eeb896f56ec389d62d546d92a8e4707</anchor>
+      <arglist>(const juce::ValueTree &amp;commitTree, const juce::ValueTree &amp;fileTree)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setSplitContent</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>a54b3361fa310be331cc6ae1ed1a4f500</anchor>
+      <arglist>(const std::string &amp;ansiText)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>showConsoleMode</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>ade90808a6038781ff10afb098951596a</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>updateStubVisibility</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>a352a06968b6808d8084f89023d138e04</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>isSplitEffective</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>a64e8d75314d7f16e6daec2cf96d04e92</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>getInnerWidth</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>a469e757b6552e9c4694553cc451bb912</anchor>
+      <arglist>() const noexcept</arglist>
+    </member>
+    <member kind="variable">
+      <type>std::function&lt; void(bool, int)&gt;</type>
+      <name>onLayoutModeChanged</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>af98a6fc51f13455d16f43876d55835f0</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>std::function&lt; void()&gt;</type>
+      <name>onCopySha</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>af2203fd4f18e07fa6bb51ccbbbba748e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>int</type>
+      <name>getMinSplitWidth</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>a447f1743375fda72896fd3c4dd146c51</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>updateTitle</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>a8bd39da41a13415a7a8f774dd039563f</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::ValueTree</type>
+      <name>rootState</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>ae6cb640c9457ac3a60c34625e8ecdedf</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::ValueTree</type>
+      <name>currentCommit</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>a051b66c9a7efb542addc76e3e273c0de</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::ValueTree</type>
+      <name>currentFile</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>a0789f3aa03ee36040f5afd5d98176119</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>ConsoleView</type>
+      <name>consoleView</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>ab25892b1cfb6847cc01900ff3b666a36</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::TextEditor</type>
+      <name>splitEditor</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>af39fbb30dfcbe22ecb6fe95c92fde8a7</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>bool</type>
+      <name>showingSplit</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>a3297fd689096f230ce63eb7c13fb3440</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>bool</type>
+      <name>lastEffectiveSplit</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>aa59b2237dd6b5eec55e863bc9dd3dc58</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>int</type>
+      <name>lastInnerWidth</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>a06bd6a4f51894eca7b378997aada9fd0</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>borderCells</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>a502715f275cc17af3454969e8ad64bac</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>defaultMinSplitWidth</name>
+      <anchorfile>class_viewer_pane.html</anchorfile>
+      <anchor>a5776d81f705e28b104191d6f5eb94fbe</anchor>
       <arglist></arglist>
     </member>
   </compound>

@@ -270,17 +270,41 @@
 @brief Texts of the history browser.
 ```
 
-+-----------------+-------------------------+-------------+
-| name            | value                   | description |
-+=================+=========================+=============+
-| dateFormat      | `%d-%b %H:%M`           |             |
-| addedMark       | `+`                     |             |
-| deletedMark     | `-`                     |             |
-| copySuccess     | `✓ Copied to clipboard` |             |
-| noCommitMatches | `No commit matches`     |             |
-| hashPlaceholder | `%s`                    |             |
-| historyProgress | `History %s/%s`         |             |
-+-----------------+-------------------------+-------------+
++--------------------+---------------------------------------------------------------------------------------------------------+-------------+
+| name               | value                                                                                                   | description |
++====================+=========================================================================================================+=============+
+| dateFormat         | `%d-%b %H:%M`                                                                                           |             |
+| addedMark          | `+`                                                                                                     |             |
+| deletedMark        | `-`                                                                                                     |             |
+| copySuccess        | `✓ Copied to clipboard`                                                                                 |             |
+| noCommitMatches    | `No commit matches`                                                                                     |             |
+| hashPlaceholder    | `%s`                                                                                                    |             |
+| historyProgress    | `History %s/%s`                                                                                         |             |
+| unsavedChanges     | `Unsaved Changes`                                                                                       |             |
+| unsavedBadge       | `UNSAVED`                                                                                               |             |
+| currentBadge       | `Current`                                                                                               |             |
+| noCommitsYet       | `No commits yet`                                                                                        |             |
+| timelineTitle      | `[1] TIMELINE`                                                                                          |             |
+| filesTitle         | `[2] FILES`                                                                                             |             |
+| filesInspectTitle  | `[1] FILES`                                                                                             |             |
+| viewerTitle        | `[2] VIEWER`                                                                                            |             |
+| allFilesToggle     | `[t] All Files`                                                                                         |             |
+| changedFilesToggle | `[t] Changed Files`                                                                                     |             |
+| fullMessageHint    | `[K: Full Message...]`                                                                                  |             |
+| splitDiffBadge     | `[Split Diff │ v: Full File]`                                                                           |             |
+| inlineDiffBadge    | `[Inline Diff │ v: Full File]`                                                                          |             |
+| fullFileBadge      | `[Full File │ v: Diff]`                                                                                 |             |
+| compareBadge       | `[Compare: %s vs %s]`                                                                                   |             |
+| fileHistoryBanner  | `File History: %s`                                                                                      |             |
+| binaryFileBadge    | `[BINARY FILE]`                                                                                         |             |
+| largeFileBadge     | `[LARGE FILE]`                                                                                          |             |
+| copiedToast        | `Copied %s`                                                                                             |             |
+| commitDetailsTitle | `COMMIT DETAILS [K / Esc to close]`                                                                     |             |
+| helpModalTitle     | `HISTORY EXPLORER HELP [? / Esc to close]`                                                              |             |
+| renamedArrow       | ` -> `                                                                                                  |             |
+| stateHistoryFooter | `j/k Move │ l/Enter Inspect │ y Copy SHA │ Y Full SHA │ / Filter │ K Message │ H File History │ ? Help` |             |
+| stateInspectFooter | `h/Esc Back │ j/k Scroll │ y Copy Path │ Y Copy sha:path │ v Full File │ s Split │ / Search │ ? Help`   |             |
++--------------------+---------------------------------------------------------------------------------------------------------+-------------+
 
 ## conflict
 

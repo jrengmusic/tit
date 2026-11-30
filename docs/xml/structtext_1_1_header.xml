@@ -18,7 +18,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="43" column="39" bodyfile="generated/Text.h" bodystart="43" bodyend="43"/>
-        <referencedby refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="605" endline="646">TITProcessor::setHeader</referencedby>
+        <referencedby refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="982" endline="1023">TITProcessor::setHeader</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_header_1aa5c11c54ce87ff1c358b020cc9e80305" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -99,6 +99,7 @@
         </inbodydescription>
         <location file="generated/Text.h" line="48" column="39" bodyfile="generated/Text.h" bodystart="48" bodyend="48"/>
         <referencedby refid="class_separator_1a459e8f78c4aab2bcf204258376978307" compoundref="_separator_8cpp" startline="9" endline="17">Separator::paint</referencedby>
+        <referencedby refid="class_commit_inspect_modal_1a7140170be28379a0882362cffd7af890" compoundref="_commit_inspect_modal_8cpp" startline="66" endline="118">CommitInspectModal::setCommit</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_header_1aaf211138ffbefc4ea8f41d0f63b9e746" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -162,7 +163,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="52" column="39" bodyfile="generated/Text.h" bodystart="52" bodyend="52"/>
-        <referencedby refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="605" endline="646">TITProcessor::setHeader</referencedby>
+        <referencedby refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="982" endline="1023">TITProcessor::setHeader</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_header_1a4324e77ea66e8f3610f7d7f3d6d52725" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -194,8 +195,8 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="54" column="39" bodyfile="generated/Text.h" bodystart="54" bodyend="54"/>
-        <referencedby refid="class_t_i_t_git_processor_1a7f2105f313cb623e2df8a31d0e5f7154" compoundref="_t_i_t_git_processor_8cpp" startline="141" endline="157">TITGitProcessor::readChanges</referencedby>
-        <referencedby refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="605" endline="646">TITProcessor::setHeader</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a7f2105f313cb623e2df8a31d0e5f7154" compoundref="_t_i_t_git_processor_8cpp" startline="144" endline="160">TITGitProcessor::readChanges</referencedby>
+        <referencedby refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="982" endline="1023">TITProcessor::setHeader</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_header_1a252859c6a33834cf04e3d503c55994a4" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -372,7 +373,7 @@
         </inbodydescription>
         <location file="generated/Text.h" line="65" column="39" bodyfile="generated/Text.h" bodystart="65" bodyend="65"/>
         <referencedby refid="_t_i_t_processor_8cpp_1aff519d7dfca8dad95546fccd7dc003ad" compoundref="_t_i_t_processor_8cpp" startline="57" endline="78">getTimelineText</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a52d677496fe133cd159714b381b33bd0" compoundref="_t_i_t_git_processor_8cpp" startline="129" endline="139">TITGitProcessor::readIncomingOutgoing</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a52d677496fe133cd159714b381b33bd0" compoundref="_t_i_t_git_processor_8cpp" startline="132" endline="142">TITGitProcessor::readIncomingOutgoing</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_header_1a237e419efe64844fcc001cc74b18438e" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -389,7 +390,7 @@
         </inbodydescription>
         <location file="generated/Text.h" line="66" column="39" bodyfile="generated/Text.h" bodystart="66" bodyend="66"/>
         <referencedby refid="_t_i_t_processor_8cpp_1aff519d7dfca8dad95546fccd7dc003ad" compoundref="_t_i_t_processor_8cpp" startline="57" endline="78">getTimelineText</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a52d677496fe133cd159714b381b33bd0" compoundref="_t_i_t_git_processor_8cpp" startline="129" endline="139">TITGitProcessor::readIncomingOutgoing</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a52d677496fe133cd159714b381b33bd0" compoundref="_t_i_t_git_processor_8cpp" startline="132" endline="142">TITGitProcessor::readIncomingOutgoing</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_header_1a82ee7511a1995f1b4b18d74710d43132" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -662,7 +663,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="83" column="39" bodyfile="generated/Text.h" bodystart="83" bodyend="83"/>
-        <referencedby refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="605" endline="646">TITProcessor::setHeader</referencedby>
+        <referencedby refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="982" endline="1023">TITProcessor::setHeader</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_header_1a96a9cc5a988e890c681fb7cfc8a7a843" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -678,7 +679,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="84" column="39" bodyfile="generated/Text.h" bodystart="84" bodyend="84"/>
-        <referencedby refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="605" endline="646">TITProcessor::setHeader</referencedby>
+        <referencedby refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="982" endline="1023">TITProcessor::setHeader</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_header_1a89b5fefe941612a57e4b75e141e1a21b" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -694,7 +695,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="85" column="39" bodyfile="generated/Text.h" bodystart="85" bodyend="85"/>
-        <referencedby refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="605" endline="646">TITProcessor::setHeader</referencedby>
+        <referencedby refid="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" compoundref="_t_i_t_processor_8cpp" startline="982" endline="1023">TITProcessor::setHeader</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

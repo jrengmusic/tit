@@ -23,19 +23,43 @@ public:
 
     /** @brief Default destructor. */
     ~TITModel() override = default;
-
-    /** @brief Returns the active `TITModel` shared instance, or `nullptr` if none exists. */
+    /**
+     * @brief Returns the active `TITModel` shared instance, or `nullptr` if none exists.
+     * @return Active `TITModel` pointer, or `nullptr`.
+     */
     static TITModel* getInstance() noexcept;
 
-    /** @brief Returns the default integer git state parameter pairs. */
+    /**
+     * @brief Returns the default integer git state parameter pairs.
+     * @return Fixed array of `(identifier, defaultValue)` pairs.
+     */
     static const std::array<std::pair<juce::Identifier, int>, 15>& getDefaultGitValues();
 
-    /** @brief Returns the list of text parameter identifiers under the `Id::git` subtree. */
+    /**
+     * @brief Returns the list of text parameter identifiers under the `Id::git` subtree.
+     * @return Fixed array of text parameter identifiers.
+     */
     static const std::array<juce::Identifier, 11>& getGitTexts();
 
-    /** @brief Builds a default `Id::preferences` `ValueTree` from embedded `Source/user.md`. */
+    /**
+     * @brief Builds a default `Id::preferences` `ValueTree` from embedded `Source/user.md`.
+     * @return Default preferences `ValueTree`.
+     */
     static juce::ValueTree getDefaultPreferences();
 
+    /**
+     * @brief Returns the currently selected commit `ValueTree` from the active History source.
+     * @param state  Root `TITModel::state` tree.
+     * @return Selected commit `ValueTree`, or invalid tree if none.
+     */
+    static juce::ValueTree getActiveCommit (const juce::ValueTree& state);
+
+    /**
+     * @brief Returns the currently selected file `ValueTree` from the active commit or `allFiles` tree.
+     * @param state  Root `TITModel::state` tree.
+     * @return Selected file `ValueTree`, or invalid tree if none.
+     */
+    static juce::ValueTree getActiveFile (const juce::ValueTree& state);
     /**
      * @brief Resolves @p fileName inside `~/.config/tit/` (or returns the directory when empty).
      * @param fileName  Relative filename inside the TIT config directory.

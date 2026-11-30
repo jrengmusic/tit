@@ -30,17 +30,59 @@ public:
     ~TITProcessor() override;
 
     /** @brief Cleans stale `.git/index.lock`, loads `~/.config/tit/`, prepares PTYs, and triggers initial git scan. */
+    /** @brief Cleans stale `.git/index.lock`, loads `~/.config/tit/`, prepares PTYs, and triggers initial git scan. */
     void prepare() override;
 
     /** @brief Stops confirmation timers, detaches from `TITModel`, and releases terminal resources. */
     void releaseResources() override;
 
-    /** @brief Returns the active `TITModel` instance. */
+    /**
+     * @brief Returns the active `TITModel` instance.
+     * @return Reference to the owned `TITModel`.
+     */
     jam::Model& getModel() noexcept override;
 
-    /** @brief Creates the root `TITView` and projects initial mode, header, footer, and menu state. */
-    std::unique_ptr<juce::Component> createView() override;
+    /**
+     * @brief Returns the console PTY getter registry for `ConsoleView`.
+     * @return Reference to `TITGitProcessor::console`'s getter registry.
+     */
+    jam::Registry::Getters& getConsoleGetters() noexcept;
 
+    /**
+     * @brief Returns the console PTY event bus for `ConsoleView`.
+     * @return Reference to `TITGitProcessor::console`'s event registry.
+     */
+    jam::Registry::Events& getConsoleEvents() noexcept;
+
+    /**
+     * @brief Returns the patch PTY getter registry for `ViewerPane`.
+     * @return Reference to `TITGitProcessor::patch`'s getter registry.
+     */
+    jam::Registry::Getters& getPatchGetters() noexcept;
+
+    /**
+     * @brief Returns the patch PTY event bus for `ViewerPane`.
+     * @return Reference to `TITGitProcessor::patch`'s event registry.
+     */
+    jam::Registry::Events& getPatchEvents() noexcept;
+
+    /** @brief Requests an async file preview derived from `TITModel::state`. */
+    void requestFilePreview();
+
+    /**
+     * @brief Copies @p value to the system clipboard and displays a 2-second footer toast.
+     * @param value  Text string to copy to the clipboard.
+     */
+    void copyToClipboardWithToast (const juce::String& value);
+
+    /** @brief Registers all History Explorer and input submit command handlers. */
+    void registerHistoryCommands();
+
+    /**
+     * @brief Creates the root `TITView` and projects initial mode, header, footer, and menu state.
+     * @return Newly constructed `TITView` component.
+     */
+    std::unique_ptr<juce::Component> createView() override;
     /**
      * @brief Reports whether @p commandId is currently executable in the active menu and git state.
      * @param commandId  The `map::CommandId` to query.
@@ -55,6 +97,13 @@ public:
     void perform (juce::CommandID commandId);
 
     /**
+     * @brief Executes an input submission command with the text entered in `InputView`.
+     * @param commandId  The submit `map::CommandId`.
+     * @param text       Trimmed UTF-8 input text from `InputView`.
+     */
+    void performInput (juce::CommandID commandId, std::string_view text);
+
+    /**
      * @brief Completes the active confirmation dialog and dispatches its confirmed command.
      * @param returnValue  Modal result (`1` = primary, `2` = secondary, `0` = cancel).
      */
@@ -64,6 +113,8 @@ public:
     void systemRequestedQuit() override;
 
 private:
+    /** @brief Switches to `map::EditorMode::console` and executes @p commandLines via `TITGitProcessor::run()`. */
+    void runGit (const juce::StringArray& commandLines, const juce::StringArray& fallbackCommandLines = {});
     /** @brief Returns the `Id::git` child tree from `TITModel::state`. */
     juce::ValueTree getGitTree() const;
 
@@ -123,6 +174,9 @@ private:
     /** @brief Cancels a running git operation or navigates back to the parent mode. */
     void cancelMode();
 
+    /** @brief Loads the active commit's file list on demand when not yet cached. */
+    void readSelectedCommitFiles();
+
     /** @brief Clears quit and clear confirmation flags when the timeout expires. */
     void timerCallback() override;
 
@@ -133,14 +187,16 @@ private:
     void valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree& child) override;
 
     static constexpr int confirmTimeoutMs { 2000 };
-
+    static constexpr int defaultDescriptionIndent { 3 };
+    static constexpr int defaultMinSplitDiffWidth { 100 };
+    static constexpr int toastPreviewLength { 36 };
     jam::SharedInstance<TITModel> model { std::in_place };
     TITGitProcessor git;
     jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
     jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void ()> commands;
+    jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void (const juce::String&)> inputHandlers;
     jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void ()> confirmations;
     jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void (int)> confirmedCommands;
-
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TITProcessor)
 };

@@ -9,14 +9,15 @@
 #include "TITProcessor.h"
 #include "TITStyle.h"
 #include "BannerView.h"
+#include "ConsoleView.h"
+#include "HistoryView.h"
+#include "InputView.h"
 #include "MenuView.h"
 #include "Separator.h"
 #include "Spinner.h"
-
 /**
  * @class TITView
  * @brief Stateless root terminal view that hosts declarative `ViewPanel` layouts and routes commands.
- *
  * Registers TIT components into `jam::Registry`, watches `~/.config/tit/` for live
  * config/theme reloads, enforces the minimum terminal size gate, and opens scoped
  * `jam::MessageBox` dialogs reactively when `Id::mode` enters `map::EditorMode::confirmation`.
@@ -64,7 +65,10 @@ public:
      */
     void fileChanged (const juce::File& file, jam::File::Watcher::Event event) override;
 
-    /** @brief Returns the next command target in the component hierarchy. */
+    /**
+     * @brief Returns the next command target in the component hierarchy.
+     * @return Next `juce::ApplicationCommandTarget`, or `nullptr`.
+     */
     juce::ApplicationCommandTarget* getNextCommandTarget() override;
 
     /**
@@ -94,11 +98,11 @@ private:
     /** @brief Registers `ValueTree` property listeners for `Id::operation` and `Id::mode`. */
     void registerEvents();
 
-    /**
-     * @brief Shows or hides repository-specific header rows.
-     * @param shouldBeVisible  True when the current directory is a git repository.
-     */
+    /** @brief Shows or hides the header rows based on whether a repository is open. */
     void setHeaderRowsVisible (bool shouldBeVisible);
+
+    /** @brief Synchronizes central view visibility and keyboard focus with `Id::mode`. */
+    void setActiveView();
 
     /** @brief Opens a scoped `jam::MessageBox` from the `Id::confirmation` subtree. */
     void showMessageBox();
@@ -106,9 +110,15 @@ private:
     /** @brief Dispatches `ValueTree` property changes through the `events` LUT. */
     void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
 
+    static bool isInputMode (int mode) noexcept;
+    static bool isSubmitCommand (juce::CommandID commandId) noexcept;
+
     jam::SharedInstance<map::CommandId> commandIds { std::in_place };
     std::unique_ptr<jam::ViewPanel> panel;
     std::unique_ptr<jam::ViewPanel> editor;
+    ConsoleView consoleView;
+    InputView inputView;
+    HistoryView historyView;
     juce::ScopedMessageBox messageBox;
     jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
 

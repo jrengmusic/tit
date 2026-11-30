@@ -70,17 +70,18 @@ void TITRunProcessor::restart()
     if (const auto winsize { getWinsize() }; winsize.isValid())
         restart ([this, winsize] { prepare (winsize); });
 }
+void TITRunProcessor::resetBuffer (jam::TerminalWinsize winsize)
+{
+    handleUpdateNow();
+    terminalProcessor.reset (terminalBuffer, images, winsize, events);
+    swap.setCapacity (defaultHistoryCapacity, events);
+    handleUpdateNow();
+}
 
 void TITRunProcessor::clearHistory()
 {
     if (const auto winsize { getWinsize() }; winsize.isValid())
-        restart ([this, winsize]
-        {
-            handleUpdateNow();
-            terminalProcessor.reset (terminalBuffer, images, winsize, events);
-            swap.setCapacity (defaultHistoryCapacity, events);
-            handleUpdateNow();
-        });
+        restart ([this, winsize] { resetBuffer (winsize); });
 }
 
 void TITRunProcessor::audioDeviceIOCallbackWithContext (const float* const*, int, float* const*, int, int, const juce::AudioIODeviceCallbackContext&)
@@ -126,14 +127,19 @@ void TITRunProcessor::prepare (jam::TerminalWinsize winsize)
     terminalProcessor.reset (terminalBuffer, images, winsize, events);
     swap.setCapacity (defaultHistoryCapacity, events);
     handleUpdateNow();
-    ttyResize.submit();
 }
 
 void TITRunProcessor::process() noexcept
 {
     tty->write (input);
 
-    while (terminalProcessor.process (*tty, terminalBuffer, swap, images, liveSlots, *jam::Colours::getInstance(), 0, events)) {}
+    bool didProcess { false };
+
+    while (terminalProcessor.process (*tty, terminalBuffer, swap, images, liveSlots, *jam::Colours::getInstance(), 0, events))
+        didProcess = true;
+
+    if (didProcess)
+        triggerAsyncUpdate();
 }
 
 bool TITRunProcessor::writePendingData()
@@ -239,15 +245,22 @@ void TITRunProcessor::setPendingInput()
 
     device.requestProcess();
 }
-
 void TITRunProcessor::run (const juce::String& commandLine)
 {
+    if (not device.isOpen())
+        prepare();
+
     restart ([this, &commandLine]
     {
         const auto winsize { getWinsize() };
 
-        if (winsize.isValid() and terminalBuffer.getNumBytes() == 0)
-            prepare (winsize);
+        if (winsize.isValid())
+        {
+            if (terminalBuffer.getNumBytes() == 0)
+                prepare (winsize);
+            else
+                resetBuffer (winsize);
+        }
 
         const auto tokens (juce::StringArray::fromTokens (commandLine, true));
         const auto vblankMilliseconds { juce::RelativeTime::seconds (1.0 / jam::CpuGraphicsEngine::getRefreshRateHz()).inMilliseconds() };

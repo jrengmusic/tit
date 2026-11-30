@@ -13,13 +13,16 @@
         <name>userInterfaceGetters</name>
         <qualifiedname>TITRunProcessor::userInterfaceGetters</qualifiedname>
         <briefdescription>
+<para>Getter registry exposing the swap, live slots FIFO, and model state to <computeroutput><ref refid="class_console_view" kindref="compound">ConsoleView</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="33" column="28" bodyfile="TITRunProcessor.h" bodystart="33" bodyend="-1"/>
-        <referencedby refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" compoundref="_t_i_t_run_processor_8cpp" startline="180" endline="193">registerUserInterfaceGetters</referencedby>
+        <location file="TITRunProcessor.h" line="71" column="28" bodyfile="TITRunProcessor.h" bodystart="71" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_processor_1a033df2d6d2b5cef910587cbb10387c78" compoundref="_t_i_t_processor_8cpp" startline="203" endline="206">TITProcessor::getConsoleGetters</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a82b940ac825c85f5a39c66946902e250" compoundref="_t_i_t_processor_history_8cpp" startline="19" endline="22">TITProcessor::getPatchGetters</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" compoundref="_t_i_t_run_processor_8cpp" startline="191" endline="204">registerUserInterfaceGetters</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_run_processor_1ac6e5d6c3091b90f26d54bcb3114ebc40" prot="public" static="no" mutable="no">
         <type><ref refid="classjam_1_1Registry_1ac3274748c86f8fa51a4fbb76affb8246" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Registry::Events</ref></type>
@@ -28,13 +31,16 @@
         <name>chainEvents</name>
         <qualifiedname>TITRunProcessor::chainEvents</qualifiedname>
         <briefdescription>
+<para>Event bus receiving keyboard bytes to forward into the PTY stdin FIFO. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="34" column="27" bodyfile="TITRunProcessor.h" bodystart="34" bodyend="-1"/>
-        <referencedby refid="class_t_i_t_run_processor_1a0998de3780df55cce302e6ccb985443b" compoundref="_t_i_t_run_processor_8cpp" startline="195" endline="201">registerChainEvents</referencedby>
+        <location file="TITRunProcessor.h" line="74" column="27" bodyfile="TITRunProcessor.h" bodystart="74" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_processor_1acb7fc04ed89e71dfd65b9ce8318a9168" compoundref="_t_i_t_processor_8cpp" startline="208" endline="211">TITProcessor::getConsoleEvents</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a9b4f4fbaef1ab917a0e96c012a9eaaf5" compoundref="_t_i_t_processor_history_8cpp" startline="24" endline="27">TITProcessor::getPatchEvents</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a0998de3780df55cce302e6ccb985443b" compoundref="_t_i_t_run_processor_8cpp" startline="206" endline="212">registerChainEvents</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-attrib">
@@ -51,9 +57,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="54" column="26" bodyfile="TITRunProcessor.h" bodystart="54" bodyend="54"/>
+        <location file="TITRunProcessor.h" line="93" column="26" bodyfile="TITRunProcessor.h" bodystart="93" bodyend="93"/>
         <referencedby refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" compoundref="_t_i_t_run_processor_8cpp" startline="74" endline="84">clearHistory</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="110" endline="124">prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="116" endline="129">prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="247" endline="276">run</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -69,10 +76,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="56" column="14" bodyfile="TITRunProcessor.h" bodystart="56" bodyend="-1"/>
-        <referencedby refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="108">getWinsize</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" compoundref="_t_i_t_run_processor_8cpp" startline="152" endline="178">registerEvents</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="237" endline="249">run</referencedby>
+        <location file="TITRunProcessor.h" line="95" column="14" bodyfile="TITRunProcessor.h" bodystart="95" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="114">getWinsize</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" compoundref="_t_i_t_run_processor_8cpp" startline="163" endline="189">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="247" endline="276">run</referencedby>
         <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_run_processor_1aeff7f0c6dfc65b252b492b09699c578e" prot="private" static="no" mutable="no">
@@ -87,10 +94,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="57" column="28" bodyfile="TITRunProcessor.h" bodystart="57" bodyend="-1"/>
-        <referencedby refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="108">getWinsize</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" compoundref="_t_i_t_run_processor_8cpp" startline="152" endline="178">registerEvents</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="237" endline="249">run</referencedby>
+        <location file="TITRunProcessor.h" line="96" column="28" bodyfile="TITRunProcessor.h" bodystart="96" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="114">getWinsize</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" compoundref="_t_i_t_run_processor_8cpp" startline="163" endline="189">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="247" endline="276">run</referencedby>
         <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_run_processor_1a9c611e1113faeace219ecc9adf28fa81" prot="private" static="no" mutable="no">
@@ -106,9 +113,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="58" column="28" bodyfile="TITRunProcessor.h" bodystart="58" bodyend="58"/>
-        <referencedby refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" compoundref="_t_i_t_run_processor_8cpp" startline="152" endline="178">registerEvents</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="133" endline="144">writePendingData</referencedby>
+        <location file="TITRunProcessor.h" line="97" column="28" bodyfile="TITRunProcessor.h" bodystart="97" bodyend="97"/>
+        <referencedby refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="114">getWinsize</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" compoundref="_t_i_t_run_processor_8cpp" startline="163" endline="189">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="144" endline="155">writePendingData</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_run_processor_1ac7d869cce03f8c2c3aa3c76cfc5c3841" prot="private" static="no" mutable="no">
         <type><ref refid="classjam_1_1Model" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Model</ref></type>
@@ -123,11 +131,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="59" column="16" bodyfile="TITRunProcessor.h" bodystart="59" bodyend="59"/>
-        <referencedby refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" compoundref="_t_i_t_run_processor_8cpp" startline="152" endline="178">registerEvents</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" compoundref="_t_i_t_run_processor_8cpp" startline="180" endline="193">registerUserInterfaceGetters</referencedby>
+        <location file="TITRunProcessor.h" line="98" column="16" bodyfile="TITRunProcessor.h" bodystart="98" bodyend="98"/>
+        <referencedby refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" compoundref="_t_i_t_run_processor_8cpp" startline="163" endline="189">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" compoundref="_t_i_t_run_processor_8cpp" startline="191" endline="204">registerUserInterfaceGetters</referencedby>
         <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="133" endline="144">writePendingData</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="144" endline="155">writePendingData</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_run_processor_1ae039b990a4ff20688adf27b05dca7423" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classjam_1_1Model_1_1ParameterAttachment" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Model::ParameterAttachment</ref> &gt;</type>
@@ -141,7 +149,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="60" column="21" bodyfile="TITRunProcessor.h" bodystart="60" bodyend="-1"/>
+        <location file="TITRunProcessor.h" line="99" column="21" bodyfile="TITRunProcessor.h" bodystart="99" bodyend="-1"/>
         <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" prot="private" static="no" mutable="no">
@@ -156,12 +164,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="61" column="36" bodyfile="TITRunProcessor.h" bodystart="61" bodyend="-1"/>
+        <location file="TITRunProcessor.h" line="100" column="36" bodyfile="TITRunProcessor.h" bodystart="100" bodyend="-1"/>
         <referencedby refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" compoundref="_t_i_t_run_processor_8cpp" startline="74" endline="84">clearHistory</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="110" endline="124">prepare</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="126" endline="131">process</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" compoundref="_t_i_t_run_processor_8cpp" startline="152" endline="178">registerEvents</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="133" endline="144">writePendingData</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="116" endline="129">prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="131" endline="142">process</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" compoundref="_t_i_t_run_processor_8cpp" startline="163" endline="189">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="247" endline="276">run</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="144" endline="155">writePendingData</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_run_processor_1aace479221f71d4ecb6ba4a1a0da7f5b8" prot="private" static="no" mutable="no">
         <type>std::string</type>
@@ -175,9 +184,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="62" column="17" bodyfile="TITRunProcessor.h" bodystart="62" bodyend="-1"/>
-        <referencedby refid="class_t_i_t_run_processor_1a0d58eb0ca551c244264c702e3229e3f0" compoundref="_t_i_t_run_processor_8cpp" startline="203" endline="215">addInput</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="217" endline="235">setPendingInput</referencedby>
+        <location file="TITRunProcessor.h" line="101" column="17" bodyfile="TITRunProcessor.h" bodystart="101" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_run_processor_1a0d58eb0ca551c244264c702e3229e3f0" compoundref="_t_i_t_run_processor_8cpp" startline="214" endline="226">addInput</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="228" endline="246">setPendingInput</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_run_processor_1afb2a1c77481e3a90322f0b9f94b2d643" prot="private" static="no" mutable="no">
         <type>size_t</type>
@@ -192,8 +201,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="63" column="12" bodyfile="TITRunProcessor.h" bodystart="63" bodyend="63"/>
-        <referencedby refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="217" endline="235">setPendingInput</referencedby>
+        <location file="TITRunProcessor.h" line="102" column="12" bodyfile="TITRunProcessor.h" bodystart="102" bodyend="102"/>
+        <referencedby refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="228" endline="246">setPendingInput</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_run_processor_1a041a34d44450002f5511ff3071df0925" prot="private" static="no" mutable="no">
         <type><ref refid="classjam_1_1ByteFIFO" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ByteFIFO</ref></type>
@@ -207,11 +216,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="64" column="19" bodyfile="TITRunProcessor.h" bodystart="64" bodyend="-1"/>
-        <referencedby refid="class_t_i_t_run_processor_1a0d58eb0ca551c244264c702e3229e3f0" compoundref="_t_i_t_run_processor_8cpp" startline="203" endline="215">addInput</referencedby>
+        <location file="TITRunProcessor.h" line="103" column="19" bodyfile="TITRunProcessor.h" bodystart="103" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_run_processor_1a0d58eb0ca551c244264c702e3229e3f0" compoundref="_t_i_t_run_processor_8cpp" startline="214" endline="226">addInput</referencedby>
         <referencedby refid="class_t_i_t_run_processor_1a98e8097e744d3db35971aee56539d5d1" compoundref="_t_i_t_run_processor_8cpp" startline="91" endline="99">audioDeviceAboutToStart</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="126" endline="131">process</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="217" endline="235">setPendingInput</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="131" endline="142">process</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="228" endline="246">setPendingInput</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" prot="private" static="no" mutable="no">
         <type><ref refid="classjam_1_1ByteFIFO" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ByteFIFO</ref></type>
@@ -225,12 +234,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="65" column="19" bodyfile="TITRunProcessor.h" bodystart="65" bodyend="-1"/>
+        <location file="TITRunProcessor.h" line="104" column="19" bodyfile="TITRunProcessor.h" bodystart="104" bodyend="-1"/>
         <referencedby refid="class_t_i_t_run_processor_1a98e8097e744d3db35971aee56539d5d1" compoundref="_t_i_t_run_processor_8cpp" startline="91" endline="99">audioDeviceAboutToStart</referencedby>
         <referencedby refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" compoundref="_t_i_t_run_processor_8cpp" startline="74" endline="84">clearHistory</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="110" endline="124">prepare</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="126" endline="131">process</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="133" endline="144">writePendingData</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="116" endline="129">prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="131" endline="142">process</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="247" endline="276">run</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="144" endline="155">writePendingData</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_run_processor_1ad9e1f431864a188eb2aba97a2352c396" prot="private" static="no" mutable="no">
         <type><ref refid="classjuce_1_1AbstractFifo" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::AbstractFifo</ref></type>
@@ -245,9 +255,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="66" column="24" bodyfile="TITRunProcessor.h" bodystart="66" bodyend="66"/>
-        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="126" endline="131">process</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" compoundref="_t_i_t_run_processor_8cpp" startline="180" endline="193">registerUserInterfaceGetters</referencedby>
+        <location file="TITRunProcessor.h" line="105" column="24" bodyfile="TITRunProcessor.h" bodystart="105" bodyend="105"/>
+        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="131" endline="142">process</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" compoundref="_t_i_t_run_processor_8cpp" startline="191" endline="204">registerUserInterfaceGetters</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" prot="private" static="no" mutable="no">
         <type><ref refid="classjam_1_1VirtualDevice" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::VirtualDevice</ref></type>
@@ -262,14 +272,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="67" column="24" bodyfile="TITRunProcessor.h" bodystart="67" bodyend="67"/>
-        <referencedby refid="class_t_i_t_run_processor_1aec1bc963349a1f6265e28439b09daff9" compoundref="_t_i_t_run_processor_8cpp" startline="146" endline="150">handleAsyncUpdate</referencedby>
+        <location file="TITRunProcessor.h" line="106" column="24" bodyfile="TITRunProcessor.h" bodystart="106" bodyend="106"/>
+        <referencedby refid="class_t_i_t_run_processor_1aec1bc963349a1f6265e28439b09daff9" compoundref="_t_i_t_run_processor_8cpp" startline="157" endline="161">handleAsyncUpdate</referencedby>
         <referencedby refid="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" compoundref="_t_i_t_run_processor_8cpp" startline="47" endline="54">prepare</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="110" endline="124">prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="116" endline="129">prepare</referencedby>
         <referencedby refid="class_t_i_t_run_processor_1a0c52f0ed57ee8c0c4b3be3da6d08d479" compoundref="_t_i_t_run_processor_8cpp" startline="62" endline="66">releaseResources</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" compoundref="_t_i_t_run_processor_8h" startline="17" endline="26">restart</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="237" endline="249">run</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="217" endline="235">setPendingInput</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" compoundref="_t_i_t_run_processor_8h" startline="41" endline="50">restart</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="247" endline="276">run</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="228" endline="246">setPendingInput</referencedby>
         <referencedby refid="class_t_i_t_run_processor_1a66a5f91565cd69fbc9a3b005d41a87f1" compoundref="_t_i_t_run_processor_8cpp" startline="56" endline="60">start</referencedby>
         <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
       </memberdef>
@@ -285,8 +295,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="68" column="29" bodyfile="TITRunProcessor.h" bodystart="68" bodyend="-1"/>
-        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="110" endline="124">prepare</referencedby>
+        <location file="TITRunProcessor.h" line="107" column="29" bodyfile="TITRunProcessor.h" bodystart="107" bodyend="-1"/>
         <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" prot="private" static="no" mutable="no">
@@ -302,11 +311,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="69" column="21" bodyfile="TITRunProcessor.h" bodystart="69" bodyend="69"/>
-        <referencedby refid="class_t_i_t_run_processor_1a0aab39a9b14cf7bdd6bfa5f18e12bd5c" compoundref="_t_i_t_run_processor_8cpp" startline="251" endline="258">close</referencedby>
+        <location file="TITRunProcessor.h" line="108" column="21" bodyfile="TITRunProcessor.h" bodystart="108" bodyend="108"/>
+        <referencedby refid="class_t_i_t_run_processor_1a0aab39a9b14cf7bdd6bfa5f18e12bd5c" compoundref="_t_i_t_run_processor_8cpp" startline="278" endline="285">close</referencedby>
         <referencedby refid="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" compoundref="_t_i_t_run_processor_8cpp" startline="47" endline="54">prepare</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="126" endline="131">process</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="237" endline="249">run</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="131" endline="142">process</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="247" endline="276">run</referencedby>
         <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_run_processor_1a3a9aa1c0d1311caf243e69edc1cbab47" prot="private" static="no" mutable="no">
@@ -321,11 +330,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="70" column="28" bodyfile="TITRunProcessor.h" bodystart="70" bodyend="-1"/>
+        <location file="TITRunProcessor.h" line="109" column="28" bodyfile="TITRunProcessor.h" bodystart="109" bodyend="-1"/>
         <referencedby refid="class_t_i_t_run_processor_1a98e8097e744d3db35971aee56539d5d1" compoundref="_t_i_t_run_processor_8cpp" startline="91" endline="99">audioDeviceAboutToStart</referencedby>
         <referencedby refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" compoundref="_t_i_t_run_processor_8cpp" startline="74" endline="84">clearHistory</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="110" endline="124">prepare</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="126" endline="131">process</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="116" endline="129">prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="131" endline="142">process</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="247" endline="276">run</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_run_processor_1a0333fdac8bf35adaf7f3dc531213a9c4" prot="private" static="no" mutable="no">
         <type><ref refid="classjam_1_1TerminalBuffer" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalBuffer</ref></type>
@@ -339,11 +349,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="71" column="25" bodyfile="TITRunProcessor.h" bodystart="71" bodyend="-1"/>
+        <location file="TITRunProcessor.h" line="110" column="25" bodyfile="TITRunProcessor.h" bodystart="110" bodyend="-1"/>
         <referencedby refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" compoundref="_t_i_t_run_processor_8cpp" startline="74" endline="84">clearHistory</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="110" endline="124">prepare</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="126" endline="131">process</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="133" endline="144">writePendingData</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="116" endline="129">prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="131" endline="142">process</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="247" endline="276">run</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="144" endline="155">writePendingData</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" prot="private" static="no" mutable="no">
         <type><ref refid="classjam_1_1TerminalSwap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalSwap</ref></type>
@@ -357,12 +368,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="72" column="23" bodyfile="TITRunProcessor.h" bodystart="72" bodyend="-1"/>
+        <location file="TITRunProcessor.h" line="111" column="23" bodyfile="TITRunProcessor.h" bodystart="111" bodyend="-1"/>
         <referencedby refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" compoundref="_t_i_t_run_processor_8cpp" startline="74" endline="84">clearHistory</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="110" endline="124">prepare</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="126" endline="131">process</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" compoundref="_t_i_t_run_processor_8cpp" startline="180" endline="193">registerUserInterfaceGetters</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="133" endline="144">writePendingData</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" compoundref="_t_i_t_run_processor_8cpp" startline="116" endline="129">prepare</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="131" endline="142">process</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" compoundref="_t_i_t_run_processor_8cpp" startline="191" endline="204">registerUserInterfaceGetters</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="247" endline="276">run</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="144" endline="155">writePendingData</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -381,45 +393,64 @@
           <declname>typeToUse</declname>
         </param>
         <briefdescription>
+<para>Constructs a run chain bound to <computeroutput>modelToUse</computeroutput> under subtree <computeroutput>typeToUse</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>modelToUse</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Owning <computeroutput><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref></computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>typeToUse</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Subtree identifier (<computeroutput><ref refid="namespaceId_1adea1a2ab6acf45850b174d29a4f50ed2" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::console</ref></computeroutput>, <computeroutput><ref refid="namespaceId_1a2e88183cd93630efc199f197488c100a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::patch</ref></computeroutput>, <computeroutput><ref refid="namespaceId_1a8006424465e298e80c8ac50a7299e845" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::base</ref></computeroutput>, <computeroutput><ref refid="namespaceId_1ab7862d63577bf46b1f511b130266fb38" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::ours</ref></computeroutput>, or <computeroutput><ref refid="namespaceId_1aa7c5dd0deb7d402fbe8769e2f21bc780" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::theirs</ref></computeroutput>). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="10" column="5" bodyfile="TITRunProcessor.cpp" bodystart="5" bodyend="28"/>
+        <location file="TITRunProcessor.h" line="24" column="5" bodyfile="TITRunProcessor.cpp" bodystart="5" bodyend="28"/>
         <references refid="classjam_1_1VirtualDevice_1a170ed516a9d21a08e60ebd274eb3bc3a">jam::VirtualDevice::clock</references>
         <references refid="namespaceId_1a6aa67af0a328f1bbffc515b5744d9fa3">Id::closedLine</references>
         <references refid="classjam_1_1Model_1ac250f7a4c969aa2d05602b9805dd63ce">jam::Model::createAndAddParameter</references>
-        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="67" endline="67">device</references>
+        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="106" endline="106">device</references>
         <references refid="namespaceId_1a795f274899f336528386593c097edede">Id::endImage</references>
         <references refid="namespaceId_1af902e71983fbb006dd0efea464ba935e">Id::endLine</references>
         <references refid="namespaceId_1a1ff196aedb0db1f288445cb6868db1d8">Id::firstImage</references>
         <references refid="namespaceId_1a94092bcbb03c06f8b12d50ff97e91a0d">Id::firstLine</references>
         <references refid="classjam_1_1VirtualDevice_1a516153a484d04dd3ea174d7cbe8ecb57">jam::VirtualDevice::getContext</references>
         <references refid="classjam_1_1Model_1a7ec2529e24ab07f42c0bd51be30a8529">jam::Model::getParameter</references>
-        <references refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="108">getWinsize</references>
+        <references refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="114">getWinsize</references>
         <references refid="namespaceId_1a568ebcdf7fc94b54e8187fbf1e212c34">Id::heldImage</references>
         <references refid="namespaceId_1aa294c589514a0a06049647a61f1756c9">Id::heldLine</references>
         <references refid="namespaceId_1afab5f07785bbd34ff1af2ee04cc9adca">Id::imageIndex</references>
         <references refid="namespaceId_1a50e2307e789002058fca7f35fad3f0a6">Id::lineIndex</references>
-        <references refid="class_t_i_t_run_processor_1a046f29152f9e116c6945439c041e22ee" compoundref="_t_i_t_run_processor_8h" startline="56">model</references>
+        <references refid="class_t_i_t_run_processor_1a046f29152f9e116c6945439c041e22ee" compoundref="_t_i_t_run_processor_8h" startline="95">model</references>
         <references refid="classjam_1_1TerminalSwapFile_1a950e0112c26ff9a80d9d1976069e951d">jam::TerminalSwapFile::noExtent</references>
         <references refid="classjam_1_1TerminalSwap_1a18a1b5fa2d12f0267cb2bc8fcb42b0c2">jam::TerminalSwap::noHeldImage</references>
         <references refid="classjam_1_1TerminalSwap_1abce787bc6735ba9aba4a2a2f4c756501">jam::TerminalSwap::noHeldLine</references>
         <references refid="classjam_1_1TerminalTTY_1a3edbbaa446c425931c9aff886d1c9d22">jam::TerminalTTY::onBytesReady</references>
         <references refid="classjam_1_1AsyncUpdater_1_1Work_1a187798119bcad053e2f5e8e726e4fb5f">jam::AsyncUpdater::Work::onWork</references>
         <references refid="classjam_1_1AsyncUpdater_1_1Work_1a6c4fd7b4ca6dc5b927df788da4f34e95">jam::AsyncUpdater::Work::open</references>
-        <references refid="class_t_i_t_run_processor_1a0998de3780df55cce302e6ccb985443b" compoundref="_t_i_t_run_processor_8cpp" startline="195" endline="201">registerChainEvents</references>
-        <references refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" compoundref="_t_i_t_run_processor_8cpp" startline="152" endline="178">registerEvents</references>
-        <references refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" compoundref="_t_i_t_run_processor_8cpp" startline="180" endline="193">registerUserInterfaceGetters</references>
+        <references refid="class_t_i_t_run_processor_1a0998de3780df55cce302e6ccb985443b" compoundref="_t_i_t_run_processor_8cpp" startline="206" endline="212">registerChainEvents</references>
+        <references refid="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" compoundref="_t_i_t_run_processor_8cpp" startline="163" endline="189">registerEvents</references>
+        <references refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" compoundref="_t_i_t_run_processor_8cpp" startline="191" endline="204">registerUserInterfaceGetters</references>
         <references refid="classjam_1_1TerminalTTY_1a824bd73ed4570b5d5080d57ba081f7d9">jam::TerminalTTY::setWinsize</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
-        <references refid="class_t_i_t_run_processor_1ac7d869cce03f8c2c3aa3c76cfc5c3841" compoundref="_t_i_t_run_processor_8h" startline="59" endline="59">state</references>
-        <references refid="class_t_i_t_run_processor_1aeff7f0c6dfc65b252b492b09699c578e" compoundref="_t_i_t_run_processor_8h" startline="57">tag</references>
-        <references refid="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" compoundref="_t_i_t_run_processor_8h" startline="69" endline="69">tty</references>
-        <references refid="class_t_i_t_run_processor_1adebb6f4af815abdb88b3b70d351e2ef7" compoundref="_t_i_t_run_processor_8h" startline="68">ttyResize</references>
+        <references refid="class_t_i_t_run_processor_1ac7d869cce03f8c2c3aa3c76cfc5c3841" compoundref="_t_i_t_run_processor_8h" startline="98" endline="98">state</references>
+        <references refid="class_t_i_t_run_processor_1aeff7f0c6dfc65b252b492b09699c578e" compoundref="_t_i_t_run_processor_8h" startline="96">tag</references>
+        <references refid="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" compoundref="_t_i_t_run_processor_8h" startline="108" endline="108">tty</references>
+        <references refid="class_t_i_t_run_processor_1adebb6f4af815abdb88b3b70d351e2ef7" compoundref="_t_i_t_run_processor_8h" startline="107">ttyResize</references>
         <references refid="namespaceId_1a17ad69c1be9cb5252e4f85157dc2b4db">Id::winsize</references>
-        <references refid="class_t_i_t_run_processor_1ae039b990a4ff20688adf27b05dca7423" compoundref="_t_i_t_run_processor_8h" startline="60">winsizeAttachment</references>
+        <references refid="class_t_i_t_run_processor_1ae039b990a4ff20688adf27b05dca7423" compoundref="_t_i_t_run_processor_8h" startline="99">winsizeAttachment</references>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_run_processor_1acf8a017eaa58f0eaf4204d15299efbf1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -428,12 +459,13 @@
         <name>~TITRunProcessor</name>
         <qualifiedname>TITRunProcessor::~TITRunProcessor</qualifiedname>
         <briefdescription>
+<para>Stops the virtual device and releases PTY and swap resources. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="11" column="5" bodyfile="TITRunProcessor.cpp" bodystart="30" bodyend="33"/>
+        <location file="TITRunProcessor.h" line="27" column="5" bodyfile="TITRunProcessor.cpp" bodystart="30" bodyend="33"/>
         <references refid="class_t_i_t_run_processor_1a0c52f0ed57ee8c0c4b3be3da6d08d479" compoundref="_t_i_t_run_processor_8cpp" startline="62" endline="66">releaseResources</references>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -443,21 +475,23 @@
         <name>prepare</name>
         <qualifiedname>TITRunProcessor::prepare</qualifiedname>
         <briefdescription>
+<para>Opens and starts the virtual device driving the TTY decoder. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="13" column="10" bodyfile="TITRunProcessor.cpp" bodystart="47" bodyend="54"/>
-        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="67" endline="67">device</references>
+        <location file="TITRunProcessor.h" line="30" column="10" bodyfile="TITRunProcessor.cpp" bodystart="47" bodyend="54"/>
+        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="106" endline="106">device</references>
         <references refid="classjam_1_1TerminalTTY_1a24af8f6d011ae327c30a61462a15ee8c">jam::TerminalTTY::getDefaultBufferSize</references>
         <references refid="classjam_1_1VirtualDevice_1a2081feff1b0c665abaeeaab851fe1ef1">jam::VirtualDevice::open</references>
         <references refid="class_t_i_t_run_processor_1a66a5f91565cd69fbc9a3b005d41a87f1" compoundref="_t_i_t_run_processor_8cpp" startline="56" endline="60">start</references>
         <references refid="classjam_1_1VirtualDevice_1a9329e74d03fd155ec69f417c426d57a9">jam::VirtualDevice::stop</references>
-        <references refid="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" compoundref="_t_i_t_run_processor_8h" startline="69" endline="69">tty</references>
+        <references refid="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" compoundref="_t_i_t_run_processor_8h" startline="108" endline="108">tty</references>
         <referencedby refid="class_t_i_t_run_processor_1a98e8097e744d3db35971aee56539d5d1" compoundref="_t_i_t_run_processor_8cpp" startline="91" endline="99">audioDeviceAboutToStart</referencedby>
         <referencedby refid="class_t_i_t_git_processor_1a740d9ea67547565915ba6686ef190106" compoundref="_t_i_t_git_processor_8cpp" startline="15" endline="25">TITGitProcessor::prepare</referencedby>
         <referencedby refid="class_t_i_t_run_processor_1aaca90d69218d6f96579f4e9fde25c72b" compoundref="_t_i_t_run_processor_8cpp" startline="68" endline="72">restart</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="247" endline="276">run</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_run_processor_1a0c52f0ed57ee8c0c4b3be3da6d08d479" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -466,14 +500,15 @@
         <name>releaseResources</name>
         <qualifiedname>TITRunProcessor::releaseResources</qualifiedname>
         <briefdescription>
+<para>Stops and closes the virtual device. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="14" column="10" bodyfile="TITRunProcessor.cpp" bodystart="62" bodyend="66"/>
+        <location file="TITRunProcessor.h" line="33" column="10" bodyfile="TITRunProcessor.cpp" bodystart="62" bodyend="66"/>
         <references refid="classjam_1_1VirtualDevice_1a247e1cec0be31b2b854939f75bcf43bc">jam::VirtualDevice::close</references>
-        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="67" endline="67">device</references>
+        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="106" endline="106">device</references>
         <references refid="classjam_1_1VirtualDevice_1a9329e74d03fd155ec69f417c426d57a9">jam::VirtualDevice::stop</references>
         <referencedby refid="class_t_i_t_run_processor_1acf8a017eaa58f0eaf4204d15299efbf1" compoundref="_t_i_t_run_processor_8cpp" startline="30" endline="33">~TITRunProcessor</referencedby>
       </memberdef>
@@ -493,20 +528,40 @@
           <declname>callback</declname>
         </param>
         <briefdescription>
+<para>Stops the virtual device, executes <computeroutput>callback</computeroutput>, and resumes if previously running. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Callback</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Nullary callable executed while the device is stopped. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>callback</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Operation to perform safely off the device thread. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="17" column="10" bodyfile="TITRunProcessor.h" bodystart="17" bodyend="26"/>
-        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="67" endline="67">device</references>
+        <location file="TITRunProcessor.h" line="41" column="10" bodyfile="TITRunProcessor.h" bodystart="41" bodyend="50"/>
+        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="106" endline="106">device</references>
         <references refid="classjam_1_1VirtualDevice_1ac12ce26e91932aea63c31afc34d5d26b">jam::VirtualDevice::isPlaying</references>
         <references refid="class_t_i_t_run_processor_1a66a5f91565cd69fbc9a3b005d41a87f1" compoundref="_t_i_t_run_processor_8cpp" startline="56" endline="60">start</references>
         <references refid="classjam_1_1VirtualDevice_1a9329e74d03fd155ec69f417c426d57a9">jam::VirtualDevice::stop</references>
         <referencedby refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" compoundref="_t_i_t_run_processor_8cpp" startline="74" endline="84">clearHistory</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a0aab39a9b14cf7bdd6bfa5f18e12bd5c" compoundref="_t_i_t_run_processor_8cpp" startline="251" endline="258">close</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a0aab39a9b14cf7bdd6bfa5f18e12bd5c" compoundref="_t_i_t_run_processor_8cpp" startline="278" endline="285">close</referencedby>
         <referencedby refid="class_t_i_t_run_processor_1aaca90d69218d6f96579f4e9fde25c72b" compoundref="_t_i_t_run_processor_8cpp" startline="68" endline="72">restart</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="237" endline="249">run</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="247" endline="276">run</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_run_processor_1aaca90d69218d6f96579f4e9fde25c72b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -515,16 +570,17 @@
         <name>restart</name>
         <qualifiedname>TITRunProcessor::restart</qualifiedname>
         <briefdescription>
+<para>Re-prepares the terminal buffer and swap for the current <computeroutput>winsize</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="28" column="10" bodyfile="TITRunProcessor.cpp" bodystart="68" bodyend="72"/>
-        <references refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="108">getWinsize</references>
+        <location file="TITRunProcessor.h" line="53" column="10" bodyfile="TITRunProcessor.cpp" bodystart="68" bodyend="72"/>
+        <references refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="114">getWinsize</references>
         <references refid="classjuce_1_1Identifier_1aa11734917f2bc61608c3bcd3e6611a6c">juce::Identifier::isValid</references>
         <references refid="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" compoundref="_t_i_t_run_processor_8cpp" startline="47" endline="54">prepare</references>
-        <references refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" compoundref="_t_i_t_run_processor_8h" startline="17" endline="26">restart</references>
+        <references refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" compoundref="_t_i_t_run_processor_8h" startline="41" endline="50">restart</references>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -533,26 +589,26 @@
         <name>clearHistory</name>
         <qualifiedname>TITRunProcessor::clearHistory</qualifiedname>
         <briefdescription>
+<para>Resets the terminal buffer and swap history for the current <computeroutput>winsize</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="29" column="10" bodyfile="TITRunProcessor.cpp" bodystart="74" bodyend="84"/>
-        <references refid="class_t_i_t_run_processor_1ae7ccba8bf4e53a5d647bf59ed363dd5f" compoundref="_t_i_t_run_processor_8h" startline="54" endline="54">defaultHistoryCapacity</references>
-        <references refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" compoundref="_t_i_t_run_processor_8h" startline="61">events</references>
-        <references refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="108">getWinsize</references>
+        <location file="TITRunProcessor.h" line="56" column="10" bodyfile="TITRunProcessor.cpp" bodystart="74" bodyend="84"/>
+        <references refid="class_t_i_t_run_processor_1ae7ccba8bf4e53a5d647bf59ed363dd5f" compoundref="_t_i_t_run_processor_8h" startline="93" endline="93">defaultHistoryCapacity</references>
+        <references refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" compoundref="_t_i_t_run_processor_8h" startline="100">events</references>
+        <references refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="114">getWinsize</references>
         <references refid="classjam_1_1AsyncUpdater_1a5cb7dc69689155d582f9441a1af31176">jam::AsyncUpdater::handleUpdateNow</references>
-        <references refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" compoundref="_t_i_t_run_processor_8h" startline="65">images</references>
+        <references refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" compoundref="_t_i_t_run_processor_8h" startline="104">images</references>
         <references refid="classjuce_1_1Identifier_1aa11734917f2bc61608c3bcd3e6611a6c">juce::Identifier::isValid</references>
         <references refid="classjam_1_1TerminalProcessor_1a5111af55697bff826734c1c90b5b1d64">jam::TerminalProcessor::reset</references>
-        <references refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" compoundref="_t_i_t_run_processor_8h" startline="17" endline="26">restart</references>
+        <references refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" compoundref="_t_i_t_run_processor_8h" startline="41" endline="50">restart</references>
         <references refid="classjam_1_1TerminalSwap_1ae1a8b835ac8b8a2f90bbdf5486018d15">jam::TerminalSwap::setCapacity</references>
-        <references refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" compoundref="_t_i_t_run_processor_8h" startline="72">swap</references>
-        <references refid="class_t_i_t_run_processor_1a0333fdac8bf35adaf7f3dc531213a9c4" compoundref="_t_i_t_run_processor_8h" startline="71">terminalBuffer</references>
-        <references refid="class_t_i_t_run_processor_1a3a9aa1c0d1311caf243e69edc1cbab47" compoundref="_t_i_t_run_processor_8h" startline="70">terminalProcessor</references>
-        <referencedby refid="class_t_i_t_git_processor_1a5ba32fbf13dc1dbf13a454dd08c8b8aa" compoundref="_t_i_t_git_processor_8cpp" startline="159" endline="165">TITGitProcessor::readPatch</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a889b1fe9f9c1d415ab96a0cde416e83a" compoundref="_t_i_t_git_processor_8cpp" startline="26" endline="34">TITGitProcessor::run</referencedby>
+        <references refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" compoundref="_t_i_t_run_processor_8h" startline="111">swap</references>
+        <references refid="class_t_i_t_run_processor_1a0333fdac8bf35adaf7f3dc531213a9c4" compoundref="_t_i_t_run_processor_8h" startline="110">terminalBuffer</references>
+        <references refid="class_t_i_t_run_processor_1a3a9aa1c0d1311caf243e69edc1cbab47" compoundref="_t_i_t_run_processor_8h" startline="109">terminalProcessor</references>
+        <referencedby refid="class_t_i_t_git_processor_1a5ba32fbf13dc1dbf13a454dd08c8b8aa" compoundref="_t_i_t_git_processor_8cpp" startline="162" endline="168">TITGitProcessor::readPatch</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -565,33 +621,57 @@
           <declname>commandLine</declname>
         </param>
         <briefdescription>
+<para>Launches <computeroutput>commandLine</computeroutput> in the PTY, ensuring the terminal buffer is prepared first. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>commandLine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Full git command line to execute. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="30" column="10" bodyfile="TITRunProcessor.cpp" bodystart="237" bodyend="249"/>
+        <location file="TITRunProcessor.h" line="62" column="10" bodyfile="TITRunProcessor.cpp" bodystart="247" bodyend="276"/>
         <references refid="classjuce_1_1String_1a128e862810bc5e3f16cb70c3c9751867">juce::String::charToString</references>
         <references refid="classjam_1_1TerminalTTY_1ab54fd1d5d2b03e45cc00242ac2214cc9">jam::TerminalTTY::close</references>
-        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="67" endline="67">device</references>
+        <references refid="class_t_i_t_run_processor_1ae7ccba8bf4e53a5d647bf59ed363dd5f" compoundref="_t_i_t_run_processor_8h" startline="93" endline="93">defaultHistoryCapacity</references>
+        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="106" endline="106">device</references>
         <references refid="namespaceId_1a6669c6bd053caa80ea2d789eddc0de47">Id::directory</references>
+        <references refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" compoundref="_t_i_t_run_processor_8h" startline="100">events</references>
         <references refid="classjuce_1_1StringArray_1a9f1df0af6ebd58043c8995e9cb3e3ac5">juce::StringArray::fromTokens</references>
         <references refid="classjam_1_1VirtualDevice_1a516153a484d04dd3ea174d7cbe8ecb57">jam::VirtualDevice::getContext</references>
+        <references refid="classjam_1_1TerminalBuffer_1a90a742f24182076a2a9e9530ed662e70">jam::TerminalBuffer::getNumBytes</references>
         <references refid="classjam_1_1CpuGraphicsEngine_1aac32d4be954dbfc7211c14eb50d8e9fe">jam::CpuGraphicsEngine::getRefreshRateHz</references>
-        <references refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="108">getWinsize</references>
-        <references refid="classjuce_1_1RelativeTime_1a7fe88d298de6736faf8587ea20d728de">juce::RelativeTime::inSeconds</references>
-        <references refid="class_t_i_t_run_processor_1a046f29152f9e116c6945439c041e22ee" compoundref="_t_i_t_run_processor_8h" startline="56">model</references>
+        <references refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="114">getWinsize</references>
+        <references refid="classjam_1_1AsyncUpdater_1a5cb7dc69689155d582f9441a1af31176">jam::AsyncUpdater::handleUpdateNow</references>
+        <references refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" compoundref="_t_i_t_run_processor_8h" startline="104">images</references>
+        <references refid="classjuce_1_1RelativeTime_1a041be94da4bf9f59d763734df9b88fa9">juce::RelativeTime::inMilliseconds</references>
+        <references refid="classjuce_1_1Identifier_1aa11734917f2bc61608c3bcd3e6611a6c">juce::Identifier::isValid</references>
+        <references refid="class_t_i_t_run_processor_1a046f29152f9e116c6945439c041e22ee" compoundref="_t_i_t_run_processor_8h" startline="95">model</references>
         <references refid="classjam_1_1TerminalTTY_1a4634d77883d2e0fe46cd1febc909ef0f">jam::TerminalTTY::open</references>
-        <references refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" compoundref="_t_i_t_run_processor_8h" startline="17" endline="26">restart</references>
+        <references refid="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" compoundref="_t_i_t_run_processor_8cpp" startline="47" endline="54">prepare</references>
+        <references refid="classjam_1_1TerminalProcessor_1a5111af55697bff826734c1c90b5b1d64">jam::TerminalProcessor::reset</references>
+        <references refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" compoundref="_t_i_t_run_processor_8h" startline="41" endline="50">restart</references>
         <references refid="classjuce_1_1RelativeTime_1ae2b712438e4510e8e59e3ec719a6adab">juce::RelativeTime::seconds</references>
+        <references refid="classjam_1_1TerminalSwap_1ae1a8b835ac8b8a2f90bbdf5486018d15">jam::TerminalSwap::setCapacity</references>
         <references refid="namespaceId_1a3f6d0e029bcacafb33747d550c4275e4">Id::shellExited</references>
         <references refid="structChars_1a04b9b7227a5cdf082413821f7a1c66de">Chars::space</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
         <references refid="classjam_1_1Model_1ab9d206b5e6392086ee3f494e38313852">jam::Model::storeValue</references>
-        <references refid="class_t_i_t_run_processor_1aeff7f0c6dfc65b252b492b09699c578e" compoundref="_t_i_t_run_processor_8h" startline="57">tag</references>
-        <references refid="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" compoundref="_t_i_t_run_processor_8h" startline="69" endline="69">tty</references>
-        <referencedby refid="class_t_i_t_git_processor_1ae38bb6f0307ff14e90312cd39d896591" compoundref="_t_i_t_git_processor_8cpp" startline="58" endline="73">TITGitProcessor::applyPendingCommandLine</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a5ba32fbf13dc1dbf13a454dd08c8b8aa" compoundref="_t_i_t_git_processor_8cpp" startline="159" endline="165">TITGitProcessor::readPatch</referencedby>
+        <references refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" compoundref="_t_i_t_run_processor_8h" startline="111">swap</references>
+        <references refid="class_t_i_t_run_processor_1aeff7f0c6dfc65b252b492b09699c578e" compoundref="_t_i_t_run_processor_8h" startline="96">tag</references>
+        <references refid="class_t_i_t_run_processor_1a0333fdac8bf35adaf7f3dc531213a9c4" compoundref="_t_i_t_run_processor_8h" startline="110">terminalBuffer</references>
+        <references refid="class_t_i_t_run_processor_1a3a9aa1c0d1311caf243e69edc1cbab47" compoundref="_t_i_t_run_processor_8h" startline="109">terminalProcessor</references>
+        <references refid="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" compoundref="_t_i_t_run_processor_8h" startline="108" endline="108">tty</references>
+        <referencedby refid="class_t_i_t_git_processor_1ae38bb6f0307ff14e90312cd39d896591" compoundref="_t_i_t_git_processor_8cpp" startline="56" endline="71">TITGitProcessor::applyPendingCommandLine</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1ae851b36c311a64668edceec94bf28504" compoundref="_t_i_t_git_processor_8cpp" startline="581" endline="651">TITGitProcessor::readFilePreview</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a5ba32fbf13dc1dbf13a454dd08c8b8aa" compoundref="_t_i_t_git_processor_8cpp" startline="162" endline="168">TITGitProcessor::readPatch</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_run_processor_1a0aab39a9b14cf7bdd6bfa5f18e12bd5c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -600,17 +680,21 @@
         <name>close</name>
         <qualifiedname>TITRunProcessor::close</qualifiedname>
         <briefdescription>
+<para>Closes the active PTY session and returns its exit status. </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>Process exit code from <computeroutput><ref refid="classjam_1_1TerminalTTY_1ab54fd1d5d2b03e45cc00242ac2214cc9" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalTTY::close()</ref></computeroutput>. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="31" column="9" bodyfile="TITRunProcessor.cpp" bodystart="251" bodyend="258"/>
+        <location file="TITRunProcessor.h" line="68" column="9" bodyfile="TITRunProcessor.cpp" bodystart="278" bodyend="285"/>
         <references refid="classjam_1_1TerminalTTY_1ab54fd1d5d2b03e45cc00242ac2214cc9">jam::TerminalTTY::close</references>
-        <references refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" compoundref="_t_i_t_run_processor_8h" startline="17" endline="26">restart</references>
-        <references refid="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" compoundref="_t_i_t_run_processor_8h" startline="69" endline="69">tty</references>
-        <referencedby refid="class_t_i_t_git_processor_1aae8ee5bb4d821f386482e568f3cd15b1" compoundref="_t_i_t_git_processor_8cpp" startline="50" endline="56">TITGitProcessor::applyShellExit</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a60f20bc9a0a2c27cb32e2ccf6b599e51" compoundref="_t_i_t_git_processor_8cpp" startline="75" endline="81">TITGitProcessor::cancel</referencedby>
+        <references refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" compoundref="_t_i_t_run_processor_8h" startline="41" endline="50">restart</references>
+        <references refid="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" compoundref="_t_i_t_run_processor_8h" startline="108" endline="108">tty</references>
+        <referencedby refid="class_t_i_t_git_processor_1aae8ee5bb4d821f386482e568f3cd15b1" compoundref="_t_i_t_git_processor_8cpp" startline="48" endline="54">TITGitProcessor::applyShellExit</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a60f20bc9a0a2c27cb32e2ccf6b599e51" compoundref="_t_i_t_git_processor_8cpp" startline="73" endline="79">TITGitProcessor::cancel</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -626,19 +710,19 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="37" column="10" bodyfile="TITRunProcessor.cpp" bodystart="133" bodyend="144"/>
-        <references refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" compoundref="_t_i_t_run_processor_8h" startline="61">events</references>
+        <location file="TITRunProcessor.h" line="76" column="10" bodyfile="TITRunProcessor.cpp" bodystart="144" bodyend="155"/>
+        <references refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" compoundref="_t_i_t_run_processor_8h" startline="100">events</references>
         <references refid="classjam_1_1ByteFIFO_1a1cd966e5fe8bb2a4c511d847e654b147">jam::ByteFIFO::getNumReady</references>
         <references refid="classjam_1_1Model_1ad37ac05ef036ebe52d46f3909de8fa99">jam::Model::getRawParameterValue</references>
         <references refid="namespaceId_1a568ebcdf7fc94b54e8187fbf1e212c34">Id::heldImage</references>
         <references refid="namespaceId_1aa294c589514a0a06049647a61f1756c9">Id::heldLine</references>
-        <references refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" compoundref="_t_i_t_run_processor_8h" startline="65">images</references>
-        <references refid="class_t_i_t_run_processor_1ac7d869cce03f8c2c3aa3c76cfc5c3841" compoundref="_t_i_t_run_processor_8h" startline="59" endline="59">state</references>
-        <references refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" compoundref="_t_i_t_run_processor_8h" startline="72">swap</references>
-        <references refid="class_t_i_t_run_processor_1a0333fdac8bf35adaf7f3dc531213a9c4" compoundref="_t_i_t_run_processor_8h" startline="71">terminalBuffer</references>
-        <references refid="class_t_i_t_run_processor_1a9c611e1113faeace219ecc9adf28fa81" compoundref="_t_i_t_run_processor_8h" startline="58" endline="58">terminalTag</references>
+        <references refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" compoundref="_t_i_t_run_processor_8h" startline="104">images</references>
+        <references refid="class_t_i_t_run_processor_1ac7d869cce03f8c2c3aa3c76cfc5c3841" compoundref="_t_i_t_run_processor_8h" startline="98" endline="98">state</references>
+        <references refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" compoundref="_t_i_t_run_processor_8h" startline="111">swap</references>
+        <references refid="class_t_i_t_run_processor_1a0333fdac8bf35adaf7f3dc531213a9c4" compoundref="_t_i_t_run_processor_8h" startline="110">terminalBuffer</references>
+        <references refid="class_t_i_t_run_processor_1a9c611e1113faeace219ecc9adf28fa81" compoundref="_t_i_t_run_processor_8h" startline="97" endline="97">terminalTag</references>
         <references refid="classjam_1_1TerminalSwap_1a1c11c63a89e963af3b354abdc8daec29">jam::TerminalSwap::writeFromTerminalBuffer</references>
-        <referencedby refid="class_t_i_t_run_processor_1aec1bc963349a1f6265e28439b09daff9" compoundref="_t_i_t_run_processor_8cpp" startline="146" endline="150">handleAsyncUpdate</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1aec1bc963349a1f6265e28439b09daff9" compoundref="_t_i_t_run_processor_8cpp" startline="157" endline="161">handleAsyncUpdate</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_run_processor_1a66a5f91565cd69fbc9a3b005d41a87f1" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -652,12 +736,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="38" column="10" bodyfile="TITRunProcessor.cpp" bodystart="56" bodyend="60"/>
-        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="67" endline="67">device</references>
+        <location file="TITRunProcessor.h" line="77" column="10" bodyfile="TITRunProcessor.cpp" bodystart="56" bodyend="60"/>
+        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="106" endline="106">device</references>
         <references refid="classjam_1_1VirtualDevice_1a40990b868b821d4d43c476dfaf9e0aa2">jam::VirtualDevice::requestProcess</references>
         <references refid="classjam_1_1VirtualDevice_1af42cc526f2d2f949ea39e4847bfd5aed">jam::VirtualDevice::start</references>
         <referencedby refid="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" compoundref="_t_i_t_run_processor_8cpp" startline="47" endline="54">prepare</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" compoundref="_t_i_t_run_processor_8h" startline="17" endline="26">restart</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1ae663c2f959fc0447aa2040bd95b160cd" compoundref="_t_i_t_run_processor_8h" startline="41" endline="50">restart</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -671,17 +755,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="39" column="10" bodyfile="TITRunProcessor.cpp" bodystart="126" bodyend="131"/>
-        <references refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" compoundref="_t_i_t_run_processor_8h" startline="61">events</references>
+        <location file="TITRunProcessor.h" line="78" column="10" bodyfile="TITRunProcessor.cpp" bodystart="131" bodyend="142"/>
+        <references refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" compoundref="_t_i_t_run_processor_8h" startline="100">events</references>
         <references refid="structjam_1_1Instance_1ad5d2bbb58e37d8d260b428b334823140">jam::Instance&lt; Colours &gt;::getInstance</references>
-        <references refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" compoundref="_t_i_t_run_processor_8h" startline="65">images</references>
-        <references refid="class_t_i_t_run_processor_1a041a34d44450002f5511ff3071df0925" compoundref="_t_i_t_run_processor_8h" startline="64">input</references>
-        <references refid="class_t_i_t_run_processor_1ad9e1f431864a188eb2aba97a2352c396" compoundref="_t_i_t_run_processor_8h" startline="66" endline="66">liveSlots</references>
+        <references refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" compoundref="_t_i_t_run_processor_8h" startline="104">images</references>
+        <references refid="class_t_i_t_run_processor_1a041a34d44450002f5511ff3071df0925" compoundref="_t_i_t_run_processor_8h" startline="103">input</references>
+        <references refid="class_t_i_t_run_processor_1ad9e1f431864a188eb2aba97a2352c396" compoundref="_t_i_t_run_processor_8h" startline="105" endline="105">liveSlots</references>
         <references refid="classjam_1_1TerminalProcessor_1a0aec05de6ae939031b0e3e6b462f004d">jam::TerminalProcessor::process</references>
-        <references refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" compoundref="_t_i_t_run_processor_8h" startline="72">swap</references>
-        <references refid="class_t_i_t_run_processor_1a0333fdac8bf35adaf7f3dc531213a9c4" compoundref="_t_i_t_run_processor_8h" startline="71">terminalBuffer</references>
-        <references refid="class_t_i_t_run_processor_1a3a9aa1c0d1311caf243e69edc1cbab47" compoundref="_t_i_t_run_processor_8h" startline="70">terminalProcessor</references>
-        <references refid="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" compoundref="_t_i_t_run_processor_8h" startline="69" endline="69">tty</references>
+        <references refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" compoundref="_t_i_t_run_processor_8h" startline="111">swap</references>
+        <references refid="class_t_i_t_run_processor_1a0333fdac8bf35adaf7f3dc531213a9c4" compoundref="_t_i_t_run_processor_8h" startline="110">terminalBuffer</references>
+        <references refid="class_t_i_t_run_processor_1a3a9aa1c0d1311caf243e69edc1cbab47" compoundref="_t_i_t_run_processor_8h" startline="109">terminalProcessor</references>
+        <references refid="classjam_1_1AsyncUpdater_1a7a5a720be4cc17d34eb511d2c5da71e5">jam::AsyncUpdater::triggerAsyncUpdate</references>
+        <references refid="class_t_i_t_run_processor_1a7b021dad2380ee4df2a8fc189d1fb909" compoundref="_t_i_t_run_processor_8h" startline="108" endline="108">tty</references>
         <references refid="classjam_1_1TerminalTTY_1a6c159ddcd09d784ffc0dd7afdd1a413e">jam::TerminalTTY::write</references>
         <referencedby refid="class_t_i_t_run_processor_1a28c25e5231bc42b0b2cea2d78ba92328" compoundref="_t_i_t_run_processor_8cpp" startline="86" endline="89">audioDeviceIOCallbackWithContext</referencedby>
       </memberdef>
@@ -716,8 +801,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="40" column="10" bodyfile="TITRunProcessor.cpp" bodystart="86" bodyend="89"/>
-        <references refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="126" endline="131">process</references>
+        <location file="TITRunProcessor.h" line="79" column="10" bodyfile="TITRunProcessor.cpp" bodystart="86" bodyend="89"/>
+        <references refid="class_t_i_t_run_processor_1a1797aa60deaa9c8c1049d1b1d4d6c3c5" compoundref="_t_i_t_run_processor_8cpp" startline="131" endline="142">process</references>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_run_processor_1a98e8097e744d3db35971aee56539d5d1" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -735,15 +820,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="41" column="10" bodyfile="TITRunProcessor.cpp" bodystart="91" bodyend="99"/>
-        <references refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="108">getWinsize</references>
-        <references refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" compoundref="_t_i_t_run_processor_8h" startline="65">images</references>
-        <references refid="class_t_i_t_run_processor_1a041a34d44450002f5511ff3071df0925" compoundref="_t_i_t_run_processor_8h" startline="64">input</references>
+        <location file="TITRunProcessor.h" line="80" column="10" bodyfile="TITRunProcessor.cpp" bodystart="91" bodyend="99"/>
+        <references refid="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" compoundref="_t_i_t_run_processor_8cpp" startline="105" endline="114">getWinsize</references>
+        <references refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" compoundref="_t_i_t_run_processor_8h" startline="104">images</references>
+        <references refid="class_t_i_t_run_processor_1a041a34d44450002f5511ff3071df0925" compoundref="_t_i_t_run_processor_8h" startline="103">input</references>
         <references refid="classjuce_1_1Identifier_1aa11734917f2bc61608c3bcd3e6611a6c">juce::Identifier::isValid</references>
         <references refid="classjam_1_1ByteFIFO_1a95e919a0299b3e60550680a347e12406">jam::ByteFIFO::prepare</references>
         <references refid="classjam_1_1TerminalProcessor_1a2c8c56c3cbb6c57a535a72d33e3b1187">jam::TerminalProcessor::prepare</references>
         <references refid="class_t_i_t_run_processor_1a268a100014517e9358dfb92334b782c6" compoundref="_t_i_t_run_processor_8cpp" startline="47" endline="54">prepare</references>
-        <references refid="class_t_i_t_run_processor_1a3a9aa1c0d1311caf243e69edc1cbab47" compoundref="_t_i_t_run_processor_8h" startline="70">terminalProcessor</references>
+        <references refid="class_t_i_t_run_processor_1a3a9aa1c0d1311caf243e69edc1cbab47" compoundref="_t_i_t_run_processor_8h" startline="109">terminalProcessor</references>
         <references refid="_t_i_t_run_processor_8cpp_1adfa8d1393c1981da9bd529ae20ee7e49" compoundref="_t_i_t_run_processor_8cpp" startline="3" endline="3">virtualBlockSize</references>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_run_processor_1a102203bfaedecafef06ecd1d1139ef60" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
@@ -759,7 +844,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="42" column="10" bodyfile="TITRunProcessor.cpp" bodystart="101" bodyend="103"/>
+        <location file="TITRunProcessor.h" line="81" column="10" bodyfile="TITRunProcessor.cpp" bodystart="101" bodyend="103"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_run_processor_1aec1bc963349a1f6265e28439b09daff9" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -774,10 +859,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="43" column="10" bodyfile="TITRunProcessor.cpp" bodystart="146" bodyend="150"/>
-        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="67" endline="67">device</references>
+        <location file="TITRunProcessor.h" line="82" column="10" bodyfile="TITRunProcessor.cpp" bodystart="157" bodyend="161"/>
+        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="106" endline="106">device</references>
         <references refid="classjam_1_1VirtualDevice_1a40990b868b821d4d43c476dfaf9e0aa2">jam::VirtualDevice::requestProcess</references>
-        <references refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="133" endline="144">writePendingData</references>
+        <references refid="class_t_i_t_run_processor_1ac5362fa1c8fad69cdd5a8f60b212f00d" compoundref="_t_i_t_run_processor_8cpp" startline="144" endline="155">writePendingData</references>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_run_processor_1ae2f3c5341d24c7485438fc39074b465b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -791,7 +876,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="44" column="10" bodyfile="TITRunProcessor.cpp" bodystart="152" bodyend="178"/>
+        <location file="TITRunProcessor.h" line="83" column="10" bodyfile="TITRunProcessor.cpp" bodystart="163" bodyend="189"/>
         <references refid="namespaceId_1a38503874acbaafea8eb003d712187a64">Id::activeLink</references>
         <references refid="structjam_1_1Function_1_1Map_1ad53732bb862659c66b8112c75f437248">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::add</references>
         <references refid="namespaceId_1aa42e5e743075ec5cc4f79b0879646f0f">Id::alternateScreen</references>
@@ -807,7 +892,7 @@
         <references refid="namespaceId_1aaa176511f935b3f59bdf9fd186beb8a3">Id::cwd</references>
         <references refid="namespaceId_1a795f274899f336528386593c097edede">Id::endImage</references>
         <references refid="namespaceId_1af902e71983fbb006dd0efea464ba935e">Id::endLine</references>
-        <references refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" compoundref="_t_i_t_run_processor_8h" startline="61">events</references>
+        <references refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" compoundref="_t_i_t_run_processor_8h" startline="100">events</references>
         <references refid="namespaceId_1a1ff196aedb0db1f288445cb6868db1d8">Id::firstImage</references>
         <references refid="namespaceId_1a94092bcbb03c06f8b12d50ff97e91a0d">Id::firstLine</references>
         <references refid="namespaceId_1ab405f5c7feb32a2b023bf3067ce609f4">Id::foregroundProcess</references>
@@ -823,7 +908,7 @@
         <references refid="namespaceId_1aad8b637230c54e0af383afe906483874">Id::keyboardModesAlternate</references>
         <references refid="namespaceId_1a569687f7ef7cbd08077b4945f4d6d13b">Id::keyboardModesNormal</references>
         <references refid="namespaceId_1a50e2307e789002058fca7f35fad3f0a6">Id::lineIndex</references>
-        <references refid="class_t_i_t_run_processor_1a046f29152f9e116c6945439c041e22ee" compoundref="_t_i_t_run_processor_8h" startline="56">model</references>
+        <references refid="class_t_i_t_run_processor_1a046f29152f9e116c6945439c041e22ee" compoundref="_t_i_t_run_processor_8h" startline="95">model</references>
         <references refid="namespaceId_1a236fabeb332ecc3d881cee60a6c4a9d5">Id::mouseSgr</references>
         <references refid="namespaceId_1a2f17c50ed1e223a4973965e46a0754ba">Id::mouseTracking</references>
         <references refid="namespaceId_1a06e5108d915f3013308957dd8cca5187">Id::numKeyboardModesAlternate</references>
@@ -842,12 +927,12 @@
         <references refid="namespaceId_1ab7ef2fbf456f71509751c062c9a0ded9">Id::savedPenNormal</references>
         <references refid="namespaceId_1a1431c88ba26e2be488cf76633dbf83f5">Id::scrollingRegion</references>
         <references refid="namespaceId_1a3f6d0e029bcacafb33747d550c4275e4">Id::shellExited</references>
-        <references refid="class_t_i_t_run_processor_1ac7d869cce03f8c2c3aa3c76cfc5c3841" compoundref="_t_i_t_run_processor_8h" startline="59" endline="59">state</references>
+        <references refid="class_t_i_t_run_processor_1ac7d869cce03f8c2c3aa3c76cfc5c3841" compoundref="_t_i_t_run_processor_8h" startline="98" endline="98">state</references>
         <references refid="classjam_1_1Model_1ab9d206b5e6392086ee3f494e38313852">jam::Model::storeValue</references>
         <references refid="namespaceId_1aecb6ec2524d4ca77843ce17bcc972ba9">Id::syncOutput</references>
         <references refid="namespaceId_1a144c4fd6a09d15299dcb9c1f5ebbfe08">Id::syncStart</references>
-        <references refid="class_t_i_t_run_processor_1aeff7f0c6dfc65b252b492b09699c578e" compoundref="_t_i_t_run_processor_8h" startline="57">tag</references>
-        <references refid="class_t_i_t_run_processor_1a9c611e1113faeace219ecc9adf28fa81" compoundref="_t_i_t_run_processor_8h" startline="58" endline="58">terminalTag</references>
+        <references refid="class_t_i_t_run_processor_1aeff7f0c6dfc65b252b492b09699c578e" compoundref="_t_i_t_run_processor_8h" startline="96">tag</references>
+        <references refid="class_t_i_t_run_processor_1a9c611e1113faeace219ecc9adf28fa81" compoundref="_t_i_t_run_processor_8h" startline="97" endline="97">terminalTag</references>
         <references refid="namespaceId_1a80c055f9c3035a307918e0cb1407bf9e">Id::title</references>
         <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
       </memberdef>
@@ -863,16 +948,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="45" column="10" bodyfile="TITRunProcessor.cpp" bodystart="180" bodyend="193"/>
+        <location file="TITRunProcessor.h" line="84" column="10" bodyfile="TITRunProcessor.cpp" bodystart="191" bodyend="204"/>
         <references refid="classjam_1_1Model_1a9eb2e927e025645e46609f37aa6f9304">jam::Model::flush</references>
-        <references refid="class_t_i_t_run_processor_1ad9e1f431864a188eb2aba97a2352c396" compoundref="_t_i_t_run_processor_8h" startline="66" endline="66">liveSlots</references>
-        <references refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="217" endline="235">setPendingInput</references>
-        <references refid="class_t_i_t_run_processor_1ac7d869cce03f8c2c3aa3c76cfc5c3841" compoundref="_t_i_t_run_processor_8h" startline="59" endline="59">state</references>
-        <references refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" compoundref="_t_i_t_run_processor_8h" startline="72">swap</references>
-        <references refid="namespaceId_1ac2f6f6cb6e2a73d24d6fb627e7c81aaf" compoundref="_generated_8cpp" startline="101" endline="101">Id::textEditor</references>
+        <references refid="class_t_i_t_run_processor_1ad9e1f431864a188eb2aba97a2352c396" compoundref="_t_i_t_run_processor_8h" startline="105" endline="105">liveSlots</references>
+        <references refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="228" endline="246">setPendingInput</references>
+        <references refid="class_t_i_t_run_processor_1ac7d869cce03f8c2c3aa3c76cfc5c3841" compoundref="_t_i_t_run_processor_8h" startline="98" endline="98">state</references>
+        <references refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" compoundref="_t_i_t_run_processor_8h" startline="111">swap</references>
+        <references refid="namespaceId_1ac2f6f6cb6e2a73d24d6fb627e7c81aaf" compoundref="_generated_8cpp" startline="99" endline="99">Id::textEditor</references>
         <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
         <references refid="classjam_1_1AsyncUpdater_1a7a5a720be4cc17d34eb511d2c5da71e5">jam::AsyncUpdater::triggerAsyncUpdate</references>
-        <references refid="class_t_i_t_run_processor_1aa138e9b4ce0c6e14302f5af16dcbb970" compoundref="_t_i_t_run_processor_8h" startline="33">userInterfaceGetters</references>
+        <references refid="class_t_i_t_run_processor_1aa138e9b4ce0c6e14302f5af16dcbb970" compoundref="_t_i_t_run_processor_8h" startline="71">userInterfaceGetters</references>
         <references refid="namespaceId_1a17ad69c1be9cb5252e4f85157dc2b4db">Id::winsize</references>
         <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
       </memberdef>
@@ -888,9 +973,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="46" column="10" bodyfile="TITRunProcessor.cpp" bodystart="195" bodyend="201"/>
-        <references refid="class_t_i_t_run_processor_1a0d58eb0ca551c244264c702e3229e3f0" compoundref="_t_i_t_run_processor_8cpp" startline="203" endline="215">addInput</references>
-        <references refid="class_t_i_t_run_processor_1ac6e5d6c3091b90f26d54bcb3114ebc40" compoundref="_t_i_t_run_processor_8h" startline="34">chainEvents</references>
+        <location file="TITRunProcessor.h" line="85" column="10" bodyfile="TITRunProcessor.cpp" bodystart="206" bodyend="212"/>
+        <references refid="class_t_i_t_run_processor_1a0d58eb0ca551c244264c702e3229e3f0" compoundref="_t_i_t_run_processor_8cpp" startline="214" endline="226">addInput</references>
+        <references refid="class_t_i_t_run_processor_1ac6e5d6c3091b90f26d54bcb3114ebc40" compoundref="_t_i_t_run_processor_8h" startline="74">chainEvents</references>
         <references refid="namespaceId_1a7abb2524daa47080990f2c76b83d98ce" compoundref="_generated_8cpp" startline="28" endline="28">Id::terminalInput</references>
         <references refid="namespaceId_1ab6d1992fa961d3c64f6048a21e032923">Id::write</references>
         <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
@@ -915,15 +1000,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="47" column="10" bodyfile="TITRunProcessor.cpp" bodystart="203" bodyend="215"/>
+        <location file="TITRunProcessor.h" line="86" column="10" bodyfile="TITRunProcessor.cpp" bodystart="214" bodyend="226"/>
         <references refid="classjam_1_1ByteFIFO_1aebcd52a3238ef3cd37c28edb39714671">jam::ByteFIFO::flush</references>
         <references refid="classjam_1_1ByteFIFO_1a1d8a925ff8a76784f721e94fe6ae2eb8">jam::ByteFIFO::getFreeSpace</references>
-        <references refid="class_t_i_t_run_processor_1a041a34d44450002f5511ff3071df0925" compoundref="_t_i_t_run_processor_8h" startline="64">input</references>
+        <references refid="class_t_i_t_run_processor_1a041a34d44450002f5511ff3071df0925" compoundref="_t_i_t_run_processor_8h" startline="103">input</references>
         <references refid="namespacejuce_1a31dc5897289f074362c29fe54016f2dd">juce::jmin</references>
-        <references refid="class_t_i_t_run_processor_1aace479221f71d4ecb6ba4a1a0da7f5b8" compoundref="_t_i_t_run_processor_8h" startline="62">pendingInput</references>
-        <references refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="217" endline="235">setPendingInput</references>
+        <references refid="class_t_i_t_run_processor_1aace479221f71d4ecb6ba4a1a0da7f5b8" compoundref="_t_i_t_run_processor_8h" startline="101">pendingInput</references>
+        <references refid="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" compoundref="_t_i_t_run_processor_8cpp" startline="228" endline="246">setPendingInput</references>
         <references refid="classjam_1_1ByteFIFO_1ac3755e89f8dc88b5bde25146e68dc227">jam::ByteFIFO::write</references>
-        <referencedby refid="class_t_i_t_run_processor_1a0998de3780df55cce302e6ccb985443b" compoundref="_t_i_t_run_processor_8cpp" startline="195" endline="201">registerChainEvents</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a0998de3780df55cce302e6ccb985443b" compoundref="_t_i_t_run_processor_8cpp" startline="206" endline="212">registerChainEvents</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_run_processor_1a09c8731c01eb6a983166c5177f72f032" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -937,18 +1022,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="48" column="10" bodyfile="TITRunProcessor.cpp" bodystart="217" bodyend="235"/>
-        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="67" endline="67">device</references>
+        <location file="TITRunProcessor.h" line="87" column="10" bodyfile="TITRunProcessor.cpp" bodystart="228" bodyend="246"/>
+        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="106" endline="106">device</references>
         <references refid="classjam_1_1ByteFIFO_1aebcd52a3238ef3cd37c28edb39714671">jam::ByteFIFO::flush</references>
         <references refid="classjam_1_1ByteFIFO_1a1d8a925ff8a76784f721e94fe6ae2eb8">jam::ByteFIFO::getFreeSpace</references>
-        <references refid="class_t_i_t_run_processor_1a041a34d44450002f5511ff3071df0925" compoundref="_t_i_t_run_processor_8h" startline="64">input</references>
+        <references refid="class_t_i_t_run_processor_1a041a34d44450002f5511ff3071df0925" compoundref="_t_i_t_run_processor_8h" startline="103">input</references>
         <references refid="namespacejuce_1a31dc5897289f074362c29fe54016f2dd">juce::jmin</references>
-        <references refid="class_t_i_t_run_processor_1aace479221f71d4ecb6ba4a1a0da7f5b8" compoundref="_t_i_t_run_processor_8h" startline="62">pendingInput</references>
-        <references refid="class_t_i_t_run_processor_1afb2a1c77481e3a90322f0b9f94b2d643" compoundref="_t_i_t_run_processor_8h" startline="63" endline="63">pendingInputOffset</references>
+        <references refid="class_t_i_t_run_processor_1aace479221f71d4ecb6ba4a1a0da7f5b8" compoundref="_t_i_t_run_processor_8h" startline="101">pendingInput</references>
+        <references refid="class_t_i_t_run_processor_1afb2a1c77481e3a90322f0b9f94b2d643" compoundref="_t_i_t_run_processor_8h" startline="102" endline="102">pendingInputOffset</references>
         <references refid="classjam_1_1VirtualDevice_1a40990b868b821d4d43c476dfaf9e0aa2">jam::VirtualDevice::requestProcess</references>
         <references refid="classjam_1_1ByteFIFO_1ac3755e89f8dc88b5bde25146e68dc227">jam::ByteFIFO::write</references>
-        <referencedby refid="class_t_i_t_run_processor_1a0d58eb0ca551c244264c702e3229e3f0" compoundref="_t_i_t_run_processor_8cpp" startline="203" endline="215">addInput</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" compoundref="_t_i_t_run_processor_8cpp" startline="180" endline="193">registerUserInterfaceGetters</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a0d58eb0ca551c244264c702e3229e3f0" compoundref="_t_i_t_run_processor_8cpp" startline="214" endline="226">addInput</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a95d139ef014f96a4f9c8376f987d29c2" compoundref="_t_i_t_run_processor_8cpp" startline="191" endline="204">registerUserInterfaceGetters</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_run_processor_1ab5fbcf10995d9adc9496b34952dc2812" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -966,27 +1051,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="49" column="10" bodyfile="TITRunProcessor.cpp" bodystart="110" bodyend="124"/>
-        <references refid="class_t_i_t_run_processor_1ae7ccba8bf4e53a5d647bf59ed363dd5f" compoundref="_t_i_t_run_processor_8h" startline="54" endline="54">defaultHistoryCapacity</references>
-        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="67" endline="67">device</references>
-        <references refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" compoundref="_t_i_t_run_processor_8h" startline="61">events</references>
+        <location file="TITRunProcessor.h" line="88" column="10" bodyfile="TITRunProcessor.cpp" bodystart="116" bodyend="129"/>
+        <references refid="class_t_i_t_run_processor_1ae7ccba8bf4e53a5d647bf59ed363dd5f" compoundref="_t_i_t_run_processor_8h" startline="93" endline="93">defaultHistoryCapacity</references>
+        <references refid="class_t_i_t_run_processor_1aed9a01b0dd6b8e3e5d3991d6f372817f" compoundref="_t_i_t_run_processor_8h" startline="106" endline="106">device</references>
+        <references refid="class_t_i_t_run_processor_1aa0c18c5901a6bd624bd63f4434270ebb" compoundref="_t_i_t_run_processor_8h" startline="100">events</references>
         <references refid="classjam_1_1VirtualDevice_1a98cac87ef3a81f65dea85e200b8b3efc">jam::VirtualDevice::getCurrentSampleRate</references>
         <references refid="classjam_1_1TerminalBuffer_1a90a742f24182076a2a9e9530ed662e70">jam::TerminalBuffer::getNumBytes</references>
         <references refid="classjam_1_1TerminalBuffer_1a065b041cf1e9826a37c50ff561ff2f63">jam::TerminalBuffer::getNumRowBytes</references>
         <references refid="classjam_1_1CpuGraphicsEngine_1aac32d4be954dbfc7211c14eb50d8e9fe">jam::CpuGraphicsEngine::getRefreshRateHz</references>
         <references refid="classjam_1_1AsyncUpdater_1a5cb7dc69689155d582f9441a1af31176">jam::AsyncUpdater::handleUpdateNow</references>
-        <references refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" compoundref="_t_i_t_run_processor_8h" startline="65">images</references>
+        <references refid="class_t_i_t_run_processor_1a71d89b4fbcafebe90fbb59e4f0a65f16" compoundref="_t_i_t_run_processor_8h" startline="104">images</references>
         <references refid="namespacejuce_1a50060cafc2432519b7611476410dbe22">juce::jmax</references>
         <references refid="classjam_1_1TerminalBuffer_1a1d754bc42fd632448969e0579a163a77">jam::TerminalBuffer::prepare</references>
         <references refid="classjam_1_1TerminalSwap_1aeb1a4bef258f1da6ef8296dd5d3c7f98">jam::TerminalSwap::prepare</references>
         <references refid="classjam_1_1TerminalProcessor_1a5111af55697bff826734c1c90b5b1d64">jam::TerminalProcessor::reset</references>
         <references refid="classjam_1_1TerminalSwap_1ae1a8b835ac8b8a2f90bbdf5486018d15">jam::TerminalSwap::setCapacity</references>
         <references refid="classjam_1_1TerminalProcessor_1ad2d9a3839a7ea1ba8c03c9dbe7fb6279">jam::TerminalProcessor::setWinsize</references>
-        <references refid="classjam_1_1AsyncUpdater_1_1Work_1a13607b1aba2cd13778ecfd9467042cc6">jam::AsyncUpdater::Work::submit</references>
-        <references refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" compoundref="_t_i_t_run_processor_8h" startline="72">swap</references>
-        <references refid="class_t_i_t_run_processor_1a0333fdac8bf35adaf7f3dc531213a9c4" compoundref="_t_i_t_run_processor_8h" startline="71">terminalBuffer</references>
-        <references refid="class_t_i_t_run_processor_1a3a9aa1c0d1311caf243e69edc1cbab47" compoundref="_t_i_t_run_processor_8h" startline="70">terminalProcessor</references>
-        <references refid="class_t_i_t_run_processor_1adebb6f4af815abdb88b3b70d351e2ef7" compoundref="_t_i_t_run_processor_8h" startline="68">ttyResize</references>
+        <references refid="class_t_i_t_run_processor_1a2dcba38d6a782c656d3649c2d4c006b1" compoundref="_t_i_t_run_processor_8h" startline="111">swap</references>
+        <references refid="class_t_i_t_run_processor_1a0333fdac8bf35adaf7f3dc531213a9c4" compoundref="_t_i_t_run_processor_8h" startline="110">terminalBuffer</references>
+        <references refid="class_t_i_t_run_processor_1a3a9aa1c0d1311caf243e69edc1cbab47" compoundref="_t_i_t_run_processor_8h" startline="109">terminalProcessor</references>
         <references refid="_t_i_t_run_processor_8cpp_1adfa8d1393c1981da9bd529ae20ee7e49" compoundref="_t_i_t_run_processor_8cpp" startline="3" endline="3">virtualBlockSize</references>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_run_processor_1ad7cd899b2c998f2529ef98d138880db1" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
@@ -1001,17 +1084,19 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="50" column="26" bodyfile="TITRunProcessor.cpp" bodystart="105" bodyend="108"/>
+        <location file="TITRunProcessor.h" line="89" column="26" bodyfile="TITRunProcessor.cpp" bodystart="105" bodyend="114"/>
         <references refid="classjam_1_1Model_1a7ec2529e24ab07f42c0bd51be30a8529">jam::Model::getParameter</references>
         <references refid="structjam_1_1Parameter_1acfdf7277d3f4499990e9624b2753f11a">jam::Parameter&lt; typename T &gt;::getValue</references>
-        <references refid="class_t_i_t_run_processor_1a046f29152f9e116c6945439c041e22ee" compoundref="_t_i_t_run_processor_8h" startline="56">model</references>
-        <references refid="class_t_i_t_run_processor_1aeff7f0c6dfc65b252b492b09699c578e" compoundref="_t_i_t_run_processor_8h" startline="57">tag</references>
+        <references refid="classjuce_1_1Identifier_1aa11734917f2bc61608c3bcd3e6611a6c">juce::Identifier::isValid</references>
+        <references refid="class_t_i_t_run_processor_1a046f29152f9e116c6945439c041e22ee" compoundref="_t_i_t_run_processor_8h" startline="95">model</references>
+        <references refid="class_t_i_t_run_processor_1aeff7f0c6dfc65b252b492b09699c578e" compoundref="_t_i_t_run_processor_8h" startline="96">tag</references>
+        <references refid="class_t_i_t_run_processor_1a9c611e1113faeace219ecc9adf28fa81" compoundref="_t_i_t_run_processor_8h" startline="97" endline="97">terminalTag</references>
         <references refid="structjam_1_1TerminalWinsize_1ad8cf5f34b0b72c69d803603ac8bd46b2">jam::TerminalWinsize::unpack</references>
         <references refid="namespaceId_1a17ad69c1be9cb5252e4f85157dc2b4db">Id::winsize</references>
         <referencedby refid="class_t_i_t_run_processor_1a98e8097e744d3db35971aee56539d5d1" compoundref="_t_i_t_run_processor_8cpp" startline="91" endline="99">audioDeviceAboutToStart</referencedby>
         <referencedby refid="class_t_i_t_run_processor_1abd9d80c719006ed81fc63bb1f22ae608" compoundref="_t_i_t_run_processor_8cpp" startline="74" endline="84">clearHistory</referencedby>
         <referencedby refid="class_t_i_t_run_processor_1aaca90d69218d6f96579f4e9fde25c72b" compoundref="_t_i_t_run_processor_8cpp" startline="68" endline="72">restart</referencedby>
-        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="237" endline="249">run</referencedby>
+        <referencedby refid="class_t_i_t_run_processor_1a4346f482703f608cc20954607dee8211" compoundref="_t_i_t_run_processor_8cpp" startline="247" endline="276">run</referencedby>
         <referencedby refid="class_t_i_t_run_processor_1a9896083de470b8e41d24decd932c1515" compoundref="_t_i_t_run_processor_8cpp" startline="5" endline="28">TITRunProcessor</referencedby>
       </memberdef>
     </sectiondef>
@@ -1028,10 +1113,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="TITRunProcessor.h" line="52" column="28" bodyfile="TITRunProcessor.cpp" bodystart="35" bodyend="45"/>
+        <location file="TITRunProcessor.h" line="91" column="28" bodyfile="TITRunProcessor.cpp" bodystart="35" bodyend="45"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>Runs one git command line in a <computeroutput><ref refid="classjam_1_1TerminalTTY" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalTTY</ref></computeroutput> and decodes its output into a swap buffer. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
@@ -1951,7 +2037,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="TITRunProcessor.h" line="6" column="1" bodyfile="TITRunProcessor.h" bodystart="8" bodyend="75"/>
+    <location file="TITRunProcessor.h" line="15" column="1" bodyfile="TITRunProcessor.h" bodystart="17" bodyend="114"/>
     <listofallmembers>
       <member refid="class_t_i_t_run_processor_1a0d58eb0ca551c244264c702e3229e3f0" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>addInput</name></member>
       <member refid="classjam_1_1AsyncUpdater_1aaf5cc5205d6d58ad83e81898156d5468" prot="private" virt="non-virtual"><scope>TITRunProcessor</scope><name>AsyncUpdater</name></member>
