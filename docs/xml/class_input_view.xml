@@ -19,7 +19,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="70" column="21" bodyfile="Source/InputView.h" bodystart="70" bodyend="-1"/>
+        <location file="Source/InputView.h" line="76" column="21" bodyfile="Source/InputView.h" bodystart="76" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -231,6 +231,37 @@
         <location file="Source/InputView.h" line="60" column="18"/>
       </memberdef>
     </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_input_view_1a3cb6c4d0e01bf2e102485dcd22230ca7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void InputView::registerPromptMode</definition>
+        <argsstring>(jam::TextEditor &amp;targetEditor)</argsstring>
+        <name>registerPromptMode</name>
+        <qualifiedname>InputView::registerPromptMode</qualifiedname>
+        <param>
+          <type>jam::TextEditor &amp;</type>
+          <declname>targetEditor</declname>
+        </param>
+        <briefdescription>
+<para>Registers <computeroutput>map::EditorMode::prompt</computeroutput> (insert-style key input, bar caret, hidden status bar) on <computeroutput>targetEditor</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>targetEditor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Editor receiving the single-line prompt mode registration. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/InputView.h" line="66" column="17"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="private-func">
       <memberdef kind="function" id="class_input_view_1a74e377075de6f1c877f7a98860606fbc" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -271,7 +302,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="68" column="10"/>
+        <location file="Source/InputView.h" line="74" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -321,7 +352,7 @@
         <label>juce::ValueTree::Listener</label>
       </node>
     </collaborationgraph>
-    <location file="Source/InputView.h" line="14" column="1" bodyfile="Source/InputView.h" bodystart="17" bodyend="73"/>
+    <location file="Source/InputView.h" line="14" column="1" bodyfile="Source/InputView.h" bodystart="17" bodyend="79"/>
     <listofallmembers>
       <member refid="class_input_view_1a61ba3ec6e0894e7e531e34d72c1c57d1" prot="private" virt="non-virtual"><scope>InputView</scope><name>editor</name></member>
       <member refid="class_input_view_1a00ef58bae1973923f2dd0628a9e8c884" prot="public" virt="non-virtual"><scope>InputView</scope><name>focusGained</name></member>
@@ -329,6 +360,7 @@
       <member refid="class_input_view_1aae78b41cd4ae6c457f5fedcd0bfcc3db" prot="public" virt="non-virtual"><scope>InputView</scope><name>getText</name></member>
       <member refid="class_input_view_1ad40c9956a5db3754ea65b7331f214a78" prot="public" virt="non-virtual"><scope>InputView</scope><name>InputView</name></member>
       <member refid="class_input_view_1af9d2ed6fcc44b9f4be14fa787888f677" prot="public" virt="non-virtual"><scope>InputView</scope><name>paint</name></member>
+      <member refid="class_input_view_1a3cb6c4d0e01bf2e102485dcd22230ca7" prot="public" virt="non-virtual"><scope>InputView</scope><name>registerPromptMode</name></member>
       <member refid="class_input_view_1ab36f50185bdbd76d5439ac10c2082414" prot="public" virt="non-virtual"><scope>InputView</scope><name>resized</name></member>
       <member refid="class_input_view_1a507b82d5cf944d5ec47a2b69cee7ee49" prot="public" virt="non-virtual"><scope>InputView</scope><name>setDocument</name></member>
       <member refid="class_input_view_1a74e377075de6f1c877f7a98860606fbc" prot="private" virt="non-virtual"><scope>InputView</scope><name>valueTreePropertyChanged</name></member>

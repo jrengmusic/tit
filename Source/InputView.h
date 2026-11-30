@@ -59,6 +59,12 @@ public:
      */
     juce::String getText() const;
 
+    /**
+     * @brief Registers `map::EditorMode::prompt` (insert-style key input, bar caret, hidden status bar) on @p targetEditor.
+     * @param targetEditor  Editor receiving the single-line prompt mode registration.
+     */
+    static void registerPromptMode (jam::TextEditor& targetEditor);
+
 private:
     /**
      * @brief Mirrors live `editor.state[Id::text]` changes onto the shared application `state`.

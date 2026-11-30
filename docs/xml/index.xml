@@ -152,6 +152,7 @@
     <member refid="class_input_view_1a18143fcf8f751421a62f8bd58bf1d0d8" kind="function"><name>focusOfChildComponentChanged</name></member>
     <member refid="class_input_view_1a507b82d5cf944d5ec47a2b69cee7ee49" kind="function"><name>setDocument</name></member>
     <member refid="class_input_view_1aae78b41cd4ae6c457f5fedcd0bfcc3db" kind="function"><name>getText</name></member>
+    <member refid="class_input_view_1a3cb6c4d0e01bf2e102485dcd22230ca7" kind="function"><name>registerPromptMode</name></member>
     <member refid="class_input_view_1a74e377075de6f1c877f7a98860606fbc" kind="function"><name>valueTreePropertyChanged</name></member>
   </compound>
   <compound refid="class_menu_view" kind="class"><name>MenuView</name>

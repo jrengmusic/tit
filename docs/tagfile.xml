@@ -690,6 +690,13 @@
       <anchor>aae78b41cd4ae6c457f5fedcd0bfcc3db</anchor>
       <arglist>() const</arglist>
     </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>registerPromptMode</name>
+      <anchorfile>class_input_view.html</anchorfile>
+      <anchor>a3cb6c4d0e01bf2e102485dcd22230ca7</anchor>
+      <arglist>(jam::TextEditor &amp;targetEditor)</arglist>
+    </member>
   </compound>
   <compound kind="class">
     <name>MenuView</name>

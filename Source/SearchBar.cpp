@@ -1,4 +1,5 @@
 #include "SearchBar.h"
+#include "InputView.h"
 
 SearchBar::SearchBar (juce::ValueTree stateToUse)
     : jam::Model::Component<SearchBar> (stateToUse)
@@ -6,6 +7,7 @@ SearchBar::SearchBar (juce::ValueTree stateToUse)
 {
     setWantsKeyboardFocus (true);
     addAndMakeVisible (editor);
+    InputView::registerPromptMode (editor);
     setDocument (filterValue.toString());
     editor.state.addListener (this);
     filterValue.addListener (this);
@@ -29,7 +31,7 @@ void SearchBar::focusGained (FocusChangeType)
 
 void SearchBar::setDocument (const juce::String& initialText)
 {
-    editor.setText (initialText, map::EditorMode::prompt);
+    editor.setText (initialText, map::EditorMode::prompt, map::EditorMode::prompt);
 }
 
 void SearchBar::valueTreePropertyChanged (juce::ValueTree&, const juce::Identifier& property)

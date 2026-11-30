@@ -306,6 +306,14 @@ juce::ValueTree TITModel::getKeysTree (const jam::ConfigDocument& document)
         if (not overridden.contains (jam::Format::toType (child.getType())))
             keys.appendChild (child.createCopy(), nullptr);
 
+    static const std::array<std::pair<juce::Identifier, const char*>, 3> promptKeys {{
+        { Id::left,           "\"cursor left\""  },
+        { Id::right,          "\"cursor right\"" },
+        { Id::deleteBackward, "backspace"        }
+    }};
+
+    for (const auto& [name, key] : promptKeys)
+        keys.appendChild (juce::ValueTree { jam::Format::toType (name), { { Id::value, key }, { Id::mode, Id::prompt.toString() }, { Id::layer, "" } } }, nullptr);
     keys.appendChild (juce::ValueTree { jam::Format::toType (juce::Identifier { "quit" }), { { Id::value, "ctrl+c" } } }, nullptr);
 
     for (const auto& [name, modes] : commandModes)

@@ -5,7 +5,17 @@ InputView::InputView (juce::ValueTree stateToUse)
 {
     setWantsKeyboardFocus (true);
     addAndMakeVisible (editor);
+    registerPromptMode (editor);
     editor.state.addListener (this);
+}
+
+void InputView::registerPromptMode (jam::TextEditor& targetEditor)
+{
+    targetEditor.registerMode (map::EditorMode::prompt,
+                               [] (jam::TextEditor& target, const juce::KeyPress& key) { return target.setInsertKey (key); },
+                               [] (const jam::TextEditor& target) { return target.getBarCaret(); },
+                               false,
+                               true);
 }
 
 InputView::~InputView()
@@ -42,7 +52,7 @@ void InputView::focusOfChildComponentChanged (FocusChangeType)
 
 void InputView::setDocument (const juce::String& initialText, int editorMode)
 {
-    editor.setText (initialText, editorMode);
+    editor.setText (initialText, editorMode, editorMode == map::EditorMode::prompt ? map::EditorMode::prompt : map::EditorMode::normal);
 
     if (state.getProperty (Id::text).toString().compare (initialText) != 0)
         state.setProperty (Id::text, initialText, nullptr);
