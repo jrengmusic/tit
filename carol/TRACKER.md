@@ -1,8 +1,8 @@
 # TIT — Live Feature & Continuation Tracker
 
 **SSOT Priority:** Codebase > `ARCHITECTURE.md` > `SPEC.md`  
-**Last Audited:** 2026-11-30 (after Sprint 28)  
-**Build Status:** `cast cast/spell.md --debug` clean (exit `0`, zero warnings, installed to `~/.local/bin/tit`), Doxygen clean (0 warnings across all touched headers), startup `< 1s` (`731ms` Debug verified via `scout`)
+**Last Audited:** 2026-12-01 (after Sprint 31)  
+**Build Status:** Release clean (exit `0`, zero warnings, installed to `~/.local/bin/tit`), Doxygen clean (`0` warnings across all touched headers), startup `217–257 ms` Release, menu switch `0–3 ms`, bracketed paste `0 ms` delta
 This tracker replaces the retired multi-part `PLAN-tit-*` documents. The current implementation (`jam_gui` universal `ViewPanel` HTML/FlexBox + `jam::MatrixComponent` + `jam_tui` + `TITStyle` + `TerminalGraphicsContext::drawImage` seam + `CpuGraphicsEngine`) **is the vision**. Every status below is audited directly against `Source/` and `../jam/`.
 
 ---
@@ -30,11 +30,11 @@ This tracker replaces the retired multi-part `PLAN-tit-*` documents. The current
 | `--version`, `--help`, unknown flag diagnostics | **Done** | `Source/Main.cpp:25-115` | TTY clears screen and draws `Svg::drawBraille(getLogo())` + `HELP.md` frames |
 | `GIT_TERMINAL_PROMPT=0`, `GIT_EDITOR=true` | **Done** | `Source/Main.cpp:139-148` | Applied in `Application::prepareEnvironment()` |
 | Stale `.git/index.lock` & marker cleanup | **Done** | `Source/TITProcessor.cpp`, `Source/TITGitProcessor.cpp` | Runs on `TITProcessor::prepare()` and `git.update()` |
-| `~/.config/tit/user.md` & `~/.config/tit/theme.md` | **Done** | `Source/TITModel.{h,cpp}`, `Source/user.md`, `Source/style.css` | Single `theme.md` per-property overlay merge onto `style.css`; validation errors shown in footer |
+| `~/.config/tit/settings.md` & `~/.config/tit/theme.md` | **Done** | `Source/TITModel.{h,cpp}`, `Source/settings.md`, `Source/style.css` | Single `theme.md` per-property overlay merge onto `style.css`; validation errors shown in footer |
 | Live config & theme reload (`File::Watcher`) | **Done** | `Source/TITView.cpp` | Watches `~/.config/tit/` for `.md` edits |
 | Sub-second startup (`< 1s`) | **Done** | `Source/TITGitProcessor.cpp`, `Source/TITRunProcessor.cpp` | Metadata-only `historyLog`, on-demand cached `readCommitFiles()`, lazy `patch`/`versions` PTY prepare, batched `flushRecords()`; verified `731ms` Debug via `scout` |
 | Startup `GitEnvironment` check & Setup Wizard (`SPEC` §5.2.1–5.2.2) | **Partial** | `TITGitProcessor::getGitEnvironment()`, `addSshKey()`, `addSshConfig()` | Backend detection & SSH keygen exist; setup wizard UI flow deferred to Stage 4b |
-| Auto-update timer (`SPEC` §5.2.7) | **Missing** | `Source/user.md` (`autoUpdate`, `updateInterval`) | Preferences stored in model; periodic background poll trigger deferred to Stage 4b |
+| Auto-update timer (`SPEC` §5.2.7) | **Missing** | `Source/settings.md` (`autoUpdate`, `updateInterval`) | Preferences stored in model; periodic background poll trigger deferred to Stage 4b |
 
 ### 2.2 State Model & Git Engine (`SPEC.md` §4, §5.4, §5.6–5.14)
 
@@ -61,7 +61,7 @@ This tracker replaces the retired multi-part `PLAN-tit-*` documents. The current
 |---|---|---|---|
 | Menu model, execution, shortcuts, preferences, quit/modal confirmations | **Done** | `Source/MenuView.{h,cpp}`, `Source/TITView.{h,cpp}`, `Source/TITProcessor.{h,cpp}` | Stage 3 complete |
 | Lock-free Console View (`SPEC` §5.3) | **Done** | `Source/ConsoleView.{h,cpp}`, `Source/TITView.cpp`, `Source/TITProcessor.cpp` | Mounted in `TITView`; foreground git commands stream via `runGit()` |
-| Text Input View (`SPEC` §5.5) | **Done** | `Source/InputView.{h,cpp}`, `Source/TITModel.cpp`, `Source/TITView.cpp`, `Source/TITProcessor.cpp`, `Source/style.css`, `Source/user.md` | Full `jam::TextEditor` vim core parity (`INSERT`/`NORMAL`/`VISUAL`/`V-BLOCK`), arrows + `hjkl`, Backspace, `Shift+Return`/`Ctrl+J` newline, `Enter` submit, `Esc` `INSERT → NORMAL → menu`, `DECSCUSR` pipe/block hardware cursor, bordered outline & high-contrast selection |
+| Text Input View (`SPEC` §5.5) | **Done** | `Source/InputView.{h,cpp}`, `Source/TITModel.cpp`, `Source/TITView.cpp`, `Source/TITProcessor.cpp`, `Source/style.css`, `Source/settings.md` | Full `jam::TextEditor` vim core parity (`INSERT`/`NORMAL`/`VISUAL`/`V-BLOCK`), arrows + `hjkl`, Backspace, `Shift+Return`/`Ctrl+J` newline, `Enter` submit, `Esc` `INSERT → NORMAL → menu`, `DECSCUSR` pipe/block hardware cursor, bordered outline & high-contrast selection |
 | Two-Pane Git History Explorer (`SPEC` §5.11) | **Done (Provisional UX)** | `Source/HistoryView.{h,cpp}`, `Source/TimelinePane.{h,cpp}`, `Source/FilesPane.{h,cpp}`, `Source/ViewerPane.{h,cpp}`, `Source/SearchBar.{h,cpp}`, `Source/CommitInspectModal.{h,cpp}`, `Source/HelpModal.{h,cpp}` | Built on `jam::MatrixComponent` (`browse`/`inspect`), `ctrl+h`/`ctrl+l`/`tab`, `ctrl+w` split/zoom, `/` fuzzy search, `]c`/`[c`/`n`/`N`, lazy cached file lists; UX design to be discussed further next sprint |
 | Branch Picker (`SPEC` §5.7–5.8) | **Unwired (Stage 4b)** | `Source/BranchView.{h,cpp}`, `Source/TextView.{h,cpp}` | Backend ready; awaiting Stage 4b wiring |
 | Conflict Resolver (`SPEC` §5.12) | **Unwired (Stage 4b)** | `Source/ConflictView.{h,cpp}` | Backend ready; awaiting Stage 4b wiring |

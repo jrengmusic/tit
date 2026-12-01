@@ -100,14 +100,14 @@
         </inbodydescription>
         <location file="Source/BranchView.h" line="30" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_branch_view_1a2cd8529ced566c071b9fa436e6d9ebd6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_branch_view_1afe00cc58a85fc8f481e9f0038af65d60" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void BranchView::focusGained</definition>
-        <argsstring>(FocusChangeType cause) override</argsstring>
+        <argsstring>(juce::Component::FocusChangeType cause) override</argsstring>
         <name>focusGained</name>
         <qualifiedname>BranchView::focusGained</qualifiedname>
         <param>
-          <type>FocusChangeType</type>
+          <type>juce::Component::FocusChangeType</type>
           <declname>cause</declname>
         </param>
         <briefdescription>
@@ -237,7 +237,7 @@
     <listofallmembers>
       <member refid="class_branch_view_1a881afe4e32d91488cb28189527d7141d" prot="public" virt="non-virtual"><scope>BranchView</scope><name>BranchView</name></member>
       <member refid="class_branch_view_1a4dfe1c2444a87590847a3dac6f20ddba" prot="private" virt="non-virtual"><scope>BranchView</scope><name>details</name></member>
-      <member refid="class_branch_view_1a2cd8529ced566c071b9fa436e6d9ebd6" prot="public" virt="non-virtual"><scope>BranchView</scope><name>focusGained</name></member>
+      <member refid="class_branch_view_1afe00cc58a85fc8f481e9f0038af65d60" prot="public" virt="non-virtual"><scope>BranchView</scope><name>focusGained</name></member>
       <member refid="class_branch_view_1a4be89aaea8c242aba0a3b47f0d0540b5" prot="public" virt="non-virtual"><scope>BranchView</scope><name>getBranch</name></member>
       <member refid="class_branch_view_1a9deae606e27adfc6f8c358d6cf259a3c" prot="public" virt="non-virtual"><scope>BranchView</scope><name>numPanes</name></member>
       <member refid="class_branch_view_1ad155e97759328f947a3e0985ec6de623" prot="public" virt="non-virtual"><scope>BranchView</scope><name>resized</name></member>

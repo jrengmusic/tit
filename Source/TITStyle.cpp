@@ -90,28 +90,192 @@ TITStyle::TITStyle (juce::ValueTree stateToUse)
 {
 }
 
+static void drawShortcutFooter (juce::Graphics& g, juce::Label& label, const TITStyle& style)
+{
+    const auto text { label.getText() };
+    const auto separatorGlyph { juce::String::fromUTF8 (Chars::boxVertical) };
+    const auto separatorText { " " + separatorGlyph + " " };
+    const auto segments { juce::StringArray::fromTokens (text, separatorGlyph, {}) };
+    const auto cellWidth { juce::jmax (1.0f, style.getMonoMetrics().cellWidth) };
+    const auto shortcutColour { label.findColour (map::ColourId::popupMenuShortcutTextColourId) };
+    const auto labelColour { label.findColour (map::ColourId::footerViewTextColourId) };
+    const auto separatorColour { label.findColour (map::ColourId::headerViewSeparatorColourId) };
+
+    int totalChars { 0 };
+
+    for (int index { 0 }; index < segments.size(); ++index)
+    {
+        if (index > 0)
+            totalChars += separatorText.length();
+
+        totalChars += segments[index].trim().length();
+    }
+
+    auto bounds { label.getLocalBounds() };
+    const auto totalWidth { juce::roundToInt (static_cast<float> (totalChars) * cellWidth) };
+
+    if (totalWidth < bounds.getWidth())
+        bounds.removeFromLeft ((bounds.getWidth() - totalWidth) / 2);
+
+    for (int index { 0 }; index < segments.size() and not bounds.isEmpty(); ++index)
+    {
+        if (index > 0)
+        {
+            const auto separatorWidth { juce::jmin (bounds.getWidth(), juce::roundToInt (static_cast<float> (separatorText.length()) * cellWidth)) };
+
+            g.setFont (juce::Font { style.getMonoFont() });
+            g.setColour (separatorColour);
+            g.drawText (separatorText, bounds.removeFromLeft (separatorWidth), juce::Justification::centredLeft, false);
+        }
+
+        const auto segment { segments[index].trim() };
+        const auto spaceIndex { segment.indexOfChar (Chars::space) };
+
+        if (spaceIndex > 0)
+        {
+            const auto keyText { segment.substring (0, spaceIndex) };
+            const auto descriptionText { segment.substring (spaceIndex) };
+            const auto keyWidth { juce::jmin (bounds.getWidth(), juce::roundToInt (static_cast<float> (keyText.length()) * cellWidth)) };
+            const auto descriptionWidth { juce::jmin (bounds.getWidth() - keyWidth, juce::roundToInt (static_cast<float> (descriptionText.length()) * cellWidth)) };
+
+            g.setFont (juce::Font { style.getMonoBoldFont() });
+            g.setColour (shortcutColour);
+            g.drawText (keyText, bounds.removeFromLeft (keyWidth), juce::Justification::centredLeft, false);
+
+            g.setFont (juce::Font { style.getMonoFont() });
+            g.setColour (labelColour);
+            g.drawText (descriptionText, bounds.removeFromLeft (descriptionWidth), juce::Justification::centredLeft, false);
+        }
+        else if (segment.isNotEmpty())
+        {
+            const auto segmentWidth { juce::jmin (bounds.getWidth(), juce::roundToInt (static_cast<float> (segment.length()) * cellWidth)) };
+
+            g.setFont (juce::Font { style.getMonoFont() });
+            g.setColour (labelColour);
+            g.drawText (segment, bounds.removeFromLeft (segmentWidth), juce::Justification::centredLeft, false);
+        }
+    }
+}
+
+void TITStyle::drawBracketedShortcut (juce::Graphics& g,
+                                      juce::Rectangle<int> area,
+                                      const juce::String& text,
+                                      juce::Colour bracketColour,
+                                      juce::Colour textColour) const
+{
+    const auto cellWidth { juce::jmax (1.0f, getMonoMetrics().cellWidth) };
+    const auto colon { text.indexOfChar (Chars::colon) };
+    const auto closeBracket { text.indexOfChar (Chars::closeBracket) };
+    const auto keyEnd { colon > 1 ? colon : closeBracket };
+
+    if (keyEnd > 1 and text.startsWithChar (Chars::openBracket))
+    {
+        const auto openWidth { juce::jmin (area.getWidth(), juce::roundToInt (cellWidth)) };
+        const auto key { text.substring (1, keyEnd) };
+        const auto suffix { text.substring (keyEnd) };
+        const auto keyWidth { juce::jmin (area.getWidth() - openWidth, juce::roundToInt (static_cast<float> (key.length()) * cellWidth)) };
+
+        g.setFont (juce::Font { getMonoFont() });
+        g.setColour (bracketColour);
+        g.drawText (text.substring (0, 1), area.removeFromLeft (openWidth), juce::Justification::centredLeft, false);
+
+        g.setFont (juce::Font { getMonoBoldFont() });
+        g.setColour (findColour (map::ColourId::popupMenuShortcutTextColourId));
+        g.drawText (key, area.removeFromLeft (keyWidth), juce::Justification::centredLeft, false);
+
+        g.setFont (juce::Font { getMonoFont() });
+        g.setColour (textColour);
+        g.drawText (suffix, area, juce::Justification::centredLeft, true);
+    }
+    else
+    {
+        g.setFont (juce::Font { getMonoFont() });
+        g.setColour (textColour);
+        g.drawText (text, area, juce::Justification::centredLeft, true);
+    }
+}
+
+int TITStyle::getMinimumScrollbarThumbSize (juce::ScrollBar&)
+{
+    static constexpr int cellMinThumbSize { 1 };
+    return cellMinThumbSize;
+}
+
+void TITStyle::drawScrollbar (juce::Graphics& g, juce::ScrollBar&, int x, int y, int width, int height,
+                              bool isScrollbarVertical, int thumbStartPosition, int thumbSize,
+                              bool isMouseOver, bool isMouseDown)
+{
+    static constexpr int cellExtent { 1 };
+    const auto trackColour { findColour (map::ColourId::paneComponentOutlineColourId) };
+    const auto thumbColour { findColour (isMouseOver or isMouseDown ? map::ColourId::paneComponentFocusedOutlineColourId
+                                                                    : map::ColourId::popupMenuTextColourId) };
+    const auto thumbExtent { thumbSize > 0 ? juce::jmax (cellExtent, thumbSize) : 0 };
+    const auto thumbEnd { thumbStartPosition + thumbExtent };
+
+    g.setFont (getPopupMenuFont());
+
+    if (thumbExtent > 0)
+    {
+        g.setColour (thumbColour);
+        g.fillRect (isScrollbarVertical ? juce::Rectangle<int> { x, thumbStartPosition, width, thumbExtent }
+                                        : juce::Rectangle<int> { thumbStartPosition, y, thumbExtent, height });
+    }
+
+    g.setColour (trackColour);
+
+    if (isScrollbarVertical)
+    {
+        const auto bar { juce::String::fromUTF8 (Chars::boxVertical) };
+
+        for (int row { y }; row < y + height; ++row)
+            if (thumbExtent == 0 or row < thumbStartPosition or row >= thumbEnd)
+                g.drawText (bar, juce::Rectangle<int> { x, row, width, cellExtent }, juce::Justification::centredLeft, false);
+    }
+    else if (thumbExtent == 0)
+    {
+        g.drawText (juce::String::repeatedString (Chars::boxHorizontal, width),
+                    juce::Rectangle<int> { x, y, width, height }, juce::Justification::centredLeft, false);
+    }
+    else
+    {
+        if (thumbStartPosition > x)
+            g.drawText (juce::String::repeatedString (Chars::boxHorizontal, thumbStartPosition - x),
+                        juce::Rectangle<int> { x, y, thumbStartPosition - x, height }, juce::Justification::centredLeft, false);
+
+        if (thumbEnd < x + width)
+            g.drawText (juce::String::repeatedString (Chars::boxHorizontal, x + width - thumbEnd),
+                        juce::Rectangle<int> { thumbEnd, y, x + width - thumbEnd, height }, juce::Justification::centredLeft, false);
+    }
+}
+
 void TITStyle::drawLabel (juce::Graphics& g, juce::Label& label)
 {
     const auto* row { label.getParentComponent() };
     const auto rowType { row != nullptr ? juce::Identifier { row->getComponentID() } : juce::Identifier {} };
-    const auto backgroundId { rowType == jam::Format::toType (Id::footer)
-                                  ? static_cast<int> (map::ColourId::footerViewBackgroundColourId)
-                                  : static_cast<int> (juce::Label::backgroundColourId) };
+    const auto isFooter { rowType == jam::Format::toType (Id::footer) };
+    const auto backgroundId { isFooter ? static_cast<int> (map::ColourId::footerViewBackgroundColourId)
+                                       : static_cast<int> (juce::Label::backgroundColourId) };
 
     g.fillAll (label.findColour (backgroundId));
 
     if (not label.isBeingEdited())
     {
-        const auto git { state.getChildWithName (jam::Format::toType (Id::git)) };
-        const auto colourId { row != nullptr ? getHeaderColourId (git, rowType, label.getComponentID() == Id::right.toString())
-                                             : static_cast<int> (juce::Label::textColourId) };
+        if (isFooter and label.getText().contains (juce::String::fromUTF8 (Chars::boxVertical)))
+        {
+            drawShortcutFooter (g, label, *this);
+        }
+        else
+        {
+            const auto git { state.getChildWithName (jam::Format::toType (Id::git)) };
+            const auto colourId { row != nullptr ? getHeaderColourId (git, rowType, juce::Identifier { label.getComponentID() } == Id::right)
+                                                 : static_cast<int> (juce::Label::textColourId) };
 
-        g.setColour (label.findColour (colourId));
-        g.setFont (getLabelFont (label));
-        g.drawText (label.getText(), label.getLocalBounds(), label.getJustificationType(), true);
+            g.setColour (label.findColour (colourId));
+            g.setFont (getLabelFont (label));
+            g.drawText (label.getText(), label.getLocalBounds(), label.getJustificationType(), true);
+        }
     }
 }
-
 static bool hasExplicitColour (const jam::AttributedString& cells, juce::Range<int> span)
 {
     for (int index { span.getStart() }; index < span.getEnd(); ++index)
@@ -197,6 +361,7 @@ static void addSpanRuns (jam::AttributedGraphics& graphics, const jam::Attribute
     {
         const auto offsetX { static_cast<float> (jam::GlyphArrangement::getAdvance (advances, { rowStart, span.getStart() })) };
         const bool shouldTint { colourId != 0 and not hasExplicitColour (cells, span) };
+        const bool shouldBold { colourId == map::ColourId::consoleHashColourId };
         const auto tintColour { shouldTint ? laf.findColour (colourId) : juce::Colour {} };
 
         for (auto& run : jam::GlyphArrangement::getInstance()->getDrawRuns (cells, span.getStart(), span.getEnd(),
@@ -205,6 +370,9 @@ static void addSpanRuns (jam::AttributedGraphics& graphics, const jam::Attribute
         {
             if (shouldTint)
                 run.colour = tintColour;
+
+            if (shouldBold)
+                run.styleFlags |= 1 << static_cast<int> (jam::AttributedChar::StyleFlags::bold);
 
             graphics.runs.add (std::move (run));
         }

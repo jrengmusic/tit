@@ -1,6 +1,6 @@
 /**
  * @file HistoryView.h
- * @brief Two-pane vertical sliding window built directly on `jam::MatrixComponent`.
+ * @brief Two-pane sliding `jam::MatrixComponent` history explorer for TIT.
  */
 
 #pragma once
@@ -10,62 +10,98 @@
 #include "TimelinePane.h"
 #include "FilesPane.h"
 #include "ViewerPane.h"
-#include "SearchBar.h"
+
 #include "CommitInspectModal.h"
 #include "HelpModal.h"
 
 /**
  * @class HistoryView
- * @brief Stateless `jam::MatrixComponent` hosting the two sliding History Explorer panes, `SearchBar`, and modals.
+ * @brief Stateless `jam::MatrixComponent` orchestrator hosting `TimelinePane`, `FilesPane`, and `ViewerPane` directly across `browse` and `inspect` states.
  */
 class HistoryView : public jam::MatrixComponent
 {
 public:
     /**
-     * @brief Constructs the two-pane History Explorer matrix over @p stateToUse.
-     * @param modelToUse    Owning `TITModel` instance.
-     * @param stateToUse    Root `TITModel::state` tree.
-     * @param patchGetters  Getter registry of `TITGitProcessor::patch`.
-     * @param patchEvents   Event registry of `TITGitProcessor::patch`.
+     * @brief Constructs the two-pane history matrix and binds its panes and modals to @p modelToUse.
+     * @param modelToUse    Shared application model owning `Id::historyMatrix` and history state properties.
+     * @param patchGetters  Lock-free PTY getters forwarded to `ViewerPane`.
+     * @param patchEvents   PTY event map forwarded to `ViewerPane`.
      */
-    HistoryView (TITModel& modelToUse, juce::ValueTree stateToUse,
-                 jam::Registry::Getters& patchGetters, jam::Registry::Events& patchEvents);
+    HistoryView (TITModel& modelToUse, jam::Registry::Getters& patchGetters, jam::Registry::Events& patchEvents);
 
-    /** @brief Destructor detaching the `ValueTree` listener. */
+    /** @brief Detaches the `ValueTree` listener from `model.state`. */
     ~HistoryView() override;
 
-    /** @brief Lays out the two-pane `MatrixComponent`, zoom override, `SearchBar`, and modal overlays. */
+    /** @brief Lays out the active two-pane split (or zoomed pane), `searchBar`, and active modal overlay. */
     void resized() override;
 
+    /** @brief Relays out panes and overlays when LookAndFeel metrics or border insets change. */
+    void lookAndFeelChanged() override;
+
+    /** @brief Transfers keyboard focus to the active pane as soon as `HistoryView` becomes visible. */
+    void visibilityChanged() override;
+
     /**
-     * @brief Forwards keyboard focus to the active modal, `SearchBar`, or focused pane.
+     * @brief Routes keyboard focus to the active modal, `searchBar`, or focused pane.
      * @param cause  Reason for the focus change.
      */
-    void focusGained (FocusChangeType cause) override;
+    void focusGained (juce::Component::FocusChangeType cause) override;
 
 private:
-    class PaneSlot;
-
+    /**
+     * @brief Creates the `FilesPane` child during the initial `split (Id::right)` call.
+     * @param uuid  Generated pane identifier.
+     * @return Newly constructed `FilesPane`.
+     */
     std::unique_ptr<jam::OwnedComponent> createChild (jam::UUID uuid) override;
+
+    /**
+     * @brief Adopts an existing `FilesPane` row from state.
+     * @param row  Existing pane row `ValueTree`.
+     * @return Newly constructed `FilesPane`.
+     */
     std::unique_ptr<jam::OwnedComponent> createChild (const juce::ValueTree& row) override;
+
+    /**
+     * @brief Syncs `MatrixComponent` focused-child changes with `model.state[Id::focusedPane]` and dispatches `events`.
+     * @param tree      Changed `ValueTree`.
+     * @param property  Changed property identifier.
+     */
     void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+
+    /** @brief Populates the `navigation` and `events` dispatch maps. */
     void registerEvents();
+
+    /** @brief Binds the `EDGE` head and tail children to `(TimelinePane, FilesPane)` in `browse` or `(FilesPane, ViewerPane)` in `inspect`. */
     void setPaneAssignments();
+
+    /** @brief Updates the active left and right pane border titles from the selected commit, file, and diff mode. */
     void setPaneTitles();
+
+    /** @brief Directs keyboard focus to the active modal, `searchBar`, or focused `PaneComponent`. */
     void setFocus();
+
+    /**
+     * @brief Shifts the `EDGE` split proportion by @p delta clamped to `minLeftWidth` and `minRightWidth`.
+     * @param delta  Signed proportion delta.
+     */
     void setSplitProportion (float delta);
+
+    /** @brief Resets the `EDGE` split proportion to `MatrixComponent::defaultProportion`. */
     void resetSplitProportion();
+
+    /**
+     * @brief Returns true when the currently focused `map::Pane` occupies the left slot of the active `HistoryState`.
+     * @return True when the left pane holds logical focus.
+     */
     bool isLeftPaneFocused() const noexcept;
 
     jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
     jam::Function::Map<int, jam::Function::pointerCapacity, void ()> navigation;
-    juce::ValueTree rootState;
-    jam::UUID leftUuid;
-    jam::UUID rightUuid { jam::UUID::none() };
-    TimelinePane timelinePane;
-    FilesPane filesPane;
-    ViewerPane viewerPane;
-    SearchBar searchBar;
+    jam::UUID timelineUuid;
+    jam::UUID filesUuid { jam::UUID::none() };
+    jam::UUID viewerUuid;
+    jam::SearchBar searchBar;
     CommitInspectModal commitModal;
     HelpModal helpModal;
 

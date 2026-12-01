@@ -6,8 +6,8 @@ TITView::TITView (TITProcessor& processorToUse)
     , consoleView (state.getChildWithName (jam::Format::toType (Id::console)),
                    processorToUse.getConsoleGetters(),
                    processorToUse.getConsoleEvents())
-    , inputView (state)
-    , historyView (*TITModel::getInstance(), state, processorToUse.getPatchGetters(), processorToUse.getPatchEvents())
+    , inputView (*TITModel::getInstance())
+    , historyView (*TITModel::getInstance(), processorToUse.getPatchGetters(), processorToUse.getPatchEvents())
 {
     jam::Registry::Registration registration;
     registration.components = [] (jam::Registry& registry)
@@ -46,6 +46,7 @@ TITView::TITView (TITProcessor& processorToUse)
     const auto git { state.getChildWithName (jam::Format::toType (Id::git)) };
     setHeaderRowsVisible (static_cast<int> (git.getProperty (Id::operation)) != map::Operation::notRepo);
 }
+
 void TITView::paint (juce::Graphics& g)
 {
     g.fillAll (findColour (map::ColourId::headerViewBackgroundColourId));
@@ -83,18 +84,27 @@ void TITView::resized()
     if (editor != nullptr)
         editor->setBounds (contentBounds);
 
-    const auto borderCells { lookAndFeel->getMetric (Id::paneBorderCells) };
     const auto singleLineInputRows { lookAndFeel->getMetric (Id::singleLineInputRows) };
     const auto mode { static_cast<int> (state.getProperty (Id::mode)) };
     consolePane.setBounds (contentBounds);
-    consoleView.setBounds (consolePane.getLocalBounds().reduced (borderCells));
+    consoleView.setBounds (consolePane.getContentBounds());
     inputView.setBounds (isSingleLineInputMode (mode) ? contentBounds.withSizeKeepingCentre (contentBounds.getWidth(), singleLineInputRows) : contentBounds);
     historyView.setBounds (contentBounds);
     setActiveView();
     repaint();
 }
 
-void TITView::focusGained (FocusChangeType)
+void TITView::lookAndFeelChanged()
+{
+    resized();
+}
+
+void TITView::focusGained (juce::Component::FocusChangeType)
+{
+    focusDefaultChild();
+}
+
+void TITView::focusDefaultChild()
 {
     if (auto traverser { createKeyboardFocusTraverser() }; traverser != nullptr)
     {
@@ -102,7 +112,6 @@ void TITView::focusGained (FocusChangeType)
             target->grabKeyboardFocus();
     }
 }
-
 bool TITView::keyPressed (const juce::KeyPress& key)
 {
     state.setProperty (Id::lastActivity, juce::Time::currentTimeMillis(), nullptr);
@@ -222,10 +231,14 @@ void TITView::registerEvents()
         }
         else
         {
+            if (mode == map::EditorMode::history)
+                state.setProperty (Id::focusedPane, static_cast<int> (map::Pane::records), nullptr);
+
             setActiveView();
         }
     });
 }
+
 void TITView::setHeaderRowsVisible (bool shouldBeVisible)
 {
     if (auto* header { panel != nullptr ? panel->findChildWithID (jam::Format::toType (Id::header).toString()) : nullptr })
@@ -263,7 +276,7 @@ void TITView::setActiveView()
         else if (showHistory)
             historyView.grabKeyboardFocus();
         else if (showMenu)
-            focusGained (FocusChangeType::focusChangedDirectly);
+            focusDefaultChild();
     }
 }
 

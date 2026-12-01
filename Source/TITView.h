@@ -46,11 +46,14 @@ public:
     /** @brief Lays out the chrome `panel` and central `editor` panels within the terminal bounds. */
     void resized() override;
 
+    /** @brief Relays out child views and `consoleView` content bounds when LookAndFeel border insets change. */
+    void lookAndFeelChanged() override;
+
     /**
      * @brief Forwards keyboard focus to the default focusable child component.
      * @param cause  Reason for the focus change.
      */
-    void focusGained (FocusChangeType cause) override;
+    void focusGained (juce::Component::FocusChangeType cause) override;
 
     /**
      * @brief Records the activity timestamp and delegates key handling to `jam::TerminalView`.
@@ -104,6 +107,9 @@ private:
 
     /** @brief Synchronizes central view visibility and keyboard focus with `Id::mode`. */
     void setActiveView();
+
+    /** @brief Moves keyboard focus to the default focusable child component. */
+    void focusDefaultChild();
 
     /** @brief Opens a scoped `jam::MessageBox` from the `Id::confirmation` subtree. */
     void showMessageBox();

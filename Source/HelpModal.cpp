@@ -64,7 +64,7 @@ void HelpModal::resized()
     reader.setBounds (getModalBounds().reduced (2, 1));
 }
 
-void HelpModal::focusGained (FocusChangeType)
+void HelpModal::focusGained (juce::Component::FocusChangeType)
 {
     reader.grabKeyboardFocus();
 }

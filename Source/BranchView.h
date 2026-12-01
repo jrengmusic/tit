@@ -33,7 +33,7 @@ public:
      * @brief Forwards keyboard focus to the active branch pane.
      * @param cause  Reason for the focus change.
      */
-    void focusGained (FocusChangeType cause) override;
+    void focusGained (juce::Component::FocusChangeType cause) override;
 
     /**
      * @brief Returns the currently selected branch `ValueTree` child.

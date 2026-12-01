@@ -1,6 +1,6 @@
 /**
  * @file FilesPane.h
- * @brief Stateless collapsible directory-tree file view for the Git History Explorer.
+ * @brief Changed-files and full-tree `jam::PaneComponent` for the TIT history explorer.
  */
 
 #pragma once
@@ -10,62 +10,89 @@
 
 /**
  * @class FilesPane
- * @brief Projects changed or all tracked files from `TITModel::state` in a compacted `juce::TreeView`.
+ * @brief `jam::PaneComponent` leaf that feeds commit changed files or repository files into `jam::FileTreeComponent`.
  */
-class FilesPane : public juce::Component,
-                  public jam::Model::Component<FilesPane>,
+class FilesPane : public jam::PaneComponent,
                   private juce::ValueTree::Listener
 {
 public:
     /**
-     * @brief Constructs the files view bound to @p stateToUse.
-     * @param stateToUse  Root `TITModel::state` tree.
+     * @brief Build-or-adopt constructor used when `HistoryView::createChild (UUID)` splits the matrix.
+     * @param modelToUse   Owning `jam::Model` whose `state` holds commits, file lists, and filter state.
+     * @param parentState  `MatrixComponent` state tree owning this pane row.
+     * @param uuid         Unique pane identifier within `HistoryView`.
      */
-    explicit FilesPane (juce::ValueTree stateToUse);
+    FilesPane (jam::Model& modelToUse, juce::ValueTree parentState, jam::UUID uuid);
 
-    /** @brief Destructor detaching the root `juce::TreeViewItem` and `ValueTree` listener. */
+    /**
+     * @brief Adopt constructor used when `HistoryView::createChild (const ValueTree&)` restores a row.
+     * @param modelToUse     Owning `jam::Model`.
+     * @param existingState  Existing pane row `ValueTree` to adopt.
+     */
+    FilesPane (jam::Model& modelToUse, juce::ValueTree existingState);
+
+    /** @brief Detaches the `ValueTree` listener from `model.state`. */
     ~FilesPane() override;
 
     /**
-     * @brief Paints optional State 1 commit header and `[t]` toggle footer.
+     * @brief Paints the `jam::PaneComponent` border, browse-mode commit header, and footer toggle hint.
      * @param g  Target graphics context.
      */
     void paint (juce::Graphics& g) override;
 
-    /** @brief Lays out the `juce::TreeView` between the header and footer hints. */
+    /** @brief Lays out the `jam::PaneComponent` chrome and places `fileTree` inside `getContentBounds()`. */
     void resized() override;
 
     /**
-     * @brief Handles Vim/arrow tree navigation and State 1/2 transitions.
-     * @param key  The key press event.
-     * @return True when the key press was consumed.
+     * @brief Repaints the border and active selection highlight when this pane gains keyboard focus.
+     * @param cause  Reason for the focus change.
+     */
+    void focusGained (juce::Component::FocusChangeType cause) override;
+
+    /**
+     * @brief Repaints the border and clears the active selection highlight when this pane loses keyboard focus.
+     * @param cause  Reason for the focus change.
+     */
+    void focusLost (juce::Component::FocusChangeType cause) override;
+
+    /**
+     * @brief Handles `h`/`j`/`k`/`l`, arrow keys, and `Return` for folder folding and pane transitions.
+     * @param key  Pressed key event.
+     * @return True when consumed.
      */
     bool keyPressed (const juce::KeyPress& key) override;
+
 private:
-    class FileTreeItem;
+    /** @brief Configures `fileTree`, registers event listeners, and populates the initial file tree. */
+    void initialise();
 
-    struct FolderEntry
-    {
-        juce::String name;
-        std::map<juce::String, std::unique_ptr<FolderEntry>> folders;
-        std::vector<juce::ValueTree> files;
-        int addedCount { 0 };
-        int modifiedCount { 0 };
-        int deletedCount { 0 };
-    };
-
+    /**
+     * @brief Dispatches `model.state` property changes through `events`.
+     * @param tree      Changed `ValueTree`.
+     * @param property  Changed property identifier.
+     */
     void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
-    void registerEvents();
-    void setTree();
-    void populateFolder (FolderEntry& folder, juce::TreeViewItem& parentItem);
-    void compactSingleChildFolders (FolderEntry& folder);
 
+    /** @brief Populates the `navigation` and `events` dispatch maps. */
+    void registerEvents();
+
+    /** @brief Rebuilds the `jam::FileTreeComponent` entries from the active commit or `allFiles` tree. */
+    void setTree();
+
+    /**
+     * @brief Returns the number of browse-mode commit summary rows drawn above `fileTree`.
+     * @return `0` in inspect mode or without a commit, `2` when the commit has a body, or `1` otherwise.
+     */
     int getHeaderRows() const noexcept;
 
-    static constexpr int rowHeight { 1 };
+    /**
+     * @brief Maps a git single-letter status code (`A`, `M`, `D`, `R`, `?`, `U`) to its `map::IconId` and `map::ColourId`.
+     * @param status  Git file status string.
+     * @return Pair of `{ iconId, colourId }`.
+     */
+    static std::pair<int, int> getStatusPresentation (const juce::String& status) noexcept;
 
-    juce::TreeView tree;
-    std::unique_ptr<juce::TreeViewItem> rootItem;
+    jam::FileTreeComponent fileTree;
     jam::Fuzzy::Slab fuzzySlab;
     jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
     jam::Function::Map<int, jam::Function::pointerCapacity, void ()> navigation;

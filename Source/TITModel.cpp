@@ -108,7 +108,7 @@ const std::array<juce::Identifier, 11>& TITModel::getGitTexts()
 
 juce::ValueTree TITModel::getDefaultPreferences()
 {
-    return getConfigTable (*jam::ConfigDocument::getOrCreate (juce::Identifier { files::titcUser }), Id::preferences);
+    return getConfigTable (*jam::ConfigDocument::getOrCreate (juce::Identifier { files::titSettings }), Id::preferences);
 }
 
 juce::File TITModel::getConfigFile (const juce::String& fileName)
@@ -166,7 +166,7 @@ juce::ValueTree TITModel::getActiveFile (const juce::ValueTree& stateTree)
 }
 
 static constexpr const char* cancelModesText { "console input terminal history search conflictResolve branchPicker branchName rebaseList rebaseReword menuConfig menuPreferences menuInitializeLocation menuCloneLocation setupWizard email initialBranchName repositoryName repositoryUrl remoteUrl" };
-static juce::Identifier toKeyType (std::string_view name)
+juce::Identifier TITModel::toKeyType (std::string_view name)
 {
     std::string tag { name };
 
@@ -179,6 +179,7 @@ static juce::Identifier toKeyType (std::string_view name)
 }
 
 static constexpr std::pair<std::string_view, const char*> commandModes[] {
+    { "quit", "menuNotRepo menuNormal menuMerging menuRebasing menuTimeTraveling menuDirtyOperation menuPinned startup menuConfig menuPreferences menuInitializeLocation menuCloneLocation setupWizard" },
     { "config", "menuNotRepo menuNormal menuMerging menuRebasing menuTimeTraveling menuDirtyOperation menuPinned" },
     { "init", "menuNotRepo" },
     { "clone", "menuNotRepo" },
@@ -289,7 +290,7 @@ static constexpr std::pair<std::string_view, const char*> commandModes[] {
 juce::ValueTree TITModel::getKeysTree (const jam::ConfigDocument& document)
 {
     const auto table { getConfigTable (document, Id::keys) };
-    const auto defaultTable { getConfigTable (*jam::ConfigDocument::getOrCreate (juce::Identifier { files::titcUser }), Id::keys) };
+    const auto defaultTable { getConfigTable (*jam::ConfigDocument::getOrCreate (juce::Identifier { files::titSettings }), Id::keys) };
     jam::HashMap<juce::Identifier, bool> overridden;
 
     for (const auto& [name, modes] : commandModes)
@@ -368,7 +369,7 @@ const juce::String& TITModel::getOrCreateDefaultThemeText()
 
 void TITModel::loadFromPath()
 {
-    const auto& userDocument { *jam::ConfigDocument::getOrCreate (juce::Identifier { files::titcUser }) };
+    const auto& userDocument { *jam::ConfigDocument::getOrCreate (juce::Identifier { files::titSettings }) };
     const auto& themeDocument { *jam::ConfigDocument::getOrCreate (juce::Identifier { files::theme }, getOrCreateDefaultThemeText()) };
     const auto getUserTree { [] (const jam::ConfigDocument& document)
     {
@@ -378,8 +379,8 @@ void TITModel::loadFromPath()
         tree.appendChild (getKeysTree (document), nullptr);
         return tree;
     } };
-    auto [userTree, userError] { getOrCreateConfigTree (getConfigFile (files::titcUser), userDocument,
-                                                        [] { return BinaryData::getString (files::titcUser); },
+    auto [userTree, userError] { getOrCreateConfigTree (getConfigFile (files::titSettings), userDocument,
+                                                        [] { return BinaryData::getString (files::titSettings); },
                                                         getUserTree, getUserTree (userDocument)) };
     auto keys { userTree.getChildWithName (jam::Format::toType (Id::keys)) };
     userTree.removeChild (keys, nullptr);
@@ -404,7 +405,7 @@ void TITModel::setChild (juce::ValueTree child)
 
 void TITModel::setPreference (const juce::Identifier& key, const juce::String& text)
 {
-    const auto file { getConfigFile (files::titcUser) };
+    const auto file { getConfigFile (files::titSettings) };
     const auto document { jam::ConfigDocument::parse (file.loadFileAsString(), file.getFullPathName()) };
 
     if (document != nullptr)

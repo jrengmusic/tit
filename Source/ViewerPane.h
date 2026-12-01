@@ -1,6 +1,6 @@
 /**
  * @file ViewerPane.h
- * @brief Stateless ANSI diff, full-file, and binary/large metadata stub view.
+ * @brief Right diff, full-file, and metadata viewer `jam::PaneComponent` for the TIT history explorer.
  */
 
 #pragma once
@@ -11,48 +11,66 @@
 
 /**
  * @class ViewerPane
- * @brief Projects Split/Inline diffs, full files, and binary/large metadata stubs from `TITModel::state`.
+ * @brief `jam::PaneComponent` leaf that hosts `ConsoleView` (inline diff / full file), `splitEditor` (side-by-side diff), and binary/LFS metadata stubs.
  */
-class ViewerPane : public juce::Component,
-                   public jam::Model::Component<ViewerPane>,
+class ViewerPane : public jam::PaneComponent,
                    private juce::ValueTree::Listener
 {
 public:
     /**
-     * @brief Constructs the viewer bound to @p stateToUse and @p patchGetters / @p patchEvents.
-     * @param stateToUse    Root `TITModel::state` tree.
-     * @param patchGetters  Getter registry of `TITGitProcessor::patch`.
-     * @param patchEvents   Event registry of `TITGitProcessor::patch`.
+     * @brief Constructs the viewer pane under @p parentState with identity @p uuid.
+     * @param modelToUse    Owning `jam::Model` whose `state` holds `patch`, `metadataStub`, and `splitPreviewText`.
+     * @param parentState   `MatrixComponent` state tree owning this pane row.
+     * @param uuid          Unique pane identifier within `HistoryView`.
+     * @param patchGetters  Lock-free PTY getters for the `patch` `ConsoleView`.
+     * @param patchEvents   PTY event map for the `patch` `ConsoleView`.
      */
-    ViewerPane (juce::ValueTree stateToUse, jam::Registry::Getters& patchGetters, jam::Registry::Events& patchEvents);
+    ViewerPane (jam::Model& modelToUse, juce::ValueTree parentState, jam::UUID uuid,
+                jam::Registry::Getters& patchGetters, jam::Registry::Events& patchEvents);
 
-    /** @brief Destructor detaching the `ValueTree` listener. */
-    /** @brief Destructor detaching the `ValueTree` listener. */
+    /** @brief Detaches the `ValueTree` listener from `model.state`. */
     ~ViewerPane() override;
+
     /**
-     * @brief Paints optional rename banner and binary/large metadata stub card.
+     * @brief Paints the `jam::PaneComponent` border, rename banner, and centered metadata stub card.
      * @param g  Target graphics context.
      */
     void paint (juce::Graphics& g) override;
 
-    /** @brief Lays out the active viewer editor and publishes `Id::viewerWidth` to `state`. */
+    /** @brief Lays out `consoleView` and `splitEditor` inside `getContentBounds()` and publishes `Id::viewerWidth`. */
     void resized() override;
 
     /**
-     * @brief Forwards keyboard focus to the visible viewer editor.
+     * @brief Repaints the focused border and forwards keyboard focus to the active editor child.
      * @param cause  Reason for the focus change.
      */
-    void focusGained (FocusChangeType cause) override;
+    void focusGained (juce::Component::FocusChangeType cause) override;
 
     /**
-     * @brief Copies the active commit short SHA when clicking the header line.
-     * @param event  Mouse event in local coordinates.
+     * @brief Copies the active short commit hash when left-clicking the top border bar.
+     * @param event  Mouse event details.
      */
     void mouseDown (const juce::MouseEvent& event) override;
+
 private:
+    /**
+     * @brief Dispatches `model.state` property changes through `events`.
+     * @param tree      Changed `ValueTree`.
+     * @param property  Changed property identifier.
+     */
     void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+
+    /** @brief Populates the `navigation` and `events` dispatch maps. */
     void registerEvents();
+
+    /** @brief Toggles `consoleView` and `splitEditor` visibility from `metadataStub[Id::isActive]` and `Id::splitPreviewText`. */
     void setEditors();
+
+    /**
+     * @brief Scrolls `splitEditor` to the next or previous line containing @p needle.
+     * @param needle     Case-insensitive search substring (`@@` for hunks or `Id::filterText`).
+     * @param direction  Positive for forward, negative for backward.
+     */
     void jumpToPattern (const juce::String& needle, int direction);
 
     static constexpr int metadataCardHeight { 5 };

@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="122" column="24" bodyfile="Source/TITView.h" bodystart="122" bodyend="-1"/>
+        <location file="Source/TITView.h" line="128" column="24" bodyfile="Source/TITView.h" bodystart="128" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1a4c017ffc2144cbd2acea12fe7a74f61e" prot="private" static="no" mutable="no">
         <type>jam::SharedInstance&lt; map::CommandId &gt;</type>
@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="123" column="25" bodyfile="Source/TITView.h" bodystart="123" bodyend="123"/>
+        <location file="Source/TITView.h" line="129" column="25" bodyfile="Source/TITView.h" bodystart="129" bodyend="129"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1a43208a374f1e6479c11f8224c3da003b" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; jam::ViewPanel &gt;</type>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="124" column="21" bodyfile="Source/TITView.h" bodystart="124" bodyend="-1"/>
+        <location file="Source/TITView.h" line="130" column="21" bodyfile="Source/TITView.h" bodystart="130" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1af8f381aec67f0ea3d082db823dc2dbd7" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; jam::ViewPanel &gt;</type>
@@ -61,7 +61,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="125" column="21" bodyfile="Source/TITView.h" bodystart="125" bodyend="-1"/>
+        <location file="Source/TITView.h" line="131" column="21" bodyfile="Source/TITView.h" bodystart="131" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1a317aa1eef7c26e2f6e9951907f4c49b7" prot="private" static="no" mutable="no">
         <type>jam::PaneComponent</type>
@@ -75,7 +75,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="126" column="24" bodyfile="Source/TITView.h" bodystart="126" bodyend="-1"/>
+        <location file="Source/TITView.h" line="132" column="24" bodyfile="Source/TITView.h" bodystart="132" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1a9b6b69f7306191bdf7c595cc9b6bd237" prot="private" static="no" mutable="no">
         <type><ref refid="class_console_view" kindref="compound">ConsoleView</ref></type>
@@ -89,7 +89,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="127" column="17" bodyfile="Source/TITView.h" bodystart="127" bodyend="-1"/>
+        <location file="Source/TITView.h" line="133" column="17" bodyfile="Source/TITView.h" bodystart="133" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1a5bf3967491f552d3c406c97a2359822b" prot="private" static="no" mutable="no">
         <type><ref refid="class_input_view" kindref="compound">InputView</ref></type>
@@ -103,7 +103,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="128" column="15" bodyfile="Source/TITView.h" bodystart="128" bodyend="-1"/>
+        <location file="Source/TITView.h" line="134" column="15" bodyfile="Source/TITView.h" bodystart="134" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1ad2c67b9307f44b02dd256187317d3b0c" prot="private" static="no" mutable="no">
         <type><ref refid="class_history_view" kindref="compound">HistoryView</ref></type>
@@ -117,7 +117,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="129" column="17" bodyfile="Source/TITView.h" bodystart="129" bodyend="-1"/>
+        <location file="Source/TITView.h" line="135" column="17" bodyfile="Source/TITView.h" bodystart="135" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1a555db81d9834cd59e224f5b855a9f517" prot="private" static="no" mutable="no">
         <type>juce::ScopedMessageBox</type>
@@ -131,7 +131,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="130" column="28" bodyfile="Source/TITView.h" bodystart="130" bodyend="-1"/>
+        <location file="Source/TITView.h" line="136" column="28" bodyfile="Source/TITView.h" bodystart="136" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -223,14 +223,29 @@
         </inbodydescription>
         <location file="Source/TITView.h" line="47" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_view_1aded888c3dcfa18eddc9987c558518885" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_t_i_t_view_1acdce7ceb0f8197b6da9032d951e3a139" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITView::lookAndFeelChanged</definition>
+        <argsstring>() override</argsstring>
+        <name>lookAndFeelChanged</name>
+        <qualifiedname>TITView::lookAndFeelChanged</qualifiedname>
+        <briefdescription>
+<para>Relays out child views and <computeroutput>consoleView</computeroutput> content bounds when LookAndFeel border insets change. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TITView.h" line="50" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_view_1a6f1dab870e195b7b4fe7e0253ad78f05" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void TITView::focusGained</definition>
-        <argsstring>(FocusChangeType cause) override</argsstring>
+        <argsstring>(juce::Component::FocusChangeType cause) override</argsstring>
         <name>focusGained</name>
         <qualifiedname>TITView::focusGained</qualifiedname>
         <param>
-          <type>FocusChangeType</type>
+          <type>juce::Component::FocusChangeType</type>
           <declname>cause</declname>
         </param>
         <briefdescription>
@@ -250,7 +265,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="53" column="10"/>
+        <location file="Source/TITView.h" line="56" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1a299a954aca2bef85d737b0aedc3add7b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -281,7 +296,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="60" column="10"/>
+        <location file="Source/TITView.h" line="63" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1a033db8a0ed72540cfea99571d3dfb4d3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -322,7 +337,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="67" column="10"/>
+        <location file="Source/TITView.h" line="70" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1ad3d98551cb66b4591a69d4ce0ccfffb8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>juce::ApplicationCommandTarget *</type>
@@ -340,7 +355,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="73" column="36"/>
+        <location file="Source/TITView.h" line="76" column="36"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1a210379635de7f335f6ac15093e98b281" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -369,7 +384,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="79" column="10"/>
+        <location file="Source/TITView.h" line="82" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1a8cdd4055183d140c69ec8d7dd5790b62" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -410,7 +425,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="86" column="10"/>
+        <location file="Source/TITView.h" line="89" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1a31ae7f12a2a4d47d510fa0d2897d3bd9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -441,7 +456,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="93" column="10"/>
+        <location file="Source/TITView.h" line="96" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -458,7 +473,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="97" column="10"/>
+        <location file="Source/TITView.h" line="100" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -473,7 +488,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="100" column="10"/>
+        <location file="Source/TITView.h" line="103" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1adad2fd10d9ff0c06da38020e65579a45" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -492,7 +507,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="103" column="10"/>
+        <location file="Source/TITView.h" line="106" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -507,7 +522,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="106" column="10"/>
+        <location file="Source/TITView.h" line="109" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_view_1a155931117204fdfc57b732b816c059fb" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITView::focusDefaultChild</definition>
+        <argsstring>()</argsstring>
+        <name>focusDefaultChild</name>
+        <qualifiedname>TITView::focusDefaultChild</qualifiedname>
+        <briefdescription>
+<para>Moves keyboard focus to the default focusable child component. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TITView.h" line="112" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1af101a00d5db2bf7805ff8b0f4e1ffa33" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -522,7 +552,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="109" column="10"/>
+        <location file="Source/TITView.h" line="115" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1af3c0441e18d92324134a482abdcc3e8d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -545,7 +575,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="111" column="10"/>
+        <location file="Source/TITView.h" line="117" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -566,7 +596,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="114" column="17"/>
+        <location file="Source/TITView.h" line="120" column="17"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1a5c6897a828f4ce9f6aa9ee992efb5316" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -585,7 +615,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="117" column="17"/>
+        <location file="Source/TITView.h" line="123" column="17"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1a2b3f1c67d08a114ede2053983165035b" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -604,7 +634,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="120" column="17"/>
+        <location file="Source/TITView.h" line="126" column="17"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -644,7 +674,7 @@
         <label>juce::ApplicationCommandTarget</label>
       </node>
     </collaborationgraph>
-    <location file="Source/TITView.h" line="26" column="1" bodyfile="Source/TITView.h" bodystart="29" bodyend="133"/>
+    <location file="Source/TITView.h" line="26" column="1" bodyfile="Source/TITView.h" bodystart="29" bodyend="139"/>
     <listofallmembers>
       <member refid="class_t_i_t_view_1a4c017ffc2144cbd2acea12fe7a74f61e" prot="private" virt="non-virtual"><scope>TITView</scope><name>commandIds</name></member>
       <member refid="class_t_i_t_view_1a317aa1eef7c26e2f6e9951907f4c49b7" prot="private" virt="non-virtual"><scope>TITView</scope><name>consolePane</name></member>
@@ -652,7 +682,8 @@
       <member refid="class_t_i_t_view_1af8f381aec67f0ea3d082db823dc2dbd7" prot="private" virt="non-virtual"><scope>TITView</scope><name>editor</name></member>
       <member refid="class_t_i_t_view_1a775913df3cc1dd814e17777efb981561" prot="private" virt="non-virtual"><scope>TITView</scope><name>events</name></member>
       <member refid="class_t_i_t_view_1a033db8a0ed72540cfea99571d3dfb4d3" prot="public" virt="non-virtual"><scope>TITView</scope><name>fileChanged</name></member>
-      <member refid="class_t_i_t_view_1aded888c3dcfa18eddc9987c558518885" prot="public" virt="non-virtual"><scope>TITView</scope><name>focusGained</name></member>
+      <member refid="class_t_i_t_view_1a155931117204fdfc57b732b816c059fb" prot="private" virt="non-virtual"><scope>TITView</scope><name>focusDefaultChild</name></member>
+      <member refid="class_t_i_t_view_1a6f1dab870e195b7b4fe7e0253ad78f05" prot="public" virt="non-virtual"><scope>TITView</scope><name>focusGained</name></member>
       <member refid="class_t_i_t_view_1a210379635de7f335f6ac15093e98b281" prot="public" virt="non-virtual"><scope>TITView</scope><name>getAllCommands</name></member>
       <member refid="class_t_i_t_view_1a8cdd4055183d140c69ec8d7dd5790b62" prot="public" virt="non-virtual"><scope>TITView</scope><name>getCommandInfo</name></member>
       <member refid="class_t_i_t_view_1ad3d98551cb66b4591a69d4ce0ccfffb8" prot="public" virt="non-virtual"><scope>TITView</scope><name>getNextCommandTarget</name></member>
@@ -663,6 +694,7 @@
       <member refid="class_t_i_t_view_1ad203b8d45fb47b16428321c30020a6e8" prot="private" virt="non-virtual"><scope>TITView</scope><name>isSpaceAvailable</name></member>
       <member refid="class_t_i_t_view_1a2b3f1c67d08a114ede2053983165035b" prot="private" virt="non-virtual"><scope>TITView</scope><name>isSubmitCommand</name></member>
       <member refid="class_t_i_t_view_1a299a954aca2bef85d737b0aedc3add7b" prot="public" virt="non-virtual"><scope>TITView</scope><name>keyPressed</name></member>
+      <member refid="class_t_i_t_view_1acdce7ceb0f8197b6da9032d951e3a139" prot="public" virt="non-virtual"><scope>TITView</scope><name>lookAndFeelChanged</name></member>
       <member refid="class_t_i_t_view_1a555db81d9834cd59e224f5b855a9f517" prot="private" virt="non-virtual"><scope>TITView</scope><name>messageBox</name></member>
       <member refid="class_t_i_t_view_1a4863d92f31fb8ba598677efe884a35f9" prot="public" virt="non-virtual"><scope>TITView</scope><name>paint</name></member>
       <member refid="class_t_i_t_view_1a43208a374f1e6479c11f8224c3da003b" prot="private" virt="non-virtual"><scope>TITView</scope><name>panel</name></member>

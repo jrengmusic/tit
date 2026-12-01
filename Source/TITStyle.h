@@ -30,6 +30,44 @@ public:
      * @param label  Label to draw.
      */
     void drawLabel (juce::Graphics& g, juce::Label& label) override;
+    /**
+     * @brief Returns the minimum TUI scrollbar thumb size in cells (`1`).
+     * @param scrollbar  Target scrollbar.
+     * @return Minimum thumb size of `1` cell.
+     */
+    int getMinimumScrollbarThumbSize (juce::ScrollBar& scrollbar) override;
+
+    /**
+     * @brief Paints a 1-cell TUI scrollbar track and thumb.
+     * @param g                    Target graphics context.
+     * @param scrollbar            Target scrollbar.
+     * @param x                    Track left coordinate in cells.
+     * @param y                    Track top coordinate in cells.
+     * @param width                Track width in cells.
+     * @param height               Track height in cells.
+     * @param isScrollbarVertical  True for a vertical scrollbar.
+     * @param thumbStartPosition   Thumb leading coordinate in cells.
+     * @param thumbSize            Thumb extent in cells.
+     * @param isMouseOver          True when the pointer hovers the scrollbar.
+     * @param isMouseDown          True when the thumb is pressed.
+     */
+    void drawScrollbar (juce::Graphics& g, juce::ScrollBar& scrollbar, int x, int y, int width, int height,
+                        bool isScrollbarVertical, int thumbStartPosition, int thumbSize,
+                        bool isMouseOver, bool isMouseDown) override;
+
+    /**
+     * @brief Paints a bracketed shortcut hint (`[K: ...]` or `[t] ...`) with the key bold in `popupMenuShortcutTextColourId`.
+     * @param g              Target graphics context.
+     * @param area           Target bounds in rendering-context units.
+     * @param text           Bracketed hint string.
+     * @param bracketColour  Colour for brackets and trailing punctuation.
+     * @param textColour     Colour for the trailing description text.
+     */
+    void drawBracketedShortcut (juce::Graphics& g,
+                                juce::Rectangle<int> area,
+                                const juce::String& text,
+                                juce::Colour bracketColour,
+                                juce::Colour textColour) const;
 
     /**
      * @brief Materialises syntax-tinted `jam::AttributedGraphics` runs for plain console lines while in console mode.

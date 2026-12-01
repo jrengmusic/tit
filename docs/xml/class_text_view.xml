@@ -66,14 +66,14 @@
         </inbodydescription>
         <location file="Source/TextView.h" line="24" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_text_view_1a187fa817dc72bef75b6f5fa2ab18cf90" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_text_view_1a604f29cccae65fc650d439c8106e04eb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void TextView::focusGained</definition>
-        <argsstring>(FocusChangeType cause) override</argsstring>
+        <argsstring>(juce::Component::FocusChangeType cause) override</argsstring>
         <name>focusGained</name>
         <qualifiedname>TextView::focusGained</qualifiedname>
         <param>
-          <type>FocusChangeType</type>
+          <type>juce::Component::FocusChangeType</type>
           <declname>cause</declname>
         </param>
         <briefdescription>
@@ -155,7 +155,7 @@
     <location file="Source/TextView.h" line="14" column="1" bodyfile="Source/TextView.h" bodystart="15" bodyend="42"/>
     <listofallmembers>
       <member refid="class_text_view_1a1b2de32596ada2095a022d568ec345d5" prot="private" virt="non-virtual"><scope>TextView</scope><name>editor</name></member>
-      <member refid="class_text_view_1a187fa817dc72bef75b6f5fa2ab18cf90" prot="public" virt="non-virtual"><scope>TextView</scope><name>focusGained</name></member>
+      <member refid="class_text_view_1a604f29cccae65fc650d439c8106e04eb" prot="public" virt="non-virtual"><scope>TextView</scope><name>focusGained</name></member>
       <member refid="class_text_view_1a2fabb6241e1fe95eb6545c2b7b69c83a" prot="public" virt="non-virtual"><scope>TextView</scope><name>resized</name></member>
       <member refid="class_text_view_1aa4ccea1317f6df732f402ecc9b9d2156" prot="public" virt="non-virtual"><scope>TextView</scope><name>setText</name></member>
       <member refid="class_text_view_1a746f10d38dadd1b694041a3a84775282" prot="public" virt="non-virtual"><scope>TextView</scope><name>TextView</name></member>

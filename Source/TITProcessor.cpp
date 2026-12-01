@@ -197,6 +197,7 @@ void TITProcessor::prepare()
 void TITProcessor::releaseResources()
 {
     stopTimer();
+    cancelPendingUpdate();
     model->removeListener (this);
     jam::TerminalAppProcessor::releaseResources();
 }
@@ -244,14 +245,7 @@ static void addMenuItem (juce::ValueTree& menuTree, const jam::ConfigDocument& m
                          std::string_view labelOverride = {})
 {
     static constexpr std::string_view emptyEmojiPadding { "  " };
-    std::string keyTag { key };
-
-    std::transform (keyTag.begin(), keyTag.end(), keyTag.begin(), [] (unsigned char ch)
-    {
-        return static_cast<char> (ch == Chars::space ? Chars::underscore : std::toupper (ch));
-    });
-
-    const auto& rows { menuDoc.getConfigRows (jam::Strings::fromView (keyTag)) };
+    const auto& rows { menuDoc.getConfigRows (TITModel::toKeyType (key).toString()) };
 
     if (const auto* row { rows.isEmpty() ? nullptr : rows[0] }; row != nullptr)
     {
@@ -636,6 +630,7 @@ void TITProcessor::cancelMode()
         model->state.setProperty (Id::message, juce::String {}, nullptr);
         model->state.setProperty (Id::mode, static_cast<int> (map::EditorMode::startup), nullptr);
     }
+    else
     {
         static const jam::HashMap<int, int> backModes {
             { map::EditorMode::menuPreferences, map::EditorMode::menuConfig },
@@ -738,7 +733,7 @@ void TITProcessor::registerModeCommands()
     });
     commands.add (map::CommandId::historyToggleSplitDiff, [this] (juce::CommandID)
     {
-        model->state.setProperty (Id::isSplitDiff, not static_cast<bool> (model->state.getProperty (Id::isSplitDiff, true)), nullptr);
+        model->state.setProperty (Id::isSplitDiff, not static_cast<bool> (model->state.getProperty (Id::isSplitDiff)), nullptr);
     });
     commands.add (map::CommandId::historyToggleWhitespace, [this] (juce::CommandID)
     {
@@ -1014,7 +1009,8 @@ void TITProcessor::setHeader()
         const auto isRepo { static_cast<int> (gitTree.getProperty (Id::operation)) != map::Operation::notRepo };
         const auto isDirty { static_cast<int> (gitTree.getProperty (Id::workingTree)) == map::WorkingTree::dirty };
         const auto space { juce::String::charToString (Chars::space) };
-        const auto indent { juce::String::repeatedString (space, defaultDescriptionIndent) };
+        const auto indentCells { jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::descriptionIndent) };
+        const auto indent { juce::String::repeatedString (space, indentCells) };
         setHeaderRow (headerTree, Id::directory,
                       juce::String::fromUTF8 (text::Header::directoryMark) + space + model->state.getProperty (Id::directory).toString(),
                       getOperationText (gitTree));
@@ -1108,7 +1104,7 @@ void TITProcessor::setModeFromOperation()
 
 void TITProcessor::setMenu()
 {
-    const auto& menuDoc { *jam::ConfigDocument::getOrCreate (juce::Identifier { files::titcMenu }) };
+    const auto& menuDoc { *jam::ConfigDocument::getOrCreate (juce::Identifier { files::titMenu }) };
     const auto mode { static_cast<int> (model->state.getProperty (Id::mode)) };
 
     static const auto modeMenus ([]
@@ -1233,21 +1229,22 @@ void TITProcessor::setMenu()
     model->setChild (menuTree);
 }
 
+void TITProcessor::handleAsyncUpdate()
+{
+    setModeFromOperation();
+    setHeader();
+    setFooter();
+    setMenu();
+}
+
 void TITProcessor::valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property)
 {
     if (events.contains (property))
         events.get (property, tree);
     else if (tree.hasType (jam::Format::toType (Id::git)))
-    {
-        setModeFromOperation();
-        setHeader();
-        setFooter();
-        setMenu();
-    }
+        triggerAsyncUpdate();
     else if (tree.hasType (jam::Format::toType (Id::preferences)))
-    {
         setMenu();
-    }
 }
 
 void TITProcessor::valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree&)
@@ -1280,7 +1277,7 @@ void TITProcessor::readSelectedCommitFiles()
 
 void TITProcessor::requestFilePreview()
 {
-    git.readFilePreview (defaultMinSplitDiffWidth);
+    git.readFilePreview (jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::minSplitDiffWidth));
 }
 
 void TITProcessor::copyToClipboardWithToast (const juce::String& value)
@@ -1340,24 +1337,24 @@ void TITProcessor::registerHistoryCommands()
 
     commands.add (map::CommandId::historyFocusLeft, [this] (juce::CommandID)
     {
-        const auto isState2 { static_cast<int> (model->state.getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect };
+        const auto isInspect { static_cast<int> (model->state.getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect };
 
-        model->state.setProperty (Id::focusedPane, static_cast<int> (isState2 ? map::Pane::files : map::Pane::records), nullptr);
+        model->state.setProperty (Id::focusedPane, static_cast<int> (isInspect ? map::Pane::files : map::Pane::records), nullptr);
     });
 
     commands.add (map::CommandId::historyFocusRight, [this] (juce::CommandID)
     {
-        const auto isState2 { static_cast<int> (model->state.getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect };
+        const auto isInspect { static_cast<int> (model->state.getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect };
 
-        model->state.setProperty (Id::focusedPane, static_cast<int> (isState2 ? map::Pane::text : map::Pane::files), nullptr);
+        model->state.setProperty (Id::focusedPane, static_cast<int> (isInspect ? map::Pane::text : map::Pane::files), nullptr);
     });
 
     auto onFocusNext = [this] (juce::CommandID)
     {
-        const auto isState2 { static_cast<int> (model->state.getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect };
+        const auto isInspect { static_cast<int> (model->state.getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect };
         const auto focused { static_cast<int> (model->state.getProperty (Id::focusedPane, static_cast<int> (map::Pane::records))) };
 
-        if (isState2)
+        if (isInspect)
             model->state.setProperty (Id::focusedPane, static_cast<int> (focused == map::Pane::files ? map::Pane::text : map::Pane::files), nullptr);
         else
             model->state.setProperty (Id::focusedPane, static_cast<int> (focused == map::Pane::records ? map::Pane::files : map::Pane::records), nullptr);

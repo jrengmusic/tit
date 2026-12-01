@@ -11,7 +11,7 @@ void TextView::resized()
     editor.setBounds (getLocalBounds());
 }
 
-void TextView::focusGained (FocusChangeType)
+void TextView::focusGained (juce::Component::FocusChangeType)
 {
     editor.grabKeyboardFocus();
 }

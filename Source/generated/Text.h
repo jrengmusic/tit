@@ -16,7 +16,7 @@
 
 /**
  * @file Text.h
- * @brief titc message strings — one constant per failure.
+ * @brief tit message strings — one constant per failure.
  */
 
 #pragma once
@@ -25,7 +25,7 @@ namespace text
 {
 /*_____________________________________________________________________________*/
 
-/** @brief titc message texts, emitted verbatim when a run fails. */
+/** @brief tit message texts, emitted verbatim when a run fails. */
 struct Diagnostics
 {
     static constexpr const char* const failFlagUnknown { "unknown flag" };///< An argument that is not --help or --version.
@@ -277,7 +277,7 @@ struct Preferences
     static constexpr const char* const off     { "OFF"    };
     static constexpr const char* const minutes { "%s min" };
 };
-/** @brief The words of the git, git-lfs, and ssh command lines and outputs that titc reads. */
+/** @brief The words of the git, git-lfs, and ssh command lines and outputs that tit reads. */
 struct Git
 {
     static constexpr const char* const gitVersion             { "git --version"                                                                                                                                                                                                     };///< Exits with 0 when git runs.
@@ -286,7 +286,7 @@ struct Git
     static constexpr const char* const lfsFilterProcess       { "git config --get filter.lfs.process"                                                                                                                                                                               };///< Prints the LFS filter command when the LFS filters are registered.
     static constexpr const char* const head                   { "git rev-parse HEAD"                                                                                                                                                                                                };///< Prints the full hash of HEAD. Fails when the repository has no commit.
     static constexpr const char* const headShort              { "git rev-parse --short HEAD"                                                                                                                                                                                        };///< Prints the short hash of HEAD.
-    static constexpr const char* const status                 { "git status --porcelain=v2"                                                                                                                                                                                         };///< Prints one record for each changed, untracked, or unmerged file.
+    static constexpr const char* const status                 { "git status --porcelain=v2 --branch"                                                                                                                                                                                };///< Prints branch headers and one record for each changed, untracked, or unmerged file.
     static constexpr const char* const branch                 { "git symbolic-ref --short HEAD"                                                                                                                                                                                     };///< Prints the branch of HEAD. Fails when HEAD is detached.
     static constexpr const char* const remote                 { "git remote"                                                                                                                                                                                                        };///< Prints one line for each remote.
     static constexpr const char* const upstream               { "git rev-parse @{u}"                                                                                                                                                                                                };///< Fails when the branch has no upstream.
@@ -343,7 +343,7 @@ struct Git
     static constexpr const char* const recordSeparator        { "1e"                                                                                                                                                                                                                };///< The byte that starts a commit record.
     static constexpr const char* const fieldSeparator         { "1f"                                                                                                                                                                                                                };///< The byte between the fields of a commit record.
     static constexpr const char* const headSeparator          { "1d"                                                                                                                                                                                                                };///< The byte that ends the fields of a commit record.
-    static constexpr const char* const stashLabel             { "TIT DIRTY-OP SNAPSHOT"                                                                                                                                                                                             };///< The message of every stash that titc makes.
+    static constexpr const char* const stashLabel             { "TIT DIRTY-OP SNAPSHOT"                                                                                                                                                                                             };///< The message of every stash that tit makes.
     static constexpr const char* const stashPush              { "git stash push -u -m"                                                                                                                                                                                              };///< Saves the changes and the untracked files; the message follows.
     static constexpr const char* const stashApply             { "git stash apply"                                                                                                                                                                                                   };///< Applies a stash and keeps it.
     static constexpr const char* const stashDrop              { "git stash drop"                                                                                                                                                                                                    };///< Removes a stash.
@@ -369,7 +369,7 @@ struct Git
     static constexpr const char* const rebase                 { "git rebase"                                                                                                                                                                                                        };///< Replays the commits of the branch on the next branch.
     static constexpr const char* const pullRebase             { "git pull --rebase --progress"                                                                                                                                                                                      };///< Fetches the upstream and replays the local commits on it.
     static constexpr const char* const rebaseLog              { "git log --reverse --format=%x1e%H%x1f%aI%x1f%h%x20%s%x1f%B%x1d"                                                                                                                                                    };///< The commits of a range, oldest first, with the message as the last field.
-    static constexpr const char* const rebaseInteractive      { "git -c \"sequence.editor=cp .git/TIT_REBASE/todo\" rebase -i"                                                                                                                                                      };///< Runs a rebase with the list file of titc; the base follows.
+    static constexpr const char* const rebaseInteractive      { "git -c \"sequence.editor=cp .git/TIT_REBASE/todo\" rebase -i"                                                                                                                                                      };///< Runs a rebase with the list file of tit; the base follows.
     static constexpr const char* const rootOption             { "--root"                                                                                                                                                                                                            };///< The base of a rebase of every commit of the branch.
     static constexpr const char* const keepBaseUpstream       { "--keep-base @{u}"                                                                                                                                                                                                  };///< The base of a rebase that keeps the commit that HEAD and its upstream share.
     static constexpr const char* const headName               { "HEAD"                                                                                                                                                                                                              };///< The name of the current commit.

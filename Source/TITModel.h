@@ -11,7 +11,7 @@
  * @class TITModel
  * @brief Single source of truth `juce::ValueTree` (`TIT`) for git state, preferences, key bindings, and theme styles.
  *
- * Loads parameter schemas from `Source/parameters.md`, validates `~/.config/tit/user.md`
+ * Loads parameter schemas from `Source/parameters.md`, validates `~/.config/tit/settings.md`
  * and `~/.config/tit/theme.md` on disk with per-property fallback to embedded defaults,
  * and exposes atomic parameter storage for background processors.
  */
@@ -42,10 +42,17 @@ public:
     static const std::array<juce::Identifier, 11>& getGitTexts();
 
     /**
-     * @brief Builds a default `Id::preferences` `ValueTree` from embedded `Source/user.md`.
+     * @brief Builds a default `Id::preferences` `ValueTree` from embedded `Source/settings.md`.
      * @return Default preferences `ValueTree`.
      */
     static juce::ValueTree getDefaultPreferences();
+
+    /**
+     * @brief Converts a space-separated key name (for example `"reset discard changes"`) to an `UPPER_SNAKE` `juce::Identifier`.
+     * @param name  Key name from `settings.md` or `menu.md`.
+     * @return Normalized `juce::Identifier`.
+     */
+    static juce::Identifier toKeyType (std::string_view name);
 
     /**
      * @brief Returns the currently selected commit `ValueTree` from the active History source.
@@ -75,7 +82,7 @@ public:
     juce::var getPreference (const juce::Identifier& key) const;
 
     /**
-     * @brief Writes preference @p key to `~/.config/tit/user.md` and reloads the model.
+     * @brief Writes preference @p key to `~/.config/tit/settings.md` and reloads the model.
      * @param key   Preference identifier to update.
      * @param text  Serialized value to write.
      */
@@ -93,21 +100,31 @@ public:
      */
     void setChild (juce::ValueTree child);
 
-    /** @brief Loads and validates `~/.config/tit/user.md` and `~/.config/tit/theme.md` into `state`. */
+    /** @brief Loads and validates `~/.config/tit/settings.md` and `~/.config/tit/theme.md` into `state`. */
     void loadFromPath();
 
 private:
+    /** @brief Reads and validates @p file against @p defaultDocument, creating it from @p getDefaultText if missing. */
     static std::pair<juce::ValueTree, juce::String> getOrCreateConfigTree (const juce::File& file,
                                                                            const jam::ConfigDocument& defaultDocument,
                                                                            const std::function<juce::String()>& getDefaultText,
                                                                            const std::function<juce::ValueTree (const jam::ConfigDocument&)>& getTree,
                                                                            juce::ValueTree defaultTree);
-    static juce::ValueTree getConfigTable (const jam::ConfigDocument& document, const juce::Identifier& tableId);
-    static juce::ValueTree getKeysTree (const jam::ConfigDocument& document);
-    static juce::ValueTree getStyleTree (const jam::ConfigDocument& document);
-    static juce::ValueTree getDefaultStyleTree();
-    static const juce::String& getOrCreateDefaultThemeText();
 
+    /** @brief Extracts table @p tableId from @p document as a `ValueTree`. */
+    static juce::ValueTree getConfigTable (const jam::ConfigDocument& document, const juce::Identifier& tableId);
+
+    /** @brief Builds the `Id::keys` `ValueTree` by overlaying @p document onto embedded defaults. */
+    static juce::ValueTree getKeysTree (const jam::ConfigDocument& document);
+
+    /** @brief Builds the `Id::config` style `ValueTree` by overlaying @p document onto `Source/style.css` defaults. */
+    static juce::ValueTree getStyleTree (const jam::ConfigDocument& document);
+
+    /** @brief Parses embedded `Source/style.css` into the baseline style `ValueTree`. */
+    static juce::ValueTree getDefaultStyleTree();
+
+    /** @brief Returns the cached default `theme.md` text generated from embedded `Source/style.css`. */
+    static const juce::String& getOrCreateDefaultThemeText();
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TITModel)
 };

@@ -5,6 +5,7 @@
     <basecompoundref prot="public" virt="non-virtual">jam::TerminalAppProcessor</basecompoundref>
     <basecompoundref prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
     <basecompoundref prot="private" virt="non-virtual">juce::Timer</basecompoundref>
+    <basecompoundref prot="private" virt="non-virtual">juce::AsyncUpdater</basecompoundref>
     <includes refid="_t_i_t_processor_8h" local="no">TITProcessor.h</includes>
     <sectiondef kind="private-static-attrib">
       <memberdef kind="variable" id="class_t_i_t_processor_1a62ebf3b8bb3c83d317502c240b3d2251" prot="private" static="yes" constexpr="yes" mutable="no">
@@ -14,36 +15,6 @@
         <name>confirmTimeoutMs</name>
         <qualifiedname>TITProcessor::confirmTimeoutMs</qualifiedname>
         <initializer>{ 2000 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITProcessor.h" line="189" column="26" bodyfile="Source/TITProcessor.h" bodystart="189" bodyend="189"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_processor_1a9fd602364e5179154a3e798e817ed2dc" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITProcessor::defaultDescriptionIndent</definition>
-        <argsstring></argsstring>
-        <name>defaultDescriptionIndent</name>
-        <qualifiedname>TITProcessor::defaultDescriptionIndent</qualifiedname>
-        <initializer>{ 3 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITProcessor.h" line="190" column="26" bodyfile="Source/TITProcessor.h" bodystart="190" bodyend="190"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_processor_1a1a2404953039d3705e69775dcb3339e0" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITProcessor::defaultMinSplitDiffWidth</definition>
-        <argsstring></argsstring>
-        <name>defaultMinSplitDiffWidth</name>
-        <qualifiedname>TITProcessor::defaultMinSplitDiffWidth</qualifiedname>
-        <initializer>{ 100 }</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -183,7 +154,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="27" column="5"/>
+        <location file="Source/TITProcessor.h" line="28" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a966f220249a43119238789ef961aa08e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -198,7 +169,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="30" column="5"/>
+        <location file="Source/TITProcessor.h" line="31" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1afdb11f4f9e09902412baa97610116040" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -207,14 +178,13 @@
         <name>prepare</name>
         <qualifiedname>TITProcessor::prepare</qualifiedname>
         <briefdescription>
-<para>Cleans stale <computeroutput>.git/index.lock</computeroutput>, loads <computeroutput>~/.config/tit/</computeroutput>, prepares PTYs, and triggers initial git scan. </para>
+<para>Initializes model parameters, loads disk configs, and registers all command and event listeners. </para>
         </briefdescription>
         <detaileddescription>
-<para>Cleans stale <computeroutput>.git/index.lock</computeroutput>, loads <computeroutput>~/.config/tit/</computeroutput>, prepares PTYs, and triggers initial git scan. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="34" column="10"/>
+        <location file="Source/TITProcessor.h" line="33" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1abd1cb492682b4baf2d82c1222d4e853d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -229,7 +199,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="37" column="10"/>
+        <location file="Source/TITProcessor.h" line="36" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a90cc5302cf2e32583885e04970639fc2" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>jam::Model &amp;</type>
@@ -247,7 +217,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="43" column="16"/>
+        <location file="Source/TITProcessor.h" line="42" column="16"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a033df2d6d2b5cef910587cbb10387c78" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>jam::Registry::Getters &amp;</type>
@@ -265,7 +235,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="49" column="28"/>
+        <location file="Source/TITProcessor.h" line="48" column="28"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1acb7fc04ed89e71dfd65b9ce8318a9168" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>jam::Registry::Events &amp;</type>
@@ -283,7 +253,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="55" column="27"/>
+        <location file="Source/TITProcessor.h" line="54" column="27"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a82b940ac825c85f5a39c66946902e250" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>jam::Registry::Getters &amp;</type>
@@ -301,7 +271,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="61" column="28"/>
+        <location file="Source/TITProcessor.h" line="60" column="28"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a9b4f4fbaef1ab917a0e96c012a9eaaf5" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>jam::Registry::Events &amp;</type>
@@ -319,7 +289,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="67" column="27"/>
+        <location file="Source/TITProcessor.h" line="66" column="27"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a54b36f2d49d61cb532ef4cc8ec73eab9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -334,7 +304,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="70" column="10"/>
+        <location file="Source/TITProcessor.h" line="69" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1af0fe8c9639cea1083cb961a10e02cd63" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -363,7 +333,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="76" column="10"/>
+        <location file="Source/TITProcessor.h" line="75" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1abc3f2f656ac78aee22594b53d0ae5d7e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -378,7 +348,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="79" column="10"/>
+        <location file="Source/TITProcessor.h" line="78" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a573cfd4f1406ba8d340a049cf5f1c373" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::unique_ptr&lt; juce::Component &gt;</type>
@@ -396,7 +366,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="85" column="21"/>
+        <location file="Source/TITProcessor.h" line="84" column="21"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a63a59570c1d63d2f26146587382b036f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -427,7 +397,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="91" column="10"/>
+        <location file="Source/TITProcessor.h" line="90" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1aa5d57ec48c46c6657790fe83c43cca90" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -456,7 +426,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="97" column="10"/>
+        <location file="Source/TITProcessor.h" line="96" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a227bf87a3d8b74f289adcf06a580c500" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -497,7 +467,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="104" column="10"/>
+        <location file="Source/TITProcessor.h" line="103" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a9f98fc380cc491a59cb292abfa3bc016" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -526,7 +496,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="110" column="10"/>
+        <location file="Source/TITProcessor.h" line="109" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a2b0817b8a30c82c0ab84090af5cbe546" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -541,7 +511,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="113" column="10"/>
+        <location file="Source/TITProcessor.h" line="112" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -567,7 +537,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="117" column="10"/>
+        <location file="Source/TITProcessor.h" line="116" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a2f62000e9092e4f35c9ba9f145e13544" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>juce::ValueTree</type>
@@ -582,7 +552,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="119" column="21"/>
+        <location file="Source/TITProcessor.h" line="118" column="21"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a12319878e4bd52dd25ea35ca212489eb" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>juce::CommandID</type>
@@ -613,7 +583,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="126" column="21"/>
+        <location file="Source/TITProcessor.h" line="125" column="21"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a2194f67d0324c31134a95e549767d9e0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -628,7 +598,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="129" column="10"/>
+        <location file="Source/TITProcessor.h" line="128" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a6f45727a3fa18a271b5c4b12e424b377" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -643,7 +613,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="132" column="10"/>
+        <location file="Source/TITProcessor.h" line="131" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1af60a328a0a9592d08074211fc1e17984" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -658,7 +628,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="135" column="10"/>
+        <location file="Source/TITProcessor.h" line="134" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1abc2590a60f48e99aa8f86c9c1f9d2a6d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -673,7 +643,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="138" column="10"/>
+        <location file="Source/TITProcessor.h" line="137" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a6fbb91f1afc1358815eafca0842e0f32" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -688,7 +658,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="141" column="10"/>
+        <location file="Source/TITProcessor.h" line="140" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a667251e971f6fad9fc2d9dedb0b45df9" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -703,7 +673,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="144" column="10"/>
+        <location file="Source/TITProcessor.h" line="143" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1abbd6dadc135fd4aec31325f8e3ff3d78" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -718,7 +688,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="147" column="10"/>
+        <location file="Source/TITProcessor.h" line="146" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -733,7 +703,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="150" column="10"/>
+        <location file="Source/TITProcessor.h" line="149" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -748,7 +718,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="153" column="10"/>
+        <location file="Source/TITProcessor.h" line="152" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a83c4c0aa6800e687db5d1d0e2afc4ade" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -763,7 +733,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="156" column="10"/>
+        <location file="Source/TITProcessor.h" line="155" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a96923f030d709722aba7a99997188f85" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -843,7 +813,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="166" column="10"/>
+        <location file="Source/TITProcessor.h" line="165" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1abbf7cac88e38875519b8d2fd21594d76" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -852,13 +822,13 @@
         <name>setPreferenceAutoUpdate</name>
         <qualifiedname>TITProcessor::setPreferenceAutoUpdate</qualifiedname>
         <briefdescription>
-<para>Toggles the <computeroutput>Id::autoUpdate</computeroutput> user preference and persists <computeroutput>user.md</computeroutput>. </para>
+<para>Toggles the <computeroutput>Id::autoUpdate</computeroutput> user preference and persists <computeroutput>settings.md</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="172" column="10"/>
+        <location file="Source/TITProcessor.h" line="171" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a03fd34a70f8f65782f8710b9e7063f3d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -873,7 +843,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="175" column="10"/>
+        <location file="Source/TITProcessor.h" line="174" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a4bfc2067f87aff9f7c47092d3ba0b489" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -888,7 +858,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="178" column="10"/>
+        <location file="Source/TITProcessor.h" line="177" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a58159dac60bfe9a9988c95eb48200328" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -903,7 +873,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="181" column="10"/>
+        <location file="Source/TITProcessor.h" line="180" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_processor_1aaa9d6ead987dfb5d3964291808916a34" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITProcessor::handleAsyncUpdate</definition>
+        <argsstring>() override</argsstring>
+        <name>handleAsyncUpdate</name>
+        <qualifiedname>TITProcessor::handleAsyncUpdate</qualifiedname>
+        <briefdescription>
+<para>Coalesces <computeroutput>Id::git</computeroutput> state flushes into a single mode, header, footer, and menu projection. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TITProcessor.h" line="183" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1ae67655ae448ad5cb37cd023e3d4f3107" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -926,7 +911,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="184" column="10"/>
+        <location file="Source/TITProcessor.h" line="186" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_processor_1a1a65838dfb8e2b7c964245ac73fbde22" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -949,7 +934,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITProcessor.h" line="187" column="10"/>
+        <location file="Source/TITProcessor.h" line="189" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -968,9 +953,14 @@
         </childnode>
         <childnode refid="4" relation="private-inheritance">
         </childnode>
+        <childnode refid="5" relation="private-inheritance">
+        </childnode>
       </node>
       <node id="2">
         <label>jam::TerminalAppProcessor</label>
+      </node>
+      <node id="5">
+        <label>juce::AsyncUpdater</label>
       </node>
       <node id="4">
         <label>juce::Timer</label>
@@ -989,9 +979,14 @@
         </childnode>
         <childnode refid="4" relation="private-inheritance">
         </childnode>
+        <childnode refid="5" relation="private-inheritance">
+        </childnode>
       </node>
       <node id="2">
         <label>jam::TerminalAppProcessor</label>
+      </node>
+      <node id="5">
+        <label>juce::AsyncUpdater</label>
       </node>
       <node id="4">
         <label>juce::Timer</label>
@@ -1000,7 +995,7 @@
         <label>juce::ValueTree::Listener</label>
       </node>
     </collaborationgraph>
-    <location file="Source/TITProcessor.h" line="20" column="1" bodyfile="Source/TITProcessor.h" bodystart="24" bodyend="202"/>
+    <location file="Source/TITProcessor.h" line="20" column="1" bodyfile="Source/TITProcessor.h" bodystart="25" bodyend="202"/>
     <listofallmembers>
       <member refid="class_t_i_t_processor_1a03fd34a70f8f65782f8710b9e7063f3d" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>cancelMode</name></member>
       <member refid="class_t_i_t_processor_1a9ac9e473cacf9a52a5c47c9cb554f000" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>commands</name></member>
@@ -1009,8 +1004,6 @@
       <member refid="class_t_i_t_processor_1a62ebf3b8bb3c83d317502c240b3d2251" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>confirmTimeoutMs</name></member>
       <member refid="class_t_i_t_processor_1af0fe8c9639cea1083cb961a10e02cd63" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>copyToClipboardWithToast</name></member>
       <member refid="class_t_i_t_processor_1a573cfd4f1406ba8d340a049cf5f1c373" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>createView</name></member>
-      <member refid="class_t_i_t_processor_1a9fd602364e5179154a3e798e817ed2dc" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>defaultDescriptionIndent</name></member>
-      <member refid="class_t_i_t_processor_1a1a2404953039d3705e69775dcb3339e0" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>defaultMinSplitDiffWidth</name></member>
       <member refid="class_t_i_t_processor_1a45e2702bc2b51cf40148886a9e7e6353" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>events</name></member>
       <member refid="class_t_i_t_processor_1a12319878e4bd52dd25ea35ca212489eb" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>getCommandId</name></member>
       <member refid="class_t_i_t_processor_1acb7fc04ed89e71dfd65b9ce8318a9168" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>getConsoleEvents</name></member>
@@ -1020,6 +1013,7 @@
       <member refid="class_t_i_t_processor_1a9b4f4fbaef1ab917a0e96c012a9eaaf5" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>getPatchEvents</name></member>
       <member refid="class_t_i_t_processor_1a82b940ac825c85f5a39c66946902e250" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>getPatchGetters</name></member>
       <member refid="class_t_i_t_processor_1a98ca4d57edbe738040b1717a8a5c46d8" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>git</name></member>
+      <member refid="class_t_i_t_processor_1aaa9d6ead987dfb5d3964291808916a34" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>handleAsyncUpdate</name></member>
       <member refid="class_t_i_t_processor_1aab12f59f48043c2cdcd457db7d2d277a" prot="private" virt="non-virtual"><scope>TITProcessor</scope><name>inputCommands</name></member>
       <member refid="class_t_i_t_processor_1a63a59570c1d63d2f26146587382b036f" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>isCommandActive</name></member>
       <member refid="class_t_i_t_processor_1a9f98fc380cc491a59cb292abfa3bc016" prot="public" virt="non-virtual"><scope>TITProcessor</scope><name>modalStateFinished</name></member>

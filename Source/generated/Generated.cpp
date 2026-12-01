@@ -21,7 +21,7 @@ namespace Id
 {
 /*_____________________________________________________________________________*/
 
-/** @brief TIT vocabulary — the words of the titc command line and of the state tree. */
+/** @brief TIT vocabulary — the words of the tit command line and of the state tree. */
 
     const juce::Identifier help                   { juce::String::fromUTF8 ("help") };
     const juce::Identifier tit                    { juce::String::fromUTF8 ("tit") };
@@ -165,7 +165,6 @@ namespace Id
     const juce::Identifier treeIndent             { juce::String::fromUTF8 ("treeIndent") };
     const juce::Identifier searchRows             { juce::String::fromUTF8 ("searchRows") };
     const juce::Identifier singleLineInputRows    { juce::String::fromUTF8 ("singleLineInputRows") };
-    const juce::Identifier paneBorderCells        { juce::String::fromUTF8 ("paneBorderCells") };
     const juce::Identifier splitStep              { juce::String::fromUTF8 ("splitStep") };
     const juce::Identifier historyMatrix          { juce::String::fromUTF8 ("historyMatrix") };
     const juce::Identifier navigationCommand      { juce::String::fromUTF8 ("navigationCommand") };
@@ -179,9 +178,9 @@ namespace files
 {
 /*_____________________________________________________________________________*/
 
-/** @brief File names titc reads and writes. */
+/** @brief File names tit reads and writes. */
 
-const juce::String titcHelp             { juce::String::fromUTF8 ("HELP.frame") };
+const juce::String titHelp              { juce::String::fromUTF8 ("HELP.frame") };
 const juce::String screenErase          { juce::String::fromUTF8 ("erase.frame") };
 const juce::String gitDirectory         { juce::String::fromUTF8 (".git") };
 const juce::String indexLock            { juce::String::fromUTF8 ("index.lock") };
@@ -193,13 +192,13 @@ const juce::String rebaseMerge          { juce::String::fromUTF8 ("rebase-merge"
 const juce::String rebaseApply          { juce::String::fromUTF8 ("rebase-apply") };
 const juce::String gitAttributes        { juce::String::fromUTF8 (".gitattributes") };
 const juce::String sshDirectory         { juce::String::fromUTF8 (".ssh") };
-const juce::String titcMenu             { juce::String::fromUTF8 ("menu.md") };
+const juce::String titMenu              { juce::String::fromUTF8 ("menu.md") };
 const juce::String commitMessage        { juce::String::fromUTF8 ("COMMIT_EDITMSG") };
 const juce::String emptyFile            { juce::String::fromUTF8 ("TIT_EMPTY") };
 const juce::String rebaseDirectory      { juce::String::fromUTF8 ("TIT_REBASE") };
 const juce::String rebaseTodo           { juce::String::fromUTF8 ("todo") };
 const juce::String configDirectory      { juce::String::fromUTF8 (".config/tit") };
-const juce::String titcUser             { juce::String::fromUTF8 ("user.md") };
+const juce::String titSettings          { juce::String::fromUTF8 ("settings.md") };
 const juce::String parameters           { juce::String::fromUTF8 ("parameters.md") };
 const juce::String panelLayout          { juce::String::fromUTF8 ("PanelLayout.html") };
 const juce::String viewLayout           { juce::String::fromUTF8 ("ViewLayout.html") };
@@ -209,7 +208,7 @@ const juce::String gitIgnore            { juce::String::fromUTF8 (".gitignore") 
 const juce::String defaultGitIgnore     { juce::String::fromUTF8 ("gitignore") };
 const juce::String dsStore              { juce::String::fromUTF8 (".DS_Store") };
 const juce::String appleDouble          { juce::String::fromUTF8 (".AppleDouble") };
-const juce::String titcLogo             { juce::String::fromUTF8 ("tit_logo.svg") };
+const juce::String titLogo              { juce::String::fromUTF8 ("tit_logo.svg") };
 
 /**______________________________END OF NAMESPACE______________________________*/
 }// namespace files

@@ -36,7 +36,7 @@ void CommitInspectModal::resized()
     reader.setBounds (getModalBounds().reduced (2, 1));
 }
 
-void CommitInspectModal::focusGained (FocusChangeType)
+void CommitInspectModal::focusGained (juce::Component::FocusChangeType)
 {
     reader.grabKeyboardFocus();
 }

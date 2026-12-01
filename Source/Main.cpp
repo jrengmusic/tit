@@ -40,7 +40,7 @@ static void writeVersion()
 
 static void writeHelp()
 {
-    const BinaryData::Raw binary { files::titcHelp };
+    const BinaryData::Raw binary { files::titHelp };
     assert (binary.exists());
     jam::TerminalPage page { { BinaryData::fetcher }, jam::Strings { files::styleSheet } };
     const auto columnWidth { page.getWidth() };
@@ -63,23 +63,6 @@ static void writeHelp()
     fwrite (frame.getData(), sizeof (char), frame.getDataSize(), stdout);
 }
 
-static bool isTerminalInput() noexcept
-{
-#ifdef _WIN32
-    return _isatty (_fileno (stdin)) != 0;
-#else
-    return isatty (fileno (stdin)) != 0;
-#endif
-}
-
-static bool isTerminalOutput() noexcept
-{
-#ifdef _WIN32
-    return _isatty (_fileno (stdout)) != 0;
-#else
-    return isatty (fileno (stdout)) != 0;
-#endif
-}
 
 static const jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, int ()>& getFlags()
 {

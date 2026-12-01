@@ -19,4 +19,4 @@
 #include "ProjectInfo.h" ///< Product name, version, and source commit.
 #include "Identifiers.h" ///< Every Id:: name.
 #include "Text.h" ///< One string per failure.
-#include "Files.h" ///< File names titc reads.
+#include "Files.h" ///< File names tit reads.

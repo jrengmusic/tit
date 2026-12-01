@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITStyle.h" line="66" column="21" bodyfile="Source/TITStyle.h" bodystart="66" bodyend="-1"/>
+        <location file="Source/TITStyle.h" line="104" column="21" bodyfile="Source/TITStyle.h" bodystart="104" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -106,6 +106,263 @@
         </inbodydescription>
         <location file="Source/TITStyle.h" line="32" column="10"/>
       </memberdef>
+      <memberdef kind="function" id="class_t_i_t_style_1a83b55bdc579a249b7851f50f6b3f1f4a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int TITStyle::getMinimumScrollbarThumbSize</definition>
+        <argsstring>(juce::ScrollBar &amp;scrollbar) override</argsstring>
+        <name>getMinimumScrollbarThumbSize</name>
+        <qualifiedname>TITStyle::getMinimumScrollbarThumbSize</qualifiedname>
+        <param>
+          <type>juce::ScrollBar &amp;</type>
+          <declname>scrollbar</declname>
+        </param>
+        <briefdescription>
+<para>Returns the minimum TUI scrollbar thumb size in cells (<computeroutput>1</computeroutput>). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>scrollbar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target scrollbar. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Minimum thumb size of <computeroutput>1</computeroutput> cell. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TITStyle.h" line="38" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_style_1a8b1e16f07debc98ee9e7946618d34ed0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITStyle::drawScrollbar</definition>
+        <argsstring>(juce::Graphics &amp;g, juce::ScrollBar &amp;scrollbar, int x, int y, int width, int height, bool isScrollbarVertical, int thumbStartPosition, int thumbSize, bool isMouseOver, bool isMouseDown) override</argsstring>
+        <name>drawScrollbar</name>
+        <qualifiedname>TITStyle::drawScrollbar</qualifiedname>
+        <param>
+          <type>juce::Graphics &amp;</type>
+          <declname>g</declname>
+        </param>
+        <param>
+          <type>juce::ScrollBar &amp;</type>
+          <declname>scrollbar</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>width</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>height</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isScrollbarVertical</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>thumbStartPosition</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>thumbSize</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isMouseOver</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isMouseDown</declname>
+        </param>
+        <briefdescription>
+<para>Paints a 1-cell TUI scrollbar track and thumb. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>g</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target graphics context. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>scrollbar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target scrollbar. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Track left coordinate in cells. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>y</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Track top coordinate in cells. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>width</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Track width in cells. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>height</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Track height in cells. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isScrollbarVertical</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>True for a vertical scrollbar. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>thumbStartPosition</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Thumb leading coordinate in cells. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>thumbSize</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Thumb extent in cells. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isMouseOver</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>True when the pointer hovers the scrollbar. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isMouseDown</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>True when the thumb is pressed. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TITStyle.h" line="54" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_style_1a488a03101f183b2ceb3730fe2036b6cf" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITStyle::drawBracketedShortcut</definition>
+        <argsstring>(juce::Graphics &amp;g, juce::Rectangle&lt; int &gt; area, const juce::String &amp;text, juce::Colour bracketColour, juce::Colour textColour) const</argsstring>
+        <name>drawBracketedShortcut</name>
+        <qualifiedname>TITStyle::drawBracketedShortcut</qualifiedname>
+        <param>
+          <type>juce::Graphics &amp;</type>
+          <declname>g</declname>
+        </param>
+        <param>
+          <type>juce::Rectangle&lt; int &gt;</type>
+          <declname>area</declname>
+        </param>
+        <param>
+          <type>const juce::String &amp;</type>
+          <declname>text</declname>
+        </param>
+        <param>
+          <type>juce::Colour</type>
+          <declname>bracketColour</declname>
+        </param>
+        <param>
+          <type>juce::Colour</type>
+          <declname>textColour</declname>
+        </param>
+        <briefdescription>
+<para>Paints a bracketed shortcut hint (<computeroutput>[K: ...]</computeroutput> or <computeroutput>[t] ...</computeroutput>) with the key bold in <computeroutput>popupMenuShortcutTextColourId</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>g</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target graphics context. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>area</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target bounds in rendering-context units. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Bracketed hint string. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>bracketColour</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Colour for brackets and trailing punctuation. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>textColour</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Colour for the trailing description text. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TITStyle.h" line="66" column="10"/>
+      </memberdef>
       <memberdef kind="function" id="class_t_i_t_style_1a58fa5e9e7ed8d98b579408285beeab12" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; jam::AttributedGraphics &gt;</type>
         <definition>std::optional&lt; jam::AttributedGraphics &gt; TITStyle::getLineGraphics</definition>
@@ -171,7 +428,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITStyle.h" line="42" column="19"/>
+        <location file="Source/TITStyle.h" line="80" column="19"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -204,7 +461,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITStyle.h" line="50" column="16"/>
+        <location file="Source/TITStyle.h" line="88" column="16"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -319,7 +576,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITStyle.h" line="63" column="10"/>
+        <location file="Source/TITStyle.h" line="101" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -349,11 +606,14 @@
         <label>jam::StyleTerminal</label>
       </node>
     </collaborationgraph>
-    <location file="Source/TITStyle.h" line="15" column="1" bodyfile="Source/TITStyle.h" bodystart="16" bodyend="69"/>
+    <location file="Source/TITStyle.h" line="15" column="1" bodyfile="Source/TITStyle.h" bodystart="16" bodyend="107"/>
     <listofallmembers>
       <member refid="class_t_i_t_style_1a5516e7a591f7d251a3cd398435e5d33e" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>addTokenRuns</name></member>
+      <member refid="class_t_i_t_style_1a488a03101f183b2ceb3730fe2036b6cf" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawBracketedShortcut</name></member>
       <member refid="class_t_i_t_style_1a74b208845146b8c7c282d04ec2c077ef" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawLabel</name></member>
+      <member refid="class_t_i_t_style_1a8b1e16f07debc98ee9e7946618d34ed0" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawScrollbar</name></member>
       <member refid="class_t_i_t_style_1a58fa5e9e7ed8d98b579408285beeab12" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>getLineGraphics</name></member>
+      <member refid="class_t_i_t_style_1a83b55bdc579a249b7851f50f6b3f1f4a" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>getMinimumScrollbarThumbSize</name></member>
       <member refid="class_t_i_t_style_1a926f6123be63f9d364fe4b4681a9f678" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>getTokenColourId</name></member>
       <member refid="class_t_i_t_style_1ae1deb933a487dde875e93c4cdac825fa" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>state</name></member>
       <member refid="class_t_i_t_style_1abc2fd8c0afc94bbb84c73a43f4ede889" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>TITStyle</name></member>

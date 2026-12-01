@@ -1,75 +1,66 @@
 /**
  * @file InputView.h
- * @brief Bordered terminal text input view backed by `jam::TextEditor`.
+ * @brief Bordered `jam::PaneComponent` hosting the modal and prompt `jam::TextEditor` for TIT.
  */
 
 #pragma once
 #include <JuceHeader.h>
 #include "generated/Generated.h"
+#include "TITModel.h"
 
 /**
  * @class InputView
- * @brief Modal text input view for commit messages, branch names, and remote URLs.
+ * @brief Bordered pane leaf that hosts a `jam::TextEditor` for multi-line commit/reword input and single-line prompts.
+ *
+ * Delegates border outline, background fill, and inner padding to `jam::PaneComponent` via `getContentBounds()`,
+ * and mirrors `editor.state[Id::text]` onto `model.state[Id::text]` so URL validation and empty-commit guards stay live.
  */
-class InputView : public juce::Component,
-                  public jam::Model::Component<InputView>,
+class InputView : public jam::PaneComponent,
                   private juce::ValueTree::Listener
 {
 public:
     /**
-     * @brief Constructs the input view and binds its `jam::TextEditor` to @p stateToUse.
-     * @param stateToUse  Shared application `ValueTree` receiving live `Id::text` updates.
+     * @brief Constructs the input pane and binds its `jam::TextEditor` to @p modelToUse.
+     * @param modelToUse  Shared application model owning `Id::terminalInput` and `Id::text`.
      */
-    explicit InputView (juce::ValueTree stateToUse);
+    explicit InputView (TITModel& modelToUse);
 
-    /** @brief Detaches the `ValueTree` listener from the inner editor state. */
+    /** @brief Detaches the `ValueTree` listener from `editor.state`. */
     ~InputView() override;
 
-    /**
-     * @brief Paints the terminal pane background and 1-cell box outline via `jam::StyleCustom`.
-     * @param g  Target graphics context.
-     */
-    void paint (juce::Graphics& g) override;
-
-    /** @brief Lays out the `jam::TextEditor` inside the 1-cell border inset. */
+    /** @brief Lays out the pane chrome and places the `jam::TextEditor` inside `getContentBounds()`. */
     void resized() override;
 
     /**
-     * @brief Forwards keyboard focus to the inner `jam::TextEditor`.
+     * @brief Repaints the focused border and forwards keyboard focus to the inner `jam::TextEditor`.
      * @param cause  Reason for the focus change.
      */
-    void focusGained (FocusChangeType cause) override;
+    void focusGained (juce::Component::FocusChangeType cause) override;
 
     /**
-     * @brief Repaints the border outline when keyboard focus enters or leaves the child editor.
-     * @param cause  Reason for the focus change.
-     */
-    void focusOfChildComponentChanged (FocusChangeType cause) override;
-
-    /**
-     * @brief Replaces the editor document with @p initialText and enters @p editorMode.
-     * @param initialText  Optional initial text to prefill.
-     * @param editorMode   Target `map::EditorMode` (`insert` for multi-line, `prompt` for single-line).
+     * @brief Replaces the editor document text and activates @p editorMode.
+     * @param initialText  Initial text to load into the editor.
+     * @param editorMode   Initial `map::EditorMode` (`insert` for multi-line, `prompt` for single-line).
      */
     void setDocument (const juce::String& initialText = {}, int editorMode = map::EditorMode::insert);
 
     /**
-     * @brief Returns the trimmed contents of the input editor.
+     * @brief Returns the trimmed document text currently in the editor.
      * @return Trimmed input text.
      */
     juce::String getText() const;
 
     /**
-     * @brief Registers `map::EditorMode::prompt` (insert-style key input, bar caret, hidden status bar) on @p targetEditor.
-     * @param targetEditor  Editor receiving the single-line prompt mode registration.
+     * @brief Registers single-line `map::EditorMode::prompt` on @p targetEditor with a hidden status bar and bar caret.
+     * @param targetEditor  Editor instance receiving the `prompt` mode registration.
      */
     static void registerPromptMode (jam::TextEditor& targetEditor);
 
 private:
     /**
-     * @brief Mirrors live `editor.state[Id::text]` changes onto the shared application `state`.
-     * @param tree      Modified `ValueTree`.
-     * @param property  Identifier of the changed property.
+     * @brief Mirrors `editor.state[Id::text]` edits onto `model.state[Id::text]`.
+     * @param tree      Changed `ValueTree`.
+     * @param property  Changed property identifier.
      */
     void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
 

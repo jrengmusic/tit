@@ -37,34 +37,34 @@
 
 ## headers
 
-+---------------+----------------------------------------------------------------------------+-------------------------------------------+
-| file          | brief                                                                      | description                               |
-+===============+============================================================================+===========================================+
-| ProjectInfo.h | ```                                                                        | Product name, version, and source commit. |
-|               | @file ProjectInfo.h                                                        |                                           |
-|               | @brief Project metadata — the generated ProjectInfo namespace.             |                                           |
-|               | ```                                                                        |                                           |
-+---------------+----------------------------------------------------------------------------+-------------------------------------------+
-| Identifiers.h | ```                                                                        | Every Id:: name.                          |
-|               | @file Identifiers.h                                                        |                                           |
-|               | @brief TIT vocabulary.                                                     |                                           |
-|               | ```                                                                        |                                           |
-+---------------+----------------------------------------------------------------------------+-------------------------------------------+
-| Text.h        | ```                                                                        | One string per failure.                   |
-|               | @file Text.h                                                               |                                           |
-|               | @brief titc message strings — one constant per failure.                    |                                           |
-|               | ```                                                                        |                                           |
-+---------------+----------------------------------------------------------------------------+-------------------------------------------+
-| Files.h       | ```                                                                        | File names titc reads.                    |
-|               | @file Files.h                                                              |                                           |
-|               | @brief titc's own file names, referenced by the program.                   |                                           |
-|               | ```                                                                        |                                           |
-+---------------+----------------------------------------------------------------------------+-------------------------------------------+
-| Generated.h   | ```                                                                        | Include umbrella for every generated      |
-|               | @file Generated.h                                                          | header.                                   |
-|               | @brief titc's generated-header umbrella — includes every generated header. |                                           |
-|               | ```                                                                        |                                           |
-+---------------+----------------------------------------------------------------------------+-------------------------------------------+
++---------------+---------------------------------------------------------------------------+-------------------------------------------+
+| file          | brief                                                                     | description                               |
++===============+===========================================================================+===========================================+
+| ProjectInfo.h | ```                                                                       | Product name, version, and source commit. |
+|               | @file ProjectInfo.h                                                       |                                           |
+|               | @brief Project metadata — the generated ProjectInfo namespace.            |                                           |
+|               | ```                                                                       |                                           |
++---------------+---------------------------------------------------------------------------+-------------------------------------------+
+| Identifiers.h | ```                                                                       | Every Id:: name.                          |
+|               | @file Identifiers.h                                                       |                                           |
+|               | @brief TIT vocabulary.                                                    |                                           |
+|               | ```                                                                       |                                           |
++---------------+---------------------------------------------------------------------------+-------------------------------------------+
+| Text.h        | ```                                                                       | One string per failure.                   |
+|               | @file Text.h                                                              |                                           |
+|               | @brief tit message strings — one constant per failure.                    |                                           |
+|               | ```                                                                       |                                           |
++---------------+---------------------------------------------------------------------------+-------------------------------------------+
+| Files.h       | ```                                                                       | File names tit reads.                     |
+|               | @file Files.h                                                             |                                           |
+|               | @brief tit's own file names, referenced by the program.                   |                                           |
+|               | ```                                                                       |                                           |
++---------------+---------------------------------------------------------------------------+-------------------------------------------+
+| Generated.h   | ```                                                                       | Include umbrella for every generated      |
+|               | @file Generated.h                                                         | header.                                   |
+|               | @brief tit's generated-header umbrella — includes every generated header. |                                           |
+|               | ```                                                                       |                                           |
++---------------+---------------------------------------------------------------------------+-------------------------------------------+
 
 ## output
 
@@ -114,7 +114,7 @@
 |                                               |                           | - productbuild: @cmake:productbuild                            |                  |
 |                                               |                           | - makensis: @cmake:makensis                                    |                  |
 |                                               |                           | - patched-juce: @juce:patched-juce                             |                  |
-| - [list]: @modules:submodule:module=patch     |                           | - [list]: @juce:patch                                          |                  |
+| - [list]: @modules:patch                      |                           | - [list]: @juce:patch                                          |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
 | - [list]: @project-info:cmake                 |                           | @installer:distribution                                        | @Distribution    |
 | - [list]: @project-info:project info          |                           |                                                                |                  |

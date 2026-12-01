@@ -37,7 +37,7 @@ public:
      * @brief Forwards keyboard focus to the help reader.
      * @param cause  Reason for the focus change.
      */
-    void focusGained (FocusChangeType cause) override;
+    void focusGained (juce::Component::FocusChangeType cause) override;
 
     /**
      * @brief Closes the modal via `state` on `Esc`, `q`, or `?`.

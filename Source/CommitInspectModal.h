@@ -39,7 +39,7 @@ public:
      * @brief Forwards keyboard focus to the details reader.
      * @param cause  Reason for the focus change.
      */
-    void focusGained (FocusChangeType cause) override;
+    void focusGained (juce::Component::FocusChangeType cause) override;
 
     /**
      * @brief Handles `Esc`, `q`, `K` (close) and `y`/`Y` (yank SHA) via `state`.

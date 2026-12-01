@@ -25,7 +25,7 @@ namespace Id
 {
 /*_____________________________________________________________________________*/
 
-/** @brief TIT vocabulary — the words of the titc command line and of the state tree. */
+/** @brief TIT vocabulary — the words of the tit command line and of the state tree. */
 
 extern const juce::Identifier help;
 extern const juce::Identifier tit;
@@ -169,7 +169,6 @@ extern const juce::Identifier modalMargin;
 extern const juce::Identifier treeIndent;
 extern const juce::Identifier searchRows;
 extern const juce::Identifier singleLineInputRows;
-extern const juce::Identifier paneBorderCells;
 extern const juce::Identifier splitStep;
 extern const juce::Identifier historyMatrix;
 extern const juce::Identifier navigationCommand;

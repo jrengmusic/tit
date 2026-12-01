@@ -63,7 +63,6 @@
     <includes id="_timeline_pane_8h" name="TimelinePane.h" local="yes" import="no" module="no" objc="no">TimelinePane.h</includes>
     <includes id="_files_pane_8h" name="FilesPane.h" local="yes" import="no" module="no" objc="no">FilesPane.h</includes>
     <includes id="_viewer_pane_8h" name="ViewerPane.h" local="yes" import="no" module="no" objc="no">ViewerPane.h</includes>
-    <includes id="_search_bar_8h" name="SearchBar.h" local="yes" import="no" module="no" objc="no">SearchBar.h</includes>
     <includes id="_commit_inspect_modal_8h" name="CommitInspectModal.h" local="yes" import="no" module="no" objc="no">CommitInspectModal.h</includes>
     <includes id="_help_modal_8h" name="HelpModal.h" local="yes" import="no" module="no" objc="no">HelpModal.h</includes>
     <class kind="class">HistoryView</class>
@@ -72,6 +71,7 @@
     <name>InputView.h</name>
     <path>Source/</path>
     <filename>_input_view_8h.html</filename>
+    <includes id="_t_i_t_model_8h" name="TITModel.h" local="yes" import="no" module="no" objc="no">TITModel.h</includes>
     <class kind="class">InputView</class>
   </compound>
   <compound kind="file">
@@ -92,12 +92,6 @@
     <filename>_menu_view_8h.html</filename>
     <includes id="_t_i_t_model_8h" name="TITModel.h" local="yes" import="no" module="no" objc="no">TITModel.h</includes>
     <class kind="class">MenuView</class>
-  </compound>
-  <compound kind="file">
-    <name>SearchBar.h</name>
-    <path>Source/</path>
-    <filename>_search_bar_8h.html</filename>
-    <class kind="class">SearchBar</class>
   </compound>
   <compound kind="file">
     <name>Separator.h</name>
@@ -242,8 +236,8 @@
       <type>void</type>
       <name>focusGained</name>
       <anchorfile>class_branch_view.html</anchorfile>
-      <anchor>a2cd8529ced566c071b9fa436e6d9ebd6</anchor>
-      <arglist>(FocusChangeType cause) override</arglist>
+      <anchor>afe00cc58a85fc8f481e9f0038af65d60</anchor>
+      <arglist>(juce::Component::FocusChangeType cause) override</arglist>
     </member>
     <member kind="function">
       <type>juce::ValueTree</type>
@@ -295,8 +289,8 @@
       <type>void</type>
       <name>focusGained</name>
       <anchorfile>class_commit_inspect_modal.html</anchorfile>
-      <anchor>ab25b3498b0b442193edd018b0b8722de</anchor>
-      <arglist>(FocusChangeType cause) override</arglist>
+      <anchor>ac1fd017b395949d33ea664d2c8149cc1</anchor>
+      <arglist>(juce::Component::FocusChangeType cause) override</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -334,8 +328,8 @@
       <type>void</type>
       <name>focusGained</name>
       <anchorfile>class_conflict_view.html</anchorfile>
-      <anchor>af2bcbda6c063520cad5bf4013e005094</anchor>
-      <arglist>(FocusChangeType cause) override</arglist>
+      <anchor>a3e571f5438736a926609d52f0ce0a51b</anchor>
+      <arglist>(juce::Component::FocusChangeType cause) override</arglist>
     </member>
     <member kind="function">
       <type>juce::ValueTree</type>
@@ -503,8 +497,8 @@
       <type>void</type>
       <name>focusGained</name>
       <anchorfile>class_console_view.html</anchorfile>
-      <anchor>adc1c7b35fe48c0b7d5f919ead49ce416</anchor>
-      <arglist>(FocusChangeType cause) override</arglist>
+      <anchor>a4533cb56134ea0614345b0772ef942c8</anchor>
+      <arglist>(juce::Component::FocusChangeType cause) override</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -521,8 +515,15 @@
       <type></type>
       <name>FilesPane</name>
       <anchorfile>class_files_pane.html</anchorfile>
-      <anchor>ad7878068d81a6cd66479720897bee26f</anchor>
-      <arglist>(juce::ValueTree stateToUse)</arglist>
+      <anchor>aa70a4f36ccf4cfffb42bd32fd820f69c</anchor>
+      <arglist>(jam::Model &amp;modelToUse, juce::ValueTree parentState, jam::UUID uuid)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>FilesPane</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>adb7cc21f7bf448e762ab67db5739c5bd</anchor>
+      <arglist>(jam::Model &amp;modelToUse, juce::ValueTree existingState)</arglist>
     </member>
     <member kind="function">
       <type></type>
@@ -544,6 +545,20 @@
       <anchorfile>class_files_pane.html</anchorfile>
       <anchor>aa502b15deebe09b8ce39e22af0096257</anchor>
       <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>focusGained</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>abb6c3cf90b1d905668b181436d1d94f1</anchor>
+      <arglist>(juce::Component::FocusChangeType cause) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>focusLost</name>
+      <anchorfile>class_files_pane.html</anchorfile>
+      <anchor>ae9e2b37eaed122a134e06f67decfc2ba</anchor>
+      <arglist>(juce::Component::FocusChangeType cause) override</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -588,8 +603,8 @@
       <type>void</type>
       <name>focusGained</name>
       <anchorfile>class_help_modal.html</anchorfile>
-      <anchor>a082ffdd39c3bd9a766ca22b696059097</anchor>
-      <arglist>(FocusChangeType cause) override</arglist>
+      <anchor>ad36b00500d90ede175abbe14bef02089</anchor>
+      <arglist>(juce::Component::FocusChangeType cause) override</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -606,8 +621,8 @@
       <type></type>
       <name>HistoryView</name>
       <anchorfile>class_history_view.html</anchorfile>
-      <anchor>adde2c2a72d96d7d7a8045ad856196c4a</anchor>
-      <arglist>(TITModel &amp;modelToUse, juce::ValueTree stateToUse, jam::Registry::Getters &amp;patchGetters, jam::Registry::Events &amp;patchEvents)</arglist>
+      <anchor>af0f14ffc9647ebdb4ba3a4416003d0a1</anchor>
+      <arglist>(TITModel &amp;modelToUse, jam::Registry::Getters &amp;patchGetters, jam::Registry::Events &amp;patchEvents)</arglist>
     </member>
     <member kind="function">
       <type></type>
@@ -625,10 +640,24 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>lookAndFeelChanged</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>a97fed9abf283200de6818175b018a141</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>visibilityChanged</name>
+      <anchorfile>class_history_view.html</anchorfile>
+      <anchor>a35e290bf845383b08d610142445fe0a6</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>focusGained</name>
       <anchorfile>class_history_view.html</anchorfile>
-      <anchor>abc2539689128bb57d3e2157f1994c746</anchor>
-      <arglist>(FocusChangeType cause) override</arglist>
+      <anchor>af6ef298ea735c4300e5d761526bd3167</anchor>
+      <arglist>(juce::Component::FocusChangeType cause) override</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -638,8 +667,8 @@
       <type></type>
       <name>InputView</name>
       <anchorfile>class_input_view.html</anchorfile>
-      <anchor>ad40c9956a5db3754ea65b7331f214a78</anchor>
-      <arglist>(juce::ValueTree stateToUse)</arglist>
+      <anchor>aba9e0d1881849c9bd74c3637974c2691</anchor>
+      <arglist>(TITModel &amp;modelToUse)</arglist>
     </member>
     <member kind="function">
       <type></type>
@@ -647,13 +676,6 @@
       <anchorfile>class_input_view.html</anchorfile>
       <anchor>a7a321aa4cee4957bce205d6244cdc900</anchor>
       <arglist>() override</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>paint</name>
-      <anchorfile>class_input_view.html</anchorfile>
-      <anchor>af9d2ed6fcc44b9f4be14fa787888f677</anchor>
-      <arglist>(juce::Graphics &amp;g) override</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -666,15 +688,8 @@
       <type>void</type>
       <name>focusGained</name>
       <anchorfile>class_input_view.html</anchorfile>
-      <anchor>a00ef58bae1973923f2dd0628a9e8c884</anchor>
-      <arglist>(FocusChangeType cause) override</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>focusOfChildComponentChanged</name>
-      <anchorfile>class_input_view.html</anchorfile>
-      <anchor>a18143fcf8f751421a62f8bd58bf1d0d8</anchor>
-      <arglist>(FocusChangeType cause) override</arglist>
+      <anchor>a993a7f3a46ce24fd453e09c4f6ac279d</anchor>
+      <arglist>(juce::Component::FocusChangeType cause) override</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -728,38 +743,6 @@
       <anchorfile>class_menu_view.html</anchorfile>
       <anchor>ac58cdeafd891fadf74de9ac6e52abddd</anchor>
       <arglist>(const juce::KeyPress &amp;key) override</arglist>
-    </member>
-  </compound>
-  <compound kind="class">
-    <name>SearchBar</name>
-    <filename>class_search_bar.html</filename>
-    <member kind="function">
-      <type></type>
-      <name>SearchBar</name>
-      <anchorfile>class_search_bar.html</anchorfile>
-      <anchor>a56cf88f30db41cdf22b15b948f98616d</anchor>
-      <arglist>(juce::ValueTree stateToUse)</arglist>
-    </member>
-    <member kind="function">
-      <type></type>
-      <name>~SearchBar</name>
-      <anchorfile>class_search_bar.html</anchorfile>
-      <anchor>a317f4fd0b0b5639e6477bf33c3848b13</anchor>
-      <arglist>() override</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>resized</name>
-      <anchorfile>class_search_bar.html</anchorfile>
-      <anchor>abd9731ed4d55d41ee5d35d92de9247b2</anchor>
-      <arglist>() override</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>focusGained</name>
-      <anchorfile>class_search_bar.html</anchorfile>
-      <anchor>aeea7e6253fc2f3638cc21f1968a0f90e</anchor>
-      <arglist>(FocusChangeType cause) override</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -861,8 +844,8 @@
       <type>void</type>
       <name>focusGained</name>
       <anchorfile>class_text_view.html</anchorfile>
-      <anchor>a187fa817dc72bef75b6f5fa2ab18cf90</anchor>
-      <arglist>(FocusChangeType cause) override</arglist>
+      <anchor>a604f29cccae65fc650d439c8106e04eb</anchor>
+      <arglist>(juce::Component::FocusChangeType cause) override</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -879,8 +862,8 @@
       <type></type>
       <name>TimelinePane</name>
       <anchorfile>class_timeline_pane.html</anchorfile>
-      <anchor>a2c1b1e8b16597504f2a3a0b1a9c8b30e</anchor>
-      <arglist>(juce::ValueTree stateToUse)</arglist>
+      <anchor>a5098d9343a2f3fe6434f85d44b2346bf</anchor>
+      <arglist>(jam::Model &amp;modelToUse, juce::ValueTree parentState, jam::UUID uuid)</arglist>
     </member>
     <member kind="function">
       <type></type>
@@ -904,6 +887,20 @@
       <arglist>() override</arglist>
     </member>
     <member kind="function">
+      <type>void</type>
+      <name>focusGained</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>ae6b5a361cea1d83bedabbc5e1e5398fd</anchor>
+      <arglist>(juce::Component::FocusChangeType cause) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>focusLost</name>
+      <anchorfile>class_timeline_pane.html</anchorfile>
+      <anchor>a1f30413865103cb070a0498353fe3aee</anchor>
+      <arglist>(juce::Component::FocusChangeType cause) override</arglist>
+    </member>
+    <member kind="function">
       <type>bool</type>
       <name>keyPressed</name>
       <anchorfile>class_timeline_pane.html</anchorfile>
@@ -920,6 +917,13 @@
       <anchorfile>class_t_i_t_git_processor.html</anchorfile>
       <anchor>a2943f00a02e54a312afae0c00ae45082</anchor>
       <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~TITGitProcessor</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>afcf17eec582e626053bb2b86997ca46d</anchor>
+      <arglist>() override</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -1465,6 +1469,13 @@
       <arglist>()</arglist>
     </member>
     <member kind="function" static="yes">
+      <type>static juce::Identifier</type>
+      <name>toKeyType</name>
+      <anchorfile>class_t_i_t_model.html</anchorfile>
+      <anchor>aa85048f9df034e0768a94954db860c52</anchor>
+      <arglist>(std::string_view name)</arglist>
+    </member>
+    <member kind="function" static="yes">
       <type>static juce::ValueTree</type>
       <name>getActiveCommit</name>
       <anchorfile>class_t_i_t_model.html</anchorfile>
@@ -1729,6 +1740,27 @@
       <arglist>(juce::Graphics &amp;g, juce::Label &amp;label) override</arglist>
     </member>
     <member kind="function">
+      <type>int</type>
+      <name>getMinimumScrollbarThumbSize</name>
+      <anchorfile>class_t_i_t_style.html</anchorfile>
+      <anchor>a83b55bdc579a249b7851f50f6b3f1f4a</anchor>
+      <arglist>(juce::ScrollBar &amp;scrollbar) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>drawScrollbar</name>
+      <anchorfile>class_t_i_t_style.html</anchorfile>
+      <anchor>a8b1e16f07debc98ee9e7946618d34ed0</anchor>
+      <arglist>(juce::Graphics &amp;g, juce::ScrollBar &amp;scrollbar, int x, int y, int width, int height, bool isScrollbarVertical, int thumbStartPosition, int thumbSize, bool isMouseOver, bool isMouseDown) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>drawBracketedShortcut</name>
+      <anchorfile>class_t_i_t_style.html</anchorfile>
+      <anchor>a488a03101f183b2ceb3730fe2036b6cf</anchor>
+      <arglist>(juce::Graphics &amp;g, juce::Rectangle&lt; int &gt; area, const juce::String &amp;text, juce::Colour bracketColour, juce::Colour textColour) const</arglist>
+    </member>
+    <member kind="function">
       <type>std::optional&lt; jam::AttributedGraphics &gt;</type>
       <name>getLineGraphics</name>
       <anchorfile>class_t_i_t_style.html</anchorfile>
@@ -1769,10 +1801,17 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>lookAndFeelChanged</name>
+      <anchorfile>class_t_i_t_view.html</anchorfile>
+      <anchor>acdce7ceb0f8197b6da9032d951e3a139</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>focusGained</name>
       <anchorfile>class_t_i_t_view.html</anchorfile>
-      <anchor>aded888c3dcfa18eddc9987c558518885</anchor>
-      <arglist>(FocusChangeType cause) override</arglist>
+      <anchor>a6f1dab870e195b7b4fe7e0253ad78f05</anchor>
+      <arglist>(juce::Component::FocusChangeType cause) override</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -1824,8 +1863,8 @@
       <type></type>
       <name>ViewerPane</name>
       <anchorfile>class_viewer_pane.html</anchorfile>
-      <anchor>a1808aedf20157f6f6ac990db5273031f</anchor>
-      <arglist>(juce::ValueTree stateToUse, jam::Registry::Getters &amp;patchGetters, jam::Registry::Events &amp;patchEvents)</arglist>
+      <anchor>a8c6af614fd8c0883e455e6a1e06873cd</anchor>
+      <arglist>(jam::Model &amp;modelToUse, juce::ValueTree parentState, jam::UUID uuid, jam::Registry::Getters &amp;patchGetters, jam::Registry::Events &amp;patchEvents)</arglist>
     </member>
     <member kind="function">
       <type></type>
@@ -1852,8 +1891,8 @@
       <type>void</type>
       <name>focusGained</name>
       <anchorfile>class_viewer_pane.html</anchorfile>
-      <anchor>a1dc2b8c92b13ab3fa6e8397e4586fc6a</anchor>
-      <arglist>(FocusChangeType cause) override</arglist>
+      <anchor>aeeb3952287415d0b72ad079aca1521dc</anchor>
+      <arglist>(juce::Component::FocusChangeType cause) override</arglist>
     </member>
     <member kind="function">
       <type>void</type>

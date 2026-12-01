@@ -26,9 +26,9 @@ Switch `tests/repo/` to any state with `./tests/switch-state.sh <state>` (run `.
 +--------+--------------------+---------------------+---------------------------------------------------+-------------------------------------------------------------------+--------+
 | CLI-06 | Stale markers      | `stale-markers`     | Launch `tit` in `tests/repo/`                     | Cleans stale `TIT_TIME_TRAVEL` on branch, detects `Normal`        | [ ]    |
 +--------+--------------------+---------------------+---------------------------------------------------+-------------------------------------------------------------------+--------+
-| CLI-07 | First-run config   | `in-sync-clean`     | Delete `~/.config/tit/{user.md,themes/gfx/theme.md}`, launch `tit` | Creates valid `user.md` (`## preferences`, `## keys`) and `themes/gfx/theme.md` | [ ] |
+| CLI-07 | First-run config   | `in-sync-clean`     | Delete `~/.config/tit/{settings.md,themes/gfx/theme.md}`, launch `tit` | Creates valid `settings.md` (`## preferences`, `## keys`) and `themes/gfx/theme.md` | [ ] |
 +--------+--------------------+---------------------+---------------------------------------------------+-------------------------------------------------------------------+--------+
-| CLI-08 | Invalid user.md    | `in-sync-clean`     | Break a row in `~/.config/tit/user.md`            | Falls back to built-in defaults, footer shows file + line error   | [ ]    |
+| CLI-08 | Invalid settings.md    | `in-sync-clean`     | Break a row in `~/.config/tit/settings.md`            | Falls back to built-in defaults, footer shows file + line error   | [ ]    |
 +--------+--------------------+---------------------+---------------------------------------------------+-------------------------------------------------------------------+--------+
 | CLI-09 | Invalid theme.md   | `in-sync-clean`     | Break a row in `~/.config/tit/themes/gfx/theme.md` | Falls back to built-in style, footer shows file + line error      | [ ]    |
 +--------+--------------------+---------------------+---------------------------------------------------+-------------------------------------------------------------------+--------+
@@ -226,13 +226,13 @@ Switch `tests/repo/` to any state with `./tests/switch-state.sh <state>` (run `.
 +--------+--------------------+---------------------+---------------------------------------------------+-------------------------------------------------------------------+--------+
 | CF-04  | Clone subdir       | `not-repo`          | Press `c` -> `2`, enter `../remote.git`, `return` | Clones into new subfolder                                         | [ ]    |
 +--------+--------------------+---------------------+---------------------------------------------------+-------------------------------------------------------------------+--------+
-| CF-05  | Preferences toggle | `in-sync-clean`     | Press `/` -> `p`, toggle auto-update              | Updates `~/.config/tit/user.md` cell live, timer updates          | [ ]    |
+| CF-05  | Preferences toggle | `in-sync-clean`     | Press `/` -> `p`, toggle auto-update              | Updates `~/.config/tit/settings.md` cell live, timer updates          | [ ]    |
 +--------+--------------------+---------------------+---------------------------------------------------+-------------------------------------------------------------------+--------+
-| CF-06  | Interval adjust    | `in-sync-clean`     | In preferences press `=`, `-`, `+`, `_`           | Clamps interval between 1 and 60 min, persists to `user.md`       | [ ]    |
+| CF-06  | Interval adjust    | `in-sync-clean`     | In preferences press `=`, `-`, `+`, `_`           | Clamps interval between 1 and 60 min, persists to `settings.md`       | [ ]    |
 +--------+--------------------+---------------------+---------------------------------------------------+-------------------------------------------------------------------+--------+
 | CF-07  | Theme live reload  | `in-sync-clean`     | Edit colour in `~/.config/tit/themes/gfx/theme.md` | UI repaints with new colour without restart                       | [ ]    |
 +--------+--------------------+---------------------+---------------------------------------------------+-------------------------------------------------------------------+--------+
-| CF-08  | Key live reload    | `in-sync-dirty`     | Change `commit` from `c` to `k` in `user.md`      | `k` opens commit input, `c` does nothing, no restart              | [ ]    |
+| CF-08  | Key live reload    | `in-sync-dirty`     | Change `commit` from `c` to `k` in `settings.md`      | `k` opens commit input, `c` does nothing, no restart              | [ ]    |
 +--------+--------------------+---------------------+---------------------------------------------------+-------------------------------------------------------------------+--------+
 | CF-09  | Input vim modes    | `in-sync-dirty`     | Open commit box, test `i`/`a`/`esc`/`u`/`ctrl+r`/`return` | Full modal editing works, `esc` cancels, `return` submits         | [ ] |
 +--------+--------------------+---------------------+---------------------------------------------------+-------------------------------------------------------------------+--------+

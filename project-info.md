@@ -234,7 +234,7 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 +=============+================================+==============================================+
 | styleSheet  | Source/style.css               | Stylesheet, embedded as BinaryData           |
 | menu        | Source/menu.md                 | Menu texts, embedded as BinaryData           |
-| user        | Source/user.md                 | Default preferences, embedded as BinaryData  |
+| settings    | Source/settings.md             | Default preferences, embedded as BinaryData  |
 | theme       | Source/theme.md                | Default theme header, embedded as BinaryData |
 | gitIgnore   | Source/gitignore               | Default .gitignore, embedded as BinaryData   |
 | logo        | Assets/tit_logo.svg            | TIT logo, embedded as BinaryData             |
@@ -297,7 +297,7 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | **State** -- the state of the repository decides the menu. An action that git would reject is not in the menu.                                                                              |
 +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| **Menus and keys** -- one menu for each operation state. Every key is a row of ~/.config/tit/user.md.                                                                                       |
+| **Menus and keys** -- one menu for each operation state. Every key is a row of ~/.config/tit/settings.md.                                                                                   |
 +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | **History** -- one browser: the commits, the files of a commit, the diff of a file. Search, function history, incoming and outgoing commits, and working tree changes use the same browser. |
 +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+

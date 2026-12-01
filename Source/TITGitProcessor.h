@@ -16,7 +16,7 @@
  * Background jobs serialize commit, file, branch, conflict, rebase, and preview records
  * through a lock-free `jam::ByteFIFO` (`records`) drained onto `TITModel::state` by `setRecords()`.
  */
-class TITGitProcessor
+class TITGitProcessor : private juce::AsyncUpdater
 {
 public:
     static constexpr int numVersions { 3 }; ///< Number of merge conflict stages (base, ours, theirs).
@@ -24,6 +24,9 @@ public:
 
     /** @brief Constructs the git processor and binds PTY run chains and feed-completion handlers. */
     TITGitProcessor();
+
+    /** @brief Cancels pending async record-drain updates before destruction. */
+    ~TITGitProcessor() override;
 
     /** @brief Prepares the record FIFO, console PTY chain, and `Id::directory` refresh attachment. */
     void prepare();
@@ -418,14 +421,15 @@ public:
     std::array<TITRunProcessor, numVersions> versions; ///< Three-way conflict preview PTY chains.
 
 private:
+    void handleAsyncUpdate() override;
     void addJob();
     void runNextCommandLine();
     void setDirectory (const juce::File& folder);
     void registerFeedCompletion();
     void setGit (const juce::File& directory) const;
     void setRepositoryGit (const juce::File& directory) const;
-    void setBranchRows (const juce::File& directory, const std::optional<juce::String>& branch, bool hasRemote) const;
-    void setCommitRows (const juce::File& directory, const std::optional<juce::String>& head) const;
+    void setBranchRows (const juce::File& directory, const std::optional<juce::String>& branch, bool hasRemote, bool hasUpstreamBranch, const juce::String& remoteUrl, const juce::String& remoteHead) const;
+    void setCommitRows (const juce::File& directory, const std::optional<juce::String>& head, bool isDetached) const;
     void setLfsRows (const juce::File& directory) const;
     void setProtocolRows (const juce::File& directory, const juce::String& titStash) const;
     void setTimeline (int commitsAhead, int commitsBehind, bool hasTimeline) const;
@@ -446,8 +450,6 @@ private:
     static std::pair<int, int> getCommitCounts (const juce::File& directory, const juce::String& branch);
     static std::pair<int, int> getLeftRightCounts (const juce::File& directory, const juce::String& range);
     static bool hasSshKey();
-    static bool hasUpstream (const juce::File& directory, const juce::String& branch);
-    static bool isLfsReady (const juce::File& directory);
     static std::pair<int, std::string> getResult (const juce::File& directory, const jam::Strings& arguments, const std::function<void (std::string_view)>& onChunk = {});
     static std::optional<juce::String> getOutput (const juce::File& directory, const jam::Strings& arguments);
     static std::string getOutputText (const juce::File& directory, const jam::Strings& arguments);
@@ -533,7 +535,11 @@ private:
     const juce::Identifier titTag { jam::Format::toType (Id::tit) };
     const juce::Identifier gitTag { jam::Format::toType (Id::git) };
     TITModel& model;
+    static constexpr int maxRecordsPerTick { 64 };
+    static constexpr int shutdownTimeoutMs { 5000 };
+    std::atomic<uint64_t> directoryGeneration { 0 };
     juce::ThreadPool pool { juce::ThreadPool::Options{}.withNumberOfThreads (threadCount) };
+    juce::ThreadPool fetchPool { juce::ThreadPool::Options{}.withNumberOfThreads (threadCount) };
     std::optional<jam::Model::ParameterAttachment> directoryAttachment;
     juce::StringArray pendingCommandLines;
     juce::StringArray pendingFallbackCommandLines;

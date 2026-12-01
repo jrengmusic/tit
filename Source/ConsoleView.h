@@ -33,7 +33,7 @@ public:
      * @brief Forwards keyboard focus to the inner `jam::TextEditor`.
      * @param cause  Reason for the focus change.
      */
-    void focusGained (FocusChangeType cause) override;
+    void focusGained (juce::Component::FocusChangeType cause) override;
 
     /**
      * @brief Sets the active `map::EditorMode` of the inner `jam::TextEditor`.

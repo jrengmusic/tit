@@ -9,7 +9,7 @@
 ## identifiers
 
 ```
-@brief TIT vocabulary — the words of the titc command line and of the state tree.
+@brief TIT vocabulary — the words of the tit command line and of the state tree.
 ```
 
 +------+------------------------+--------------------------+-------------+
@@ -157,7 +157,6 @@
 | @id  | treeIndent             | `treeIndent`             |             |
 | @id  | searchRows             | `searchRows`             |             |
 | @id  | singleLineInputRows    | `singleLineInputRows`    |             |
-| @id  | paneBorderCells        | `paneBorderCells`        |             |
 | @id  | splitStep              | `splitStep`              |             |
 | @id  | historyMatrix          | `historyMatrix`          |             |
 | @id  | navigationCommand      | `navigationCommand`      |             |

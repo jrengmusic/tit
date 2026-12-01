@@ -2,8 +2,7 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="class_viewer_pane" kind="class" language="C++" prot="public">
     <compoundname>ViewerPane</compoundname>
-    <basecompoundref prot="public" virt="non-virtual">juce::Component</basecompoundref>
-    <basecompoundref prot="public" virt="non-virtual">jam::Model::Component&lt; ViewerPane &gt;</basecompoundref>
+    <basecompoundref prot="public" virt="non-virtual">jam::PaneComponent</basecompoundref>
     <basecompoundref prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
     <includes refid="_viewer_pane_8h" local="no">ViewerPane.h</includes>
     <sectiondef kind="private-static-attrib">
@@ -20,7 +19,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ViewerPane.h" line="58" column="26" bodyfile="Source/ViewerPane.h" bodystart="58" bodyend="58"/>
+        <location file="Source/ViewerPane.h" line="76" column="26" bodyfile="Source/ViewerPane.h" bodystart="76" bodyend="76"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -36,7 +35,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ViewerPane.h" line="59" column="17" bodyfile="Source/ViewerPane.h" bodystart="59" bodyend="-1"/>
+        <location file="Source/ViewerPane.h" line="77" column="17" bodyfile="Source/ViewerPane.h" bodystart="77" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_viewer_pane_1af39fbb30dfcbe22ecb6fe95c92fde8a7" prot="private" static="no" mutable="no">
         <type>jam::TextEditor</type>
@@ -50,7 +49,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ViewerPane.h" line="60" column="21" bodyfile="Source/ViewerPane.h" bodystart="60" bodyend="-1"/>
+        <location file="Source/ViewerPane.h" line="78" column="21" bodyfile="Source/ViewerPane.h" bodystart="78" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_viewer_pane_1aabd89b6967f24f1db97d11d537b7b59c" prot="private" static="no" mutable="no">
         <type>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(juce::ValueTree &amp;)&gt;</type>
@@ -64,7 +63,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ViewerPane.h" line="61" column="24" bodyfile="Source/ViewerPane.h" bodystart="61" bodyend="-1"/>
+        <location file="Source/ViewerPane.h" line="79" column="24" bodyfile="Source/ViewerPane.h" bodystart="79" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_viewer_pane_1a845a939133d11545f4c540279fbc6b5b" prot="private" static="no" mutable="no">
         <type>jam::Function::Map&lt; int, jam::Function::pointerCapacity, void()&gt;</type>
@@ -78,19 +77,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ViewerPane.h" line="62" column="24" bodyfile="Source/ViewerPane.h" bodystart="62" bodyend="-1"/>
+        <location file="Source/ViewerPane.h" line="80" column="24" bodyfile="Source/ViewerPane.h" bodystart="80" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="class_viewer_pane_1a1808aedf20157f6f6ac990db5273031f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_viewer_pane_1a8c6af614fd8c0883e455e6a1e06873cd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>ViewerPane::ViewerPane</definition>
-        <argsstring>(juce::ValueTree stateToUse, jam::Registry::Getters &amp;patchGetters, jam::Registry::Events &amp;patchEvents)</argsstring>
+        <argsstring>(jam::Model &amp;modelToUse, juce::ValueTree parentState, jam::UUID uuid, jam::Registry::Getters &amp;patchGetters, jam::Registry::Events &amp;patchEvents)</argsstring>
         <name>ViewerPane</name>
         <qualifiedname>ViewerPane::ViewerPane</qualifiedname>
         <param>
+          <type>jam::Model &amp;</type>
+          <declname>modelToUse</declname>
+        </param>
+        <param>
           <type>juce::ValueTree</type>
-          <declname>stateToUse</declname>
+          <declname>parentState</declname>
+        </param>
+        <param>
+          <type>jam::UUID</type>
+          <declname>uuid</declname>
         </param>
         <param>
           <type>jam::Registry::Getters &amp;</type>
@@ -101,15 +108,31 @@
           <declname>patchEvents</declname>
         </param>
         <briefdescription>
-<para>Constructs the viewer bound to <computeroutput>stateToUse</computeroutput> and <computeroutput>patchGetters</computeroutput> / <computeroutput>patchEvents</computeroutput>. </para>
+<para>Constructs the viewer pane under <computeroutput>parentState</computeroutput> with identity <computeroutput>uuid</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>stateToUse</parametername>
+<parametername>modelToUse</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Root <computeroutput>TITModel::state</computeroutput> tree. </para>
+<para>Owning <computeroutput>jam::Model</computeroutput> whose <computeroutput>state</computeroutput> holds <computeroutput>patch</computeroutput>, <computeroutput>metadataStub</computeroutput>, and <computeroutput>splitPreviewText</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>parentState</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><computeroutput>MatrixComponent</computeroutput> state tree owning this pane row. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>uuid</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique pane identifier within <computeroutput><ref refid="class_history_view" kindref="compound">HistoryView</ref></computeroutput>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -117,7 +140,7 @@
 <parametername>patchGetters</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Getter registry of <computeroutput><ref refid="class_t_i_t_git_processor_1a65135ff0f8279d22479f28937e8a5c44" kindref="member">TITGitProcessor::patch</ref></computeroutput>. </para>
+<para>Lock-free PTY getters for the <computeroutput>patch</computeroutput> <computeroutput><ref refid="class_console_view" kindref="compound">ConsoleView</ref></computeroutput>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -125,7 +148,7 @@
 <parametername>patchEvents</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Event registry of <computeroutput><ref refid="class_t_i_t_git_processor_1a65135ff0f8279d22479f28937e8a5c44" kindref="member">TITGitProcessor::patch</ref></computeroutput>. </para>
+<para>PTY event map for the <computeroutput>patch</computeroutput> <computeroutput><ref refid="class_console_view" kindref="compound">ConsoleView</ref></computeroutput>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -133,7 +156,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ViewerPane.h" line="27" column="5"/>
+        <location file="Source/ViewerPane.h" line="28" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_viewer_pane_1a04be4a59f8c22b2dc1f6b77aa02e55f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -142,14 +165,13 @@
         <name>~ViewerPane</name>
         <qualifiedname>ViewerPane::~ViewerPane</qualifiedname>
         <briefdescription>
-<para>Destructor detaching the <computeroutput>ValueTree</computeroutput> listener. </para>
+<para>Detaches the <computeroutput>ValueTree</computeroutput> listener from <computeroutput>model.state</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
-<para>Destructor detaching the <computeroutput>ValueTree</computeroutput> listener. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ViewerPane.h" line="31" column="5"/>
+        <location file="Source/ViewerPane.h" line="32" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_viewer_pane_1af595157d2c0fb2795bb5cee393fed4b5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -162,7 +184,7 @@
           <declname>g</declname>
         </param>
         <briefdescription>
-<para>Paints optional rename banner and binary/large metadata stub card. </para>
+<para>Paints the <computeroutput>jam::PaneComponent</computeroutput> border, rename banner, and centered metadata stub card. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -178,7 +200,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ViewerPane.h" line="36" column="10"/>
+        <location file="Source/ViewerPane.h" line="38" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_viewer_pane_1a64c7cb468a30077929fad3eff4a65d2e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -187,26 +209,26 @@
         <name>resized</name>
         <qualifiedname>ViewerPane::resized</qualifiedname>
         <briefdescription>
-<para>Lays out the active viewer editor and publishes <computeroutput>Id::viewerWidth</computeroutput> to <computeroutput>state</computeroutput>. </para>
+<para>Lays out <computeroutput>consoleView</computeroutput> and <computeroutput>splitEditor</computeroutput> inside <computeroutput>getContentBounds()</computeroutput> and publishes <computeroutput>Id::viewerWidth</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ViewerPane.h" line="39" column="10"/>
+        <location file="Source/ViewerPane.h" line="41" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_viewer_pane_1a1dc2b8c92b13ab3fa6e8397e4586fc6a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_viewer_pane_1aeeb3952287415d0b72ad079aca1521dc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void ViewerPane::focusGained</definition>
-        <argsstring>(FocusChangeType cause) override</argsstring>
+        <argsstring>(juce::Component::FocusChangeType cause) override</argsstring>
         <name>focusGained</name>
         <qualifiedname>ViewerPane::focusGained</qualifiedname>
         <param>
-          <type>FocusChangeType</type>
+          <type>juce::Component::FocusChangeType</type>
           <declname>cause</declname>
         </param>
         <briefdescription>
-<para>Forwards keyboard focus to the visible viewer editor. </para>
+<para>Repaints the focused border and forwards keyboard focus to the active editor child. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -222,7 +244,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ViewerPane.h" line="45" column="10"/>
+        <location file="Source/ViewerPane.h" line="47" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_viewer_pane_1ab577ad50e3fc31cf3cae71e5c0a9e8ca" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -235,7 +257,7 @@
           <declname>event</declname>
         </param>
         <briefdescription>
-<para>Copies the active commit short SHA when clicking the header line. </para>
+<para>Copies the active short commit hash when left-clicking the top border bar. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -243,7 +265,7 @@
 <parametername>event</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Mouse event in local coordinates. </para>
+<para>Mouse event details. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -251,7 +273,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ViewerPane.h" line="51" column="10"/>
+        <location file="Source/ViewerPane.h" line="53" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -270,12 +292,31 @@
           <declname>property</declname>
         </param>
         <briefdescription>
+<para>Dispatches <computeroutput>model.state</computeroutput> property changes through <computeroutput>events</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>tree</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Changed <computeroutput>ValueTree</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>property</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Changed property identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ViewerPane.h" line="53" column="10"/>
+        <location file="Source/ViewerPane.h" line="61" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_viewer_pane_1a9ab783a87c6f82e50756c6f938e69e69" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -284,12 +325,13 @@
         <name>registerEvents</name>
         <qualifiedname>ViewerPane::registerEvents</qualifiedname>
         <briefdescription>
+<para>Populates the <computeroutput>navigation</computeroutput> and <computeroutput>events</computeroutput> dispatch maps. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ViewerPane.h" line="54" column="10"/>
+        <location file="Source/ViewerPane.h" line="64" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_viewer_pane_1af3abf51efdb5532ed619d429df3486b1" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -298,12 +340,13 @@
         <name>setEditors</name>
         <qualifiedname>ViewerPane::setEditors</qualifiedname>
         <briefdescription>
+<para>Toggles <computeroutput>consoleView</computeroutput> and <computeroutput>splitEditor</computeroutput> visibility from <computeroutput>metadataStub[Id::isActive]</computeroutput> and <computeroutput>Id::splitPreviewText</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ViewerPane.h" line="55" column="10"/>
+        <location file="Source/ViewerPane.h" line="67" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_viewer_pane_1ab58b56d301d1e7bf5a0be3976e234c94" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -320,16 +363,35 @@
           <declname>direction</declname>
         </param>
         <briefdescription>
+<para>Scrolls <computeroutput>splitEditor</computeroutput> to the next or previous line containing <computeroutput>needle</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>needle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Case-insensitive search substring (<computeroutput>@@</computeroutput> for hunks or <computeroutput>Id::filterText</computeroutput>). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>direction</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Positive for forward, negative for backward. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ViewerPane.h" line="56" column="10"/>
+        <location file="Source/ViewerPane.h" line="74" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Projects Split/Inline diffs, full files, and binary/large metadata stubs from <computeroutput>TITModel::state</computeroutput>. </para>
+<para><computeroutput>jam::PaneComponent</computeroutput> leaf that hosts <computeroutput><ref refid="class_console_view" kindref="compound">ConsoleView</ref></computeroutput> (inline diff / full file), <computeroutput>splitEditor</computeroutput> (side-by-side diff), and binary/LFS metadata stubs. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
@@ -339,18 +401,13 @@
         <link refid="class_viewer_pane"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="3" relation="public-inheritance">
+        <childnode refid="3" relation="private-inheritance">
         </childnode>
-        <childnode refid="4" relation="private-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>jam::Model::Component&lt; ViewerPane &gt;</label>
       </node>
       <node id="2">
-        <label>juce::Component</label>
+        <label>jam::PaneComponent</label>
       </node>
-      <node id="4">
+      <node id="3">
         <label>juce::ValueTree::Listener</label>
       </node>
     </inheritancegraph>
@@ -360,26 +417,21 @@
         <link refid="class_viewer_pane"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="3" relation="public-inheritance">
+        <childnode refid="3" relation="private-inheritance">
         </childnode>
-        <childnode refid="4" relation="private-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>jam::Model::Component&lt; ViewerPane &gt;</label>
       </node>
       <node id="2">
-        <label>juce::Component</label>
+        <label>jam::PaneComponent</label>
       </node>
-      <node id="4">
+      <node id="3">
         <label>juce::ValueTree::Listener</label>
       </node>
     </collaborationgraph>
-    <location file="Source/ViewerPane.h" line="16" column="1" bodyfile="Source/ViewerPane.h" bodystart="19" bodyend="65"/>
+    <location file="Source/ViewerPane.h" line="16" column="1" bodyfile="Source/ViewerPane.h" bodystart="18" bodyend="83"/>
     <listofallmembers>
       <member refid="class_viewer_pane_1ab25892b1cfb6847cc01900ff3b666a36" prot="private" virt="non-virtual"><scope>ViewerPane</scope><name>consoleView</name></member>
       <member refid="class_viewer_pane_1aabd89b6967f24f1db97d11d537b7b59c" prot="private" virt="non-virtual"><scope>ViewerPane</scope><name>events</name></member>
-      <member refid="class_viewer_pane_1a1dc2b8c92b13ab3fa6e8397e4586fc6a" prot="public" virt="non-virtual"><scope>ViewerPane</scope><name>focusGained</name></member>
+      <member refid="class_viewer_pane_1aeeb3952287415d0b72ad079aca1521dc" prot="public" virt="non-virtual"><scope>ViewerPane</scope><name>focusGained</name></member>
       <member refid="class_viewer_pane_1ab58b56d301d1e7bf5a0be3976e234c94" prot="private" virt="non-virtual"><scope>ViewerPane</scope><name>jumpToPattern</name></member>
       <member refid="class_viewer_pane_1a5ad000b80d7d7a449fefff45aed02db4" prot="private" virt="non-virtual"><scope>ViewerPane</scope><name>metadataCardHeight</name></member>
       <member refid="class_viewer_pane_1ab577ad50e3fc31cf3cae71e5c0a9e8ca" prot="public" virt="non-virtual"><scope>ViewerPane</scope><name>mouseDown</name></member>
@@ -390,7 +442,7 @@
       <member refid="class_viewer_pane_1af3abf51efdb5532ed619d429df3486b1" prot="private" virt="non-virtual"><scope>ViewerPane</scope><name>setEditors</name></member>
       <member refid="class_viewer_pane_1af39fbb30dfcbe22ecb6fe95c92fde8a7" prot="private" virt="non-virtual"><scope>ViewerPane</scope><name>splitEditor</name></member>
       <member refid="class_viewer_pane_1a1547935396e805a2df100b676af0f554" prot="private" virt="non-virtual"><scope>ViewerPane</scope><name>valueTreePropertyChanged</name></member>
-      <member refid="class_viewer_pane_1a1808aedf20157f6f6ac990db5273031f" prot="public" virt="non-virtual"><scope>ViewerPane</scope><name>ViewerPane</name></member>
+      <member refid="class_viewer_pane_1a8c6af614fd8c0883e455e6a1e06873cd" prot="public" virt="non-virtual"><scope>ViewerPane</scope><name>ViewerPane</name></member>
       <member refid="class_viewer_pane_1a04be4a59f8c22b2dc1f6b77aa02e55f9" prot="public" virt="non-virtual"><scope>ViewerPane</scope><name>~ViewerPane</name></member>
     </listofallmembers>
   </compounddef>

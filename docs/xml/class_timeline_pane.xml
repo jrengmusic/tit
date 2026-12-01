@@ -2,8 +2,7 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="class_timeline_pane" kind="class" language="C++" prot="public">
     <compoundname>TimelinePane</compoundname>
-    <basecompoundref prot="public" virt="non-virtual">juce::Component</basecompoundref>
-    <basecompoundref prot="public" virt="non-virtual">jam::Model::Component&lt; TimelinePane &gt;</basecompoundref>
+    <basecompoundref prot="public" virt="non-virtual">jam::PaneComponent</basecompoundref>
     <basecompoundref prot="private" virt="non-virtual">juce::ListBoxModel</basecompoundref>
     <basecompoundref prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
     <includes refid="_timeline_pane_8h" local="no">TimelinePane.h</includes>
@@ -21,7 +20,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="57" column="26" bodyfile="Source/TimelinePane.h" bodystart="57" bodyend="57"/>
+        <location file="Source/TimelinePane.h" line="128" column="26" bodyfile="Source/TimelinePane.h" bodystart="128" bodyend="128"/>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1abef1baeeeb57a17a61021bbce7e7af54" prot="private" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
@@ -36,7 +35,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="58" column="26" bodyfile="Source/TimelinePane.h" bodystart="58" bodyend="58"/>
+        <location file="Source/TimelinePane.h" line="129" column="26" bodyfile="Source/TimelinePane.h" bodystart="129" bodyend="129"/>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1ac72392fddc3721453cc37b7792212158" prot="private" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
@@ -51,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="59" column="26" bodyfile="Source/TimelinePane.h" bodystart="59" bodyend="59"/>
+        <location file="Source/TimelinePane.h" line="130" column="26" bodyfile="Source/TimelinePane.h" bodystart="130" bodyend="130"/>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1a9d20c1d744b0ad608275130a35888be7" prot="private" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
@@ -66,7 +65,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="60" column="26" bodyfile="Source/TimelinePane.h" bodystart="60" bodyend="60"/>
+        <location file="Source/TimelinePane.h" line="131" column="26" bodyfile="Source/TimelinePane.h" bodystart="131" bodyend="131"/>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1a1d4bd721e97c086ffb3232f6d464b97e" prot="private" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
@@ -81,7 +80,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="61" column="26" bodyfile="Source/TimelinePane.h" bodystart="61" bodyend="61"/>
+        <location file="Source/TimelinePane.h" line="132" column="26" bodyfile="Source/TimelinePane.h" bodystart="132" bodyend="132"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -98,7 +97,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="63" column="19" bodyfile="Source/TimelinePane.h" bodystart="63" bodyend="63"/>
+        <location file="Source/TimelinePane.h" line="134" column="19" bodyfile="Source/TimelinePane.h" bodystart="134" bodyend="134"/>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1a7dbb2d36f6e9c0aa81776281a1be361c" prot="private" static="no" mutable="no">
         <type>std::vector&lt; int &gt;</type>
@@ -112,7 +111,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="64" column="17" bodyfile="Source/TimelinePane.h" bodystart="64" bodyend="-1"/>
+        <location file="Source/TimelinePane.h" line="135" column="17" bodyfile="Source/TimelinePane.h" bodystart="135" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1afd640ad748683b0269cca2b2d2072003" prot="private" static="no" mutable="no">
         <type>jam::Fuzzy::Slab</type>
@@ -126,7 +125,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="65" column="22" bodyfile="Source/TimelinePane.h" bodystart="65" bodyend="-1"/>
+        <location file="Source/TimelinePane.h" line="136" column="22" bodyfile="Source/TimelinePane.h" bodystart="136" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1a107ec8c3ffe5d691a344f658df896324" prot="private" static="no" mutable="no">
         <type>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(juce::ValueTree &amp;)&gt;</type>
@@ -140,7 +139,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="66" column="24" bodyfile="Source/TimelinePane.h" bodystart="66" bodyend="-1"/>
+        <location file="Source/TimelinePane.h" line="137" column="24" bodyfile="Source/TimelinePane.h" bodystart="137" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1a0f9b8204106662889487c1d24876928f" prot="private" static="no" mutable="no">
         <type>jam::Function::Map&lt; int, jam::Function::pointerCapacity, void()&gt;</type>
@@ -154,30 +153,54 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="67" column="24" bodyfile="Source/TimelinePane.h" bodystart="67" bodyend="-1"/>
+        <location file="Source/TimelinePane.h" line="138" column="24" bodyfile="Source/TimelinePane.h" bodystart="138" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="class_timeline_pane_1a2c1b1e8b16597504f2a3a0b1a9c8b30e" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_timeline_pane_1a5098d9343a2f3fe6434f85d44b2346bf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>TimelinePane::TimelinePane</definition>
-        <argsstring>(juce::ValueTree stateToUse)</argsstring>
+        <argsstring>(jam::Model &amp;modelToUse, juce::ValueTree parentState, jam::UUID uuid)</argsstring>
         <name>TimelinePane</name>
         <qualifiedname>TimelinePane::TimelinePane</qualifiedname>
         <param>
+          <type>jam::Model &amp;</type>
+          <declname>modelToUse</declname>
+        </param>
+        <param>
           <type>juce::ValueTree</type>
-          <declname>stateToUse</declname>
+          <declname>parentState</declname>
+        </param>
+        <param>
+          <type>jam::UUID</type>
+          <declname>uuid</declname>
         </param>
         <briefdescription>
-<para>Constructs the timeline view bound to <computeroutput>stateToUse</computeroutput>. </para>
+<para>Constructs the timeline pane under <computeroutput>parentState</computeroutput> with identity <computeroutput>uuid</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>stateToUse</parametername>
+<parametername>modelToUse</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Root <computeroutput>TITModel::state</computeroutput> tree. </para>
+<para>Owning <computeroutput>jam::Model</computeroutput> whose <computeroutput>state</computeroutput> holds commit sources and filter text. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>parentState</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><computeroutput>MatrixComponent</computeroutput> state tree owning this pane row. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>uuid</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique pane identifier within <computeroutput><ref refid="class_history_view" kindref="compound">HistoryView</ref></computeroutput>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -185,7 +208,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="24" column="14"/>
+        <location file="Source/TimelinePane.h" line="25" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_timeline_pane_1a6b4670ece6ea9f59304df40870c61be7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -194,13 +217,13 @@
         <name>~TimelinePane</name>
         <qualifiedname>TimelinePane::~TimelinePane</qualifiedname>
         <briefdescription>
-<para>Destructor detaching the <computeroutput>ValueTree</computeroutput> listener. </para>
+<para>Detaches the <computeroutput>ValueTree</computeroutput> listener from <computeroutput>model.state</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="27" column="5"/>
+        <location file="Source/TimelinePane.h" line="28" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -213,7 +236,7 @@
           <declname>g</declname>
         </param>
         <briefdescription>
-<para>Paints optional file-history banner and empty-state text. </para>
+<para>Paints the <computeroutput>jam::PaneComponent</computeroutput> border, optional file-history banner, and empty-list message. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -229,7 +252,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="33" column="10"/>
+        <location file="Source/TimelinePane.h" line="34" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_timeline_pane_1ad0513f02c872c5043172ecf8cb74ce31" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -238,13 +261,71 @@
         <name>resized</name>
         <qualifiedname>TimelinePane::resized</qualifiedname>
         <briefdescription>
-<para>Lays out the <computeroutput>juce::ListBox</computeroutput> inside the pane area. </para>
+<para>Lays out the <computeroutput>jam::PaneComponent</computeroutput> chrome and sizes the <computeroutput>juce::ListBox</computeroutput> inside <computeroutput>getContentBounds()</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="36" column="10"/>
+        <location file="Source/TimelinePane.h" line="37" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_timeline_pane_1ae6b5a361cea1d83bedabbc5e1e5398fd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TimelinePane::focusGained</definition>
+        <argsstring>(juce::Component::FocusChangeType cause) override</argsstring>
+        <name>focusGained</name>
+        <qualifiedname>TimelinePane::focusGained</qualifiedname>
+        <param>
+          <type>juce::Component::FocusChangeType</type>
+          <declname>cause</declname>
+        </param>
+        <briefdescription>
+<para>Repaints the border and active selection highlight when this pane gains keyboard focus. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cause</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Reason for the focus change. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TimelinePane.h" line="43" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_timeline_pane_1a1f30413865103cb070a0498353fe3aee" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TimelinePane::focusLost</definition>
+        <argsstring>(juce::Component::FocusChangeType cause) override</argsstring>
+        <name>focusLost</name>
+        <qualifiedname>TimelinePane::focusLost</qualifiedname>
+        <param>
+          <type>juce::Component::FocusChangeType</type>
+          <declname>cause</declname>
+        </param>
+        <briefdescription>
+<para>Repaints the border and clears the active selection highlight when this pane loses keyboard focus. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cause</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Reason for the focus change. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TimelinePane.h" line="49" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_timeline_pane_1ab9beab43ac3ae67f54c73a585b1e9a55" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -257,7 +338,7 @@
           <declname>key</declname>
         </param>
         <briefdescription>
-<para>Handles Vim/arrow navigation and inspect transitions. </para>
+<para>Handles <computeroutput>j</computeroutput>/<computeroutput>k</computeroutput> row movement and <computeroutput>l</computeroutput>/<computeroutput>Right</computeroutput>/<computeroutput>Return</computeroutput> focus advance to <computeroutput><ref refid="class_files_pane" kindref="compound">FilesPane</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -265,17 +346,17 @@
 <parametername>key</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The key press event. </para>
+<para>Pressed key event. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>True when the key press was consumed. </para>
+<simplesect kind="return"><para>True when consumed. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="43" column="10"/>
+        <location file="Source/TimelinePane.h" line="56" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -286,12 +367,16 @@
         <name>getNumRows</name>
         <qualifiedname>TimelinePane::getNumRows</qualifiedname>
         <briefdescription>
+<para>Returns the number of visible commit rows after filtering. </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>Filtered commit count. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="45" column="9"/>
+        <location file="Source/TimelinePane.h" line="62" column="9"/>
       </memberdef>
       <memberdef kind="function" id="class_timeline_pane_1a76f3e75f11afb90d27be66a7474e14e8" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -320,12 +405,55 @@
           <declname>rowIsSelected</declname>
         </param>
         <briefdescription>
+<para>Paints one commit row with short SHA, subject, <computeroutput>[current]</computeroutput> badge, and relative date. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>rowNumber</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Visible row index. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>g</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target graphics context. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>width</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Row width in cells. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>height</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Row height in cells. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rowIsSelected</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>True when the row is selected. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="46" column="10"/>
+        <location file="Source/TimelinePane.h" line="72" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_timeline_pane_1a9b480124f881511c87f6366831a58894" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -338,12 +466,23 @@
           <declname>lastRowSelected</declname>
         </param>
         <briefdescription>
+<para>Publishes the selected commit index onto the active commit source <computeroutput>ValueTree</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lastRowSelected</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Newly selected visible row index. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="47" column="10"/>
+        <location file="Source/TimelinePane.h" line="78" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_timeline_pane_1a7461308256d7905a520228a665c69410" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -360,12 +499,31 @@
           <declname>event</declname>
         </param>
         <briefdescription>
+<para>Selects the clicked row and opens <computeroutput><ref refid="class_commit_inspect_modal" kindref="compound">CommitInspectModal</ref></computeroutput> on context click. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>row</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Clicked visible row index. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>event</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Mouse event details. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="48" column="10"/>
+        <location file="Source/TimelinePane.h" line="85" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_timeline_pane_1a8810abec88e4187543e7881487b93769" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -378,12 +536,23 @@
           <declname>lastRowSelected</declname>
         </param>
         <briefdescription>
+<para>Advances focus to <computeroutput><ref refid="class_files_pane" kindref="compound">FilesPane</ref></computeroutput> when <computeroutput>Return</computeroutput> is pressed on a row. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lastRowSelected</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Active row index. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="49" column="10"/>
+        <location file="Source/TimelinePane.h" line="91" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_timeline_pane_1acea567456331a02de353d362ba2d3564" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -400,12 +569,31 @@
           <declname>property</declname>
         </param>
         <briefdescription>
+<para>Dispatches <computeroutput>model.state</computeroutput> property changes through <computeroutput>events</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>tree</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Changed <computeroutput>ValueTree</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>property</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Changed property identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="50" column="10"/>
+        <location file="Source/TimelinePane.h" line="98" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_timeline_pane_1a68783156b90033f7ca34ffddf3dd8104" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -414,12 +602,13 @@
         <name>registerEvents</name>
         <qualifiedname>TimelinePane::registerEvents</qualifiedname>
         <briefdescription>
+<para>Populates the <computeroutput>navigation</computeroutput> and <computeroutput>events</computeroutput> dispatch maps. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="52" column="10"/>
+        <location file="Source/TimelinePane.h" line="101" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_timeline_pane_1afddbf397203a4e794dfa867553703d42" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -428,12 +617,13 @@
         <name>setContent</name>
         <qualifiedname>TimelinePane::setContent</qualifiedname>
         <briefdescription>
+<para>Rebuilds <computeroutput>filteredIndices</computeroutput> and refreshes <computeroutput>list</computeroutput> selection and bounds. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="53" column="10"/>
+        <location file="Source/TimelinePane.h" line="104" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_timeline_pane_1af78ed3b7722e71287da75be042410d95" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -446,15 +636,81 @@
           <declname>delta</declname>
         </param>
         <briefdescription>
+<para>Moves the selected row by <computeroutput>delta</computeroutput> clamped to the filtered range. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>delta</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Signed row offset. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="54" column="10"/>
+        <location file="Source/TimelinePane.h" line="110" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_timeline_pane_1a85d5d854cf3cf62ffe4517003cb6f608" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; int &gt;</type>
+        <definition>static std::vector&lt; int &gt; TimelinePane::getFilteredIndices</definition>
+        <argsstring>(const juce::ValueTree &amp;source, const juce::String &amp;query, jam::Fuzzy::Slab &amp;slab)</argsstring>
+        <name>getFilteredIndices</name>
+        <qualifiedname>TimelinePane::getFilteredIndices</qualifiedname>
+        <param>
+          <type>const juce::ValueTree &amp;</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>const juce::String &amp;</type>
+          <declname>query</declname>
+        </param>
+        <param>
+          <type>jam::Fuzzy::Slab &amp;</type>
+          <declname>slab</declname>
+        </param>
+        <briefdescription>
+<para>Computes visible commit indices matching <computeroutput>query</computeroutput> by hex SHA prefix or <computeroutput>jam::Fuzzy</computeroutput> score. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>source</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Commit table <computeroutput>ValueTree</computeroutput> (<computeroutput>HISTORY</computeroutput>, <computeroutput>READING</computeroutput>, etc.). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>query</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Trimmed filter query string. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slab</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Reusable fuzzy-matcher scratch slab. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Ordered vector of source child indices. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TimelinePane.h" line="119" column="24"/>
+      </memberdef>
       <memberdef kind="function" id="class_timeline_pane_1a1ca96aa915e53d75443944271b65f350" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>static bool TimelinePane::isHexPrefixQuery</definition>
@@ -466,16 +722,29 @@
           <declname>query</declname>
         </param>
         <briefdescription>
+<para>Returns true when <computeroutput>query</computeroutput> is a 4-to-40 character hexadecimal SHA prefix. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>query</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Candidate query string. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True when <computeroutput>query</computeroutput> is a valid hex prefix. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="55" column="17"/>
+        <location file="Source/TimelinePane.h" line="126" column="17"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Projects the active branch commit timeline from <computeroutput>TITModel::state</computeroutput> with <computeroutput>jam_fuzzy</computeroutput> filtering. </para>
+<para><computeroutput>jam::PaneComponent</computeroutput> leaf that renders commit records in a <computeroutput>juce::ListBox</computeroutput> with hex-prefix and fuzzy filtering. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
@@ -485,23 +754,18 @@
         <link refid="class_timeline_pane"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="3" relation="public-inheritance">
+        <childnode refid="3" relation="private-inheritance">
         </childnode>
         <childnode refid="4" relation="private-inheritance">
         </childnode>
-        <childnode refid="5" relation="private-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>jam::Model::Component&lt; TimelinePane &gt;</label>
       </node>
       <node id="2">
-        <label>juce::Component</label>
+        <label>jam::PaneComponent</label>
       </node>
-      <node id="4">
+      <node id="3">
         <label>juce::ListBoxModel</label>
       </node>
-      <node id="5">
+      <node id="4">
         <label>juce::ValueTree::Listener</label>
       </node>
     </inheritancegraph>
@@ -511,31 +775,29 @@
         <link refid="class_timeline_pane"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="3" relation="public-inheritance">
+        <childnode refid="3" relation="private-inheritance">
         </childnode>
         <childnode refid="4" relation="private-inheritance">
         </childnode>
-        <childnode refid="5" relation="private-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>jam::Model::Component&lt; TimelinePane &gt;</label>
       </node>
       <node id="2">
-        <label>juce::Component</label>
+        <label>jam::PaneComponent</label>
       </node>
-      <node id="4">
+      <node id="3">
         <label>juce::ListBoxModel</label>
       </node>
-      <node id="5">
+      <node id="4">
         <label>juce::ValueTree::Listener</label>
       </node>
     </collaborationgraph>
-    <location file="Source/TimelinePane.h" line="14" column="1" bodyfile="Source/TimelinePane.h" bodystart="18" bodyend="70"/>
+    <location file="Source/TimelinePane.h" line="14" column="1" bodyfile="Source/TimelinePane.h" bodystart="17" bodyend="141"/>
     <listofallmembers>
       <member refid="class_timeline_pane_1a107ec8c3ffe5d691a344f658df896324" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>events</name></member>
       <member refid="class_timeline_pane_1a7dbb2d36f6e9c0aa81776281a1be361c" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>filteredIndices</name></member>
+      <member refid="class_timeline_pane_1ae6b5a361cea1d83bedabbc5e1e5398fd" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>focusGained</name></member>
+      <member refid="class_timeline_pane_1a1f30413865103cb070a0498353fe3aee" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>focusLost</name></member>
       <member refid="class_timeline_pane_1afd640ad748683b0269cca2b2d2072003" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>fuzzySlab</name></member>
+      <member refid="class_timeline_pane_1a85d5d854cf3cf62ffe4517003cb6f608" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>getFilteredIndices</name></member>
       <member refid="class_timeline_pane_1a0668f8c643812ae8afd2678cfa02f9e9" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>getNumRows</name></member>
       <member refid="class_timeline_pane_1a1ca96aa915e53d75443944271b65f350" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>isHexPrefixQuery</name></member>
       <member refid="class_timeline_pane_1ab9beab43ac3ae67f54c73a585b1e9a55" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>keyPressed</name></member>
@@ -555,7 +817,7 @@
       <member refid="class_timeline_pane_1afddbf397203a4e794dfa867553703d42" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>setContent</name></member>
       <member refid="class_timeline_pane_1a1d4bd721e97c086ffb3232f6d464b97e" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>shaBoost</name></member>
       <member refid="class_timeline_pane_1abef1baeeeb57a17a61021bbce7e7af54" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>shaWidth</name></member>
-      <member refid="class_timeline_pane_1a2c1b1e8b16597504f2a3a0b1a9c8b30e" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>TimelinePane</name></member>
+      <member refid="class_timeline_pane_1a5098d9343a2f3fe6434f85d44b2346bf" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>TimelinePane</name></member>
       <member refid="class_timeline_pane_1acea567456331a02de353d362ba2d3564" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>valueTreePropertyChanged</name></member>
       <member refid="class_timeline_pane_1a6b4670ece6ea9f59304df40870c61be7" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>~TimelinePane</name></member>
     </listofallmembers>

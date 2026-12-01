@@ -15,7 +15,7 @@ void ConsoleView::resized()
     state.setProperty (Id::winsize, static_cast<juce::int64> (jam::TerminalWinsize { getWidth(), getHeight(), 0, 0 }.pack()), nullptr);
 }
 
-void ConsoleView::focusGained (FocusChangeType)
+void ConsoleView::focusGained (juce::Component::FocusChangeType)
 {
     editor.grabKeyboardFocus();
 }

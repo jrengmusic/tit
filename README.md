@@ -33,7 +33,7 @@ TIT reads the repository on five axes before it builds the menu: the environment
 
 ### Menus and keys
 
-Each operation state has its own menu: no repository, normal, merging, rebasing, conflicted, dirty operation, time travel, and pin. One key can mean a different command in each menu. Every key is a row of `user.md`, and you can change it.
+Each operation state has its own menu: no repository, normal, merging, rebasing, conflicted, dirty operation, time travel, and pin. One key can mean a different command in each menu. Every key is a row of `settings.md`, and you can change it.
 
 ### History
 
@@ -49,7 +49,7 @@ A first run with no SSH key opens a wizard that makes a key and shows it. TIT ca
 
 ### Banner
 
-The TIT logo shows in `titc --help` and beside the menu.
+The TIT logo shows in `tit --help` and beside the menu.
 
 ---
 
@@ -58,18 +58,18 @@ The TIT logo shows in `titc --help` and beside the menu.
 **Requirements:** C++17 compiler, CMake, Ninja, ccache, JUCE 8.0.17, jam, cast. At run time: git; Git LFS for LFS repositories; `ssh-keygen` and `ssh-add` for the SSH wizard.
 
 ```bash
-cast cast/spell.md --debug     # Debug build, installed to ~/.local/bin/titc
+cast cast/spell.md --debug     # Debug build, installed to ~/.local/bin/tit
 cast cast/spell.md --no-sign   # Release build, not signed
 cast cast/spell.md             # Release build, signed installer, GitHub release
 ```
 
-Run `titc` in a terminal, in a folder. `titc --help` prints the guide. `titc --version` prints the version.
+Run `tit` in a terminal, in a folder. `tit --help` prints the guide. `tit --version` prints the version.
 
-The config lives in `~/.config/tit/`. `user.md` and `themes/gfx/theme.md` are written with their defaults on the first launch. A file with an error keeps the built-in defaults, and the footer shows the error. A change to a file takes effect at once, with no restart. TIT never reads or changes the `.toml` files of the Go TIT.
+The config lives in `~/.config/tit/`. `settings.md` and `themes/gfx/theme.md` are written with their defaults on the first launch. A file with an error keeps the built-in defaults, and the footer shows the error. A change to a file takes effect at once, with no restart. TIT never reads or changes the `.toml` files of the Go TIT.
 
-macOS: the installer is a signed and notarized pkg for `arm64` and `x86_64`. It installs `/opt/titc/titc` and links `~/.local/bin/titc` to it.
+macOS: the installer is a signed and notarized pkg for `arm64` and `x86_64`. It installs `/opt/tit/tit` and links `~/.local/bin/tit` to it.
 
-Windows: x64 and arm64 installers, signed. The installer installs `titc.exe` and adds its folder to your user PATH. TIT runs in a terminal with a Windows console, such as END.
+Windows: x64 and arm64 installers, signed. The installer installs `tit.exe` and adds its folder to your user PATH. TIT runs in a terminal with a Windows console, such as END.
 
 ---
 

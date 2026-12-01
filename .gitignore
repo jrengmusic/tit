@@ -26,11 +26,12 @@ Thumbs.db
 *.swo
 *~
 
-# Harness
+# Harness & local index cache
 .claude/
-
 .claude/agents/
 .claude/commands/
+.cache/
+.project
 
 # Test sandbox repos
 tests/repo/

@@ -21,6 +21,7 @@ class TITProcessor
     : public jam::TerminalAppProcessor
     , private juce::ValueTree::Listener
     , private juce::Timer
+    , private juce::AsyncUpdater
 {
 public:
     /** @brief Constructs the processor, registers events and commands, and attaches to `TITModel`. */
@@ -28,9 +29,7 @@ public:
 
     /** @brief Stops timers and releases terminal and model resources. */
     ~TITProcessor() override;
-
-    /** @brief Cleans stale `.git/index.lock`, loads `~/.config/tit/`, prepares PTYs, and triggers initial git scan. */
-    /** @brief Cleans stale `.git/index.lock`, loads `~/.config/tit/`, prepares PTYs, and triggers initial git scan. */
+    /** @brief Initializes model parameters, loads disk configs, and registers all command and event listeners. */
     void prepare() override;
 
     /** @brief Stops confirmation timers, detaches from `TITModel`, and releases terminal resources. */
@@ -168,7 +167,7 @@ private:
                           std::initializer_list<std::string_view> explanationArgs = {},
                           bool hasCancel = false);
 
-    /** @brief Toggles the `Id::autoUpdate` user preference and persists `user.md`. */
+    /** @brief Toggles the `Id::autoUpdate` user preference and persists `settings.md`. */
     void setPreferenceAutoUpdate();
 
     /** @brief Cancels a running git operation or navigates back to the parent mode. */
@@ -180,6 +179,9 @@ private:
     /** @brief Clears quit and clear confirmation flags when the timeout expires. */
     void timerCallback() override;
 
+    /** @brief Coalesces `Id::git` state flushes into a single mode, header, footer, and menu projection. */
+    void handleAsyncUpdate() override;
+
     /** @brief Reacts to `TITModel::state` property changes for git, preferences, and registered events. */
     void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
 
@@ -187,8 +189,6 @@ private:
     void valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree& child) override;
 
     static constexpr int confirmTimeoutMs { 2000 };
-    static constexpr int defaultDescriptionIndent { 3 };
-    static constexpr int defaultMinSplitDiffWidth { 100 };
     static constexpr int toastPreviewLength { 36 };
     jam::SharedInstance<TITModel> model { std::in_place };
     TITGitProcessor git;

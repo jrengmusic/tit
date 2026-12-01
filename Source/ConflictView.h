@@ -35,7 +35,7 @@ public:
      * @brief Forwards keyboard focus to the active conflict pane.
      * @param cause  Reason for the focus change.
      */
-    void focusGained (FocusChangeType cause) override;
+    void focusGained (juce::Component::FocusChangeType cause) override;
 
     /**
      * @brief Returns the currently selected conflicted file `ValueTree` child.

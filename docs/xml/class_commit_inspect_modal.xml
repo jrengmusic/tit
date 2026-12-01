@@ -128,14 +128,14 @@
         </inbodydescription>
         <location file="Source/CommitInspectModal.h" line="36" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_commit_inspect_modal_1ab25b3498b0b442193edd018b0b8722de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_commit_inspect_modal_1ac1fd017b395949d33ea664d2c8149cc1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void CommitInspectModal::focusGained</definition>
-        <argsstring>(FocusChangeType cause) override</argsstring>
+        <argsstring>(juce::Component::FocusChangeType cause) override</argsstring>
         <name>focusGained</name>
         <qualifiedname>CommitInspectModal::focusGained</qualifiedname>
         <param>
-          <type>FocusChangeType</type>
+          <type>juce::Component::FocusChangeType</type>
           <declname>cause</declname>
         </param>
         <briefdescription>
@@ -291,7 +291,7 @@
     <location file="Source/CommitInspectModal.h" line="15" column="1" bodyfile="Source/CommitInspectModal.h" bodystart="18" bodyend="59"/>
     <listofallmembers>
       <member refid="class_commit_inspect_modal_1a979ecb830ca2a4feb3614fdfec934b38" prot="public" virt="non-virtual"><scope>CommitInspectModal</scope><name>CommitInspectModal</name></member>
-      <member refid="class_commit_inspect_modal_1ab25b3498b0b442193edd018b0b8722de" prot="public" virt="non-virtual"><scope>CommitInspectModal</scope><name>focusGained</name></member>
+      <member refid="class_commit_inspect_modal_1ac1fd017b395949d33ea664d2c8149cc1" prot="public" virt="non-virtual"><scope>CommitInspectModal</scope><name>focusGained</name></member>
       <member refid="class_commit_inspect_modal_1a83f68c465385ab96f224fed5c7eeeef4" prot="private" virt="non-virtual"><scope>CommitInspectModal</scope><name>getModalBounds</name></member>
       <member refid="class_commit_inspect_modal_1a44e26b6c526f615ea1e906d7fd315520" prot="public" virt="non-virtual"><scope>CommitInspectModal</scope><name>keyPressed</name></member>
       <member refid="class_commit_inspect_modal_1aaf80433e1b48af453b7892051279b5ec" prot="public" virt="non-virtual"><scope>CommitInspectModal</scope><name>paint</name></member>

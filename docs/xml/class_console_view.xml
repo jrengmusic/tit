@@ -105,14 +105,14 @@
         </inbodydescription>
         <location file="Source/ConsoleView.h" line="30" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_console_view_1adc1c7b35fe48c0b7d5f919ead49ce416" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_console_view_1a4533cb56134ea0614345b0772ef942c8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void ConsoleView::focusGained</definition>
-        <argsstring>(FocusChangeType cause) override</argsstring>
+        <argsstring>(juce::Component::FocusChangeType cause) override</argsstring>
         <name>focusGained</name>
         <qualifiedname>ConsoleView::focusGained</qualifiedname>
         <param>
-          <type>FocusChangeType</type>
+          <type>juce::Component::FocusChangeType</type>
           <declname>cause</declname>
         </param>
         <briefdescription>
@@ -205,7 +205,7 @@
     <listofallmembers>
       <member refid="class_console_view_1a23c5dfea7ab78686d65777be5fd6ba74" prot="public" virt="non-virtual"><scope>ConsoleView</scope><name>ConsoleView</name></member>
       <member refid="class_console_view_1a0662222c50a682851a12b13f92cc39e4" prot="private" virt="non-virtual"><scope>ConsoleView</scope><name>editor</name></member>
-      <member refid="class_console_view_1adc1c7b35fe48c0b7d5f919ead49ce416" prot="public" virt="non-virtual"><scope>ConsoleView</scope><name>focusGained</name></member>
+      <member refid="class_console_view_1a4533cb56134ea0614345b0772ef942c8" prot="public" virt="non-virtual"><scope>ConsoleView</scope><name>focusGained</name></member>
       <member refid="class_console_view_1a7db92bb66ca2ffbfe6f88389723521a8" prot="public" virt="non-virtual"><scope>ConsoleView</scope><name>resized</name></member>
       <member refid="class_console_view_1a668b4988136921ed37c1443bb1fac502" prot="public" virt="non-virtual"><scope>ConsoleView</scope><name>setMode</name></member>
       <member refid="class_console_view_1a9ea4b5ee2397dce0f3a7d4279a8d1322" prot="public" virt="non-virtual"><scope>ConsoleView</scope><name>~ConsoleView</name></member>

@@ -2,56 +2,23 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="class_files_pane" kind="class" language="C++" prot="public">
     <compoundname>FilesPane</compoundname>
-    <basecompoundref prot="public" virt="non-virtual">juce::Component</basecompoundref>
-    <basecompoundref prot="public" virt="non-virtual">jam::Model::Component&lt; FilesPane &gt;</basecompoundref>
+    <basecompoundref prot="public" virt="non-virtual">jam::PaneComponent</basecompoundref>
     <basecompoundref prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
     <includes refid="_files_pane_8h" local="no">FilesPane.h</includes>
-    <innerclass refid="struct_files_pane_1_1_folder_entry" prot="private">FilesPane::FolderEntry</innerclass>
-    <sectiondef kind="private-static-attrib">
-      <memberdef kind="variable" id="class_files_pane_1ad82ce998c7a2ef85aa19d64d4c01a459" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int FilesPane::rowHeight</definition>
-        <argsstring></argsstring>
-        <name>rowHeight</name>
-        <qualifiedname>FilesPane::rowHeight</qualifiedname>
-        <initializer>{ 1 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/FilesPane.h" line="65" column="26" bodyfile="Source/FilesPane.h" bodystart="65" bodyend="65"/>
-      </memberdef>
-    </sectiondef>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="class_files_pane_1a8890df885b760f8cc8baa92383bb688c" prot="private" static="no" mutable="no">
-        <type>juce::TreeView</type>
-        <definition>juce::TreeView FilesPane::tree</definition>
+      <memberdef kind="variable" id="class_files_pane_1a0958ddd851de2f9b47d276d15e7ede0c" prot="private" static="no" mutable="no">
+        <type>jam::FileTreeComponent</type>
+        <definition>jam::FileTreeComponent FilesPane::fileTree</definition>
         <argsstring></argsstring>
-        <name>tree</name>
-        <qualifiedname>FilesPane::tree</qualifiedname>
+        <name>fileTree</name>
+        <qualifiedname>FilesPane::fileTree</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="67" column="20" bodyfile="Source/FilesPane.h" bodystart="67" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_files_pane_1a8d515c476fa53b74ed8815378bb18fed" prot="private" static="no" mutable="no">
-        <type>std::unique_ptr&lt; juce::TreeViewItem &gt;</type>
-        <definition>std::unique_ptr&lt;juce::TreeViewItem&gt; FilesPane::rootItem</definition>
-        <argsstring></argsstring>
-        <name>rootItem</name>
-        <qualifiedname>FilesPane::rootItem</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/FilesPane.h" line="68" column="21" bodyfile="Source/FilesPane.h" bodystart="68" bodyend="-1"/>
+        <location file="Source/FilesPane.h" line="95" column="28" bodyfile="Source/FilesPane.h" bodystart="95" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_files_pane_1a11c4fe9e25b89f1bcaa28ae1c571161b" prot="private" static="no" mutable="no">
         <type>jam::Fuzzy::Slab</type>
@@ -65,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="69" column="22" bodyfile="Source/FilesPane.h" bodystart="69" bodyend="-1"/>
+        <location file="Source/FilesPane.h" line="96" column="22" bodyfile="Source/FilesPane.h" bodystart="96" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_files_pane_1a7a80b1d7393ac996d60f998158fb629a" prot="private" static="no" mutable="no">
         <type>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(juce::ValueTree &amp;)&gt;</type>
@@ -79,7 +46,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="70" column="24" bodyfile="Source/FilesPane.h" bodystart="70" bodyend="-1"/>
+        <location file="Source/FilesPane.h" line="97" column="24" bodyfile="Source/FilesPane.h" bodystart="97" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_files_pane_1aac4b8f72e9b4aaf1c29beff73fc354e1" prot="private" static="no" mutable="no">
         <type>jam::Function::Map&lt; int, jam::Function::pointerCapacity, void()&gt;</type>
@@ -93,30 +60,54 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="71" column="24" bodyfile="Source/FilesPane.h" bodystart="71" bodyend="-1"/>
+        <location file="Source/FilesPane.h" line="98" column="24" bodyfile="Source/FilesPane.h" bodystart="98" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="class_files_pane_1ad7878068d81a6cd66479720897bee26f" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_files_pane_1aa70a4f36ccf4cfffb42bd32fd820f69c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>FilesPane::FilesPane</definition>
-        <argsstring>(juce::ValueTree stateToUse)</argsstring>
+        <argsstring>(jam::Model &amp;modelToUse, juce::ValueTree parentState, jam::UUID uuid)</argsstring>
         <name>FilesPane</name>
         <qualifiedname>FilesPane::FilesPane</qualifiedname>
         <param>
+          <type>jam::Model &amp;</type>
+          <declname>modelToUse</declname>
+        </param>
+        <param>
           <type>juce::ValueTree</type>
-          <declname>stateToUse</declname>
+          <declname>parentState</declname>
+        </param>
+        <param>
+          <type>jam::UUID</type>
+          <declname>uuid</declname>
         </param>
         <briefdescription>
-<para>Constructs the files view bound to <computeroutput>stateToUse</computeroutput>. </para>
+<para>Build-or-adopt constructor used when <computeroutput>HistoryView::createChild (UUID)</computeroutput> splits the matrix. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>stateToUse</parametername>
+<parametername>modelToUse</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Root <computeroutput>TITModel::state</computeroutput> tree. </para>
+<para>Owning <computeroutput>jam::Model</computeroutput> whose <computeroutput>state</computeroutput> holds commits, file lists, and filter state. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>parentState</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><computeroutput>MatrixComponent</computeroutput> state tree owning this pane row. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>uuid</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique pane identifier within <computeroutput><ref refid="class_history_view" kindref="compound">HistoryView</ref></computeroutput>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -124,7 +115,48 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="24" column="14"/>
+        <location file="Source/FilesPane.h" line="25" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="class_files_pane_1adb7cc21f7bf448e762ab67db5739c5bd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>FilesPane::FilesPane</definition>
+        <argsstring>(jam::Model &amp;modelToUse, juce::ValueTree existingState)</argsstring>
+        <name>FilesPane</name>
+        <qualifiedname>FilesPane::FilesPane</qualifiedname>
+        <param>
+          <type>jam::Model &amp;</type>
+          <declname>modelToUse</declname>
+        </param>
+        <param>
+          <type>juce::ValueTree</type>
+          <declname>existingState</declname>
+        </param>
+        <briefdescription>
+<para>Adopt constructor used when <computeroutput>HistoryView::createChild (const ValueTree&amp;)</computeroutput> restores a row. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>modelToUse</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Owning <computeroutput>jam::Model</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>existingState</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Existing pane row <computeroutput>ValueTree</computeroutput> to adopt. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/FilesPane.h" line="32" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_files_pane_1a1fa34b99c2bf289746e1ae0c607b8fc1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -133,13 +165,13 @@
         <name>~FilesPane</name>
         <qualifiedname>FilesPane::~FilesPane</qualifiedname>
         <briefdescription>
-<para>Destructor detaching the root <computeroutput>juce::TreeViewItem</computeroutput> and <computeroutput>ValueTree</computeroutput> listener. </para>
+<para>Detaches the <computeroutput>ValueTree</computeroutput> listener from <computeroutput>model.state</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="27" column="5"/>
+        <location file="Source/FilesPane.h" line="35" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -152,7 +184,7 @@
           <declname>g</declname>
         </param>
         <briefdescription>
-<para>Paints optional State 1 commit header and <computeroutput>[t]</computeroutput> toggle footer. </para>
+<para>Paints the <computeroutput>jam::PaneComponent</computeroutput> border, browse-mode commit header, and footer toggle hint. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -168,7 +200,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="33" column="10"/>
+        <location file="Source/FilesPane.h" line="41" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_files_pane_1aa502b15deebe09b8ce39e22af0096257" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -177,13 +209,71 @@
         <name>resized</name>
         <qualifiedname>FilesPane::resized</qualifiedname>
         <briefdescription>
-<para>Lays out the <computeroutput>juce::TreeView</computeroutput> between the header and footer hints. </para>
+<para>Lays out the <computeroutput>jam::PaneComponent</computeroutput> chrome and places <computeroutput>fileTree</computeroutput> inside <computeroutput>getContentBounds()</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="36" column="10"/>
+        <location file="Source/FilesPane.h" line="44" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_files_pane_1abb6c3cf90b1d905668b181436d1d94f1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void FilesPane::focusGained</definition>
+        <argsstring>(juce::Component::FocusChangeType cause) override</argsstring>
+        <name>focusGained</name>
+        <qualifiedname>FilesPane::focusGained</qualifiedname>
+        <param>
+          <type>juce::Component::FocusChangeType</type>
+          <declname>cause</declname>
+        </param>
+        <briefdescription>
+<para>Repaints the border and active selection highlight when this pane gains keyboard focus. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cause</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Reason for the focus change. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/FilesPane.h" line="50" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_files_pane_1ae9e2b37eaed122a134e06f67decfc2ba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void FilesPane::focusLost</definition>
+        <argsstring>(juce::Component::FocusChangeType cause) override</argsstring>
+        <name>focusLost</name>
+        <qualifiedname>FilesPane::focusLost</qualifiedname>
+        <param>
+          <type>juce::Component::FocusChangeType</type>
+          <declname>cause</declname>
+        </param>
+        <briefdescription>
+<para>Repaints the border and clears the active selection highlight when this pane loses keyboard focus. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cause</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Reason for the focus change. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/FilesPane.h" line="56" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_files_pane_1a2c6e1c41d99494a6190a36aeca1fb2a6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -196,7 +286,7 @@
           <declname>key</declname>
         </param>
         <briefdescription>
-<para>Handles Vim/arrow tree navigation and State 1/2 transitions. </para>
+<para>Handles <computeroutput>h</computeroutput>/<computeroutput>j</computeroutput>/<computeroutput>k</computeroutput>/<computeroutput>l</computeroutput>, arrow keys, and <computeroutput>Return</computeroutput> for folder folding and pane transitions. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -204,20 +294,35 @@
 <parametername>key</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The key press event. </para>
+<para>Pressed key event. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>True when the key press was consumed. </para>
+<simplesect kind="return"><para>True when consumed. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="43" column="10"/>
+        <location file="Source/FilesPane.h" line="63" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_files_pane_1afacc1b44158b110174caff8a53649791" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void FilesPane::initialise</definition>
+        <argsstring>()</argsstring>
+        <name>initialise</name>
+        <qualifiedname>FilesPane::initialise</qualifiedname>
+        <briefdescription>
+<para>Configures <computeroutput>fileTree</computeroutput>, registers event listeners, and populates the initial file tree. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/FilesPane.h" line="67" column="10"/>
+      </memberdef>
       <memberdef kind="function" id="class_files_pane_1a14fb4d302087d994cfcab58d9fab7859" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void FilesPane::valueTreePropertyChanged</definition>
@@ -233,12 +338,31 @@
           <declname>property</declname>
         </param>
         <briefdescription>
+<para>Dispatches <computeroutput>model.state</computeroutput> property changes through <computeroutput>events</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>tree</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Changed <computeroutput>ValueTree</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>property</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Changed property identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="57" column="10"/>
+        <location file="Source/FilesPane.h" line="74" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_files_pane_1a6d22055f9a6984edb2740f5c48677add" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -247,12 +371,13 @@
         <name>registerEvents</name>
         <qualifiedname>FilesPane::registerEvents</qualifiedname>
         <briefdescription>
+<para>Populates the <computeroutput>navigation</computeroutput> and <computeroutput>events</computeroutput> dispatch maps. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="58" column="10"/>
+        <location file="Source/FilesPane.h" line="77" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_files_pane_1a4574c08307420befbdfe04c313db1ae3" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -261,52 +386,13 @@
         <name>setTree</name>
         <qualifiedname>FilesPane::setTree</qualifiedname>
         <briefdescription>
+<para>Rebuilds the <computeroutput>jam::FileTreeComponent</computeroutput> entries from the active commit or <computeroutput>allFiles</computeroutput> tree. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="59" column="10"/>
-      </memberdef>
-      <memberdef kind="function" id="class_files_pane_1acbdc15b3b8ced34567525461db709526" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void FilesPane::populateFolder</definition>
-        <argsstring>(FolderEntry &amp;folder, juce::TreeViewItem &amp;parentItem)</argsstring>
-        <name>populateFolder</name>
-        <qualifiedname>FilesPane::populateFolder</qualifiedname>
-        <param>
-          <type>FolderEntry &amp;</type>
-          <declname>folder</declname>
-        </param>
-        <param>
-          <type>juce::TreeViewItem &amp;</type>
-          <declname>parentItem</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/FilesPane.h" line="60" column="10"/>
-      </memberdef>
-      <memberdef kind="function" id="class_files_pane_1a9a77d7582c3baf145b11a05def683884" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void FilesPane::compactSingleChildFolders</definition>
-        <argsstring>(FolderEntry &amp;folder)</argsstring>
-        <name>compactSingleChildFolders</name>
-        <qualifiedname>FilesPane::compactSingleChildFolders</qualifiedname>
-        <param>
-          <type>FolderEntry &amp;</type>
-          <declname>folder</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/FilesPane.h" line="61" column="10"/>
+        <location file="Source/FilesPane.h" line="80" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_files_pane_1a7158934fecc3ebe5d29e9fcc30ce21aa" prot="private" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>int</type>
@@ -315,16 +401,53 @@
         <name>getHeaderRows</name>
         <qualifiedname>FilesPane::getHeaderRows</qualifiedname>
         <briefdescription>
+<para>Returns the number of browse-mode commit summary rows drawn above <computeroutput>fileTree</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>0</computeroutput> in inspect mode or without a commit, <computeroutput>2</computeroutput> when the commit has a body, or <computeroutput>1</computeroutput> otherwise. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="63" column="9"/>
+        <location file="Source/FilesPane.h" line="86" column="9"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_files_pane_1ac17d96ffadfeede65551d31ba75a9649" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>std::pair&lt; int, int &gt;</type>
+        <definition>static std::pair&lt; int, int &gt; FilesPane::getStatusPresentation</definition>
+        <argsstring>(const juce::String &amp;status) noexcept</argsstring>
+        <name>getStatusPresentation</name>
+        <qualifiedname>FilesPane::getStatusPresentation</qualifiedname>
+        <param>
+          <type>const juce::String &amp;</type>
+          <declname>status</declname>
+        </param>
+        <briefdescription>
+<para>Maps a git single-letter status code (<computeroutput>A</computeroutput>, <computeroutput>M</computeroutput>, <computeroutput>D</computeroutput>, <computeroutput>R</computeroutput>, <computeroutput>?</computeroutput>, <computeroutput>U</computeroutput>) to its <computeroutput>map::IconId</computeroutput> and <computeroutput>map::ColourId</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>status</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Git file status string. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Pair of <computeroutput>{ iconId, colourId }</computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/FilesPane.h" line="93" column="22"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Projects changed or all tracked files from <computeroutput>TITModel::state</computeroutput> in a compacted <computeroutput>juce::TreeView</computeroutput>. </para>
+<para><computeroutput>jam::PaneComponent</computeroutput> leaf that feeds commit changed files or repository files into <computeroutput>jam::FileTreeComponent</computeroutput>. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
@@ -334,18 +457,13 @@
         <link refid="class_files_pane"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="3" relation="public-inheritance">
+        <childnode refid="3" relation="private-inheritance">
         </childnode>
-        <childnode refid="4" relation="private-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>jam::Model::Component&lt; FilesPane &gt;</label>
       </node>
       <node id="2">
-        <label>juce::Component</label>
+        <label>jam::PaneComponent</label>
       </node>
-      <node id="4">
+      <node id="3">
         <label>juce::ValueTree::Listener</label>
       </node>
     </inheritancegraph>
@@ -355,38 +473,34 @@
         <link refid="class_files_pane"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="3" relation="public-inheritance">
+        <childnode refid="3" relation="private-inheritance">
         </childnode>
-        <childnode refid="4" relation="private-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>jam::Model::Component&lt; FilesPane &gt;</label>
       </node>
       <node id="2">
-        <label>juce::Component</label>
+        <label>jam::PaneComponent</label>
       </node>
-      <node id="4">
+      <node id="3">
         <label>juce::ValueTree::Listener</label>
       </node>
     </collaborationgraph>
-    <location file="Source/FilesPane.h" line="15" column="1" bodyfile="Source/FilesPane.h" bodystart="18" bodyend="74"/>
+    <location file="Source/FilesPane.h" line="15" column="1" bodyfile="Source/FilesPane.h" bodystart="17" bodyend="101"/>
     <listofallmembers>
-      <member refid="class_files_pane_1a9a77d7582c3baf145b11a05def683884" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>compactSingleChildFolders</name></member>
       <member refid="class_files_pane_1a7a80b1d7393ac996d60f998158fb629a" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>events</name></member>
-      <member refid="class_files_pane_1ad7878068d81a6cd66479720897bee26f" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>FilesPane</name></member>
+      <member refid="class_files_pane_1aa70a4f36ccf4cfffb42bd32fd820f69c" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>FilesPane</name></member>
+      <member refid="class_files_pane_1adb7cc21f7bf448e762ab67db5739c5bd" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>FilesPane</name></member>
+      <member refid="class_files_pane_1a0958ddd851de2f9b47d276d15e7ede0c" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>fileTree</name></member>
+      <member refid="class_files_pane_1abb6c3cf90b1d905668b181436d1d94f1" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>focusGained</name></member>
+      <member refid="class_files_pane_1ae9e2b37eaed122a134e06f67decfc2ba" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>focusLost</name></member>
       <member refid="class_files_pane_1a11c4fe9e25b89f1bcaa28ae1c571161b" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>fuzzySlab</name></member>
       <member refid="class_files_pane_1a7158934fecc3ebe5d29e9fcc30ce21aa" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>getHeaderRows</name></member>
+      <member refid="class_files_pane_1ac17d96ffadfeede65551d31ba75a9649" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>getStatusPresentation</name></member>
+      <member refid="class_files_pane_1afacc1b44158b110174caff8a53649791" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>initialise</name></member>
       <member refid="class_files_pane_1a2c6e1c41d99494a6190a36aeca1fb2a6" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>keyPressed</name></member>
       <member refid="class_files_pane_1aac4b8f72e9b4aaf1c29beff73fc354e1" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>navigation</name></member>
       <member refid="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>paint</name></member>
-      <member refid="class_files_pane_1acbdc15b3b8ced34567525461db709526" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>populateFolder</name></member>
       <member refid="class_files_pane_1a6d22055f9a6984edb2740f5c48677add" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>registerEvents</name></member>
       <member refid="class_files_pane_1aa502b15deebe09b8ce39e22af0096257" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>resized</name></member>
-      <member refid="class_files_pane_1a8d515c476fa53b74ed8815378bb18fed" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>rootItem</name></member>
-      <member refid="class_files_pane_1ad82ce998c7a2ef85aa19d64d4c01a459" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>rowHeight</name></member>
       <member refid="class_files_pane_1a4574c08307420befbdfe04c313db1ae3" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>setTree</name></member>
-      <member refid="class_files_pane_1a8890df885b760f8cc8baa92383bb688c" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>tree</name></member>
       <member refid="class_files_pane_1a14fb4d302087d994cfcab58d9fab7859" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>valueTreePropertyChanged</name></member>
       <member refid="class_files_pane_1a1fa34b99c2bf289746e1ae0c607b8fc1" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>~FilesPane</name></member>
     </listofallmembers>

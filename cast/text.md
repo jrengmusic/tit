@@ -1,7 +1,7 @@
 ## diagnostics
 
 ```
-@brief titc message texts, emitted verbatim when a run fails.
+@brief tit message texts, emitted verbatim when a run fails.
 ```
 
 +-----------------+----------------+----------------------------------------------+

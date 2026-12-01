@@ -3,7 +3,7 @@
 **TIT:** Terminal Interface for git.
 **Purpose:** TIT shows the state of a git repository and gives only the git actions that the state allows.
 **Target End-User:** A user who is not a git expert.
-**Core Workflow:** The user starts `titc` in a folder. TIT reads the repository state, shows the menu of that state, and runs the action that the user selects. After each action, TIT reads the state again.
+**Core Workflow:** The user starts `tit` in a folder. TIT reads the repository state, shows the menu of that state, and runs the action that the user selects. After each action, TIT reads the state again.
 
 ---
 
@@ -28,7 +28,7 @@ It states each view by the question that the view answers and the data that the 
 - **Build:** cast.
 - **Platforms:** macOS (arm64 and x86_64) and Windows.
 - **Git interface:** git runs as a child process only. TIT links no git library.
-- **Output:** one binary, `titc`.
+- **Output:** one binary, `tit`.
 
 ---
 
@@ -294,7 +294,7 @@ Menu order: **Working Tree → Timeline → separator → History → separator 
 | State | Menu items |
 |-------|------------|
 | `Clean` | *(none: TIT hides the section)* |
-| `Dirty` | Commit changes<br>Commit and push *(only if HasRemote)*<br>View changes<br>Discard all changes (`ctrl + r`) |
+| `Dirty` | Commit changes<br>Commit and push *(only if HasRemote)*<br>View changes<br>Discard all changes (`x`) |
 
 **Timeline actions**
 
@@ -349,7 +349,7 @@ The return paths are in Section 5.9.
 
 - History
 - File(s) history
-- Discard all changes (`ctrl + r`): only when `Dirty`. It shows the dialog `confirm_discard_changes_local`.
+- Discard all changes (`x`): only when `Dirty`. It shows the dialog `confirm_discard_changes_local`.
 - Unpin
 
 No commit item. No Timeline item.
@@ -426,13 +426,13 @@ Each item of every menu. Text is exact. `—` marks an empty cell.
 | `commit` | 📝 | Commit changes | `c` | Create a new commit with staged changes |
 | `commit_push` | 🚀 | Commit and push | `p` | Stage, commit, and push changes in one action |
 | `view_changes` | 🔍 | View changes | `v` | View uncommitted changes file by file |
-| `reset_discard_changes` | 💥 | Discard all changes | `ctrl + r` | 💥 DESTRUCTIVE: Discard uncommitted changes, reset to remote state |
+| `reset_discard_changes` | 💥 | Discard all changes | `x` | 💥 DESTRUCTIVE: Discard uncommitted changes, reset to remote state |
 | `push` | 📤 | Push to remote | `]` | Send local commits to remote branch |
 | `force_push` | 💥 | Force push | `shift + ]` | 💥 DESTRUCTIVE: Overwrite remote branch with local commits |
 | `dirty_pull_merge` | 🔺 | Pull (save changes) | `shift + [` | Save WIP, pull remote, reapply changes (may conflict) |
 | `pull_merge` | 📥 | Pull (fetch + merge) | `[` | Fetch latest from remote and merge into local branch |
 | `pull_rebase` | 📥 | Pull (rebase) | `r` | Fetch remote and replay local commits on top |
-| `replace_local` | 💥 | Replace local | `x` | 💥 DESTRUCTIVE: Discard local commits, match remote exactly |
+| `replace_local` | 💥 | Replace local | `X` | 💥 DESTRUCTIVE: Discard local commits, match remote exactly |
 | `pull_merge_diverged` | 📥 | Pull (merge) | `[` | Fetch remote and merge diverged branches |
 | `push_auto_sync` | 📤 | Push (auto sync) | `]` | Merge remote changes then push — TIT handles conflicts |
 | `incoming_outgoing` | 🔀 | Incoming / outgoing | `o` | View the commits a pull or push will transfer |
@@ -594,7 +594,7 @@ TIT adds the first remote. When the local branch differs from the default branch
 - "Switch to {remote branch}": `git checkout -b <remote branch> origin/<remote branch>`.
 - "Stay on {local branch}": the remote stays added. The user stays on the current branch.
 
-The start of `titc` does not open this dialog.
+The start of `tit` does not open this dialog.
 
 #### 5.2.6 The startup gate
 
@@ -672,7 +672,7 @@ TIT supports Git LFS. LFS has no menu item and no key.
 | Search history (Section 5.11) | `Search history:` | — |
 **Rules:**
 
-- Each input is a `jam::TextEditor` inside a 1-cell rounded `drawPaneOutline` border (`paneBorderCells` metric).
+- Each input (`InputView`) inherits `jam::PaneComponent`, which paints the 1-cell rounded border and applies CSS inner padding (`--PaneComponent--paddingTop/Right/Bottom/Left`) through `StyleTerminal::getPaneBorderSize()` and `PaneComponent::getContentBounds()`.
 - Single-line inputs (`branchName`, `email`, `initialBranchName`, `repositoryName`, `repositoryUrl`, `remoteUrl`) open in `map::EditorMode::prompt` centered at 3 rows (`singleLineInputRows` metric) with a hidden `statusBar`, direct typing, left/right navigation (including end-of-line append position), `Backspace`, steady-bar hardware cursor, `Enter` submit, and `Escape` cancel back to menu. `SearchBar` uses the same `jam::TextEditor` `prompt` mode synced to `Id::filterText`.
 - The commit message and the reword are multi-line editors with the full vim core (`insert`, `normal`, `visual` character/line/block) opening in `insert` mode with native hardware terminal cursors (`DECSCUSR` steady bar in `insert`, steady block in `normal`/`visual`).
 - In `insert` mode, arrow keys navigate freely in all directions, `Backspace` deletes backward, `Shift+Return` (or `Ctrl+J`) inserts a newline (`split line`), and `Escape` returns to `normal` mode.
@@ -1050,7 +1050,7 @@ Manual Detached (dirty)
 **Entry:**
 
 - **History (`h`)** is the single hierarchical browser entry: browse top-level commits, then drill down to changed files and per-file diffs (no separate `File(s) history` menu item).
-- **Stage 4 Provisional History Explorer Decision (adopted from superseded Stage 4 plan; subject to next-sprint design review):** Implemented as a two-pane sliding window (`jam::MatrixComponent`) with `browse` (`[1] TIMELINE` + `[2] FILES`) and `inspect` (`[1] FILES` + `[2] VIEWER`) states, synthetic `UNSAVED` top row when dirty, on-demand cached per-commit file loading (`readCommitFiles`), fuzzy filter bar (`/`), side-by-side/inline diff and full-file viewer (`s`/`v`/`w`/`c`/`t`/`H`/`K`/`?`), and Vim pane focus (`ctrl+h`/`ctrl+l`/`tab`, `ctrl+w` split/zoom). ARCHITECT and TELECASTER will review and refine this History Explorer design in the next sprint.
+- **History Explorer Layout & Interaction:** Implemented as a two-pane sliding window (`jam::MatrixComponent`) with `browse` (`[1] TIMELINE` + `[2] FILES`) and `inspect` (`[1] FILES` + `[2] VIEWER`) states, default focus on `TimelinePane`, focus-gated selection highlights (selection persists on Model), hidden horizontal scrollbars, right scrollbar content gap via `StyleCustom::getScrollBarContentGap()`, renderer-agnostic `jam::FileTreeComponent` with cast-generated NF PUA `map::IconId` file/folder/git icons and coloured `+n`/`-n`/`~n` stat tokens (no trailing `/` on folder names), bold SSOT `consoleHashColourId` hashes across all views, `jreng-filter-strip` `:root` palette (no `--safflower`), SGR mouse click/wheel/focus routing, synthetic `UNSAVED` top row when dirty, fuzzy filter bar (`/`), side-by-side/inline diff and full-file viewer (`s`/`v`/`w`/`c`/`t`/`H`/`K`/`?`), and Vim pane focus (`ctrl+h`/`ctrl+l`/`tab`, `ctrl+w` split/zoom).
 - TIT has no blame.
 
 **The cache.** At the start, TIT reads the last 100 commits into a cache. The user row `history count` sets the count (Section 7).
@@ -1368,7 +1368,7 @@ Resize to >= 70×20.
 - TIT sends no byte that only one host terminal reads.
 - The banner shows beside the operation menus, the Config menu, and the Preferences menu.
 
-**`titc --help`** prints the braille banner and the help guide to the terminal, then exits.
+**`tit --help`** prints the braille banner and the help guide to the terminal, then exits.
 
 The braille form maps each cell to 2 by 4 dots. Each cell has one colour.
 
@@ -1514,12 +1514,12 @@ The columns are `key`, `type`, `value`, `mode`, `description`. `value` holds one
 | `commit` | `string` | `c` | `menuNormal` | Commit changes. |
 | `commit push` | `string` | `p` | `menuNormal` | Commit and push. |
 | `view changes` | `string` | `v` | `menuNormal` | View changes. |
-| `reset discard changes` | `string` | `ctrl+r` | `menuNormal menuPinned` | Discard all changes. |
+| `reset discard changes` | `string` | `x` | `menuNormal menuPinned` | Discard all changes. |
 | `push` | `string` | `]` | `menuNormal` | Push to remote. With `Diverged`, push (auto sync). |
 | `force push` | `string` | `}` | `menuNormal` | Force push. |
 | `pull merge` | `string` | `[` | `menuNormal` | Pull. |
 | `dirty pull merge` | `string` | `{` | `menuNormal` | Pull (save changes). |
-| `replace local` | `string` | `x` | `menuNormal` | Replace local. |
+| `replace local` | `string` | `X` | `menuNormal` | Replace local. |
 | `incoming outgoing` | `string` | `o` | `menuNormal` | Incoming / outgoing. |
 | `add remote` | `string` | `r` | `menuNormal menuConfig` | Add remote. With a remote: Pull (rebase) in `menuNormal`, Remove Remote in `menuConfig`. |
 | `history` | `string` | `h` | `menuNormal menuTimeTraveling menuPinned` | History. |
@@ -1896,7 +1896,7 @@ The console shows each echoed `$ <command>` line, the tool bytes, and the chain 
 
 | File | Content |
 |---|---|
-| `~/.config/tit/user.md` | The preferences: the table `## preferences`. |
+| `~/.config/tit/settings.md` | The preferences: the table `## preferences`. |
 | `~/.config/tit/keys.md` | The key sheet: the table of Section 6.3. |
 | `~/.config/tit/themes/<name>/theme.md` | One theme: its style sheet as tables. |
 
@@ -1908,10 +1908,10 @@ The console shows each echoed `$ <command>` line, the tool bytes, and the chain 
 - When the file on disk is invalid, TIT uses the default. The file stays on disk.
 - For an invalid file, the footer shows the error with its file and line.
 - A change of a file on disk makes TIT read it again.
-- A change in the Preferences menu writes `user.md`.
+- A change in the Preferences menu writes `settings.md`.
 - TIT never reads or changes a `.toml` file. The `.toml` files of an earlier TIT stay as they are.
 
-**The preferences (`user.md`):**
+**The preferences (`settings.md`):**
 
 | key | type | value | description |
 |---|---|---|---|
@@ -1920,7 +1920,7 @@ The console shows each echoed `$ <command>` line, the tool bytes, and the chain 
 | `theme` | `string` | `gfx` | The folder of the theme in ~/.config/tit/themes/. |
 | `history count` | `int` | `100` | The count of commits in the history cache. |
 
-The first line of `user.md`: `This file is written with the default values on the first run of titc. Edit a value to change titc. titc reads this file again when it changes. An invalid file gives the default values, and the footer shows the error with its file and line.`
+The first line of `settings.md`: `This file is written with the default values on the first run of tit. Edit a value to change tit. tit reads this file again when it changes. An invalid file gives the default values, and the footer shows the error with its file and line.`
 
 **Auto-update:** `ON` or `OFF`. The interval is 1 to 60 minutes. The default is 5. `=` and `-` change it by 1 minute. `+` and `_` change it by 10 minutes. The value stays between 1 and 60.
 
@@ -1937,8 +1937,8 @@ The first line of `user.md`: `This file is written with the default values on th
 
 An end-user can:
 
-- [ ] Start `titc` in a folder that is not a repository. See Initialize repository and Clone repository.
-- [ ] Run `titc --help` and see the braille banner and the help guide.
+- [ ] Start `tit` in a folder that is not a repository. See Initialize repository and Clone repository.
+- [ ] Run `tit --help` and see the braille banner and the help guide.
 - [ ] See the banner beside the operation menus, the Config menu, and the Preferences menu.
 - [ ] Initialize a repository in the current folder or in a new folder, with a typed branch name.
 - [ ] Clone a repository into the current folder or into a new folder.
@@ -1975,7 +1975,7 @@ An end-user can:
 - [ ] Resolve a conflict file by file with Space and Enter, and abort with Escape.
 - [ ] Reapply the saved changes, or abort and restore, from the `DirtyOperation` menu.
 - [ ] Change the auto-update, the interval, and the theme in the Preferences menu.
-- [ ] Find each change of the Preferences menu in `~/.config/tit/user.md`.
+- [ ] Find each change of the Preferences menu in `~/.config/tit/settings.md`.
 - [ ] Change a key in `~/.config/tit/keys.md` and use the new key with no restart.
 - [ ] Quit with `ctrl+c` twice within 2 seconds, or with `q` in a menu.
 

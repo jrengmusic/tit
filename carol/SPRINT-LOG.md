@@ -113,6 +113,63 @@
 
 ## SPRINT HISTORY
 
+## Sprint 31: Native JUCE Ellipsis Truncation, DEC 2026 Sync-Output Fix, Parallel Subsecond Init, Dedicated Fetch Lane, Coalesced Flushes, Vivid Green Palette & Dual-Subagent Audit ✅
+
+**Date:** 2026-12-01  
+**Role:** TELECASTER (+ 2 independent unbiased Diff Auditor subagents for `jam` and `tit`)  
+**Status:** Complete — Release built & installed to `~/.local/bin/tit`, Doxygen clean (`0` warnings)
+
+### Changes Made
+
+- **`jam` (`/Users/jreng/Documents/Poems/dev/jam`):**
+  - `patch/juce-attributed-text-hook.patch`: Added `bool useEllipsesIfTooBig = false` to `LowLevelGraphicsContext::drawAttributedText(...)` and forwarded `useEllipsesIfTooBig` from `Graphics::drawText`.
+  - `jam_terminal/graphics/jam_TerminalGraphicsContext.{h,cpp}`: Implemented `setTruncatedCells()` inside `drawJustifiedCells()` to clamp bounded draws (`quantized.width > 0`), preserve wide/`spacerTail` atoms cleanly, and emit `…` (`U+2026`) when `useEllipses` is true. Updated `@param useEllipses` Doxygen on both declarations.
+  - `jam_gui/windows/jam_TerminalComponentPeer.cpp`: Added missing DEC 2026 `syncOutput` close (`map::CSI::resetMode`) before `write (frame)` — eliminating the 2000 ms terminal sync-output freeze on every menu switch and paste — and removed duplicate nested `if (auto* editor ...)` check.
+  - `jam_tui/processor/jam_TerminalAppProcessor.cpp`: Replaced `hasIncompleteSgrTail()` with `hasIncompleteSequence()` + `endsWithStrictPrefix()` to hold incomplete bracketed paste sequences (`\x1b[200~` without `\x1b[201~`), scan SGR only after completed pastes, and handle split prefix chunk boundaries.
+- **`tit` (`/Users/jreng/Documents/Poems/dev/tit`):**
+  - `Source/TimelinePane.cpp`: Sized `shaArea` dynamically (`juce::jmax (shaWidth, sha.length()) + shaGap`) so 8+ char hashes always keep a 1-cell gap before the subject.
+  - `Source/style.css`: Boosted `--sage` to `#2EE86C` and routed `--Ansi--colour2ColourId` and `--Console--successColourId` to `var(--sage)` alongside `--TextEditor--addedColourId` and `--Console--diffAddedColourId`.
+  - `cast/git.md` (+ `cast` regen): Updated `status` to `git status --porcelain=v2 --branch`, collapsing 6 serial subprocesses into 1.
+  - `Source/TITGitProcessor.{h,cpp}`: Cached `git --version` / `ssh -V` once per process against `userHomeDirectory`, parallelized `setRepositoryGit()` / `addJob()` / `addUnsavedChanges()`, derived `currentHash` from `head`, gated `commitDate` to detached mode, added dedicated `fetchPool` handing off post-fetch refresh to single-writer `pool` under `directoryGeneration` ABA guard, explicitly drained both pools in `~TITGitProcessor()`, chunked `setRecords()` (`maxRecordsPerTick = 64` + `juce::AsyncUpdater` + Release-safe `terminator == end` / `consumedEnd`), and removed dead `hasUpstream()` / `isLfsReady()`.
+  - `Source/TITProcessor.{h,cpp}`: Coalesced `Id::git` property flushes through `juce::AsyncUpdater::handleAsyncUpdate()`.
+  - `ARCHITECTURE.md`, `carol/TRACKER.md`: Updated concurrency rules, revision history, and live verification metrics.
+
+### Verification
+
+- **Build & Docs:** `tit` Release built and installed to `~/.local/bin/tit`; `doxygen Doxyfile` clean (`0` warnings).
+- **Live PTY Benchmarks:** `MENU_READY: 217–257 ms` Release, Down-arrow menu highlight switch `0–3 ms` (DEC 2026 `\x1b[?2026l` confirmed), `Cmd+V` bracketed paste `0 ms` delta, `jam` Timeline `HAS_ELLIPSIS: 1` and `HAS_8CHAR_HASH_GAP: 1`.
+- **Dual-Subagent Audit:** All CRITICAL/HIGH/MEDIUM contract findings filtered against BLESSED/CODING/NAMES and resolved (wide-char truncation, SGR-inside-paste & split-prefix framing, single-writer `fetchPool` → `pool` handoff, `directoryGeneration` ABA guard, explicit pool drain on teardown, Release-safe FIFO `consumedEnd`, dead `hasUpstream`/`isLfsReady` removal, Doxygen `@param` parity). Fake-carrier struct suggestions rejected per MANIFESTO.
+
+---
+## Sprint 30: History Explorer Polish, `jam::FileTreeComponent`, `jam::SearchBar`, Cast NF PUA `IconId`, SGR Mouse, Palette & Shortcut SSOT, `settings.md` / `tit` Rename & Independent Dual-Subagent Audit ✅
+
+**Date:** 2026-12-01
+**Duration:** not recorded
+
+### Agents Participated
+- TELECASTER: `jam` + `tit` design and implementation, `PaneComponent` LookAndFeel border/padding contract, `jam::FileTreeComponent` and `jam::SearchBar` extraction, SGR mouse pipeline, palette realignment (`jreng-filter-strip`, no `--safflower`), bold hash & shortcut SSOT, `user.md` → `settings.md`, `titc` → `tit`, audit filtering and remediation, header Doxygen pass, and doc sync.
+- Two unbiased read-only audit subagents (**JAM Contract Auditor**, **TIT Contract Auditor**): independent contract audits against `MANIFESTO.md`, `CODING.md`, `NAMES.md`, `SPEC.md`, and `ARCHITECTURE.md`.
+
+### Key Changes
+**JAM (`~/Documents/Poems/dev/jam/`):**
+- `cast/style.md`, `cast/spell.md`, `generated/jam_Style.{h,cpp}` — cast-generated `map::IconId` (NF PUA file/folder glyphs, subtle single-cell git status `+`/`~`/`-`/`R`/`?`/`!`, `ellipsis`) and `map::fileExtensionIcon` (64 filename/extension entries); zero hardcoded PUA bytes in C++.
+- `jam_style/jam_StyleCustom.{h,cpp}`, `jam_terminal/style/jam_StyleTerminal.{h,cpp}` — added `getIcon()`, `getFileIconId()`, `getPaneBorderSize()`, and `getScrollBarContentGap()` (`1` cell in `StyleTerminal`); moved `SharedInstance<map::IconId>` to `StyleCustom` member.
+- `jam_gui/widgets/jam_FileTreeComponent.{h,cpp}` (NEW) — renderer-agnostic file tree for `tit` (TUI) and `eve` (GUI); open/closed folder icons replace disclosure triangles, subtle status glyphs sit tight against file icons with distinct contrast, `+n`/`-n`/`~n` anchor right while filenames truncate with `…`, `moveHalfPage()` scales by `cellHeight`, RAII `std::make_unique<Item>`, and focus-gated selection highlight.
+- `jam_gui/widgets/jam_SearchBar.{h,cpp}` (NEW) — absorbed `tit::SearchBar` into `jam::SearchBar : public jam::TextEditor` (direct focus without `focusGained` bounce, `lastSyncedText` race guard, `juce::Value` binding).
+- `jam_terminal/mouse/jam_TerminalMouse.{h,cpp}`, `jam_gui/windows/jam_TerminalComponentPeer.cpp`, `jam_tui/processor/jam_TerminalAppProcessor.{h,cpp}`, `jam_tui/app/jam_TerminalApp.{h,cpp}` — enabled DEC SGR (1006) mouse reporting, strict digit/semicolon SGR decoder (`LookupTable` + horizontal-wheel guard), cleared `heldMouseButtons` on `Type::move`, extracted `setMouseInput()`.
+
+**TIT (`~/Documents/Poems/dev/tit/`):**
+- `Source/style.css` — realigned `:root` to `jreng-filter-strip` (no `--safflower`), added `--sage: #52D17A` for `--TextEditor--addedColourId` and `--Console--diffAddedColourId`.
+- `Source/TITStyle.{h,cpp}`, `Source/FilesPane.{h,cpp}`, `Source/TimelinePane.{h,cpp}`, `Source/HistoryView.{h,cpp}`, `Source/TITView.cpp` — default History focus on `TimelinePane`, focus-gated highlights with guarded `Id::focusedPane` sync, hidden horizontal scrollbars, right scrollbar gap, bold `consoleHashColourId` hashes everywhere, bold `popupMenuShortcutTextColourId` shortcuts everywhere (`drawShortcutFooter` + `TITStyle::drawBracketedShortcut`), migrated `FilesPane` to `jam::FileTreeComponent` and `HistoryView` to `jam::SearchBar`, qualified all 29 `juce::Component::FocusChangeType` occurrences.
+- `Source/TITProcessor.{h,cpp}`, `Source/TITModel.{h,cpp}`, `Source/menu.md`, `Source/settings.md`, `Source/Main.cpp`, `Source/Logo.cpp` — fixed missing `else` in `cancelMode()` (console Esc abort bug), resolved `x` collision (`reset discard changes` = `x`, `replace local` = `X`), added `"quit"` to `commandModes[]`, removed dead `isTerminalInput()`/`isTerminalOutput()`, added `jassert (drawable != nullptr)`, renamed `user.md` → `settings.md`, eliminated all `titc` references, untracked `.cache/` and `.project` and added to `.gitignore`.
+- `SPEC.md`, `ARCHITECTURE.md`, `tests/QC-coverage-matrix.md`, `carol/TRACKER.md` — synced shortcuts, `settings.md`, `tit` naming, `jam::FileTreeComponent`, `jam::SearchBar`, and `--PopupMenu--shortcutTextColourId: var(--poseidonJr)`.
+
+### Verification
+- `cast cast/spell.md --debug` (`x86_64` + `arm64`): exit `0`, zero warnings.
+- `doxygen Doxyfile` in `tit` (`WARN_AS_ERROR=YES`) and targeted `doxygen -` on all touched `jam` headers (`WARN_AS_ERROR=YES`): exit `0`, zero warnings.
+
+---
+
 ## Sprint 29: Console Overhaul, EVE Cursor Hardening, `map::EditorMode::prompt` One-Liner SSOT, Remote/Repo URL Validator, Independent Audit Remediation & `tit` Doxygen ✅
 
 **Date:** 2026-11-30

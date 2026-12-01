@@ -143,14 +143,14 @@
         </inbodydescription>
         <location file="Source/ConflictView.h" line="32" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_conflict_view_1af2bcbda6c063520cad5bf4013e005094" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_conflict_view_1a3e571f5438736a926609d52f0ce0a51b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void ConflictView::focusGained</definition>
-        <argsstring>(FocusChangeType cause) override</argsstring>
+        <argsstring>(juce::Component::FocusChangeType cause) override</argsstring>
         <name>focusGained</name>
         <qualifiedname>ConflictView::focusGained</qualifiedname>
         <param>
-          <type>FocusChangeType</type>
+          <type>juce::Component::FocusChangeType</type>
           <declname>cause</declname>
         </param>
         <briefdescription>
@@ -293,7 +293,7 @@
     <location file="Source/ConflictView.h" line="16" column="1" bodyfile="Source/ConflictView.h" bodystart="19" bodyend="60"/>
     <listofallmembers>
       <member refid="class_conflict_view_1ac478a5e8e5c4ce777fa70a89e7c2276a" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>ConflictView</name></member>
-      <member refid="class_conflict_view_1af2bcbda6c063520cad5bf4013e005094" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>focusGained</name></member>
+      <member refid="class_conflict_view_1a3e571f5438736a926609d52f0ce0a51b" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>focusGained</name></member>
       <member refid="class_conflict_view_1a03dc535906a9c8dee74bb1a42f66c4ca" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getFile</name></member>
       <member refid="class_conflict_view_1a91ea29fbbde3b3562450d0c1ff1e82d7" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>labelRows</name></member>
       <member refid="class_conflict_view_1aa6dff35e25d3bd64ef3bdd12278a7a17" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>labels</name></member>

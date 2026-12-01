@@ -2,7 +2,8 @@
 
 juce::Image getLogo (int width, int height)
 {
-    const auto drawable { jam::Svg::getDrawable (BinaryData::getString (files::titcLogo).toRawUTF8()) };
+    const auto drawable { jam::Svg::getDrawable (BinaryData::getString (files::titLogo).toRawUTF8()) };
+    jassert (drawable != nullptr);
     const auto bounds { drawable->getDrawableBounds().getSmallestIntegerContainer() };
     const auto targetWidth { width > 0 ? width : bounds.getWidth() };
     const auto targetHeight { height > 0 ? height : bounds.getHeight() };

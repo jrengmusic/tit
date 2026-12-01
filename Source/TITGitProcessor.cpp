@@ -1,4 +1,5 @@
 #include "TITGitProcessor.h"
+#include <future>
 
 static constexpr int nullTerminatorBytes { 1 };
 
@@ -10,6 +11,18 @@ TITGitProcessor::TITGitProcessor()
 {
     records.prepare (recordsCapacity);
     registerFeedCompletion();
+}
+
+TITGitProcessor::~TITGitProcessor()
+{
+    fetchPool.removeAllJobs (true, shutdownTimeoutMs);
+    pool.removeAllJobs (true, shutdownTimeoutMs);
+    cancelPendingUpdate();
+}
+
+void TITGitProcessor::handleAsyncUpdate()
+{
+    setRecords();
 }
 
 void TITGitProcessor::prepare()
@@ -30,17 +43,32 @@ void TITGitProcessor::run (const juce::StringArray& commandLines, const juce::St
     model.flush();
     runNextCommandLine();
 }
+
 void TITGitProcessor::update()
 {
+    const auto generation { directoryGeneration.load (std::memory_order_acquire) };
+
     model.storeValue (titTag, Id::isUpdating, 1);
     model.flush();
-    pool.addJob ([this, directory = juce::File { model.state[Id::directory].toString() }]
+    fetchPool.addJob ([this, generation, directory = juce::File { model.state[Id::directory].toString() }]
     {
         const auto hasRemote { getOutput (directory, jam::ChildProcess::getArguments (text::Git::remote)).value_or (juce::String {}).isNotEmpty() };
+        const auto isReachable { not hasRemote or getOutput (directory, jam::ChildProcess::getArguments (text::Git::fetchQuiet)).has_value() ? 1 : 0 };
 
-        model.storeValue (titTag, Id::isRemoteReachable, not hasRemote or getOutput (directory, jam::ChildProcess::getArguments (text::Git::fetchQuiet)).has_value() ? 1 : 0);
-        setGit (directory);
-        model.storeValue (titTag, Id::isUpdating, 0);
+        if (directoryGeneration.load (std::memory_order_acquire) == generation)
+        {
+            model.storeValue (titTag, Id::isRemoteReachable, isReachable);
+            pool.addJob ([this, generation, directory]
+            {
+                if (directoryGeneration.load (std::memory_order_acquire) == generation)
+                {
+                    if (directory.getChildFile (files::gitDirectory).exists())
+                        setRepositoryGit (directory);
+
+                    model.storeValue (titTag, Id::isUpdating, 0);
+                }
+            });
+        }
     });
 }
 
@@ -110,18 +138,27 @@ void TITGitProcessor::setCommitMessage (const juce::String& message)
 
 void TITGitProcessor::addJob()
 {
+    directoryGeneration.fetch_add (1, std::memory_order_acq_rel);
     model.storeValue (titTag, Id::isCacheReady, 0);
     model.storeValue (jam::Format::toType (Id::history), Id::numCommits, 0);
     pool.addJob ([this, directory = juce::File { model.state[Id::directory].toString() }, count = model.getPreference (Id::historyCount).toString()]
     {
+        const bool hasGitDirectory { directory.getChildFile (files::gitDirectory).exists() };
+        auto historyFuture { std::async (std::launch::async, [this, directory, count, hasGitDirectory]
+        {
+            return hasGitDirectory ? getHistoryText (directory, count) : std::string {};
+        }) };
+
         setGit (directory);
+
+        const auto historyText { historyFuture.get() };
 
         if (model.getParameter<jam::Parameter<int>> (gitTag, Id::operation)->getValue() != map::Operation::notRepo)
         {
             if (model.getParameter<jam::Parameter<int>> (gitTag, Id::workingTree)->getValue() == map::WorkingTree::dirty)
                 addUnsavedChanges (directory);
 
-            addCommits (getHistoryText (directory, count), {}, text::Git::showPatch, {});
+            addCommits (historyText, {}, text::Git::showPatch, {});
         }
 
         addRecord (recordLevel, jam::Format::toType (Id::history), {});
@@ -235,19 +272,28 @@ void TITGitProcessor::readVersions (const juce::StringArray& patchLines)
 void TITGitProcessor::setRecords()
 {
     juce::StringArray names;
+    bool hasMoreRecords { false };
 
-    records.applyPendingData ([this, &names] (const char* data, int size)
+    records.applyPendingData ([this, &names, &hasMoreRecords] (const char* data, int size)
     {
         const char* const end { data + size };
         const char* cursor { data };
+        const char* consumedEnd { data };
+        int recordsProcessed { 0 };
 
         while (cursor < end)
         {
             const char* const terminator { std::find (cursor, end, static_cast<char> (Chars::nullCharacter)) };
 
             jassert (terminator != end);
+
+            if (terminator == end)
+                break;
+
             const juce::String name { juce::String::CharPointerType (cursor), juce::String::CharPointerType (terminator) };
             const auto isRowName { names.size() >= firstRowName and (names.size() - firstRowName) % namesPerRow == 0 };
+
+            cursor = terminator + nullTerminatorBytes;
 
             if (isRowName and name.isEmpty())
             {
@@ -270,17 +316,26 @@ void TITGitProcessor::setRecords()
                 }
 
                 names.clear();
+                consumedEnd = cursor;
+                ++recordsProcessed;
+
+                if (recordsProcessed >= maxRecordsPerTick and cursor < end)
+                {
+                    hasMoreRecords = true;
+                    break;
+                }
             }
             else
             {
                 names.add (name);
             }
-
-            cursor = terminator + nullTerminatorBytes;
         }
 
-        return size;
+        return static_cast<int> (consumedEnd - data);
     });
+
+    if (hasMoreRecords)
+        triggerAsyncUpdate();
 }
 
 void TITGitProcessor::registerFeedCompletion()
@@ -429,8 +484,12 @@ void TITGitProcessor::flushRecords()
 void TITGitProcessor::addUnsavedChanges (const juce::File& directory)
 {
     const auto emptyFile { directory.getChildFile (files::gitDirectory).getChildFile (files::emptyFile) };
+    auto untrackedFuture { std::async (std::launch::async, [directory]
+    {
+        return juce::StringArray::fromLines (juce::String { getOutputText (directory, jam::ChildProcess::getArguments (text::Git::untrackedFiles)) }.trim());
+    }) };
     auto entries { getFileEntries (getOutputText (directory, jam::ChildProcess::getArguments (text::Git::changesCounts))) };
-    const auto untracked { juce::StringArray::fromLines (juce::String { getOutputText (directory, jam::ChildProcess::getArguments (text::Git::untrackedFiles)) }.trim()) };
+    const auto untracked (untrackedFuture.get());
 
     emptyFile.create();
 
@@ -1060,14 +1119,25 @@ void TITGitProcessor::setGit (const juce::File& directory) const
             storeValue (id, juce::String {});
     }
 }
-
 int TITGitProcessor::getGitEnvironment (const juce::File& directory)
 {
+    static const std::pair<bool, bool> binaries ([]
+    {
+        const auto home { juce::File::getSpecialLocation (juce::File::userHomeDirectory) };
+        auto sshFuture { std::async (std::launch::async, [home]
+        {
+            return getOutput (home, jam::ChildProcess::getArguments (text::Git::sshVersion)).has_value();
+        }) };
+        const auto hasGit { getOutput (home, jam::ChildProcess::getArguments (text::Git::gitVersion)).has_value() };
+
+        return std::pair<bool, bool> { hasGit, sshFuture.get() };
+    }());
+    juce::ignoreUnused (directory);
     const auto isTestSetup { juce::SystemStats::getEnvironmentVariable (text::Git::testSetupVariable, {}).compare (text::Git::testSetupValue) == 0 };
     const std::array<std::pair<bool, int>, 4> gitEnvironments { {
         { isTestSetup, map::GitEnvironment::needsSetup },
-        { not getOutput (directory, jam::ChildProcess::getArguments (text::Git::gitVersion)).has_value(), map::GitEnvironment::missingGit },
-        { not getOutput (directory, jam::ChildProcess::getArguments (text::Git::sshVersion)).has_value(), map::GitEnvironment::missingSsh },
+        { not binaries.first, map::GitEnvironment::missingGit },
+        { not binaries.second, map::GitEnvironment::missingSsh },
         { not hasSshKey(), map::GitEnvironment::needsSetup },
     } };
 
@@ -1086,60 +1156,122 @@ bool TITGitProcessor::hasSshKey()
     });
 }
 
+static std::optional<juce::String> getStatusHeader (const juce::StringArray& records, std::string_view prefix)
+{
+    const auto prefixText { jam::Strings::fromView (prefix) };
+
+    for (const auto& record : records)
+        if (record.startsWith (prefixText))
+            return record.substring (prefixText.length()).trim();
+
+    return std::nullopt;
+}
+
+static std::optional<std::pair<int, int>> getStatusAheadBehind (const juce::StringArray& records)
+{
+    static constexpr std::string_view abPrefix { "# branch.ab " };
+    static constexpr int numCounts { 2 };
+
+    if (const auto value { getStatusHeader (records, abPrefix) }; value.has_value())
+    {
+        const auto tokens (juce::StringArray::fromTokens (*value, false));
+
+        if (tokens.size() == numCounts)
+            return std::pair<int, int> { std::abs (tokens[0].getIntValue()), std::abs (tokens[1].getIntValue()) };
+    }
+
+    return std::nullopt;
+}
+
 void TITGitProcessor::setRepositoryGit (const juce::File& directory) const
 {
+    static constexpr std::string_view oidPrefix { "# branch.oid " };
+    static constexpr std::string_view headPrefix { "# branch.head " };
+    static constexpr std::string_view upstreamPrefix { "# branch.upstream " };
+    static constexpr std::string_view initialHead { "(initial)" };
+    static constexpr std::string_view detachedHead { "(detached)" };
+
     const juce::String changedRecordTypes { text::Git::changedRecordTypes };
     const auto gitDirectory { directory.getChildFile (files::gitDirectory) };
-    const auto head { getOutput (directory, jam::ChildProcess::getArguments (text::Git::head)) };
-    const auto branch { getOutput (directory, jam::ChildProcess::getArguments (text::Git::branch)) };
+    const bool hasStashRef { not gitDirectory.isDirectory()
+                             or gitDirectory.getChildFile ("refs/stash").exists()
+                             or gitDirectory.getChildFile ("logs/refs/stash").exists() };
+
+    auto remoteFuture { std::async (std::launch::async, [directory]
+    {
+        const auto hasRemote { getOutput (directory, jam::ChildProcess::getArguments (text::Git::remote)).value_or (juce::String {}).isNotEmpty() };
+
+        if (not hasRemote)
+            return std::tuple<bool, juce::String, juce::String> { false, {}, {} };
+
+        const auto url { getOutput (directory, jam::ChildProcess::getArguments (text::Git::remoteUrl)).value_or (juce::String {}) };
+        const auto remoteHead { getOutput (directory, jam::ChildProcess::getArguments (text::Git::remoteHead)).value_or (juce::String {}).trim() };
+
+        return std::tuple<bool, juce::String, juce::String> { true, url, remoteHead };
+    }) };
+
+    auto stashFuture { std::async (std::launch::async, [directory, hasStashRef]
+    {
+        return hasStashRef ? getOutput (directory, getArguments (text::Git::stashLog, juce::String { text::Git::grepOption } + text::Git::stashLabel)).value_or (juce::String {})
+                           : juce::String {};
+    }) };
+
     const auto records (juce::StringArray::fromLines (getOutput (directory, jam::ChildProcess::getArguments (text::Git::status)).value_or (juce::String {})));
-    const auto hasRemote { getOutput (directory, jam::ChildProcess::getArguments (text::Git::remote)).value_or (juce::String {}).isNotEmpty() };
-    const auto titStash { getOutput (directory, getArguments (text::Git::stashLog, juce::String { text::Git::grepOption } + text::Git::stashLabel)).value_or (juce::String {}) };
+    const auto rawOid { getStatusHeader (records, oidPrefix) };
+    const auto head { rawOid.has_value() and jam::Strings::getView (*rawOid) != initialHead ? rawOid : std::nullopt };
+    const auto rawBranch { getStatusHeader (records, headPrefix) };
+    const auto branch { rawBranch.has_value() and jam::Strings::getView (*rawBranch) != detachedHead ? rawBranch : std::nullopt };
+    const auto hasUpstreamBranch { getStatusHeader (records, upstreamPrefix).has_value() };
+    const auto [hasRemote, remoteUrl, remoteHead] { remoteFuture.get() };
+    const auto titStash { stashFuture.get() };
     const auto modifiedCount { static_cast<int> (std::count_if (records.begin(), records.end(), [&changedRecordTypes] (const juce::String& record) { return changedRecordTypes.containsChar (record[0]); })) };
 
     removeStaleMarkers (gitDirectory, branch, head, titStash.isNotEmpty());
 
     const auto operation { getOperation (gitDirectory, records, branch.has_value(), titStash.isNotEmpty()) };
     const auto hasTimeline { operation == map::Operation::normal and hasRemote and head.has_value() };
-    const auto [commitsAhead, commitsBehind] { hasTimeline ? getCommitCounts (directory, *branch) : std::pair<int, int> {} };
+    const auto statusCounts { getStatusAheadBehind (records) };
+    const auto [commitsAhead, commitsBehind] { hasTimeline ? (statusCounts.has_value() ? *statusCounts : getCommitCounts (directory, *branch))
+                                                           : std::pair<int, int> {} };
 
     storeValue (Id::operation, operation);
     storeValue (Id::workingTree, modifiedCount > 0 ? map::WorkingTree::dirty : map::WorkingTree::clean);
     storeValue (Id::modifiedCount, modifiedCount);
     storeValue (Id::remote, hasRemote ? map::Remote::hasRemote : map::Remote::noRemote);
-    setBranchRows (directory, branch, hasRemote);
-    setCommitRows (directory, head);
+    setBranchRows (directory, branch, hasRemote, hasUpstreamBranch, remoteUrl, remoteHead);
+    setCommitRows (directory, head, not branch.has_value());
     setLfsRows (directory);
     setProtocolRows (directory, titStash);
     setTimeline (commitsAhead, commitsBehind, hasTimeline);
 }
 
-void TITGitProcessor::setBranchRows (const juce::File& directory, const std::optional<juce::String>& branch, bool hasRemote) const
+void TITGitProcessor::setBranchRows (const juce::File& directory, const std::optional<juce::String>& branch, bool hasRemote, bool hasUpstreamBranch, const juce::String& remoteUrl, const juce::String& remoteHead) const
 {
     const auto gitDirectory { directory.getChildFile (files::gitDirectory) };
 
     storeValue (Id::currentBranch, getCurrentBranch (gitDirectory, branch));
-    storeValue (Id::hasUpstream, hasRemote and branch.has_value() and hasUpstream (directory, *branch));
+    storeValue (Id::hasUpstream, hasRemote and branch.has_value() and hasUpstreamBranch);
     storeValue (Id::isDetached, not branch.has_value());
     storeValue (Id::isTitTimeTravel, not branch.has_value() and gitDirectory.getChildFile (files::timeTravelMarker).exists());
-    storeValue (Id::remoteUrl, hasRemote ? getOutput (directory, jam::ChildProcess::getArguments (text::Git::remoteUrl)).value_or (juce::String {}) : juce::String {});
-    storeValue (Id::remoteHead, hasRemote ? getOutput (directory, jam::ChildProcess::getArguments (text::Git::remoteHead)).value_or (juce::String {}).trim() : juce::String {});
+    storeValue (Id::remoteUrl, remoteUrl);
+    storeValue (Id::remoteHead, remoteHead);
 }
 
-void TITGitProcessor::setCommitRows (const juce::File& directory, const std::optional<juce::String>& head) const
+void TITGitProcessor::setCommitRows (const juce::File& directory, const std::optional<juce::String>& head, bool isDetached) const
 {
-    storeValue (Id::currentHash, getOutput (directory, jam::ChildProcess::getArguments (text::Git::headShort)).value_or (juce::String {}));
+    storeValue (Id::currentHash, head.has_value() ? getShortHash (*head) : juce::String {});
     storeValue (Id::headHash, head.value_or (juce::String {}));
-    storeValue (Id::commitDate, getOutput (directory, jam::ChildProcess::getArguments (text::Git::commitDate)).value_or (juce::String {}));
+    storeValue (Id::commitDate, isDetached ? getOutput (directory, jam::ChildProcess::getArguments (text::Git::commitDate)).value_or (juce::String {}) : juce::String {});
 }
 
 void TITGitProcessor::setLfsRows (const juce::File& directory) const
 {
     const auto isUsingLfs { directory.getChildFile (files::gitAttributes).loadFileAsString().contains (text::Git::lfsFilter) };
+    const auto hasLfsBinary { isUsingLfs and getOutput (directory, jam::ChildProcess::getArguments (text::Git::lfsVersion)).has_value() };
 
     storeValue (Id::isUsingLfs, isUsingLfs);
-    storeValue (Id::isLfsReady, isUsingLfs and isLfsReady (directory));
-    storeValue (Id::isLfsBinaryAvailable, isUsingLfs and getOutput (directory, jam::ChildProcess::getArguments (text::Git::lfsVersion)).has_value());
+    storeValue (Id::isLfsReady, hasLfsBinary and getOutput (directory, jam::ChildProcess::getArguments (text::Git::lfsFilterProcess)).value_or (juce::String {}).isNotEmpty());
+    storeValue (Id::isLfsBinaryAvailable, hasLfsBinary);
 }
 
 void TITGitProcessor::setProtocolRows (const juce::File& directory, const juce::String& titStash) const
@@ -1240,17 +1372,6 @@ std::pair<int, int> TITGitProcessor::getLeftRightCounts (const juce::File& direc
         return { counts[aheadIndex].getIntValue(), counts[behindIndex].getIntValue() };
 
     return {};
-}
-
-bool TITGitProcessor::hasUpstream (const juce::File& directory, const juce::String& branch)
-{
-    return getOutput (directory, getArguments (text::Git::configGet, text::Git::branchConfigPrefix + branch + text::Git::remoteConfigSuffix)).has_value();
-}
-
-bool TITGitProcessor::isLfsReady (const juce::File& directory)
-{
-    return getOutput (directory, jam::ChildProcess::getArguments (text::Git::lfsVersion)).has_value()
-       and getOutput (directory, jam::ChildProcess::getArguments (text::Git::lfsFilterProcess)).value_or (juce::String {}).isNotEmpty();
 }
 
 std::pair<int, std::string> TITGitProcessor::getResult (const juce::File& directory, const jam::Strings& arguments, const std::function<void (std::string_view)>& onChunk)

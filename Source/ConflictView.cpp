@@ -34,7 +34,7 @@ void ConflictView::resized()
     }
 }
 
-void ConflictView::focusGained (FocusChangeType)
+void ConflictView::focusGained (juce::Component::FocusChangeType)
 {
     setFocus();
 }

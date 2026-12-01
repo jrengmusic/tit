@@ -15,7 +15,7 @@ void BranchView::resized()
     details.setBounds (getLocalBounds());
 }
 
-void BranchView::focusGained (FocusChangeType)
+void BranchView::focusGained (juce::Component::FocusChangeType)
 {
     setFocus();
 }

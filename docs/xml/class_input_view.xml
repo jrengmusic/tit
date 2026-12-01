@@ -2,8 +2,7 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="class_input_view" kind="class" language="C++" prot="public">
     <compoundname>InputView</compoundname>
-    <basecompoundref prot="public" virt="non-virtual">juce::Component</basecompoundref>
-    <basecompoundref prot="public" virt="non-virtual">jam::Model::Component&lt; InputView &gt;</basecompoundref>
+    <basecompoundref prot="public" virt="non-virtual">jam::PaneComponent</basecompoundref>
     <basecompoundref prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
     <includes refid="_input_view_8h" local="no">InputView.h</includes>
     <sectiondef kind="private-attrib">
@@ -19,30 +18,30 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="76" column="21" bodyfile="Source/InputView.h" bodystart="76" bodyend="-1"/>
+        <location file="Source/InputView.h" line="67" column="21" bodyfile="Source/InputView.h" bodystart="67" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="class_input_view_1ad40c9956a5db3754ea65b7331f214a78" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_input_view_1aba9e0d1881849c9bd74c3637974c2691" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>InputView::InputView</definition>
-        <argsstring>(juce::ValueTree stateToUse)</argsstring>
+        <argsstring>(TITModel &amp;modelToUse)</argsstring>
         <name>InputView</name>
         <qualifiedname>InputView::InputView</qualifiedname>
         <param>
-          <type>juce::ValueTree</type>
-          <declname>stateToUse</declname>
+          <type><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref> &amp;</type>
+          <declname>modelToUse</declname>
         </param>
         <briefdescription>
-<para>Constructs the input view and binds its <computeroutput>jam::TextEditor</computeroutput> to <computeroutput>stateToUse</computeroutput>. </para>
+<para>Constructs the input pane and binds its <computeroutput>jam::TextEditor</computeroutput> to <computeroutput>modelToUse</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>stateToUse</parametername>
+<parametername>modelToUse</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Shared application <computeroutput>ValueTree</computeroutput> receiving live <computeroutput>Id::text</computeroutput> updates. </para>
+<para>Shared application model owning <computeroutput>Id::terminalInput</computeroutput> and <computeroutput>Id::text</computeroutput>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -50,7 +49,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="23" column="14"/>
+        <location file="Source/InputView.h" line="26" column="14"/>
       </memberdef>
       <memberdef kind="function" id="class_input_view_1a7a321aa4cee4957bce205d6244cdc900" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -59,42 +58,13 @@
         <name>~InputView</name>
         <qualifiedname>InputView::~InputView</qualifiedname>
         <briefdescription>
-<para>Detaches the <computeroutput>ValueTree</computeroutput> listener from the inner editor state. </para>
+<para>Detaches the <computeroutput>ValueTree</computeroutput> listener from <computeroutput>editor.state</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="26" column="5"/>
-      </memberdef>
-      <memberdef kind="function" id="class_input_view_1af9d2ed6fcc44b9f4be14fa787888f677" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void InputView::paint</definition>
-        <argsstring>(juce::Graphics &amp;g) override</argsstring>
-        <name>paint</name>
-        <qualifiedname>InputView::paint</qualifiedname>
-        <param>
-          <type>juce::Graphics &amp;</type>
-          <declname>g</declname>
-        </param>
-        <briefdescription>
-<para>Paints the terminal pane background and 1-cell box outline via <computeroutput>jam::StyleCustom</computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>g</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Target graphics context. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/InputView.h" line="32" column="10"/>
+        <location file="Source/InputView.h" line="29" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_input_view_1ab36f50185bdbd76d5439ac10c2082414" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -103,26 +73,26 @@
         <name>resized</name>
         <qualifiedname>InputView::resized</qualifiedname>
         <briefdescription>
-<para>Lays out the <computeroutput>jam::TextEditor</computeroutput> inside the 1-cell border inset. </para>
+<para>Lays out the pane chrome and places the <computeroutput>jam::TextEditor</computeroutput> inside <computeroutput>getContentBounds()</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="35" column="10"/>
+        <location file="Source/InputView.h" line="32" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_input_view_1a00ef58bae1973923f2dd0628a9e8c884" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_input_view_1a993a7f3a46ce24fd453e09c4f6ac279d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void InputView::focusGained</definition>
-        <argsstring>(FocusChangeType cause) override</argsstring>
+        <argsstring>(juce::Component::FocusChangeType cause) override</argsstring>
         <name>focusGained</name>
         <qualifiedname>InputView::focusGained</qualifiedname>
         <param>
-          <type>FocusChangeType</type>
+          <type>juce::Component::FocusChangeType</type>
           <declname>cause</declname>
         </param>
         <briefdescription>
-<para>Forwards keyboard focus to the inner <computeroutput>jam::TextEditor</computeroutput>. </para>
+<para>Repaints the focused border and forwards keyboard focus to the inner <computeroutput>jam::TextEditor</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -138,36 +108,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="41" column="10"/>
-      </memberdef>
-      <memberdef kind="function" id="class_input_view_1a18143fcf8f751421a62f8bd58bf1d0d8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void InputView::focusOfChildComponentChanged</definition>
-        <argsstring>(FocusChangeType cause) override</argsstring>
-        <name>focusOfChildComponentChanged</name>
-        <qualifiedname>InputView::focusOfChildComponentChanged</qualifiedname>
-        <param>
-          <type>FocusChangeType</type>
-          <declname>cause</declname>
-        </param>
-        <briefdescription>
-<para>Repaints the border outline when keyboard focus enters or leaves the child editor. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>cause</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Reason for the focus change. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/InputView.h" line="47" column="10"/>
+        <location file="Source/InputView.h" line="38" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_input_view_1a507b82d5cf944d5ec47a2b69cee7ee49" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -186,7 +127,7 @@
           <defval>map::EditorMode::insert</defval>
         </param>
         <briefdescription>
-<para>Replaces the editor document with <computeroutput>initialText</computeroutput> and enters <computeroutput>editorMode</computeroutput>. </para>
+<para>Replaces the editor document text and activates <computeroutput>editorMode</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -194,7 +135,7 @@
 <parametername>initialText</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Optional initial text to prefill. </para>
+<para>Initial text to load into the editor. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -202,7 +143,7 @@
 <parametername>editorMode</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Target <computeroutput>map::EditorMode</computeroutput> (<computeroutput>insert</computeroutput> for multi-line, <computeroutput>prompt</computeroutput> for single-line). </para>
+<para>Initial <computeroutput>map::EditorMode</computeroutput> (<computeroutput>insert</computeroutput> for multi-line, <computeroutput>prompt</computeroutput> for single-line). </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -210,7 +151,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="54" column="10"/>
+        <location file="Source/InputView.h" line="45" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_input_view_1aae78b41cd4ae6c457f5fedcd0bfcc3db" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>juce::String</type>
@@ -219,7 +160,7 @@
         <name>getText</name>
         <qualifiedname>InputView::getText</qualifiedname>
         <briefdescription>
-<para>Returns the trimmed contents of the input editor. </para>
+<para>Returns the trimmed document text currently in the editor. </para>
         </briefdescription>
         <detaileddescription>
 <para><simplesect kind="return"><para>Trimmed input text. </para>
@@ -228,7 +169,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="60" column="18"/>
+        <location file="Source/InputView.h" line="51" column="18"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -243,7 +184,7 @@
           <declname>targetEditor</declname>
         </param>
         <briefdescription>
-<para>Registers <computeroutput>map::EditorMode::prompt</computeroutput> (insert-style key input, bar caret, hidden status bar) on <computeroutput>targetEditor</computeroutput>. </para>
+<para>Registers single-line <computeroutput>map::EditorMode::prompt</computeroutput> on <computeroutput>targetEditor</computeroutput> with a hidden status bar and bar caret. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -251,7 +192,7 @@
 <parametername>targetEditor</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Editor receiving the single-line prompt mode registration. </para>
+<para>Editor instance receiving the <computeroutput>prompt</computeroutput> mode registration. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -259,7 +200,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="66" column="17"/>
+        <location file="Source/InputView.h" line="57" column="17"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -278,7 +219,7 @@
           <declname>property</declname>
         </param>
         <briefdescription>
-<para>Mirrors live <computeroutput>editor.state[Id::text]</computeroutput> changes onto the shared application <computeroutput>state</computeroutput>. </para>
+<para>Mirrors <computeroutput>editor.state[Id::text]</computeroutput> edits onto <computeroutput>model.state[Id::text]</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -286,7 +227,7 @@
 <parametername>tree</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Modified <computeroutput>ValueTree</computeroutput>. </para>
+<para>Changed <computeroutput>ValueTree</computeroutput>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -294,7 +235,7 @@
 <parametername>property</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Identifier of the changed property. </para>
+<para>Changed property identifier. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -302,13 +243,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="74" column="10"/>
+        <location file="Source/InputView.h" line="65" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Modal text input view for commit messages, branch names, and remote URLs. </para>
+<para>Bordered pane leaf that hosts a <computeroutput>jam::TextEditor</computeroutput> for multi-line commit/reword input and single-line prompts. </para>
     </briefdescription>
     <detaileddescription>
+<para>Delegates border outline, background fill, and inner padding to <computeroutput>jam::PaneComponent</computeroutput> via <computeroutput>getContentBounds()</computeroutput>, and mirrors <computeroutput>editor.state[Id::text]</computeroutput> onto <computeroutput>model.state[Id::text]</computeroutput> so URL validation and empty-commit guards stay live. </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="1">
@@ -316,18 +258,13 @@
         <link refid="class_input_view"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="3" relation="public-inheritance">
+        <childnode refid="3" relation="private-inheritance">
         </childnode>
-        <childnode refid="4" relation="private-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>jam::Model::Component&lt; InputView &gt;</label>
       </node>
       <node id="2">
-        <label>juce::Component</label>
+        <label>jam::PaneComponent</label>
       </node>
-      <node id="4">
+      <node id="3">
         <label>juce::ValueTree::Listener</label>
       </node>
     </inheritancegraph>
@@ -337,29 +274,22 @@
         <link refid="class_input_view"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="3" relation="public-inheritance">
+        <childnode refid="3" relation="private-inheritance">
         </childnode>
-        <childnode refid="4" relation="private-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>jam::Model::Component&lt; InputView &gt;</label>
       </node>
       <node id="2">
-        <label>juce::Component</label>
+        <label>jam::PaneComponent</label>
       </node>
-      <node id="4">
+      <node id="3">
         <label>juce::ValueTree::Listener</label>
       </node>
     </collaborationgraph>
-    <location file="Source/InputView.h" line="14" column="1" bodyfile="Source/InputView.h" bodystart="17" bodyend="79"/>
+    <location file="Source/InputView.h" line="18" column="1" bodyfile="Source/InputView.h" bodystart="20" bodyend="70"/>
     <listofallmembers>
       <member refid="class_input_view_1a61ba3ec6e0894e7e531e34d72c1c57d1" prot="private" virt="non-virtual"><scope>InputView</scope><name>editor</name></member>
-      <member refid="class_input_view_1a00ef58bae1973923f2dd0628a9e8c884" prot="public" virt="non-virtual"><scope>InputView</scope><name>focusGained</name></member>
-      <member refid="class_input_view_1a18143fcf8f751421a62f8bd58bf1d0d8" prot="public" virt="non-virtual"><scope>InputView</scope><name>focusOfChildComponentChanged</name></member>
+      <member refid="class_input_view_1a993a7f3a46ce24fd453e09c4f6ac279d" prot="public" virt="non-virtual"><scope>InputView</scope><name>focusGained</name></member>
       <member refid="class_input_view_1aae78b41cd4ae6c457f5fedcd0bfcc3db" prot="public" virt="non-virtual"><scope>InputView</scope><name>getText</name></member>
-      <member refid="class_input_view_1ad40c9956a5db3754ea65b7331f214a78" prot="public" virt="non-virtual"><scope>InputView</scope><name>InputView</name></member>
-      <member refid="class_input_view_1af9d2ed6fcc44b9f4be14fa787888f677" prot="public" virt="non-virtual"><scope>InputView</scope><name>paint</name></member>
+      <member refid="class_input_view_1aba9e0d1881849c9bd74c3637974c2691" prot="public" virt="non-virtual"><scope>InputView</scope><name>InputView</name></member>
       <member refid="class_input_view_1a3cb6c4d0e01bf2e102485dcd22230ca7" prot="public" virt="non-virtual"><scope>InputView</scope><name>registerPromptMode</name></member>
       <member refid="class_input_view_1ab36f50185bdbd76d5439ac10c2082414" prot="public" virt="non-virtual"><scope>InputView</scope><name>resized</name></member>
       <member refid="class_input_view_1a507b82d5cf944d5ec47a2b69cee7ee49" prot="public" virt="non-virtual"><scope>InputView</scope><name>setDocument</name></member>

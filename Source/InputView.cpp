@@ -1,7 +1,7 @@
 #include "InputView.h"
 
-InputView::InputView (juce::ValueTree stateToUse)
-    : jam::Model::Component<InputView> (stateToUse)
+InputView::InputView (TITModel& modelToUse)
+    : jam::PaneComponent (modelToUse, modelToUse.state, jam::Format::toType (Id::terminalInput), jam::UUID {})
 {
     setWantsKeyboardFocus (true);
     addAndMakeVisible (editor);
@@ -23,39 +23,24 @@ InputView::~InputView()
     editor.state.removeListener (this);
 }
 
-void InputView::paint (juce::Graphics& g)
-{
-    jassert (dynamic_cast<jam::StyleCustom*> (&getLookAndFeel()) != nullptr);
-
-    auto& style { static_cast<jam::StyleCustom&> (getLookAndFeel()) };
-    style.drawPaneBackground (g, *this);
-    style.drawPaneOutline (g, *this);
-}
-
 void InputView::resized()
 {
-    jassert (dynamic_cast<jam::StyleCustom*> (&getLookAndFeel()) != nullptr);
-
-    const auto borderCells { static_cast<jam::StyleCustom&> (getLookAndFeel()).getMetric (Id::paneBorderCells) };
-    editor.setBounds (getLocalBounds().reduced (borderCells));
+    jam::PaneComponent::resized();
+    editor.setBounds (getContentBounds());
 }
 
-void InputView::focusGained (FocusChangeType)
+void InputView::focusGained (juce::Component::FocusChangeType cause)
 {
+    jam::PaneComponent::focusGained (cause);
     editor.grabKeyboardFocus();
-}
-
-void InputView::focusOfChildComponentChanged (FocusChangeType)
-{
-    repaint();
 }
 
 void InputView::setDocument (const juce::String& initialText, int editorMode)
 {
     editor.setText (initialText, editorMode, editorMode == map::EditorMode::prompt ? map::EditorMode::prompt : map::EditorMode::normal);
 
-    if (state.getProperty (Id::text).toString().compare (initialText) != 0)
-        state.setProperty (Id::text, initialText, nullptr);
+    if (model.state.getProperty (Id::text).toString().compare (initialText) != 0)
+        model.state.setProperty (Id::text, initialText, nullptr);
 }
 
 juce::String InputView::getText() const
@@ -69,7 +54,7 @@ void InputView::valueTreePropertyChanged (juce::ValueTree&, const juce::Identifi
     {
         const auto next { editor.state.getProperty (Id::text).toString() };
 
-        if (state.getProperty (Id::text).toString().compare (next) != 0)
-            state.setProperty (Id::text, next, nullptr);
+        if (model.state.getProperty (Id::text).toString().compare (next) != 0)
+            model.state.setProperty (Id::text, next, nullptr);
     }
 }

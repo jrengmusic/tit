@@ -9,13 +9,13 @@ version: 0.0.1
 +===========================+========+=======================+===========+=======+
 | commit                    | string | Commit changes        | c         | 📝    |
 | commit push               | string | Commit and push       | p         | 🚀    |
-| reset discard changes     | string | Discard all changes   | ctrl + r  | 💥    |
+| reset discard changes     | string | Discard all changes   | x         | 💥    |
 | push                      | string | Push to remote        | p         | 📤    |
 | push auto sync            | string | Push (auto sync)      | p         | 📤    |
 | pull merge                | string | Pull (fetch + merge)  | [         | 📥    |
 | pull merge diverged       | string | Pull (merge)          | [         | 📥    |
 | force push                | string | Force push            | f         | 💥    |
-| replace local             | string | Replace local         | x         | 💥    |
+| replace local             | string | Replace local         | X         | 💥    |
 | finalize merge            | string | Finalize merge        | f         | ✅    |
 | abort merge               | string | Abort merge           | a         | ↩️    |
 | rebase continue           | string | Continue rebase       | c         | ▶️    |
