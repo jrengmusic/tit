@@ -17,7 +17,6 @@
 +======+========================+==========================+=============+
 | @id  | help                   | `help`                   |             |
 | @id  | tit                    | `tit`                    |             |
-| @id  | terminalInput          | `terminalInput`          |             |
 | @id  | numKeyPresses          | `numKeyPresses`          |             |
 | @id  | git                    | `git`                    |             |
 | @id  | gitEnvironment         | `gitEnvironment`         |             |
@@ -45,7 +44,6 @@
 | @id  | isClearConfirmActive   | `isClearConfirmActive`   |             |
 | @id  | remoteUrl              | `remoteUrl`              |             |
 | @id  | pullMergeDiverged      | `pullMergeDiverged`      |             |
-| @id  | numShellExits          | `numShellExits`          |             |
 | @id  | history                | `history`                |             |
 | @id  | reading                | `reading`                |             |
 | @id  | selectedIndex          | `selectedIndex`          |             |
@@ -89,7 +87,6 @@
 | @id  | remoteHead             | `remoteHead`             |             |
 | @id  | isLfsBinaryAvailable   | `isLfsBinaryAvailable`   |             |
 | @id  | configAddRemote        | `configAddRemote`        |             |
-| @id  | textEditor             | `textEditor`             |             |
 | @id  | minColumns             | `minColumns`             |             |
 | @id  | menuWidth              | `menuWidth`              |             |
 | @id  | bannerPadding          | `bannerPadding`          |             |

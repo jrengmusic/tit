@@ -9,7 +9,6 @@
 #include "TITProcessor.h"
 #include "TITStyle.h"
 #include "BannerView.h"
-#include "ConsoleView.h"
 #include "HistoryView.h"
 #include "InputView.h"
 #include "MenuView.h"
@@ -18,7 +17,7 @@
 /**
  * @class TITView
  * @brief Stateless root terminal view that hosts declarative `ViewPanel` layouts, central views
- *        (`ConsoleView`, `InputView`, `HistoryView`), and routes commands.
+ *        (`jam::ConsoleView`, `InputView`, `HistoryView`), and routes commands.
  * Registers TIT components into `jam::Registry`, watches `~/.config/tit/` for live
  * config/theme reloads, enforces the minimum terminal size gate, and opens scoped
  * `jam::MessageBox` dialogs reactively when `Id::mode` enters `map::EditorMode::confirmation`.
@@ -130,7 +129,7 @@ private:
     std::unique_ptr<jam::ViewPanel> panel;
     std::unique_ptr<jam::ViewPanel> editor;
     jam::PaneComponent consolePane;
-    ConsoleView consoleView;
+    jam::ConsoleView consoleView;
     InputView inputView;
     HistoryView historyView;
     juce::ScopedMessageBox messageBox;

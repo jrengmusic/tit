@@ -25,7 +25,6 @@ namespace Id
 
     const juce::Identifier help                   { juce::String::fromUTF8 ("help") };
     const juce::Identifier tit                    { juce::String::fromUTF8 ("tit") };
-    const juce::Identifier terminalInput          { juce::String::fromUTF8 ("terminalInput") };
     const juce::Identifier numKeyPresses          { juce::String::fromUTF8 ("numKeyPresses") };
     const juce::Identifier git                    { juce::String::fromUTF8 ("git") };
     const juce::Identifier gitEnvironment         { juce::String::fromUTF8 ("gitEnvironment") };
@@ -53,7 +52,6 @@ namespace Id
     const juce::Identifier isClearConfirmActive   { juce::String::fromUTF8 ("isClearConfirmActive") };
     const juce::Identifier remoteUrl              { juce::String::fromUTF8 ("remoteUrl") };
     const juce::Identifier pullMergeDiverged      { juce::String::fromUTF8 ("pullMergeDiverged") };
-    const juce::Identifier numShellExits          { juce::String::fromUTF8 ("numShellExits") };
     const juce::Identifier history                { juce::String::fromUTF8 ("history") };
     const juce::Identifier reading                { juce::String::fromUTF8 ("reading") };
     const juce::Identifier selectedIndex          { juce::String::fromUTF8 ("selectedIndex") };
@@ -97,7 +95,6 @@ namespace Id
     const juce::Identifier remoteHead             { juce::String::fromUTF8 ("remoteHead") };
     const juce::Identifier isLfsBinaryAvailable   { juce::String::fromUTF8 ("isLfsBinaryAvailable") };
     const juce::Identifier configAddRemote        { juce::String::fromUTF8 ("configAddRemote") };
-    const juce::Identifier textEditor             { juce::String::fromUTF8 ("textEditor") };
     const juce::Identifier minColumns             { juce::String::fromUTF8 ("minColumns") };
     const juce::Identifier menuWidth              { juce::String::fromUTF8 ("menuWidth") };
     const juce::Identifier bannerPadding          { juce::String::fromUTF8 ("bannerPadding") };

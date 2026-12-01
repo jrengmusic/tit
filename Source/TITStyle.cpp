@@ -90,73 +90,6 @@ TITStyle::TITStyle (juce::ValueTree stateToUse)
 {
 }
 
-static void drawShortcutFooter (juce::Graphics& g, juce::Label& label, const TITStyle& style)
-{
-    const auto text { label.getText() };
-    const auto separatorGlyph { juce::String::fromUTF8 (Chars::boxVertical) };
-    const auto separatorText { " " + separatorGlyph + " " };
-    const auto segments { juce::StringArray::fromTokens (text, separatorGlyph, {}) };
-    const auto cellWidth { juce::jmax (1.0f, style.getMonoMetrics().cellWidth) };
-    const auto shortcutColour { label.findColour (map::ColourId::popupMenuShortcutTextColourId) };
-    const auto labelColour { label.findColour (map::ColourId::footerViewTextColourId) };
-    const auto separatorColour { label.findColour (map::ColourId::headerViewSeparatorColourId) };
-
-    int totalChars { 0 };
-
-    for (int index { 0 }; index < segments.size(); ++index)
-    {
-        if (index > 0)
-            totalChars += separatorText.length();
-
-        totalChars += segments[index].trim().length();
-    }
-
-    auto bounds { label.getLocalBounds() };
-    const auto totalWidth { juce::roundToInt (static_cast<float> (totalChars) * cellWidth) };
-
-    if (totalWidth < bounds.getWidth())
-        bounds.removeFromLeft ((bounds.getWidth() - totalWidth) / 2);
-
-    for (int index { 0 }; index < segments.size() and not bounds.isEmpty(); ++index)
-    {
-        if (index > 0)
-        {
-            const auto separatorWidth { juce::jmin (bounds.getWidth(), juce::roundToInt (static_cast<float> (separatorText.length()) * cellWidth)) };
-
-            g.setFont (juce::Font { style.getMonoFont() });
-            g.setColour (separatorColour);
-            g.drawText (separatorText, bounds.removeFromLeft (separatorWidth), juce::Justification::centredLeft, false);
-        }
-
-        const auto segment { segments[index].trim() };
-        const auto spaceIndex { segment.indexOfChar (Chars::space) };
-
-        if (spaceIndex > 0)
-        {
-            const auto keyText { segment.substring (0, spaceIndex) };
-            const auto descriptionText { segment.substring (spaceIndex) };
-            const auto keyWidth { juce::jmin (bounds.getWidth(), juce::roundToInt (static_cast<float> (keyText.length()) * cellWidth)) };
-            const auto descriptionWidth { juce::jmin (bounds.getWidth() - keyWidth, juce::roundToInt (static_cast<float> (descriptionText.length()) * cellWidth)) };
-
-            g.setFont (juce::Font { style.getMonoBoldFont() });
-            g.setColour (shortcutColour);
-            g.drawText (keyText, bounds.removeFromLeft (keyWidth), juce::Justification::centredLeft, false);
-
-            g.setFont (juce::Font { style.getMonoFont() });
-            g.setColour (labelColour);
-            g.drawText (descriptionText, bounds.removeFromLeft (descriptionWidth), juce::Justification::centredLeft, false);
-        }
-        else if (segment.isNotEmpty())
-        {
-            const auto segmentWidth { juce::jmin (bounds.getWidth(), juce::roundToInt (static_cast<float> (segment.length()) * cellWidth)) };
-
-            g.setFont (juce::Font { style.getMonoFont() });
-            g.setColour (labelColour);
-            g.drawText (segment, bounds.removeFromLeft (segmentWidth), juce::Justification::centredLeft, false);
-        }
-    }
-}
-
 void TITStyle::drawBracketedShortcut (juce::Graphics& g,
                                       juce::Rectangle<int> area,
                                       const juce::String& text,
@@ -262,7 +195,7 @@ void TITStyle::drawLabel (juce::Graphics& g, juce::Label& label)
     {
         if (isFooter and label.getText().contains (juce::String::fromUTF8 (Chars::boxVertical)))
         {
-            drawShortcutFooter (g, label, *this);
+            drawShortcutFooter (g, label);
         }
         else
         {

@@ -6,12 +6,11 @@
 #pragma once
 #include <JuceHeader.h>
 #include "generated/Generated.h"
-#include "ConsoleView.h"
 #include "TITModel.h"
 
 /**
  * @class ViewerPane
- * @brief `jam::PaneComponent` leaf that hosts `ConsoleView` (inline diff / full file), `splitEditor` (side-by-side diff), and binary/LFS metadata stubs.
+ * @brief `jam::PaneComponent` leaf that hosts `jam::ConsoleView` (inline diff / full file), `splitEditor` (side-by-side diff), and binary/LFS metadata stubs.
  */
 class ViewerPane : public jam::PaneComponent,
                    private juce::ValueTree::Listener
@@ -22,8 +21,8 @@ public:
      * @param modelToUse    Owning `jam::Model` whose `state` holds `patch`, `metadataStub`, and `splitPreviewText`.
      * @param parentState   `MatrixComponent` state tree owning this pane row.
      * @param uuid          Unique pane identifier within `HistoryView`.
-     * @param patchGetters  Lock-free PTY getters for the `patch` `ConsoleView`.
-     * @param patchEvents   PTY event map for the `patch` `ConsoleView`.
+     * @param patchGetters  Lock-free PTY getters for the `patch` `jam::ConsoleView`.
+     * @param patchEvents   PTY event map for the `patch` `jam::ConsoleView`.
      */
     ViewerPane (jam::Model& modelToUse, juce::ValueTree parentState, jam::UUID uuid,
                 jam::Registry::Getters& patchGetters, jam::Registry::Events& patchEvents);
@@ -74,7 +73,7 @@ private:
     void jumpToPattern (const juce::String& needle, int direction);
 
     static constexpr int metadataCardHeight { 5 };
-    ConsoleView consoleView;
+    jam::ConsoleView consoleView;
     jam::TextEditor splitEditor;
     jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
     jam::Function::Map<int, jam::Function::pointerCapacity, void ()> navigation;

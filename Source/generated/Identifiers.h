@@ -29,7 +29,6 @@ namespace Id
 
 extern const juce::Identifier help;
 extern const juce::Identifier tit;
-extern const juce::Identifier terminalInput;
 extern const juce::Identifier numKeyPresses;
 extern const juce::Identifier git;
 extern const juce::Identifier gitEnvironment;
@@ -57,7 +56,6 @@ extern const juce::Identifier isQuitConfirmActive;
 extern const juce::Identifier isClearConfirmActive;
 extern const juce::Identifier remoteUrl;
 extern const juce::Identifier pullMergeDiverged;
-extern const juce::Identifier numShellExits;
 extern const juce::Identifier history;
 extern const juce::Identifier reading;
 extern const juce::Identifier selectedIndex;
@@ -101,7 +99,6 @@ extern const juce::Identifier clonePath;
 extern const juce::Identifier remoteHead;
 extern const juce::Identifier isLfsBinaryAvailable;
 extern const juce::Identifier configAddRemote;
-extern const juce::Identifier textEditor;
 extern const juce::Identifier minColumns;
 extern const juce::Identifier menuWidth;
 extern const juce::Identifier bannerPadding;

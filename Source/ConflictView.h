@@ -7,7 +7,6 @@
 #include <JuceHeader.h>
 #include "generated/Generated.h"
 #include "TITGitProcessor.h"
-#include "ConsoleView.h"
 
 /**
  * @class ConflictView
@@ -20,17 +19,15 @@ class ConflictView : public juce::Component,
 public:
     /**
      * @brief Constructs the conflict view bound to @p stateToUse and version stream @p chains.
-     * @param stateToUse  Shared application `ValueTree` owning conflict state.
-     * @param chains      Array of `TITRunProcessor` streams for base, ours, and theirs versions.
+     * @param chains      Array of `jam::RunProcessor` streams for base, ours, and theirs versions.
      */
-    ConflictView (juce::ValueTree stateToUse, std::array<TITRunProcessor, TITGitProcessor::numVersions>& chains);
+    ConflictView (juce::ValueTree stateToUse, std::array<jam::RunProcessor, TITGitProcessor::numVersions>& chains);
 
-    /** @brief Default destructor. */
-    ~ConflictView() override = default;
+    /** @brief Detaches the `ValueTree` listener from `state`. */
+    ~ConflictView() override;
 
-    /** @brief Lays out the version labels and `ConsoleView` panes. */
+    /** @brief Lays out the version labels and `jam::ConsoleView` panes. */
     void resized() override;
-
     /**
      * @brief Forwards keyboard focus to the active conflict pane.
      * @param cause  Reason for the focus change.
@@ -54,7 +51,7 @@ private:
     static constexpr int labelRows { 1 };
 
     std::array<juce::Label, TITGitProcessor::numVersions> labels;
-    std::array<ConsoleView, TITGitProcessor::numVersions> versions;
+    std::array<jam::ConsoleView, TITGitProcessor::numVersions> versions;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ConflictView)
 };

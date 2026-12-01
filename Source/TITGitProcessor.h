@@ -7,7 +7,6 @@
 #include <JuceHeader.h>
 #include "generated/Generated.h"
 #include "TITModel.h"
-#include "TITRunProcessor.h"
 
 /**
  * @class TITGitProcessor
@@ -416,9 +415,9 @@ public:
      */
     static juce::String getShortHash (const juce::String& hash);
 
-    TITRunProcessor console;                           ///< Foreground git command PTY chain.
-    TITRunProcessor patch;                             ///< History file diff/content PTY chain.
-    std::array<TITRunProcessor, numVersions> versions; ///< Three-way conflict preview PTY chains.
+    jam::RunProcessor console;                           ///< Foreground git command PTY chain.
+    jam::RunProcessor patch;                             ///< History file diff/content PTY chain.
+    std::array<jam::RunProcessor, numVersions> versions; ///< Three-way conflict preview PTY chains.
 
 private:
     void handleAsyncUpdate() override;

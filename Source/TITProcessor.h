@@ -42,13 +42,13 @@ public:
     jam::Model& getModel() noexcept override;
 
     /**
-     * @brief Returns the console PTY getter registry for `ConsoleView`.
+     * @brief Returns the console PTY getter registry for `jam::ConsoleView`.
      * @return Reference to `TITGitProcessor::console`'s getter registry.
      */
     jam::Registry::Getters& getConsoleGetters() noexcept;
 
     /**
-     * @brief Returns the console PTY event bus for `ConsoleView`.
+     * @brief Returns the console PTY event bus for `jam::ConsoleView`.
      * @return Reference to `TITGitProcessor::console`'s event registry.
      */
     jam::Registry::Events& getConsoleEvents() noexcept;

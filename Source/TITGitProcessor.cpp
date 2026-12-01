@@ -114,7 +114,7 @@ void TITGitProcessor::runNextCommandLine()
         pendingCommandLines.remove (0);
         console.addOutput (echoLine);
         model.storeValue (titTag, Id::message, commandLine.toRawUTF8(), static_cast<int> (commandLine.getNumBytesAsUTF8()));
-        console.run (commandLine);
+        console.run (commandLine, model.state[Id::directory].toString());
     }
 }
 
@@ -265,7 +265,7 @@ void TITGitProcessor::readVersions (const juce::StringArray& patchLines)
         versions.at (index).clearHistory();
 
         if (patchLines[static_cast<int> (index)].isNotEmpty())
-            versions.at (index).run (patchLines[static_cast<int> (index)]);
+            versions.at (index).run (patchLines[static_cast<int> (index)], model.state[Id::directory].toString());
     }
 }
 
@@ -391,7 +391,7 @@ void TITGitProcessor::registerFeedCompletion()
             model.state.getChildWithName (jam::Format::toType (Id::metadataStub)).setProperty (Id::isActive, false, nullptr);
             model.state.setProperty (Id::splitPreviewText, juce::String {}, nullptr);
             patch.clearHistory();
-            patch.run (cmd);
+            patch.run (cmd, model.state[Id::directory].toString());
         }
     });
 

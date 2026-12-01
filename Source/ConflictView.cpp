@@ -1,6 +1,6 @@
 #include "ConflictView.h"
 
-ConflictView::ConflictView (juce::ValueTree stateToUse, std::array<TITRunProcessor, TITGitProcessor::numVersions>& chains)
+ConflictView::ConflictView (juce::ValueTree stateToUse, std::array<jam::RunProcessor, TITGitProcessor::numVersions>& chains)
     : jam::Model::Component<ConflictView> (stateToUse)
     , versions { { { stateToUse.getChildWithName (jam::Format::toType (Id::base)), chains.at (0).userInterfaceGetters, chains.at (0).chainEvents },
                    { stateToUse.getChildWithName (jam::Format::toType (Id::ours)), chains.at (1).userInterfaceGetters, chains.at (1).chainEvents },
@@ -21,6 +21,10 @@ ConflictView::ConflictView (juce::ValueTree stateToUse, std::array<TITRunProcess
     }
 }
 
+ConflictView::~ConflictView()
+{
+    state.removeListener (this);
+}
 void ConflictView::resized()
 {
     auto content { getLocalBounds() };
