@@ -12,6 +12,7 @@
     <name>BranchView.h</name>
     <path>Source/</path>
     <filename>_branch_view_8h.html</filename>
+    <includes id="_t_i_t_model_8h" name="TITModel.h" local="yes" import="no" module="no" objc="no">TITModel.h</includes>
     <includes id="_text_view_8h" name="TextView.h" local="yes" import="no" module="no" objc="no">TextView.h</includes>
     <class kind="class">BranchView</class>
   </compound>
@@ -26,8 +27,7 @@
     <name>ConflictView.h</name>
     <path>Source/</path>
     <filename>_conflict_view_8h.html</filename>
-    <includes id="_t_i_t_git_processor_8h" name="TITGitProcessor.h" local="yes" import="no" module="no" objc="no">TITGitProcessor.h</includes>
-    <includes id="_console_view_8h" name="ConsoleView.h" local="yes" import="no" module="no" objc="no">ConsoleView.h</includes>
+    <includes id="_t_i_t_model_8h" name="TITModel.h" local="yes" import="no" module="no" objc="no">TITModel.h</includes>
     <class kind="class">ConflictView</class>
   </compound>
   <compound kind="file">
@@ -35,12 +35,6 @@
     <path>Source/</path>
     <filename>_console_document_8h.html</filename>
     <class kind="struct">ConsoleDocument</class>
-  </compound>
-  <compound kind="file">
-    <name>ConsoleView.h</name>
-    <path>Source/</path>
-    <filename>_console_view_8h.html</filename>
-    <class kind="class">ConsoleView</class>
   </compound>
   <compound kind="file">
     <name>FilesPane.h</name>
@@ -75,6 +69,12 @@
     <class kind="class">InputView</class>
   </compound>
   <compound kind="file">
+    <name>ListNavigation.h</name>
+    <path>Source/</path>
+    <filename>_list_navigation_8h.html</filename>
+    <namespace>ListNavigation</namespace>
+  </compound>
+  <compound kind="file">
     <name>Logo.h</name>
     <path>Source/</path>
     <filename>_logo_8h.html</filename>
@@ -94,10 +94,24 @@
     <class kind="class">MenuView</class>
   </compound>
   <compound kind="file">
+    <name>RebaseView.h</name>
+    <path>Source/</path>
+    <filename>_rebase_view_8h.html</filename>
+    <includes id="_t_i_t_model_8h" name="TITModel.h" local="yes" import="no" module="no" objc="no">TITModel.h</includes>
+    <class kind="class">RebaseView</class>
+  </compound>
+  <compound kind="file">
     <name>Separator.h</name>
     <path>Source/</path>
     <filename>_separator_8h.html</filename>
     <class kind="class">Separator</class>
+  </compound>
+  <compound kind="file">
+    <name>SetupWizardView.h</name>
+    <path>Source/</path>
+    <filename>_setup_wizard_view_8h.html</filename>
+    <includes id="_t_i_t_model_8h" name="TITModel.h" local="yes" import="no" module="no" objc="no">TITModel.h</includes>
+    <class kind="class">SetupWizardView</class>
   </compound>
   <compound kind="file">
     <name>Spinner.h</name>
@@ -122,7 +136,6 @@
     <path>Source/</path>
     <filename>_t_i_t_git_processor_8h.html</filename>
     <includes id="_t_i_t_model_8h" name="TITModel.h" local="yes" import="no" module="no" objc="no">TITModel.h</includes>
-    <includes id="_t_i_t_run_processor_8h" name="TITRunProcessor.h" local="yes" import="no" module="no" objc="no">TITRunProcessor.h</includes>
     <class kind="class">TITGitProcessor</class>
   </compound>
   <compound kind="file">
@@ -140,13 +153,6 @@
     <class kind="class">TITProcessor</class>
   </compound>
   <compound kind="file">
-    <name>TITRunProcessor.h</name>
-    <path>Source/</path>
-    <filename>_t_i_t_run_processor_8h.html</filename>
-    <includes id="_t_i_t_model_8h" name="TITModel.h" local="yes" import="no" module="no" objc="no">TITModel.h</includes>
-    <class kind="class">TITRunProcessor</class>
-  </compound>
-  <compound kind="file">
     <name>TITStyle.h</name>
     <path>Source/</path>
     <filename>_t_i_t_style_8h.html</filename>
@@ -160,7 +166,10 @@
     <includes id="_t_i_t_processor_8h" name="TITProcessor.h" local="yes" import="no" module="no" objc="no">TITProcessor.h</includes>
     <includes id="_t_i_t_style_8h" name="TITStyle.h" local="yes" import="no" module="no" objc="no">TITStyle.h</includes>
     <includes id="_banner_view_8h" name="BannerView.h" local="yes" import="no" module="no" objc="no">BannerView.h</includes>
-    <includes id="_console_view_8h" name="ConsoleView.h" local="yes" import="no" module="no" objc="no">ConsoleView.h</includes>
+    <includes id="_branch_view_8h" name="BranchView.h" local="yes" import="no" module="no" objc="no">BranchView.h</includes>
+    <includes id="_conflict_view_8h" name="ConflictView.h" local="yes" import="no" module="no" objc="no">ConflictView.h</includes>
+    <includes id="_rebase_view_8h" name="RebaseView.h" local="yes" import="no" module="no" objc="no">RebaseView.h</includes>
+    <includes id="_setup_wizard_view_8h" name="SetupWizardView.h" local="yes" import="no" module="no" objc="no">SetupWizardView.h</includes>
     <includes id="_history_view_8h" name="HistoryView.h" local="yes" import="no" module="no" objc="no">HistoryView.h</includes>
     <includes id="_input_view_8h" name="InputView.h" local="yes" import="no" module="no" objc="no">InputView.h</includes>
     <includes id="_menu_view_8h" name="MenuView.h" local="yes" import="no" module="no" objc="no">MenuView.h</includes>
@@ -172,7 +181,6 @@
     <name>ViewerPane.h</name>
     <path>Source/</path>
     <filename>_viewer_pane_8h.html</filename>
-    <includes id="_console_view_8h" name="ConsoleView.h" local="yes" import="no" module="no" objc="no">ConsoleView.h</includes>
     <includes id="_t_i_t_model_8h" name="TITModel.h" local="yes" import="no" module="no" objc="no">TITModel.h</includes>
     <class kind="class">ViewerPane</class>
   </compound>
@@ -215,21 +223,21 @@
       <type></type>
       <name>BranchView</name>
       <anchorfile>class_branch_view.html</anchorfile>
-      <anchor>a881afe4e32d91488cb28189527d7141d</anchor>
-      <arglist>(juce::ValueTree stateToUse)</arglist>
+      <anchor>ab256032ccc74ce0a88561b93033fee74</anchor>
+      <arglist>(TITModel &amp;modelToUse)</arglist>
     </member>
     <member kind="function">
       <type></type>
       <name>~BranchView</name>
       <anchorfile>class_branch_view.html</anchorfile>
-      <anchor>a08876035da48302ea854055ddbd77ed5</anchor>
-      <arglist>() override=default</arglist>
+      <anchor>a79d3064128b73ab05b0a386ac07f13b7</anchor>
+      <arglist>() override</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>resized</name>
+      <name>visibilityChanged</name>
       <anchorfile>class_branch_view.html</anchorfile>
-      <anchor>ad155e97759328f947a3e0985ec6de623</anchor>
+      <anchor>a9c8dcca268e73caf179648a0add71cc0</anchor>
       <arglist>() override</arglist>
     </member>
     <member kind="function">
@@ -303,25 +311,39 @@
   <compound kind="class">
     <name>ConflictView</name>
     <filename>class_conflict_view.html</filename>
+    <member kind="typedef">
+      <type>std::array&lt; std::reference_wrapper&lt; jam::Registry::Getters &gt;, numVersions &gt;</type>
+      <name>VersionGetters</name>
+      <anchorfile>class_conflict_view.html</anchorfile>
+      <anchor>a45a7e60f9f9740d94e1c5a07129981df</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
+      <type>std::array&lt; std::reference_wrapper&lt; jam::Registry::Events &gt;, numVersions &gt;</type>
+      <name>VersionEvents</name>
+      <anchorfile>class_conflict_view.html</anchorfile>
+      <anchor>a42e27cf4a1f78365bc744a8fb5b5afb0</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="function">
       <type></type>
       <name>ConflictView</name>
       <anchorfile>class_conflict_view.html</anchorfile>
-      <anchor>ac478a5e8e5c4ce777fa70a89e7c2276a</anchor>
-      <arglist>(juce::ValueTree stateToUse, std::array&lt; TITRunProcessor, TITGitProcessor::numVersions &gt; &amp;chains)</arglist>
+      <anchor>a7d95aac8392165e9b98bbdf741b0660e</anchor>
+      <arglist>(TITModel &amp;modelToUse, VersionGetters gettersToUse, VersionEvents eventsToUse)</arglist>
     </member>
     <member kind="function">
       <type></type>
       <name>~ConflictView</name>
       <anchorfile>class_conflict_view.html</anchorfile>
-      <anchor>a9054564428f5637dd470520c10aaab7b</anchor>
-      <arglist>() override=default</arglist>
+      <anchor>a799a17d79e02dc66ba63de5aa1d83e3d</anchor>
+      <arglist>() override</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>resized</name>
+      <name>visibilityChanged</name>
       <anchorfile>class_conflict_view.html</anchorfile>
-      <anchor>a3a76550c7ac1fc61b037ea216432a5ea</anchor>
+      <anchor>a3c1bff07f2233a9f004f2445ca2364a6</anchor>
       <arglist>() override</arglist>
     </member>
     <member kind="function">
@@ -343,6 +365,13 @@
       <name>numPanes</name>
       <anchorfile>class_conflict_view.html</anchorfile>
       <anchor>a081f993a587e35a74f3c2250c9cb444b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr int</type>
+      <name>numVersions</name>
+      <anchorfile>class_conflict_view.html</anchorfile>
+      <anchor>a2c6d34966f93558d3a2b2e106b80a20f</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -467,45 +496,6 @@
       <anchorfile>struct_console_document.html</anchorfile>
       <anchor>a15293cd5616c583fd558efce8719e317</anchor>
       <arglist>(std::string_view lineText)</arglist>
-    </member>
-  </compound>
-  <compound kind="class">
-    <name>ConsoleView</name>
-    <filename>class_console_view.html</filename>
-    <member kind="function">
-      <type></type>
-      <name>ConsoleView</name>
-      <anchorfile>class_console_view.html</anchorfile>
-      <anchor>a23c5dfea7ab78686d65777be5fd6ba74</anchor>
-      <arglist>(juce::ValueTree stateToUse, jam::Registry::Getters &amp;getters, jam::Registry::Events &amp;events)</arglist>
-    </member>
-    <member kind="function">
-      <type></type>
-      <name>~ConsoleView</name>
-      <anchorfile>class_console_view.html</anchorfile>
-      <anchor>a9ea4b5ee2397dce0f3a7d4279a8d1322</anchor>
-      <arglist>() override=default</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>resized</name>
-      <anchorfile>class_console_view.html</anchorfile>
-      <anchor>a7db92bb66ca2ffbfe6f88389723521a8</anchor>
-      <arglist>() override</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>focusGained</name>
-      <anchorfile>class_console_view.html</anchorfile>
-      <anchor>a4533cb56134ea0614345b0772ef942c8</anchor>
-      <arglist>(juce::Component::FocusChangeType cause) override</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMode</name>
-      <anchorfile>class_console_view.html</anchorfile>
-      <anchor>a668b4988136921ed37c1443bb1fac502</anchor>
-      <arglist>(int mode)</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -746,6 +736,52 @@
     </member>
   </compound>
   <compound kind="class">
+    <name>RebaseView</name>
+    <filename>class_rebase_view.html</filename>
+    <member kind="function">
+      <type></type>
+      <name>RebaseView</name>
+      <anchorfile>class_rebase_view.html</anchorfile>
+      <anchor>a943938fbf1b1c167114ae34fee37d235</anchor>
+      <arglist>(TITModel &amp;modelToUse)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~RebaseView</name>
+      <anchorfile>class_rebase_view.html</anchorfile>
+      <anchor>a627b0255e9b6ba91a47f7ee186709f4f</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>resized</name>
+      <anchorfile>class_rebase_view.html</anchorfile>
+      <anchor>a298deaf47a35b340ddf9736c4d131f12</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>focusGained</name>
+      <anchorfile>class_rebase_view.html</anchorfile>
+      <anchor>a6e4d0bf1988100cf04066be1f7525ede</anchor>
+      <arglist>(juce::Component::FocusChangeType cause) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>focusLost</name>
+      <anchorfile>class_rebase_view.html</anchorfile>
+      <anchor>a4c36548a5118c19bc5334677163500ba</anchor>
+      <arglist>(juce::Component::FocusChangeType cause) override</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>keyPressed</name>
+      <anchorfile>class_rebase_view.html</anchorfile>
+      <anchor>a7c2792598c33423054af3a41f78ec7f1</anchor>
+      <arglist>(const juce::KeyPress &amp;key) override</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
     <name>Separator</name>
     <filename>class_separator.html</filename>
     <member kind="function">
@@ -767,6 +803,31 @@
       <name>paint</name>
       <anchorfile>class_separator.html</anchorfile>
       <anchor>a459e8f78c4aab2bcf204258376978307</anchor>
+      <arglist>(juce::Graphics &amp;g) override</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>SetupWizardView</name>
+    <filename>class_setup_wizard_view.html</filename>
+    <member kind="function">
+      <type></type>
+      <name>SetupWizardView</name>
+      <anchorfile>class_setup_wizard_view.html</anchorfile>
+      <anchor>a8f5bd4ce3c0713f17933d3a737cac73e</anchor>
+      <arglist>(TITModel &amp;modelToUse)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~SetupWizardView</name>
+      <anchorfile>class_setup_wizard_view.html</anchorfile>
+      <anchor>a9016353eccbb975a80dd21774ac262d2</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>paint</name>
+      <anchorfile>class_setup_wizard_view.html</anchorfile>
+      <anchor>a155642a50439099868f37b97bf0cfc57</anchor>
       <arglist>(juce::Graphics &amp;g) override</arglist>
     </member>
   </compound>
@@ -1353,24 +1414,24 @@
       <arglist>(const juce::String &amp;hash)</arglist>
     </member>
     <member kind="variable">
-      <type>TITRunProcessor</type>
+      <type>jam::RunProcessor</type>
       <name>console</name>
       <anchorfile>class_t_i_t_git_processor.html</anchorfile>
-      <anchor>a371410ac64f9800b7836891967a42a54</anchor>
+      <anchor>a04baf41fa78a7dca68edeed143bcb22f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
-      <type>TITRunProcessor</type>
+      <type>jam::RunProcessor</type>
       <name>patch</name>
       <anchorfile>class_t_i_t_git_processor.html</anchorfile>
-      <anchor>a65135ff0f8279d22479f28937e8a5c44</anchor>
+      <anchor>a2e87526833d2adb3ae4b8cfb817b9bd7</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
-      <type>std::array&lt; TITRunProcessor, numVersions &gt;</type>
+      <type>std::array&lt; jam::RunProcessor, numVersions &gt;</type>
       <name>versions</name>
       <anchorfile>class_t_i_t_git_processor.html</anchorfile>
-      <anchor>a11ed954a5e29e1d52b01f88875ba3dca</anchor>
+      <anchor>abd04df39a9e386d3cb73cf9a81b6d8b2</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
@@ -1564,6 +1625,20 @@
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
+      <type>jam::Registry::Getters &amp;</type>
+      <name>getVersionGetters</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a2a56dab4857cd9af04d71c9f0e87bb94</anchor>
+      <arglist>(int index) noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>jam::Registry::Events &amp;</type>
+      <name>getVersionEvents</name>
+      <anchorfile>class_t_i_t_processor.html</anchorfile>
+      <anchor>a8e7249b2e001401133421d98a611518b</anchor>
+      <arglist>(int index) noexcept</arglist>
+    </member>
+    <member kind="function">
       <type>void</type>
       <name>requestFilePreview</name>
       <anchorfile>class_t_i_t_processor.html</anchorfile>
@@ -1628,94 +1703,6 @@
     </member>
   </compound>
   <compound kind="class">
-    <name>TITRunProcessor</name>
-    <filename>class_t_i_t_run_processor.html</filename>
-    <member kind="function">
-      <type></type>
-      <name>TITRunProcessor</name>
-      <anchorfile>class_t_i_t_run_processor.html</anchorfile>
-      <anchor>a9896083de470b8e41d24decd932c1515</anchor>
-      <arglist>(TITModel &amp;modelToUse, const juce::Identifier &amp;typeToUse)</arglist>
-    </member>
-    <member kind="function">
-      <type></type>
-      <name>~TITRunProcessor</name>
-      <anchorfile>class_t_i_t_run_processor.html</anchorfile>
-      <anchor>acf8a017eaa58f0eaf4204d15299efbf1</anchor>
-      <arglist>() override</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>prepare</name>
-      <anchorfile>class_t_i_t_run_processor.html</anchorfile>
-      <anchor>a268a100014517e9358dfb92334b782c6</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>releaseResources</name>
-      <anchorfile>class_t_i_t_run_processor.html</anchorfile>
-      <anchor>a0c52f0ed57ee8c0c4b3be3da6d08d479</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>restart</name>
-      <anchorfile>class_t_i_t_run_processor.html</anchorfile>
-      <anchor>ae663c2f959fc0447aa2040bd95b160cd</anchor>
-      <arglist>(Callback &amp;&amp;callback)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>restart</name>
-      <anchorfile>class_t_i_t_run_processor.html</anchorfile>
-      <anchor>aaca90d69218d6f96579f4e9fde25c72b</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>clearHistory</name>
-      <anchorfile>class_t_i_t_run_processor.html</anchorfile>
-      <anchor>abd9d80c719006ed81fc63bb1f22ae608</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>run</name>
-      <anchorfile>class_t_i_t_run_processor.html</anchorfile>
-      <anchor>a4346f482703f608cc20954607dee8211</anchor>
-      <arglist>(const juce::String &amp;commandLine)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>addOutput</name>
-      <anchorfile>class_t_i_t_run_processor.html</anchorfile>
-      <anchor>a5b00dfa5408a7c8949b525e3e22719a3</anchor>
-      <arglist>(std::string_view text)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
-      <name>close</name>
-      <anchorfile>class_t_i_t_run_processor.html</anchorfile>
-      <anchor>a0aab39a9b14cf7bdd6bfa5f18e12bd5c</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="variable">
-      <type>jam::Registry::Getters</type>
-      <name>userInterfaceGetters</name>
-      <anchorfile>class_t_i_t_run_processor.html</anchorfile>
-      <anchor>aa138e9b4ce0c6e14302f5af16dcbb970</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>jam::Registry::Events</type>
-      <name>chainEvents</name>
-      <anchorfile>class_t_i_t_run_processor.html</anchorfile>
-      <anchor>ac6e5d6c3091b90f26d54bcb3114ebc40</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="class">
     <name>TITStyle</name>
     <filename>class_t_i_t_style.html</filename>
     <member kind="function">
@@ -1740,25 +1727,39 @@
       <arglist>(juce::Graphics &amp;g, juce::Label &amp;label) override</arglist>
     </member>
     <member kind="function">
-      <type>int</type>
-      <name>getMinimumScrollbarThumbSize</name>
-      <anchorfile>class_t_i_t_style.html</anchorfile>
-      <anchor>a83b55bdc579a249b7851f50f6b3f1f4a</anchor>
-      <arglist>(juce::ScrollBar &amp;scrollbar) override</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>drawScrollbar</name>
-      <anchorfile>class_t_i_t_style.html</anchorfile>
-      <anchor>a8b1e16f07debc98ee9e7946618d34ed0</anchor>
-      <arglist>(juce::Graphics &amp;g, juce::ScrollBar &amp;scrollbar, int x, int y, int width, int height, bool isScrollbarVertical, int thumbStartPosition, int thumbSize, bool isMouseOver, bool isMouseDown) override</arglist>
-    </member>
-    <member kind="function">
       <type>void</type>
       <name>drawBracketedShortcut</name>
       <anchorfile>class_t_i_t_style.html</anchorfile>
       <anchor>a488a03101f183b2ceb3730fe2036b6cf</anchor>
       <arglist>(juce::Graphics &amp;g, juce::Rectangle&lt; int &gt; area, const juce::String &amp;text, juce::Colour bracketColour, juce::Colour textColour) const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>drawListRow</name>
+      <anchorfile>class_t_i_t_style.html</anchorfile>
+      <anchor>a68266c5c31aeff09e28459bffef58e66</anchor>
+      <arglist>(juce::Graphics &amp;g, juce::Rectangle&lt; int &gt; area, const juce::String &amp;text, const juce::String &amp;rightText, int rightColourId, bool isSelected, bool isBold) const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>drawCommitRow</name>
+      <anchorfile>class_t_i_t_style.html</anchorfile>
+      <anchor>a48a83e1383556de8c8aa9758e5694886</anchor>
+      <arglist>(juce::Graphics &amp;g, juce::Rectangle&lt; int &gt; area, const juce::String &amp;prefix, int prefixWidth, int prefixColourId, const juce::String &amp;sha, int shaWidth, const juce::String &amp;subject, const juce::String &amp;rightText, bool isSelected) const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>drawTextLines</name>
+      <anchorfile>class_t_i_t_style.html</anchorfile>
+      <anchor>a2311626e0a5cdac5bd1ac536685494d6</anchor>
+      <arglist>(juce::Graphics &amp;g, juce::Rectangle&lt; int &gt; area, const juce::StringArray &amp;lines) const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>drawCommitHeader</name>
+      <anchorfile>class_t_i_t_style.html</anchorfile>
+      <anchor>abcf497b71d3f830554084f6a3656c794</anchor>
+      <arglist>(juce::Graphics &amp;g, juce::Rectangle&lt; int &gt; area, const juce::String &amp;sha, const juce::String &amp;text) const</arglist>
     </member>
     <member kind="function">
       <type>std::optional&lt; jam::AttributedGraphics &gt;</type>
@@ -1900,6 +1901,17 @@
       <anchorfile>class_viewer_pane.html</anchorfile>
       <anchor>ab577ad50e3fc31cf3cae71e5c0a9e8ca</anchor>
       <arglist>(const juce::MouseEvent &amp;event) override</arglist>
+    </member>
+  </compound>
+  <compound kind="namespace">
+    <name>ListNavigation</name>
+    <filename>namespace_list_navigation.html</filename>
+    <member kind="function">
+      <type>int</type>
+      <name>getRowDelta</name>
+      <anchorfile>namespace_list_navigation.html</anchorfile>
+      <anchor>aef3e5d0c35447d2167d40d5531073882</anchor>
+      <arglist>(const juce::KeyPress &amp;key) noexcept</arglist>
     </member>
   </compound>
 </tagfile>

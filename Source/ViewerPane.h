@@ -72,7 +72,6 @@ private:
      */
     void jumpToPattern (const juce::String& needle, int direction);
 
-    static constexpr int metadataCardHeight { 5 };
     jam::ConsoleView consoleView;
     jam::TextEditor splitEditor;
     jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;

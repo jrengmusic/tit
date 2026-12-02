@@ -100,6 +100,7 @@
 | marked                | `Marked: %s → %s`                                                                                       |             |
 | conflictFiles         | `↑↓ navigate  │  Tab versions  │  Enter resolve  │  Esc abort`                                          |             |
 | conflictVersion       | `↑↓ scroll  │  Space choose  │  Tab next  │  Enter resolve  │  Esc abort`                               |             |
+| conflictMarkAll       | `Mark all files with SPACE before continuing`                                                           |             |
 | branchPickerCurrent   | `↑↓ navigate  │  a add  │  Tab details  │  Esc cancel`                                                  |             |
 | branchPickerOther     | `↑↓ navigate  │  a add  │  m merge from  │  r rebase onto  │  x delete  │  Enter switch  │  Esc cancel` |             |
 | rebaseList            | `s squash  │  f fixup  │  r reword  │  d drop  │  J K move  │  Enter apply  │  Esc cancel`              |             |

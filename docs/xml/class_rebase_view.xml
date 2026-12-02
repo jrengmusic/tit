@@ -1,0 +1,632 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_rebase_view" kind="class" language="C++" prot="public">
+    <compoundname>RebaseView</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">jam::PaneComponent</basecompoundref>
+    <basecompoundref prot="private" virt="non-virtual">juce::ListBoxModel</basecompoundref>
+    <basecompoundref prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
+    <includes refid="_rebase_view_8h" local="no">RebaseView.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_rebase_view_1a480231b7f8099ebf96c5b067a0b97aba" prot="private" static="no" mutable="no">
+        <type>juce::ListBox</type>
+        <definition>juce::ListBox RebaseView::list</definition>
+        <argsstring></argsstring>
+        <name>list</name>
+        <qualifiedname>RebaseView::list</qualifiedname>
+        <initializer>{ {}, this }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RebaseView.h" line="117" column="19" bodyfile="Source/RebaseView.h" bodystart="117" bodyend="117"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_rebase_view_1a943938fbf1b1c167114ae34fee37d235" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>RebaseView::RebaseView</definition>
+        <argsstring>(TITModel &amp;modelToUse)</argsstring>
+        <name>RebaseView</name>
+        <qualifiedname>RebaseView::RebaseView</qualifiedname>
+        <param>
+          <type><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref> &amp;</type>
+          <declname>modelToUse</declname>
+        </param>
+        <briefdescription>
+<para>Constructs the interactive rebase list bound to <computeroutput>Id::rebase</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>modelToUse</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Application model owning the <computeroutput>Id::rebase</computeroutput> subtree. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RebaseView.h" line="24" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_rebase_view_1a627b0255e9b6ba91a47f7ee186709f4f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>RebaseView::~RebaseView</definition>
+        <argsstring>() override</argsstring>
+        <name>~RebaseView</name>
+        <qualifiedname>RebaseView::~RebaseView</qualifiedname>
+        <briefdescription>
+<para>Detaches the root state listener on destruction. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RebaseView.h" line="27" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="class_rebase_view_1a298deaf47a35b340ddf9736c4d131f12" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RebaseView::resized</definition>
+        <argsstring>() override</argsstring>
+        <name>resized</name>
+        <qualifiedname>RebaseView::resized</qualifiedname>
+        <briefdescription>
+<para>Lays out the internal <computeroutput>juce::ListBox</computeroutput> inside <computeroutput>getContentBounds()</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RebaseView.h" line="30" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_rebase_view_1a6e4d0bf1988100cf04066be1f7525ede" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RebaseView::focusGained</definition>
+        <argsstring>(juce::Component::FocusChangeType cause) override</argsstring>
+        <name>focusGained</name>
+        <qualifiedname>RebaseView::focusGained</qualifiedname>
+        <param>
+          <type>juce::Component::FocusChangeType</type>
+          <declname>cause</declname>
+        </param>
+        <briefdescription>
+<para>Repaints active selection styling when focus enters the pane. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cause</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Reason for the focus change. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RebaseView.h" line="36" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_rebase_view_1a4c36548a5118c19bc5334677163500ba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RebaseView::focusLost</definition>
+        <argsstring>(juce::Component::FocusChangeType cause) override</argsstring>
+        <name>focusLost</name>
+        <qualifiedname>RebaseView::focusLost</qualifiedname>
+        <param>
+          <type>juce::Component::FocusChangeType</type>
+          <declname>cause</declname>
+        </param>
+        <briefdescription>
+<para>Repaints active selection styling when focus leaves the pane. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cause</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Reason for the focus change. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RebaseView.h" line="42" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_rebase_view_1a7c2792598c33423054af3a41f78ec7f1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool RebaseView::keyPressed</definition>
+        <argsstring>(const juce::KeyPress &amp;key) override</argsstring>
+        <name>keyPressed</name>
+        <qualifiedname>RebaseView::keyPressed</qualifiedname>
+        <param>
+          <type>const juce::KeyPress &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>Handles row-selection movement via <computeroutput><ref refid="namespace_list_navigation_1aef3e5d0c35447d2167d40d5531073882" kindref="member">ListNavigation::getRowDelta()</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Incoming key press event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True when the key moved selection. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RebaseView.h" line="49" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_rebase_view_1aacfb94a792b004fde4ee3d404e4b6d80" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int RebaseView::getNumRows</definition>
+        <argsstring>() override</argsstring>
+        <name>getNumRows</name>
+        <qualifiedname>RebaseView::getNumRows</qualifiedname>
+        <briefdescription>
+<para>Returns the number of commits in <computeroutput>Id::rebase</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RebaseView.h" line="53" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="class_rebase_view_1a1622dbd37d2985b0338b3f6a11e626d4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RebaseView::paintListBoxItem</definition>
+        <argsstring>(int rowNumber, juce::Graphics &amp;g, int width, int height, bool rowIsSelected) override</argsstring>
+        <name>paintListBoxItem</name>
+        <qualifiedname>RebaseView::paintListBoxItem</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>rowNumber</declname>
+        </param>
+        <param>
+          <type>juce::Graphics &amp;</type>
+          <declname>g</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>width</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>height</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>rowIsSelected</declname>
+        </param>
+        <briefdescription>
+<para>Delegates rebase commit row rendering to <computeroutput><ref refid="class_t_i_t_style_1a48a83e1383556de8c8aa9758e5694886" kindref="member">TITStyle::drawCommitRow()</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>rowNumber</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Zero-based row index. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>g</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target graphics context. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>width</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Row width in cells. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>height</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Row height in cells. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rowIsSelected</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>True when the row is selected. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RebaseView.h" line="63" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_rebase_view_1ad414fa7cc3a912db00fc6a9f43f1282c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RebaseView::selectedRowsChanged</definition>
+        <argsstring>(int lastRowSelected) override</argsstring>
+        <name>selectedRowsChanged</name>
+        <qualifiedname>RebaseView::selectedRowsChanged</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>lastRowSelected</declname>
+        </param>
+        <briefdescription>
+<para>Writes the newly selected row index back to <computeroutput>Id::rebase</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lastRowSelected</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Zero-based selected row index. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RebaseView.h" line="69" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_rebase_view_1a1e4ed9031993f11c2684cf9909fcced2" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RebaseView::valueTreePropertyChanged</definition>
+        <argsstring>(juce::ValueTree &amp;tree, const juce::Identifier &amp;property) override</argsstring>
+        <name>valueTreePropertyChanged</name>
+        <qualifiedname>RebaseView::valueTreePropertyChanged</qualifiedname>
+        <param>
+          <type>juce::ValueTree &amp;</type>
+          <declname>tree</declname>
+        </param>
+        <param>
+          <type>const juce::Identifier &amp;</type>
+          <declname>property</declname>
+        </param>
+        <briefdescription>
+<para>Refreshes list content when rebase selection, action, message, or mode changes. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>tree</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Modified <computeroutput>juce::ValueTree</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>property</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Identifier of the changed property. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RebaseView.h" line="76" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_rebase_view_1a88cfe664487d2c01804fd6dbaaab8ba8" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RebaseView::valueTreeChildAdded</definition>
+        <argsstring>(juce::ValueTree &amp;parent, juce::ValueTree &amp;child) override</argsstring>
+        <name>valueTreeChildAdded</name>
+        <qualifiedname>RebaseView::valueTreeChildAdded</qualifiedname>
+        <param>
+          <type>juce::ValueTree &amp;</type>
+          <declname>parent</declname>
+        </param>
+        <param>
+          <type>juce::ValueTree &amp;</type>
+          <declname>child</declname>
+        </param>
+        <briefdescription>
+<para>Refreshes list content when commits are appended to <computeroutput>Id::rebase</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>parent</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parent <computeroutput>juce::ValueTree</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>child</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Added child <computeroutput>juce::ValueTree</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RebaseView.h" line="83" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_rebase_view_1a1e76d8d621bd9fd422ca442855ba48cc" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RebaseView::valueTreeChildRemoved</definition>
+        <argsstring>(juce::ValueTree &amp;parent, juce::ValueTree &amp;child, int index) override</argsstring>
+        <name>valueTreeChildRemoved</name>
+        <qualifiedname>RebaseView::valueTreeChildRemoved</qualifiedname>
+        <param>
+          <type>juce::ValueTree &amp;</type>
+          <declname>parent</declname>
+        </param>
+        <param>
+          <type>juce::ValueTree &amp;</type>
+          <declname>child</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Refreshes list content when commits are removed from <computeroutput>Id::rebase</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>parent</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parent <computeroutput>juce::ValueTree</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>child</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Removed child <computeroutput>juce::ValueTree</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Former index of <computeroutput>child</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RebaseView.h" line="91" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_rebase_view_1a06aed199544f8597e4e33f8268eb066a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RebaseView::valueTreeChildOrderChanged</definition>
+        <argsstring>(juce::ValueTree &amp;parent, int oldIndex, int newIndex) override</argsstring>
+        <name>valueTreeChildOrderChanged</name>
+        <qualifiedname>RebaseView::valueTreeChildOrderChanged</qualifiedname>
+        <param>
+          <type>juce::ValueTree &amp;</type>
+          <declname>parent</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>oldIndex</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>newIndex</declname>
+        </param>
+        <briefdescription>
+<para>Refreshes list content when commits are reordered in <computeroutput>Id::rebase</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>parent</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parent <computeroutput>juce::ValueTree</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>oldIndex</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Previous index of the moved child. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>newIndex</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>New index of the moved child. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RebaseView.h" line="99" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_rebase_view_1a2a9ffedd95348cffdac5e86019e790ce" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RebaseView::setContent</definition>
+        <argsstring>()</argsstring>
+        <name>setContent</name>
+        <qualifiedname>RebaseView::setContent</qualifiedname>
+        <briefdescription>
+<para>Synchronizes <computeroutput>juce::ListBox</computeroutput> rows and selection with <computeroutput>Id::rebase</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RebaseView.h" line="102" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_rebase_view_1a619457cc8b47d4c6cf1ad93b6cdbbbf3" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RebaseView::moveSelection</definition>
+        <argsstring>(int delta)</argsstring>
+        <name>moveSelection</name>
+        <qualifiedname>RebaseView::moveSelection</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>delta</declname>
+        </param>
+        <briefdescription>
+<para>Advances <computeroutput>Id::selectedIndex</computeroutput> on <computeroutput>Id::rebase</computeroutput> by <computeroutput>delta</computeroutput>, clamped to valid bounds. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>delta</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Signed row offset. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RebaseView.h" line="108" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_rebase_view_1a558be3159deec5003ae326c238323fb4" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int RebaseView::getActionColourId</definition>
+        <argsstring>(const juce::String &amp;action)</argsstring>
+        <name>getActionColourId</name>
+        <qualifiedname>RebaseView::getActionColourId</qualifiedname>
+        <param>
+          <type>const juce::String &amp;</type>
+          <declname>action</declname>
+        </param>
+        <briefdescription>
+<para>Maps a rebase action verb to its semantic <computeroutput>map::ColourId</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>action</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Action string (<computeroutput>pick</computeroutput>, <computeroutput>reword</computeroutput>, <computeroutput>squash</computeroutput>, <computeroutput>fixup</computeroutput>, <computeroutput>drop</computeroutput>). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Semantic colour ID for rendering <computeroutput>action</computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RebaseView.h" line="115" column="16"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Displays unpushed commits with editable rebase actions inside a <computeroutput>jam::PaneComponent</computeroutput>. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>RebaseView</label>
+        <link refid="class_rebase_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="private-inheritance">
+        </childnode>
+        <childnode refid="4" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>jam::PaneComponent</label>
+      </node>
+      <node id="3">
+        <label>juce::ListBoxModel</label>
+      </node>
+      <node id="4">
+        <label>juce::ValueTree::Listener</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>RebaseView</label>
+        <link refid="class_rebase_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="private-inheritance">
+        </childnode>
+        <childnode refid="4" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>jam::PaneComponent</label>
+      </node>
+      <node id="3">
+        <label>juce::ListBoxModel</label>
+      </node>
+      <node id="4">
+        <label>juce::ValueTree::Listener</label>
+      </node>
+    </collaborationgraph>
+    <location file="Source/RebaseView.h" line="15" column="1" bodyfile="Source/RebaseView.h" bodystart="18" bodyend="120"/>
+    <listofallmembers>
+      <member refid="class_rebase_view_1a6e4d0bf1988100cf04066be1f7525ede" prot="public" virt="non-virtual"><scope>RebaseView</scope><name>focusGained</name></member>
+      <member refid="class_rebase_view_1a4c36548a5118c19bc5334677163500ba" prot="public" virt="non-virtual"><scope>RebaseView</scope><name>focusLost</name></member>
+      <member refid="class_rebase_view_1a558be3159deec5003ae326c238323fb4" prot="private" virt="non-virtual"><scope>RebaseView</scope><name>getActionColourId</name></member>
+      <member refid="class_rebase_view_1aacfb94a792b004fde4ee3d404e4b6d80" prot="private" virt="non-virtual"><scope>RebaseView</scope><name>getNumRows</name></member>
+      <member refid="class_rebase_view_1a7c2792598c33423054af3a41f78ec7f1" prot="public" virt="non-virtual"><scope>RebaseView</scope><name>keyPressed</name></member>
+      <member refid="class_rebase_view_1a480231b7f8099ebf96c5b067a0b97aba" prot="private" virt="non-virtual"><scope>RebaseView</scope><name>list</name></member>
+      <member refid="class_rebase_view_1a619457cc8b47d4c6cf1ad93b6cdbbbf3" prot="private" virt="non-virtual"><scope>RebaseView</scope><name>moveSelection</name></member>
+      <member refid="class_rebase_view_1a1622dbd37d2985b0338b3f6a11e626d4" prot="private" virt="non-virtual"><scope>RebaseView</scope><name>paintListBoxItem</name></member>
+      <member refid="class_rebase_view_1a943938fbf1b1c167114ae34fee37d235" prot="public" virt="non-virtual"><scope>RebaseView</scope><name>RebaseView</name></member>
+      <member refid="class_rebase_view_1a298deaf47a35b340ddf9736c4d131f12" prot="public" virt="non-virtual"><scope>RebaseView</scope><name>resized</name></member>
+      <member refid="class_rebase_view_1ad414fa7cc3a912db00fc6a9f43f1282c" prot="private" virt="non-virtual"><scope>RebaseView</scope><name>selectedRowsChanged</name></member>
+      <member refid="class_rebase_view_1a2a9ffedd95348cffdac5e86019e790ce" prot="private" virt="non-virtual"><scope>RebaseView</scope><name>setContent</name></member>
+      <member refid="class_rebase_view_1a88cfe664487d2c01804fd6dbaaab8ba8" prot="private" virt="non-virtual"><scope>RebaseView</scope><name>valueTreeChildAdded</name></member>
+      <member refid="class_rebase_view_1a06aed199544f8597e4e33f8268eb066a" prot="private" virt="non-virtual"><scope>RebaseView</scope><name>valueTreeChildOrderChanged</name></member>
+      <member refid="class_rebase_view_1a1e76d8d621bd9fd422ca442855ba48cc" prot="private" virt="non-virtual"><scope>RebaseView</scope><name>valueTreeChildRemoved</name></member>
+      <member refid="class_rebase_view_1a1e4ed9031993f11c2684cf9909fcced2" prot="private" virt="non-virtual"><scope>RebaseView</scope><name>valueTreePropertyChanged</name></member>
+      <member refid="class_rebase_view_1a627b0255e9b6ba91a47f7ee186709f4f" prot="public" virt="non-virtual"><scope>RebaseView</scope><name>~RebaseView</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

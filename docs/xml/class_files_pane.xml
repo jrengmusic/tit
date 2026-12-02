@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="95" column="28" bodyfile="Source/FilesPane.h" bodystart="95" bodyend="-1"/>
+        <location file="Source/FilesPane.h" line="101" column="28" bodyfile="Source/FilesPane.h" bodystart="101" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_files_pane_1a11c4fe9e25b89f1bcaa28ae1c571161b" prot="private" static="no" mutable="no">
         <type>jam::Fuzzy::Slab</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="96" column="22" bodyfile="Source/FilesPane.h" bodystart="96" bodyend="-1"/>
+        <location file="Source/FilesPane.h" line="102" column="22" bodyfile="Source/FilesPane.h" bodystart="102" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_files_pane_1a7a80b1d7393ac996d60f998158fb629a" prot="private" static="no" mutable="no">
         <type>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(juce::ValueTree &amp;)&gt;</type>
@@ -46,7 +46,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="97" column="24" bodyfile="Source/FilesPane.h" bodystart="97" bodyend="-1"/>
+        <location file="Source/FilesPane.h" line="103" column="24" bodyfile="Source/FilesPane.h" bodystart="103" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_files_pane_1aac4b8f72e9b4aaf1c29beff73fc354e1" prot="private" static="no" mutable="no">
         <type>jam::Function::Map&lt; int, jam::Function::pointerCapacity, void()&gt;</type>
@@ -60,7 +60,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="98" column="24" bodyfile="Source/FilesPane.h" bodystart="98" bodyend="-1"/>
+        <location file="Source/FilesPane.h" line="104" column="24" bodyfile="Source/FilesPane.h" bodystart="104" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -184,7 +184,7 @@
           <declname>g</declname>
         </param>
         <briefdescription>
-<para>Paints the <computeroutput>jam::PaneComponent</computeroutput> border, browse-mode commit header, and footer toggle hint. </para>
+<para>Paints the <computeroutput>jam::PaneComponent</computeroutput> border and browse-mode commit summary header. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -286,7 +286,7 @@
           <declname>key</declname>
         </param>
         <briefdescription>
-<para>Handles <computeroutput>h</computeroutput>/<computeroutput>j</computeroutput>/<computeroutput>k</computeroutput>/<computeroutput>l</computeroutput>, arrow keys, and <computeroutput>Return</computeroutput> for folder folding and pane transitions. </para>
+<para>Handles <computeroutput>h</computeroutput>/<computeroutput>j</computeroutput>/<computeroutput>k</computeroutput>, arrow keys, and <computeroutput>Return</computeroutput> for folder folding and row navigation. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -386,7 +386,7 @@
         <name>setTree</name>
         <qualifiedname>FilesPane::setTree</qualifiedname>
         <briefdescription>
-<para>Rebuilds the <computeroutput>jam::FileTreeComponent</computeroutput> entries from the active commit or <computeroutput>allFiles</computeroutput> tree. </para>
+<para>Rebuilds the compacted <computeroutput>Id::fileTree</computeroutput> hierarchy from the active commit or <computeroutput>allFiles</computeroutput> tree. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -410,10 +410,39 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="86" column="9"/>
+        <location file="Source/FilesPane.h" line="92" column="9"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_files_pane_1a5a85b38cc800de68dbd528e87be6ed1f" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void FilesPane::compactSingleChildDirectories</definition>
+        <argsstring>(juce::ValueTree &amp;directoryTree)</argsstring>
+        <name>compactSingleChildDirectories</name>
+        <qualifiedname>FilesPane::compactSingleChildDirectories</qualifiedname>
+        <param>
+          <type>juce::ValueTree &amp;</type>
+          <declname>directoryTree</declname>
+        </param>
+        <briefdescription>
+<para>Collapses single-child directory chains in <computeroutput>directoryTree</computeroutput> in place. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>directoryTree</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Directory <computeroutput>ValueTree</computeroutput> whose single-child chains are compacted. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/FilesPane.h" line="86" column="17"/>
+      </memberdef>
       <memberdef kind="function" id="class_files_pane_1ac17d96ffadfeede65551d31ba75a9649" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>std::pair&lt; int, int &gt;</type>
         <definition>static std::pair&lt; int, int &gt; FilesPane::getStatusPresentation</definition>
@@ -443,11 +472,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/FilesPane.h" line="93" column="22"/>
+        <location file="Source/FilesPane.h" line="99" column="22"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para><computeroutput>jam::PaneComponent</computeroutput> leaf that feeds commit changed files or repository files into <computeroutput>jam::FileTreeComponent</computeroutput>. </para>
+<para><computeroutput>jam::PaneComponent</computeroutput> leaf that projects commit changed files or repository files into <computeroutput>Id::fileTree</computeroutput> for <computeroutput>jam::FileTreeComponent</computeroutput>. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
@@ -483,8 +512,9 @@
         <label>juce::ValueTree::Listener</label>
       </node>
     </collaborationgraph>
-    <location file="Source/FilesPane.h" line="15" column="1" bodyfile="Source/FilesPane.h" bodystart="17" bodyend="101"/>
+    <location file="Source/FilesPane.h" line="15" column="1" bodyfile="Source/FilesPane.h" bodystart="17" bodyend="107"/>
     <listofallmembers>
+      <member refid="class_files_pane_1a5a85b38cc800de68dbd528e87be6ed1f" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>compactSingleChildDirectories</name></member>
       <member refid="class_files_pane_1a7a80b1d7393ac996d60f998158fb629a" prot="private" virt="non-virtual"><scope>FilesPane</scope><name>events</name></member>
       <member refid="class_files_pane_1aa70a4f36ccf4cfffb42bd32fd820f69c" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>FilesPane</name></member>
       <member refid="class_files_pane_1adb7cc21f7bf448e762ab67db5739c5bd" prot="public" virt="non-virtual"><scope>FilesPane</scope><name>FilesPane</name></member>

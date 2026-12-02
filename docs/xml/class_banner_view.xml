@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/BannerView.h" line="43" column="17" bodyfile="Source/BannerView.h" bodystart="43" bodyend="-1"/>
+        <location file="Source/BannerView.h" line="44" column="17" bodyfile="Source/BannerView.h" bodystart="44" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -96,20 +96,40 @@
         <location file="Source/BannerView.h" line="38" column="10"/>
       </memberdef>
     </sectiondef>
-    <sectiondef kind="private-func">
-      <memberdef kind="function" id="class_banner_view_1a405b0e43d0afe08e7cae4bf39555927c" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>std::pair&lt; juce::Rectangle&lt; int &gt;, float &gt;</type>
-        <definition>std::pair&lt; juce::Rectangle&lt; int &gt;, float &gt; BannerView::getImageBounds</definition>
-        <argsstring>() const</argsstring>
-        <name>getImageBounds</name>
-        <qualifiedname>BannerView::getImageBounds</qualifiedname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_banner_view_1afcdd99be67824fbb1c6e8146e5cdc51c" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>jam::Size&lt; float &gt;</type>
+        <definition>static jam::Size&lt; float &gt; BannerView::getCellSize</definition>
+        <argsstring>()</argsstring>
+        <name>getCellSize</name>
+        <qualifiedname>BannerView::getCellSize</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/BannerView.h" line="41" column="15"/>
+        <location file="Source/BannerView.h" line="41" column="22"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_banner_view_1a140efdd9385c7e187c59401e4f1d0113" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>juce::Rectangle&lt; int &gt;</type>
+        <definition>juce::Rectangle&lt; int &gt; BannerView::getImageBounds</definition>
+        <argsstring>(jam::Size&lt; float &gt; cellSize) const</argsstring>
+        <name>getImageBounds</name>
+        <qualifiedname>BannerView::getImageBounds</qualifiedname>
+        <param>
+          <type>jam::Size&lt; float &gt;</type>
+          <declname>cellSize</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/BannerView.h" line="42" column="21"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -143,7 +163,8 @@
     <location file="Source/BannerView.h" line="21" column="1" bodyfile="Source/BannerView.h" bodystart="22" bodyend="47"/>
     <listofallmembers>
       <member refid="class_banner_view_1a9fd2c377786b14e75a928f852fda55ed" prot="public" virt="non-virtual"><scope>BannerView</scope><name>BannerView</name></member>
-      <member refid="class_banner_view_1a405b0e43d0afe08e7cae4bf39555927c" prot="private" virt="non-virtual"><scope>BannerView</scope><name>getImageBounds</name></member>
+      <member refid="class_banner_view_1afcdd99be67824fbb1c6e8146e5cdc51c" prot="private" virt="non-virtual"><scope>BannerView</scope><name>getCellSize</name></member>
+      <member refid="class_banner_view_1a140efdd9385c7e187c59401e4f1d0113" prot="private" virt="non-virtual"><scope>BannerView</scope><name>getImageBounds</name></member>
       <member refid="class_banner_view_1a8c808f45e17b059644282fa9232be826" prot="private" virt="non-virtual"><scope>BannerView</scope><name>logo</name></member>
       <member refid="class_banner_view_1ae03a0d3a04d48e0983584f0838d2f7be" prot="public" virt="non-virtual"><scope>BannerView</scope><name>paint</name></member>
       <member refid="class_banner_view_1a5dbcb6a75fca665c51737225c33401e3" prot="public" virt="non-virtual"><scope>BannerView</scope><name>resized</name></member>

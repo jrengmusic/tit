@@ -1,41 +1,286 @@
 #include "ConflictView.h"
+#include "ListNavigation.h"
+#include "TITStyle.h"
 
-ConflictView::ConflictView (juce::ValueTree stateToUse, std::array<jam::RunProcessor, TITGitProcessor::numVersions>& chains)
-    : jam::Model::Component<ConflictView> (stateToUse)
-    , versions { { { stateToUse.getChildWithName (jam::Format::toType (Id::base)), chains.at (0).userInterfaceGetters, chains.at (0).chainEvents },
-                   { stateToUse.getChildWithName (jam::Format::toType (Id::ours)), chains.at (1).userInterfaceGetters, chains.at (1).chainEvents },
-                   { stateToUse.getChildWithName (jam::Format::toType (Id::theirs)), chains.at (2).userInterfaceGetters, chains.at (2).chainEvents } } }
+class ConflictView::FilesPane : public jam::PaneComponent,
+                                private juce::ListBoxModel,
+                                private juce::ValueTree::Listener
 {
+public:
+    FilesPane (jam::Model& modelToUse, juce::ValueTree parentState, jam::UUID uuid)
+        : jam::PaneComponent (modelToUse, parentState, jam::Format::toType (Id::conflict), uuid)
+    {
+        setName (text::Reading::filesInspectTitle);
+        setWantsKeyboardFocus (true);
+        list.setRowHeight (jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::listRowHeight));
+        list.setWantsKeyboardFocus (false);
+        list.getViewport()->setScrollBarsShown (true, false);
+        list.setColour (juce::ListBox::backgroundColourId, juce::Colours::transparentBlack);
+        addAndMakeVisible (list);
+        model.state.addListener (this);
+        setContent();
+    }
+
+    ~FilesPane() override
+    {
+        model.state.removeListener (this);
+    }
+
+    void resized() override
+    {
+        jam::PaneComponent::resized();
+        list.setBounds (getContentBounds());
+    }
+
+    void focusGained (juce::Component::FocusChangeType cause) override
+    {
+        jam::PaneComponent::focusGained (cause);
+
+        if (static_cast<int> (model.state.getProperty (Id::focusedPane)) != map::ConflictPane::files)
+            model.state.setProperty (Id::focusedPane, static_cast<int> (map::ConflictPane::files), nullptr);
+
+        list.repaint();
+    }
+
+    void focusLost (juce::Component::FocusChangeType cause) override
+    {
+        jam::PaneComponent::focusLost (cause);
+        list.repaint();
+    }
+
+    bool keyPressed (const juce::KeyPress& key) override
+    {
+        if (const auto delta { ListNavigation::getRowDelta (key) }; delta != 0)
+        {
+            moveSelection (delta);
+            return true;
+        }
+
+        return false;
+    }
+
+private:
+    int getNumRows() override
+    {
+        return model.state.getChildWithName (jam::Format::toType (Id::conflict)).getNumChildren();
+    }
+
+    void paintListBoxItem (int rowNumber, juce::Graphics& g, int width, int height, bool rowIsSelected) override
+    {
+        const auto conflict { model.state.getChildWithName (jam::Format::toType (Id::conflict)) };
+
+        if (const auto file { conflict.getChild (rowNumber) }; file.isValid())
+        {
+            const auto& style { static_cast<const TITStyle&> (getLookAndFeel()) };
+            const auto gap { list.getViewport()->isVerticalScrollBarShown() ? style.getScrollBarContentGap() : 0 };
+            const auto mark { file.getProperty (Id::attribute).toString() };
+            const auto path { file.getProperty (Id::value).toString() };
+            const bool isMarked { static_cast<int> (file.getProperty (Id::selectedIndex, -1)) >= 0 };
+
+            style.drawListRow (g, { 0, 0, juce::jmax (0, width - gap), height }, path, mark,
+                               isMarked ? map::ColourId::consoleSuccessColourId : map::ColourId::paneComponentOutlineColourId,
+                               rowIsSelected and hasKeyboardFocus (true), false);
+        }
+    }
+
+    void selectedRowsChanged (int lastRowSelected) override
+    {
+        auto conflict { model.state.getChildWithName (jam::Format::toType (Id::conflict)) };
+
+        if (lastRowSelected >= 0 and lastRowSelected < conflict.getNumChildren())
+            conflict.setProperty (Id::selectedIndex, lastRowSelected, nullptr);
+    }
+
+    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override
+    {
+        if ((tree.hasType (jam::Format::toType (Id::conflict)) and property == Id::selectedIndex)
+            or (tree.hasType (jam::Format::toType (Id::file)) and (property == Id::attribute or property == Id::selectedIndex))
+            or property == Id::mode)
+            setContent();
+    }
+
+    void valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree&) override
+    {
+        if (parent.hasType (jam::Format::toType (Id::conflict)))
+            setContent();
+    }
+
+    void valueTreeChildRemoved (juce::ValueTree& parent, juce::ValueTree&, int) override
+    {
+        if (parent.hasType (jam::Format::toType (Id::conflict)))
+            setContent();
+    }
+
+    void setContent()
+    {
+        const auto conflict { model.state.getChildWithName (jam::Format::toType (Id::conflict)) };
+        const auto count { conflict.getNumChildren() };
+
+        list.updateContent();
+
+        if (count > 0)
+            list.selectRow (juce::jlimit (0, count - 1, static_cast<int> (conflict.getProperty (Id::selectedIndex, 0))), false, true);
+
+        list.repaint();
+    }
+
+    void moveSelection (int delta)
+    {
+        auto conflict { model.state.getChildWithName (jam::Format::toType (Id::conflict)) };
+        const auto count { conflict.getNumChildren() };
+
+        if (count > 0)
+        {
+            const auto current { static_cast<int> (conflict.getProperty (Id::selectedIndex, 0)) };
+            conflict.setProperty (Id::selectedIndex, juce::jlimit (0, count - 1, current + delta), nullptr);
+        }
+    }
+
+    juce::ListBox list { {}, this };
+};
+
+class ConflictView::VersionPane : public jam::PaneComponent,
+                                  private juce::ValueTree::Listener
+{
+public:
+    VersionPane (jam::Model& modelToUse, juce::ValueTree parentState, jam::UUID uuid,
+                 int versionIndexToUse, jam::Registry::Getters& getters, jam::Registry::Events& events)
+        : jam::PaneComponent (modelToUse, parentState, jam::Format::toType (Id::conflict), uuid)
+        , versionIndex (versionIndexToUse)
+        , consoleView (modelToUse.state.getChildWithName (jam::Format::toType (getStageId (versionIndexToUse))),
+                       getters, events)
+    {
+        initialise();
+    }
+
+    VersionPane (jam::Model& modelToUse, juce::ValueTree existingState,
+                 int versionIndexToUse, jam::Registry::Getters& getters, jam::Registry::Events& events)
+        : jam::PaneComponent (modelToUse, existingState)
+        , versionIndex (versionIndexToUse)
+        , consoleView (modelToUse.state.getChildWithName (jam::Format::toType (getStageId (versionIndexToUse))),
+                       getters, events)
+    {
+        initialise();
+    }
+
+    ~VersionPane() override
+    {
+        model.state.removeListener (this);
+    }
+
+    void resized() override
+    {
+        jam::PaneComponent::resized();
+        consoleView.setBounds (getContentBounds());
+    }
+
+    void focusGained (juce::Component::FocusChangeType cause) override
+    {
+        jam::PaneComponent::focusGained (cause);
+
+        const auto targetPane { map::ConflictPane::base + versionIndex };
+
+        if (static_cast<int> (model.state.getProperty (Id::focusedPane)) != targetPane)
+            model.state.setProperty (Id::focusedPane, targetPane, nullptr);
+
+        consoleView.grabKeyboardFocus();
+    }
+
+private:
+    static const juce::Identifier& getStageId (int index) noexcept
+    {
+        static const std::array<juce::Identifier, numVersions> stageIds { Id::base, Id::ours, Id::theirs };
+        return stageIds.at (static_cast<size_t> (juce::jlimit (0, numVersions - 1, index)));
+    }
+
+    void initialise()
+    {
+        setWantsKeyboardFocus (true);
+        consoleView.setMode (map::EditorMode::reader);
+        addAndMakeVisible (consoleView);
+        model.state.addListener (this);
+        setTitle();
+    }
+
+    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override
+    {
+        if ((tree.hasType (jam::Format::toType (Id::conflict)) and property == Id::selectedIndex) or property == Id::mode)
+            setTitle();
+    }
+
+    void valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree&) override
+    {
+        if (parent.hasType (jam::Format::toType (Id::conflict)))
+            setTitle();
+    }
+
+    void setTitle()
+    {
+        const auto conflict { model.state.getChildWithName (jam::Format::toType (Id::conflict)) };
+        const auto file { conflict.getChild (static_cast<int> (conflict.getProperty (Id::selectedIndex, 0))) };
+
+        setName (file.getChild (versionIndex).getProperty (Id::value).toString().upToFirstOccurrenceOf (juce::String::charToString (Chars::newline), false, false));
+        repaint();
+    }
+
+    int versionIndex;
+    jam::ConsoleView consoleView;
+};
+
+ConflictView::ConflictView (TITModel& modelToUse, VersionGetters gettersToUse, VersionEvents eventsToUse)
+    : jam::MatrixComponent (modelToUse, modelToUse.state.getOrCreateChildWithName (jam::Format::toType (Id::conflictMatrix), nullptr))
+    , versionGetters (gettersToUse)
+    , versionEvents (eventsToUse)
+{
+    static constexpr float versionSplitRatio { 1.0f / static_cast<float> (numVersions) };
+    const auto listRatio { jam::StyleManager::getInstance()->getMetrics<float> (jam::CssDocument::getSheetType (files::styleSheet), Id::conflictListWidthRatio) };
+
     setOpaque (false);
-    setInterceptsMouseClicks (false, false);
-    state.addListener (this);
     setWantsKeyboardFocus (true);
 
-    for (auto& label : labels)
-        addAndMakeVisible (label);
+    MatrixComponent::add (filesUuid, std::make_unique<FilesPane> (model, state, filesUuid));
+    setFocusedChild (filesUuid);
 
-    for (auto& version : versions)
-    {
-        addAndMakeVisible (version);
-        version.setMode (map::EditorMode::reader);
-    }
+    nextVersionIndex = 0;
+    versionUuids.at (0) = split (Id::right, listRatio);
+    setFocusedChild (versionUuids.at (0));
+
+    nextVersionIndex = 1;
+    versionUuids.at (1) = split (Id::right, versionSplitRatio);
+    setFocusedChild (versionUuids.at (1));
+
+    nextVersionIndex = 2;
+    versionUuids.at (2) = split (Id::right, defaultProportion);
+    setFocusedChild (filesUuid);
+
+    model.state.addListener (this);
 }
 
 ConflictView::~ConflictView()
 {
-    state.removeListener (this);
+    model.state.removeListener (this);
 }
-void ConflictView::resized()
+
+std::unique_ptr<jam::OwnedComponent> ConflictView::createChild (jam::UUID uuid)
 {
-    auto content { getLocalBounds() };
+    const auto index { juce::jlimit (0, numVersions - 1, nextVersionIndex) };
+    const auto slot { static_cast<size_t> (index) };
 
-    for (size_t index { 0 }; index < versions.size(); ++index)
-    {
-        auto column { content.removeFromLeft (content.getWidth() / static_cast<int> (versions.size() - index)) };
+    return std::make_unique<VersionPane> (model, state, uuid, index, versionGetters.at (slot).get(), versionEvents.at (slot).get());
+}
 
-        labels.at (index).setBounds (column.removeFromTop (labelRows));
-        versions.at (index).setBounds (column);
-    }
+std::unique_ptr<jam::OwnedComponent> ConflictView::createChild (const juce::ValueTree& row)
+{
+    const auto index { juce::jlimit (0, numVersions - 1, nextVersionIndex) };
+    const auto slot { static_cast<size_t> (index) };
+
+    return std::make_unique<VersionPane> (model, row, index, versionGetters.at (slot).get(), versionEvents.at (slot).get());
+}
+
+void ConflictView::visibilityChanged()
+{
+    if (isVisible())
+        setFocus();
 }
 
 void ConflictView::focusGained (juce::Component::FocusChangeType)
@@ -43,38 +288,48 @@ void ConflictView::focusGained (juce::Component::FocusChangeType)
     setFocus();
 }
 
-void ConflictView::setFocus()
-{
-    const auto pane { static_cast<int> (state.getProperty (Id::focusedPane)) };
-
-    if (pane == map::ConflictPane::files)
-        grabKeyboardFocus();
-    else
-        versions.at (static_cast<size_t> (pane - map::ConflictPane::base)).grabKeyboardFocus();
-}
-
 juce::ValueTree ConflictView::getFile() const
 {
-    const auto conflict { state.getChildWithName (jam::Format::toType (Id::conflict)) };
+    const auto conflict { model.state.getChildWithName (jam::Format::toType (Id::conflict)) };
 
-    return conflict.getChild (static_cast<int> (conflict.getProperty (Id::selectedIndex)));
+    return conflict.getChild (static_cast<int> (conflict.getProperty (Id::selectedIndex, 0)));
 }
 
-void ConflictView::setLabels()
+void ConflictView::valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property)
 {
-    const auto file { getFile() };
+    jam::MatrixComponent::valueTreePropertyChanged (tree, property);
 
-    for (size_t index { 0 }; index < labels.size(); ++index)
-        labels.at (index).setText (file.getChild (static_cast<int> (index)).getProperty (Id::value).toString(), juce::dontSendNotification);
-}
+    if (tree == state and property == Id::focusedPane)
+    {
+        const auto focusedUuid { getFocusedChild() };
 
-void ConflictView::valueTreePropertyChanged (juce::ValueTree&, const juce::Identifier& property)
-{
-    const auto isShown { static_cast<int> (state.getProperty (Id::mode)) == map::EditorMode::conflictResolve };
+        if (focusedUuid != jam::UUID::none())
+        {
+            const auto nextPane { focusedUuid == filesUuid          ? static_cast<int> (map::ConflictPane::files)
+                                : focusedUuid == versionUuids.at (0) ? static_cast<int> (map::ConflictPane::base)
+                                : focusedUuid == versionUuids.at (1) ? static_cast<int> (map::ConflictPane::ours)
+                                                                     : static_cast<int> (map::ConflictPane::theirs) };
 
-    if (isShown and (property == Id::selectedIndex or property == Id::mode))
-        setLabels();
-
-    if (property == Id::focusedPane and hasKeyboardFocus (true))
+            if (static_cast<int> (model.state.getProperty (Id::focusedPane, static_cast<int> (map::ConflictPane::files))) != nextPane)
+                model.state.setProperty (Id::focusedPane, nextPane, nullptr);
+        }
+    }
+    else if (property == Id::focusedPane and static_cast<int> (model.state.getProperty (Id::mode)) == map::EditorMode::conflictResolve)
+    {
         setFocus();
+    }
+}
+
+void ConflictView::setFocus()
+{
+    if (isShowing() and filesUuid != jam::UUID::none() and versionUuids.at (0) != jam::UUID::none())
+    {
+        const auto pane { static_cast<int> (model.state.getProperty (Id::focusedPane, static_cast<int> (map::ConflictPane::files))) };
+        const auto targetUuid { pane == map::ConflictPane::files
+                                    ? filesUuid
+                                    : versionUuids.at (static_cast<size_t> (juce::jlimit (0, numVersions - 1, pane - map::ConflictPane::base))) };
+
+        setFocusedChild (targetUuid);
+        MatrixComponent::get (targetUuid).grabKeyboardFocus();
+    }
 }

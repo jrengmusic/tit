@@ -62,8 +62,8 @@ This file is written with the default values on the first run of tit. Edit a val
 | function history           | string | F        | Show the history of one function of the file.      |
 | time travel                | string | return   | Time travel to the selected commit.                |
 | pin                        | string | p        | Pin the branch at the selected commit.             |
-| history focus left         | string | ctrl+h   | Focus left pane in History Explorer.               |
-| history focus right        | string | ctrl+l   | Focus right pane in History Explorer.              |
+| pane left                  | string | ctrl+h   | Focus left pane.                                   |
+| pane right                 | string | ctrl+l   | Focus right pane.                                  |
 | history focus next         | string | ctrl+w w | Cycle focus between panes in History Explorer.     |
 | history shrink left        | string | ctrl+w < | Shrink left pane by 4 columns.                     |
 | history grow left          | string | ctrl+w > | Grow left pane by 4 columns.                       |
@@ -109,6 +109,7 @@ This file is written with the default values on the first run of tit. Edit a val
 | repository url submit      | string | return   | Clone the repository.                              |
 | remote url submit          | string | return   | Set the remote.                                    |
 | email submit               | string | return   | Make the SSH key.                                  |
+| setup wizard enter         | string | return   | Continue the setup wizard.                         |
 | cancel                     | string | escape              | Stop, close, or go back.                           |
 | input submit               | string | return              | Submit the text.                                   |
 | split line                 | string | shift+return ctrl+j | Insert a newline in the editor.                    |

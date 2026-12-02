@@ -128,57 +128,125 @@ void TITStyle::drawBracketedShortcut (juce::Graphics& g,
     }
 }
 
-int TITStyle::getMinimumScrollbarThumbSize (juce::ScrollBar&)
+void TITStyle::drawListRow (juce::Graphics& g,
+                            juce::Rectangle<int> area,
+                            const juce::String& text,
+                            const juce::String& rightText,
+                            int rightColourId,
+                            bool isSelected,
+                            bool isBold) const
 {
-    static constexpr int cellMinThumbSize { 1 };
-    return cellMinThumbSize;
+    static constexpr int rightMargin { 2 };
+    static constexpr int rightPadding { 1 };
+
+    if (isSelected)
+    {
+        g.setColour (findColour (map::ColourId::popupMenuHighlightedBackgroundColourId));
+        g.fillRect (area);
+    }
+
+    if (rightText.isNotEmpty() and area.getWidth() > rightText.length() + rightMargin)
+    {
+        const auto rightArea { area.removeFromRight (rightText.length() + rightPadding) };
+
+        g.setFont (juce::Font { getMonoFont() });
+        g.setColour (findColour (isSelected ? map::ColourId::popupMenuHighlightedTextColourId : rightColourId));
+        g.drawText (rightText, rightArea, juce::Justification::centredRight, false);
+    }
+
+    g.setFont (juce::Font { isBold ? getMonoBoldFont() : getMonoFont() });
+    g.setColour (findColour (isSelected ? map::ColourId::popupMenuHighlightedTextColourId
+                                        : map::ColourId::popupMenuTextColourId));
+    g.drawText (text, area, juce::Justification::centredLeft, true);
 }
 
-void TITStyle::drawScrollbar (juce::Graphics& g, juce::ScrollBar&, int x, int y, int width, int height,
-                              bool isScrollbarVertical, int thumbStartPosition, int thumbSize,
-                              bool isMouseOver, bool isMouseDown)
+void TITStyle::drawCommitRow (juce::Graphics& g,
+                              juce::Rectangle<int> area,
+                              const juce::String& prefix,
+                              int prefixWidth,
+                              int prefixColourId,
+                              const juce::String& sha,
+                              int shaWidth,
+                              const juce::String& subject,
+                              const juce::String& rightText,
+                              bool isSelected) const
 {
-    static constexpr int cellExtent { 1 };
-    const auto trackColour { findColour (map::ColourId::paneComponentOutlineColourId) };
-    const auto thumbColour { findColour (isMouseOver or isMouseDown ? map::ColourId::paneComponentFocusedOutlineColourId
-                                                                    : map::ColourId::popupMenuTextColourId) };
-    const auto thumbExtent { thumbSize > 0 ? juce::jmax (cellExtent, thumbSize) : 0 };
-    const auto thumbEnd { thumbStartPosition + thumbExtent };
+    static constexpr int rightMargin { 4 };
+    static constexpr int rightPadding { 1 };
 
-    g.setFont (getPopupMenuFont());
-
-    if (thumbExtent > 0)
+    if (isSelected)
     {
-        g.setColour (thumbColour);
-        g.fillRect (isScrollbarVertical ? juce::Rectangle<int> { x, thumbStartPosition, width, thumbExtent }
-                                        : juce::Rectangle<int> { thumbStartPosition, y, thumbExtent, height });
+        g.setColour (findColour (map::ColourId::popupMenuHighlightedBackgroundColourId));
+        g.fillRect (area);
     }
 
-    g.setColour (trackColour);
-
-    if (isScrollbarVertical)
+    if (prefixWidth > 0)
     {
-        const auto bar { juce::String::fromUTF8 (Chars::boxVertical) };
+        const auto prefixArea { area.removeFromLeft (juce::jmin (prefixWidth, area.getWidth())) };
 
-        for (int row { y }; row < y + height; ++row)
-            if (thumbExtent == 0 or row < thumbStartPosition or row >= thumbEnd)
-                g.drawText (bar, juce::Rectangle<int> { x, row, width, cellExtent }, juce::Justification::centredLeft, false);
+        g.setFont (juce::Font { getMonoBoldFont() });
+        g.setColour (findColour (isSelected ? map::ColourId::popupMenuHighlightedTextColourId : prefixColourId));
+        g.drawText (prefix, prefixArea, juce::Justification::centredLeft, false);
     }
-    else if (thumbExtent == 0)
-    {
-        g.drawText (juce::String::repeatedString (Chars::boxHorizontal, width),
-                    juce::Rectangle<int> { x, y, width, height }, juce::Justification::centredLeft, false);
-    }
-    else
-    {
-        if (thumbStartPosition > x)
-            g.drawText (juce::String::repeatedString (Chars::boxHorizontal, thumbStartPosition - x),
-                        juce::Rectangle<int> { x, y, thumbStartPosition - x, height }, juce::Justification::centredLeft, false);
 
-        if (thumbEnd < x + width)
-            g.drawText (juce::String::repeatedString (Chars::boxHorizontal, x + width - thumbEnd),
-                        juce::Rectangle<int> { thumbEnd, y, x + width - thumbEnd, height }, juce::Justification::centredLeft, false);
+    const auto shaArea { area.removeFromLeft (juce::jmin (shaWidth, area.getWidth())) };
+
+    g.setFont (juce::Font { getMonoBoldFont() });
+    g.setColour (findColour (isSelected ? map::ColourId::popupMenuHighlightedTextColourId
+                                        : map::ColourId::consoleHashColourId));
+    g.drawText (sha, shaArea, juce::Justification::centredLeft, false);
+
+    g.setFont (juce::Font { getMonoFont() });
+
+    if (rightText.isNotEmpty() and area.getWidth() > rightText.length() + rightMargin)
+    {
+        const auto rightArea { area.removeFromRight (rightText.length() + rightPadding) };
+
+        g.setColour (findColour (isSelected ? map::ColourId::popupMenuHighlightedTextColourId
+                                            : map::ColourId::paneComponentOutlineColourId));
+        g.drawText (rightText, rightArea, juce::Justification::centredRight, false);
     }
+
+    g.setColour (findColour (isSelected ? map::ColourId::popupMenuHighlightedTextColourId
+                                        : map::ColourId::popupMenuTextColourId));
+    g.drawText (subject, area, juce::Justification::centredLeft, true);
+}
+
+void TITStyle::drawTextLines (juce::Graphics& g,
+                              juce::Rectangle<int> area,
+                              const juce::StringArray& lines) const
+{
+    const auto rowHeight { getMetric (Id::listRowHeight) };
+
+    for (int index { 0 }; index < lines.size() and area.getHeight() >= rowHeight; ++index)
+    {
+        const auto row { area.removeFromTop (rowHeight) };
+        const bool isTitle { index == 0 };
+
+        g.setFont (juce::Font { isTitle ? getMonoBoldFont() : getMonoFont() });
+        g.setColour (findColour (isTitle ? map::ColourId::markdownTableHeaderColourId
+                                         : map::ColourId::popupMenuTextColourId));
+        g.drawText (lines[index], row, juce::Justification::centredLeft, true);
+    }
+}
+
+void TITStyle::drawCommitHeader (juce::Graphics& g,
+                                 juce::Rectangle<int> area,
+                                 const juce::String& sha,
+                                 const juce::String& text) const
+{
+    if (sha.isNotEmpty())
+    {
+        const auto shaArea { area.removeFromLeft (juce::jmin (sha.length() + 1, area.getWidth())) };
+
+        g.setFont (juce::Font { getMonoBoldFont() });
+        g.setColour (findColour (map::ColourId::consoleHashColourId));
+        g.drawText (sha, shaArea, juce::Justification::centredLeft, false);
+    }
+
+    g.setFont (juce::Font { getMonoFont() });
+    g.setColour (findColour (map::ColourId::popupMenuTextColourId));
+    g.drawText (text, area, juce::Justification::centredLeft, true);
 }
 
 void TITStyle::drawLabel (juce::Graphics& g, juce::Label& label)

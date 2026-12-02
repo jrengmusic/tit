@@ -113,6 +113,26 @@
 
 ## SPRINT HISTORY
 
+## Sprint 33: Stage 4b Views, BLESSED Contract Audit, PaneComponent Border Labels, Native Arrow Scrollbars & ValueTree FileTreeComponent ✅
+
+**Date:** 2026-12-02
+**Duration:** 02:30
+
+### Agents Participated
+- CONDUCTOR: Gemini — Implemented Stage 4b (`BranchView`, `ConflictView`, `RebaseView`, `SetupWizardView`, `MultiTimer` auto-update), full BLESSED contract remediation, btop-style `PaneComponent` border labels, native JUCE arrow scrollbars, and `Model::Component` `FileTreeComponent` redesign across `tit` and `jam`.
+- AUDITOR (`JAM Contract Auditor`, `TIT Contract Auditor`) — Independent unbiased audits of `jam` and `tit` diffs; validated findings resolved before build and Doxygen sign-off.
+
+### Files Modified
+- `Source/BranchView.{h,cpp}`, `Source/ConflictView.{h,cpp}`, `Source/RebaseView.{h,cpp}`, `Source/SetupWizardView.{h,cpp}`, `Source/ListNavigation.{h,cpp}` — Stage 4b views on `jam::MatrixComponent` / `jam::PaneComponent`, encapsulated `Getters`/`Events` channels (no `RunProcessor` or `TITGitProcessor.h` leaks), shared `ListNavigation::getRowDelta()`, and `TITStyle` row/header/text helpers.
+- `Source/TITProcessor.{h,cpp}`, `Source/TITView.{h,cpp}`, `Source/TITGitProcessor.cpp`, `Source/TITModel.cpp`, `Source/TITStyle.{h,cpp}`, `Source/FilesPane.{h,cpp}`, `Source/TimelinePane.{h,cpp}`, `Source/BannerView.{h,cpp}`, `Source/CommitInspectModal.{h,cpp}`, `Source/HelpModal.cpp`, `Source/MenuView.cpp`, `Source/ViewerPane.{h,cpp}`, `Source/Main.cpp` — Moved 12 hardcoded metrics to `Source/style.css`, moved `conflictMarkAll` to `cast/text.md`, eliminated raw char literals in favour of `Chars::*`, converted `cancelMode()` and `getActionColourId()` to LUTs, renamed `handleAutoUpdate()` to `pollRemoteUpdate()`, and completed zero-warning Doxygen pass across all 24 headers.
+- `../jam/cast/{core,style}.md`, `../jam/jam_gui/layout/jam_PaneComponent.{h,cpp}`, `../jam/jam_gui/widgets/jam_FileTreeComponent.{h,cpp}`, `../jam/jam_style/jam_StyleCustom.{h,cpp}`, `../jam/jam_terminal/style/jam_StyleTerminal.{h,cpp}` — Added `IconId` arrows/triangles, `PaneComponent` renderer-agnostic edge labels (`╭─┐label┌─╮` / `╰─┘label└─╯`), CSS-driven `paneComponentPadding`, native JUCE 1-cell arrow scrollbars (thumb-only), and stateless `Model::Component` `FileTreeComponent` over `ValueTree` with `AsyncUpdater` coalescing and `StyleCustom::drawFileTreeItem()`.
+- `ARCHITECTURE.md` — Updated module inventory and status through Stage 4b.
+
+### Alignment Check
+- [x] BLESSED principles followed (verified by two independent Auditor subagents)
+- [x] `doxygen Doxyfile` zero warnings across all 24 `tit` headers
+- [x] Universal Release build (`cast cast/spell.md`) clean
+
 ## Sprint 32: History Pane Focus Consistency and Bare Escape Dispatch Fix ✅
 
 **Date:** 2026-12-02

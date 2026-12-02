@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_setup_wizard_view" kind="class" language="C++" prot="public">
+    <compoundname>SetupWizardView</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">jam::PaneComponent</basecompoundref>
+    <basecompoundref prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
+    <includes refid="_setup_wizard_view_8h" local="no">SetupWizardView.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_setup_wizard_view_1a8f5bd4ce3c0713f17933d3a737cac73e" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>SetupWizardView::SetupWizardView</definition>
+        <argsstring>(TITModel &amp;modelToUse)</argsstring>
+        <name>SetupWizardView</name>
+        <qualifiedname>SetupWizardView::SetupWizardView</qualifiedname>
+        <param>
+          <type><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref> &amp;</type>
+          <declname>modelToUse</declname>
+        </param>
+        <briefdescription>
+<para>Constructs the setup wizard bound to <computeroutput>TITModel::state</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>modelToUse</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Application model holding <computeroutput>Id::setupStep</computeroutput>, <computeroutput>Id::gitEnvironment</computeroutput>, and <computeroutput>Id::publicKey</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SetupWizardView.h" line="23" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_setup_wizard_view_1a9016353eccbb975a80dd21774ac262d2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>SetupWizardView::~SetupWizardView</definition>
+        <argsstring>() override</argsstring>
+        <name>~SetupWizardView</name>
+        <qualifiedname>SetupWizardView::~SetupWizardView</qualifiedname>
+        <briefdescription>
+<para>Detaches the root state listener on destruction. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SetupWizardView.h" line="26" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="class_setup_wizard_view_1a155642a50439099868f37b97bf0cfc57" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void SetupWizardView::paint</definition>
+        <argsstring>(juce::Graphics &amp;g) override</argsstring>
+        <name>paint</name>
+        <qualifiedname>SetupWizardView::paint</qualifiedname>
+        <param>
+          <type>juce::Graphics &amp;</type>
+          <declname>g</declname>
+        </param>
+        <briefdescription>
+<para>Paints the pane frame and delegates step lines to <computeroutput><ref refid="class_t_i_t_style_1a2311626e0a5cdac5bd1ac536685494d6" kindref="member">TITStyle::drawTextLines()</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>g</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target graphics context. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SetupWizardView.h" line="32" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_setup_wizard_view_1a55cd6ceb29667278462dcfabe099ac64" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void SetupWizardView::valueTreePropertyChanged</definition>
+        <argsstring>(juce::ValueTree &amp;tree, const juce::Identifier &amp;property) override</argsstring>
+        <name>valueTreePropertyChanged</name>
+        <qualifiedname>SetupWizardView::valueTreePropertyChanged</qualifiedname>
+        <param>
+          <type>juce::ValueTree &amp;</type>
+          <declname>tree</declname>
+        </param>
+        <param>
+          <type>const juce::Identifier &amp;</type>
+          <declname>property</declname>
+        </param>
+        <briefdescription>
+<para>Repaints when setup step, environment, mode, error message, or public key changes. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>tree</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Modified <computeroutput>juce::ValueTree</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>property</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Identifier of the changed property. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SetupWizardView.h" line="40" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>juce::StringArray</type>
+        <definition>juce::StringArray SetupWizardView::getStepLines</definition>
+        <argsstring>(int step) const</argsstring>
+        <name>getStepLines</name>
+        <qualifiedname>SetupWizardView::getStepLines</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>step</declname>
+        </param>
+        <briefdescription>
+<para>Builds the display lines for the requested <computeroutput>map::SetupStep</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>step</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Active <computeroutput>map::SetupStep</computeroutput> ordinal. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Ordered text lines with title at index <computeroutput>0</computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SetupWizardView.h" line="47" column="23"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Renders the active <computeroutput>map::SetupStep</computeroutput> instructions inside a <computeroutput>jam::PaneComponent</computeroutput>. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>SetupWizardView</label>
+        <link refid="class_setup_wizard_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>jam::PaneComponent</label>
+      </node>
+      <node id="3">
+        <label>juce::ValueTree::Listener</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>SetupWizardView</label>
+        <link refid="class_setup_wizard_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>jam::PaneComponent</label>
+      </node>
+      <node id="3">
+        <label>juce::ValueTree::Listener</label>
+      </node>
+    </collaborationgraph>
+    <location file="Source/SetupWizardView.h" line="15" column="1" bodyfile="Source/SetupWizardView.h" bodystart="17" bodyend="50"/>
+    <listofallmembers>
+      <member refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" prot="private" virt="non-virtual"><scope>SetupWizardView</scope><name>getStepLines</name></member>
+      <member refid="class_setup_wizard_view_1a155642a50439099868f37b97bf0cfc57" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>paint</name></member>
+      <member refid="class_setup_wizard_view_1a8f5bd4ce3c0713f17933d3a737cac73e" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>SetupWizardView</name></member>
+      <member refid="class_setup_wizard_view_1a55cd6ceb29667278462dcfabe099ac64" prot="private" virt="non-virtual"><scope>SetupWizardView</scope><name>valueTreePropertyChanged</name></member>
+      <member refid="class_setup_wizard_view_1a9016353eccbb975a80dd21774ac262d2" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>~SetupWizardView</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -30,7 +30,6 @@ namespace Id
     const juce::Identifier gitEnvironment         { juce::String::fromUTF8 ("gitEnvironment") };
     const juce::Identifier operation              { juce::String::fromUTF8 ("operation") };
     const juce::Identifier workingTree            { juce::String::fromUTF8 ("workingTree") };
-    const juce::Identifier modifiedCount          { juce::String::fromUTF8 ("modifiedCount") };
     const juce::Identifier timeline               { juce::String::fromUTF8 ("timeline") };
     const juce::Identifier commitsAhead           { juce::String::fromUTF8 ("commitsAhead") };
     const juce::Identifier commitsBehind          { juce::String::fromUTF8 ("commitsBehind") };
@@ -98,8 +97,22 @@ namespace Id
     const juce::Identifier minColumns             { juce::String::fromUTF8 ("minColumns") };
     const juce::Identifier menuWidth              { juce::String::fromUTF8 ("menuWidth") };
     const juce::Identifier bannerPadding          { juce::String::fromUTF8 ("bannerPadding") };
+    const juce::Identifier bannerSmallRasterSize  { juce::String::fromUTF8 ("bannerSmallRasterSize") };
+    const juce::Identifier bannerLargeRasterSize  { juce::String::fromUTF8 ("bannerLargeRasterSize") };
     const juce::Identifier minRows                { juce::String::fromUTF8 ("minRows") };
-    const juce::Identifier bannerWidthRatio       { juce::String::fromUTF8 ("bannerWidthRatio") };
+    const juce::Identifier publicKey              { juce::String::fromUTF8 ("publicKey") };
+    const juce::Identifier listRowHeight          { juce::String::fromUTF8 ("listRowHeight") };
+    const juce::Identifier branchListWidthRatio   { juce::String::fromUTF8 ("branchListWidthRatio") };
+    const juce::Identifier conflictListWidthRatio { juce::String::fromUTF8 ("conflictListWidthRatio") };
+    const juce::Identifier rebaseActionWidth      { juce::String::fromUTF8 ("rebaseActionWidth") };
+    const juce::Identifier rebaseShaWidth         { juce::String::fromUTF8 ("rebaseShaWidth") };
+    const juce::Identifier setupContentPadding    { juce::String::fromUTF8 ("setupContentPadding") };
+    const juce::Identifier timelineShaWidth       { juce::String::fromUTF8 ("timelineShaWidth") };
+    const juce::Identifier timelineShaGap         { juce::String::fromUTF8 ("timelineShaGap") };
+    const juce::Identifier metadataCardHeight     { juce::String::fromUTF8 ("metadataCardHeight") };
+    const juce::Identifier modalSeparatorLength   { juce::String::fromUTF8 ("modalSeparatorLength") };
+    const juce::Identifier editorVerticalPadding  { juce::String::fromUTF8 ("editorVerticalPadding") };
+    const juce::Identifier bannerRows             { juce::String::fromUTF8 ("bannerRows") };
     const juce::Identifier descriptionIndent      { juce::String::fromUTF8 ("descriptionIndent") };
     const juce::Identifier spinner                { juce::String::fromUTF8 ("spinner") };
     const juce::Identifier spinnerInterval        { juce::String::fromUTF8 ("spinnerInterval") };
@@ -130,9 +143,6 @@ namespace Id
     const juce::Identifier deletions              { juce::String::fromUTF8 ("deletions") };
     const juce::Identifier isUnsaved              { juce::String::fromUTF8 ("isUnsaved") };
     const juce::Identifier oldPath                { juce::String::fromUTF8 ("oldPath") };
-    const juce::Identifier added                  { juce::String::fromUTF8 ("added") };
-    const juce::Identifier deleted                { juce::String::fromUTF8 ("deleted") };
-    const juce::Identifier isBinary               { juce::String::fromUTF8 ("isBinary") };
     const juce::Identifier historyState           { juce::String::fromUTF8 ("historyState") };
     const juce::Identifier isZoomed               { juce::String::fromUTF8 ("isZoomed") };
     const juce::Identifier isCompareMode          { juce::String::fromUTF8 ("isCompareMode") };
@@ -149,7 +159,6 @@ namespace Id
     const juce::Identifier metadataStub           { juce::String::fromUTF8 ("metadataStub") };
     const juce::Identifier allFiles               { juce::String::fromUTF8 ("allFiles") };
     const juce::Identifier isActive               { juce::String::fromUTF8 ("isActive") };
-    const juce::Identifier badge                  { juce::String::fromUTF8 ("badge") };
     const juce::Identifier fileType               { juce::String::fromUTF8 ("fileType") };
     const juce::Identifier sizeInfo               { juce::String::fromUTF8 ("sizeInfo") };
     const juce::Identifier previewCommand         { juce::String::fromUTF8 ("previewCommand") };
@@ -164,6 +173,8 @@ namespace Id
     const juce::Identifier singleLineInputRows    { juce::String::fromUTF8 ("singleLineInputRows") };
     const juce::Identifier splitStep              { juce::String::fromUTF8 ("splitStep") };
     const juce::Identifier historyMatrix          { juce::String::fromUTF8 ("historyMatrix") };
+    const juce::Identifier branchMatrix           { juce::String::fromUTF8 ("branchMatrix") };
+    const juce::Identifier conflictMatrix         { juce::String::fromUTF8 ("conflictMatrix") };
     const juce::Identifier navigationCommand      { juce::String::fromUTF8 ("navigationCommand") };
     const juce::Identifier navigationSeq          { juce::String::fromUTF8 ("navigationSeq") };
     const juce::Identifier commitFiles            { juce::String::fromUTF8 ("commitFiles") };

@@ -3,13 +3,11 @@
 MenuView::MenuView()
     : jam::Model::Component<MenuView> (TITModel::getInstance()->state)
 {
-    static constexpr int rowHeight { 1 };
-
     setOpaque (false);
     setInterceptsMouseClicks (false, false);
     setWantsKeyboardFocus (true);
 
-    list.setRowHeight (rowHeight);
+    list.setRowHeight (jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::listRowHeight));
     list.setWantsKeyboardFocus (false);
     list.setColour (juce::ListBox::backgroundColourId, juce::Colours::transparentBlack);
     addAndMakeVisible (list);

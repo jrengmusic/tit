@@ -1,0 +1,388 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structmap_1_1_confirmation" kind="struct" language="C++" prot="public">
+    <compoundname>map::Confirmation</compoundname>
+    <basecompoundref refid="classjam_1_1Bimap" prot="public" virt="non-virtual">jam::Bimap&lt; int &gt;</basecompoundref>
+    <includes refid="_identifiers_8h" local="no">Identifiers.h</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797" prot="public" static="no" strong="no">
+        <type>int</type>
+        <name>value</name>
+        <qualifiedname>map::Confirmation::value</qualifiedname>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a4ec46fadd438e0e9ab9ec2d72e9d8425" prot="public">
+          <name>forcePush</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a56c99045a707a82666a2586538ae01d0" prot="public">
+          <name>hardReset</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a76a9f1f984fafe4f1ac29206731a5b78" prot="public">
+          <name>pullMerge</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a0ab0a6f4b8ef53cbb715aaec811f7a74" prot="public">
+          <name>pullMergeDiverged</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a607d65b07e8d2e7d3c401dbe6f02b7e0" prot="public">
+          <name>discardChangesRemoteChoice</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a4284deb09cff40ac2909c2fe2224a55b" prot="public">
+          <name>discardChangesLocal</name>
+          <initializer>= 5</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a5831b8b1cf53e8ad2b0700f604ef10bc" prot="public">
+          <name>rewind</name>
+          <initializer>= 6</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ac262ca26377f2d87f6feb4a8048d0ee9" prot="public">
+          <name>dirtyPull</name>
+          <initializer>= 7</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a1a28b38ec5c56c06c936f331420303a0" prot="public">
+          <name>timeTravel</name>
+          <initializer>= 8</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797af42df2120232ab0e3807a542091917a0" prot="public">
+          <name>timeTravelReturn</name>
+          <initializer>= 9</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797aa37962834282fcf9e8dfca79c984710e" prot="public">
+          <name>stashNotFound</name>
+          <initializer>= 10</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a1beb4c9a6a4d2232f7e55ea666ea58ae" prot="public">
+          <name>timeTravelReturnDirty</name>
+          <initializer>= 11</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797aabcd927ccc99494d75647b714adbead8" prot="public">
+          <name>timeTravelReturnDirtyStash</name>
+          <initializer>= 12</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797acf5318e5ec558e096066ef565653c5ae" prot="public">
+          <name>branchSwitchDirty</name>
+          <initializer>= 13</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a7118e7f16cbd3c0682e311afb8a9e066" prot="public">
+          <name>branchDelete</name>
+          <initializer>= 14</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a4226a54887946e2b974d30546ba8e7fe" prot="public">
+          <name>mergeBranch</name>
+          <initializer>= 15</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ada613f8748fbb4a6010f0b08bf8d3c04" prot="public">
+          <name>mergeBranchDirty</name>
+          <initializer>= 16</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ae3b261a358313113c40ae9b7a5c348f3" prot="public">
+          <name>pin</name>
+          <initializer>= 17</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ac5c21130d4a15f131569d8922057ac03" prot="public">
+          <name>pinDirty</name>
+          <initializer>= 18</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a7654859c05886f2997871e8c45e255c2" prot="public">
+          <name>unpin</name>
+          <initializer>= 19</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a3cb25e66854ab5530ee6bc947cf6bb87" prot="public">
+          <name>unpinDirty</name>
+          <initializer>= 20</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a138b41b433b56cf546405a22028b4aca" prot="public">
+          <name>pullRebase</name>
+          <initializer>= 21</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a64190a72c194f62b96682ee08fd8ef5b" prot="public">
+          <name>rebaseBranch</name>
+          <initializer>= 22</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a663b7de5064183214816e161f9f1a7bc" prot="public">
+          <name>rebaseBranchDirty</name>
+          <initializer>= 23</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a3ccd127f2b71f3dc4754ced6e5843474" prot="public">
+          <name>rebaseInteractive</name>
+          <initializer>= 24</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a53099e8a776b13f1166993c5ea23d726" prot="public">
+          <name>removeRemote</name>
+          <initializer>= 25</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797aea16b5cd6f1b437347379598842cc1b3" prot="public">
+          <name>branchMismatch</name>
+          <initializer>= 26</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Identifiers.h" line="660" column="5" bodyfile="generated/Identifiers.h" bodystart="661" bodyend="689"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structmap_1_1_confirmation_1adbe7f63c0e6929c4ca81daa7ee37b9b1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>map::Confirmation::Confirmation</definition>
+        <argsstring>()</argsstring>
+        <name>Confirmation</name>
+        <qualifiedname>map::Confirmation::Confirmation</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Identifiers.h" line="630" column="5" bodyfile="generated/Identifiers.h" bodystart="630" bodyend="658"/>
+        <references refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d">jam::Bimap&lt; int &gt;::Bimap</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a7118e7f16cbd3c0682e311afb8a9e066" compoundref="_identifiers_8h" startline="676">branchDelete</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797aea16b5cd6f1b437347379598842cc1b3" compoundref="_identifiers_8h" startline="688">branchMismatch</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797acf5318e5ec558e096066ef565653c5ae" compoundref="_identifiers_8h" startline="675">branchSwitchDirty</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ac262ca26377f2d87f6feb4a8048d0ee9" compoundref="_identifiers_8h" startline="669">dirtyPull</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a4284deb09cff40ac2909c2fe2224a55b" compoundref="_identifiers_8h" startline="667">discardChangesLocal</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a607d65b07e8d2e7d3c401dbe6f02b7e0" compoundref="_identifiers_8h" startline="666">discardChangesRemoteChoice</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a4ec46fadd438e0e9ab9ec2d72e9d8425" compoundref="_identifiers_8h" startline="662">forcePush</references>
+        <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a56c99045a707a82666a2586538ae01d0" compoundref="_identifiers_8h" startline="663">hardReset</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a4226a54887946e2b974d30546ba8e7fe" compoundref="_identifiers_8h" startline="677">mergeBranch</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ada613f8748fbb4a6010f0b08bf8d3c04" compoundref="_identifiers_8h" startline="678">mergeBranchDirty</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ae3b261a358313113c40ae9b7a5c348f3" compoundref="_identifiers_8h" startline="679">pin</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ac5c21130d4a15f131569d8922057ac03" compoundref="_identifiers_8h" startline="680">pinDirty</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a76a9f1f984fafe4f1ac29206731a5b78" compoundref="_identifiers_8h" startline="664">pullMerge</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a0ab0a6f4b8ef53cbb715aaec811f7a74" compoundref="_identifiers_8h" startline="665">pullMergeDiverged</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a138b41b433b56cf546405a22028b4aca" compoundref="_identifiers_8h" startline="683">pullRebase</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a64190a72c194f62b96682ee08fd8ef5b" compoundref="_identifiers_8h" startline="684">rebaseBranch</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a663b7de5064183214816e161f9f1a7bc" compoundref="_identifiers_8h" startline="685">rebaseBranchDirty</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a3ccd127f2b71f3dc4754ced6e5843474" compoundref="_identifiers_8h" startline="686">rebaseInteractive</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a53099e8a776b13f1166993c5ea23d726" compoundref="_identifiers_8h" startline="687">removeRemote</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a5831b8b1cf53e8ad2b0700f604ef10bc" compoundref="_identifiers_8h" startline="668">rewind</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797aa37962834282fcf9e8dfca79c984710e" compoundref="_identifiers_8h" startline="672">stashNotFound</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a1a28b38ec5c56c06c936f331420303a0" compoundref="_identifiers_8h" startline="670">timeTravel</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797af42df2120232ab0e3807a542091917a0" compoundref="_identifiers_8h" startline="671">timeTravelReturn</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a1beb4c9a6a4d2232f7e55ea666ea58ae" compoundref="_identifiers_8h" startline="673">timeTravelReturnDirty</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797aabcd927ccc99494d75647b714adbead8" compoundref="_identifiers_8h" startline="674">timeTravelReturnDirtyStash</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a7654859c05886f2997871e8c45e255c2" compoundref="_identifiers_8h" startline="681">unpin</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a3cb25e66854ab5530ee6bc947cf6bb87" compoundref="_identifiers_8h" startline="682">unpinDirty</references>
+        <referencedby refid="structmap_1_1_confirmation_1aa7eaec9f5cd2b4bf155d17757c048e31" compoundref="_identifiers_8h" startline="691" endline="694">getInstance</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structmap_1_1_confirmation_1aa7eaec9f5cd2b4bf155d17757c048e31" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structmap_1_1_confirmation_1adbe7f63c0e6929c4ca81daa7ee37b9b1" kindref="member">Confirmation</ref> *</type>
+        <definition>static Confirmation * map::Confirmation::getInstance</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>getInstance</name>
+        <qualifiedname>map::Confirmation::getInstance</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Identifiers.h" line="691" column="25" bodyfile="generated/Identifiers.h" bodystart="691" bodyend="694"/>
+        <references refid="structmap_1_1_confirmation_1adbe7f63c0e6929c4ca81daa7ee37b9b1" compoundref="_identifiers_8h" startline="630" endline="658">Confirmation</references>
+        <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="structmap_1_1_confirmation" kindref="compound">Confirmation</ref> dialogs of TIT. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>jam::Bimap&lt; int &gt;</label>
+        <link refid="classjam_1_1Bimap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="1">
+        <label>map::Confirmation</label>
+        <link refid="structmap_1_1_confirmation"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>jam::Bimap&lt; int &gt;</label>
+        <link refid="classjam_1_1Bimap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>map</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>inverse</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>jam::HashMap&lt; KeyType, ValueType &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="4">
+        <label>jam::HashMap&lt; ValueType, KeyType &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="1">
+        <label>map::Confirmation</label>
+        <link refid="structmap_1_1_confirmation"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="generated/Identifiers.h" line="628" column="1" bodyfile="generated/Identifiers.h" bodystart="629" bodyend="695"/>
+    <listofallmembers>
+      <member refid="classjam_1_1Bimap_1a7501b0f4d75ed7f108044179e60597fb" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>add</name></member>
+      <member refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>Bimap</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a7118e7f16cbd3c0682e311afb8a9e066" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>branchDelete</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797aea16b5cd6f1b437347379598842cc1b3" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>branchMismatch</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797acf5318e5ec558e096066ef565653c5ae" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>branchSwitchDirty</name></member>
+      <member refid="structmap_1_1_confirmation_1adbe7f63c0e6929c4ca81daa7ee37b9b1" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>Confirmation</name></member>
+      <member refid="classjam_1_1Bimap_1a76e07973f0e99e66a92b5bc856d73ad1" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>contains</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ac262ca26377f2d87f6feb4a8048d0ee9" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>dirtyPull</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a4284deb09cff40ac2909c2fe2224a55b" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>discardChangesLocal</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a607d65b07e8d2e7d3c401dbe6f02b7e0" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>discardChangesRemoteChoice</name></member>
+      <member refid="classjam_1_1Bimap_1a56764cea841e79acb325f42e4625d94b" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>find</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a4ec46fadd438e0e9ab9ec2d72e9d8425" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>forcePush</name></member>
+      <member refid="classjam_1_1Bimap_1ac808bd5e726f74f35198b371c929558c" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>get</name></member>
+      <member refid="classjam_1_1Bimap_1a8a78d01d2df575b61598ed4d53a5e6fc" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>getDefault</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7eaec9f5cd2b4bf155d17757c048e31" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>getInstance</name></member>
+      <member refid="classjam_1_1Bimap_1af0819562408ce706adae6bc69043639f" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>getKeyAt</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a56c99045a707a82666a2586538ae01d0" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>hardReset</name></member>
+      <member refid="classjam_1_1Bimap_1af1f7979d3325b425a37886a83a7522fb" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>indexOf</name></member>
+      <member refid="classjam_1_1Bimap_1ae76147a674b1c052a28fcc8a39097580" prot="protected" virt="non-virtual"><scope>map::Confirmation</scope><name>inverse</name></member>
+      <member refid="classjam_1_1Bimap_1a264d50fe5f19d070fba4bd5c5b728465" prot="protected" virt="non-virtual"><scope>map::Confirmation</scope><name>map</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a4226a54887946e2b974d30546ba8e7fe" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>mergeBranch</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ada613f8748fbb4a6010f0b08bf8d3c04" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>mergeBranchDirty</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ae3b261a358313113c40ae9b7a5c348f3" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>pin</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ac5c21130d4a15f131569d8922057ac03" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>pinDirty</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a76a9f1f984fafe4f1ac29206731a5b78" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>pullMerge</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a0ab0a6f4b8ef53cbb715aaec811f7a74" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>pullMergeDiverged</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a138b41b433b56cf546405a22028b4aca" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>pullRebase</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a64190a72c194f62b96682ee08fd8ef5b" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>rebaseBranch</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a663b7de5064183214816e161f9f1a7bc" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>rebaseBranchDirty</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a3ccd127f2b71f3dc4754ced6e5843474" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>rebaseInteractive</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a53099e8a776b13f1166993c5ea23d726" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>removeRemote</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a5831b8b1cf53e8ad2b0700f604ef10bc" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>rewind</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797aa37962834282fcf9e8dfca79c984710e" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>stashNotFound</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a1a28b38ec5c56c06c936f331420303a0" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>timeTravel</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797af42df2120232ab0e3807a542091917a0" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>timeTravelReturn</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a1beb4c9a6a4d2232f7e55ea666ea58ae" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>timeTravelReturnDirty</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797aabcd927ccc99494d75647b714adbead8" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>timeTravelReturnDirtyStash</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a7654859c05886f2997871e8c45e255c2" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>unpin</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a3cb25e66854ab5530ee6bc947cf6bb87" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>unpinDirty</name></member>
+      <member refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>value</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

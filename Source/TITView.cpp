@@ -8,6 +8,12 @@ TITView::TITView (TITProcessor& processorToUse)
                    processorToUse.getConsoleEvents())
     , inputView (*TITModel::getInstance())
     , historyView (*TITModel::getInstance(), processorToUse.getPatchGetters(), processorToUse.getPatchEvents())
+    , branchView (*TITModel::getInstance())
+    , conflictView (*TITModel::getInstance(),
+                    { processorToUse.getVersionGetters (0), processorToUse.getVersionGetters (1), processorToUse.getVersionGetters (2) },
+                    { processorToUse.getVersionEvents (0), processorToUse.getVersionEvents (1), processorToUse.getVersionEvents (2) })
+    , rebaseView (*TITModel::getInstance())
+    , setupWizardView (*TITModel::getInstance())
 {
     jam::Registry::Registration registration;
     registration.components = [] (jam::Registry& registry)
@@ -42,6 +48,10 @@ TITView::TITView (TITProcessor& processorToUse)
     addChildComponent (consolePane);
     addChildComponent (inputView);
     addChildComponent (historyView);
+    addChildComponent (branchView);
+    addChildComponent (conflictView);
+    addChildComponent (rebaseView);
+    addChildComponent (setupWizardView);
 
     const auto git { state.getChildWithName (jam::Format::toType (Id::git)) };
     setHeaderRowsVisible (static_cast<int> (git.getProperty (Id::operation)) != map::Operation::notRepo);
@@ -60,7 +70,7 @@ void TITView::paint (juce::Graphics& g)
 
 void TITView::resized()
 {
-    static constexpr int editorVerticalPadding { 1 };
+    const auto editorVerticalPadding { jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::editorVerticalPadding) };
     auto area { getLocalBounds() };
     const auto visible { isSpaceAvailable() };
 
@@ -90,6 +100,10 @@ void TITView::resized()
     consoleView.setBounds (consolePane.getContentBounds());
     inputView.setBounds (isSingleLineInputMode (mode) ? contentBounds.withSizeKeepingCentre (contentBounds.getWidth(), singleLineInputRows) : contentBounds);
     historyView.setBounds (contentBounds);
+    branchView.setBounds (contentBounds);
+    conflictView.setBounds (contentBounds);
+    rebaseView.setBounds (contentBounds);
+    setupWizardView.setBounds (contentBounds);
     setActiveView();
     repaint();
 }
@@ -226,13 +240,23 @@ void TITView::registerEvents()
         }
         else if (isInputMode (mode))
         {
-            inputView.setDocument ({}, isSingleLineInputMode (mode) ? map::EditorMode::prompt : map::EditorMode::insert);
+            juce::String initialText;
+
+            if (mode == map::EditorMode::rebaseReword)
+            {
+                const auto rebase { state.getChildWithName (jam::Format::toType (Id::rebase)) };
+                initialText = rebase.getChild (static_cast<int> (rebase.getProperty (Id::selectedIndex, 0))).getProperty (Id::text).toString();
+            }
+
+            inputView.setDocument (initialText, isSingleLineInputMode (mode) ? map::EditorMode::prompt : map::EditorMode::insert);
             resized();
         }
         else
         {
-            if (mode == map::EditorMode::history)
+            if (mode == map::EditorMode::history or mode == map::EditorMode::branchPicker)
                 state.setProperty (Id::focusedPane, static_cast<int> (map::Pane::records), nullptr);
+            else if (mode == map::EditorMode::conflictResolve)
+                state.setProperty (Id::focusedPane, static_cast<int> (map::ConflictPane::files), nullptr);
 
             setActiveView();
         }
@@ -258,24 +282,46 @@ void TITView::setActiveView()
     const auto showConsole { visible and mode == map::EditorMode::console };
     const auto showInput { visible and isInputMode (mode) };
     const auto showHistory { visible and (mode == map::EditorMode::history or mode == map::EditorMode::search) };
-    const auto showMenu { visible and not showConsole and not showInput and not showHistory };
+    const auto showBranch { visible and mode == map::EditorMode::branchPicker };
+    const auto showConflict { visible and mode == map::EditorMode::conflictResolve };
+    const auto showRebase { visible and mode == map::EditorMode::rebaseList };
+    const auto showSetup { visible and mode == map::EditorMode::setupWizard };
+    const auto showMenu { visible and not showConsole and not showInput and not showHistory
+                          and not showBranch and not showConflict and not showRebase and not showSetup };
 
     consolePane.setVisible (showConsole);
     inputView.setVisible (showInput);
     historyView.setVisible (showHistory);
+    branchView.setVisible (showBranch);
+    conflictView.setVisible (showConflict);
+    rebaseView.setVisible (showRebase);
+    setupWizardView.setVisible (showSetup);
 
     if (editor != nullptr)
         editor->setVisible (showMenu);
 
     if (isShowing())
     {
-        if (showConsole)
-            consoleView.grabKeyboardFocus();
-        else if (showInput)
-            inputView.grabKeyboardFocus();
-        else if (showHistory)
-            historyView.grabKeyboardFocus();
-        else if (showMenu)
+        const std::array<std::pair<bool, juce::Component*>, 7> focusTargets { {
+            { showConsole, &consoleView },
+            { showInput, &inputView },
+            { showHistory, &historyView },
+            { showBranch, &branchView },
+            { showConflict, &conflictView },
+            { showRebase, &rebaseView },
+            { showSetup, &setupWizardView },
+        } };
+
+        for (const auto& [isActive, target] : focusTargets)
+        {
+            if (isActive)
+            {
+                target->grabKeyboardFocus();
+                return;
+            }
+        }
+
+        if (showMenu)
             focusDefaultChild();
     }
 }

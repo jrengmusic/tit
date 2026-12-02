@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structmap_1_1_working_tree" kind="struct" language="C++" prot="public">
+    <compoundname>map::WorkingTree</compoundname>
+    <basecompoundref refid="classjam_1_1Bimap" prot="public" virt="non-virtual">jam::Bimap&lt; int &gt;</basecompoundref>
+    <includes refid="_identifiers_8h" local="no">Identifiers.h</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18" prot="public" static="no" strong="no">
+        <type>int</type>
+        <name>value</name>
+        <qualifiedname>map::WorkingTree::value</qualifiedname>
+        <enumvalue id="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18aaaa78ec24cf71e758b484710c974622c" prot="public">
+          <name>clean</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" prot="public">
+          <name>dirty</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Identifiers.h" line="217" column="5" bodyfile="generated/Identifiers.h" bodystart="218" bodyend="221"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structmap_1_1_working_tree_1a2b21fb0072c2c58dda0683502f5e8104" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>map::WorkingTree::WorkingTree</definition>
+        <argsstring>()</argsstring>
+        <name>WorkingTree</name>
+        <qualifiedname>map::WorkingTree::WorkingTree</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Identifiers.h" line="212" column="5" bodyfile="generated/Identifiers.h" bodystart="212" bodyend="215"/>
+        <references refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d">jam::Bimap&lt; int &gt;::Bimap</references>
+        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18aaaa78ec24cf71e758b484710c974622c" compoundref="_identifiers_8h" startline="219">clean</references>
+        <references refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" compoundref="_identifiers_8h" startline="220">dirty</references>
+        <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
+        <referencedby refid="structmap_1_1_working_tree_1a7026026ba6f1db9d31e6413fd790f287" compoundref="_identifiers_8h" startline="223" endline="226">getInstance</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structmap_1_1_working_tree_1a7026026ba6f1db9d31e6413fd790f287" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structmap_1_1_working_tree_1a2b21fb0072c2c58dda0683502f5e8104" kindref="member">WorkingTree</ref> *</type>
+        <definition>static WorkingTree * map::WorkingTree::getInstance</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>getInstance</name>
+        <qualifiedname>map::WorkingTree::getInstance</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Identifiers.h" line="223" column="24" bodyfile="generated/Identifiers.h" bodystart="223" bodyend="226"/>
+        <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
+        <references refid="structmap_1_1_working_tree_1a2b21fb0072c2c58dda0683502f5e8104" compoundref="_identifiers_8h" startline="212" endline="215">WorkingTree</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The local file changes. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The first row is the default. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>jam::Bimap&lt; int &gt;</label>
+        <link refid="classjam_1_1Bimap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="1">
+        <label>map::WorkingTree</label>
+        <link refid="structmap_1_1_working_tree"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>jam::Bimap&lt; int &gt;</label>
+        <link refid="classjam_1_1Bimap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>map</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>inverse</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>jam::HashMap&lt; KeyType, ValueType &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="4">
+        <label>jam::HashMap&lt; ValueType, KeyType &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="1">
+        <label>map::WorkingTree</label>
+        <link refid="structmap_1_1_working_tree"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="generated/Identifiers.h" line="210" column="1" bodyfile="generated/Identifiers.h" bodystart="211" bodyend="227"/>
+    <listofallmembers>
+      <member refid="classjam_1_1Bimap_1a7501b0f4d75ed7f108044179e60597fb" prot="public" virt="non-virtual"><scope>map::WorkingTree</scope><name>add</name></member>
+      <member refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d" prot="public" virt="non-virtual"><scope>map::WorkingTree</scope><name>Bimap</name></member>
+      <member refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18aaaa78ec24cf71e758b484710c974622c" prot="public" virt="non-virtual"><scope>map::WorkingTree</scope><name>clean</name></member>
+      <member refid="classjam_1_1Bimap_1a76e07973f0e99e66a92b5bc856d73ad1" prot="public" virt="non-virtual"><scope>map::WorkingTree</scope><name>contains</name></member>
+      <member refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18a56ad1a18b6b440894dfa92d686662907" prot="public" virt="non-virtual"><scope>map::WorkingTree</scope><name>dirty</name></member>
+      <member refid="classjam_1_1Bimap_1a56764cea841e79acb325f42e4625d94b" prot="public" virt="non-virtual"><scope>map::WorkingTree</scope><name>find</name></member>
+      <member refid="classjam_1_1Bimap_1ac808bd5e726f74f35198b371c929558c" prot="public" virt="non-virtual"><scope>map::WorkingTree</scope><name>get</name></member>
+      <member refid="classjam_1_1Bimap_1a8a78d01d2df575b61598ed4d53a5e6fc" prot="public" virt="non-virtual"><scope>map::WorkingTree</scope><name>getDefault</name></member>
+      <member refid="structmap_1_1_working_tree_1a7026026ba6f1db9d31e6413fd790f287" prot="public" virt="non-virtual"><scope>map::WorkingTree</scope><name>getInstance</name></member>
+      <member refid="classjam_1_1Bimap_1af0819562408ce706adae6bc69043639f" prot="public" virt="non-virtual"><scope>map::WorkingTree</scope><name>getKeyAt</name></member>
+      <member refid="classjam_1_1Bimap_1af1f7979d3325b425a37886a83a7522fb" prot="public" virt="non-virtual"><scope>map::WorkingTree</scope><name>indexOf</name></member>
+      <member refid="classjam_1_1Bimap_1ae76147a674b1c052a28fcc8a39097580" prot="protected" virt="non-virtual"><scope>map::WorkingTree</scope><name>inverse</name></member>
+      <member refid="classjam_1_1Bimap_1a264d50fe5f19d070fba4bd5c5b728465" prot="protected" virt="non-virtual"><scope>map::WorkingTree</scope><name>map</name></member>
+      <member refid="structmap_1_1_working_tree_1af1d11273834711e6d9884ad6a7dc4e18" prot="public" virt="non-virtual"><scope>map::WorkingTree</scope><name>value</name></member>
+      <member refid="structmap_1_1_working_tree_1a2b21fb0072c2c58dda0683502f5e8104" prot="public" virt="non-virtual"><scope>map::WorkingTree</scope><name>WorkingTree</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,209 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structmap_1_1_operation" kind="struct" language="C++" prot="public">
+    <compoundname>map::Operation</compoundname>
+    <basecompoundref refid="classjam_1_1Bimap" prot="public" virt="non-virtual">jam::Bimap&lt; int &gt;</basecompoundref>
+    <includes refid="_identifiers_8h" local="no">Identifiers.h</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4" prot="public" static="no" strong="no">
+        <type>int</type>
+        <name>value</name>
+        <qualifiedname>map::Operation::value</qualifiedname>
+        <enumvalue id="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a461932d4d9be5693ea0fbc0848ab4352" prot="public">
+          <name>notRepo</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4ab1484bd8c4565c26232ab23cf05128ea" prot="public">
+          <name>normal</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a9a3ec9c37fcacd2ca8a02d5258d1974d" prot="public">
+          <name>merging</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a5de5311b60a15a18449a7b553d1f1f1c" prot="public">
+          <name>conflicted</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4afeccfff44547945bdbb5506590686a9f" prot="public">
+          <name>rebasing</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a23f7286223cfcdf16647acf3981e3847" prot="public">
+          <name>timeTraveling</name>
+          <initializer>= 5</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a1804fb2a1f4b09d60dfbdb507071ca04" prot="public">
+          <name>dirtyOperation</name>
+          <initializer>= 6</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4adb0209764d7b02cc0201b86a3306f432" prot="public">
+          <name>rewinding</name>
+          <initializer>= 7</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a78027322167af43c706456817c9e71df" prot="public">
+          <name>pinned</name>
+          <initializer>= 8</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Identifiers.h" line="268" column="5" bodyfile="generated/Identifiers.h" bodystart="269" bodyend="279"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structmap_1_1_operation_1ac227144a88968d9777c9fda064eb741e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>map::Operation::Operation</definition>
+        <argsstring>()</argsstring>
+        <name>Operation</name>
+        <qualifiedname>map::Operation::Operation</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Identifiers.h" line="256" column="5" bodyfile="generated/Identifiers.h" bodystart="256" bodyend="266"/>
+        <references refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d">jam::Bimap&lt; int &gt;::Bimap</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a5de5311b60a15a18449a7b553d1f1f1c" compoundref="_identifiers_8h" startline="273">conflicted</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a1804fb2a1f4b09d60dfbdb507071ca04" compoundref="_identifiers_8h" startline="276">dirtyOperation</references>
+        <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a9a3ec9c37fcacd2ca8a02d5258d1974d" compoundref="_identifiers_8h" startline="272">merging</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4ab1484bd8c4565c26232ab23cf05128ea" compoundref="_identifiers_8h" startline="271">normal</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a461932d4d9be5693ea0fbc0848ab4352" compoundref="_identifiers_8h" startline="270">notRepo</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a78027322167af43c706456817c9e71df" compoundref="_identifiers_8h" startline="278">pinned</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4afeccfff44547945bdbb5506590686a9f" compoundref="_identifiers_8h" startline="274">rebasing</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4adb0209764d7b02cc0201b86a3306f432" compoundref="_identifiers_8h" startline="277">rewinding</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a23f7286223cfcdf16647acf3981e3847" compoundref="_identifiers_8h" startline="275">timeTraveling</references>
+        <referencedby refid="structmap_1_1_operation_1aee2c853bf5e13faabefdc0823699d7d3" compoundref="_identifiers_8h" startline="281" endline="284">getInstance</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structmap_1_1_operation_1aee2c853bf5e13faabefdc0823699d7d3" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structmap_1_1_operation_1ac227144a88968d9777c9fda064eb741e" kindref="member">Operation</ref> *</type>
+        <definition>static Operation * map::Operation::getInstance</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>getInstance</name>
+        <qualifiedname>map::Operation::getInstance</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Identifiers.h" line="281" column="22" bodyfile="generated/Identifiers.h" bodystart="281" bodyend="284"/>
+        <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
+        <references refid="structmap_1_1_operation_1ac227144a88968d9777c9fda064eb741e" compoundref="_identifiers_8h" startline="256" endline="266">Operation</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The git operation in progress. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The first row is the default. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>jam::Bimap&lt; int &gt;</label>
+        <link refid="classjam_1_1Bimap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="1">
+        <label>map::Operation</label>
+        <link refid="structmap_1_1_operation"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>jam::Bimap&lt; int &gt;</label>
+        <link refid="classjam_1_1Bimap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>map</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>inverse</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>jam::HashMap&lt; KeyType, ValueType &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="4">
+        <label>jam::HashMap&lt; ValueType, KeyType &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="1">
+        <label>map::Operation</label>
+        <link refid="structmap_1_1_operation"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="generated/Identifiers.h" line="254" column="1" bodyfile="generated/Identifiers.h" bodystart="255" bodyend="285"/>
+    <listofallmembers>
+      <member refid="classjam_1_1Bimap_1a7501b0f4d75ed7f108044179e60597fb" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>add</name></member>
+      <member refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>Bimap</name></member>
+      <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a5de5311b60a15a18449a7b553d1f1f1c" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>conflicted</name></member>
+      <member refid="classjam_1_1Bimap_1a76e07973f0e99e66a92b5bc856d73ad1" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>contains</name></member>
+      <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a1804fb2a1f4b09d60dfbdb507071ca04" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>dirtyOperation</name></member>
+      <member refid="classjam_1_1Bimap_1a56764cea841e79acb325f42e4625d94b" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>find</name></member>
+      <member refid="classjam_1_1Bimap_1ac808bd5e726f74f35198b371c929558c" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>get</name></member>
+      <member refid="classjam_1_1Bimap_1a8a78d01d2df575b61598ed4d53a5e6fc" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>getDefault</name></member>
+      <member refid="structmap_1_1_operation_1aee2c853bf5e13faabefdc0823699d7d3" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>getInstance</name></member>
+      <member refid="classjam_1_1Bimap_1af0819562408ce706adae6bc69043639f" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>getKeyAt</name></member>
+      <member refid="classjam_1_1Bimap_1af1f7979d3325b425a37886a83a7522fb" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>indexOf</name></member>
+      <member refid="classjam_1_1Bimap_1ae76147a674b1c052a28fcc8a39097580" prot="protected" virt="non-virtual"><scope>map::Operation</scope><name>inverse</name></member>
+      <member refid="classjam_1_1Bimap_1a264d50fe5f19d070fba4bd5c5b728465" prot="protected" virt="non-virtual"><scope>map::Operation</scope><name>map</name></member>
+      <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a9a3ec9c37fcacd2ca8a02d5258d1974d" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>merging</name></member>
+      <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4ab1484bd8c4565c26232ab23cf05128ea" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>normal</name></member>
+      <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a461932d4d9be5693ea0fbc0848ab4352" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>notRepo</name></member>
+      <member refid="structmap_1_1_operation_1ac227144a88968d9777c9fda064eb741e" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>Operation</name></member>
+      <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a78027322167af43c706456817c9e71df" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>pinned</name></member>
+      <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4afeccfff44547945bdbb5506590686a9f" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>rebasing</name></member>
+      <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4adb0209764d7b02cc0201b86a3306f432" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>rewinding</name></member>
+      <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a23f7286223cfcdf16647acf3981e3847" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>timeTraveling</name></member>
+      <member refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4" prot="public" virt="non-virtual"><scope>map::Operation</scope><name>value</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

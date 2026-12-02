@@ -9,6 +9,10 @@
 #include "TITProcessor.h"
 #include "TITStyle.h"
 #include "BannerView.h"
+#include "BranchView.h"
+#include "ConflictView.h"
+#include "RebaseView.h"
+#include "SetupWizardView.h"
 #include "HistoryView.h"
 #include "InputView.h"
 #include "MenuView.h"
@@ -17,8 +21,7 @@
 /**
  * @class TITView
  * @brief Stateless root terminal view that hosts declarative `ViewPanel` layouts, central views
- *        (`jam::ConsoleView`, `InputView`, `HistoryView`), and routes commands.
- * Registers TIT components into `jam::Registry`, watches `~/.config/tit/` for live
+ *        (`jam::ConsoleView`, `InputView`, `HistoryView`, `BranchView`, `ConflictView`, `RebaseView`, `SetupWizardView`), and routes commands.
  * config/theme reloads, enforces the minimum terminal size gate, and opens scoped
  * `jam::MessageBox` dialogs reactively when `Id::mode` enters `map::EditorMode::confirmation`.
  */
@@ -132,6 +135,10 @@ private:
     jam::ConsoleView consoleView;
     InputView inputView;
     HistoryView historyView;
+    BranchView branchView;
+    ConflictView conflictView;
+    RebaseView rebaseView;
+    SetupWizardView setupWizardView;
     juce::ScopedMessageBox messageBox;
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TITView)

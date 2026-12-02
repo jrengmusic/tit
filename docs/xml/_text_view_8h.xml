@@ -25,6 +25,12 @@
       <node id="2">
         <label>Source/BranchView.h</label>
         <link refid="_branch_view_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Source/TITView.h</label>
+        <link refid="_t_i_t_view_8h"/>
       </node>
       <node id="1">
         <label>Source/TextView.h</label>

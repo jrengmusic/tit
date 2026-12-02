@@ -38,14 +38,13 @@ void ViewerPane::paint (juce::Graphics& g)
     }
 
     const auto stub { model.state.getChildWithName (jam::Format::toType (Id::metadataStub)) };
+    const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
+    const auto cardHeight { style.getMetric (Id::metadataCardHeight) };
 
-    if (static_cast<bool> (stub.getProperty (Id::isActive, false)) and inner.getHeight() >= metadataCardHeight)
+    if (static_cast<bool> (stub.getProperty (Id::isActive, false)) and inner.getHeight() >= cardHeight)
     {
-        const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
         const auto cardWidth { juce::jmin (inner.getWidth(), style.getMetric (Id::menuWidth)) };
-        const auto card { inner.withSizeKeepingCentre (cardWidth, metadataCardHeight) };
-
-        g.setColour (findColour (map::ColourId::alertWindowBackgroundColourId));
+        const auto card { inner.withSizeKeepingCentre (cardWidth, cardHeight) };
         g.fillRect (card);
         g.setColour (findColour (map::ColourId::paneComponentFocusedOutlineColourId));
         g.drawRect (card, 1);

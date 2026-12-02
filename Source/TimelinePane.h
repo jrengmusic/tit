@@ -125,8 +125,6 @@ private:
      */
     static bool isHexPrefixQuery (std::string_view query) noexcept;
 
-    static constexpr int rowHeight { 1 };
-    static constexpr int shaWidth { 7 };
     static constexpr int minHexPrefix { 4 };
     static constexpr int maxHexPrefix { 40 };
     static constexpr int shaBoost { 100000 };

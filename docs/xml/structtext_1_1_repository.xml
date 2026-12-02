@@ -1,0 +1,400 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structtext_1_1_repository" kind="struct" language="C++" prot="public">
+    <compoundname>text::Repository</compoundname>
+    <includes refid="_text_8h" local="no">Text.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structtext_1_1_repository_1ab0d84aad280d0f721d1f815d7ed39a7f" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::initialBranchName</definition>
+        <argsstring></argsstring>
+        <name>initialBranchName</name>
+        <qualifiedname>text::Repository::initialBranchName</qualifiedname>
+        <initializer>{ &quot;Initial branch name:&quot;                                  }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="249" column="39" bodyfile="generated/Text.h" bodystart="249" bodyend="249"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1a46be39cc3daf3ef3fcc067a2f5bd8317" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::defaultBranch</definition>
+        <argsstring></argsstring>
+        <name>defaultBranch</name>
+        <qualifiedname>text::Repository::defaultBranch</qualifiedname>
+        <initializer>{ &quot;main&quot;                                                  }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="250" column="39" bodyfile="generated/Text.h" bodystart="250" bodyend="250"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1ac44af5686d5c76c8f7e3fd267069166f" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::repositoryName</definition>
+        <argsstring></argsstring>
+        <name>repositoryName</name>
+        <qualifiedname>text::Repository::repositoryName</qualifiedname>
+        <initializer>{ &quot;Repository name:&quot;                                      }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="251" column="39" bodyfile="generated/Text.h" bodystart="251" bodyend="251"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1a30b9745c236738a0f34378f8fde9a421" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::directoryNameEmpty</definition>
+        <argsstring></argsstring>
+        <name>directoryNameEmpty</name>
+        <qualifiedname>text::Repository::directoryNameEmpty</qualifiedname>
+        <initializer>{ &quot;Directory <ref refid="juce__UnityPluginInterface_8h_1a010e50efcb9d6d393b9414f09f368dbc" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">name</ref> cannot be empty&quot;                        }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="252" column="39" bodyfile="generated/Text.h" bodystart="252" bodyend="252"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1ae9639a62d2334e33862d53106db72771" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::repositoryUrl</definition>
+        <argsstring></argsstring>
+        <name>repositoryUrl</name>
+        <qualifiedname>text::Repository::repositoryUrl</qualifiedname>
+        <initializer>{ &quot;Repository URL:&quot;                                       }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="253" column="39" bodyfile="generated/Text.h" bodystart="253" bodyend="253"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1a2e2595c9fcca6fd24edcd17cd6b72f1e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::urlEmpty</definition>
+        <argsstring></argsstring>
+        <name>urlEmpty</name>
+        <qualifiedname>text::Repository::urlEmpty</qualifiedname>
+        <initializer>{ &quot;Repository URL cannot be empty&quot;                        }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="254" column="39" bodyfile="generated/Text.h" bodystart="254" bodyend="254"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1ae9405326ef4149d1286af32e3bfbc889" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::urlInvalid</definition>
+        <argsstring></argsstring>
+        <name>urlInvalid</name>
+        <qualifiedname>text::Repository::urlInvalid</qualifiedname>
+        <initializer>{ &quot;Invalid URL format. Try: git@github.com:user/repo.git&quot; }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="255" column="39" bodyfile="generated/Text.h" bodystart="255" bodyend="255"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1a6e79938c72cf46ce9fada68873975094" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::remoteUrl</definition>
+        <argsstring></argsstring>
+        <name>remoteUrl</name>
+        <qualifiedname>text::Repository::remoteUrl</qualifiedname>
+        <initializer>{ &quot;Remote URL:&quot;                                           }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="256" column="39" bodyfile="generated/Text.h" bodystart="256" bodyend="256"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1a542d44995014f9d4658f81736da16b39" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::newRemoteUrl</definition>
+        <argsstring></argsstring>
+        <name>newRemoteUrl</name>
+        <qualifiedname>text::Repository::newRemoteUrl</qualifiedname>
+        <initializer>{ &quot;New remote URL:&quot;                                       }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="257" column="39" bodyfile="generated/Text.h" bodystart="257" bodyend="257"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1a9ed870e00198f1814abb571ad0eaad98" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::remoteUrlEmpty</definition>
+        <argsstring></argsstring>
+        <name>remoteUrlEmpty</name>
+        <qualifiedname>text::Repository::remoteUrlEmpty</qualifiedname>
+        <initializer>{ &quot;Remote URL cannot be empty&quot;                            }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="258" column="39" bodyfile="generated/Text.h" bodystart="258" bodyend="258"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1ab27dfb880b534d1b4cea70c951c3a751" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::schemeSeparator</definition>
+        <argsstring></argsstring>
+        <name>schemeSeparator</name>
+        <qualifiedname>text::Repository::schemeSeparator</qualifiedname>
+        <initializer>{ &quot;://&quot;                                                   }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="259" column="39" bodyfile="generated/Text.h" bodystart="259" bodyend="259"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="1712" endline="1754">TITGitProcessor::isValidUrl</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1ad3d58f358143c80ccb2981cfa25c8295" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::httpPrefix</definition>
+        <argsstring></argsstring>
+        <name>httpPrefix</name>
+        <qualifiedname>text::Repository::httpPrefix</qualifiedname>
+        <initializer>{ &quot;http://&quot;                                               }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="260" column="39" bodyfile="generated/Text.h" bodystart="260" bodyend="260"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="1712" endline="1754">TITGitProcessor::isValidUrl</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1ab048cb574818168b7885304445ef00a2" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::httpsPrefix</definition>
+        <argsstring></argsstring>
+        <name>httpsPrefix</name>
+        <qualifiedname>text::Repository::httpsPrefix</qualifiedname>
+        <initializer>{ &quot;https://&quot;                                              }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="261" column="39" bodyfile="generated/Text.h" bodystart="261" bodyend="261"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="1712" endline="1754">TITGitProcessor::isValidUrl</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1a66a7602848f7f4690f08d585ea51fa7b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::sshSchemePrefix</definition>
+        <argsstring></argsstring>
+        <name>sshSchemePrefix</name>
+        <qualifiedname>text::Repository::sshSchemePrefix</qualifiedname>
+        <initializer>{ &quot;ssh://&quot;                                                }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="262" column="39" bodyfile="generated/Text.h" bodystart="262" bodyend="262"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="1712" endline="1754">TITGitProcessor::isValidUrl</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1a9f4b8787a5861bd83bb9caed70595e4e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::gitSchemePrefix</definition>
+        <argsstring></argsstring>
+        <name>gitSchemePrefix</name>
+        <qualifiedname>text::Repository::gitSchemePrefix</qualifiedname>
+        <initializer>{ &quot;git://&quot;                                                }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="263" column="39" bodyfile="generated/Text.h" bodystart="263" bodyend="263"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="1712" endline="1754">TITGitProcessor::isValidUrl</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1a77eed7ded9d15882dcf18b7b8b4f23c8" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::fileSchemePrefix</definition>
+        <argsstring></argsstring>
+        <name>fileSchemePrefix</name>
+        <qualifiedname>text::Repository::fileSchemePrefix</qualifiedname>
+        <initializer>{ &quot;file://&quot;                                               }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="264" column="39" bodyfile="generated/Text.h" bodystart="264" bodyend="264"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="1712" endline="1754">TITGitProcessor::isValidUrl</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1a32fb2e9c9ed7dd24da9fd7e773eaa7c0" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::pathPrefix</definition>
+        <argsstring></argsstring>
+        <name>pathPrefix</name>
+        <qualifiedname>text::Repository::pathPrefix</qualifiedname>
+        <initializer>{ &quot;/&quot;                                                     }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="265" column="39" bodyfile="generated/Text.h" bodystart="265" bodyend="265"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="1712" endline="1754">TITGitProcessor::isValidUrl</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1aeea05d5cbe28c71ea1b824c72de68b77" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::homePathPrefix</definition>
+        <argsstring></argsstring>
+        <name>homePathPrefix</name>
+        <qualifiedname>text::Repository::homePathPrefix</qualifiedname>
+        <initializer>{ &quot;~/&quot;                                                    }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="266" column="39" bodyfile="generated/Text.h" bodystart="266" bodyend="266"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="1712" endline="1754">TITGitProcessor::isValidUrl</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1a7b47c0a4853d10234ec7e947a65845a9" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::relativePathPrefix</definition>
+        <argsstring></argsstring>
+        <name>relativePathPrefix</name>
+        <qualifiedname>text::Repository::relativePathPrefix</qualifiedname>
+        <initializer>{ &quot;./&quot;                                                    }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="267" column="39" bodyfile="generated/Text.h" bodystart="267" bodyend="267"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="1712" endline="1754">TITGitProcessor::isValidUrl</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1afeba64fc6cd0c901105697741e505ee7" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::parentPathPrefix</definition>
+        <argsstring></argsstring>
+        <name>parentPathPrefix</name>
+        <qualifiedname>text::Repository::parentPathPrefix</qualifiedname>
+        <initializer>{ &quot;../&quot;                                                   }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="268" column="39" bodyfile="generated/Text.h" bodystart="268" bodyend="268"/>
+        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="1712" endline="1754">TITGitProcessor::isValidUrl</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1ab1aacf86ab568c4890f24784a6bfc436" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::repositorySuffix</definition>
+        <argsstring></argsstring>
+        <name>repositorySuffix</name>
+        <qualifiedname>text::Repository::repositorySuffix</qualifiedname>
+        <initializer>{ &quot;.git&quot;                                                  }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="269" column="39" bodyfile="generated/Text.h" bodystart="269" bodyend="269"/>
+        <referencedby refid="class_t_i_t_git_processor_1a2f26fd97f49a43027e2ce4c1d4833ecf" compoundref="_t_i_t_git_processor_8cpp" startline="1756" endline="1762">TITGitProcessor::getRepositoryName</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1ac1270bf701532fe23c56aad7eb39f167" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::pathSeparator</definition>
+        <argsstring></argsstring>
+        <name>pathSeparator</name>
+        <qualifiedname>text::Repository::pathSeparator</qualifiedname>
+        <initializer>{ &quot;/&quot;                                                     }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="270" column="39" bodyfile="generated/Text.h" bodystart="270" bodyend="270"/>
+        <referencedby refid="class_t_i_t_git_processor_1a2f26fd97f49a43027e2ce4c1d4833ecf" compoundref="_t_i_t_git_processor_8cpp" startline="1756" endline="1762">TITGitProcessor::getRepositoryName</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="1712" endline="1754">TITGitProcessor::isValidUrl</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_repository_1a48e43beb2e1da4f35c9a726882634fb5" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Repository::userSeparator</definition>
+        <argsstring></argsstring>
+        <name>userSeparator</name>
+        <qualifiedname>text::Repository::userSeparator</qualifiedname>
+        <initializer>{ &quot;@&quot;                                                     }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="271" column="39" bodyfile="generated/Text.h" bodystart="271" bodyend="271"/>
+        <referencedby refid="class_t_i_t_git_processor_1a2f26fd97f49a43027e2ce4c1d4833ecf" compoundref="_t_i_t_git_processor_8cpp" startline="1756" endline="1762">TITGitProcessor::getRepositoryName</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1ae280dd3fb4eab22c4382640a1616b45f" compoundref="_t_i_t_git_processor_8cpp" startline="1712" endline="1754">TITGitProcessor::isValidUrl</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Texts of init, clone, and the remote. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="generated/Text.h" line="247" column="1" bodyfile="generated/Text.h" bodystart="248" bodyend="272"/>
+    <listofallmembers>
+      <member refid="structtext_1_1_repository_1a46be39cc3daf3ef3fcc067a2f5bd8317" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>defaultBranch</name></member>
+      <member refid="structtext_1_1_repository_1a30b9745c236738a0f34378f8fde9a421" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>directoryNameEmpty</name></member>
+      <member refid="structtext_1_1_repository_1a77eed7ded9d15882dcf18b7b8b4f23c8" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>fileSchemePrefix</name></member>
+      <member refid="structtext_1_1_repository_1a9f4b8787a5861bd83bb9caed70595e4e" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>gitSchemePrefix</name></member>
+      <member refid="structtext_1_1_repository_1aeea05d5cbe28c71ea1b824c72de68b77" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>homePathPrefix</name></member>
+      <member refid="structtext_1_1_repository_1ad3d58f358143c80ccb2981cfa25c8295" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>httpPrefix</name></member>
+      <member refid="structtext_1_1_repository_1ab048cb574818168b7885304445ef00a2" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>httpsPrefix</name></member>
+      <member refid="structtext_1_1_repository_1ab0d84aad280d0f721d1f815d7ed39a7f" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>initialBranchName</name></member>
+      <member refid="structtext_1_1_repository_1a542d44995014f9d4658f81736da16b39" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>newRemoteUrl</name></member>
+      <member refid="structtext_1_1_repository_1afeba64fc6cd0c901105697741e505ee7" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>parentPathPrefix</name></member>
+      <member refid="structtext_1_1_repository_1a32fb2e9c9ed7dd24da9fd7e773eaa7c0" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>pathPrefix</name></member>
+      <member refid="structtext_1_1_repository_1ac1270bf701532fe23c56aad7eb39f167" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>pathSeparator</name></member>
+      <member refid="structtext_1_1_repository_1a7b47c0a4853d10234ec7e947a65845a9" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>relativePathPrefix</name></member>
+      <member refid="structtext_1_1_repository_1a6e79938c72cf46ce9fada68873975094" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>remoteUrl</name></member>
+      <member refid="structtext_1_1_repository_1a9ed870e00198f1814abb571ad0eaad98" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>remoteUrlEmpty</name></member>
+      <member refid="structtext_1_1_repository_1ac44af5686d5c76c8f7e3fd267069166f" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>repositoryName</name></member>
+      <member refid="structtext_1_1_repository_1ab1aacf86ab568c4890f24784a6bfc436" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>repositorySuffix</name></member>
+      <member refid="structtext_1_1_repository_1ae9639a62d2334e33862d53106db72771" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>repositoryUrl</name></member>
+      <member refid="structtext_1_1_repository_1ab27dfb880b534d1b4cea70c951c3a751" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>schemeSeparator</name></member>
+      <member refid="structtext_1_1_repository_1a66a7602848f7f4690f08d585ea51fa7b" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>sshSchemePrefix</name></member>
+      <member refid="structtext_1_1_repository_1a2e2595c9fcca6fd24edcd17cd6b72f1e" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>urlEmpty</name></member>
+      <member refid="structtext_1_1_repository_1ae9405326ef4149d1286af32e3bfbc889" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>urlInvalid</name></member>
+      <member refid="structtext_1_1_repository_1a48e43beb2e1da4f35c9a726882634fb5" prot="public" virt="non-virtual"><scope>text::Repository</scope><name>userSeparator</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

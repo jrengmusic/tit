@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_console_document_8cpp" kind="file" language="C++">
+    <compoundname>ConsoleDocument.cpp</compoundname>
+    <includes refid="_console_document_8h" local="yes">ConsoleDocument.h</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>ConsoleDocument.cpp</label>
+        <link refid="_console_document_8cpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>ConsoleDocument.h</label>
+        <link refid="_console_document_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>Files.h</label>
+        <link refid="_files_8h"/>
+      </node>
+      <node id="4">
+        <label>generated/Generated.h</label>
+        <link refid="_generated_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Identifiers.h</label>
+        <link refid="_identifiers_8h"/>
+      </node>
+      <node id="5">
+        <label>ProjectInfo.h</label>
+        <link refid="_project_info_8h"/>
+      </node>
+      <node id="7">
+        <label>Text.h</label>
+        <link refid="_text_8h"/>
+      </node>
+      <node id="3">
+        <label>JuceHeader.h</label>
+      </node>
+    </incdepgraph>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_console_document_8h" kindref="compound">ConsoleDocument.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3" refid="struct_console_document_1a918722e1cf56873e9421614d9df3f447" refkind="member"><highlight class="normal">std::unique_ptr&lt;ConsoleDocument&gt;<sp/><ref refid="structjam_1_1Document_1a367d65133f164cf9421ff0c3ddf2bbf6" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">ConsoleDocument::parse</ref><sp/>(std::string_view<sp/>lineText)</highlight></codeline>
+<codeline lineno="4"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>document<sp/>{<sp/>std::make_unique&lt;ConsoleDocument&gt;()<sp/>};</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"><sp/><sp/><sp/><sp/>document-&gt;Document::parse<sp/>(lineText.data(),<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(lineText.size()));</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>document;</highlight></codeline>
+<codeline lineno="8"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10" refid="struct_console_document_1a893779a12397cdfffe109a6c8a49bb18" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1Document_1_1Vocabulary" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Document::Vocabulary</ref>&amp;<sp/><ref refid="struct_console_document_1a893779a12397cdfffe109a6c8a49bb18" kindref="member">ConsoleDocument::getVocabulary</ref>()</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="11"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1Document_1_1Vocabulary" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Vocabulary</ref><sp/>vocabulary<sp/>{<sp/><ref refid="namespacemap_1a823af744481cee5464b0e182c39eba77" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::code</ref>,<sp/>{},<sp/>{},<sp/>{},<sp/><ref refid="structChars_1a0f20d271957cf41dde37f5ddc9deaf76" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Chars::backslash</ref><sp/>};</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>vocabulary;</highlight></codeline>
+<codeline lineno="14"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16" refid="struct_console_document_1a362cdf14ab756318dbfc96af6b28ea8f" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1Bimap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Bimap&lt;int&gt;</ref>&amp;<sp/><ref refid="struct_console_document_1a362cdf14ab756318dbfc96af6b28ea8f" kindref="member">ConsoleDocument::getKeywords</ref>()</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="17"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1SharedInstance" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::SharedInstance&lt;map::ConsoleKeyword&gt;</ref><sp/>consoleKeywords<sp/>{<sp/>std::in_place<sp/>};</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*<ref refid="structmap_1_1_console_keyword_1aa15391cf0254d572707c12ed5dd34c29" kindref="member">map::ConsoleKeyword::getInstance</ref>();</highlight></codeline>
+<codeline lineno="20"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22" refid="struct_console_document_1aca4cbd0814d9249110dca6368d1a1ca1" refkind="member"><highlight class="normal">std::optional&lt;int&gt;<sp/><ref refid="struct_console_document_1aca4cbd0814d9249110dca6368d1a1ca1" kindref="member">ConsoleDocument::getLineTokenType</ref><sp/>(std::string_view<sp/><ref refid="structjam_1_1Document_1afe6d78812df43266a50add9fc68dd1a2" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">source</ref>)</highlight></codeline>
+<codeline lineno="23"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>std::array&lt;std::pair&lt;std::string_view,<sp/>int&gt;,<sp/>6&gt;<sp/>linePrefixes<sp/>{<sp/>{</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{<sp/><ref refid="structtext_1_1_footer_1aac5979ca39cd3a93d90cb0ecb1d34a9d" kindref="member">text::Footer::consolePromptPrefix</ref>,<sp/><ref refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a2c08f5dfcf3443553b16677efd212ff8" kindref="member">command</ref><sp/>},</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{<sp/><ref refid="structtext_1_1_footer_1a5b42adb8094aaf05633cdef329ea400a" kindref="member">text::Footer::consoleSuccessPrefix</ref>,<sp/><ref refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a0a3d9236f4812e9f53064d5424a7647b" kindref="member">finishSuccess</ref><sp/>},</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{<sp/><ref refid="structtext_1_1_footer_1ab3c5e10f289343db2c9e5d14b2a14ca2" kindref="member">text::Footer::consoleFailurePrefix</ref>,<sp/><ref refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a9e592b3f335cbc7d37318148579c4da8" kindref="member">finishFailure</ref><sp/>},</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{<sp/><ref refid="structtext_1_1_footer_1af4e7590309dfcf85999268b5f92210a3" kindref="member">text::Footer::consoleDiffHunkPrefix</ref>,<sp/><ref refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a97a718f59e3a7e52cccb8f4fee3c6242" kindref="member">diffHunk</ref><sp/>},</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{<sp/><ref refid="structtext_1_1_footer_1a6fbab1700056b6189af4c450c1baf961" kindref="member">text::Footer::consoleDiffAddPrefix</ref>,<sp/><ref refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a96f8a58dbe0d680c7d6131a2fc614b55" kindref="member">diffAdded</ref><sp/>},</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{<sp/><ref refid="structtext_1_1_footer_1a7c12f24a6d20627444a3ba051beeb4e0" kindref="member">text::Footer::consoleDiffDelPrefix</ref>,<sp/><ref refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a972570b9fbb5490c9c7c761abd8196bd" kindref="member">diffRemoved</ref><sp/>},</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/>};</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>[prefix,<sp/>tokenType]<sp/>:<sp/>linePrefixes)</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structjam_1_1Document_1afe6d78812df43266a50add9fc68dd1a2" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">source</ref>.size()<sp/>&gt;=<sp/>prefix.size()<sp/>and<sp/><ref refid="structjam_1_1Document_1afe6d78812df43266a50add9fc68dd1a2" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">source</ref>.substr<sp/>(0,<sp/>prefix.size()).compare<sp/>(prefix)<sp/>==<sp/>0)</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tokenType;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{};</highlight></codeline>
+<codeline lineno="38"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40" refid="struct_console_document_1a31274ee784c52635f3d9eae1891b56f3" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="struct_console_document_1a31274ee784c52635f3d9eae1891b56f3" kindref="member">ConsoleDocument::getHashLength</ref><sp/>(std::string_view<sp/><ref refid="structjam_1_1Document_1afe6d78812df43266a50add9fc68dd1a2" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">source</ref>,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>offset)</highlight></codeline>
+<codeline lineno="41"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>minHashLength<sp/>{<sp/>7<sp/>};</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>maxHashLength<sp/>{<sp/>40<sp/>};</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>isWordChar<sp/>{<sp/>[]<sp/>(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>ch)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Document::isLetter<sp/>(ch)<sp/>or<sp/>Document::isDigit<sp/>(ch);<sp/>}<sp/>};</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>hasWordBoundaryBefore<sp/>{<sp/>offset<sp/>==<sp/>0<sp/>or<sp/>not<sp/>isWordChar<sp/>(<ref refid="structjam_1_1Document_1afe6d78812df43266a50add9fc68dd1a2" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">source</ref>.at<sp/>(offset<sp/>-<sp/>1))<sp/>};</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(hasWordBoundaryBefore)</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>length<sp/>{<sp/>0<sp/>};</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>hasHexLetter<sp/>{<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal"><sp/>};</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(offset<sp/>+<sp/>length<sp/>&lt;<sp/><ref refid="structjam_1_1Document_1afe6d78812df43266a50add9fc68dd1a2" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">source</ref>.size()<sp/>and<sp/>length<sp/>&lt;=<sp/>maxHashLength)</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>ch<sp/>{<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="namespacejuce_1a7e33e94788af96bd19c405301b321541" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::juce_wchar</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(<ref refid="structjam_1_1Document_1afe6d78812df43266a50add9fc68dd1a2" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">source</ref>.at<sp/>(offset<sp/>+<sp/>length)))<sp/>};</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isLowerHex<sp/>{<sp/>Document::isHexDigit<sp/>(ch)<sp/>and<sp/>not<sp/>(ch<sp/>&gt;=<sp/><ref refid="structChars_1a3293beb3d8ac01362970500af2877511" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Chars::upperA</ref><sp/>and<sp/>ch<sp/>&lt;=<sp/><ref refid="structChars_1ad37c8ab498ab580f0f344e0bd31661ea" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Chars::upperF</ref>)<sp/>};</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(not<sp/>isLowerHex)</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>hasHexLetter<sp/>=<sp/>hasHexLetter<sp/>or<sp/>not<sp/>Document::isDigit<sp/>(ch);</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>++length;</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>hasWordBoundaryAfter<sp/>{<sp/>offset<sp/>+<sp/>length<sp/>&gt;=<sp/><ref refid="structjam_1_1Document_1afe6d78812df43266a50add9fc68dd1a2" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">source</ref>.size()<sp/>or<sp/>not<sp/>isWordChar<sp/>(<ref refid="structjam_1_1Document_1afe6d78812df43266a50add9fc68dd1a2" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">source</ref>.at<sp/>(offset<sp/>+<sp/>length))<sp/>};</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(length<sp/>&gt;=<sp/>minHashLength<sp/>and<sp/>length<sp/>&lt;=<sp/>maxHashLength<sp/>and<sp/>hasHexLetter<sp/>and<sp/>hasWordBoundaryAfter)</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>length;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="71"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight></codeline>
+<codeline lineno="73" refid="struct_console_document_1a8de3f8f9871f75cb383da673e75393a9" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="struct_console_document_1a8de3f8f9871f75cb383da673e75393a9" kindref="member">ConsoleDocument::getToken</ref><sp/>(<ref refid="structjam_1_1Document_1_1Cursor" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Cursor</ref>&amp;<sp/>cursor,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>segmentType)</highlight></codeline>
+<codeline lineno="74"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>offset<sp/>{<sp/>cursor.getOffset()<sp/>};</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(offset<sp/>==<sp/>0)</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>lineType<sp/>{<sp/><ref refid="struct_console_document_1aca4cbd0814d9249110dca6368d1a1ca1" kindref="member">getLineTokenType</ref><sp/>(cursor.source)<sp/>};<sp/>lineType.has_value())</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1CodeDocument_1a362327b14180991798dc7defc9049243" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">tokens</ref>.add<sp/>({<sp/>0,<sp/>cursor.source.size(),<sp/>*lineType<sp/>});</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>cursor.source.size();</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(segmentType<sp/>==<sp/><ref refid="structmap_1_1DocumentTokenType_1ac8fb01cfb1554592166b2ac4044467efae49c3ed99f558aca74febd4312cad239" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::DocumentTokenType::text</ref>)</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>hashLength<sp/>{<sp/><ref refid="struct_console_document_1a31274ee784c52635f3d9eae1891b56f3" kindref="member">getHashLength</ref><sp/>(cursor.source,<sp/>offset)<sp/>};<sp/>hashLength<sp/>&gt;<sp/>0)</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1CodeDocument_1a362327b14180991798dc7defc9049243" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">tokens</ref>.add<sp/>({<sp/>offset,<sp/>offset<sp/>+<sp/>hashLength,<sp/><ref refid="struct_console_document_1a348c11fa094c17ef97247aeb6d97d012a307f0455b9ea5494d4e82cbf300bfd92" kindref="member">hash</ref><sp/>});</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>hashLength;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>CodeDocument::getToken<sp/>(cursor,<sp/>segmentType);</highlight></codeline>
+<codeline lineno="96"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="ConsoleDocument.cpp"/>
+  </compounddef>
+</doxygen>

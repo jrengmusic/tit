@@ -2,9 +2,7 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="class_branch_view" kind="class" language="C++" prot="public">
     <compoundname>BranchView</compoundname>
-    <basecompoundref prot="public" virt="non-virtual">juce::Component</basecompoundref>
-    <basecompoundref prot="public" virt="non-virtual">jam::Model::Component&lt; BranchView &gt;</basecompoundref>
-    <basecompoundref prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
+    <basecompoundref prot="public" virt="non-virtual">jam::MatrixComponent</basecompoundref>
     <includes refid="_branch_view_8h" local="no">BranchView.h</includes>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="class_branch_view_1a9deae606e27adfc6f8c358d6cf259a3c" prot="public" static="yes" constexpr="yes" mutable="no">
@@ -15,52 +13,67 @@
         <qualifiedname>BranchView::numPanes</qualifiedname>
         <initializer>{ 2 }</initializer>
         <briefdescription>
-<para>Total number of panes in the branch view layout. </para>
+<para>Number of panes in the branch picker layout. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/BranchView.h" line="45" column="26" bodyfile="Source/BranchView.h" bodystart="45" bodyend="45"/>
+        <location file="Source/BranchView.h" line="43" column="26" bodyfile="Source/BranchView.h" bodystart="43" bodyend="43"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="class_branch_view_1a4dfe1c2444a87590847a3dac6f20ddba" prot="private" static="no" mutable="no">
-        <type><ref refid="class_text_view" kindref="compound">TextView</ref></type>
-        <definition>TextView BranchView::details</definition>
+      <memberdef kind="variable" id="class_branch_view_1aa2e90e4664362703faa6e9ead5ab2270" prot="private" static="no" mutable="no">
+        <type>jam::UUID</type>
+        <definition>jam::UUID BranchView::listUuid</definition>
         <argsstring></argsstring>
-        <name>details</name>
-        <qualifiedname>BranchView::details</qualifiedname>
+        <name>listUuid</name>
+        <qualifiedname>BranchView::listUuid</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/BranchView.h" line="51" column="14" bodyfile="Source/BranchView.h" bodystart="51" bodyend="-1"/>
+        <location file="Source/BranchView.h" line="73" column="15" bodyfile="Source/BranchView.h" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_branch_view_1acbf008a18a286d502d6c6854c3ef9738" prot="private" static="no" mutable="no">
+        <type>jam::UUID</type>
+        <definition>jam::UUID BranchView::detailsUuid</definition>
+        <argsstring></argsstring>
+        <name>detailsUuid</name>
+        <qualifiedname>BranchView::detailsUuid</qualifiedname>
+        <initializer>{ jam::UUID::none() }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/BranchView.h" line="74" column="15" bodyfile="Source/BranchView.h" bodystart="74" bodyend="74"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="class_branch_view_1a881afe4e32d91488cb28189527d7141d" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_branch_view_1ab256032ccc74ce0a88561b93033fee74" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>BranchView::BranchView</definition>
-        <argsstring>(juce::ValueTree stateToUse)</argsstring>
+        <argsstring>(TITModel &amp;modelToUse)</argsstring>
         <name>BranchView</name>
         <qualifiedname>BranchView::BranchView</qualifiedname>
         <param>
-          <type>juce::ValueTree</type>
-          <declname>stateToUse</declname>
+          <type><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref> &amp;</type>
+          <declname>modelToUse</declname>
         </param>
         <briefdescription>
-<para>Constructs the branch view bound to <computeroutput>stateToUse</computeroutput>. </para>
+<para>Constructs the branch picker bound to the shared <computeroutput><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>stateToUse</parametername>
+<parametername>modelToUse</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Shared application <computeroutput>ValueTree</computeroutput> owning the <computeroutput>Id::branches</computeroutput> subtree. </para>
+<para>Application model holding <computeroutput>Id::branches</computeroutput> and <computeroutput>Id::branchMatrix</computeroutput>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -68,37 +81,37 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/BranchView.h" line="24" column="14"/>
+        <location file="Source/BranchView.h" line="23" column="14"/>
       </memberdef>
-      <memberdef kind="function" id="class_branch_view_1a08876035da48302ea854055ddbd77ed5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_branch_view_1a79d3064128b73ab05b0a386ac07f13b7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>BranchView::~BranchView</definition>
-        <argsstring>() override=default</argsstring>
+        <argsstring>() override</argsstring>
         <name>~BranchView</name>
         <qualifiedname>BranchView::~BranchView</qualifiedname>
         <briefdescription>
-<para>Default destructor. </para>
+<para>Detaches the root state listener on destruction. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/BranchView.h" line="27" column="5"/>
+        <location file="Source/BranchView.h" line="26" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="class_branch_view_1ad155e97759328f947a3e0985ec6de623" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_branch_view_1a9c8dcca268e73caf179648a0add71cc0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void BranchView::resized</definition>
+        <definition>void BranchView::visibilityChanged</definition>
         <argsstring>() override</argsstring>
-        <name>resized</name>
-        <qualifiedname>BranchView::resized</qualifiedname>
+        <name>visibilityChanged</name>
+        <qualifiedname>BranchView::visibilityChanged</qualifiedname>
         <briefdescription>
-<para>Lays out the branch detail pane within the component bounds. </para>
+<para>Syncs active pane keyboard focus when the view becomes visible. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/BranchView.h" line="30" column="10"/>
+        <location file="Source/BranchView.h" line="29" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_branch_view_1afe00cc58a85fc8f481e9f0038af65d60" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -111,7 +124,7 @@
           <declname>cause</declname>
         </param>
         <briefdescription>
-<para>Forwards keyboard focus to the active branch pane. </para>
+<para>Forwards keyboard focus to the active child pane. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -127,7 +140,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/BranchView.h" line="36" column="10"/>
+        <location file="Source/BranchView.h" line="35" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_branch_view_1a4be89aaea8c242aba0a3b47f0d0540b5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>juce::ValueTree</type>
@@ -136,19 +149,81 @@
         <name>getBranch</name>
         <qualifiedname>BranchView::getBranch</qualifiedname>
         <briefdescription>
-<para>Returns the currently selected branch <computeroutput>ValueTree</computeroutput> child. </para>
+<para>Returns the currently selected branch child from <computeroutput>Id::branches</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>Selected branch node, or an invalid tree when empty. </para>
+<para><simplesect kind="return"><para>Selected branch <computeroutput>juce::ValueTree</computeroutput>, or invalid when empty. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/BranchView.h" line="42" column="21"/>
+        <location file="Source/BranchView.h" line="41" column="21"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_branch_view_1a3d7af028497e3af310e31f1cd2b63a41" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::unique_ptr&lt; jam::OwnedComponent &gt;</type>
+        <definition>std::unique_ptr&lt; jam::OwnedComponent &gt; BranchView::createChild</definition>
+        <argsstring>(jam::UUID uuid) override</argsstring>
+        <name>createChild</name>
+        <qualifiedname>BranchView::createChild</qualifiedname>
+        <param>
+          <type>jam::UUID</type>
+          <declname>uuid</declname>
+        </param>
+        <briefdescription>
+<para>Creates the details pane when splitting a new matrix cell. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>uuid</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique identifier assigned by <computeroutput>jam::MatrixComponent</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Newly constructed details pane. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/BranchView.h" line="54" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="class_branch_view_1a8b32a04ef9b6120d6977ba58c7204031" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::unique_ptr&lt; jam::OwnedComponent &gt;</type>
+        <definition>std::unique_ptr&lt; jam::OwnedComponent &gt; BranchView::createChild</definition>
+        <argsstring>(const juce::ValueTree &amp;row) override</argsstring>
+        <name>createChild</name>
+        <qualifiedname>BranchView::createChild</qualifiedname>
+        <param>
+          <type>const juce::ValueTree &amp;</type>
+          <declname>row</declname>
+        </param>
+        <briefdescription>
+<para>Reconstructs the details pane from an existing matrix row. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>row</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Persisted matrix child <computeroutput>juce::ValueTree</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reconstructed details pane. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/BranchView.h" line="61" column="21"/>
+      </memberdef>
       <memberdef kind="function" id="class_branch_view_1a8a8bc77a53b3e5b3b47ee827eae7f245" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void BranchView::valueTreePropertyChanged</definition>
@@ -164,12 +239,31 @@
           <declname>property</declname>
         </param>
         <briefdescription>
+<para>Bridges <computeroutput>Id::focusedPane</computeroutput> updates between <computeroutput>Id::branchMatrix</computeroutput> and <computeroutput>TITModel::state</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>tree</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Modified <computeroutput>juce::ValueTree</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>property</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Identifier of the changed property. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/BranchView.h" line="48" column="10"/>
+        <location file="Source/BranchView.h" line="68" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_branch_view_1a87c885bef90bd9711c81ab00b3718f95" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -178,16 +272,17 @@
         <name>setFocus</name>
         <qualifiedname>BranchView::setFocus</qualifiedname>
         <briefdescription>
+<para>Applies keyboard focus to the child pane matching <computeroutput>Id::focusedPane</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/BranchView.h" line="49" column="10"/>
+        <location file="Source/BranchView.h" line="71" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Displays branch details alongside the branch picker list in <computeroutput>branchPicker</computeroutput> mode. </para>
+<para>Hosts the branch list pane and details pane inside a <computeroutput>jam::MatrixComponent</computeroutput> split layout. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
@@ -197,19 +292,9 @@
         <link refid="class_branch_view"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="3" relation="public-inheritance">
-        </childnode>
-        <childnode refid="4" relation="private-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>jam::Model::Component&lt; BranchView &gt;</label>
       </node>
       <node id="2">
-        <label>juce::Component</label>
-      </node>
-      <node id="4">
-        <label>juce::ValueTree::Listener</label>
+        <label>jam::MatrixComponent</label>
       </node>
     </inheritancegraph>
     <collaborationgraph>
@@ -218,32 +303,25 @@
         <link refid="class_branch_view"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="3" relation="public-inheritance">
-        </childnode>
-        <childnode refid="4" relation="private-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>jam::Model::Component&lt; BranchView &gt;</label>
       </node>
       <node id="2">
-        <label>juce::Component</label>
-      </node>
-      <node id="4">
-        <label>juce::ValueTree::Listener</label>
+        <label>jam::MatrixComponent</label>
       </node>
     </collaborationgraph>
-    <location file="Source/BranchView.h" line="15" column="1" bodyfile="Source/BranchView.h" bodystart="18" bodyend="54"/>
+    <location file="Source/BranchView.h" line="16" column="1" bodyfile="Source/BranchView.h" bodystart="17" bodyend="77"/>
     <listofallmembers>
-      <member refid="class_branch_view_1a881afe4e32d91488cb28189527d7141d" prot="public" virt="non-virtual"><scope>BranchView</scope><name>BranchView</name></member>
-      <member refid="class_branch_view_1a4dfe1c2444a87590847a3dac6f20ddba" prot="private" virt="non-virtual"><scope>BranchView</scope><name>details</name></member>
+      <member refid="class_branch_view_1ab256032ccc74ce0a88561b93033fee74" prot="public" virt="non-virtual"><scope>BranchView</scope><name>BranchView</name></member>
+      <member refid="class_branch_view_1a3d7af028497e3af310e31f1cd2b63a41" prot="private" virt="non-virtual"><scope>BranchView</scope><name>createChild</name></member>
+      <member refid="class_branch_view_1a8b32a04ef9b6120d6977ba58c7204031" prot="private" virt="non-virtual"><scope>BranchView</scope><name>createChild</name></member>
+      <member refid="class_branch_view_1acbf008a18a286d502d6c6854c3ef9738" prot="private" virt="non-virtual"><scope>BranchView</scope><name>detailsUuid</name></member>
       <member refid="class_branch_view_1afe00cc58a85fc8f481e9f0038af65d60" prot="public" virt="non-virtual"><scope>BranchView</scope><name>focusGained</name></member>
       <member refid="class_branch_view_1a4be89aaea8c242aba0a3b47f0d0540b5" prot="public" virt="non-virtual"><scope>BranchView</scope><name>getBranch</name></member>
+      <member refid="class_branch_view_1aa2e90e4664362703faa6e9ead5ab2270" prot="private" virt="non-virtual"><scope>BranchView</scope><name>listUuid</name></member>
       <member refid="class_branch_view_1a9deae606e27adfc6f8c358d6cf259a3c" prot="public" virt="non-virtual"><scope>BranchView</scope><name>numPanes</name></member>
-      <member refid="class_branch_view_1ad155e97759328f947a3e0985ec6de623" prot="public" virt="non-virtual"><scope>BranchView</scope><name>resized</name></member>
       <member refid="class_branch_view_1a87c885bef90bd9711c81ab00b3718f95" prot="private" virt="non-virtual"><scope>BranchView</scope><name>setFocus</name></member>
       <member refid="class_branch_view_1a8a8bc77a53b3e5b3b47ee827eae7f245" prot="private" virt="non-virtual"><scope>BranchView</scope><name>valueTreePropertyChanged</name></member>
-      <member refid="class_branch_view_1a08876035da48302ea854055ddbd77ed5" prot="public" virt="non-virtual"><scope>BranchView</scope><name>~BranchView</name></member>
+      <member refid="class_branch_view_1a9c8dcca268e73caf179648a0add71cc0" prot="public" virt="non-virtual"><scope>BranchView</scope><name>visibilityChanged</name></member>
+      <member refid="class_branch_view_1a79d3064128b73ab05b0a386ac07f13b7" prot="public" virt="non-virtual"><scope>BranchView</scope><name>~BranchView</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

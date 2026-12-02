@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITStyle.h" line="104" column="21" bodyfile="Source/TITStyle.h" bodystart="104" bodyend="-1"/>
+        <location file="Source/TITStyle.h" line="142" column="21" bodyfile="Source/TITStyle.h" bodystart="142" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -106,186 +106,6 @@
         </inbodydescription>
         <location file="Source/TITStyle.h" line="32" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_style_1a83b55bdc579a249b7851f50f6b3f1f4a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>int</type>
-        <definition>int TITStyle::getMinimumScrollbarThumbSize</definition>
-        <argsstring>(juce::ScrollBar &amp;scrollbar) override</argsstring>
-        <name>getMinimumScrollbarThumbSize</name>
-        <qualifiedname>TITStyle::getMinimumScrollbarThumbSize</qualifiedname>
-        <param>
-          <type>juce::ScrollBar &amp;</type>
-          <declname>scrollbar</declname>
-        </param>
-        <briefdescription>
-<para>Returns the minimum TUI scrollbar thumb size in cells (<computeroutput>1</computeroutput>). </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>scrollbar</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Target scrollbar. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Minimum thumb size of <computeroutput>1</computeroutput> cell. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITStyle.h" line="38" column="9"/>
-      </memberdef>
-      <memberdef kind="function" id="class_t_i_t_style_1a8b1e16f07debc98ee9e7946618d34ed0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void TITStyle::drawScrollbar</definition>
-        <argsstring>(juce::Graphics &amp;g, juce::ScrollBar &amp;scrollbar, int x, int y, int width, int height, bool isScrollbarVertical, int thumbStartPosition, int thumbSize, bool isMouseOver, bool isMouseDown) override</argsstring>
-        <name>drawScrollbar</name>
-        <qualifiedname>TITStyle::drawScrollbar</qualifiedname>
-        <param>
-          <type>juce::Graphics &amp;</type>
-          <declname>g</declname>
-        </param>
-        <param>
-          <type>juce::ScrollBar &amp;</type>
-          <declname>scrollbar</declname>
-        </param>
-        <param>
-          <type>int</type>
-          <declname>x</declname>
-        </param>
-        <param>
-          <type>int</type>
-          <declname>y</declname>
-        </param>
-        <param>
-          <type>int</type>
-          <declname>width</declname>
-        </param>
-        <param>
-          <type>int</type>
-          <declname>height</declname>
-        </param>
-        <param>
-          <type>bool</type>
-          <declname>isScrollbarVertical</declname>
-        </param>
-        <param>
-          <type>int</type>
-          <declname>thumbStartPosition</declname>
-        </param>
-        <param>
-          <type>int</type>
-          <declname>thumbSize</declname>
-        </param>
-        <param>
-          <type>bool</type>
-          <declname>isMouseOver</declname>
-        </param>
-        <param>
-          <type>bool</type>
-          <declname>isMouseDown</declname>
-        </param>
-        <briefdescription>
-<para>Paints a 1-cell TUI scrollbar track and thumb. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>g</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Target graphics context. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>scrollbar</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Target scrollbar. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>x</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Track left coordinate in cells. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>y</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Track top coordinate in cells. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>width</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Track width in cells. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>height</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Track height in cells. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>isScrollbarVertical</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>True for a vertical scrollbar. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>thumbStartPosition</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Thumb leading coordinate in cells. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>thumbSize</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Thumb extent in cells. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>isMouseOver</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>True when the pointer hovers the scrollbar. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>isMouseDown</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>True when the thumb is pressed. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITStyle.h" line="54" column="10"/>
-      </memberdef>
       <memberdef kind="function" id="class_t_i_t_style_1a488a03101f183b2ceb3730fe2036b6cf" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void TITStyle::drawBracketedShortcut</definition>
@@ -361,7 +181,363 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITStyle.h" line="66" column="10"/>
+        <location file="Source/TITStyle.h" line="41" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_style_1a68266c5c31aeff09e28459bffef58e66" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITStyle::drawListRow</definition>
+        <argsstring>(juce::Graphics &amp;g, juce::Rectangle&lt; int &gt; area, const juce::String &amp;text, const juce::String &amp;rightText, int rightColourId, bool isSelected, bool isBold) const</argsstring>
+        <name>drawListRow</name>
+        <qualifiedname>TITStyle::drawListRow</qualifiedname>
+        <param>
+          <type>juce::Graphics &amp;</type>
+          <declname>g</declname>
+        </param>
+        <param>
+          <type>juce::Rectangle&lt; int &gt;</type>
+          <declname>area</declname>
+        </param>
+        <param>
+          <type>const juce::String &amp;</type>
+          <declname>text</declname>
+        </param>
+        <param>
+          <type>const juce::String &amp;</type>
+          <declname>rightText</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>rightColourId</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isSelected</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isBold</declname>
+        </param>
+        <briefdescription>
+<para>Paints a two-column list row with optional right-aligned status badge. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>g</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target graphics context. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>area</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Row bounds in cells excluding scrollbar gap. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Primary left-aligned label. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rightText</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional right-aligned badge or attribute. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rightColourId</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Semantic colour ID for <computeroutput>rightText</computeroutput> when unselected. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isSelected</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>True when the row is actively selected and focused. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isBold</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>True to render <computeroutput>text</computeroutput> in the bold monospace font. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TITStyle.h" line="56" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_style_1a48a83e1383556de8c8aa9758e5694886" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITStyle::drawCommitRow</definition>
+        <argsstring>(juce::Graphics &amp;g, juce::Rectangle&lt; int &gt; area, const juce::String &amp;prefix, int prefixWidth, int prefixColourId, const juce::String &amp;sha, int shaWidth, const juce::String &amp;subject, const juce::String &amp;rightText, bool isSelected) const</argsstring>
+        <name>drawCommitRow</name>
+        <qualifiedname>TITStyle::drawCommitRow</qualifiedname>
+        <param>
+          <type>juce::Graphics &amp;</type>
+          <declname>g</declname>
+        </param>
+        <param>
+          <type>juce::Rectangle&lt; int &gt;</type>
+          <declname>area</declname>
+        </param>
+        <param>
+          <type>const juce::String &amp;</type>
+          <declname>prefix</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>prefixWidth</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>prefixColourId</declname>
+        </param>
+        <param>
+          <type>const juce::String &amp;</type>
+          <declname>sha</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>shaWidth</declname>
+        </param>
+        <param>
+          <type>const juce::String &amp;</type>
+          <declname>subject</declname>
+        </param>
+        <param>
+          <type>const juce::String &amp;</type>
+          <declname>rightText</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isSelected</declname>
+        </param>
+        <briefdescription>
+<para>Paints a commit-list row with optional prefix column, SHA column, subject, and right tag. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>g</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target graphics context. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>area</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Row bounds in cells excluding scrollbar gap. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>prefix</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional leading column text (such as a rebase action). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>prefixWidth</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Width in cells reserved for <computeroutput>prefix</computeroutput>, or <computeroutput>0</computeroutput> when omitted. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>prefixColourId</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Semantic colour ID for <computeroutput>prefix</computeroutput> when unselected. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sha</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Short commit hash text. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>shaWidth</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Width in cells reserved for <computeroutput>sha</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>subject</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Primary commit subject line. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rightText</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional right-aligned metadata tag. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isSelected</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>True when the row is actively selected and focused. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TITStyle.h" line="77" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_style_1a2311626e0a5cdac5bd1ac536685494d6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITStyle::drawTextLines</definition>
+        <argsstring>(juce::Graphics &amp;g, juce::Rectangle&lt; int &gt; area, const juce::StringArray &amp;lines) const</argsstring>
+        <name>drawTextLines</name>
+        <qualifiedname>TITStyle::drawTextLines</qualifiedname>
+        <param>
+          <type>juce::Graphics &amp;</type>
+          <declname>g</declname>
+        </param>
+        <param>
+          <type>juce::Rectangle&lt; int &gt;</type>
+          <declname>area</declname>
+        </param>
+        <param>
+          <type>const juce::StringArray &amp;</type>
+          <declname>lines</declname>
+        </param>
+        <briefdescription>
+<para>Paints vertical text lines with index <computeroutput>0</computeroutput> styled as a bold section title. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>g</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target graphics context. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>area</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Padded content bounds in cells. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>lines</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Ordered lines to render top-to-bottom. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TITStyle.h" line="94" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_style_1abcf497b71d3f830554084f6a3656c794" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITStyle::drawCommitHeader</definition>
+        <argsstring>(juce::Graphics &amp;g, juce::Rectangle&lt; int &gt; area, const juce::String &amp;sha, const juce::String &amp;text) const</argsstring>
+        <name>drawCommitHeader</name>
+        <qualifiedname>TITStyle::drawCommitHeader</qualifiedname>
+        <param>
+          <type>juce::Graphics &amp;</type>
+          <declname>g</declname>
+        </param>
+        <param>
+          <type>juce::Rectangle&lt; int &gt;</type>
+          <declname>area</declname>
+        </param>
+        <param>
+          <type>const juce::String &amp;</type>
+          <declname>sha</declname>
+        </param>
+        <param>
+          <type>const juce::String &amp;</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>Paints a single-line commit summary header with bold hash and regular subject/metadata. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>g</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target graphics context. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>area</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Header row bounds in cells. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sha</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Short commit hash (omitted when empty). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Subject and metadata text rendered to the right of <computeroutput>sha</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TITStyle.h" line="106" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_style_1a58fa5e9e7ed8d98b579408285beeab12" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; jam::AttributedGraphics &gt;</type>
@@ -428,7 +604,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITStyle.h" line="80" column="19"/>
+        <location file="Source/TITStyle.h" line="118" column="19"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -461,7 +637,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITStyle.h" line="88" column="16"/>
+        <location file="Source/TITStyle.h" line="126" column="16"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -576,7 +752,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITStyle.h" line="101" column="10"/>
+        <location file="Source/TITStyle.h" line="139" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -606,14 +782,16 @@
         <label>jam::StyleTerminal</label>
       </node>
     </collaborationgraph>
-    <location file="Source/TITStyle.h" line="15" column="1" bodyfile="Source/TITStyle.h" bodystart="16" bodyend="107"/>
+    <location file="Source/TITStyle.h" line="15" column="1" bodyfile="Source/TITStyle.h" bodystart="16" bodyend="145"/>
     <listofallmembers>
       <member refid="class_t_i_t_style_1a5516e7a591f7d251a3cd398435e5d33e" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>addTokenRuns</name></member>
       <member refid="class_t_i_t_style_1a488a03101f183b2ceb3730fe2036b6cf" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawBracketedShortcut</name></member>
+      <member refid="class_t_i_t_style_1abcf497b71d3f830554084f6a3656c794" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawCommitHeader</name></member>
+      <member refid="class_t_i_t_style_1a48a83e1383556de8c8aa9758e5694886" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawCommitRow</name></member>
       <member refid="class_t_i_t_style_1a74b208845146b8c7c282d04ec2c077ef" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawLabel</name></member>
-      <member refid="class_t_i_t_style_1a8b1e16f07debc98ee9e7946618d34ed0" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawScrollbar</name></member>
+      <member refid="class_t_i_t_style_1a68266c5c31aeff09e28459bffef58e66" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawListRow</name></member>
+      <member refid="class_t_i_t_style_1a2311626e0a5cdac5bd1ac536685494d6" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawTextLines</name></member>
       <member refid="class_t_i_t_style_1a58fa5e9e7ed8d98b579408285beeab12" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>getLineGraphics</name></member>
-      <member refid="class_t_i_t_style_1a83b55bdc579a249b7851f50f6b3f1f4a" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>getMinimumScrollbarThumbSize</name></member>
       <member refid="class_t_i_t_style_1a926f6123be63f9d364fe4b4681a9f678" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>getTokenColourId</name></member>
       <member refid="class_t_i_t_style_1ae1deb933a487dde875e93c4cdac825fa" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>state</name></member>
       <member refid="class_t_i_t_style_1abc2fd8c0afc94bbb84c73a43f4ede889" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>TITStyle</name></member>

@@ -1,0 +1,804 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structtext_1_1_footer" kind="struct" language="C++" prot="public">
+    <compoundname>text::Footer</compoundname>
+    <includes refid="_text_8h" local="no">Text.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structtext_1_1_footer_1a7dd1759c1ae3ab78e535d086956bd150" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::quitConfirm</definition>
+        <argsstring></argsstring>
+        <name>quitConfirm</name>
+        <qualifiedname>text::Footer::quitConfirm</qualifiedname>
+        <initializer>{ &quot;Press Ctrl+C again to quit (2s timeout)&quot;                                                                                                                                                       }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="90" column="39" bodyfile="generated/Text.h" bodystart="90" bodyend="90"/>
+        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="1145" endline="1170">TITProcessor::setFooter</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1af46cbae76aa5f435a34823067e7e6852" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::clearConfirm</definition>
+        <argsstring></argsstring>
+        <name>clearConfirm</name>
+        <qualifiedname>text::Footer::clearConfirm</qualifiedname>
+        <initializer>{ &quot;Press ESC again to clear <ref refid="structtext_1_1_footer_1a845fb828df4abdc960fe4c0a969d298d" kindref="member">input</ref> (2s timeout)&quot;                                                                                                                                                   }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="91" column="39" bodyfile="generated/Text.h" bodystart="91" bodyend="91"/>
+        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="1145" endline="1170">TITProcessor::setFooter</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a08db387d09b0a9113fa941fe6799db1f" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::operationInProgress</definition>
+        <argsstring></argsstring>
+        <name>operationInProgress</name>
+        <qualifiedname>text::Footer::operationInProgress</qualifiedname>
+        <initializer>{ &quot;Operation in progress. Please wait for completion.&quot;                                                                                                                                            }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="92" column="39" bodyfile="generated/Text.h" bodystart="92" bodyend="92"/>
+        <referencedby refid="class_t_i_t_processor_1a2b0817b8a30c82c0ab84090af5cbe546" compoundref="_t_i_t_processor_8cpp" startline="588" endline="604">TITProcessor::systemRequestedQuit</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1ad39ace6eaea92bd67acaf2ccdd415a0b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::commitMessageEmpty</definition>
+        <argsstring></argsstring>
+        <name>commitMessageEmpty</name>
+        <qualifiedname>text::Footer::commitMessageEmpty</qualifiedname>
+        <initializer>{ &quot;Commit message cannot be empty&quot;                                                                                                                                                                }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="93" column="39" bodyfile="generated/Text.h" bodystart="93" bodyend="93"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a509ecf1efe65a6652f3781e41300d208" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::aborted</definition>
+        <argsstring></argsstring>
+        <name>aborted</name>
+        <qualifiedname>text::Footer::aborted</qualifiedname>
+        <initializer>{ &quot;Operation aborted by user&quot;                                                                                                                                                                     }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="94" column="39" bodyfile="generated/Text.h" bodystart="94" bodyend="94"/>
+        <referencedby refid="class_t_i_t_git_processor_1a60f20bc9a0a2c27cb32e2ccf6b599e51" compoundref="_t_i_t_git_processor_8cpp" startline="121" endline="133">TITGitProcessor::cancel</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1adaae9edab5c6990662979025c6d04245" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::tooSmall</definition>
+        <argsstring></argsstring>
+        <name>tooSmall</name>
+        <qualifiedname>text::Footer::tooSmall</qualifiedname>
+        <initializer>{ &quot;Terminal too small. Resize to &gt;= 70 \xc3\x97 20.&quot;                                                                                                                                              }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="95" column="39" bodyfile="generated/Text.h" bodystart="95" bodyend="95"/>
+        <referencedby refid="class_t_i_t_view_1a4863d92f31fb8ba598677efe884a35f9" compoundref="_t_i_t_view_8cpp" startline="58" endline="67">TITView::paint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1aaf87e4d0d09ee26c26f2a0cd48335624" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::consoleRunning</definition>
+        <argsstring></argsstring>
+        <name>consoleRunning</name>
+        <qualifiedname>text::Footer::consoleRunning</qualifiedname>
+        <initializer>{ &quot;\xe2\x86\x91\xe2\x86\x93 scroll  \xe2\x94\x82  Esc abort&quot;                                                                                                                                      }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="96" column="39" bodyfile="generated/Text.h" bodystart="96" bodyend="96"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a04f1a3da1b1a8ca829da7c105b57f166" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::consoleComplete</definition>
+        <argsstring></argsstring>
+        <name>consoleComplete</name>
+        <qualifiedname>text::Footer::consoleComplete</qualifiedname>
+        <initializer>{ &quot;\xe2\x86\x91\xe2\x86\x93 scroll  \xe2\x94\x82  Esc back&quot;                                                                                                                                       }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="97" column="39" bodyfile="generated/Text.h" bodystart="97" bodyend="97"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1aac5979ca39cd3a93d90cb0ecb1d34a9d" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::consolePromptPrefix</definition>
+        <argsstring></argsstring>
+        <name>consolePromptPrefix</name>
+        <qualifiedname>text::Footer::consolePromptPrefix</qualifiedname>
+        <initializer>{ &quot;$ &quot;                                                                                                                                                                                            }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="98" column="39" bodyfile="generated/Text.h" bodystart="98" bodyend="98"/>
+        <referencedby refid="struct_console_document_1aca4cbd0814d9249110dca6368d1a1ca1" compoundref="_console_document_8cpp" startline="22" endline="38">ConsoleDocument::getLineTokenType</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1abcd257d67e1492a205606161d1f40ba0" compoundref="_t_i_t_git_processor_8cpp" startline="92" endline="119">TITGitProcessor::runNextCommandLine</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a5b42adb8094aaf05633cdef329ea400a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::consoleSuccessPrefix</definition>
+        <argsstring></argsstring>
+        <name>consoleSuccessPrefix</name>
+        <qualifiedname>text::Footer::consoleSuccessPrefix</qualifiedname>
+        <initializer>{ &quot;\xe2\x9c\x93&quot;                                                                                                                                                                                  }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="99" column="39" bodyfile="generated/Text.h" bodystart="99" bodyend="99"/>
+        <referencedby refid="struct_console_document_1aca4cbd0814d9249110dca6368d1a1ca1" compoundref="_console_document_8cpp" startline="22" endline="38">ConsoleDocument::getLineTokenType</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1ab3c5e10f289343db2c9e5d14b2a14ca2" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::consoleFailurePrefix</definition>
+        <argsstring></argsstring>
+        <name>consoleFailurePrefix</name>
+        <qualifiedname>text::Footer::consoleFailurePrefix</qualifiedname>
+        <initializer>{ &quot;\xe2\x9c\x97&quot;                                                                                                                                                                                  }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="100" column="39" bodyfile="generated/Text.h" bodystart="100" bodyend="100"/>
+        <referencedby refid="struct_console_document_1aca4cbd0814d9249110dca6368d1a1ca1" compoundref="_console_document_8cpp" startline="22" endline="38">ConsoleDocument::getLineTokenType</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1af4e7590309dfcf85999268b5f92210a3" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::consoleDiffHunkPrefix</definition>
+        <argsstring></argsstring>
+        <name>consoleDiffHunkPrefix</name>
+        <qualifiedname>text::Footer::consoleDiffHunkPrefix</qualifiedname>
+        <initializer>{ &quot;@@&quot;                                                                                                                                                                                            }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="101" column="39" bodyfile="generated/Text.h" bodystart="101" bodyend="101"/>
+        <referencedby refid="struct_console_document_1aca4cbd0814d9249110dca6368d1a1ca1" compoundref="_console_document_8cpp" startline="22" endline="38">ConsoleDocument::getLineTokenType</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a6fbab1700056b6189af4c450c1baf961" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::consoleDiffAddPrefix</definition>
+        <argsstring></argsstring>
+        <name>consoleDiffAddPrefix</name>
+        <qualifiedname>text::Footer::consoleDiffAddPrefix</qualifiedname>
+        <initializer>{ &quot;+&quot;                                                                                                                                                                                             }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="102" column="39" bodyfile="generated/Text.h" bodystart="102" bodyend="102"/>
+        <referencedby refid="struct_console_document_1aca4cbd0814d9249110dca6368d1a1ca1" compoundref="_console_document_8cpp" startline="22" endline="38">ConsoleDocument::getLineTokenType</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a7c12f24a6d20627444a3ba051beeb4e0" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::consoleDiffDelPrefix</definition>
+        <argsstring></argsstring>
+        <name>consoleDiffDelPrefix</name>
+        <qualifiedname>text::Footer::consoleDiffDelPrefix</qualifiedname>
+        <initializer>{ &quot;-&quot;                                                                                                                                                                                             }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="103" column="39" bodyfile="generated/Text.h" bodystart="103" bodyend="103"/>
+        <referencedby refid="struct_console_document_1aca4cbd0814d9249110dca6368d1a1ca1" compoundref="_console_document_8cpp" startline="22" endline="38">ConsoleDocument::getLineTokenType</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a695aef8a3ceaa2f76b1b2ce1e0fa6961" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::consoleDone</definition>
+        <argsstring></argsstring>
+        <name>consoleDone</name>
+        <qualifiedname>text::Footer::consoleDone</qualifiedname>
+        <initializer>{ &quot;\xe2\x9c\x93 Done \xe2\x80\x94 Esc to return to main menu&quot;                                                                                                                                     }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="104" column="39" bodyfile="generated/Text.h" bodystart="104" bodyend="104"/>
+        <referencedby refid="class_t_i_t_git_processor_1abcd257d67e1492a205606161d1f40ba0" compoundref="_t_i_t_git_processor_8cpp" startline="92" endline="119">TITGitProcessor::runNextCommandLine</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a520b48218b9607d63cde446819cb84bf" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::consoleFailed</definition>
+        <argsstring></argsstring>
+        <name>consoleFailed</name>
+        <qualifiedname>text::Footer::consoleFailed</qualifiedname>
+        <initializer>{ &quot;\xe2\x9c\x97 Failed (exit %s) \xe2\x80\x94 Esc to return to main menu&quot;                                                                                                                         }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="105" column="39" bodyfile="generated/Text.h" bodystart="105" bodyend="105"/>
+        <referencedby refid="class_t_i_t_git_processor_1abcd257d67e1492a205606161d1f40ba0" compoundref="_t_i_t_git_processor_8cpp" startline="92" endline="119">TITGitProcessor::runNextCommandLine</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a3629c1b817d35913f4906ed265f55916" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::consoleAborted</definition>
+        <argsstring></argsstring>
+        <name>consoleAborted</name>
+        <qualifiedname>text::Footer::consoleAborted</qualifiedname>
+        <initializer>{ &quot;\xe2\x9c\x97 Aborted \xe2\x80\x94 Esc to return to main menu&quot;                                                                                                                                  }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="106" column="39" bodyfile="generated/Text.h" bodystart="106" bodyend="106"/>
+        <referencedby refid="class_t_i_t_git_processor_1a60f20bc9a0a2c27cb32e2ccf6b599e51" compoundref="_t_i_t_git_processor_8cpp" startline="121" endline="133">TITGitProcessor::cancel</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1ae4d66fe431f6e5e3669fae53d56e9bd8" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::confirmation</definition>
+        <argsstring></argsstring>
+        <name>confirmation</name>
+        <qualifiedname>text::Footer::confirmation</qualifiedname>
+        <initializer>{ &quot;\xe2\x86\x90\xe2\x86\x92 select  \xe2\x94\x82  Enter confirm  \xe2\x94\x82  Esc cancel&quot;                                                                                                        }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="107" column="39" bodyfile="generated/Text.h" bodystart="107" bodyend="107"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a845fb828df4abdc960fe4c0a969d298d" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::input</definition>
+        <argsstring></argsstring>
+        <name>input</name>
+        <qualifiedname>text::Footer::input</qualifiedname>
+        <initializer>{ &quot;Enter submit  \xe2\x94\x82  Esc back&quot;                                                                                                                                                          }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="108" column="39" bodyfile="generated/Text.h" bodystart="108" bodyend="108"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a78ed90c19a113505fc2e48d537546054" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::invalidUrl</definition>
+        <argsstring></argsstring>
+        <name>invalidUrl</name>
+        <qualifiedname>text::Footer::invalidUrl</qualifiedname>
+        <initializer>{ &quot;Invalid URL (https://, git@host:repo, /path)  \xe2\x94\x82  Esc back&quot;                                                                                                                          }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="109" column="39" bodyfile="generated/Text.h" bodystart="109" bodyend="109"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1aa2e3c46ff641060d5c68ce7abc884ae3" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::history</definition>
+        <argsstring></argsstring>
+        <name>history</name>
+        <qualifiedname>text::Footer::history</qualifiedname>
+        <initializer>{ &quot;\xe2\x86\x91\xe2\x86\x93 navigate  \xe2\x94\x82  Enter time travel  \xe2\x94\x82  <ref refid="juce__UnityPluginInterface_8h_1ae9ace15db486f33243a35ce689893fd9" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">y</ref> copy hash  \xe2\x94\x82  Tab details  \xe2\x94\x82  Esc back&quot;                                              }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="110" column="39" bodyfile="generated/Text.h" bodystart="110" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a388f42c32cc6210f36c8f8afeddd37ac" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::readingText</definition>
+        <argsstring></argsstring>
+        <name>readingText</name>
+        <qualifiedname>text::Footer::readingText</qualifiedname>
+        <initializer>{ &quot;\xe2\x86\x91\xe2\x86\x93 scroll  \xe2\x94\x82  v visual  \xe2\x94\x82  Tab commits  \xe2\x94\x82  Esc back&quot;                                                                                    }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="111" column="39" bodyfile="generated/Text.h" bodystart="111" bodyend="111"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a1b1d272fa55c642f2567a66f309c51a5" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::search</definition>
+        <argsstring></argsstring>
+        <name>search</name>
+        <qualifiedname>text::Footer::search</qualifiedname>
+        <initializer>{ &quot;Search history:&quot;                                                                                                                                                                               }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="112" column="39" bodyfile="generated/Text.h" bodystart="112" bodyend="112"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a3a41e38c220fe75987e3c216345bd4e0" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::functionHistory</definition>
+        <argsstring></argsstring>
+        <name>functionHistory</name>
+        <qualifiedname>text::Footer::functionHistory</qualifiedname>
+        <initializer>{ &quot;Function history:&quot;                                                                                                                                                                             }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="113" column="39" bodyfile="generated/Text.h" bodystart="113" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a2b2b9ec33e05513463d658cff96bb867" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::marked</definition>
+        <argsstring></argsstring>
+        <name>marked</name>
+        <qualifiedname>text::Footer::marked</qualifiedname>
+        <initializer>{ &quot;Marked: %s \xe2\x86\x92 %s&quot;                                                                                                                                                                    }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="114" column="39" bodyfile="generated/Text.h" bodystart="114" bodyend="114"/>
+        <referencedby refid="class_t_i_t_processor_1ae646ad307a4826df1642033216a38c7b" compoundref="_t_i_t_processor_8cpp" startline="1814" endline="1858">TITProcessor::registerConflictCommands</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a76a18432767a874aade98821f588b3ff" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::conflictFiles</definition>
+        <argsstring></argsstring>
+        <name>conflictFiles</name>
+        <qualifiedname>text::Footer::conflictFiles</qualifiedname>
+        <initializer>{ &quot;\xe2\x86\x91\xe2\x86\x93 navigate  \xe2\x94\x82  Tab versions  \xe2\x94\x82  Enter resolve  \xe2\x94\x82  Esc abort&quot;                                                                           }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="115" column="39" bodyfile="generated/Text.h" bodystart="115" bodyend="115"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1ad964ecaebb5d4cd1b8e08c20c7fc10f5" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::conflictVersion</definition>
+        <argsstring></argsstring>
+        <name>conflictVersion</name>
+        <qualifiedname>text::Footer::conflictVersion</qualifiedname>
+        <initializer>{ &quot;\xe2\x86\x91\xe2\x86\x93 scroll  \xe2\x94\x82  Space choose  \xe2\x94\x82  Tab next  \xe2\x94\x82  Enter resolve  \xe2\x94\x82  Esc abort&quot;                                                     }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="116" column="39" bodyfile="generated/Text.h" bodystart="116" bodyend="116"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a8dd3243e52a9e20e7c74cf20493ef24f" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::branchPickerCurrent</definition>
+        <argsstring></argsstring>
+        <name>branchPickerCurrent</name>
+        <qualifiedname>text::Footer::branchPickerCurrent</qualifiedname>
+        <initializer>{ &quot;\xe2\x86\x91\xe2\x86\x93 navigate  \xe2\x94\x82  a add  \xe2\x94\x82  Tab details  \xe2\x94\x82  Esc cancel&quot;                                                                                   }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="117" column="39" bodyfile="generated/Text.h" bodystart="117" bodyend="117"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1adf930d29864ab6913fa7235f0ef541cb" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::branchPickerOther</definition>
+        <argsstring></argsstring>
+        <name>branchPickerOther</name>
+        <qualifiedname>text::Footer::branchPickerOther</qualifiedname>
+        <initializer>{ &quot;\xe2\x86\x91\xe2\x86\x93 navigate  \xe2\x94\x82  a add  \xe2\x94\x82  m merge from  \xe2\x94\x82  r rebase onto  \xe2\x94\x82  <ref refid="juce__UnityPluginInterface_8h_1ad0da36b2558901e21e7a30f6c227a45e" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">x</ref> delete  \xe2\x94\x82  Enter switch  \xe2\x94\x82  Esc cancel&quot; }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="118" column="39" bodyfile="generated/Text.h" bodystart="118" bodyend="118"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1ae80e3c66cb4f81447ced10262286642c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::rebaseList</definition>
+        <argsstring></argsstring>
+        <name>rebaseList</name>
+        <qualifiedname>text::Footer::rebaseList</qualifiedname>
+        <initializer>{ &quot;s squash  \xe2\x94\x82  f fixup  \xe2\x94\x82  r reword  \xe2\x94\x82  d drop  \xe2\x94\x82  J K move  \xe2\x94\x82  Enter apply  \xe2\x94\x82  Esc cancel&quot;                                    }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="119" column="39" bodyfile="generated/Text.h" bodystart="119" bodyend="119"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1ae430e2c33f482c4d227d1f96ff2c8d45" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::pushedCommits</definition>
+        <argsstring></argsstring>
+        <name>pushedCommits</name>
+        <qualifiedname>text::Footer::pushedCommits</qualifiedname>
+        <initializer>{ &quot;Pushed commits cannot be rebased&quot;                                                                                                                                                              }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="120" column="39" bodyfile="generated/Text.h" bodystart="120" bodyend="120"/>
+        <referencedby refid="class_t_i_t_processor_1adcdc11df1e3a570f05821e92e8f8b4db" compoundref="_t_i_t_processor_8cpp" startline="1643" endline="1812">TITProcessor::registerBranchCommands</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a19474c87b2bd89b4821b3dddc55c5801" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::noUnpushedCommits</definition>
+        <argsstring></argsstring>
+        <name>noUnpushedCommits</name>
+        <qualifiedname>text::Footer::noUnpushedCommits</qualifiedname>
+        <initializer>{ &quot;No unpushed commits to rewrite&quot;                                                                                                                                                                }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="121" column="39" bodyfile="generated/Text.h" bodystart="121" bodyend="121"/>
+        <referencedby refid="class_t_i_t_processor_1a338b8603499168d72c3f9b87506ffde0" compoundref="_t_i_t_processor_8cpp" startline="1860" endline="1930">TITProcessor::registerRebaseCommands</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1ac50814429d6d715718287047c9b717fb" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::commitFirst</definition>
+        <argsstring></argsstring>
+        <name>commitFirst</name>
+        <qualifiedname>text::Footer::commitFirst</qualifiedname>
+        <initializer>{ &quot;Commit or discard changes first&quot;                                                                                                                                                               }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="122" column="39" bodyfile="generated/Text.h" bodystart="122" bodyend="122"/>
+        <referencedby refid="class_t_i_t_processor_1a338b8603499168d72c3f9b87506ffde0" compoundref="_t_i_t_processor_8cpp" startline="1860" endline="1930">TITProcessor::registerRebaseCommands</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a1285ad9a27e29137dbf96d152a449201" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::branchNameEmpty</definition>
+        <argsstring></argsstring>
+        <name>branchNameEmpty</name>
+        <qualifiedname>text::Footer::branchNameEmpty</qualifiedname>
+        <initializer>{ &quot;Branch <ref refid="juce__UnityPluginInterface_8h_1a010e50efcb9d6d393b9414f09f368dbc" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">name</ref> cannot be empty&quot;                                                                                                                                                                   }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="123" column="39" bodyfile="generated/Text.h" bodystart="123" bodyend="123"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1ac995f061545cb7e0de1f98e1cbd978de" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::remoteUnreachable</definition>
+        <argsstring></argsstring>
+        <name>remoteUnreachable</name>
+        <qualifiedname>text::Footer::remoteUnreachable</qualifiedname>
+        <initializer>{ &quot;Remote unreachable \xe2\x80\x94 showing cached state&quot;                                                                                                                                          }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="124" column="39" bodyfile="generated/Text.h" bodystart="124" bodyend="124"/>
+        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="1145" endline="1170">TITProcessor::setFooter</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1acef901fd69d7739e22a3660b3148332c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::lfsInstalled</definition>
+        <argsstring></argsstring>
+        <name>lfsInstalled</name>
+        <qualifiedname>text::Footer::lfsInstalled</qualifiedname>
+        <initializer>{ &quot;LFS filters installed automatically&quot;                                                                                                                                                           }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="125" column="39" bodyfile="generated/Text.h" bodystart="125" bodyend="125"/>
+        <referencedby refid="class_t_i_t_git_processor_1a4aecdde612da317c8f86a48556b3c485" compoundref="_t_i_t_git_processor_8cpp" startline="1816" endline="1830">TITGitProcessor::setLfsFilters</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1ab8828452c857b411d0c27b5e8a485e26" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::lfsMissing</definition>
+        <argsstring></argsstring>
+        <name>lfsMissing</name>
+        <qualifiedname>text::Footer::lfsMissing</qualifiedname>
+        <initializer>{ &quot;This project uses LFS. Install git-lfs for full functionality.&quot;                                                                                                                                }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="126" column="39" bodyfile="generated/Text.h" bodystart="126" bodyend="126"/>
+        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="1145" endline="1170">TITProcessor::setFooter</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a4aecdde612da317c8f86a48556b3c485" compoundref="_t_i_t_git_processor_8cpp" startline="1816" endline="1830">TITGitProcessor::setLfsFilters</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a13aa7d54e31bd073b57f1a40d2320980" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::preferences</definition>
+        <argsstring></argsstring>
+        <name>preferences</name>
+        <qualifiedname>text::Footer::preferences</qualifiedname>
+        <initializer>{ &quot;\xe2\x86\x91\xe2\x86\x93 navigate  \xe2\x94\x82  Space toggle  \xe2\x94\x82  =/- \xc2\xb1 1min  \xe2\x94\x82  +/_ \xc2\xb1 10min  \xe2\x94\x82  Esc back&quot;                                      }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="127" column="39" bodyfile="generated/Text.h" bodystart="127" bodyend="127"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a2bed35d3c5dda5999ad3b40b3f17db25" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::initializingRepo</definition>
+        <argsstring></argsstring>
+        <name>initializingRepo</name>
+        <qualifiedname>text::Footer::initializingRepo</qualifiedname>
+        <initializer>{ &quot;Initializing repository...&quot;                                                                                                                                                                    }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="128" column="39" bodyfile="generated/Text.h" bodystart="128" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a7a0f2f9bf2db4f1fc6064d54a7e27806" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::queryingDefaultBranch</definition>
+        <argsstring></argsstring>
+        <name>queryingDefaultBranch</name>
+        <qualifiedname>text::Footer::queryingDefaultBranch</qualifiedname>
+        <initializer>{ &quot;Querying remote default branch...&quot;                                                                                                                                                             }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="129" column="39" bodyfile="generated/Text.h" bodystart="129" bodyend="129"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1aa6b11d11331d9158f0669c47f837bad5" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::fetchingRemote</definition>
+        <argsstring></argsstring>
+        <name>fetchingRemote</name>
+        <qualifiedname>text::Footer::fetchingRemote</qualifiedname>
+        <initializer>{ &quot;Fetching from remote...&quot;                                                                                                                                                                       }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="130" column="39" bodyfile="generated/Text.h" bodystart="130" bodyend="130"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a909248d5bbbae988960828268b39414f" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::settingUpstream</definition>
+        <argsstring></argsstring>
+        <name>settingUpstream</name>
+        <qualifiedname>text::Footer::settingUpstream</qualifiedname>
+        <initializer>{ &quot;Setting upstream tracking...&quot;                                                                                                                                                                  }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="131" column="39" bodyfile="generated/Text.h" bodystart="131" bodyend="131"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1ab4b35c757f2bc5c7cb96c6f46688ca7d" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::remoteAdded</definition>
+        <argsstring></argsstring>
+        <name>remoteAdded</name>
+        <qualifiedname>text::Footer::remoteAdded</qualifiedname>
+        <initializer>{ &quot;Remote added&quot;                                                                                                                                                                                  }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="132" column="39" bodyfile="generated/Text.h" bodystart="132" bodyend="132"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1adfdb8768e0246223f1be39d77afab0c2" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::remoteUrlUpdated</definition>
+        <argsstring></argsstring>
+        <name>remoteUrlUpdated</name>
+        <qualifiedname>text::Footer::remoteUrlUpdated</qualifiedname>
+        <initializer>{ &quot;Remote URL updated successfully&quot;                                                                                                                                                               }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="133" column="39" bodyfile="generated/Text.h" bodystart="133" bodyend="133"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a6f3cc5e1e43d7fb9233fb1a59297aee0" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::remoteRemoved</definition>
+        <argsstring></argsstring>
+        <name>remoteRemoved</name>
+        <qualifiedname>text::Footer::remoteRemoved</qualifiedname>
+        <initializer>{ &quot;Remote removed successfully&quot;                                                                                                                                                                   }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="134" column="39" bodyfile="generated/Text.h" bodystart="134" bodyend="134"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a00842e5a3b713841c40a0d14b4ea6d7a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::repositoryInitialized</definition>
+        <argsstring></argsstring>
+        <name>repositoryInitialized</name>
+        <qualifiedname>text::Footer::repositoryInitialized</qualifiedname>
+        <initializer>{ &quot;Repository initialized with branch &apos;%s&apos;&quot;                                                                                                                                                       }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="135" column="39" bodyfile="generated/Text.h" bodystart="135" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1ad5cd46261e89d94d0bb625edd6fb7a5d" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::cancel</definition>
+        <argsstring></argsstring>
+        <name>cancel</name>
+        <qualifiedname>text::Footer::cancel</qualifiedname>
+        <initializer>{ &quot;Cancel&quot;                                                                                                                                                                                        }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="136" column="39" bodyfile="generated/Text.h" bodystart="136" bodyend="136"/>
+        <referencedby refid="class_t_i_t_processor_1a96923f030d709722aba7a99997188f85" compoundref="_t_i_t_processor_8cpp" startline="534" endline="557">TITProcessor::setConfirmation</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Texts of the footer and of the console. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="generated/Text.h" line="88" column="1" bodyfile="generated/Text.h" bodystart="89" bodyend="137"/>
+    <listofallmembers>
+      <member refid="structtext_1_1_footer_1a509ecf1efe65a6652f3781e41300d208" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>aborted</name></member>
+      <member refid="structtext_1_1_footer_1a1285ad9a27e29137dbf96d152a449201" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>branchNameEmpty</name></member>
+      <member refid="structtext_1_1_footer_1a8dd3243e52a9e20e7c74cf20493ef24f" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>branchPickerCurrent</name></member>
+      <member refid="structtext_1_1_footer_1adf930d29864ab6913fa7235f0ef541cb" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>branchPickerOther</name></member>
+      <member refid="structtext_1_1_footer_1ad5cd46261e89d94d0bb625edd6fb7a5d" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>cancel</name></member>
+      <member refid="structtext_1_1_footer_1af46cbae76aa5f435a34823067e7e6852" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>clearConfirm</name></member>
+      <member refid="structtext_1_1_footer_1ac50814429d6d715718287047c9b717fb" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>commitFirst</name></member>
+      <member refid="structtext_1_1_footer_1ad39ace6eaea92bd67acaf2ccdd415a0b" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>commitMessageEmpty</name></member>
+      <member refid="structtext_1_1_footer_1ae4d66fe431f6e5e3669fae53d56e9bd8" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>confirmation</name></member>
+      <member refid="structtext_1_1_footer_1a76a18432767a874aade98821f588b3ff" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>conflictFiles</name></member>
+      <member refid="structtext_1_1_footer_1ad964ecaebb5d4cd1b8e08c20c7fc10f5" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>conflictVersion</name></member>
+      <member refid="structtext_1_1_footer_1a3629c1b817d35913f4906ed265f55916" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>consoleAborted</name></member>
+      <member refid="structtext_1_1_footer_1a04f1a3da1b1a8ca829da7c105b57f166" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>consoleComplete</name></member>
+      <member refid="structtext_1_1_footer_1a6fbab1700056b6189af4c450c1baf961" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>consoleDiffAddPrefix</name></member>
+      <member refid="structtext_1_1_footer_1a7c12f24a6d20627444a3ba051beeb4e0" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>consoleDiffDelPrefix</name></member>
+      <member refid="structtext_1_1_footer_1af4e7590309dfcf85999268b5f92210a3" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>consoleDiffHunkPrefix</name></member>
+      <member refid="structtext_1_1_footer_1a695aef8a3ceaa2f76b1b2ce1e0fa6961" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>consoleDone</name></member>
+      <member refid="structtext_1_1_footer_1a520b48218b9607d63cde446819cb84bf" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>consoleFailed</name></member>
+      <member refid="structtext_1_1_footer_1ab3c5e10f289343db2c9e5d14b2a14ca2" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>consoleFailurePrefix</name></member>
+      <member refid="structtext_1_1_footer_1aac5979ca39cd3a93d90cb0ecb1d34a9d" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>consolePromptPrefix</name></member>
+      <member refid="structtext_1_1_footer_1aaf87e4d0d09ee26c26f2a0cd48335624" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>consoleRunning</name></member>
+      <member refid="structtext_1_1_footer_1a5b42adb8094aaf05633cdef329ea400a" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>consoleSuccessPrefix</name></member>
+      <member refid="structtext_1_1_footer_1aa6b11d11331d9158f0669c47f837bad5" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>fetchingRemote</name></member>
+      <member refid="structtext_1_1_footer_1a3a41e38c220fe75987e3c216345bd4e0" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>functionHistory</name></member>
+      <member refid="structtext_1_1_footer_1aa2e3c46ff641060d5c68ce7abc884ae3" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>history</name></member>
+      <member refid="structtext_1_1_footer_1a2bed35d3c5dda5999ad3b40b3f17db25" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>initializingRepo</name></member>
+      <member refid="structtext_1_1_footer_1a845fb828df4abdc960fe4c0a969d298d" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>input</name></member>
+      <member refid="structtext_1_1_footer_1a78ed90c19a113505fc2e48d537546054" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>invalidUrl</name></member>
+      <member refid="structtext_1_1_footer_1acef901fd69d7739e22a3660b3148332c" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>lfsInstalled</name></member>
+      <member refid="structtext_1_1_footer_1ab8828452c857b411d0c27b5e8a485e26" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>lfsMissing</name></member>
+      <member refid="structtext_1_1_footer_1a2b2b9ec33e05513463d658cff96bb867" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>marked</name></member>
+      <member refid="structtext_1_1_footer_1a19474c87b2bd89b4821b3dddc55c5801" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>noUnpushedCommits</name></member>
+      <member refid="structtext_1_1_footer_1a08db387d09b0a9113fa941fe6799db1f" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>operationInProgress</name></member>
+      <member refid="structtext_1_1_footer_1a13aa7d54e31bd073b57f1a40d2320980" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>preferences</name></member>
+      <member refid="structtext_1_1_footer_1ae430e2c33f482c4d227d1f96ff2c8d45" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>pushedCommits</name></member>
+      <member refid="structtext_1_1_footer_1a7a0f2f9bf2db4f1fc6064d54a7e27806" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>queryingDefaultBranch</name></member>
+      <member refid="structtext_1_1_footer_1a7dd1759c1ae3ab78e535d086956bd150" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>quitConfirm</name></member>
+      <member refid="structtext_1_1_footer_1a388f42c32cc6210f36c8f8afeddd37ac" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>readingText</name></member>
+      <member refid="structtext_1_1_footer_1ae80e3c66cb4f81447ced10262286642c" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>rebaseList</name></member>
+      <member refid="structtext_1_1_footer_1ab4b35c757f2bc5c7cb96c6f46688ca7d" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>remoteAdded</name></member>
+      <member refid="structtext_1_1_footer_1a6f3cc5e1e43d7fb9233fb1a59297aee0" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>remoteRemoved</name></member>
+      <member refid="structtext_1_1_footer_1ac995f061545cb7e0de1f98e1cbd978de" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>remoteUnreachable</name></member>
+      <member refid="structtext_1_1_footer_1adfdb8768e0246223f1be39d77afab0c2" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>remoteUrlUpdated</name></member>
+      <member refid="structtext_1_1_footer_1a00842e5a3b713841c40a0d14b4ea6d7a" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>repositoryInitialized</name></member>
+      <member refid="structtext_1_1_footer_1a1b1d272fa55c642f2567a66f309c51a5" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>search</name></member>
+      <member refid="structtext_1_1_footer_1a909248d5bbbae988960828268b39414f" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>settingUpstream</name></member>
+      <member refid="structtext_1_1_footer_1adaae9edab5c6990662979025c6d04245" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>tooSmall</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

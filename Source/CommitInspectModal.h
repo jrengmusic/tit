@@ -50,7 +50,6 @@ public:
 private:
     void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
     void setContent();
-    static constexpr int separatorLength { 60 };
     juce::Rectangle<int> getModalBounds() const;
 
     jam::TextEditor reader;

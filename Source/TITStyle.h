@@ -31,31 +31,6 @@ public:
      */
     void drawLabel (juce::Graphics& g, juce::Label& label) override;
     /**
-     * @brief Returns the minimum TUI scrollbar thumb size in cells (`1`).
-     * @param scrollbar  Target scrollbar.
-     * @return Minimum thumb size of `1` cell.
-     */
-    int getMinimumScrollbarThumbSize (juce::ScrollBar& scrollbar) override;
-
-    /**
-     * @brief Paints a 1-cell TUI scrollbar track and thumb.
-     * @param g                    Target graphics context.
-     * @param scrollbar            Target scrollbar.
-     * @param x                    Track left coordinate in cells.
-     * @param y                    Track top coordinate in cells.
-     * @param width                Track width in cells.
-     * @param height               Track height in cells.
-     * @param isScrollbarVertical  True for a vertical scrollbar.
-     * @param thumbStartPosition   Thumb leading coordinate in cells.
-     * @param thumbSize            Thumb extent in cells.
-     * @param isMouseOver          True when the pointer hovers the scrollbar.
-     * @param isMouseDown          True when the thumb is pressed.
-     */
-    void drawScrollbar (juce::Graphics& g, juce::ScrollBar& scrollbar, int x, int y, int width, int height,
-                        bool isScrollbarVertical, int thumbStartPosition, int thumbSize,
-                        bool isMouseOver, bool isMouseDown) override;
-
-    /**
      * @brief Paints a bracketed shortcut hint (`[K: ...]` or `[t] ...`) with the key bold in `popupMenuShortcutTextColourId`.
      * @param g              Target graphics context.
      * @param area           Target bounds in rendering-context units.
@@ -68,7 +43,70 @@ public:
                                 const juce::String& text,
                                 juce::Colour bracketColour,
                                 juce::Colour textColour) const;
+    /**
+     * @brief Paints a two-column list row with optional right-aligned status badge.
+     * @param g              Target graphics context.
+     * @param area           Row bounds in cells excluding scrollbar gap.
+     * @param text           Primary left-aligned label.
+     * @param rightText      Optional right-aligned badge or attribute.
+     * @param rightColourId  Semantic colour ID for @p rightText when unselected.
+     * @param isSelected     True when the row is actively selected and focused.
+     * @param isBold         True to render @p text in the bold monospace font.
+     */
+    void drawListRow (juce::Graphics& g,
+                      juce::Rectangle<int> area,
+                      const juce::String& text,
+                      const juce::String& rightText,
+                      int rightColourId,
+                      bool isSelected,
+                      bool isBold) const;
 
+    /**
+     * @brief Paints a commit-list row with optional prefix column, SHA column, subject, and right tag.
+     * @param g               Target graphics context.
+     * @param area            Row bounds in cells excluding scrollbar gap.
+     * @param prefix          Optional leading column text (such as a rebase action).
+     * @param prefixWidth     Width in cells reserved for @p prefix, or `0` when omitted.
+     * @param prefixColourId  Semantic colour ID for @p prefix when unselected.
+     * @param sha             Short commit hash text.
+     * @param shaWidth        Width in cells reserved for @p sha.
+     * @param subject         Primary commit subject line.
+     * @param rightText       Optional right-aligned metadata tag.
+     * @param isSelected      True when the row is actively selected and focused.
+     */
+    void drawCommitRow (juce::Graphics& g,
+                        juce::Rectangle<int> area,
+                        const juce::String& prefix,
+                        int prefixWidth,
+                        int prefixColourId,
+                        const juce::String& sha,
+                        int shaWidth,
+                        const juce::String& subject,
+                        const juce::String& rightText,
+                        bool isSelected) const;
+
+    /**
+     * @brief Paints vertical text lines with index `0` styled as a bold section title.
+     * @param g      Target graphics context.
+     * @param area   Padded content bounds in cells.
+     * @param lines  Ordered lines to render top-to-bottom.
+     */
+    void drawTextLines (juce::Graphics& g,
+                        juce::Rectangle<int> area,
+                        const juce::StringArray& lines) const;
+
+
+    /**
+     * @brief Paints a single-line commit summary header with bold hash and regular subject/metadata.
+     * @param g     Target graphics context.
+     * @param area  Header row bounds in cells.
+     * @param sha   Short commit hash (omitted when empty).
+     * @param text  Subject and metadata text rendered to the right of @p sha.
+     */
+    void drawCommitHeader (juce::Graphics& g,
+                           juce::Rectangle<int> area,
+                           const juce::String& sha,
+                           const juce::String& text) const;
     /**
      * @brief Materialises syntax-tinted `jam::AttributedGraphics` runs for plain console lines while in console mode.
      * @param line   Line element holding `Id::cells`, `Id::advances`, and `Id::row`.

@@ -7,36 +7,6 @@
     <basecompoundref prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
     <includes refid="_timeline_pane_8h" local="no">TimelinePane.h</includes>
     <sectiondef kind="private-static-attrib">
-      <memberdef kind="variable" id="class_timeline_pane_1a11166fc19d96a3001848f4cf11a7f9fc" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TimelinePane::rowHeight</definition>
-        <argsstring></argsstring>
-        <name>rowHeight</name>
-        <qualifiedname>TimelinePane::rowHeight</qualifiedname>
-        <initializer>{ 1 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TimelinePane.h" line="128" column="26" bodyfile="Source/TimelinePane.h" bodystart="128" bodyend="128"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_timeline_pane_1abef1baeeeb57a17a61021bbce7e7af54" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TimelinePane::shaWidth</definition>
-        <argsstring></argsstring>
-        <name>shaWidth</name>
-        <qualifiedname>TimelinePane::shaWidth</qualifiedname>
-        <initializer>{ 7 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TimelinePane.h" line="129" column="26" bodyfile="Source/TimelinePane.h" bodystart="129" bodyend="129"/>
-      </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1ac72392fddc3721453cc37b7792212158" prot="private" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
         <definition>int TimelinePane::minHexPrefix</definition>
@@ -50,7 +20,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="130" column="26" bodyfile="Source/TimelinePane.h" bodystart="130" bodyend="130"/>
+        <location file="Source/TimelinePane.h" line="128" column="26" bodyfile="Source/TimelinePane.h" bodystart="128" bodyend="128"/>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1a9d20c1d744b0ad608275130a35888be7" prot="private" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
@@ -65,7 +35,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="131" column="26" bodyfile="Source/TimelinePane.h" bodystart="131" bodyend="131"/>
+        <location file="Source/TimelinePane.h" line="129" column="26" bodyfile="Source/TimelinePane.h" bodystart="129" bodyend="129"/>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1a1d4bd721e97c086ffb3232f6d464b97e" prot="private" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
@@ -80,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="132" column="26" bodyfile="Source/TimelinePane.h" bodystart="132" bodyend="132"/>
+        <location file="Source/TimelinePane.h" line="130" column="26" bodyfile="Source/TimelinePane.h" bodystart="130" bodyend="130"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -97,7 +67,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="134" column="19" bodyfile="Source/TimelinePane.h" bodystart="134" bodyend="134"/>
+        <location file="Source/TimelinePane.h" line="132" column="19" bodyfile="Source/TimelinePane.h" bodystart="132" bodyend="132"/>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1a7dbb2d36f6e9c0aa81776281a1be361c" prot="private" static="no" mutable="no">
         <type>std::vector&lt; int &gt;</type>
@@ -111,7 +81,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="135" column="17" bodyfile="Source/TimelinePane.h" bodystart="135" bodyend="-1"/>
+        <location file="Source/TimelinePane.h" line="133" column="17" bodyfile="Source/TimelinePane.h" bodystart="133" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1afd640ad748683b0269cca2b2d2072003" prot="private" static="no" mutable="no">
         <type>jam::Fuzzy::Slab</type>
@@ -125,7 +95,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="136" column="22" bodyfile="Source/TimelinePane.h" bodystart="136" bodyend="-1"/>
+        <location file="Source/TimelinePane.h" line="134" column="22" bodyfile="Source/TimelinePane.h" bodystart="134" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1a107ec8c3ffe5d691a344f658df896324" prot="private" static="no" mutable="no">
         <type>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(juce::ValueTree &amp;)&gt;</type>
@@ -139,7 +109,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="137" column="24" bodyfile="Source/TimelinePane.h" bodystart="137" bodyend="-1"/>
+        <location file="Source/TimelinePane.h" line="135" column="24" bodyfile="Source/TimelinePane.h" bodystart="135" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1a0f9b8204106662889487c1d24876928f" prot="private" static="no" mutable="no">
         <type>jam::Function::Map&lt; int, jam::Function::pointerCapacity, void()&gt;</type>
@@ -153,7 +123,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="138" column="24" bodyfile="Source/TimelinePane.h" bodystart="138" bodyend="-1"/>
+        <location file="Source/TimelinePane.h" line="136" column="24" bodyfile="Source/TimelinePane.h" bodystart="136" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -790,7 +760,7 @@
         <label>juce::ValueTree::Listener</label>
       </node>
     </collaborationgraph>
-    <location file="Source/TimelinePane.h" line="14" column="1" bodyfile="Source/TimelinePane.h" bodystart="17" bodyend="141"/>
+    <location file="Source/TimelinePane.h" line="14" column="1" bodyfile="Source/TimelinePane.h" bodystart="17" bodyend="139"/>
     <listofallmembers>
       <member refid="class_timeline_pane_1a107ec8c3ffe5d691a344f658df896324" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>events</name></member>
       <member refid="class_timeline_pane_1a7dbb2d36f6e9c0aa81776281a1be361c" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>filteredIndices</name></member>
@@ -812,11 +782,9 @@
       <member refid="class_timeline_pane_1a68783156b90033f7ca34ffddf3dd8104" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>registerEvents</name></member>
       <member refid="class_timeline_pane_1ad0513f02c872c5043172ecf8cb74ce31" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>resized</name></member>
       <member refid="class_timeline_pane_1a8810abec88e4187543e7881487b93769" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>returnKeyPressed</name></member>
-      <member refid="class_timeline_pane_1a11166fc19d96a3001848f4cf11a7f9fc" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>rowHeight</name></member>
       <member refid="class_timeline_pane_1a9b480124f881511c87f6366831a58894" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>selectedRowsChanged</name></member>
       <member refid="class_timeline_pane_1afddbf397203a4e794dfa867553703d42" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>setContent</name></member>
       <member refid="class_timeline_pane_1a1d4bd721e97c086ffb3232f6d464b97e" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>shaBoost</name></member>
-      <member refid="class_timeline_pane_1abef1baeeeb57a17a61021bbce7e7af54" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>shaWidth</name></member>
       <member refid="class_timeline_pane_1a5098d9343a2f3fe6434f85d44b2346bf" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>TimelinePane</name></member>
       <member refid="class_timeline_pane_1acea567456331a02de353d362ba2d3564" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>valueTreePropertyChanged</name></member>
       <member refid="class_timeline_pane_1a6b4670ece6ea9f59304df40870c61be7" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>~TimelinePane</name></member>

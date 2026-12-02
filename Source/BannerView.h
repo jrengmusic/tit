@@ -38,10 +38,10 @@ public:
     void paint (juce::Graphics& g) override;
 
 private:
-    std::pair<juce::Rectangle<int>, float> getImageBounds() const;
+    static jam::Size<float> getCellSize();
+    juce::Rectangle<int> getImageBounds (jam::Size<float> cellSize) const;
 
     juce::Image logo;
-
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (BannerView)
 };

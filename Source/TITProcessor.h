@@ -20,7 +20,7 @@
 class TITProcessor
     : public jam::TerminalAppProcessor
     , private juce::ValueTree::Listener
-    , private juce::Timer
+    , private juce::MultiTimer
     , private juce::AsyncUpdater
 {
 public:
@@ -64,6 +64,19 @@ public:
      * @return Reference to `TITGitProcessor::patch`'s event registry.
      */
     jam::Registry::Events& getPatchEvents() noexcept;
+    /**
+     * @brief Returns the getter registry for conflict version pane @p index.
+     * @param index  Zero-based conflict version index (`0` = base, `1` = ours, `2` = theirs).
+     * @return Reference to the version PTY chain's getter registry.
+     */
+    jam::Registry::Getters& getVersionGetters (int index) noexcept;
+
+    /**
+     * @brief Returns the event bus for conflict version pane @p index.
+     * @param index  Zero-based conflict version index (`0` = base, `1` = ours, `2` = theirs).
+     * @return Reference to the version PTY chain's event registry.
+     */
+    jam::Registry::Events& getVersionEvents (int index) noexcept;
 
     /** @brief Requests an async file preview derived from `TITModel::state`. */
     void requestFilePreview();
@@ -175,21 +188,67 @@ private:
 
     /** @brief Loads the active commit's file list on demand when not yet cached. */
     void readSelectedCommitFiles();
+    /** @brief Loads Base, Ours, and Theirs previews for the selected conflict file. */
+    void readSelectedConflictVersions();
 
-    /** @brief Clears quit and clear confirmation flags when the timeout expires. */
-    void timerCallback() override;
+    /** @brief Registers branch picker commands (switch, create, merge, rebase, delete). */
+    void registerBranchCommands();
 
-    /** @brief Coalesces `Id::git` state flushes into a single mode, header, footer, and menu projection. */
+    /** @brief Registers conflict resolution commands (mark version and apply resolution). */
+    void registerConflictCommands();
+
+    /** @brief Registers interactive rebase commands (pick, squash, fixup, reword, drop, reorder, execute). */
+    void registerRebaseCommands();
+
+    /** @brief Registers setup wizard progression and SSH key generation commands. */
+    void registerSetupCommands();
+
+    /** @brief Triggers a background fetch when auto-update is enabled and the user is idle. */
+    void pollRemoteUpdate();
+
+    /**
+     * @brief Returns the three stage labels (`Base`, `Ours`, `Theirs`) for conflict version panes.
+     * @return Three-element label array in stage order.
+     */
+    juce::StringArray getConflictLabels() const;
+
+    /**
+     * @brief Returns the currently selected branch child from `Id::branches`.
+     * @return Selected branch `juce::ValueTree`, or invalid when empty.
+     */
+    juce::ValueTree getSelectedBranch() const;
+
+    /**
+     * @brief Dispatches confirmation timeout and periodic auto-update timer ticks.
+     * @param timerID  Identifier of the firing timer (`confirmTimerId` or `autoUpdateTimerId`).
+     */
+    void timerCallback (int timerID) override;
+
+    /** @brief Refreshes header, footer, and menu projections after git state updates. */
     void handleAsyncUpdate() override;
 
-    /** @brief Reacts to `TITModel::state` property changes for git, preferences, and registered events. */
+    /**
+     * @brief Dispatches `TITModel::state` property changes through the `events` LUT.
+     * @param tree      Modified `juce::ValueTree`.
+     * @param property  Identifier of the changed property.
+     */
     void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
 
-    /** @brief Refreshes the menu when `Id::preferences` is replaced on reload. */
+    /**
+     * @brief Reacts to new header rows and populated conflict file lists.
+     * @param parent  Parent `juce::ValueTree`.
+     * @param child   Added child `juce::ValueTree`.
+     */
     void valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree& child) override;
 
+    static constexpr int confirmTimerId { 1 };
+    static constexpr int autoUpdateTimerId { 2 };
     static constexpr int confirmTimeoutMs { 2000 };
+    static constexpr int pollIntervalMs { 10000 };
+    static constexpr int idleThresholdMs { 30000 };
+    static constexpr juce::int64 msPerMinute { 60000 };
     static constexpr int toastPreviewLength { 36 };
+    juce::int64 lastAutoUpdateMs { 0 };
     jam::SharedInstance<TITModel> model { std::in_place };
     TITGitProcessor git;
     jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;

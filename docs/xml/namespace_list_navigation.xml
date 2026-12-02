@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_list_navigation" kind="namespace" language="C++">
+    <compoundname>ListNavigation</compoundname>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_list_navigation_1aef3e5d0c35447d2167d40d5531073882" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int ListNavigation::getRowDelta</definition>
+        <argsstring>(const juce::KeyPress &amp;key) noexcept</argsstring>
+        <name>getRowDelta</name>
+        <qualifiedname>ListNavigation::getRowDelta</qualifiedname>
+        <param>
+          <type>const juce::KeyPress &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>Returns <computeroutput>+1</computeroutput> for <computeroutput>j</computeroutput>/Down, <computeroutput>-1</computeroutput> for <computeroutput>k</computeroutput>/Up, or <computeroutput>0</computeroutput> for all other keys. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Keyboard event delivered to a list or tree pane. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Signed row step (<computeroutput>-1</computeroutput>, <computeroutput>0</computeroutput>, or <computeroutput>+1</computeroutput>). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ListNavigation.h" line="22" column="5" declfile="Source/ListNavigation.h" declline="22" declcolumn="5"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Translates unmodified Vim and arrow row-movement keys into signed row deltas. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/ListNavigation.h" line="10" column="1"/>
+  </compounddef>
+</doxygen>

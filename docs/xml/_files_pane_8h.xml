@@ -93,17 +93,19 @@
 <codeline lineno="78"><highlight class="normal"></highlight></codeline>
 <codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>setTree();</highlight></codeline>
 <codeline lineno="81"><highlight class="normal"></highlight></codeline>
-<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>getHeaderRows()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>compactSingleChildDirectories<sp/>(juce::ValueTree&amp;<sp/>directoryTree);</highlight></codeline>
 <codeline lineno="87"><highlight class="normal"></highlight></codeline>
-<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>std::pair&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">&gt;<sp/>getStatusPresentation<sp/>(const<sp/>juce::String&amp;<sp/>status)<sp/>noexcept;</highlight></codeline>
-<codeline lineno="94"><highlight class="normal"></highlight></codeline>
-<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::FileTreeComponent<sp/>fileTree;</highlight></codeline>
-<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Fuzzy::Slab<sp/>fuzzySlab;</highlight></codeline>
-<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Function::Map&lt;juce::Identifier,<sp/>jam::Function::pointerCapacity,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>(juce::ValueTree&amp;)&gt;<sp/>events;</highlight></codeline>
-<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Function::Map&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/>jam::Function::pointerCapacity,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>()&gt;<sp/>navigation;</highlight></codeline>
-<codeline lineno="99"><highlight class="normal"></highlight></codeline>
-<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/>JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR<sp/>(<ref refid="class_files_pane_1aa70a4f36ccf4cfffb42bd32fd820f69c" kindref="member">FilesPane</ref>)</highlight></codeline>
-<codeline lineno="101"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>getHeaderRows()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>std::pair&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">&gt;<sp/>getStatusPresentation<sp/>(const<sp/>juce::String&amp;<sp/>status)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::FileTreeComponent<sp/>fileTree;</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Fuzzy::Slab<sp/>fuzzySlab;</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Function::Map&lt;juce::Identifier,<sp/>jam::Function::pointerCapacity,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>(juce::ValueTree&amp;)&gt;<sp/>events;</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Function::Map&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/>jam::Function::pointerCapacity,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>()&gt;<sp/>navigation;</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/>JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR<sp/>(<ref refid="class_files_pane_1aa70a4f36ccf4cfffb42bd32fd820f69c" kindref="member">FilesPane</ref>)</highlight></codeline>
+<codeline lineno="107"><highlight class="normal">};</highlight></codeline>
     </programlisting>
     <location file="Source/FilesPane.h"/>
   </compounddef>

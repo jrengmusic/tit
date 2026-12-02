@@ -1,0 +1,473 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structtext_1_1_setup" kind="struct" language="C++" prot="public">
+    <compoundname>text::Setup</compoundname>
+    <includes refid="_text_8h" local="no">Text.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structtext_1_1_setup_1add90a158f1091d8507cbe342cc7ca75a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::welcomeTitle</definition>
+        <argsstring></argsstring>
+        <name>welcomeTitle</name>
+        <qualifiedname>text::Setup::welcomeTitle</qualifiedname>
+        <initializer>{ &quot;Welcome to TIT&quot;                                                                                                                                                                                                              }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="218" column="39" bodyfile="generated/Text.h" bodystart="218" bodyend="218"/>
+        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a9cf14a0017119ec56a6a0bde9b696176" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::welcomeBody</definition>
+        <argsstring></argsstring>
+        <name>welcomeBody</name>
+        <qualifiedname>text::Setup::welcomeBody</qualifiedname>
+        <initializer>{ &quot;We&apos;ll set up SSH authentication for git.\nThis only needs to be done once per machine.&quot;                                                                                                                                      }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="219" column="39" bodyfile="generated/Text.h" bodystart="219" bodyend="219"/>
+        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1ac4a225e28e0673ebe0660c3322c70b66" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::continueButton</definition>
+        <argsstring></argsstring>
+        <name>continueButton</name>
+        <qualifiedname>text::Setup::continueButton</qualifiedname>
+        <initializer>{ &quot;Continue&quot;                                                                                                                                                                                                                    }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="220" column="39" bodyfile="generated/Text.h" bodystart="220" bodyend="220"/>
+        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a687814f29665e68381f72ec658fddbe5" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::gitFound</definition>
+        <argsstring></argsstring>
+        <name>gitFound</name>
+        <qualifiedname>text::Setup::gitFound</qualifiedname>
+        <initializer>{ &quot;\xe2\x9c\x93 <ref refid="structtext_1_1_git" kindref="compound">Git</ref> found&quot;                                                                                                                                                                                                      }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="221" column="39" bodyfile="generated/Text.h" bodystart="221" bodyend="221"/>
+        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a36012376bf8c95ad443c27b8a51788b9" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::gitMissing</definition>
+        <argsstring></argsstring>
+        <name>gitMissing</name>
+        <qualifiedname>text::Setup::gitMissing</qualifiedname>
+        <initializer>{ &quot;\xe2\x9c\x97 <ref refid="structtext_1_1_git" kindref="compound">Git</ref> not found&quot;                                                                                                                                                                                                  }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="222" column="39" bodyfile="generated/Text.h" bodystart="222" bodyend="222"/>
+        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a8cc409a646b380324194230bfaafc4b3" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::sshFound</definition>
+        <argsstring></argsstring>
+        <name>sshFound</name>
+        <qualifiedname>text::Setup::sshFound</qualifiedname>
+        <initializer>{ &quot;\xe2\x9c\x93 SSH found&quot;                                                                                                                                                                                                      }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="223" column="39" bodyfile="generated/Text.h" bodystart="223" bodyend="223"/>
+        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a07576b884eb55041e8d833ccdbf48238" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::sshMissing</definition>
+        <argsstring></argsstring>
+        <name>sshMissing</name>
+        <qualifiedname>text::Setup::sshMissing</qualifiedname>
+        <initializer>{ &quot;\xe2\x9c\x97 SSH not found&quot;                                                                                                                                                                                                  }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="224" column="39" bodyfile="generated/Text.h" bodystart="224" bodyend="224"/>
+        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1ada292eae4af5933f29e0ddee6fc81f6b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::installTools</definition>
+        <argsstring></argsstring>
+        <name>installTools</name>
+        <qualifiedname>text::Setup::installTools</qualifiedname>
+        <initializer>{ &quot;Install missing tools:\n  macOS:   brew install git openssh\n  Linux:   sudo apt install git openssh-client\n  Windows: git-scm.com/download&quot;                                                                                }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="225" column="39" bodyfile="generated/Text.h" bodystart="225" bodyend="225"/>
+        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a905b16d0a5fbeebfbe0e1a3ff53e4abf" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::recheck</definition>
+        <argsstring></argsstring>
+        <name>recheck</name>
+        <qualifiedname>text::Setup::recheck</qualifiedname>
+        <initializer>{ &quot;Re-check&quot;                                                                                                                                                                                                                    }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="226" column="39" bodyfile="generated/Text.h" bodystart="226" bodyend="226"/>
+        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a5ed590bf364ba82c08486663dcb02a76" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::emailPrompt</definition>
+        <argsstring></argsstring>
+        <name>emailPrompt</name>
+        <qualifiedname>text::Setup::emailPrompt</qualifiedname>
+        <initializer>{ &quot;Email (for SSH key comment):&quot;                                                                                                                                                                                                }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="227" column="39" bodyfile="generated/Text.h" bodystart="227" bodyend="227"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a386d11e3b3e245f5fc1dc38eb019a22a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::emailInvalid</definition>
+        <argsstring></argsstring>
+        <name>emailInvalid</name>
+        <qualifiedname>text::Setup::emailInvalid</qualifiedname>
+        <initializer>{ &quot;Email must hold @ and .&quot;                                                                                                                                                                                                     }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="228" column="39" bodyfile="generated/Text.h" bodystart="228" bodyend="228"/>
+        <referencedby refid="class_t_i_t_processor_1a89c58a94a5fb2396673b0928fad9286a" compoundref="_t_i_t_processor_8cpp" startline="1932" endline="2008">TITProcessor::registerSetupCommands</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a8f98eb23508ef6313501e4d6616c87be" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::emailMark</definition>
+        <argsstring></argsstring>
+        <name>emailMark</name>
+        <qualifiedname>text::Setup::emailMark</qualifiedname>
+        <initializer>{ &quot;@&quot;                                                                                                                                                                                                                           }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="229" column="39" bodyfile="generated/Text.h" bodystart="229" bodyend="229"/>
+        <referencedby refid="class_t_i_t_processor_1a89c58a94a5fb2396673b0928fad9286a" compoundref="_t_i_t_processor_8cpp" startline="1932" endline="2008">TITProcessor::registerSetupCommands</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a60174613abe13985d2c2e5c391f94e1a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::domainMark</definition>
+        <argsstring></argsstring>
+        <name>domainMark</name>
+        <qualifiedname>text::Setup::domainMark</qualifiedname>
+        <initializer>{ &quot;.&quot;                                                                                                                                                                                                                           }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="230" column="39" bodyfile="generated/Text.h" bodystart="230" bodyend="230"/>
+        <referencedby refid="class_t_i_t_processor_1a89c58a94a5fb2396673b0928fad9286a" compoundref="_t_i_t_processor_8cpp" startline="1932" endline="2008">TITProcessor::registerSetupCommands</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a0e8e22deb36d44d96efeb257841f66dd" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::generateTitle</definition>
+        <argsstring></argsstring>
+        <name>generateTitle</name>
+        <qualifiedname>text::Setup::generateTitle</qualifiedname>
+        <initializer>{ &quot;Generating SSH Key&quot;                                                                                                                                                                                                          }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="231" column="39" bodyfile="generated/Text.h" bodystart="231" bodyend="231"/>
+        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a14de3ac4de4befc4425fde22f178459c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::keyTitle</definition>
+        <argsstring></argsstring>
+        <name>keyTitle</name>
+        <qualifiedname>text::Setup::keyTitle</qualifiedname>
+        <initializer>{ &quot;SSH Key Generated&quot;                                                                                                                                                                                                           }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="232" column="39" bodyfile="generated/Text.h" bodystart="232" bodyend="232"/>
+        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a1696116d8558d770864417e014a80e43" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::keyCopied</definition>
+        <argsstring></argsstring>
+        <name>keyCopied</name>
+        <qualifiedname>text::Setup::keyCopied</qualifiedname>
+        <initializer>{ &quot;Your public key has been copied to clipboard&quot;                                                                                                                                                                                }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="233" column="39" bodyfile="generated/Text.h" bodystart="233" bodyend="233"/>
+        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a84206728786fe76c8d13a6909d914890" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::providers</definition>
+        <argsstring></argsstring>
+        <name>providers</name>
+        <qualifiedname>text::Setup::providers</qualifiedname>
+        <initializer>{ &quot;Add this key to your git provider:\n  \xe2\x80\xa2 GitHub:    github.com/settings/ssh/new\n  \xe2\x80\xa2 GitLab:    gitlab.com/-/user_settings/ssh_keys\n  \xe2\x80\xa2 Bitbucket: bitbucket.org/account/settings/ssh-keys&quot; }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="234" column="39" bodyfile="generated/Text.h" bodystart="234" bodyend="234"/>
+        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a552c0f38419bd1a89b54ab47724ccce0" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::sshConfigBlock</definition>
+        <argsstring></argsstring>
+        <name>sshConfigBlock</name>
+        <qualifiedname>text::Setup::sshConfigBlock</qualifiedname>
+        <initializer>{ &quot;Host *\n  AddKeysToAgent yes\n  IdentityFile ~/.ssh/TIT_id_rsa\n  IdentitiesOnly yes&quot;                                                                                                                                        }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="235" column="39" bodyfile="generated/Text.h" bodystart="235" bodyend="235"/>
+        <referencedby refid="class_t_i_t_git_processor_1a436e6f8558cb5f515a3c805f4bad9175" compoundref="_t_i_t_git_processor_8cpp" startline="1856" endline="1864">TITGitProcessor::addSshConfig</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a5957b3424692794c17304bd0ae24c47e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::addKeysToAgent</definition>
+        <argsstring></argsstring>
+        <name>addKeysToAgent</name>
+        <qualifiedname>text::Setup::addKeysToAgent</qualifiedname>
+        <initializer>{ &quot;AddKeysToAgent yes&quot;                                                                                                                                                                                                          }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="236" column="39" bodyfile="generated/Text.h" bodystart="236" bodyend="236"/>
+        <referencedby refid="class_t_i_t_git_processor_1a436e6f8558cb5f515a3c805f4bad9175" compoundref="_t_i_t_git_processor_8cpp" startline="1856" endline="1864">TITGitProcessor::addSshConfig</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a636e245a4db593544ef84533218f5339" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::identityFile</definition>
+        <argsstring></argsstring>
+        <name>identityFile</name>
+        <qualifiedname>text::Setup::identityFile</qualifiedname>
+        <initializer>{ &quot;IdentityFile ~/.ssh/TIT_id_rsa&quot;                                                                                                                                                                                              }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="237" column="39" bodyfile="generated/Text.h" bodystart="237" bodyend="237"/>
+        <referencedby refid="class_t_i_t_git_processor_1a436e6f8558cb5f515a3c805f4bad9175" compoundref="_t_i_t_git_processor_8cpp" startline="1856" endline="1864">TITGitProcessor::addSshConfig</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a74c68e0dd0b9b8b35d8f8903de323361" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::configWritten</definition>
+        <argsstring></argsstring>
+        <name>configWritten</name>
+        <qualifiedname>text::Setup::configWritten</qualifiedname>
+        <initializer>{ &quot;\xe2\x9c\x93 Configured ~/.ssh/config&quot;                                                                                                                                                                                       }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="238" column="39" bodyfile="generated/Text.h" bodystart="238" bodyend="238"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a82631965008ccc648007586bd90d11d1" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::configFailed</definition>
+        <argsstring></argsstring>
+        <name>configFailed</name>
+        <qualifiedname>text::Setup::configFailed</qualifiedname>
+        <initializer>{ &quot;\xe2\x9a\xa0 Could not write config (configure manually)&quot;                                                                                                                                                                    }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="239" column="39" bodyfile="generated/Text.h" bodystart="239" bodyend="239"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1af3b20b3d36c42aec063f57f4d4e588f3" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::errorTitle</definition>
+        <argsstring></argsstring>
+        <name>errorTitle</name>
+        <qualifiedname>text::Setup::errorTitle</qualifiedname>
+        <initializer>{ &quot;\xe2\x9c\x97 <ref refid="structtext_1_1_setup" kindref="compound">Setup</ref> Error&quot;                                                                                                                                                                                                    }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="240" column="39" bodyfile="generated/Text.h" bodystart="240" bodyend="240"/>
+        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a2f9dbf8349a5019ab3eec23793d93960" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::errorHint</definition>
+        <argsstring></argsstring>
+        <name>errorHint</name>
+        <qualifiedname>text::Setup::errorHint</qualifiedname>
+        <initializer>{ &quot;Press ESC to go back and try again.&quot;                                                                                                                                                                                         }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="241" column="39" bodyfile="generated/Text.h" bodystart="241" bodyend="241"/>
+        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a856505437301d3f5354e15da6eca1382" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::goBack</definition>
+        <argsstring></argsstring>
+        <name>goBack</name>
+        <qualifiedname>text::Setup::goBack</qualifiedname>
+        <initializer>{ &quot;Go Back&quot;                                                                                                                                                                                                                     }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="242" column="39" bodyfile="generated/Text.h" bodystart="242" bodyend="242"/>
+        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1a52e95d6eb33a8c5c3361d8d459cf8277" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::completeTitle</definition>
+        <argsstring></argsstring>
+        <name>completeTitle</name>
+        <qualifiedname>text::Setup::completeTitle</qualifiedname>
+        <initializer>{ &quot;\xe2\x9c\x93 <ref refid="structtext_1_1_setup" kindref="compound">Setup</ref> Complete!&quot;                                                                                                                                                                                                }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="243" column="39" bodyfile="generated/Text.h" bodystart="243" bodyend="243"/>
+        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_setup_1aeef608a35b34fa4754138ba3f160f796" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Setup::completeBody</definition>
+        <argsstring></argsstring>
+        <name>completeBody</name>
+        <qualifiedname>text::Setup::completeBody</qualifiedname>
+        <initializer>{ &quot;TIT is ready. You can now init or clone repositories.&quot;                                                                                                                                                                       }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="244" column="39" bodyfile="generated/Text.h" bodystart="244" bodyend="244"/>
+        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Texts of the setup wizard. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="generated/Text.h" line="216" column="1" bodyfile="generated/Text.h" bodystart="217" bodyend="245"/>
+    <listofallmembers>
+      <member refid="structtext_1_1_setup_1a5957b3424692794c17304bd0ae24c47e" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>addKeysToAgent</name></member>
+      <member refid="structtext_1_1_setup_1aeef608a35b34fa4754138ba3f160f796" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>completeBody</name></member>
+      <member refid="structtext_1_1_setup_1a52e95d6eb33a8c5c3361d8d459cf8277" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>completeTitle</name></member>
+      <member refid="structtext_1_1_setup_1a82631965008ccc648007586bd90d11d1" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>configFailed</name></member>
+      <member refid="structtext_1_1_setup_1a74c68e0dd0b9b8b35d8f8903de323361" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>configWritten</name></member>
+      <member refid="structtext_1_1_setup_1ac4a225e28e0673ebe0660c3322c70b66" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>continueButton</name></member>
+      <member refid="structtext_1_1_setup_1a60174613abe13985d2c2e5c391f94e1a" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>domainMark</name></member>
+      <member refid="structtext_1_1_setup_1a386d11e3b3e245f5fc1dc38eb019a22a" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>emailInvalid</name></member>
+      <member refid="structtext_1_1_setup_1a8f98eb23508ef6313501e4d6616c87be" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>emailMark</name></member>
+      <member refid="structtext_1_1_setup_1a5ed590bf364ba82c08486663dcb02a76" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>emailPrompt</name></member>
+      <member refid="structtext_1_1_setup_1a2f9dbf8349a5019ab3eec23793d93960" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>errorHint</name></member>
+      <member refid="structtext_1_1_setup_1af3b20b3d36c42aec063f57f4d4e588f3" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>errorTitle</name></member>
+      <member refid="structtext_1_1_setup_1a0e8e22deb36d44d96efeb257841f66dd" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>generateTitle</name></member>
+      <member refid="structtext_1_1_setup_1a687814f29665e68381f72ec658fddbe5" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>gitFound</name></member>
+      <member refid="structtext_1_1_setup_1a36012376bf8c95ad443c27b8a51788b9" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>gitMissing</name></member>
+      <member refid="structtext_1_1_setup_1a856505437301d3f5354e15da6eca1382" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>goBack</name></member>
+      <member refid="structtext_1_1_setup_1a636e245a4db593544ef84533218f5339" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>identityFile</name></member>
+      <member refid="structtext_1_1_setup_1ada292eae4af5933f29e0ddee6fc81f6b" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>installTools</name></member>
+      <member refid="structtext_1_1_setup_1a1696116d8558d770864417e014a80e43" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>keyCopied</name></member>
+      <member refid="structtext_1_1_setup_1a14de3ac4de4befc4425fde22f178459c" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>keyTitle</name></member>
+      <member refid="structtext_1_1_setup_1a84206728786fe76c8d13a6909d914890" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>providers</name></member>
+      <member refid="structtext_1_1_setup_1a905b16d0a5fbeebfbe0e1a3ff53e4abf" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>recheck</name></member>
+      <member refid="structtext_1_1_setup_1a552c0f38419bd1a89b54ab47724ccce0" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>sshConfigBlock</name></member>
+      <member refid="structtext_1_1_setup_1a8cc409a646b380324194230bfaafc4b3" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>sshFound</name></member>
+      <member refid="structtext_1_1_setup_1a07576b884eb55041e8d833ccdbf48238" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>sshMissing</name></member>
+      <member refid="structtext_1_1_setup_1a9cf14a0017119ec56a6a0bde9b696176" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>welcomeBody</name></member>
+      <member refid="structtext_1_1_setup_1add90a158f1091d8507cbe342cc7ca75a" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>welcomeTitle</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

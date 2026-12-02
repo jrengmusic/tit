@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_separator_8cpp" kind="file" language="C++">
+    <compoundname>Separator.cpp</compoundname>
+    <includes refid="_separator_8h" local="yes">Separator.h</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>Separator.cpp</label>
+        <link refid="_separator_8cpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Separator.h</label>
+        <link refid="_separator_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>Files.h</label>
+        <link refid="_files_8h"/>
+      </node>
+      <node id="4">
+        <label>generated/Generated.h</label>
+        <link refid="_generated_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Identifiers.h</label>
+        <link refid="_identifiers_8h"/>
+      </node>
+      <node id="5">
+        <label>ProjectInfo.h</label>
+        <link refid="_project_info_8h"/>
+      </node>
+      <node id="7">
+        <label>Text.h</label>
+        <link refid="_text_8h"/>
+      </node>
+      <node id="3">
+        <label>JuceHeader.h</label>
+      </node>
+    </incdepgraph>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_separator_8h" kindref="compound">Separator.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3" refid="class_separator_1a5166e7829f1492ed2cef6eec48e07c6e" refkind="member"><highlight class="normal"><ref refid="class_separator_1a5166e7829f1492ed2cef6eec48e07c6e" kindref="member">Separator::Separator</ref>()</highlight></codeline>
+<codeline lineno="4"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjuce_1_1Component_1a862fe9788d2f2a16f9ad2bb7d8f2e0ec" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">setOpaque</ref><sp/>(</highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjuce_1_1Component_1a2b0bfe259bcbc2e4f87d972aba0d0f1c" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">setInterceptsMouseClicks</ref><sp/>(</highlight><highlight class="keyword">false</highlight><highlight class="normal">,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="7"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9" refid="class_separator_1a459e8f78c4aab2bcf204258376978307" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_separator_1a459e8f78c4aab2bcf204258376978307" kindref="member">Separator::paint</ref><sp/>(<ref refid="classjuce_1_1Graphics" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Graphics</ref>&amp;<sp/>g)</highlight></codeline>
+<codeline lineno="10"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>style<sp/>{<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keyword">const<sp/></highlight><highlight class="normal"><ref refid="classjam_1_1StyleCustom" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::StyleCustom</ref>&amp;</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(<ref refid="classjuce_1_1Component_1ad55f2def99fd7d05f6a71ef505e1a43b" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getLookAndFeel</ref>())<sp/>};</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/>g.setColour<sp/>(<ref refid="classjuce_1_1Component_1ab858d73201f7fed14b04f1f79e5c9b58" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">findColour</ref><sp/>(<ref refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa7698b9b7558a2de3fa0ab4a8b75b09e2" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::ColourId::headerViewSeparatorColourId</ref>));</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/>g.setFont<sp/>(<ref refid="classjuce_1_1Font" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Font</ref><sp/>{<sp/>style.getMonoFont()<sp/>});</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/>g.drawText<sp/>(<ref refid="classjuce_1_1String_1a8be513249fec0835c416b63631d399dd" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String::repeatedString</ref><sp/>(<ref refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String::fromUTF8</ref><sp/>(<ref refid="structtext_1_1_header_1a4d8b8dbdd7f73d3a1dfc7ac3ae58be47" kindref="member">text::Header::separator</ref>),<sp/><ref refid="classjuce_1_1Component_1ac109beb72e9dafdc724da22b8cb883c0" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getWidth</ref>()),</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjuce_1_1Component_1ad886e26b7514369fe38fdc03074b7c80" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getLocalBounds</ref>(),<sp/><ref refid="classjuce_1_1Justification_1a02e14cfe87bf4e39860535ae248ca9bea2525652240ea7affe21433329d3ebde0" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Justification::centredLeft</ref>,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="17"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="Separator.cpp"/>
+  </compounddef>
+</doxygen>

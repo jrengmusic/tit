@@ -10,7 +10,7 @@
 
 /**
  * @class FilesPane
- * @brief `jam::PaneComponent` leaf that feeds commit changed files or repository files into `jam::FileTreeComponent`.
+ * @brief `jam::PaneComponent` leaf that projects commit changed files or repository files into `Id::fileTree` for `jam::FileTreeComponent`.
  */
 class FilesPane : public jam::PaneComponent,
                   private juce::ValueTree::Listener
@@ -35,7 +35,7 @@ public:
     ~FilesPane() override;
 
     /**
-     * @brief Paints the `jam::PaneComponent` border, browse-mode commit header, and footer toggle hint.
+     * @brief Paints the `jam::PaneComponent` border and browse-mode commit summary header.
      * @param g  Target graphics context.
      */
     void paint (juce::Graphics& g) override;
@@ -56,7 +56,7 @@ public:
     void focusLost (juce::Component::FocusChangeType cause) override;
 
     /**
-     * @brief Handles `h`/`j`/`k`/`l`, arrow keys, and `Return` for folder folding and pane transitions.
+     * @brief Handles `h`/`j`/`k`, arrow keys, and `Return` for folder folding and row navigation.
      * @param key  Pressed key event.
      * @return True when consumed.
      */
@@ -76,8 +76,14 @@ private:
     /** @brief Populates the `navigation` and `events` dispatch maps. */
     void registerEvents();
 
-    /** @brief Rebuilds the `jam::FileTreeComponent` entries from the active commit or `allFiles` tree. */
+    /** @brief Rebuilds the compacted `Id::fileTree` hierarchy from the active commit or `allFiles` tree. */
     void setTree();
+
+    /**
+     * @brief Collapses single-child directory chains in @p directoryTree in place.
+     * @param directoryTree  Directory `ValueTree` whose single-child chains are compacted.
+     */
+    static void compactSingleChildDirectories (juce::ValueTree& directoryTree);
 
     /**
      * @brief Returns the number of browse-mode commit summary rows drawn above `fileTree`.

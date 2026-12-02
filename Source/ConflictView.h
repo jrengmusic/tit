@@ -1,33 +1,40 @@
 /**
  * @file ConflictView.h
- * @brief Four-pane merge conflict resolution view.
+ * @brief Four-pane merge conflict resolver built on `jam::MatrixComponent`.
  */
 
 #pragma once
 #include <JuceHeader.h>
 #include "generated/Generated.h"
-#include "TITGitProcessor.h"
+#include "TITModel.h"
 
 /**
  * @class ConflictView
- * @brief Displays base, ours, and theirs version panes for the selected conflicted file.
+ * @brief Displays conflicted files alongside Base, Ours, and Theirs read-only version panes.
  */
-class ConflictView : public juce::Component,
-                     public jam::Model::Component<ConflictView>,
-                     private juce::ValueTree::Listener
+class ConflictView : public jam::MatrixComponent
 {
 public:
-    /**
-     * @brief Constructs the conflict view bound to @p stateToUse and version stream @p chains.
-     * @param chains      Array of `jam::RunProcessor` streams for base, ours, and theirs versions.
-     */
-    ConflictView (juce::ValueTree stateToUse, std::array<jam::RunProcessor, TITGitProcessor::numVersions>& chains);
+    static constexpr int numPanes { static_cast<int> (map::ConflictPane::theirs) + 1 }; ///< Total panes (files + 3 versions).
+    static constexpr int numVersions { static_cast<int> (map::ConflictPane::theirs) - static_cast<int> (map::ConflictPane::base) + 1 }; ///< Number of conflict version panes.
 
-    /** @brief Detaches the `ValueTree` listener from `state`. */
+    using VersionGetters = std::array<std::reference_wrapper<jam::Registry::Getters>, numVersions>; ///< Per-version PTY getter registries.
+    using VersionEvents = std::array<std::reference_wrapper<jam::Registry::Events>, numVersions>;   ///< Per-version PTY event registries.
+
+    /**
+     * @brief Constructs the conflict resolver view bound to the model and version PTY channels.
+     * @param modelToUse    Application model holding `Id::conflict` and `Id::conflictMatrix`.
+     * @param gettersToUse  Getter registries for Base, Ours, and Theirs console views.
+     * @param eventsToUse   Event registries for Base, Ours, and Theirs console views.
+     */
+    ConflictView (TITModel& modelToUse, VersionGetters gettersToUse, VersionEvents eventsToUse);
+
+    /** @brief Detaches the root state listener on destruction. */
     ~ConflictView() override;
 
-    /** @brief Lays out the version labels and `jam::ConsoleView` panes. */
-    void resized() override;
+    /** @brief Syncs active pane keyboard focus when the view becomes visible. */
+    void visibilityChanged() override;
+
     /**
      * @brief Forwards keyboard focus to the active conflict pane.
      * @param cause  Reason for the focus change.
@@ -35,23 +42,44 @@ public:
     void focusGained (juce::Component::FocusChangeType cause) override;
 
     /**
-     * @brief Returns the currently selected conflicted file `ValueTree` child.
-     * @return Selected conflict file node, or an invalid tree when empty.
+     * @brief Returns the currently selected conflicted file entry.
+     * @return Selected file `juce::ValueTree`, or invalid when empty.
      */
     juce::ValueTree getFile() const;
 
-    /** @brief Total number of panes in the conflict resolver layout. */
-    static constexpr int numPanes { 4 };
-
 private:
+    class FilesPane;
+    class VersionPane;
+
+    /**
+     * @brief Creates the next version pane when splitting a new matrix cell.
+     * @param uuid  Unique identifier assigned by `jam::MatrixComponent`.
+     * @return Newly constructed version pane.
+     */
+    std::unique_ptr<jam::OwnedComponent> createChild (jam::UUID uuid) override;
+
+    /**
+     * @brief Reconstructs a version pane from an existing matrix row.
+     * @param row  Persisted matrix child `juce::ValueTree`.
+     * @return Reconstructed version pane.
+     */
+    std::unique_ptr<jam::OwnedComponent> createChild (const juce::ValueTree& row) override;
+
+    /**
+     * @brief Bridges `Id::focusedPane` updates between `Id::conflictMatrix` and `TITModel::state`.
+     * @param tree      Modified `juce::ValueTree`.
+     * @param property  Identifier of the changed property.
+     */
     void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
-    void setLabels();
+
+    /** @brief Applies keyboard focus to the child pane matching `Id::focusedPane`. */
     void setFocus();
 
-    static constexpr int labelRows { 1 };
-
-    std::array<juce::Label, TITGitProcessor::numVersions> labels;
-    std::array<jam::ConsoleView, TITGitProcessor::numVersions> versions;
+    VersionGetters versionGetters;
+    VersionEvents versionEvents;
+    int nextVersionIndex { 0 };
+    jam::UUID filesUuid;
+    std::array<jam::UUID, numVersions> versionUuids { jam::UUID::none(), jam::UUID::none(), jam::UUID::none() };
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ConflictView)
 };

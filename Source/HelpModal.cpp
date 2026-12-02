@@ -74,7 +74,7 @@ bool HelpModal::keyPressed (const juce::KeyPress& key)
     const auto ch { key.getTextCharacter() };
     const auto code { key.getKeyCode() };
 
-    if (code == juce::KeyPress::escapeKey or ch == 'q' or ch == '?')
+    if (code == juce::KeyPress::escapeKey or ch == Chars::lowerQ or ch == Chars::question)
     {
         state.setProperty (Id::activeModal, static_cast<int> (map::HistoryModal::none), nullptr);
         return true;

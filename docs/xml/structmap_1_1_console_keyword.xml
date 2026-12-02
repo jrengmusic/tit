@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structmap_1_1_console_keyword" kind="struct" language="C++" prot="public">
+    <compoundname>map::ConsoleKeyword</compoundname>
+    <basecompoundref refid="classjam_1_1Bimap" prot="public" virt="non-virtual">jam::Bimap&lt; int &gt;</basecompoundref>
+    <includes refid="_identifiers_8h" local="no">Identifiers.h</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573" prot="public" static="no" strong="no">
+        <type>int</type>
+        <name>value</name>
+        <qualifiedname>map::ConsoleKeyword::value</qualifiedname>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573ace101e76162516bd74b5e0ae7a89cdda" prot="public">
+          <name>tokenFatal</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573adc743f8f9aa4524452caaf067f7809d1" prot="public">
+          <name>tokenError</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573aa00ccd32f274e43903e138596de5c7b5" prot="public">
+          <name>tokenRejected</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a5dab1a830e4ada70940c83f9faa5b5e0" prot="public">
+          <name>tokenConflict</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a91710cb8df82fc0b0e413c7ccab2c8ef" prot="public">
+          <name>tokenFailed</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a8ca1d9b659b6568082c9137865537a60" prot="public">
+          <name>tokenAborted</name>
+          <initializer>= 5</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a3f9ff44bc2c3bb8dadfad13eb048d61e" prot="public">
+          <name>tokenWarning</name>
+          <initializer>= 6</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a4947ff7cbcade1348f034cb9d8900bad" prot="public">
+          <name>tokenHint</name>
+          <initializer>= 7</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573aec14026dffbd275a8b93ca7e4d7aacba" prot="public">
+          <name>tokenDiverged</name>
+          <initializer>= 8</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573ab5bcb8b85e63028797dda4c98b2ae9f1" prot="public">
+          <name>tokenBehind</name>
+          <initializer>= 9</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573ab2cdf1e9867577f05641e43a1712cf75" prot="public">
+          <name>tokenDone</name>
+          <initializer>= 10</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a432df3b01d28fc3997d87140ef4eab8e" prot="public">
+          <name>tokenEverything</name>
+          <initializer>= 11</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a9f94aedc57c78187c7c60f20e19997a4" prot="public">
+          <name>tokenSuccessfully</name>
+          <initializer>= 12</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a0bbb9194a7b19009a6347930de1351fe" prot="public">
+          <name>tokenAlready</name>
+          <initializer>= 13</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a3680ab67e6b78cafd6a7d2a2a8920907" prot="public">
+          <name>tokenRemote</name>
+          <initializer>= 14</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573ab8f282592f4444aa0fd908f2d8ab7463" prot="public">
+          <name>tokenHead</name>
+          <initializer>= 15</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a6b0319e0ca7a8c5055fe9da521a1e0a3" prot="public">
+          <name>tokenOrigin</name>
+          <initializer>= 16</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a55f0ea1d302c10baa5a73880b6102c86" prot="public">
+          <name>tokenBranch</name>
+          <initializer>= 17</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a231a1b2f2d6ae9e99bbf96d4adf11c08" prot="public">
+          <name>tokenTag</name>
+          <initializer>= 18</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573aae1789a2580213f63acd2def5932a54a" prot="public">
+          <name>tokenStash</name>
+          <initializer>= 19</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573aaeeff59bc5e8fd9ed8bb090ae9866f6b" prot="public">
+          <name>tokenCommit</name>
+          <initializer>= 20</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a3f928545d74d31292ccd66fa9ed29583" prot="public">
+          <name>tokenMerge</name>
+          <initializer>= 21</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573aeb48c00be4cd224b125bdc14c970eb73" prot="public">
+          <name>tokenRebase</name>
+          <initializer>= 22</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a4dcf196540349768a75e6ec4e08a2c80" prot="public">
+          <name>tokenPush</name>
+          <initializer>= 23</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a07ca2a2ffdbccafd2c33f1d557e53c76" prot="public">
+          <name>tokenPull</name>
+          <initializer>= 24</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a330d193da8ae73c3f3976051f4683411" prot="public">
+          <name>tokenFetch</name>
+          <initializer>= 25</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Identifiers.h" line="728" column="5" bodyfile="generated/Identifiers.h" bodystart="729" bodyend="756"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structmap_1_1_console_keyword_1ac7bd4533d355a4d23364c5fbffe8fea7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>map::ConsoleKeyword::ConsoleKeyword</definition>
+        <argsstring>()</argsstring>
+        <name>ConsoleKeyword</name>
+        <qualifiedname>map::ConsoleKeyword::ConsoleKeyword</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Identifiers.h" line="699" column="5" bodyfile="generated/Identifiers.h" bodystart="699" bodyend="726"/>
+        <references refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d">jam::Bimap&lt; int &gt;::Bimap</references>
+        <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a8ca1d9b659b6568082c9137865537a60" compoundref="_identifiers_8h" startline="735">tokenAborted</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a0bbb9194a7b19009a6347930de1351fe" compoundref="_identifiers_8h" startline="743">tokenAlready</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573ab5bcb8b85e63028797dda4c98b2ae9f1" compoundref="_identifiers_8h" startline="739">tokenBehind</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a55f0ea1d302c10baa5a73880b6102c86" compoundref="_identifiers_8h" startline="747">tokenBranch</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573aaeeff59bc5e8fd9ed8bb090ae9866f6b" compoundref="_identifiers_8h" startline="750">tokenCommit</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a5dab1a830e4ada70940c83f9faa5b5e0" compoundref="_identifiers_8h" startline="733">tokenConflict</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573aec14026dffbd275a8b93ca7e4d7aacba" compoundref="_identifiers_8h" startline="738">tokenDiverged</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573ab2cdf1e9867577f05641e43a1712cf75" compoundref="_identifiers_8h" startline="740">tokenDone</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573adc743f8f9aa4524452caaf067f7809d1" compoundref="_identifiers_8h" startline="731">tokenError</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a432df3b01d28fc3997d87140ef4eab8e" compoundref="_identifiers_8h" startline="741">tokenEverything</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a91710cb8df82fc0b0e413c7ccab2c8ef" compoundref="_identifiers_8h" startline="734">tokenFailed</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573ace101e76162516bd74b5e0ae7a89cdda" compoundref="_identifiers_8h" startline="730">tokenFatal</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a330d193da8ae73c3f3976051f4683411" compoundref="_identifiers_8h" startline="755">tokenFetch</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573ab8f282592f4444aa0fd908f2d8ab7463" compoundref="_identifiers_8h" startline="745">tokenHead</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a4947ff7cbcade1348f034cb9d8900bad" compoundref="_identifiers_8h" startline="737">tokenHint</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a3f928545d74d31292ccd66fa9ed29583" compoundref="_identifiers_8h" startline="751">tokenMerge</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a6b0319e0ca7a8c5055fe9da521a1e0a3" compoundref="_identifiers_8h" startline="746">tokenOrigin</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a07ca2a2ffdbccafd2c33f1d557e53c76" compoundref="_identifiers_8h" startline="754">tokenPull</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a4dcf196540349768a75e6ec4e08a2c80" compoundref="_identifiers_8h" startline="753">tokenPush</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573aeb48c00be4cd224b125bdc14c970eb73" compoundref="_identifiers_8h" startline="752">tokenRebase</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573aa00ccd32f274e43903e138596de5c7b5" compoundref="_identifiers_8h" startline="732">tokenRejected</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a3680ab67e6b78cafd6a7d2a2a8920907" compoundref="_identifiers_8h" startline="744">tokenRemote</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573aae1789a2580213f63acd2def5932a54a" compoundref="_identifiers_8h" startline="749">tokenStash</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a9f94aedc57c78187c7c60f20e19997a4" compoundref="_identifiers_8h" startline="742">tokenSuccessfully</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a231a1b2f2d6ae9e99bbf96d4adf11c08" compoundref="_identifiers_8h" startline="748">tokenTag</references>
+        <references refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a3f9ff44bc2c3bb8dadfad13eb048d61e" compoundref="_identifiers_8h" startline="736">tokenWarning</references>
+        <referencedby refid="structmap_1_1_console_keyword_1aa15391cf0254d572707c12ed5dd34c29" compoundref="_identifiers_8h" startline="758" endline="761">getInstance</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structmap_1_1_console_keyword_1aa15391cf0254d572707c12ed5dd34c29" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structmap_1_1_console_keyword_1ac7bd4533d355a4d23364c5fbffe8fea7" kindref="member">ConsoleKeyword</ref> *</type>
+        <definition>static ConsoleKeyword * map::ConsoleKeyword::getInstance</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>getInstance</name>
+        <qualifiedname>map::ConsoleKeyword::getInstance</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Identifiers.h" line="758" column="27" bodyfile="generated/Identifiers.h" bodystart="758" bodyend="761"/>
+        <references refid="structmap_1_1_console_keyword_1ac7bd4533d355a4d23364c5fbffe8fea7" compoundref="_identifiers_8h" startline="699" endline="726">ConsoleKeyword</references>
+        <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
+        <referencedby refid="struct_console_document_1a362cdf14ab756318dbfc96af6b28ea8f" compoundref="_console_document_8cpp" startline="16" endline="20">ConsoleDocument::getKeywords</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Git console keyword set. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>jam::Bimap&lt; int &gt;</label>
+        <link refid="classjam_1_1Bimap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="1">
+        <label>map::ConsoleKeyword</label>
+        <link refid="structmap_1_1_console_keyword"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>jam::Bimap&lt; int &gt;</label>
+        <link refid="classjam_1_1Bimap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>map</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>inverse</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>jam::HashMap&lt; KeyType, ValueType &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="4">
+        <label>jam::HashMap&lt; ValueType, KeyType &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="1">
+        <label>map::ConsoleKeyword</label>
+        <link refid="structmap_1_1_console_keyword"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="generated/Identifiers.h" line="697" column="1" bodyfile="generated/Identifiers.h" bodystart="698" bodyend="762"/>
+    <listofallmembers>
+      <member refid="classjam_1_1Bimap_1a7501b0f4d75ed7f108044179e60597fb" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>add</name></member>
+      <member refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>Bimap</name></member>
+      <member refid="structmap_1_1_console_keyword_1ac7bd4533d355a4d23364c5fbffe8fea7" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>ConsoleKeyword</name></member>
+      <member refid="classjam_1_1Bimap_1a76e07973f0e99e66a92b5bc856d73ad1" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>contains</name></member>
+      <member refid="classjam_1_1Bimap_1a56764cea841e79acb325f42e4625d94b" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>find</name></member>
+      <member refid="classjam_1_1Bimap_1ac808bd5e726f74f35198b371c929558c" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>get</name></member>
+      <member refid="classjam_1_1Bimap_1a8a78d01d2df575b61598ed4d53a5e6fc" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>getDefault</name></member>
+      <member refid="structmap_1_1_console_keyword_1aa15391cf0254d572707c12ed5dd34c29" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>getInstance</name></member>
+      <member refid="classjam_1_1Bimap_1af0819562408ce706adae6bc69043639f" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>getKeyAt</name></member>
+      <member refid="classjam_1_1Bimap_1af1f7979d3325b425a37886a83a7522fb" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>indexOf</name></member>
+      <member refid="classjam_1_1Bimap_1ae76147a674b1c052a28fcc8a39097580" prot="protected" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>inverse</name></member>
+      <member refid="classjam_1_1Bimap_1a264d50fe5f19d070fba4bd5c5b728465" prot="protected" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>map</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a8ca1d9b659b6568082c9137865537a60" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenAborted</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a0bbb9194a7b19009a6347930de1351fe" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenAlready</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573ab5bcb8b85e63028797dda4c98b2ae9f1" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenBehind</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a55f0ea1d302c10baa5a73880b6102c86" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenBranch</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573aaeeff59bc5e8fd9ed8bb090ae9866f6b" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenCommit</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a5dab1a830e4ada70940c83f9faa5b5e0" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenConflict</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573aec14026dffbd275a8b93ca7e4d7aacba" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenDiverged</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573ab2cdf1e9867577f05641e43a1712cf75" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenDone</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573adc743f8f9aa4524452caaf067f7809d1" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenError</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a432df3b01d28fc3997d87140ef4eab8e" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenEverything</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a91710cb8df82fc0b0e413c7ccab2c8ef" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenFailed</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573ace101e76162516bd74b5e0ae7a89cdda" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenFatal</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a330d193da8ae73c3f3976051f4683411" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenFetch</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573ab8f282592f4444aa0fd908f2d8ab7463" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenHead</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a4947ff7cbcade1348f034cb9d8900bad" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenHint</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a3f928545d74d31292ccd66fa9ed29583" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenMerge</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a6b0319e0ca7a8c5055fe9da521a1e0a3" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenOrigin</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a07ca2a2ffdbccafd2c33f1d557e53c76" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenPull</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a4dcf196540349768a75e6ec4e08a2c80" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenPush</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573aeb48c00be4cd224b125bdc14c970eb73" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenRebase</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573aa00ccd32f274e43903e138596de5c7b5" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenRejected</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a3680ab67e6b78cafd6a7d2a2a8920907" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenRemote</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573aae1789a2580213f63acd2def5932a54a" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenStash</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a9f94aedc57c78187c7c60f20e19997a4" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenSuccessfully</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a231a1b2f2d6ae9e99bbf96d4adf11c08" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenTag</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573a3f9ff44bc2c3bb8dadfad13eb048d61e" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>tokenWarning</name></member>
+      <member refid="structmap_1_1_console_keyword_1ab13fd0c69308b05eaa6af5298c44e573" prot="public" virt="non-virtual"><scope>map::ConsoleKeyword</scope><name>value</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

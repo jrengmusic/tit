@@ -23,7 +23,6 @@ static void printError (std::string_view argument, std::string_view message)
 
 static constexpr int flagArgIndex { 0 };
 static constexpr int flagOnlyArgumentCount { 1 };
-static constexpr int bannerRows { 10 };
 
 static void writeVersion()
 {
@@ -44,6 +43,7 @@ static void writeHelp()
     assert (binary.exists());
     jam::TerminalPage page { { BinaryData::fetcher }, jam::Strings { files::styleSheet } };
     const auto columnWidth { page.getWidth() };
+    const auto bannerRows { jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::bannerRows) };
 
     juce::MemoryOutputStream frame;
     jam::TerminalBuffer buffer;

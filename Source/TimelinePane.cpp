@@ -1,10 +1,12 @@
 #include "TimelinePane.h"
+#include "ListNavigation.h"
+#include "TITStyle.h"
 
 TimelinePane::TimelinePane (jam::Model& modelToUse, juce::ValueTree parentState, jam::UUID uuid)
     : jam::PaneComponent (modelToUse, parentState, jam::Format::toType (Id::history), uuid)
 {
     setWantsKeyboardFocus (true);
-    list.setRowHeight (rowHeight);
+    list.setRowHeight (jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::listRowHeight));
     list.setWantsKeyboardFocus (false);
     list.getViewport()->setScrollBarsShown (true, false);
     list.setColour (juce::ListBox::backgroundColourId, juce::Colours::transparentBlack);
@@ -74,28 +76,16 @@ void TimelinePane::focusLost (juce::Component::FocusChangeType cause)
 
 bool TimelinePane::keyPressed (const juce::KeyPress& key)
 {
-    if (not key.getModifiers().isAnyModifierKeyDown())
+    if (const auto delta { ListNavigation::getRowDelta (key) }; delta != 0)
     {
-        const auto ch { key.getTextCharacter() };
-        const auto code { key.getKeyCode() };
+        moveSelection (delta);
+        return true;
+    }
 
-        if (ch == 'j' or code == juce::KeyPress::downKey)
-        {
-            moveSelection (1);
-            return true;
-        }
-
-        if (ch == 'k' or code == juce::KeyPress::upKey)
-        {
-            moveSelection (-1);
-            return true;
-        }
-
-        if (code == juce::KeyPress::returnKey)
-        {
-            model.state.setProperty (Id::focusedPane, static_cast<int> (map::Pane::files), nullptr);
-            return true;
-        }
+    if (not key.getModifiers().isAnyModifierKeyDown() and key.getKeyCode() == juce::KeyPress::returnKey)
+    {
+        model.state.setProperty (Id::focusedPane, static_cast<int> (map::Pane::files), nullptr);
+        return true;
     }
 
     return false;
@@ -110,7 +100,7 @@ void TimelinePane::paintListBoxItem (int rowNumber, juce::Graphics& g, int width
 {
     if (rowNumber >= 0 and rowNumber < static_cast<int> (filteredIndices.size()))
     {
-        const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
+        const auto& style { static_cast<const TITStyle&> (getLookAndFeel()) };
         const auto source { model.state.getChildWithName (juce::Identifier { model.state.getProperty (Id::source).toString() }) };
         const auto commit { source.getChild (filteredIndices.at (static_cast<size_t> (rowNumber))) };
         const auto isUnsaved { static_cast<int> (commit.getProperty (Id::isUnsaved, 0)) != 0 };
@@ -119,41 +109,14 @@ void TimelinePane::paintListBoxItem (int rowNumber, juce::Graphics& g, int width
         const auto sha { commit.getProperty (Id::shortHash).toString() };
         const auto subject { commit.getProperty (Id::subject).toString() };
         const auto relDate { commit.getProperty (Id::relativeDate).toString() };
-        const auto rightTag { relDate.isNotEmpty() ? "(" + relDate + ")" : juce::String {} };
-        const bool isActiveSelected { rowIsSelected and hasKeyboardFocus (true) };
+        const auto rightTag { relDate.isNotEmpty() ? juce::String::charToString (Chars::openParen) + relDate + juce::String::charToString (Chars::closeParen) : juce::String {} };
         const auto gap { list.getViewport()->isVerticalScrollBarShown() ? style.getScrollBarContentGap() : 0 };
+        const auto shaWidth { juce::jmax (style.getMetric (Id::timelineShaWidth), sha.length()) + style.getMetric (Id::timelineShaGap) };
+        const auto displaySubject { isHead ? subject + juce::String::charToString (Chars::space) + juce::String::charToString (Chars::openBracket) + text::Reading::currentBadge + juce::String::charToString (Chars::closeBracket) : subject };
 
-        auto rowArea { juce::Rectangle<int> { 0, 0, juce::jmax (0, width - gap), height } };
-
-        if (isActiveSelected)
-        {
-            g.setColour (findColour (map::ColourId::popupMenuHighlightedBackgroundColourId));
-            g.fillRect (rowArea);
-        }
-        static constexpr int shaGap { 1 };
-        const auto shaArea { rowArea.removeFromLeft (juce::jmin (juce::jmax (shaWidth, sha.length()) + shaGap, rowArea.getWidth())) };
-
-        g.setFont (juce::Font { style.getMonoBoldFont() });
-        g.setColour (isActiveSelected ? findColour (map::ColourId::popupMenuHighlightedTextColourId)
-                                      : findColour (map::ColourId::consoleHashColourId));
-        g.drawText (sha, shaArea, juce::Justification::centredLeft, false);
-
-        g.setFont (juce::Font { style.getMonoFont() });
-
-        if (rightTag.isNotEmpty() and rowArea.getWidth() > rightTag.length() + 4)
-        {
-            const auto dateArea { rowArea.removeFromRight (rightTag.length() + 1) };
-
-            g.setColour (isActiveSelected ? findColour (map::ColourId::popupMenuHighlightedTextColourId)
-                                          : findColour (map::ColourId::paneComponentOutlineColourId));
-            g.drawText (rightTag, dateArea, juce::Justification::centredRight, false);
-        }
-
-        const auto displaySubject { isHead ? subject + " [" + text::Reading::currentBadge + "]" : subject };
-
-        g.setColour (findColour (isActiveSelected ? map::ColourId::popupMenuHighlightedTextColourId
-                                                  : map::ColourId::popupMenuTextColourId));
-        g.drawText (displaySubject, rowArea, juce::Justification::centredLeft, true);
+        style.drawCommitRow (g, { 0, 0, juce::jmax (0, width - gap), height },
+                             {}, 0, 0, sha, shaWidth, displaySubject, rightTag,
+                             rowIsSelected and hasKeyboardFocus (true));
     }
 }
 void TimelinePane::selectedRowsChanged (int lastRowSelected)

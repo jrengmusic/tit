@@ -2,10 +2,40 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="class_conflict_view" kind="class" language="C++" prot="public">
     <compoundname>ConflictView</compoundname>
-    <basecompoundref prot="public" virt="non-virtual">juce::Component</basecompoundref>
-    <basecompoundref prot="public" virt="non-virtual">jam::Model::Component&lt; ConflictView &gt;</basecompoundref>
-    <basecompoundref prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
+    <basecompoundref prot="public" virt="non-virtual">jam::MatrixComponent</basecompoundref>
     <includes refid="_conflict_view_8h" local="no">ConflictView.h</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="class_conflict_view_1a45a7e60f9f9740d94e1c5a07129981df" prot="public" static="no">
+        <type>std::array&lt; std::reference_wrapper&lt; jam::Registry::Getters &gt;, <ref refid="class_conflict_view_1a2c6d34966f93558d3a2b2e106b80a20f" kindref="member">numVersions</ref> &gt;</type>
+        <definition>using ConflictView::VersionGetters = std::array&lt;std::reference_wrapper&lt;jam::Registry::Getters&gt;, numVersions&gt;</definition>
+        <argsstring></argsstring>
+        <name>VersionGetters</name>
+        <qualifiedname>ConflictView::VersionGetters</qualifiedname>
+        <briefdescription>
+<para>Per-version PTY getter registries. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConflictView.h" line="21" column="5" bodyfile="Source/ConflictView.h" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_conflict_view_1a42e27cf4a1f78365bc744a8fb5b5afb0" prot="public" static="no">
+        <type>std::array&lt; std::reference_wrapper&lt; jam::Registry::Events &gt;, <ref refid="class_conflict_view_1a2c6d34966f93558d3a2b2e106b80a20f" kindref="member">numVersions</ref> &gt;</type>
+        <definition>using ConflictView::VersionEvents = std::array&lt;std::reference_wrapper&lt;jam::Registry::Events&gt;, numVersions&gt;</definition>
+        <argsstring></argsstring>
+        <name>VersionEvents</name>
+        <qualifiedname>ConflictView::VersionEvents</qualifiedname>
+        <briefdescription>
+<para>Per-version PTY event registries. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConflictView.h" line="22" column="5" bodyfile="Source/ConflictView.h" bodystart="22" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="class_conflict_view_1a081f993a587e35a74f3c2250c9cb444b" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
@@ -13,97 +43,152 @@
         <argsstring></argsstring>
         <name>numPanes</name>
         <qualifiedname>ConflictView::numPanes</qualifiedname>
-        <initializer>{ 4 }</initializer>
+        <initializer>{ static_cast&lt;int&gt; (map::ConflictPane::theirs) + 1 }</initializer>
         <briefdescription>
-<para>Total number of panes in the conflict resolver layout. </para>
+<para>Total panes (files + 3 versions). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConflictView.h" line="47" column="26" bodyfile="Source/ConflictView.h" bodystart="47" bodyend="47"/>
+        <location file="Source/ConflictView.h" line="18" column="26" bodyfile="Source/ConflictView.h" bodystart="18" bodyend="18"/>
       </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-static-attrib">
-      <memberdef kind="variable" id="class_conflict_view_1a91ea29fbbde3b3562450d0c1ff1e82d7" prot="private" static="yes" constexpr="yes" mutable="no">
+      <memberdef kind="variable" id="class_conflict_view_1a2c6d34966f93558d3a2b2e106b80a20f" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
-        <definition>int ConflictView::labelRows</definition>
+        <definition>int ConflictView::numVersions</definition>
         <argsstring></argsstring>
-        <name>labelRows</name>
-        <qualifiedname>ConflictView::labelRows</qualifiedname>
-        <initializer>{ 1 }</initializer>
+        <name>numVersions</name>
+        <qualifiedname>ConflictView::numVersions</qualifiedname>
+        <initializer>{ static_cast&lt;int&gt; (map::ConflictPane::theirs) - static_cast&lt;int&gt; (map::ConflictPane::base) + 1 }</initializer>
         <briefdescription>
+<para>Number of conflict version panes. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConflictView.h" line="54" column="26" bodyfile="Source/ConflictView.h" bodystart="54" bodyend="54"/>
+        <location file="Source/ConflictView.h" line="19" column="26" bodyfile="Source/ConflictView.h" bodystart="19" bodyend="19"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="class_conflict_view_1aa6dff35e25d3bd64ef3bdd12278a7a17" prot="private" static="no" mutable="no">
-        <type>std::array&lt; juce::Label, <ref refid="class_t_i_t_git_processor_1a3f25c1b2806d21893e236b7c6bbf120d" kindref="member">TITGitProcessor::numVersions</ref> &gt;</type>
-        <definition>std::array&lt;juce::Label, TITGitProcessor::numVersions&gt; ConflictView::labels</definition>
+      <memberdef kind="variable" id="class_conflict_view_1aa05ebe245bd3beeb61093426fd9f85a3" prot="private" static="no" mutable="no">
+        <type><ref refid="class_conflict_view_1a45a7e60f9f9740d94e1c5a07129981df" kindref="member">VersionGetters</ref></type>
+        <definition>VersionGetters ConflictView::versionGetters</definition>
         <argsstring></argsstring>
-        <name>labels</name>
-        <qualifiedname>ConflictView::labels</qualifiedname>
+        <name>versionGetters</name>
+        <qualifiedname>ConflictView::versionGetters</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConflictView.h" line="56" column="16" bodyfile="Source/ConflictView.h" bodystart="56" bodyend="-1"/>
+        <location file="Source/ConflictView.h" line="78" column="20" bodyfile="Source/ConflictView.h" bodystart="78" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_conflict_view_1a5dd2afc8a7a7488110a336a32445bfc1" prot="private" static="no" mutable="no">
-        <type>std::array&lt; <ref refid="class_console_view" kindref="compound">ConsoleView</ref>, <ref refid="class_t_i_t_git_processor_1a3f25c1b2806d21893e236b7c6bbf120d" kindref="member">TITGitProcessor::numVersions</ref> &gt;</type>
-        <definition>std::array&lt;ConsoleView, TITGitProcessor::numVersions&gt; ConflictView::versions</definition>
+      <memberdef kind="variable" id="class_conflict_view_1a35b4b27a61dc604894070866b049c31a" prot="private" static="no" mutable="no">
+        <type><ref refid="class_conflict_view_1a42e27cf4a1f78365bc744a8fb5b5afb0" kindref="member">VersionEvents</ref></type>
+        <definition>VersionEvents ConflictView::versionEvents</definition>
         <argsstring></argsstring>
-        <name>versions</name>
-        <qualifiedname>ConflictView::versions</qualifiedname>
+        <name>versionEvents</name>
+        <qualifiedname>ConflictView::versionEvents</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConflictView.h" line="57" column="16" bodyfile="Source/ConflictView.h" bodystart="57" bodyend="-1"/>
+        <location file="Source/ConflictView.h" line="79" column="19" bodyfile="Source/ConflictView.h" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_conflict_view_1a7df8885afdfe89be33bbf4003afa3d13" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int ConflictView::nextVersionIndex</definition>
+        <argsstring></argsstring>
+        <name>nextVersionIndex</name>
+        <qualifiedname>ConflictView::nextVersionIndex</qualifiedname>
+        <initializer>{ 0 }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConflictView.h" line="80" column="9" bodyfile="Source/ConflictView.h" bodystart="80" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_conflict_view_1a644cd3985d9c0f48933b28e1b9126dbe" prot="private" static="no" mutable="no">
+        <type>jam::UUID</type>
+        <definition>jam::UUID ConflictView::filesUuid</definition>
+        <argsstring></argsstring>
+        <name>filesUuid</name>
+        <qualifiedname>ConflictView::filesUuid</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConflictView.h" line="81" column="15" bodyfile="Source/ConflictView.h" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_conflict_view_1a02c825f0f771155d5ad400671bb61748" prot="private" static="no" mutable="no">
+        <type>std::array&lt; jam::UUID, <ref refid="class_conflict_view_1a2c6d34966f93558d3a2b2e106b80a20f" kindref="member">numVersions</ref> &gt;</type>
+        <definition>std::array&lt;jam::UUID, numVersions&gt; ConflictView::versionUuids</definition>
+        <argsstring></argsstring>
+        <name>versionUuids</name>
+        <qualifiedname>ConflictView::versionUuids</qualifiedname>
+        <initializer>{ jam::UUID::none(), jam::UUID::none(), jam::UUID::none() }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConflictView.h" line="82" column="16" bodyfile="Source/ConflictView.h" bodystart="82" bodyend="82"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="class_conflict_view_1ac478a5e8e5c4ce777fa70a89e7c2276a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_conflict_view_1a7d95aac8392165e9b98bbdf741b0660e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>ConflictView::ConflictView</definition>
-        <argsstring>(juce::ValueTree stateToUse, std::array&lt; TITRunProcessor, TITGitProcessor::numVersions &gt; &amp;chains)</argsstring>
+        <argsstring>(TITModel &amp;modelToUse, VersionGetters gettersToUse, VersionEvents eventsToUse)</argsstring>
         <name>ConflictView</name>
         <qualifiedname>ConflictView::ConflictView</qualifiedname>
         <param>
-          <type>juce::ValueTree</type>
-          <declname>stateToUse</declname>
+          <type><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref> &amp;</type>
+          <declname>modelToUse</declname>
         </param>
         <param>
-          <type>std::array&lt; <ref refid="class_t_i_t_run_processor" kindref="compound">TITRunProcessor</ref>, <ref refid="class_t_i_t_git_processor_1a3f25c1b2806d21893e236b7c6bbf120d" kindref="member">TITGitProcessor::numVersions</ref> &gt; &amp;</type>
-          <declname>chains</declname>
+          <type><ref refid="class_conflict_view_1a45a7e60f9f9740d94e1c5a07129981df" kindref="member">VersionGetters</ref></type>
+          <declname>gettersToUse</declname>
+        </param>
+        <param>
+          <type><ref refid="class_conflict_view_1a42e27cf4a1f78365bc744a8fb5b5afb0" kindref="member">VersionEvents</ref></type>
+          <declname>eventsToUse</declname>
         </param>
         <briefdescription>
-<para>Constructs the conflict view bound to <computeroutput>stateToUse</computeroutput> and version stream <computeroutput>chains</computeroutput>. </para>
+<para>Constructs the conflict resolver view bound to the model and version PTY channels. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>stateToUse</parametername>
+<parametername>modelToUse</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Shared application <computeroutput>ValueTree</computeroutput> owning conflict state. </para>
+<para>Application model holding <computeroutput>Id::conflict</computeroutput> and <computeroutput>Id::conflictMatrix</computeroutput>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>chains</parametername>
+<parametername>gettersToUse</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Array of <computeroutput><ref refid="class_t_i_t_run_processor" kindref="compound">TITRunProcessor</ref></computeroutput> streams for base, ours, and theirs versions. </para>
+<para>Getter registries for Base, Ours, and Theirs console views. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>eventsToUse</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Event registries for Base, Ours, and Theirs console views. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -111,37 +196,37 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConflictView.h" line="26" column="5"/>
+        <location file="Source/ConflictView.h" line="30" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="class_conflict_view_1a9054564428f5637dd470520c10aaab7b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_conflict_view_1a799a17d79e02dc66ba63de5aa1d83e3d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>ConflictView::~ConflictView</definition>
-        <argsstring>() override=default</argsstring>
+        <argsstring>() override</argsstring>
         <name>~ConflictView</name>
         <qualifiedname>ConflictView::~ConflictView</qualifiedname>
         <briefdescription>
-<para>Default destructor. </para>
+<para>Detaches the root state listener on destruction. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConflictView.h" line="29" column="5"/>
+        <location file="Source/ConflictView.h" line="33" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="class_conflict_view_1a3a76550c7ac1fc61b037ea216432a5ea" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_conflict_view_1a3c1bff07f2233a9f004f2445ca2364a6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void ConflictView::resized</definition>
+        <definition>void ConflictView::visibilityChanged</definition>
         <argsstring>() override</argsstring>
-        <name>resized</name>
-        <qualifiedname>ConflictView::resized</qualifiedname>
+        <name>visibilityChanged</name>
+        <qualifiedname>ConflictView::visibilityChanged</qualifiedname>
         <briefdescription>
-<para>Lays out the version labels and <computeroutput><ref refid="class_console_view" kindref="compound">ConsoleView</ref></computeroutput> panes. </para>
+<para>Syncs active pane keyboard focus when the view becomes visible. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConflictView.h" line="32" column="10"/>
+        <location file="Source/ConflictView.h" line="36" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_conflict_view_1a3e571f5438736a926609d52f0ce0a51b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -170,7 +255,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConflictView.h" line="38" column="10"/>
+        <location file="Source/ConflictView.h" line="42" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_conflict_view_1a03dc535906a9c8dee74bb1a42f66c4ca" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>juce::ValueTree</type>
@@ -179,19 +264,81 @@
         <name>getFile</name>
         <qualifiedname>ConflictView::getFile</qualifiedname>
         <briefdescription>
-<para>Returns the currently selected conflicted file <computeroutput>ValueTree</computeroutput> child. </para>
+<para>Returns the currently selected conflicted file entry. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>Selected conflict file node, or an invalid tree when empty. </para>
+<para><simplesect kind="return"><para>Selected file <computeroutput>juce::ValueTree</computeroutput>, or invalid when empty. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConflictView.h" line="44" column="21"/>
+        <location file="Source/ConflictView.h" line="48" column="21"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_conflict_view_1af6e14c605bb0aceb7fc592b67c90a6bb" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::unique_ptr&lt; jam::OwnedComponent &gt;</type>
+        <definition>std::unique_ptr&lt; jam::OwnedComponent &gt; ConflictView::createChild</definition>
+        <argsstring>(jam::UUID uuid) override</argsstring>
+        <name>createChild</name>
+        <qualifiedname>ConflictView::createChild</qualifiedname>
+        <param>
+          <type>jam::UUID</type>
+          <declname>uuid</declname>
+        </param>
+        <briefdescription>
+<para>Creates the next version pane when splitting a new matrix cell. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>uuid</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique identifier assigned by <computeroutput>jam::MatrixComponent</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Newly constructed version pane. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConflictView.h" line="59" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="class_conflict_view_1ae80eb1b46e604ba6a0361ea741c1d6b1" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::unique_ptr&lt; jam::OwnedComponent &gt;</type>
+        <definition>std::unique_ptr&lt; jam::OwnedComponent &gt; ConflictView::createChild</definition>
+        <argsstring>(const juce::ValueTree &amp;row) override</argsstring>
+        <name>createChild</name>
+        <qualifiedname>ConflictView::createChild</qualifiedname>
+        <param>
+          <type>const juce::ValueTree &amp;</type>
+          <declname>row</declname>
+        </param>
+        <briefdescription>
+<para>Reconstructs a version pane from an existing matrix row. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>row</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Persisted matrix child <computeroutput>juce::ValueTree</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reconstructed version pane. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConflictView.h" line="66" column="21"/>
+      </memberdef>
       <memberdef kind="function" id="class_conflict_view_1a4ebc1799a035dd9c4b5dd42fcb0a90ee" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void ConflictView::valueTreePropertyChanged</definition>
@@ -207,26 +354,31 @@
           <declname>property</declname>
         </param>
         <briefdescription>
+<para>Bridges <computeroutput>Id::focusedPane</computeroutput> updates between <computeroutput>Id::conflictMatrix</computeroutput> and <computeroutput>TITModel::state</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>tree</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Modified <computeroutput>juce::ValueTree</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>property</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Identifier of the changed property. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConflictView.h" line="50" column="10"/>
-      </memberdef>
-      <memberdef kind="function" id="class_conflict_view_1a9148101c955204de16c93cdd8d51eca8" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void ConflictView::setLabels</definition>
-        <argsstring>()</argsstring>
-        <name>setLabels</name>
-        <qualifiedname>ConflictView::setLabels</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/ConflictView.h" line="51" column="10"/>
+        <location file="Source/ConflictView.h" line="73" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_conflict_view_1af4a5f23dd0a1d652b382045d537583b0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -235,16 +387,17 @@
         <name>setFocus</name>
         <qualifiedname>ConflictView::setFocus</qualifiedname>
         <briefdescription>
+<para>Applies keyboard focus to the child pane matching <computeroutput>Id::focusedPane</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConflictView.h" line="52" column="10"/>
+        <location file="Source/ConflictView.h" line="76" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Displays base, ours, and theirs version panes for the selected conflicted file. </para>
+<para>Displays conflicted files alongside Base, Ours, and Theirs read-only version panes. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
@@ -254,19 +407,9 @@
         <link refid="class_conflict_view"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="3" relation="public-inheritance">
-        </childnode>
-        <childnode refid="4" relation="private-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>jam::Model::Component&lt; ConflictView &gt;</label>
       </node>
       <node id="2">
-        <label>juce::Component</label>
-      </node>
-      <node id="4">
-        <label>juce::ValueTree::Listener</label>
+        <label>jam::MatrixComponent</label>
       </node>
     </inheritancegraph>
     <collaborationgraph>
@@ -275,35 +418,31 @@
         <link refid="class_conflict_view"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="3" relation="public-inheritance">
-        </childnode>
-        <childnode refid="4" relation="private-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>jam::Model::Component&lt; ConflictView &gt;</label>
       </node>
       <node id="2">
-        <label>juce::Component</label>
-      </node>
-      <node id="4">
-        <label>juce::ValueTree::Listener</label>
+        <label>jam::MatrixComponent</label>
       </node>
     </collaborationgraph>
-    <location file="Source/ConflictView.h" line="16" column="1" bodyfile="Source/ConflictView.h" bodystart="19" bodyend="60"/>
+    <location file="Source/ConflictView.h" line="15" column="1" bodyfile="Source/ConflictView.h" bodystart="16" bodyend="85"/>
     <listofallmembers>
-      <member refid="class_conflict_view_1ac478a5e8e5c4ce777fa70a89e7c2276a" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>ConflictView</name></member>
+      <member refid="class_conflict_view_1a7d95aac8392165e9b98bbdf741b0660e" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>ConflictView</name></member>
+      <member refid="class_conflict_view_1af6e14c605bb0aceb7fc592b67c90a6bb" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>createChild</name></member>
+      <member refid="class_conflict_view_1ae80eb1b46e604ba6a0361ea741c1d6b1" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>createChild</name></member>
+      <member refid="class_conflict_view_1a644cd3985d9c0f48933b28e1b9126dbe" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>filesUuid</name></member>
       <member refid="class_conflict_view_1a3e571f5438736a926609d52f0ce0a51b" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>focusGained</name></member>
       <member refid="class_conflict_view_1a03dc535906a9c8dee74bb1a42f66c4ca" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>getFile</name></member>
-      <member refid="class_conflict_view_1a91ea29fbbde3b3562450d0c1ff1e82d7" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>labelRows</name></member>
-      <member refid="class_conflict_view_1aa6dff35e25d3bd64ef3bdd12278a7a17" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>labels</name></member>
+      <member refid="class_conflict_view_1a7df8885afdfe89be33bbf4003afa3d13" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>nextVersionIndex</name></member>
       <member refid="class_conflict_view_1a081f993a587e35a74f3c2250c9cb444b" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>numPanes</name></member>
-      <member refid="class_conflict_view_1a3a76550c7ac1fc61b037ea216432a5ea" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>resized</name></member>
+      <member refid="class_conflict_view_1a2c6d34966f93558d3a2b2e106b80a20f" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>numVersions</name></member>
       <member refid="class_conflict_view_1af4a5f23dd0a1d652b382045d537583b0" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>setFocus</name></member>
-      <member refid="class_conflict_view_1a9148101c955204de16c93cdd8d51eca8" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>setLabels</name></member>
       <member refid="class_conflict_view_1a4ebc1799a035dd9c4b5dd42fcb0a90ee" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>valueTreePropertyChanged</name></member>
-      <member refid="class_conflict_view_1a5dd2afc8a7a7488110a336a32445bfc1" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>versions</name></member>
-      <member refid="class_conflict_view_1a9054564428f5637dd470520c10aaab7b" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>~ConflictView</name></member>
+      <member refid="class_conflict_view_1a42e27cf4a1f78365bc744a8fb5b5afb0" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>VersionEvents</name></member>
+      <member refid="class_conflict_view_1a35b4b27a61dc604894070866b049c31a" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>versionEvents</name></member>
+      <member refid="class_conflict_view_1a45a7e60f9f9740d94e1c5a07129981df" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>VersionGetters</name></member>
+      <member refid="class_conflict_view_1aa05ebe245bd3beeb61093426fd9f85a3" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>versionGetters</name></member>
+      <member refid="class_conflict_view_1a02c825f0f771155d5ad400671bb61748" prot="private" virt="non-virtual"><scope>ConflictView</scope><name>versionUuids</name></member>
+      <member refid="class_conflict_view_1a3c1bff07f2233a9f004f2445ca2364a6" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>visibilityChanged</name></member>
+      <member refid="class_conflict_view_1a799a17d79e02dc66ba63de5aa1d83e3d" prot="public" virt="non-virtual"><scope>ConflictView</scope><name>~ConflictView</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

@@ -251,7 +251,7 @@ void TITGitProcessor::readRebase (const juce::String& range)
             const auto fields (getFields (record));
 
             addRecord (recordLevel, jam::Format::toType (Id::commit),
-                       { { Id::id, fields[hashField] }, { Id::value, fields[valueField] }, { Id::attribute, text::Rebase::pick }, { Id::text, fields[messageField] } });
+                       { { Id::id, fields[hashField] }, { Id::shortHash, getShortHash (fields[hashField]) }, { Id::value, fields[valueField] }, { Id::attribute, text::Rebase::pick }, { Id::text, fields[messageField] } });
         }
 
         addRecord (recordLevel, jam::Format::toType (Id::rebase), {});
@@ -620,7 +620,7 @@ std::vector<TITGitProcessor::FileEntry> TITGitProcessor::getFileEntries (std::st
 
     for (const auto& line : juce::StringArray::fromLines (jam::Strings::fromView (body).trim()))
     {
-        if (line.startsWithChar (':'))
+        if (line.startsWithChar (Chars::colon))
         {
             const auto parts (juce::StringArray::fromTokens (line, tab, {}));
 
@@ -649,8 +649,8 @@ std::vector<TITGitProcessor::FileEntry> TITGitProcessor::getFileEntries (std::st
 
                 if (arrowIdx >= 0)
                 {
-                    const auto braceOpen { filePath.indexOfChar ('{') };
-                    const auto braceClose { filePath.indexOfChar ('}') };
+                    const auto braceOpen { filePath.indexOfChar (Chars::openBrace) };
+                    const auto braceClose { filePath.indexOfChar (Chars::closeBrace) };
 
                     if (braceOpen >= 0 and braceClose > braceOpen)
                         filePath = filePath.substring (0, braceOpen) + filePath.substring (arrowIdx + 4, braceClose) + filePath.substring (braceClose + 1);
@@ -934,7 +934,9 @@ std::string TITGitProcessor::getSplitDiff (std::string_view unifiedDiff, int tot
             {
                 index += 2;
 
-                while (index < line.size() and line.at (index) != 'm')
+                while (index < line.size() and line.at (index) != static_cast<char> (Chars::lowerM))
+                    ++index;
+                while (index < line.size() and line.at (index) != static_cast<char> (Chars::lowerM))
                     ++index;
             }
             else
@@ -992,20 +994,18 @@ std::string TITGitProcessor::getSplitDiff (std::string_view unifiedDiff, int tot
         const auto rawLine { end == std::string_view::npos ? unifiedDiff.substr (pos) : unifiedDiff.substr (pos, end - pos) };
         const auto line { stripAnsi (rawLine) };
 
-        if (not line.empty() and line.at (0) == '-' and not (line.size() >= 3 and line.at (1) == '-' and line.at (2) == '-'))
+        if (not line.empty() and line.at (0) == static_cast<char> (Chars::dash) and not (line.size() >= 3 and line.at (1) == static_cast<char> (Chars::dash) and line.at (2) == static_cast<char> (Chars::dash)))
             removed.push_back (line);
-        else if (not line.empty() and line.at (0) == '+' and not (line.size() >= 3 and line.at (1) == '+' and line.at (2) == '+'))
+        else if (not line.empty() and line.at (0) == static_cast<char> (Chars::plus) and not (line.size() >= 3 and line.at (1) == static_cast<char> (Chars::plus) and line.at (2) == static_cast<char> (Chars::plus)))
             added.push_back (line);
         else
         {
             flushPair();
 
-            if (line.size() >= 2 and line.at (0) == '@' and line.at (1) == '@')
+            if (line.size() >= 2 and line.at (0) == static_cast<char> (Chars::at) and line.at (1) == static_cast<char> (Chars::at))
                 result += cyanSeq + line + resetSeq + static_cast<char> (Chars::newline);
             else if (line.rfind ("diff ", 0) == 0 or line.rfind ("--- ", 0) == 0 or line.rfind ("+++ ", 0) == 0)
                 result += boldSeq + line + resetSeq + static_cast<char> (Chars::newline);
-            else
-                result += padOrClip (line) + sep + padOrClip (line) + static_cast<char> (Chars::newline);
         }
 
         pos = end == std::string_view::npos ? unifiedDiff.size() : end + 1;
@@ -1051,7 +1051,7 @@ void TITGitProcessor::addBranch (const juce::File& directory, const juce::String
     addRecord (recordLevel, jam::Format::toType (Id::branch),
                { { Id::id, fields[nameField] },
                  { Id::value, fields[nameField] },
-                 { Id::attribute, isCurrent ? text::Branch::currentMark + space + tracking : tracking },
+                 { Id::attribute, isCurrent ? juce::String::fromUTF8 (text::Branch::currentMark) + space + tracking : tracking },
                  { Id::text, getBranchDetails (fields, isCurrent) },
                  { Id::isCurrent, isCurrent ? 1 : 0 },
                  { Id::pushedCount, pushedCount } });
@@ -1065,7 +1065,7 @@ juce::String TITGitProcessor::getBranchDetails (const juce::StringArray& fields,
     const juce::StringArray lines {
         text::Branch::heading,
         juce::String { text::Branch::name }.replaceFirstOccurrenceOf (text::Reading::hashPlaceholder, fields[nameField]),
-        isCurrent ? text::Branch::statusCurrent : text::Branch::statusOther,
+        juce::String::fromUTF8 (isCurrent ? text::Branch::statusCurrent : text::Branch::statusOther),
         upstream,
         juce::String {},
         text::Branch::tipHeading,

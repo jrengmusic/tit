@@ -46,7 +46,7 @@ bool CommitInspectModal::keyPressed (const juce::KeyPress& key)
     const auto ch { key.getTextCharacter() };
     const auto code { key.getKeyCode() };
 
-    if (code == juce::KeyPress::escapeKey or ch == 'q' or ch == 'K')
+    if (code == juce::KeyPress::escapeKey or ch == Chars::lowerQ or ch == Chars::upperK)
     {
         state.setProperty (Id::activeModal, static_cast<int> (map::HistoryModal::none), nullptr);
         return true;
@@ -54,13 +54,13 @@ bool CommitInspectModal::keyPressed (const juce::KeyPress& key)
 
     if (const auto commit { TITModel::getActiveCommit (state) }; commit.isValid())
     {
-        if (ch == 'y')
+        if (ch == Chars::lowerY)
         {
             state.setProperty (Id::clipboardText, commit.getProperty (Id::shortHash).toString(), nullptr);
             return true;
         }
 
-        if (ch == 'Y')
+        if (ch == Chars::upperY)
         {
             state.setProperty (Id::clipboardText, commit.getProperty (Id::id).toString(), nullptr);
             return true;
@@ -69,7 +69,6 @@ bool CommitInspectModal::keyPressed (const juce::KeyPress& key)
 
     return false;
 }
-
 void CommitInspectModal::valueTreePropertyChanged (juce::ValueTree&, const juce::Identifier& property)
 {
     if (property == Id::activeModal and static_cast<int> (state.getProperty (Id::activeModal, 0)) == map::HistoryModal::commitInspect)
@@ -99,6 +98,7 @@ void CommitInspectModal::setContent()
     if (author.isNotEmpty())  lines.add ("Author:  " + author + (email.isNotEmpty() ? " <" + email + ">" : juce::String {}));
     if (isoDate.isNotEmpty()) lines.add ("Date:    " + isoDate + (relDate.isNotEmpty() ? " (" + relDate + ")" : juce::String {}));
     if (refs.isNotEmpty())    lines.add ("Refs:    " + refs);
+    const auto separatorLength { jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::modalSeparatorLength) };
 
     lines.add (juce::String::repeatedString (text::Header::separator, separatorLength));
     lines.add (subject);
