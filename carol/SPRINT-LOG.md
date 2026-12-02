@@ -113,6 +113,39 @@
 
 ## SPRINT HISTORY
 
+## Sprint 32: History Pane Focus Consistency and Bare Escape Dispatch Fix ✅
+
+**Date:** 2026-12-02
+**Duration:** 00:18
+
+### Agents Participated
+- CONDUCTOR: Gemini — Traced pane focus asymmetry across `TimelinePane`, `FilesPane`, and `ViewerPane`, traced bare `Esc` buffering in `jam::TerminalAppProcessor`, and applied fixes in `jam` and `tit`.
+
+### Files Modified (3 total)
+- `../jam/jam_tui/processor/jam_TerminalAppProcessor.cpp:119-128` — Start `endsWithStrictPrefix()` at `minPrefixLength { 2 }` (`\x1b[`) so bare `Esc` (`\x1b`) dispatches immediately instead of waiting for a split CSI/paste/SGR prefix.
+- `Source/TimelinePane.cpp:94-98` — Remove `l` and `Right` from pane-focus switch; keep `Return` to enter `FilesPane`.
+- `Source/FilesPane.cpp:154-158` — Keep `h` and `Left` bound only to `fileTree.collapseOrSelectParent()`, and keep `Return` bound to `fileTree.toggleOrActivateSelected()`. `ctrl+h`, `ctrl+l`, and `Tab` own pane focus across all History panes.
+
+### Alignment Check
+- [x] BLESSED principles followed
+- [x] NAMES.md adhered
+- [x] MANIFESTO.md principles applied
+
+### Problems Solved
+- Bare `Esc` in History Explorer did not return to menu because `endsWithStrictPrefix()` matched length `1` (`\x1b`) against `\x1b[200~` and `\x1b[<`, keeping `hasMoreInput` true in `TerminalKeyboard::getKeyLength()`. Fixed by requiring `minPrefixLength { 2 }`.
+- `l` in `TimelinePane` moved focus to `FilesPane` while `h` in `FilesPane` collapsed folders first and `h` in `ViewerPane` never moved focus left. Fixed by restricting pane focus changes to `ctrl+h`, `ctrl+l`, and `Tab`, with `Return` entering `FilesPane` or `ViewerPane`.
+
+### State for Continuation
+- Changes are edited on disk and not yet rebuilt or committed (`tit`: `Source/TimelinePane.cpp`, `Source/FilesPane.cpp`; `jam`: `jam_tui/processor/jam_TerminalAppProcessor.cpp`).
+- Verify `Esc` returns from History Explorer to menu and `ctrl+h`/`ctrl+l`/`Tab` switch panes after rebuilding `tit`.
+
+### Debts Paid
+- None
+
+### Debts Deferred
+- None
+
+---
 ## Sprint 31: Native JUCE Ellipsis Truncation, DEC 2026 Sync-Output Fix, Parallel Subsecond Init, Dedicated Fetch Lane, Coalesced Flushes, Vivid Green Palette & Dual-Subagent Audit ✅
 
 **Date:** 2026-12-01  

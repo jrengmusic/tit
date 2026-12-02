@@ -152,18 +152,9 @@ bool FilesPane::keyPressed (const juce::KeyPress& key)
         }
 
         if (ch == 'h' or code == juce::KeyPress::leftKey)
-        {
-            if (fileTree.collapseOrSelectParent())
-                return true;
+            return fileTree.collapseOrSelectParent();
 
-            if (static_cast<int> (model.state.getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::browse)
-            {
-                model.state.setProperty (Id::focusedPane, static_cast<int> (map::Pane::records), nullptr);
-                return true;
-            }
-        }
-
-        if (ch == 'l' or code == juce::KeyPress::rightKey or code == juce::KeyPress::returnKey)
+        if (code == juce::KeyPress::returnKey)
             return fileTree.toggleOrActivateSelected();
     }
 

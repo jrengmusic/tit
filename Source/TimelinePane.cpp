@@ -91,7 +91,7 @@ bool TimelinePane::keyPressed (const juce::KeyPress& key)
             return true;
         }
 
-        if (ch == 'l' or code == juce::KeyPress::rightKey or code == juce::KeyPress::returnKey)
+        if (code == juce::KeyPress::returnKey)
         {
             model.state.setProperty (Id::focusedPane, static_cast<int> (map::Pane::files), nullptr);
             return true;
