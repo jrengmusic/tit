@@ -105,6 +105,20 @@
         </inbodydescription>
         <location file="Source/TITView.h" line="136" column="15" bodyfile="Source/TITView.h" bodystart="136" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="class_t_i_t_view_1a0695e966d7f72b4c1d901bd0b50cc8d5" prot="private" static="no" mutable="no">
+        <type><ref refid="class_input_view" kindref="compound">InputView</ref></type>
+        <definition>InputView TITView::remoteInputView</definition>
+        <argsstring></argsstring>
+        <name>remoteInputView</name>
+        <qualifiedname>TITView::remoteInputView</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TITView.h" line="137" column="15" bodyfile="Source/TITView.h" bodystart="137" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1ad2c67b9307f44b02dd256187317d3b0c" prot="private" static="no" mutable="no">
         <type><ref refid="class_history_view" kindref="compound">HistoryView</ref></type>
         <definition>HistoryView TITView::historyView</definition>
@@ -117,7 +131,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="137" column="17" bodyfile="Source/TITView.h" bodystart="137" bodyend="-1"/>
+        <location file="Source/TITView.h" line="138" column="17" bodyfile="Source/TITView.h" bodystart="138" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1ab46a070290a1d0ff44452fd5dc4a1742" prot="private" static="no" mutable="no">
         <type><ref refid="class_branch_view" kindref="compound">BranchView</ref></type>
@@ -131,7 +145,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="138" column="16" bodyfile="Source/TITView.h" bodystart="138" bodyend="-1"/>
+        <location file="Source/TITView.h" line="139" column="16" bodyfile="Source/TITView.h" bodystart="139" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1a2737d357499df19649ad638df831e90a" prot="private" static="no" mutable="no">
         <type><ref refid="class_conflict_view" kindref="compound">ConflictView</ref></type>
@@ -145,7 +159,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="139" column="18" bodyfile="Source/TITView.h" bodystart="139" bodyend="-1"/>
+        <location file="Source/TITView.h" line="140" column="18" bodyfile="Source/TITView.h" bodystart="140" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1afcb0d1d9c5b0a292dd34499047490463" prot="private" static="no" mutable="no">
         <type><ref refid="class_rebase_view" kindref="compound">RebaseView</ref></type>
@@ -159,7 +173,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="140" column="16" bodyfile="Source/TITView.h" bodystart="140" bodyend="-1"/>
+        <location file="Source/TITView.h" line="141" column="16" bodyfile="Source/TITView.h" bodystart="141" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1a0c12d27e42b65f346130418bc6fe3e50" prot="private" static="no" mutable="no">
         <type><ref refid="class_setup_wizard_view" kindref="compound">SetupWizardView</ref></type>
@@ -173,7 +187,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="141" column="21" bodyfile="Source/TITView.h" bodystart="141" bodyend="-1"/>
+        <location file="Source/TITView.h" line="142" column="21" bodyfile="Source/TITView.h" bodystart="142" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1a555db81d9834cd59e224f5b855a9f517" prot="private" static="no" mutable="no">
         <type>juce::ScopedMessageBox</type>
@@ -187,7 +201,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="142" column="28" bodyfile="Source/TITView.h" bodystart="142" bodyend="-1"/>
+        <location file="Source/TITView.h" line="143" column="28" bodyfile="Source/TITView.h" bodystart="143" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -730,7 +744,7 @@
         <label>juce::ApplicationCommandTarget</label>
       </node>
     </collaborationgraph>
-    <location file="Source/TITView.h" line="28" column="1" bodyfile="Source/TITView.h" bodystart="31" bodyend="145"/>
+    <location file="Source/TITView.h" line="28" column="1" bodyfile="Source/TITView.h" bodystart="31" bodyend="146"/>
     <listofallmembers>
       <member refid="class_t_i_t_view_1ab46a070290a1d0ff44452fd5dc4a1742" prot="private" virt="non-virtual"><scope>TITView</scope><name>branchView</name></member>
       <member refid="class_t_i_t_view_1a4c017ffc2144cbd2acea12fe7a74f61e" prot="private" virt="non-virtual"><scope>TITView</scope><name>commandIds</name></member>
@@ -759,6 +773,7 @@
       <member refid="class_t_i_t_view_1a31ae7f12a2a4d47d510fa0d2897d3bd9" prot="public" virt="non-virtual"><scope>TITView</scope><name>perform</name></member>
       <member refid="class_t_i_t_view_1afcb0d1d9c5b0a292dd34499047490463" prot="private" virt="non-virtual"><scope>TITView</scope><name>rebaseView</name></member>
       <member refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" prot="private" virt="non-virtual"><scope>TITView</scope><name>registerEvents</name></member>
+      <member refid="class_t_i_t_view_1a0695e966d7f72b4c1d901bd0b50cc8d5" prot="private" virt="non-virtual"><scope>TITView</scope><name>remoteInputView</name></member>
       <member refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" prot="public" virt="non-virtual"><scope>TITView</scope><name>resized</name></member>
       <member refid="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" prot="private" virt="non-virtual"><scope>TITView</scope><name>setActiveView</name></member>
       <member refid="class_t_i_t_view_1adad2fd10d9ff0c06da38020e65579a45" prot="private" virt="non-virtual"><scope>TITView</scope><name>setHeaderRowsVisible</name></member>

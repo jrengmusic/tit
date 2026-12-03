@@ -6,6 +6,20 @@
     <basecompoundref prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
     <includes refid="_input_view_8h" local="no">InputView.h</includes>
     <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_input_view_1afe25cd6b87a78f104645ba6129c0631e" prot="private" static="no" mutable="no">
+        <type>juce::Identifier</type>
+        <definition>juce::Identifier InputView::propertyId</definition>
+        <argsstring></argsstring>
+        <name>propertyId</name>
+        <qualifiedname>InputView::propertyId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/InputView.h" line="67" column="22" bodyfile="Source/InputView.h" bodystart="67" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="variable" id="class_input_view_1a61ba3ec6e0894e7e531e34d72c1c57d1" prot="private" static="no" mutable="no">
         <type>jam::TextEditor</type>
         <definition>jam::TextEditor InputView::editor</definition>
@@ -18,19 +32,24 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="67" column="21" bodyfile="Source/InputView.h" bodystart="67" bodyend="-1"/>
+        <location file="Source/InputView.h" line="69" column="21" bodyfile="Source/InputView.h" bodystart="69" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="class_input_view_1aba9e0d1881849c9bd74c3637974c2691" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_input_view_1ab1f5283d70abccdc763c61d544ad6ff2" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>InputView::InputView</definition>
-        <argsstring>(TITModel &amp;modelToUse)</argsstring>
+        <argsstring>(TITModel &amp;modelToUse, juce::Identifier textPropertyId=Id::text)</argsstring>
         <name>InputView</name>
         <qualifiedname>InputView::InputView</qualifiedname>
         <param>
           <type><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref> &amp;</type>
           <declname>modelToUse</declname>
+        </param>
+        <param>
+          <type>juce::Identifier</type>
+          <declname>textPropertyId</declname>
+          <defval>Id::text</defval>
         </param>
         <briefdescription>
 <para>Constructs the input pane and binds its <computeroutput>jam::TextEditor</computeroutput> to <computeroutput>modelToUse</computeroutput>. </para>
@@ -41,7 +60,15 @@
 <parametername>modelToUse</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Shared application model owning <computeroutput>Id::terminalInput</computeroutput> and <computeroutput>Id::text</computeroutput>. </para>
+<para>Shared application model owning <computeroutput>Id::terminalInput</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>textPropertyId</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Property identifier on <computeroutput>model.state</computeroutput> mirrored from the editor text. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -49,7 +76,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="26" column="14"/>
+        <location file="Source/InputView.h" line="27" column="14"/>
       </memberdef>
       <memberdef kind="function" id="class_input_view_1a7a321aa4cee4957bce205d6244cdc900" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -64,7 +91,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="29" column="5"/>
+        <location file="Source/InputView.h" line="30" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_input_view_1ab36f50185bdbd76d5439ac10c2082414" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -79,7 +106,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="32" column="10"/>
+        <location file="Source/InputView.h" line="33" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_input_view_1a993a7f3a46ce24fd453e09c4f6ac279d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -108,7 +135,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="38" column="10"/>
+        <location file="Source/InputView.h" line="39" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_input_view_1a507b82d5cf944d5ec47a2b69cee7ee49" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -151,7 +178,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="45" column="10"/>
+        <location file="Source/InputView.h" line="46" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_input_view_1aae78b41cd4ae6c457f5fedcd0bfcc3db" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>juce::String</type>
@@ -169,7 +196,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="51" column="18"/>
+        <location file="Source/InputView.h" line="52" column="18"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -200,7 +227,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="57" column="17"/>
+        <location file="Source/InputView.h" line="58" column="17"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -243,7 +270,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/InputView.h" line="65" column="10"/>
+        <location file="Source/InputView.h" line="66" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -284,12 +311,13 @@
         <label>juce::ValueTree::Listener</label>
       </node>
     </collaborationgraph>
-    <location file="Source/InputView.h" line="18" column="1" bodyfile="Source/InputView.h" bodystart="20" bodyend="70"/>
+    <location file="Source/InputView.h" line="18" column="1" bodyfile="Source/InputView.h" bodystart="20" bodyend="72"/>
     <listofallmembers>
       <member refid="class_input_view_1a61ba3ec6e0894e7e531e34d72c1c57d1" prot="private" virt="non-virtual"><scope>InputView</scope><name>editor</name></member>
       <member refid="class_input_view_1a993a7f3a46ce24fd453e09c4f6ac279d" prot="public" virt="non-virtual"><scope>InputView</scope><name>focusGained</name></member>
       <member refid="class_input_view_1aae78b41cd4ae6c457f5fedcd0bfcc3db" prot="public" virt="non-virtual"><scope>InputView</scope><name>getText</name></member>
-      <member refid="class_input_view_1aba9e0d1881849c9bd74c3637974c2691" prot="public" virt="non-virtual"><scope>InputView</scope><name>InputView</name></member>
+      <member refid="class_input_view_1ab1f5283d70abccdc763c61d544ad6ff2" prot="public" virt="non-virtual"><scope>InputView</scope><name>InputView</name></member>
+      <member refid="class_input_view_1afe25cd6b87a78f104645ba6129c0631e" prot="private" virt="non-virtual"><scope>InputView</scope><name>propertyId</name></member>
       <member refid="class_input_view_1a3cb6c4d0e01bf2e102485dcd22230ca7" prot="public" virt="non-virtual"><scope>InputView</scope><name>registerPromptMode</name></member>
       <member refid="class_input_view_1ab36f50185bdbd76d5439ac10c2082414" prot="public" virt="non-virtual"><scope>InputView</scope><name>resized</name></member>
       <member refid="class_input_view_1a507b82d5cf944d5ec47a2b69cee7ee49" prot="public" virt="non-virtual"><scope>InputView</scope><name>setDocument</name></member>

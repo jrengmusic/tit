@@ -92,15 +92,15 @@ static juce::String getTimelineDescription (const juce::ValueTree& git)
 
     const auto ahead { static_cast<int> (git.getProperty (Id::commitsAhead)) };
     const auto behind { static_cast<int> (git.getProperty (Id::commitsBehind)) };
+    const auto hasRemote { static_cast<int> (git.getProperty (Id::remote)) == map::Remote::hasRemote };
     const std::array<juce::String, 5> texts {
-        juce::String::fromUTF8 (text::Header::noRemoteDescription),
+        juce::String::fromUTF8 (hasRemote ? text::Header::remoteNoCommits : text::Header::noRemoteDescription),
         juce::String::fromUTF8 (text::Header::inSyncDescription),
         juce::String { ahead } + space + juce::String::fromUTF8 (text::Header::aheadDescription),
         juce::String { behind } + space + juce::String::fromUTF8 (text::Header::behindDescription),
         juce::String { ahead } + juce::String::fromUTF8 (text::Header::divergedAheadMark) + space
             + juce::String { behind } + juce::String::fromUTF8 (text::Header::divergedBehindMark)
     };
-
     return texts.at (static_cast<size_t> (static_cast<int> (git.getProperty (Id::timeline))));
 }
 
@@ -126,7 +126,7 @@ static std::string_view getFooterHint (const juce::ValueTree& state)
         { map::EditorMode::rebaseList, { text::Footer::rebaseList, text::Footer::rebaseList } },
         { map::EditorMode::menuPreferences, { text::Footer::preferences, text::Footer::preferences } },
         { map::EditorMode::email, { text::Footer::input, text::Footer::input } },
-        { map::EditorMode::initialBranchName, { text::Footer::input, text::Footer::input } },
+        { map::EditorMode::initialBranchName, { text::Footer::inputDual, text::Footer::invalidUrl } },
         { map::EditorMode::repositoryName, { text::Footer::input, text::Footer::input } },
         { map::EditorMode::repositoryUrl, { text::Footer::input, text::Footer::invalidUrl } },
         { map::EditorMode::remoteUrl, { text::Footer::input, text::Footer::invalidUrl } },
@@ -149,6 +149,11 @@ static std::string_view getFooterHint (const juce::ValueTree& state)
         };
         map.add (map::EditorMode::repositoryUrl, isInvalidUrl);
         map.add (map::EditorMode::remoteUrl, isInvalidUrl);
+        map.add (map::EditorMode::initialBranchName, [] (int, const juce::ValueTree& s)
+        {
+            const auto remote { s.getProperty (Id::remoteUrl).toString().trim() };
+            return remote.isNotEmpty() and not TITGitProcessor::isValidUrl (remote);
+        });
         return map;
     }());
 
@@ -231,18 +236,76 @@ void TITProcessor::runGit (const juce::StringArray& commandLines, const juce::St
     git.run (commandLines, fallbackCommandLines);
 }
 
+static std::string_view getInputError (juce::CommandID commandId, const juce::String& value)
+{
+    static const jam::HashMap<juce::CommandID, const char*> emptyErrors {
+        { map::CommandId::inputSubmit, text::Footer::commitMessageEmpty },
+        { map::CommandId::rewordSubmit, text::Footer::commitMessageEmpty },
+        { map::CommandId::newBranchNameSubmit, text::Footer::branchNameEmpty },
+        { map::CommandId::initialBranchNameSubmit, text::Footer::branchNameEmpty },
+        { map::CommandId::repositoryNameSubmit, text::Repository::directoryNameEmpty },
+        { map::CommandId::repositoryUrlSubmit, text::Repository::urlEmpty },
+        { map::CommandId::remoteUrlSubmit, text::Repository::remoteUrlEmpty },
+        { map::CommandId::emailSubmit, text::Setup::emailInvalid },
+    };
+
+    if (value.isEmpty() and emptyErrors.contains (commandId)) return emptyErrors.at (commandId);
+
+    static const auto formatErrors ([]
+    {
+        jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, std::string_view (const juce::String&)> map;
+        auto urlError = [] (juce::CommandID, const juce::String& s) -> std::string_view { return TITGitProcessor::isValidUrl (s) ? std::string_view {} : text::Repository::urlInvalid; };
+        auto branchError = [] (juce::CommandID, const juce::String& s) -> std::string_view { return TITGitProcessor::isValidBranchName (s) ? std::string_view {} : text::Repository::branchNameInvalid; };
+        map.add (map::CommandId::remoteUrlSubmit, urlError);
+        map.add (map::CommandId::repositoryUrlSubmit, urlError);
+        map.add (map::CommandId::initialBranchNameSubmit, branchError);
+        map.add (map::CommandId::newBranchNameSubmit, branchError);
+        map.add (map::CommandId::emailSubmit, [] (juce::CommandID, const juce::String& s) -> std::string_view { return s.contains (text::Setup::emailMark) and s.contains (text::Setup::domainMark) ? std::string_view {} : text::Setup::emailInvalid; });
+        return map;
+    }());
+
+    if (formatErrors.contains (commandId)) return formatErrors.get (commandId, value);
+    return {};
+}
+
 void TITProcessor::performInput (juce::CommandID commandId, std::string_view text)
 {
-    if (not text.empty() and inputCommands.contains (commandId))
+    if (inputCommands.contains (commandId))
     {
         const auto value { jam::Strings::fromView (text) };
-        const bool isUrlCommand { commandId == map::CommandId::remoteUrlSubmit
-                                  or commandId == map::CommandId::repositoryUrlSubmit };
+        auto error { getInputError (commandId, value) };
 
-        if (not isUrlCommand or TITGitProcessor::isValidUrl (value))
+        if (error.empty() and commandId == map::CommandId::initialBranchNameSubmit)
+        {
+            const auto remote { model->state.getProperty (Id::remoteUrl).toString().trim() };
+
+            if (remote.isNotEmpty() and not TITGitProcessor::isValidUrl (remote))
+                error = text::Repository::urlInvalid;
+        }
+
+        if (error.empty())
             inputCommands.get (commandId, value);
+        else
+            setAlert (text::Footer::invalidInput, error);
     }
 }
+static juce::String getShortcut (const juce::ValueTree& state, int commandId)
+{
+    if (commandId == map::CommandId::cancel) return {};
+
+    static const jam::HashMap<int, int> aliases {
+        { map::CommandId::pushAutoSync, map::CommandId::push },
+        { map::CommandId::removeRemote, map::CommandId::addRemote },
+        { map::CommandId::pullRebase, map::CommandId::addRemote },
+    };
+    const auto keyCommandId { aliases.contains (commandId) ? aliases.at (commandId) : commandId };
+    const jam::SharedInstance<map::CommandId> commandIds { std::in_place };
+    const auto keys { state.getChildWithName (jam::Format::toType (Id::keys)) };
+    const auto entry { keys.getChildWithName (jam::Format::toType (commandIds->get (keyCommandId))) };
+
+    return entry.getProperty (Id::value).toString();
+}
+
 static void addMenuItem (juce::ValueTree& menuTree, const jam::ConfigDocument& menuDoc,
                          const char* key, int commandId, bool isEnabled = true, std::string_view valueSuffix = {},
                          std::string_view labelOverride = {})
@@ -254,7 +317,6 @@ static void addMenuItem (juce::ValueTree& menuTree, const jam::ConfigDocument& m
     {
         const auto emoji { menuDoc.getTableValueView (*row, Id::emoji) };
         const auto baseLabel { not labelOverride.empty() ? labelOverride : menuDoc.getTableValueView (*row, Id::value) };
-        const auto shortcut { menuDoc.getTableValueView (*row, Id::shortcut) };
 
         std::string text;
         text.reserve (emoji.size() + baseLabel.size() + valueSuffix.size() + 8);
@@ -281,7 +343,6 @@ static void addMenuItem (juce::ValueTree& menuTree, const jam::ConfigDocument& m
                                                 { { Id::id, jam::Strings::fromView (key) },
                                                   { Id::command, commandId },
                                                   { Id::text, jam::Strings::fromView (text) },
-                                                  { Id::shortcut, jam::Strings::fromView (shortcut) },
                                                   { Id::isEnabled, isEnabled } } },
                               nullptr);
     }
@@ -393,14 +454,12 @@ bool TITProcessor::isCommandActive (juce::CommandID commandId) const
         { map::CommandId::newBranchNameSubmit, true },
         { map::CommandId::emailSubmit, true },
         { map::CommandId::rewordSubmit, true },
+        { map::CommandId::remoteUrlSubmit, true },
+        { map::CommandId::repositoryUrlSubmit, true },
     };
 
     if (alwaysActive.contains (commandId))
         return true;
-
-    if (commandId == map::CommandId::remoteUrlSubmit or commandId == map::CommandId::repositoryUrlSubmit)
-        return TITGitProcessor::isValidUrl (model->state.getProperty (Id::text).toString());
-
     const auto mode { static_cast<int> (model->state.getProperty (Id::mode)) };
 
     if (mode == map::EditorMode::history or mode == map::EditorMode::search)
@@ -551,6 +610,19 @@ void TITProcessor::setConfirmation (juce::CommandID commandId, int dialog,
 
     if (hasCancel)
         confirmation.setProperty (Id::cancel, jam::Strings::fromView (text::Footer::cancel), nullptr);
+
+    model->setChild (confirmation);
+    model->state.setProperty (Id::mode, static_cast<int> (map::EditorMode::confirmation), nullptr);
+}
+
+void TITProcessor::setAlert (std::string_view title, std::string_view description)
+{
+    juce::ValueTree confirmation { jam::Format::toType (Id::confirmation),
+                                   { { Id::command, 0 },
+                                     { Id::mode, static_cast<int> (model->state.getProperty (Id::mode)) },
+                                     { Id::title, jam::Strings::fromView (title) },
+                                     { Id::description, jam::Strings::fromView (description) },
+                                     { Id::yes, jam::Strings::fromView (text::Footer::ok) } } };
 
     model->setChild (confirmation);
     model->state.setProperty (Id::mode, static_cast<int> (map::EditorMode::confirmation), nullptr);
@@ -781,8 +853,14 @@ void TITProcessor::registerModeCommands()
 
     auto onMode = [this] (juce::CommandID id)
     {
+        const auto targetMode { modeCommands.at (id) };
+
         model->state.setProperty (Id::command, static_cast<int> (id), nullptr);
-        model->state.setProperty (Id::mode, modeCommands.at (id), nullptr);
+        model->state.setProperty (Id::text,
+                                  targetMode == map::EditorMode::initialBranchName ? juce::String { text::Repository::defaultBranch } : juce::String {},
+                                  nullptr);
+        model->state.setProperty (Id::remoteUrl, juce::String {}, nullptr);
+        model->state.setProperty (Id::mode, targetMode, nullptr);
     };
 
     for (const auto& [id, targetMode] : modeCommands)
@@ -1119,7 +1197,7 @@ void TITProcessor::registerEvents()
     auto onFooter = [this] (const juce::Identifier&, juce::ValueTree&) { setFooter(); };
 
     for (const auto& property : { Id::isQuitConfirmActive, Id::isClearConfirmActive, Id::message, Id::toastMessage,
-                                  Id::focusedPane, Id::isRemoteReachable, Id::text })
+                                  Id::focusedPane, Id::isRemoteReachable, Id::text, Id::remoteUrl })
         events.add (property, onFooter);
     events.add (Id::historyState, [this] (const juce::Identifier&, juce::ValueTree&)
     {
@@ -1357,6 +1435,10 @@ void TITProcessor::setMenu()
     if (modeMenus.contains (mode))
         modeMenus.get (mode, menuTree, menuDoc, model->state);
 
+    for (auto item : menuTree)
+        if (item.hasType (jam::Format::toType (Id::item)))
+            item.setProperty (Id::shortcut, getShortcut (model->state, static_cast<int> (item.getProperty (Id::command))), nullptr);
+
     const auto previousMenu { model->state.getChildWithName (jam::Format::toType (Id::menu)) };
     const auto previousIndex { static_cast<int> (previousMenu.getProperty (Id::selectedIndex, 0)) };
     const auto selectedIndex { mode == map::EditorMode::menuPreferences and menuTree.getNumChildren() > 0
@@ -1446,33 +1528,40 @@ void TITProcessor::registerHistoryCommands()
 
     inputCommands.add (map::CommandId::remoteUrlSubmit, [this] (juce::CommandID, const juce::String& value)
     {
+        const auto gitTree { getGitTree() };
         const auto pending { static_cast<juce::CommandID> (static_cast<int> (model->state.getProperty (Id::command))) };
         const auto remoteLine { pending == map::CommandId::switchRemote ? text::Git::remoteSetUrl : text::Git::remoteAdd };
+        const auto hasHead { gitTree.getProperty (Id::headHash).toString().isNotEmpty() };
 
-        runGit (TITGitProcessor::getRemoteLines (getGitTree(), remoteLine, value));
+        runGit (TITGitProcessor::getRemoteLines (gitTree, remoteLine, value),
+                hasHead ? juce::StringArray { TITGitProcessor::getPushLine (gitTree) } : juce::StringArray {});
     });
 
     inputCommands.add (map::CommandId::initialBranchNameSubmit, [this] (juce::CommandID, const juce::String& value)
     {
-        git.initRepository (value);
-        setModeFromOperation();
+        const auto remoteUrl { model->state.getProperty (Id::remoteUrl).toString().trim() };
+
+        git.setGitIgnore();
+        runGit (TITGitProcessor::getInitLines (value, remoteUrl));
     });
 
     inputCommands.add (map::CommandId::repositoryNameSubmit, [this] (juce::CommandID, const juce::String& value)
     {
         const auto pending { static_cast<juce::CommandID> (static_cast<int> (model->state.getProperty (Id::command))) };
+        const auto nextMode { pending == map::CommandId::cloneSubdir ? map::EditorMode::repositoryUrl : map::EditorMode::initialBranchName };
 
         git.setRepositoryDirectory (value);
-        model->state.setProperty (Id::mode,
-                                  static_cast<int> (pending == map::CommandId::cloneSubdir ? map::EditorMode::repositoryUrl
-                                                                                           : map::EditorMode::initialBranchName),
+        model->state.setProperty (Id::text,
+                                  nextMode == map::EditorMode::initialBranchName ? juce::String { text::Repository::defaultBranch } : juce::String {},
                                   nullptr);
+        model->state.setProperty (Id::remoteUrl, juce::String {}, nullptr);
+        model->state.setProperty (Id::mode, static_cast<int> (nextMode), nullptr);
     });
 
     inputCommands.add (map::CommandId::repositoryUrlSubmit, [this] (juce::CommandID, const juce::String& value)
     {
-        git.cloneRepository (value);
-        setModeFromOperation();
+        git.setCloneDirectory (value);
+        runGit (TITGitProcessor::getCloneLines (value));
     });
 
     auto onFocusNext = [this] (juce::CommandID)
@@ -1680,6 +1769,7 @@ void TITProcessor::registerBranchCommands()
 
     commands.add (map::CommandId::branchPickerAdd, [this] (juce::CommandID)
     {
+        model->state.setProperty (Id::text, juce::String {}, nullptr);
         model->state.setProperty (Id::mode, static_cast<int> (map::EditorMode::branchName), nullptr);
     });
 
@@ -1929,7 +2019,11 @@ void TITProcessor::registerRebaseCommands()
         const auto rebase { model->state.getChildWithName (jam::Format::toType (Id::rebase)) };
 
         if (rebase.getNumChildren() > 0)
+        {
+            const auto existingText { rebase.getChild (static_cast<int> (rebase.getProperty (Id::selectedIndex, 0))).getProperty (Id::text).toString() };
+            model->state.setProperty (Id::text, existingText, nullptr);
             model->state.setProperty (Id::mode, static_cast<int> (map::EditorMode::rebaseReword), nullptr);
+        }
     });
 
     inputCommands.add (map::CommandId::rewordSubmit, [this] (juce::CommandID, const juce::String& value)
@@ -2012,6 +2106,7 @@ void TITProcessor::registerSetupCommands()
             {
                 self.model->state.setProperty (Id::message, juce::String {}, nullptr);
                 self.model->state.setProperty (Id::setupStep, static_cast<int> (map::SetupStep::email), nullptr);
+                self.model->state.setProperty (Id::text, juce::String {}, nullptr);
                 self.model->state.setProperty (Id::mode, static_cast<int> (map::EditorMode::email), nullptr);
             });
 
@@ -2024,17 +2119,10 @@ void TITProcessor::registerSetupCommands()
 
     inputCommands.add (map::CommandId::emailSubmit, [this] (juce::CommandID, const juce::String& value)
     {
-        if (not value.contains (text::Setup::emailMark) or not value.contains (text::Setup::domainMark))
-        {
-            model->state.setProperty (Id::message, jam::Strings::fromView (text::Setup::emailInvalid), nullptr);
-        }
-        else
-        {
-            model->state.setProperty (Id::message, juce::String {}, nullptr);
-            model->state.setProperty (Id::setupStep, static_cast<int> (map::SetupStep::generate), nullptr);
-            model->state.setProperty (Id::mode, static_cast<int> (map::EditorMode::setupWizard), nullptr);
-            git.addSshKey (value);
-        }
+        model->state.setProperty (Id::message, juce::String {}, nullptr);
+        model->state.setProperty (Id::setupStep, static_cast<int> (map::SetupStep::generate), nullptr);
+        model->state.setProperty (Id::mode, static_cast<int> (map::EditorMode::setupWizard), nullptr);
+        git.addSshKey (value);
     });
 }
 

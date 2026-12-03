@@ -356,15 +356,16 @@
 <codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::PaneComponent<sp/>consolePane;</highlight></codeline>
 <codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::ConsoleView<sp/>consoleView;</highlight></codeline>
 <codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_input_view" kindref="compound">InputView</ref><sp/>inputView;</highlight></codeline>
-<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_history_view" kindref="compound">HistoryView</ref><sp/>historyView;</highlight></codeline>
-<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_branch_view" kindref="compound">BranchView</ref><sp/>branchView;</highlight></codeline>
-<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_conflict_view" kindref="compound">ConflictView</ref><sp/>conflictView;</highlight></codeline>
-<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_rebase_view" kindref="compound">RebaseView</ref><sp/>rebaseView;</highlight></codeline>
-<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_setup_wizard_view" kindref="compound">SetupWizardView</ref><sp/>setupWizardView;</highlight></codeline>
-<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/>juce::ScopedMessageBox<sp/>messageBox;</highlight></codeline>
-<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//==============================================================================</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/>JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR<sp/>(<ref refid="class_t_i_t_view" kindref="compound">TITView</ref>)</highlight></codeline>
-<codeline lineno="145"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_input_view" kindref="compound">InputView</ref><sp/>remoteInputView;</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_history_view" kindref="compound">HistoryView</ref><sp/>historyView;</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_branch_view" kindref="compound">BranchView</ref><sp/>branchView;</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_conflict_view" kindref="compound">ConflictView</ref><sp/>conflictView;</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_rebase_view" kindref="compound">RebaseView</ref><sp/>rebaseView;</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_setup_wizard_view" kindref="compound">SetupWizardView</ref><sp/>setupWizardView;</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/>juce::ScopedMessageBox<sp/>messageBox;</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//==============================================================================</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/>JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR<sp/>(<ref refid="class_t_i_t_view" kindref="compound">TITView</ref>)</highlight></codeline>
+<codeline lineno="146"><highlight class="normal">};</highlight></codeline>
     </programlisting>
     <location file="Source/TITView.h"/>
   </compounddef>

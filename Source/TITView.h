@@ -134,6 +134,7 @@ private:
     jam::PaneComponent consolePane;
     jam::ConsoleView consoleView;
     InputView inputView;
+    InputView remoteInputView;
     HistoryView historyView;
     BranchView branchView;
     ConflictView conflictView;

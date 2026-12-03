@@ -23,8 +23,8 @@ This file is written with the default values on the first run of tit. Edit a val
 | config                     | string | /        | Open the Config menu.                              |
 | init                       | string | i        | Initialize repository.                             |
 | clone                      | string | c        | Clone repository.                                  |
-| init here                  | string | 1        | Initialize directory.                              |
-| init subdir                | string | 2        | Create subdirectory.                               |
+| init here                  | string | d        | Initialize directory.                              |
+| init subdir                | string | s        | Create subdirectory.                               |
 | clone here                 | string | 1        | Clone to directory.                                |
 | clone subdir               | string | 2        | Create subdirectory.                               |
 | switch remote              | string | s        | Switch Remote.                                     |

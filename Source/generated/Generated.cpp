@@ -58,7 +58,6 @@ namespace Id
     const juce::Identifier numRecords             { juce::String::fromUTF8 ("numRecords") };
     const juce::Identifier patch                  { juce::String::fromUTF8 ("patch") };
     const juce::Identifier numCommits             { juce::String::fromUTF8 ("numCommits") };
-    const juce::Identifier source                 { juce::String::fromUTF8 ("source") };
     const juce::Identifier argumentPrefix         { juce::String::fromUTF8 ("argumentPrefix") };
     const juce::Identifier argumentSuffix         { juce::String::fromUTF8 ("argumentSuffix") };
     const juce::Identifier historyLoading         { juce::String::fromUTF8 ("historyLoading") };

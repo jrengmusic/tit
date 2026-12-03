@@ -657,8 +657,8 @@
       <type></type>
       <name>InputView</name>
       <anchorfile>class_input_view.html</anchorfile>
-      <anchor>aba9e0d1881849c9bd74c3637974c2691</anchor>
-      <arglist>(TITModel &amp;modelToUse)</arglist>
+      <anchor>ab1f5283d70abccdc763c61d544ad6ff2</anchor>
+      <arglist>(TITModel &amp;modelToUse, juce::Identifier textPropertyId=Id::text)</arglist>
     </member>
     <member kind="function">
       <type></type>
@@ -1163,16 +1163,16 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>initRepository</name>
+      <name>setGitIgnore</name>
       <anchorfile>class_t_i_t_git_processor.html</anchorfile>
-      <anchor>a4ab7e85b283a3234a30ad5a702b7219e</anchor>
-      <arglist>(const juce::String &amp;branch)</arglist>
+      <anchor>a4256c05e2efca0fb0e032e006190ec3e</anchor>
+      <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>cloneRepository</name>
+      <name>setCloneDirectory</name>
       <anchorfile>class_t_i_t_git_processor.html</anchorfile>
-      <anchor>a207c23211970119c47d0a4019a707334</anchor>
+      <anchor>a6c983c3515ae58dce559f399dd26f238</anchor>
       <arglist>(const juce::String &amp;url)</arglist>
     </member>
     <member kind="function">
@@ -1359,6 +1359,20 @@
     </member>
     <member kind="function" static="yes">
       <type>static juce::StringArray</type>
+      <name>getInitLines</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>aec3723dbf9c912a2c243fa1b1ca18681</anchor>
+      <arglist>(const juce::String &amp;branch, const juce::String &amp;remoteUrl={})</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static juce::StringArray</type>
+      <name>getCloneLines</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>ade35b746dcb93e79d4f2e4214fdc9f69</anchor>
+      <arglist>(const juce::String &amp;url)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static juce::StringArray</type>
       <name>getResetLines</name>
       <anchorfile>class_t_i_t_git_processor.html</anchorfile>
       <anchor>a099d166362036084c09a1f1e5ac69126</anchor>
@@ -1384,6 +1398,13 @@
       <anchorfile>class_t_i_t_git_processor.html</anchorfile>
       <anchor>adcdc677d56b0fa61a6016a029b41e50f</anchor>
       <arglist>(const juce::String &amp;url)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>isValidBranchName</name>
+      <anchorfile>class_t_i_t_git_processor.html</anchorfile>
+      <anchor>afb7a8b183043ab034c9d09a891ab4864</anchor>
+      <arglist>(const juce::String &amp;name)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static juce::File</type>

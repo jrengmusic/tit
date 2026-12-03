@@ -62,6 +62,7 @@ struct Header
     static constexpr const char* const behindDescription     { "commit(s) behind"                                                                                                         };
     static constexpr const char* const diverged              { "\xf0\x9f\x92\xa5 Diverged"                                                                                                };
     static constexpr const char* const noRemoteDescription   { "No remote configured."                                                                                                    };
+    static constexpr const char* const remoteNoCommits       { "Remote configured. No commits yet."                                                                                       };
     static constexpr const char* const aheadMark             { "\xe2\xac\x86"                                                                                                             };
     static constexpr const char* const behindMark            { "\xe2\xac\x87"                                                                                                             };
     static constexpr const char* const divergedAheadMark     { "\xe2\x86\x91"                                                                                                             };
@@ -106,6 +107,7 @@ struct Footer
     static constexpr const char* const consoleAborted        { "\xe2\x9c\x97 Aborted \xe2\x80\x94 Esc to return to main menu"                                                                                                                                  };
     static constexpr const char* const confirmation          { "\xe2\x86\x90\xe2\x86\x92 select  \xe2\x94\x82  Enter confirm  \xe2\x94\x82  Esc cancel"                                                                                                        };
     static constexpr const char* const input                 { "Enter submit  \xe2\x94\x82  Esc back"                                                                                                                                                          };
+    static constexpr const char* const inputDual             { "Tab switch  \xe2\x94\x82  Enter submit  \xe2\x94\x82  Esc back"                                                                                                                                };
     static constexpr const char* const invalidUrl            { "Invalid URL (https://, git@host:repo, /path)  \xe2\x94\x82  Esc back"                                                                                                                          };
     static constexpr const char* const history               { "\xe2\x86\x91\xe2\x86\x93 navigate  \xe2\x94\x82  Enter time travel  \xe2\x94\x82  y copy hash  \xe2\x94\x82  Tab details  \xe2\x94\x82  Esc back"                                              };
     static constexpr const char* const readingText           { "\xe2\x86\x91\xe2\x86\x93 scroll  \xe2\x94\x82  v visual  \xe2\x94\x82  Tab commits  \xe2\x94\x82  Esc back"                                                                                    };
@@ -135,6 +137,10 @@ struct Footer
     static constexpr const char* const remoteRemoved         { "Remote removed successfully"                                                                                                                                                                   };
     static constexpr const char* const repositoryInitialized { "Repository initialized with branch '%s'"                                                                                                                                                       };
     static constexpr const char* const cancel                { "Cancel"                                                                                                                                                                                        };
+    static constexpr const char* const ok                    { "OK"                                                                                                                                                                                            };
+    static constexpr const char* const invalidInput          { "Invalid Input"                                                                                                                                                                                 };
+    static constexpr const char* const commitMessage         { "Commit message:"                                                                                                                                                                               };
+    static constexpr const char* const rewordCommit          { "Reword commit:"                                                                                                                                                                                };
 };
 /** @brief Texts of the history browser. */
 struct Reading
@@ -249,12 +255,14 @@ struct Repository
 {
     static constexpr const char* const initialBranchName  { "Initial branch name:"                                  };
     static constexpr const char* const defaultBranch      { "main"                                                  };
+    static constexpr const char* const branchNameInvalid  { "Invalid branch name."                                  };
     static constexpr const char* const repositoryName     { "Repository name:"                                      };
     static constexpr const char* const directoryNameEmpty { "Directory name cannot be empty"                        };
     static constexpr const char* const repositoryUrl      { "Repository URL:"                                       };
     static constexpr const char* const urlEmpty           { "Repository URL cannot be empty"                        };
     static constexpr const char* const urlInvalid         { "Invalid URL format. Try: git@github.com:user/repo.git" };
     static constexpr const char* const remoteUrl          { "Remote URL:"                                           };
+    static constexpr const char* const remoteUrlOptional  { "Remote URL (optional):"                                };
     static constexpr const char* const newRemoteUrl       { "New remote URL:"                                       };
     static constexpr const char* const remoteUrlEmpty     { "Remote URL cannot be empty"                            };
     static constexpr const char* const schemeSeparator    { "://"                                                   };

@@ -41,6 +41,7 @@
 | behindDescription     | `commit(s) behind`                                        |             |
 | diverged              | `💥 Diverged`                                             |             |
 | noRemoteDescription   | `No remote configured.`                                   |             |
+| remoteNoCommits       | `Remote configured. No commits yet.`                      |             |
 | aheadMark             | `⬆`                                                       |             |
 | behindMark            | `⬇`                                                       |             |
 | divergedAheadMark     | `↑`                                                       |             |
@@ -92,6 +93,7 @@
 | consoleAborted        | `✗ Aborted — Esc to return to main menu`                                                                |             |
 | confirmation          | `←→ select  │  Enter confirm  │  Esc cancel`                                                            |             |
 | input                 | `Enter submit  │  Esc back`                                                                             |             |
+| inputDual             | `Tab switch  │  Enter submit  │  Esc back`                                                              |             |
 | invalidUrl            | `Invalid URL (https://, git@host:repo, /path)  │  Esc back`                                             |             |
 | history               | `↑↓ navigate  │  Enter time travel  │  y copy hash  │  Tab details  │  Esc back`                        |             |
 | readingText           | `↑↓ scroll  │  v visual  │  Tab commits  │  Esc back`                                                   |             |
@@ -121,6 +123,10 @@
 | remoteRemoved         | `Remote removed successfully`                                                                           |             |
 | repositoryInitialized | `Repository initialized with branch '%s'`                                                               |             |
 | cancel                | `Cancel`                                                                                                |             |
+| ok                    | `OK`                                                                                                    |             |
+| invalidInput          | `Invalid Input`                                                                                         |             |
+| commitMessage         | `Commit message:`                                                                                       |             |
+| rewordCommit          | `Reword commit:`                                                                                        |             |
 +-----------------------+---------------------------------------------------------------------------------------------------------+-------------+
 
 ## confirmationTitle
@@ -429,12 +435,14 @@
 +====================+=========================================================+=============+
 | initialBranchName  | `Initial branch name:`                                  |             |
 | defaultBranch      | `main`                                                  |             |
+| branchNameInvalid  | `Invalid branch name.`                                  |             |
 | repositoryName     | `Repository name:`                                      |             |
 | directoryNameEmpty | `Directory name cannot be empty`                        |             |
 | repositoryUrl      | `Repository URL:`                                       |             |
 | urlEmpty           | `Repository URL cannot be empty`                        |             |
 | urlInvalid         | `Invalid URL format. Try: git@github.com:user/repo.git` |             |
 | remoteUrl          | `Remote URL:`                                           |             |
+| remoteUrlOptional  | `Remote URL (optional):`                                |             |
 | newRemoteUrl       | `New remote URL:`                                       |             |
 | remoteUrlEmpty     | `Remote URL cannot be empty`                            |             |
 | schemeSeparator    | `://`                                                   |             |

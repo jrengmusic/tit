@@ -4,46 +4,46 @@ version: 0.0.1
 
 ## menu
 
-+---------------------------+--------+-----------------------+-----------+-------+
-| key                       | type   | value                 | shortcut  | emoji |
-+===========================+========+=======================+===========+=======+
-| commit                    | string | Commit changes        | c         | 📝    |
-| commit push               | string | Commit and push       | p         | 🚀    |
-| reset discard changes     | string | Discard all changes   | x         | 💥    |
-| push                      | string | Push to remote        | p         | 📤    |
-| push auto sync            | string | Push (auto sync)      | p         | 📤    |
-| pull merge                | string | Pull (fetch + merge)  | [         | 📥    |
-| pull merge diverged       | string | Pull (merge)          | [         | 📥    |
-| force push                | string | Force push            | f         | 💥    |
-| replace local             | string | Replace local         | X         | 💥    |
-| finalize merge            | string | Finalize merge        | f         | ✅    |
-| abort merge               | string | Abort merge           | a         | ↩️    |
-| rebase continue           | string | Continue rebase       | c         | ▶️    |
-| rebase abort              | string | Abort rebase          | a         | ↩️    |
-| view changes              | string | View changes          | v         | 🔍    |
-| incoming outgoing         | string | Incoming / outgoing   | o         | 🔀    |
-| history                   | string | History               | h         | 📜    |
-| history loading           | string | History...            | h         | ⠋     |
-| dirty pull merge          | string | Pull (save changes)   | shift + [ | 🔺    |
-| pull rebase               | string | Pull (rebase)         | r         | 📥    |
-| unpin                     | string | Unpin                 | u         | 📌    |
-| time travel history       | string | History               | h         | 🕒    |
-| time travel return        | string | Return                | r         | 🔙    |
-| dirty continue            | string | Reapply changes       | c         | ▶️    |
-| dirty abort               | string | Abort and restore     | a         | ↩️    |
-| init                      | string | Initialize repository | i         | 🔨    |
-| clone                     | string | Clone repository      | c         | 📥    |
-| init here                 | string | Initialize directory  | 1         | 📍    |
-| init subdir               | string | Create subdirectory   | 2         | 📁    |
-| clone here                | string | Clone to directory    | 1         | 📍    |
-| clone subdir              | string | Create subdirectory   | 2         | 📁    |
-| add remote                | string | Add remote            | r         | 🔗    |
-| config add remote         | string | Add Remote            | r         | 🔗    |
-| switch remote             | string | Switch Remote         | s         | 🔗    |
-| remove remote             | string | Remove Remote         | r         | 🗑️    |
-| branch picker             | string | Branch                | b         | 🌿    |
-| preferences               | string | Preferences           | p         | ⚙️    |
-| cancel                    | string | Back                  |           | 🔙    |
-| preferences auto update   | string | Auto-update           |           | 🔄    |
-| preferences interval      | string | Update Interval       |           | ⏱️    |
-+---------------------------+--------+-----------------------+-----------+-------+
++---------------------------+--------+-----------------------+-------+
+| key                       | type   | value                 | emoji |
++===========================+========+=======================+=======+
+| commit                    | string | Commit changes        | 📝    |
+| commit push               | string | Commit and push       | 🚀    |
+| reset discard changes     | string | Discard all changes   | 💥    |
+| push                      | string | Push to remote        | 📤    |
+| push auto sync            | string | Push (auto sync)      | 📤    |
+| pull merge                | string | Pull (fetch + merge)  | 📥    |
+| pull merge diverged       | string | Pull (merge)          | 📥    |
+| force push                | string | Force push            | 💥    |
+| replace local             | string | Replace local         | 💥    |
+| finalize merge            | string | Finalize merge        | ✅    |
+| abort merge               | string | Abort merge           | ↩️    |
+| rebase continue           | string | Continue rebase       | ▶️    |
+| rebase abort              | string | Abort rebase          | ↩️    |
+| view changes              | string | View changes          | 🔍    |
+| incoming outgoing         | string | Incoming / outgoing   | 🔀    |
+| history                   | string | History               | 📜    |
+| history loading           | string | History...            | ⠋     |
+| dirty pull merge          | string | Pull (save changes)   | 🔺    |
+| pull rebase               | string | Pull (rebase)         | 📥    |
+| unpin                     | string | Unpin                 | 📌    |
+| time travel history       | string | History               | 🕒    |
+| time travel return        | string | Return                | 🔙    |
+| dirty continue            | string | Reapply changes       | ▶️    |
+| dirty abort               | string | Abort and restore     | ↩️    |
+| init                      | string | Initialize repository | 🔨    |
+| clone                     | string | Clone repository      | 📥    |
+| init here                 | string | Initialize directory  | 📍    |
+| init subdir               | string | Create subdirectory   | 📁    |
+| clone here                | string | Clone to directory    | 📍    |
+| clone subdir              | string | Create subdirectory   | 📁    |
+| add remote                | string | Add remote            | 🔗    |
+| config add remote         | string | Add Remote            | 🔗    |
+| switch remote             | string | Switch Remote         | 🔗    |
+| remove remote             | string | Remove Remote         | 🗑️    |
+| branch picker             | string | Branch                | 🌿    |
+| preferences               | string | Preferences           | ⚙️    |
+| cancel                    | string | Back                  | 🔙    |
+| preferences auto update   | string | Auto-update           | 🔄    |
+| preferences interval      | string | Update Interval       | ⏱️    |
++---------------------------+--------+-----------------------+-------+

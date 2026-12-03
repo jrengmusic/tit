@@ -166,17 +166,14 @@ public:
      */
     void setRepositoryDirectory (const juce::String& name);
 
-    /**
-     * @brief Initializes a new git repository on initial branch @p branch.
-     * @param branch  Initial branch name.
-     */
-    void initRepository (const juce::String& branch);
+    /** @brief Writes the default `.gitignore` into the active directory when absent. */
+    void setGitIgnore() const;
 
     /**
-     * @brief Clones remote repository @p url into the active directory.
-     * @param url  Remote repository URL.
+     * @brief Creates or selects the clone target directory for @p url and updates `Id::directory`.
+     * @param url  Remote repository URL used to derive the subdirectory name when `Id::clonePath` is empty.
      */
-    void cloneRepository (const juce::String& url);
+    void setCloneDirectory (const juce::String& url);
 
     /** @brief Registers global Git LFS filters (`git lfs install`). */
     void setLfsFilters();
@@ -357,6 +354,21 @@ public:
     static juce::StringArray getRemoteLines (const juce::ValueTree& git, const juce::String& remoteLine, const juce::String& url);
 
     /**
+     * @brief Builds the command sequence to initialize a repository on @p branch and optionally add @p remoteUrl.
+     * @param branch     Initial branch name.
+     * @param remoteUrl  Optional remote URL; omitted when empty.
+     * @return Repository initialization command sequence.
+     */
+    static juce::StringArray getInitLines (const juce::String& branch, const juce::String& remoteUrl = {});
+
+    /**
+     * @brief Builds the command sequence to clone @p url into the current directory.
+     * @param url  Remote repository URL.
+     * @return Repository clone command sequence.
+     */
+    static juce::StringArray getCloneLines (const juce::String& url);
+
+    /**
      * @brief Builds a reset command sequence starting with @p resetLine.
      * @param git        The `Id::git` state subtree.
      * @param resetLine  Primary reset command line.
@@ -389,6 +401,13 @@ public:
      * @return True when @p url matches a valid git address pattern.
      */
     static bool isValidUrl (const juce::String& url);
+
+    /**
+     * @brief Checks whether @p name is a valid git branch name via `git check-ref-format --branch`.
+     * @param name  Candidate branch name.
+     * @return True when @p name is non-empty and accepted by git.
+     */
+    static bool isValidBranchName (const juce::String& name);
 
     /**
      * @brief Returns the active user SSH private key file under `~/.ssh/`.

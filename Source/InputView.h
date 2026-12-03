@@ -21,9 +21,10 @@ class InputView : public jam::PaneComponent,
 public:
     /**
      * @brief Constructs the input pane and binds its `jam::TextEditor` to @p modelToUse.
-     * @param modelToUse  Shared application model owning `Id::terminalInput` and `Id::text`.
+     * @param modelToUse      Shared application model owning `Id::terminalInput`.
+     * @param textPropertyId  Property identifier on `model.state` mirrored from the editor text.
      */
-    explicit InputView (TITModel& modelToUse);
+    explicit InputView (TITModel& modelToUse, juce::Identifier textPropertyId = Id::text);
 
     /** @brief Detaches the `ValueTree` listener from `editor.state`. */
     ~InputView() override;
@@ -63,6 +64,7 @@ private:
      * @param property  Changed property identifier.
      */
     void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+    juce::Identifier propertyId;
 
     jam::TextEditor editor;
 

@@ -15,7 +15,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="475" column="22" bodyfile="Source/TITGitProcessor.h" bodystart="475" bodyend="-1"/>
+        <location file="Source/TITGitProcessor.h" line="494" column="22" bodyfile="Source/TITGitProcessor.h" bodystart="494" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1a7dc9f78df5ad45e15cffb63a0db5d994" prot="public" static="no" mutable="no">
         <type>juce::String</type>
@@ -29,7 +29,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="476" column="22" bodyfile="Source/TITGitProcessor.h" bodystart="476" bodyend="-1"/>
+        <location file="Source/TITGitProcessor.h" line="495" column="22" bodyfile="Source/TITGitProcessor.h" bodystart="495" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1a1970ac44e62991646d26dcbc8f2d8f3e" prot="public" static="no" mutable="no">
         <type>juce::String</type>
@@ -43,7 +43,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="477" column="22" bodyfile="Source/TITGitProcessor.h" bodystart="477" bodyend="-1"/>
+        <location file="Source/TITGitProcessor.h" line="496" column="22" bodyfile="Source/TITGitProcessor.h" bodystart="496" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1a7792802403d65102064517d3856095d0" prot="public" static="no" mutable="no">
         <type>juce::String</type>
@@ -57,7 +57,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="478" column="22" bodyfile="Source/TITGitProcessor.h" bodystart="478" bodyend="-1"/>
+        <location file="Source/TITGitProcessor.h" line="497" column="22" bodyfile="Source/TITGitProcessor.h" bodystart="497" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1a620092c8d48df843954ccad9833bffa5" prot="public" static="no" mutable="no">
         <type>juce::String</type>
@@ -71,7 +71,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="479" column="22" bodyfile="Source/TITGitProcessor.h" bodystart="479" bodyend="-1"/>
+        <location file="Source/TITGitProcessor.h" line="498" column="22" bodyfile="Source/TITGitProcessor.h" bodystart="498" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1aa58269717502b87a351009fb3f7467ad" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -86,14 +86,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="480" column="14" bodyfile="Source/TITGitProcessor.h" bodystart="480" bodyend="480"/>
+        <location file="Source/TITGitProcessor.h" line="499" column="14" bodyfile="Source/TITGitProcessor.h" bodystart="499" bodyend="499"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="Source/TITGitProcessor.h" line="473" column="5" bodyfile="Source/TITGitProcessor.h" bodystart="474" bodyend="481"/>
+    <location file="Source/TITGitProcessor.h" line="492" column="5" bodyfile="Source/TITGitProcessor.h" bodystart="493" bodyend="500"/>
     <listofallmembers>
       <member refid="struct_t_i_t_git_processor_1_1_file_entry_1a7792802403d65102064517d3856095d0" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>added</name></member>
       <member refid="struct_t_i_t_git_processor_1_1_file_entry_1a620092c8d48df843954ccad9833bffa5" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>deleted</name></member>

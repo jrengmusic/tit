@@ -1753,6 +1753,16 @@ bool TITGitProcessor::isValidUrl (const juce::String& url)
     return matchesLocal or matchesScp;
 }
 
+bool TITGitProcessor::isValidBranchName (const juce::String& name)
+{
+    const auto trimmed { name.trim() };
+
+    if (trimmed.isEmpty())
+        return false;
+
+    return getOutput (juce::File::getCurrentWorkingDirectory(), getArguments (text::Git::checkBranchName, trimmed)).has_value();
+}
+
 juce::String TITGitProcessor::getRepositoryName (const juce::String& url)
 {
     const juce::String suffix { text::Repository::repositorySuffix };
@@ -1778,17 +1788,28 @@ void TITGitProcessor::setDirectory (const juce::File& folder)
     addJob();
 }
 
-void TITGitProcessor::initRepository (const juce::String& branch)
+void TITGitProcessor::setGitIgnore() const
 {
     const auto ignoreFile { juce::File { model.state[Id::directory].toString() }.getChildFile (files::gitIgnore) };
 
     if (not ignoreFile.existsAsFile())
         ignoreFile.replaceWithText (BinaryData::getString (files::defaultGitIgnore), false, false, lineEnding);
-
-    run ({ text::Git::init, getLine ({ text::Git::createBranch, branch }), getLine ({ text::Git::add, files::gitIgnore }), text::Git::commitInitial }, {});
 }
 
-void TITGitProcessor::cloneRepository (const juce::String& url)
+juce::StringArray TITGitProcessor::getInitLines (const juce::String& branch, const juce::String& remoteUrl)
+{
+    juce::StringArray lines { text::Git::init, getLine ({ text::Git::createBranch, branch }), getLine ({ text::Git::add, files::gitIgnore }), text::Git::commitInitial };
+
+    if (remoteUrl.isNotEmpty())
+    {
+        lines.add (getLine ({ text::Git::remoteAdd, remoteUrl }));
+        lines.add (text::Git::fetchAll);
+    }
+
+    return lines;
+}
+
+void TITGitProcessor::setCloneDirectory (const juce::String& url)
 {
     const auto clonePath { model.state.getProperty (Id::clonePath).toString() };
     const auto folder { clonePath.isNotEmpty() ? juce::File { clonePath }
@@ -1798,7 +1819,11 @@ void TITGitProcessor::cloneRepository (const juce::String& url)
     folder.getChildFile (files::appleDouble).deleteRecursively();
     folder.createDirectory();
     setDirectory (folder);
-    run ({ getLine ({ text::Git::clone, url, text::Git::currentFolder }) }, {});
+}
+
+juce::StringArray TITGitProcessor::getCloneLines (const juce::String& url)
+{
+    return { getLine ({ text::Git::clone, url, text::Git::currentFolder }) };
 }
 
 juce::StringArray TITGitProcessor::getRemoteLines (const juce::ValueTree& git, const juce::String& remoteLine, const juce::String& url)
@@ -1808,8 +1833,12 @@ juce::StringArray TITGitProcessor::getRemoteLines (const juce::ValueTree& git, c
     if (static_cast<bool> (git.getProperty (Id::isUsingLfs)))
         lines.add (text::Git::lfsFetch);
 
-    lines.add (text::Git::setHeadAuto);
-    lines.add (juce::String { text::Git::setUpstreamOrigin } + git.getProperty (Id::currentBranch).toString());
+    if (git.getProperty (Id::headHash).toString().isNotEmpty())
+    {
+        lines.add (text::Git::setHeadAuto);
+        lines.add (juce::String { text::Git::setUpstreamOrigin } + git.getProperty (Id::currentBranch).toString());
+    }
+
     return lines;
 }
 

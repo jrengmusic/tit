@@ -180,6 +180,13 @@ private:
                           std::initializer_list<std::string_view> explanationArgs = {},
                           bool hasCancel = false);
 
+    /**
+     * @brief Populates `Id::confirmation` for a single-button alert and enters `map::EditorMode::confirmation`.
+     * @param title        Dialog title text.
+     * @param description  Dialog message body.
+     */
+    void setAlert (std::string_view title, std::string_view description);
+
     /** @brief Toggles the `Id::autoUpdate` user preference and persists `settings.md`. */
     void setPreferenceAutoUpdate();
 

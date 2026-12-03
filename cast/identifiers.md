@@ -50,7 +50,6 @@
 | @id  | numRecords             | `numRecords`             |             |
 | @id  | patch                  | `patch`                  |             |
 | @id  | numCommits             | `numCommits`             |             |
-| @id  | source                 | `source`                 |             |
 | @id  | argumentPrefix         | `argumentPrefix`         |             |
 | @id  | argumentSuffix         | `argumentSuffix`         |             |
 | @id  | historyLoading         | `historyLoading`         |             |

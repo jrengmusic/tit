@@ -7,6 +7,7 @@ TITView::TITView (TITProcessor& processorToUse)
                    processorToUse.getConsoleGetters(),
                    processorToUse.getConsoleEvents())
     , inputView (*TITModel::getInstance())
+    , remoteInputView (*TITModel::getInstance(), Id::remoteUrl)
     , historyView (*TITModel::getInstance(), processorToUse.getPatchGetters(), processorToUse.getPatchEvents())
     , branchView (*TITModel::getInstance())
     , conflictView (*TITModel::getInstance(),
@@ -47,6 +48,7 @@ TITView::TITView (TITProcessor& processorToUse)
     consolePane.addAndMakeVisible (consoleView);
     addChildComponent (consolePane);
     addChildComponent (inputView);
+    addChildComponent (remoteInputView);
     addChildComponent (historyView);
     addChildComponent (branchView);
     addChildComponent (conflictView);
@@ -98,7 +100,20 @@ void TITView::resized()
     const auto mode { static_cast<int> (state.getProperty (Id::mode)) };
     consolePane.setBounds (contentBounds);
     consoleView.setBounds (consolePane.getContentBounds());
-    inputView.setBounds (isSingleLineInputMode (mode) ? contentBounds.withSizeKeepingCentre (contentBounds.getWidth(), singleLineInputRows) : contentBounds);
+    if (mode == map::EditorMode::initialBranchName)
+    {
+        static constexpr int numInitInputs { 2 };
+        static constexpr int fieldGapRows { 1 };
+        auto stacked { contentBounds.withSizeKeepingCentre (contentBounds.getWidth(), singleLineInputRows * numInitInputs + fieldGapRows) };
+
+        inputView.setBounds (stacked.removeFromTop (singleLineInputRows));
+        stacked.removeFromTop (fieldGapRows);
+        remoteInputView.setBounds (stacked.removeFromTop (singleLineInputRows));
+    }
+    else
+    {
+        inputView.setBounds (isSingleLineInputMode (mode) ? contentBounds.withSizeKeepingCentre (contentBounds.getWidth(), singleLineInputRows) : contentBounds);
+    }
     historyView.setBounds (contentBounds);
     branchView.setBounds (contentBounds);
     conflictView.setBounds (contentBounds);
@@ -129,6 +144,30 @@ void TITView::focusDefaultChild()
 bool TITView::keyPressed (const juce::KeyPress& key)
 {
     state.setProperty (Id::lastActivity, juce::Time::currentTimeMillis(), nullptr);
+
+    if (static_cast<int> (state.getProperty (Id::mode)) == map::EditorMode::initialBranchName)
+    {
+        const auto code { key.getKeyCode() };
+
+        if (code == juce::KeyPress::tabKey)
+        {
+            (inputView.hasKeyboardFocus (true) ? remoteInputView : inputView).grabKeyboardFocus();
+            return true;
+        }
+
+        if (code == juce::KeyPress::downKey)
+        {
+            remoteInputView.grabKeyboardFocus();
+            return true;
+        }
+
+        if (code == juce::KeyPress::upKey)
+        {
+            inputView.grabKeyboardFocus();
+            return true;
+        }
+    }
+
     return jam::TerminalView::keyPressed (key);
 }
 
@@ -201,14 +240,22 @@ void TITView::showMessageBox()
                                                                     this,
                                                                     std::move (onFinished));
         }
-        else
+        else if (confirmation.hasProperty (Id::no))
         {
             messageBox = jam::MessageBox::showScopedYesNoBox (jam::Strings::getView (title),
                                                               jam::Strings::getView (description),
-                                                              jam::Strings::getView (yes),
-                                                              jam::Strings::getView (no),
-                                                              this,
-                                                              std::move (onFinished));
+                                                                    jam::Strings::getView (yes),
+                                                                    jam::Strings::getView (no),
+                                                                    this,
+                                                                    std::move (onFinished));
+        }
+        else
+        {
+            messageBox = jam::MessageBox::showScopedAlert (jam::Strings::getView (title),
+                                                           jam::Strings::getView (description),
+                                                           jam::Strings::getView (yes),
+                                                           this,
+                                                           std::move (onFinished));
         }
     }
 }
@@ -240,15 +287,31 @@ void TITView::registerEvents()
         }
         else if (isInputMode (mode))
         {
-            juce::String initialText;
+            static const jam::HashMap<int, const char*> inputLabels {
+                { map::EditorMode::input, text::Footer::commitMessage },
+                { map::EditorMode::rebaseReword, text::Footer::rewordCommit },
+                { map::EditorMode::branchName, text::Branch::newBranchName },
+                { map::EditorMode::email, text::Setup::emailPrompt },
+                { map::EditorMode::initialBranchName, text::Repository::initialBranchName },
+                { map::EditorMode::repositoryName, text::Repository::repositoryName },
+                { map::EditorMode::repositoryUrl, text::Repository::repositoryUrl },
+                { map::EditorMode::remoteUrl, text::Repository::remoteUrl },
+            };
+            const auto command { static_cast<juce::CommandID> (static_cast<int> (state.getProperty (Id::command))) };
+            const auto label { mode == map::EditorMode::remoteUrl and command == map::CommandId::switchRemote
+                                   ? text::Repository::newRemoteUrl
+                                   : inputLabels.at (mode) };
 
-            if (mode == map::EditorMode::rebaseReword)
+            inputView.setTopLeftLabel (juce::String::fromUTF8 (label));
+            inputView.setDocument (state.getProperty (Id::text).toString(),
+                                   isSingleLineInputMode (mode) ? map::EditorMode::prompt : map::EditorMode::insert);
+
+            if (mode == map::EditorMode::initialBranchName)
             {
-                const auto rebase { state.getChildWithName (jam::Format::toType (Id::rebase)) };
-                initialText = rebase.getChild (static_cast<int> (rebase.getProperty (Id::selectedIndex, 0))).getProperty (Id::text).toString();
+                remoteInputView.setTopLeftLabel (juce::String::fromUTF8 (text::Repository::remoteUrlOptional));
+                remoteInputView.setDocument (state.getProperty (Id::remoteUrl).toString(), map::EditorMode::prompt);
             }
 
-            inputView.setDocument (initialText, isSingleLineInputMode (mode) ? map::EditorMode::prompt : map::EditorMode::insert);
             resized();
         }
         else
@@ -291,6 +354,7 @@ void TITView::setActiveView()
 
     consolePane.setVisible (showConsole);
     inputView.setVisible (showInput);
+    remoteInputView.setVisible (showInput and mode == map::EditorMode::initialBranchName);
     historyView.setVisible (showHistory);
     branchView.setVisible (showBranch);
     conflictView.setVisible (showConflict);

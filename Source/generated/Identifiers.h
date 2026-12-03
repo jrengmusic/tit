@@ -62,7 +62,6 @@ extern const juce::Identifier isCacheReady;
 extern const juce::Identifier numRecords;
 extern const juce::Identifier patch;
 extern const juce::Identifier numCommits;
-extern const juce::Identifier source;
 extern const juce::Identifier argumentPrefix;
 extern const juce::Identifier argumentSuffix;
 extern const juce::Identifier historyLoading;

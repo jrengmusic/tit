@@ -113,6 +113,43 @@
 
 ## SPRINT HISTORY
 
+## Sprint 34: Init & Remote UX Overhaul, Input Labels, Modal Validation Alerts & Menu Shortcut SSOT ✅
+
+**Date:** 2026-12-03
+**Duration:** 01:45
+
+### Agents Participated
+- CONDUCTOR: Gemini — Diagnosed init/remote/input UX defects, planned and implemented dual-field init form, modal validation alerts, console-mode routing, empty-remote/unborn-branch handling, menu shortcut SSOT, audit remediation, and Doxygen pass.
+
+### Files Modified (15 total)
+- `cast/text.md`, `Source/generated/Text.h` — Added SSOT strings (`remoteNoCommits`, `ok`, `invalidInput`, `commitMessage`, `rewordCommit`, `branchNameInvalid`, `inputDual`, `remoteUrlOptional`).
+- `cast/identifiers.md`, `Source/generated/Identifiers.h`, `Source/generated/Generated.cpp` — Removed duplicate `Id::source` owned by `jam/cast/core.md:198`.
+- `Source/InputView.h`, `Source/InputView.cpp` — Parameterized `textPropertyId` (default `Id::text`) and let `Tab`/`↑`/`↓` bubble out of `prompt` mode.
+- `Source/TITView.h`, `Source/TITView.cpp` — Wired `jam::PaneComponent::setTopLeftLabel` across all input modes, added stacked `remoteInputView` in `initialBranchName` mode with `Tab`/`↑`/`↓` focus switching, and extended `showMessageBox()` with `jam::MessageBox::showScopedAlert`.
+- `Source/TITProcessor.h`, `Source/TITProcessor.cpp` — Added `setAlert()`, `getInputError()`, and `getShortcut()` reading menu shortcuts directly from `model->state[Id::keys]`; routed `init` and `clone` through `runGit()`; added unborn-branch header status and `getPushLine` fallback for `addRemote` when `Id::headHash` is non-empty.
+- `Source/TITGitProcessor.h`, `Source/TITGitProcessor.cpp` — Split `setGitIgnore()`/`getInitLines()` and `setCloneDirectory()`/`getCloneLines()`, added `isValidBranchName()`, and gated `setHeadAuto`/`setUpstreamOrigin` on non-empty `Id::headHash`.
+- `Source/menu.md`, `Source/settings.md` — Removed duplicate `shortcut` column from `menu.md`; updated `init here` to `d` and `init subdir` to `s`.
+
+### Alignment Check
+- [x] BLESSED principles followed
+- [x] NAMES.md adhered
+- [x] MANIFESTO.md principles applied
+
+### Problems Solved
+- Eliminated unlabeled `InputView` prompts and silent failures by wiring `PaneComponent::setTopLeftLabel`, prefilling `main` for `initialBranchName`, validating all submits with `jam::MessageBox::showScopedAlert`, and routing `init`/`clone` through `runGit()` into console mode.
+- Collapsed repository init into a single two-field form (required branch + optional remote) with `d`/`s` location shortcuts.
+- Fixed `addRemote` failing with `Cannot determine remote HEAD` on unborn repos and fixed header displaying `No remote configured.` when a remote exists.
+- Eliminated menu shortcut drift by deriving all menu shortcut badges from `model->state[Id::keys]` SSOT and removing the duplicate `shortcut` column from `Source/menu.md`.
+
+### State for Continuation
+- None — sprint fully closed, nothing open.
+
+### Debts Paid
+- None
+
+### Debts Deferred
+- None
+
 ## Sprint 33: Stage 4b Views, BLESSED Contract Audit, PaneComponent Border Labels, Native Arrow Scrollbars & ValueTree FileTreeComponent ✅
 
 **Date:** 2026-12-02

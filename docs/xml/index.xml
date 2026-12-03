@@ -137,8 +137,9 @@
     <member refid="class_history_view_1a8f119a99c385fc020507fcd844947d7b" kind="function"><name>isLeftPaneFocused</name></member>
   </compound>
   <compound refid="class_input_view" kind="class"><name>InputView</name>
+    <member refid="class_input_view_1afe25cd6b87a78f104645ba6129c0631e" kind="variable"><name>propertyId</name></member>
     <member refid="class_input_view_1a61ba3ec6e0894e7e531e34d72c1c57d1" kind="variable"><name>editor</name></member>
-    <member refid="class_input_view_1aba9e0d1881849c9bd74c3637974c2691" kind="function"><name>InputView</name></member>
+    <member refid="class_input_view_1ab1f5283d70abccdc763c61d544ad6ff2" kind="function"><name>InputView</name></member>
     <member refid="class_input_view_1a7a321aa4cee4957bce205d6244cdc900" kind="function"><name>~InputView</name></member>
     <member refid="class_input_view_1ab36f50185bdbd76d5439ac10c2082414" kind="function"><name>resized</name></member>
     <member refid="class_input_view_1a993a7f3a46ce24fd453e09c4f6ac279d" kind="function"><name>focusGained</name></member>
@@ -334,8 +335,8 @@
     <member refid="class_t_i_t_git_processor_1a9633712d7bcc8011ed1d1cab2b81df0b" kind="function"><name>setRebaseFiles</name></member>
     <member refid="class_t_i_t_git_processor_1ac447b10e772eb698f979ebc3064a2513" kind="function"><name>moveRebaseCommit</name></member>
     <member refid="class_t_i_t_git_processor_1afbbb923504e184cd95cba8da17c03842" kind="function"><name>setRepositoryDirectory</name></member>
-    <member refid="class_t_i_t_git_processor_1a4ab7e85b283a3234a30ad5a702b7219e" kind="function"><name>initRepository</name></member>
-    <member refid="class_t_i_t_git_processor_1a207c23211970119c47d0a4019a707334" kind="function"><name>cloneRepository</name></member>
+    <member refid="class_t_i_t_git_processor_1a4256c05e2efca0fb0e032e006190ec3e" kind="function"><name>setGitIgnore</name></member>
+    <member refid="class_t_i_t_git_processor_1a6c983c3515ae58dce559f399dd26f238" kind="function"><name>setCloneDirectory</name></member>
     <member refid="class_t_i_t_git_processor_1a4aecdde612da317c8f86a48556b3c485" kind="function"><name>setLfsFilters</name></member>
     <member refid="class_t_i_t_git_processor_1a84c3d6ffd4b1bfbc3459de0f801bea17" kind="function"><name>isEmptyDirectory</name></member>
     <member refid="class_t_i_t_git_processor_1a76e8873fd79e1be1e04afc9718304b4f" kind="function"><name>addSshKey</name></member>
@@ -362,10 +363,13 @@
     <member refid="class_t_i_t_git_processor_1ac964d767808923f68c96f268d400fb94" kind="function"><name>getTimeTravelMarkerLines</name></member>
     <member refid="class_t_i_t_git_processor_1af83ac3ab61a591017cad36b9037601bd" kind="function"><name>getPinMarkerLines</name></member>
     <member refid="class_t_i_t_git_processor_1aaa716f6aa29eded6ef4d41e723568b00" kind="function"><name>getRemoteLines</name></member>
+    <member refid="class_t_i_t_git_processor_1aec3723dbf9c912a2c243fa1b1ca18681" kind="function"><name>getInitLines</name></member>
+    <member refid="class_t_i_t_git_processor_1ade35b746dcb93e79d4f2e4214fdc9f69" kind="function"><name>getCloneLines</name></member>
     <member refid="class_t_i_t_git_processor_1a099d166362036084c09a1f1e5ac69126" kind="function"><name>getResetLines</name></member>
     <member refid="class_t_i_t_git_processor_1a93d7fce72ddf3402539606b4cd89c802" kind="function"><name>getMergeAbortLines</name></member>
     <member refid="class_t_i_t_git_processor_1a53ecd6826a169049e71b2ddeeb152474" kind="function"><name>getRepositoryName</name></member>
     <member refid="class_t_i_t_git_processor_1adcdc677d56b0fa61a6016a029b41e50f" kind="function"><name>isValidUrl</name></member>
+    <member refid="class_t_i_t_git_processor_1afb7a8b183043ab034c9d09a891ab4864" kind="function"><name>isValidBranchName</name></member>
     <member refid="class_t_i_t_git_processor_1ada5a6492cceb603292de3308cbf29825" kind="function"><name>getSshKey</name></member>
     <member refid="class_t_i_t_git_processor_1a81c4e8ead64942ff67955756ac25d880" kind="function"><name>getPublicKey</name></member>
     <member refid="class_t_i_t_git_processor_1a4325e051b8cf5adfa7fdb5548fd98cea" kind="function"><name>addSshConfig</name></member>
@@ -490,6 +494,7 @@
     <member refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" kind="function"><name>setMenu</name></member>
     <member refid="class_t_i_t_processor_1a83c4c0aa6800e687db5d1d0e2afc4ade" kind="function"><name>setModeFromOperation</name></member>
     <member refid="class_t_i_t_processor_1a96923f030d709722aba7a99997188f85" kind="function"><name>setConfirmation</name></member>
+    <member refid="class_t_i_t_processor_1a31b7d3986501298d50997f0f56d6ab1b" kind="function"><name>setAlert</name></member>
     <member refid="class_t_i_t_processor_1abbf7cac88e38875519b8d2fd21594d76" kind="function"><name>setPreferenceAutoUpdate</name></member>
     <member refid="class_t_i_t_processor_1a03fd34a70f8f65782f8710b9e7063f3d" kind="function"><name>cancelMode</name></member>
     <member refid="class_t_i_t_processor_1a4bfc2067f87aff9f7c47092d3ba0b489" kind="function"><name>readSelectedCommitFiles</name></member>
@@ -528,6 +533,7 @@
     <member refid="class_t_i_t_view_1a317aa1eef7c26e2f6e9951907f4c49b7" kind="variable"><name>consolePane</name></member>
     <member refid="class_t_i_t_view_1a234b86db764a4a80bf5697a39af193e5" kind="variable"><name>consoleView</name></member>
     <member refid="class_t_i_t_view_1a5bf3967491f552d3c406c97a2359822b" kind="variable"><name>inputView</name></member>
+    <member refid="class_t_i_t_view_1a0695e966d7f72b4c1d901bd0b50cc8d5" kind="variable"><name>remoteInputView</name></member>
     <member refid="class_t_i_t_view_1ad2c67b9307f44b02dd256187317d3b0c" kind="variable"><name>historyView</name></member>
     <member refid="class_t_i_t_view_1ab46a070290a1d0ff44452fd5dc4a1742" kind="variable"><name>branchView</name></member>
     <member refid="class_t_i_t_view_1a2737d357499df19649ad638df831e90a" kind="variable"><name>conflictView</name></member>
