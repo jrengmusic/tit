@@ -22,5 +22,7 @@ void TextView::setText (const juce::String& text)
     auto document { std::make_unique<jam::AnsiDocument>() };
 
     document->addLines (bytes.data(), static_cast<int> (bytes.size()));
-    editor.setLiveBlock (std::move (document));
+    jam::Array<std::unique_ptr<jam::Document>> documents;
+    documents.add (std::move (document));
+    editor.setDocuments (std::move (documents));
 }

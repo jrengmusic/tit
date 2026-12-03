@@ -120,7 +120,9 @@ void ViewerPane::registerEvents()
             auto document { std::make_unique<jam::AnsiDocument>() };
 
             document->addLines (utf8.data(), static_cast<int> (utf8.size()));
-            splitEditor.setLiveBlock (std::move (document));
+            jam::Array<std::unique_ptr<jam::Document>> documents;
+            documents.add (std::move (document));
+            splitEditor.setDocuments (std::move (documents));
             splitEditor.setDefaultMode (map::EditorMode::reader);
             splitEditor.setMode (map::EditorMode::reader);
         }

@@ -192,7 +192,7 @@ void TITProcessor::prepare()
     const auto directory { TITGitProcessor::getRepositoryDirectory (juce::File::getCurrentWorkingDirectory()) };
 
     directory.getChildFile (files::gitDirectory).getChildFile (files::indexLock).deleteFile();
-    model->loadFromPath();
+    config->loadFromPath();
     jam::TerminalAppProcessor::prepare();
     git.prepare();
     model->state.setProperty (Id::directory, directory.getFullPathName(), nullptr);
@@ -311,7 +311,7 @@ static void addMenuItem (juce::ValueTree& menuTree, const jam::ConfigDocument& m
                          std::string_view labelOverride = {})
 {
     static constexpr std::string_view emptyEmojiPadding { "  " };
-    const auto& rows { menuDoc.getConfigRows (TITModel::toKeyType (key).toString()) };
+    const auto& rows { menuDoc.getConfigRows (jam::Format::toScreamingSnakeCase (key)) };
 
     if (const auto* row { rows.isEmpty() ? nullptr : rows[0] }; row != nullptr)
     {
@@ -690,10 +690,19 @@ void TITProcessor::timerCallback (int timerID)
     else if (timerID == autoUpdateTimerId)
         pollRemoteUpdate();
 }
+
 void TITProcessor::setPreferenceAutoUpdate()
 {
-    const auto isEnabled { static_cast<bool> (model->getPreference (Id::autoUpdate)) };
-    model->setPreference (Id::autoUpdate, isEnabled ? Id::tokenFalse.toString() : Id::tokenTrue.toString());
+    const auto isEnabled { static_cast<bool> (config->getPreference (Id::autoUpdate)) };
+    config->setPreference (Id::autoUpdate, isEnabled ? Id::tokenFalse.toString() : Id::tokenTrue.toString());
+}
+
+void TITProcessor::setInterval (int delta)
+{
+    static constexpr int maxUpdateInterval { 60 };
+
+    config->setPreference (Id::updateInterval,
+                           juce::String { juce::jlimit (minUpdateInterval, maxUpdateInterval, static_cast<int> (config->getPreference (Id::updateInterval)) + delta) });
 }
 
 void TITProcessor::cancelMode()
@@ -868,10 +877,10 @@ void TITProcessor::registerModeCommands()
 
     commands.add (map::CommandId::cancel, [this] (juce::CommandID) { cancelMode(); });
     commands.add (map::CommandId::preferencesAutoUpdate, [this] (juce::CommandID) { setPreferenceAutoUpdate(); });
-    commands.add (map::CommandId::preferencesIncrement, [this] (juce::CommandID) { model->setInterval (intervalStep); });
-    commands.add (map::CommandId::preferencesDecrement, [this] (juce::CommandID) { model->setInterval (-intervalStep); });
-    commands.add (map::CommandId::preferencesIncrementTen, [this] (juce::CommandID) { model->setInterval (intervalLargeStep); });
-    commands.add (map::CommandId::preferencesDecrementTen, [this] (juce::CommandID) { model->setInterval (-intervalLargeStep); });
+    commands.add (map::CommandId::preferencesIncrement, [this] (juce::CommandID) { setInterval (intervalStep); });
+    commands.add (map::CommandId::preferencesDecrement, [this] (juce::CommandID) { setInterval (-intervalStep); });
+    commands.add (map::CommandId::preferencesIncrementTen, [this] (juce::CommandID) { setInterval (intervalLargeStep); });
+    commands.add (map::CommandId::preferencesDecrementTen, [this] (juce::CommandID) { setInterval (-intervalLargeStep); });
 
     commands.add (map::CommandId::viewChanges, [this] (juce::CommandID)
     {
@@ -2137,7 +2146,7 @@ void TITProcessor::pollRemoteUpdate()
         { map::EditorMode::menuPinned, true },
     };
 
-    const auto isEnabled { static_cast<bool> (model->getPreference (Id::autoUpdate)) };
+    const auto isEnabled { static_cast<bool> (config->getPreference (Id::autoUpdate)) };
     const auto mode { static_cast<int> (model->state.getProperty (Id::mode)) };
     const auto isBusy { static_cast<bool> (model->state.getProperty (Id::isRunning))
                         or static_cast<bool> (model->state.getProperty (Id::isUpdating)) };
@@ -2147,7 +2156,7 @@ void TITProcessor::pollRemoteUpdate()
     {
         const auto now { juce::Time::currentTimeMillis() };
         const auto lastActivity { static_cast<juce::int64> (model->state.getProperty (Id::lastActivity, juce::int64 { 0 })) };
-        const auto intervalMinutes { juce::jmax (1, static_cast<int> (model->getPreference (Id::updateInterval))) };
+        const auto intervalMinutes { juce::jmax (minUpdateInterval, static_cast<int> (config->getPreference (Id::updateInterval))) };
 
         if (now - lastActivity >= idleThresholdMs and now - lastAutoUpdateMs >= static_cast<juce::int64> (intervalMinutes) * msPerMinute)
         {

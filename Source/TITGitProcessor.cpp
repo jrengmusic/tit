@@ -1,4 +1,5 @@
 #include "TITGitProcessor.h"
+#include "ConfigModel.h"
 #include <future>
 
 static constexpr int nullTerminatorBytes { 1 };
@@ -141,7 +142,7 @@ void TITGitProcessor::addJob()
     directoryGeneration.fetch_add (1, std::memory_order_acq_rel);
     model.storeValue (titTag, Id::isCacheReady, 0);
     model.storeValue (jam::Format::toType (Id::history), Id::numCommits, 0);
-    pool.addJob ([this, directory = juce::File { model.state[Id::directory].toString() }, count = model.getPreference (Id::historyCount).toString()]
+    pool.addJob ([this, directory = juce::File { model.state[Id::directory].toString() }, count = ConfigModel::getInstance()->getPreference (Id::historyCount).toString()]
     {
         const bool hasGitDirectory { directory.getChildFile (files::gitDirectory).exists() };
         auto historyFuture { std::async (std::launch::async, [this, directory, count, hasGitDirectory]
@@ -720,7 +721,7 @@ void TITGitProcessor::readAllFiles (const juce::String& rev)
 
 void TITGitProcessor::readFileHistory (const juce::String& path)
 {
-    pool.addJob ([this, path, count = model.getPreference (Id::historyCount).toString(), directory = juce::File { model.state[Id::directory].toString() }]
+    pool.addJob ([this, path, count = ConfigModel::getInstance()->getPreference (Id::historyCount).toString(), directory = juce::File { model.state[Id::directory].toString() }]
     {
         auto args { getArguments (text::Git::fileHistoryLog, count) };
 
@@ -1110,15 +1111,10 @@ void TITGitProcessor::setGit (const juce::File& directory) const
     }
     else
     {
-        storeValue (Id::operation, map::Operation::notRepo);
-
-        for (const auto& [id, value] : TITModel::getDefaultGitValues())
-            storeValue (id, value);
-
-        for (const auto& id : TITModel::getGitTexts())
-            storeValue (id, juce::String {});
+        model.resetGit();
     }
 }
+
 int TITGitProcessor::getGitEnvironment (const juce::File& directory)
 {
     static const std::pair<bool, bool> binaries ([]

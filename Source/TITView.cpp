@@ -1,4 +1,5 @@
 #include "TITView.h"
+#include "ConfigModel.h"
 
 TITView::TITView (TITProcessor& processorToUse)
     : jam::TerminalView (processorToUse, std::make_unique<TITStyle> (processorToUse.getModel().state))
@@ -30,7 +31,7 @@ TITView::TITView (TITProcessor& processorToUse)
     registerEvents();
     commandManager->registerAllCommandsForTarget (this);
     setKeys();
-    watchDirectory (TITModel::getConfigFile ({}));
+    watchDirectory (ConfigModel::getConfigFile ({}));
 
     if (const auto layout { jam::HtmlDocument::getOrCreate (juce::Identifier { files::panelLayout }) }; layout != nullptr)
     {
@@ -175,7 +176,7 @@ void TITView::fileChanged (const juce::File& file, jam::File::Watcher::Event eve
 {
     if (file.hasFileExtension (Extensions::md))
     {
-        TITModel::getInstance()->loadFromPath();
+        ConfigModel::getInstance()->loadFromPath();
         jam::TerminalView::fileChanged (file, event);
     }
 }

@@ -7,6 +7,7 @@
     <includedby refid="_banner_view_8h" local="yes">Source/BannerView.h</includedby>
     <includedby refid="_branch_view_8h" local="yes">Source/BranchView.h</includedby>
     <includedby refid="_commit_inspect_modal_8h" local="yes">Source/CommitInspectModal.h</includedby>
+    <includedby refid="_config_model_8h" local="yes">Source/ConfigModel.h</includedby>
     <includedby refid="_conflict_view_8h" local="yes">Source/ConflictView.h</includedby>
     <includedby refid="_files_pane_8h" local="yes">Source/FilesPane.h</includedby>
     <includedby refid="_history_view_8h" local="yes">Source/HistoryView.h</includedby>
@@ -53,12 +54,18 @@
         </childnode>
       </node>
       <node id="7">
+        <label>Source/ConfigModel.h</label>
+        <link refid="_config_model_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
         <label>Source/ConflictView.h</label>
         <link refid="_conflict_view_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="8">
+      <node id="10">
         <label>Source/FilesPane.h</label>
         <link refid="_files_pane_8h"/>
         <childnode refid="6" relation="include">
@@ -70,34 +77,34 @@
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="9">
+      <node id="11">
         <label>Source/InputView.h</label>
         <link refid="_input_view_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="10">
+      <node id="12">
         <label>Source/MenuView.h</label>
         <link refid="_menu_view_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="11">
+      <node id="13">
         <label>Source/RebaseView.h</label>
         <link refid="_rebase_view_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="12">
+      <node id="14">
         <label>Source/SetupWizardView.h</label>
         <link refid="_setup_wizard_view_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="13">
+      <node id="15">
         <label>Source/TITGitProcessor.h</label>
         <link refid="_t_i_t_git_processor_8h"/>
-        <childnode refid="14" relation="include">
+        <childnode refid="8" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -111,13 +118,11 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
         <childnode refid="9" relation="include">
         </childnode>
         <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
@@ -129,8 +134,12 @@
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
       </node>
-      <node id="14">
+      <node id="8">
         <label>Source/TITProcessor.h</label>
         <link refid="_t_i_t_processor_8h"/>
         <childnode refid="3" relation="include">
@@ -140,7 +149,7 @@
         <label>Source/TITView.h</label>
         <link refid="_t_i_t_view_8h"/>
       </node>
-      <node id="15">
+      <node id="16">
         <label>Source/ViewerPane.h</label>
         <link refid="_viewer_pane_8h"/>
         <childnode refid="6" relation="include">
@@ -149,7 +158,7 @@
     </invincdepgraph>
     <innerclass refid="class_t_i_t_model" prot="public">TITModel</innerclass>
     <briefdescription>
-<para>Application state model, user preference persistence, and theme overlay loader. </para>
+<para>Runtime state model for TIT. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
@@ -160,56 +169,23 @@
 <codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;JuceHeader.h&gt;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;generated/Generated.h&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="9"><highlight class="normal"></highlight></codeline>
-<codeline lineno="18" refid="class_t_i_t_model" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" kindref="member">TITModel</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>jam::Model</highlight></codeline>
-<codeline lineno="19"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="22" refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" kindref="member">TITModel</ref>();</highlight></codeline>
-<codeline lineno="23"><highlight class="normal"></highlight></codeline>
-<codeline lineno="25" refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b" kindref="member">~TITModel</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal"><sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="30" refid="class_t_i_t_model_1af747b69b0039d2f30842be945a707501" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" kindref="member">TITModel</ref>*<sp/><ref refid="class_t_i_t_model_1af747b69b0039d2f30842be945a707501" kindref="member">getInstance</ref>()<sp/>noexcept;</highlight></codeline>
-<codeline lineno="31"><highlight class="normal"></highlight></codeline>
-<codeline lineno="36" refid="class_t_i_t_model_1a33809075fb8fcb6e4fcdeea20f51e21f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>const<sp/>std::array&lt;std::pair&lt;juce::Identifier,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">&gt;,<sp/>15&gt;&amp;<sp/><ref refid="class_t_i_t_model_1a33809075fb8fcb6e4fcdeea20f51e21f" kindref="member">getDefaultGitValues</ref>();</highlight></codeline>
-<codeline lineno="37"><highlight class="normal"></highlight></codeline>
-<codeline lineno="42" refid="class_t_i_t_model_1adb8baa39bdd408415d84ddb72d56415f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>const<sp/>std::array&lt;juce::Identifier,<sp/>11&gt;&amp;<sp/><ref refid="class_t_i_t_model_1adb8baa39bdd408415d84ddb72d56415f" kindref="member">getGitTexts</ref>();</highlight></codeline>
-<codeline lineno="43"><highlight class="normal"></highlight></codeline>
-<codeline lineno="48" refid="class_t_i_t_model_1ae629eae3932410439a93b774926f9fac" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>juce::ValueTree<sp/><ref refid="class_t_i_t_model_1ae629eae3932410439a93b774926f9fac" kindref="member">getDefaultPreferences</ref>();</highlight></codeline>
-<codeline lineno="49"><highlight class="normal"></highlight></codeline>
-<codeline lineno="55" refid="class_t_i_t_model_1aa85048f9df034e0768a94954db860c52" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>juce::Identifier<sp/><ref refid="class_t_i_t_model_1aa85048f9df034e0768a94954db860c52" kindref="member">toKeyType</ref><sp/>(std::string_view<sp/>name);</highlight></codeline>
-<codeline lineno="56"><highlight class="normal"></highlight></codeline>
-<codeline lineno="62" refid="class_t_i_t_model_1a4b543960c862dbda1ce7fea907160def" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>juce::ValueTree<sp/><ref refid="class_t_i_t_model_1a4b543960c862dbda1ce7fea907160def" kindref="member">getActiveCommit</ref><sp/>(const<sp/>juce::ValueTree&amp;<sp/>state);</highlight></codeline>
-<codeline lineno="63"><highlight class="normal"></highlight></codeline>
-<codeline lineno="69" refid="class_t_i_t_model_1a0b13bf112b4aa56969bfeb9c20876d21" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>juce::ValueTree<sp/><ref refid="class_t_i_t_model_1a0b13bf112b4aa56969bfeb9c20876d21" kindref="member">getActiveFile</ref><sp/>(const<sp/>juce::ValueTree&amp;<sp/>state);</highlight></codeline>
-<codeline lineno="75" refid="class_t_i_t_model_1a4c583cbfaa424e95db325ddd2eea1c1c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>juce::File<sp/><ref refid="class_t_i_t_model_1a4c583cbfaa424e95db325ddd2eea1c1c" kindref="member">getConfigFile</ref><sp/>(const<sp/>juce::String&amp;<sp/>fileName);</highlight></codeline>
-<codeline lineno="76"><highlight class="normal"></highlight></codeline>
-<codeline lineno="82" refid="class_t_i_t_model_1aebabe61bde90824548d3b14c724a711c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>juce::var<sp/><ref refid="class_t_i_t_model_1aebabe61bde90824548d3b14c724a711c" kindref="member">getPreference</ref><sp/>(const<sp/>juce::Identifier&amp;<sp/>key)<sp/>const;</highlight></codeline>
-<codeline lineno="83"><highlight class="normal"></highlight></codeline>
-<codeline lineno="89" refid="class_t_i_t_model_1af49b2ef0491fed1b2bf20bf15fda67d0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_model_1af49b2ef0491fed1b2bf20bf15fda67d0" kindref="member">setPreference</ref><sp/>(const<sp/>juce::Identifier&amp;<sp/>key,<sp/>const<sp/>juce::String&amp;<sp/>text);</highlight></codeline>
-<codeline lineno="90"><highlight class="normal"></highlight></codeline>
-<codeline lineno="95" refid="class_t_i_t_model_1a3ddb48332aa458a7c2a4b2596e5cd90a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_model_1a3ddb48332aa458a7c2a4b2596e5cd90a" kindref="member">setInterval</ref><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>delta);</highlight></codeline>
-<codeline lineno="96"><highlight class="normal"></highlight></codeline>
-<codeline lineno="101" refid="class_t_i_t_model_1a3d0884a7bd9b072c71641af102e201d6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_model_1a3d0884a7bd9b072c71641af102e201d6" kindref="member">setChild</ref><sp/>(juce::ValueTree<sp/>child);</highlight></codeline>
-<codeline lineno="102"><highlight class="normal"></highlight></codeline>
-<codeline lineno="104" refid="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" kindref="member">loadFromPath</ref>();</highlight></codeline>
-<codeline lineno="105"><highlight class="normal"></highlight></codeline>
-<codeline lineno="106"><highlight class="normal">private:</highlight></codeline>
-<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>std::pair&lt;juce::ValueTree,<sp/>juce::String&gt;<sp/>getOrCreateConfigTree<sp/>(const<sp/>juce::File&amp;<sp/>file,</highlight></codeline>
-<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>const<sp/>jam::ConfigDocument&amp;<sp/>defaultDocument,</highlight></codeline>
-<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>const<sp/>std::function&lt;juce::String()&gt;&amp;<sp/>getDefaultText,</highlight></codeline>
-<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>const<sp/>std::function&lt;juce::ValueTree<sp/>(const<sp/>jam::ConfigDocument&amp;)&gt;&amp;<sp/>getTree,</highlight></codeline>
-<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>juce::ValueTree<sp/>defaultTree);</highlight></codeline>
-<codeline lineno="113"><highlight class="normal"></highlight></codeline>
-<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>juce::ValueTree<sp/>getConfigTable<sp/>(const<sp/>jam::ConfigDocument&amp;<sp/>document,<sp/>const<sp/>juce::Identifier&amp;<sp/>tableId);</highlight></codeline>
-<codeline lineno="116"><highlight class="normal"></highlight></codeline>
-<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>juce::ValueTree<sp/>getKeysTree<sp/>(const<sp/>jam::ConfigDocument&amp;<sp/>document);</highlight></codeline>
-<codeline lineno="119"><highlight class="normal"></highlight></codeline>
-<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>juce::ValueTree<sp/>getStyleTree<sp/>(const<sp/>jam::ConfigDocument&amp;<sp/>document);</highlight></codeline>
-<codeline lineno="122"><highlight class="normal"></highlight></codeline>
-<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>juce::ValueTree<sp/>getDefaultStyleTree();</highlight></codeline>
-<codeline lineno="125"><highlight class="normal"></highlight></codeline>
-<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>const<sp/>juce::String&amp;<sp/>getOrCreateDefaultThemeText();</highlight></codeline>
-<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//==============================================================================</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/>JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR<sp/>(<ref refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" kindref="member">TITModel</ref>)</highlight></codeline>
-<codeline lineno="130"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="11" refid="class_t_i_t_model" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" kindref="member">TITModel</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>jam::Model</highlight></codeline>
+<codeline lineno="12"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="15" refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" kindref="member">TITModel</ref>();</highlight></codeline>
+<codeline lineno="17" refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b" kindref="member">~TITModel</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal"><sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23" refid="class_t_i_t_model_1af747b69b0039d2f30842be945a707501" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" kindref="member">TITModel</ref>*<sp/><ref refid="class_t_i_t_model_1af747b69b0039d2f30842be945a707501" kindref="member">getInstance</ref>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="29" refid="class_t_i_t_model_1a4b543960c862dbda1ce7fea907160def" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>juce::ValueTree<sp/><ref refid="class_t_i_t_model_1a4b543960c862dbda1ce7fea907160def" kindref="member">getActiveCommit</ref><sp/>(const<sp/>juce::ValueTree&amp;<sp/>state);</highlight></codeline>
+<codeline lineno="35" refid="class_t_i_t_model_1a0b13bf112b4aa56969bfeb9c20876d21" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>juce::ValueTree<sp/><ref refid="class_t_i_t_model_1a0b13bf112b4aa56969bfeb9c20876d21" kindref="member">getActiveFile</ref><sp/>(const<sp/>juce::ValueTree&amp;<sp/>state);</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41" refid="class_t_i_t_model_1a3d0884a7bd9b072c71641af102e201d6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_model_1a3d0884a7bd9b072c71641af102e201d6" kindref="member">setChild</ref><sp/>(juce::ValueTree<sp/>child);</highlight></codeline>
+<codeline lineno="43" refid="class_t_i_t_model_1a5738b281960a702c4fbd65614f9132d1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_t_i_t_model_1a5738b281960a702c4fbd65614f9132d1" kindref="member">resetGit</ref>();</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal">private:</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//==============================================================================</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/>JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR<sp/>(<ref refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" kindref="member">TITModel</ref>)</highlight></codeline>
+<codeline lineno="48"><highlight class="normal">};</highlight></codeline>
     </programlisting>
     <location file="Source/TITModel.h"/>
   </compounddef>

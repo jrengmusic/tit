@@ -1,0 +1,351 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_config_model" kind="class" language="C++" prot="public">
+    <compoundname>ConfigModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">jam::Model</basecompoundref>
+    <includes refid="_config_model_8h" local="no">ConfigModel.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_config_model_1a08d2eddc30922d564904d136c9fb63fa" prot="private" static="no" mutable="no">
+        <type><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref> &amp;</type>
+        <definition>TITModel&amp; ConfigModel::appModel</definition>
+        <argsstring></argsstring>
+        <name>appModel</name>
+        <qualifiedname>ConfigModel::appModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConfigModel.h" line="60" column="14" bodyfile="Source/ConfigModel.h" bodystart="60" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_config_model_1a3ccf414412cae1d6a7dc5ca3735e3be5" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ConfigModel::ConfigModel</definition>
+        <argsstring>(TITModel &amp;modelToUse)</argsstring>
+        <name>ConfigModel</name>
+        <qualifiedname>ConfigModel::ConfigModel</qualifiedname>
+        <param>
+          <type><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref> &amp;</type>
+          <declname>modelToUse</declname>
+        </param>
+        <briefdescription>
+<para>Constructs the configuration model bound to a specific application instance. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>modelToUse</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Reference to the parent application model </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConfigModel.h" line="18" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_config_model_1aad7d3415bff3619255ef5f72b7f7b1ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ConfigModel::~ConfigModel</definition>
+        <argsstring>() override=default</argsstring>
+        <name>~ConfigModel</name>
+        <qualifiedname>ConfigModel::~ConfigModel</qualifiedname>
+        <briefdescription>
+<para>Destroys the configuration model instance. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConfigModel.h" line="20" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="class_config_model_1a175d9d479c18231c9304df9abb21d303" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>juce::var</type>
+        <definition>juce::var ConfigModel::getPreference</definition>
+        <argsstring>(const juce::Identifier &amp;key) const</argsstring>
+        <name>getPreference</name>
+        <qualifiedname>ConfigModel::getPreference</qualifiedname>
+        <param>
+          <type>const juce::Identifier &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>Retrieves a stored preference value by identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Identifier of the preference to retrieve </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The value of the preference as a JUCE var object </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConfigModel.h" line="39" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="class_config_model_1a8614c4c54aee1164f2b0c61fe456f667" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ConfigModel::setPreference</definition>
+        <argsstring>(const juce::Identifier &amp;key, const juce::String &amp;text)</argsstring>
+        <name>setPreference</name>
+        <qualifiedname>ConfigModel::setPreference</qualifiedname>
+        <param>
+          <type>const juce::Identifier &amp;</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>const juce::String &amp;</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>Writes preference <computeroutput>key</computeroutput> to <computeroutput>~/.config/tit/settings.md</computeroutput> and reloads from disk. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Identifier of the preference to update. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>String value to write for <computeroutput>key</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConfigModel.h" line="45" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_config_model_1a9bd6573fb88766fcf87301f51fe6e106" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ConfigModel::loadFromPath</definition>
+        <argsstring>()</argsstring>
+        <name>loadFromPath</name>
+        <qualifiedname>ConfigModel::loadFromPath</qualifiedname>
+        <briefdescription>
+<para>Initializes the configuration model from disk paths. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConfigModel.h" line="47" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_config_model_1a468c5f476d4e8a9bd33c4234cc002ce2" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="class_config_model" kindref="compound">ConfigModel</ref> *</type>
+        <definition>static ConfigModel * ConfigModel::getInstance</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>getInstance</name>
+        <qualifiedname>ConfigModel::getInstance</qualifiedname>
+        <briefdescription>
+<para>Returns the active <computeroutput><ref refid="class_config_model" kindref="compound">ConfigModel</ref></computeroutput> shared instance, or <computeroutput>nullptr</computeroutput> if none exists. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Active <computeroutput><ref refid="class_config_model" kindref="compound">ConfigModel</ref></computeroutput> pointer, or <computeroutput>nullptr</computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConfigModel.h" line="26" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="class_config_model_1a223ecaaf68111d5fabc069bc2dbe6418" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>juce::File</type>
+        <definition>static juce::File ConfigModel::getConfigFile</definition>
+        <argsstring>(const juce::String &amp;fileName)</argsstring>
+        <name>getConfigFile</name>
+        <qualifiedname>ConfigModel::getConfigFile</qualifiedname>
+        <param>
+          <type>const juce::String &amp;</type>
+          <declname>fileName</declname>
+        </param>
+        <briefdescription>
+<para>Resolves a config file path relative to the user home directory. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fileName</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Name of the configuration file to resolve </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Full path to the configuration file </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConfigModel.h" line="32" column="23"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_config_model_1a36497e63b3031d4f95f258589ef2cee5" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::pair&lt; juce::ValueTree, juce::String &gt;</type>
+        <definition>static std::pair&lt; juce::ValueTree, juce::String &gt; ConfigModel::getOrCreateConfigTree</definition>
+        <argsstring>(const juce::File &amp;file, const jam::ConfigDocument &amp;defaultDocument, const std::function&lt; juce::String()&gt; &amp;getDefaultText, const std::function&lt; juce::ValueTree(const jam::ConfigDocument &amp;)&gt; &amp;getTree, juce::ValueTree defaultTree)</argsstring>
+        <name>getOrCreateConfigTree</name>
+        <qualifiedname>ConfigModel::getOrCreateConfigTree</qualifiedname>
+        <param>
+          <type>const juce::File &amp;</type>
+          <declname>file</declname>
+        </param>
+        <param>
+          <type>const jam::ConfigDocument &amp;</type>
+          <declname>defaultDocument</declname>
+        </param>
+        <param>
+          <type>const std::function&lt; juce::String()&gt; &amp;</type>
+          <declname>getDefaultText</declname>
+        </param>
+        <param>
+          <type>const std::function&lt; juce::ValueTree(const jam::ConfigDocument &amp;)&gt; &amp;</type>
+          <declname>getTree</declname>
+        </param>
+        <param>
+          <type>juce::ValueTree</type>
+          <declname>defaultTree</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConfigModel.h" line="50" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="class_config_model_1aa2f7026a8b7b892236d62864d751ad0e" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>juce::ValueTree</type>
+        <definition>static juce::ValueTree ConfigModel::getUserTree</definition>
+        <argsstring>(const jam::ConfigDocument &amp;document)</argsstring>
+        <name>getUserTree</name>
+        <qualifiedname>ConfigModel::getUserTree</qualifiedname>
+        <param>
+          <type>const jam::ConfigDocument &amp;</type>
+          <declname>document</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConfigModel.h" line="55" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="class_config_model_1ac26065f7fa1c9761548446acf53c0db2" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>juce::ValueTree</type>
+        <definition>static juce::ValueTree ConfigModel::getStyleTree</definition>
+        <argsstring>(const jam::ConfigDocument &amp;document)</argsstring>
+        <name>getStyleTree</name>
+        <qualifiedname>ConfigModel::getStyleTree</qualifiedname>
+        <param>
+          <type>const jam::ConfigDocument &amp;</type>
+          <declname>document</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConfigModel.h" line="56" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="class_config_model_1abd3cabcde9431fdad54585fac498429e" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>juce::ValueTree</type>
+        <definition>static juce::ValueTree ConfigModel::getDefaultStyleTree</definition>
+        <argsstring>()</argsstring>
+        <name>getDefaultStyleTree</name>
+        <qualifiedname>ConfigModel::getDefaultStyleTree</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConfigModel.h" line="57" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="class_config_model_1a5d65e07c7a2715de69dde8642411efea" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const juce::String &amp;</type>
+        <definition>static const juce::String &amp; ConfigModel::getOrCreateDefaultThemeText</definition>
+        <argsstring>()</argsstring>
+        <name>getOrCreateDefaultThemeText</name>
+        <qualifiedname>ConfigModel::getOrCreateDefaultThemeText</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ConfigModel.h" line="58" column="31"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Loads and validates <computeroutput>~/.config/tit/settings.md</computeroutput> and <computeroutput>~/.config/tit/theme.md</computeroutput>, overlaying disk values onto embedded defaults and syncing them onto <computeroutput><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref></computeroutput>. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ConfigModel</label>
+        <link refid="class_config_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>jam::Model</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ConfigModel</label>
+        <link refid="class_config_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>jam::Model</label>
+      </node>
+    </collaborationgraph>
+    <location file="Source/ConfigModel.h" line="11" column="1" bodyfile="Source/ConfigModel.h" bodystart="12" bodyend="64"/>
+    <listofallmembers>
+      <member refid="class_config_model_1a08d2eddc30922d564904d136c9fb63fa" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>appModel</name></member>
+      <member refid="class_config_model_1a3ccf414412cae1d6a7dc5ca3735e3be5" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>ConfigModel</name></member>
+      <member refid="class_config_model_1a223ecaaf68111d5fabc069bc2dbe6418" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getConfigFile</name></member>
+      <member refid="class_config_model_1abd3cabcde9431fdad54585fac498429e" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>getDefaultStyleTree</name></member>
+      <member refid="class_config_model_1a468c5f476d4e8a9bd33c4234cc002ce2" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getInstance</name></member>
+      <member refid="class_config_model_1a36497e63b3031d4f95f258589ef2cee5" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>getOrCreateConfigTree</name></member>
+      <member refid="class_config_model_1a5d65e07c7a2715de69dde8642411efea" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>getOrCreateDefaultThemeText</name></member>
+      <member refid="class_config_model_1a175d9d479c18231c9304df9abb21d303" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getPreference</name></member>
+      <member refid="class_config_model_1ac26065f7fa1c9761548446acf53c0db2" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>getStyleTree</name></member>
+      <member refid="class_config_model_1aa2f7026a8b7b892236d62864d751ad0e" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>getUserTree</name></member>
+      <member refid="class_config_model_1a9bd6573fb88766fcf87301f51fe6e106" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>loadFromPath</name></member>
+      <member refid="class_config_model_1a8614c4c54aee1164f2b0c61fe456f667" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>setPreference</name></member>
+      <member refid="class_config_model_1aad7d3415bff3619255ef5f72b7f7b1ad" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>~ConfigModel</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -178,6 +178,8 @@ namespace Id
     const juce::Identifier navigationSeq          { juce::String::fromUTF8 ("navigationSeq") };
     const juce::Identifier commitFiles            { juce::String::fromUTF8 ("commitFiles") };
     const juce::Identifier isLoaded               { juce::String::fromUTF8 ("isLoaded") };
+    const juce::Identifier chain                  { juce::String::fromUTF8 ("chain") };
+    const juce::Identifier quit                   { juce::String::fromUTF8 ("quit") };
 
 /**______________________________END OF NAMESPACE______________________________*/
 }// namespace Id

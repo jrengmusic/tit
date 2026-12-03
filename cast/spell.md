@@ -304,6 +304,18 @@
 |                                               |                           | > > > - [list]: @code:bimap-entry                              |                  |
 |                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
+| > > > - [list]: @identifiers:Chain            | - [list]: @code:linebreak | @code:namespace                                                | @Identifiers     |
+|                                               |                           | - name: map                                                    |                  |
+| > > - [list]: @identifiers:Chain              |                           |                                                                |                  |
+|                                               |                           | @code:bimap                                                    |                  |
+|                                               |                           | - name: Chain                                                  |                  |
+|                                               |                           | - [description]: Terminal chain subtrees of TIT.               |                  |
+|                                               |                           | - base: @bimapIdentifier                                       |                  |
+|                                               |                           | - keyType: int                                                 |                  |
+|                                               |                           | - valueType: juce::Identifier                                  |                  |
+|                                               |                           | > > > - [list]: @code:identifier-entry                         |                  |
+|                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
++-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
 | > - [list]: @identifiers:identifiers          |                           | @source:source                                                 | @GeneratedSource |
 |                                               |                           | - file: Generated.h                                            |                  |
 |                                               |                           |                                                                |                  |

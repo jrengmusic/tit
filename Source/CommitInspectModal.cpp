@@ -116,7 +116,9 @@ void CommitInspectModal::setContent()
     auto document { std::make_unique<jam::AnsiDocument>() };
 
     document->addLines (text.data(), static_cast<int> (text.size()));
-    reader.setLiveBlock (std::move (document));
+    jam::Array<std::unique_ptr<jam::Document>> documents;
+    documents.add (std::move (document));
+    reader.setDocuments (std::move (documents));
     reader.setDefaultMode (map::EditorMode::reader);
     reader.setMode (map::EditorMode::reader);
     repaint();

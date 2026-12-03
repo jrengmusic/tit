@@ -170,6 +170,8 @@
 | @id  | navigationSeq          | `navigationSeq`          |             |
 | @id  | commitFiles            | `commitFiles`            |             |
 | @id  | isLoaded               | `isLoaded`               |             |
+| @id  | chain                  | `chain`                  |             |
+| @id  | quit                   | `quit`                   |             |
 +------+------------------------+--------------------------+-------------+
 
 ## GitEnvironment
@@ -506,3 +508,19 @@
 | tokenPull         | 24  | `pull`         |
 | tokenFetch        | 25  | `fetch`        |
 +-------------------+-----+----------------+
+
+## Chain
+
+```
+@brief Terminal chain subtrees of TIT.
+```
+
++---------+-----+-----------+
+| name    | key | value     |
++=========+=====+===========+
+| console | 0   | `console` |
+| patch   | 1   | `patch`   |
+| base    | 2   | `base`    |
+| ours    | 3   | `ours`    |
+| theirs  | 4   | `theirs`  |
++---------+-----+-----------+

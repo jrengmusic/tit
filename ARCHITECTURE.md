@@ -42,14 +42,14 @@ TIT (`tit`) is a terminal interface for Git built on C++17, JUCE 8, and JAM. It 
   - `jam_gui`: Universal GUI/TUI engine (`Registry`, `ViewManager`, `ViewPanel`, `FlexBox`, `CommandManager`, `Window`, `PaneComponent`). `ViewManager` and `ViewPanel` (HTML + FlexBox over `juce::ValueTree&`, `emUnit = 1.0f` default) are self-guarded with `#if JUCE_MODULE_AVAILABLE_jam_web && ! JUCE_MODULE_AVAILABLE_jam_plugin_bootstrap` so DAW plugins (`jam_plugin_bootstrap` / KANJUT) keep their exact `AudioModel&` / APVTS surface with zero callee changes.
   - `jam_tui`: Terminal application shell (`TerminalPage`, `TerminalReader`, plus `TerminalApp`, `TerminalAppProcessor`, `TerminalView` guarded `#if JUCE_MODULE_AVAILABLE_jam_audio_devices`). Zero `jam_tui_bootstrap` module proliferation and zero audio-plugin/Vulkan dependencies.
   - `Main.cpp` (`Application : public jam::TerminalApp`) hosts the window and never includes `TITView.h`.
-  - `TITProcessor : public jam::TerminalAppProcessor` owns the clock (`jam::VirtualDevice`), lock-free input `jam::ByteFIFO`, `jam::SharedInstance<TITModel>`, `TITGitProcessor`, and `createView()`.
+  - `TITProcessor : public jam::TerminalAppProcessor` owns the clock (`jam::VirtualDevice`), lock-free input `jam::ByteFIFO`, `jam::SharedInstance<TITModel>`, `jam::SharedInstance<ConfigModel>`, `TITGitProcessor`, and `createView()`.
   - `TITView : public jam::TerminalView` owns `TITStyle` (via `std::unique_ptr<jam::StyleTerminal>`), owns `jam::File::Watcher` on `~/.config/tit/`, binds keys and theme, and composes declarative `jam::ViewPanel` layouts (`PanelLayout.html` and `ViewLayout.html`).
 - **Declarative HTML + FlexBox layouts:** All structural chrome and split layouts live in W3C-compliant HTML files (`Source/layout/PanelLayout.html` for `#HEADER` + `#FOOTER`, `Source/layout/ViewLayout.html` for 50-50 `#menu` + `#banner`). `ViewManager::setFlexLayout()` automatically hides children with `min-width` (such as `#banner`) on narrow terminals.
 - **LookAndFeel-owned styling and metrics:** `TITStyle : public jam::StyleTerminal` owns 100% of header and footer `ColourId` resolution (`jam::Function::Map` on row type -> `label.findColour()`). `StyleTerminal::drawPopupMenuItem()` paints menu rows and bold shortcut text (`map::ColourId::popupMenuShortcutTextColourId`). Views read layout metrics (`minColumns`, `minRows`, `menuWidth`, `bannerPadding`, `spinnerInterval`) through `StyleCustom::getMetric()`, never via `StyleManager::getConfig()` or hardcoded fallbacks.
 - **Data-driven model parameters:** `Source/parameters.md` (`## model`) declares model parameters loaded via `jam::ModelLayout::addParameters()` (promoted into `jam_data_structures`, KANJUT-safe).
 - **Direct lookup dispatch:** `ValueTree::Listener` handlers dispatch through `jam::Function::Map` (O(1) lookup, zero `if/else if` chains, zero `TimedCallback`).
 - **No poking across layers:** Views never run `git`, never own timers for domain logic, and never hold duplicate state machines. Processors never touch JUCE Components, `LookAndFeel`, or `ColourId`.
-- **CSS & Markdown config SSOT with overlay merge:** Colours, fonts, and layout metrics come from `Source/style.css` (virgin-written to `~/.config/tit/themes/<name>/theme.md`). `TITModel::getStyleTree()` seeds from `Source/style.css` and overlays disk `theme.md` per property so disk always wins for keys it defines while missing or newly added keys fall back cleanly to `style.css`. All user preferences and key bindings live in `Source/settings.md` (written to `~/.config/tit/settings.md`).
+- **CSS & Markdown config SSOT with overlay merge:** Colours, fonts, and layout metrics come from `Source/style.css` (virgin-written to `~/.config/tit/theme.md`). `ConfigModel::getStyleTree()` seeds from `Source/style.css` and overlays disk `theme.md` via `jam::Model::setValuesFrom` and `jam::Model::addChildrenFrom` so disk always wins for keys it defines while missing or newly added keys fall back cleanly to `style.css`. All user preferences and key bindings live in `Source/settings.md` (with the `mode` column on `## keys`, written to `~/.config/tit/settings.md`).
 
 ### Technology Stack
 - **Language:** C++17
@@ -65,7 +65,8 @@ TIT (`tit`) is a terminal interface for Git built on C++17, JUCE 8, and JAM. It 
 ```
 Main.cpp (Application : public jam::TerminalApp — CLI dispatch + TerminalWindow host)
   └── TITProcessor : public jam::TerminalAppProcessor (owns VirtualDevice clock + ByteFIFO + createView())
-        ├── TITModel (ValueTree SSOT + parameters.md via jam::ModelLayout + config/theme overlay loader)
+        ├── TITModel (runtime ValueTree SSOT + Source/parameters.md ## model/## git/## chain via jam::ModelLayout + map::Chain)
+        ├── ConfigModel (~/.config/tit/settings.md and ~/.config/tit/theme.md overlay loader)
         ├── TITGitProcessor (5-axis git detection + ThreadPool + jam::RunProcessor)
         └── createView() ──▶ TITView : public jam::TerminalView (takes only TITProcessor&, owns File::Watcher)
                                ├── TITStyle : public jam::StyleTerminal (header/footer/menu ColourId + metrics LookAndFeel)
@@ -162,9 +163,9 @@ Layer 5: Application Host (jam::TerminalApp → Main.cpp)
 
 ### Pattern: Manifest-Driven Model Parameters (`jam::ModelLayout`)
 
-**Used for:** Declaring `Model` parameters in `Source/parameters.md` (`## model`) instead of hand-coded `createAndAddParameter` loops.
+**Used for:** Declaring `Model` parameters in `Source/parameters.md` (`## model`, `## git`, `## chain`) instead of hand-coded `createAndAddParameter` loops.
 
-**Implementation location:** `../jam/jam_data_structures/model/jam_ModelLayout.h/.cpp`, `Source/TITModel.cpp:6`
+**Implementation location:** `../jam/jam_data_structures/model/jam_ModelLayout.h/.cpp`, `Source/TITModel.cpp:44`
 
 **Key insight:** Promoted from `jam_plugin_bootstrap` into `jam_data_structures` (guarded by `#if JUCE_MODULE_AVAILABLE_jam_markdown` + `#define JAM_MODEL_LAYOUT_DEFINED 1`) while keeping `jam_plugin_bootstrap/parameter/jam_ModelLayout.h/.cpp` guarded with `#ifndef JAM_MODEL_LAYOUT_DEFINED` for KANJUT sync compatibility.
 
@@ -185,8 +186,8 @@ Layer 5: Application Host (jam::TerminalApp → Main.cpp)
 ## State Management
 
 - User-configurable state persists in two Markdown files under `~/.config/tit/` (watched by `TITView` via `jam::TerminalView::watchDirectory()`):
-  - `settings.md` (`## preferences` and `## keys`, no `mode` column — `TITModel::getKeysTree()` binds each command to its fixed `map::EditorMode` internally).
-  - `theme.md` (single theme file stored under `Id::config` child tree; `TITModel::getStyleTree()` starts from `Source/style.css` defaults and overlays disk `theme.md` per property so missing or newly added keys never fall back to `StyleCustom`'s magenta sentinel; multi-theme directory switching dropped).
+  - `settings.md` (`## preferences` and `## keys` with `mode` column, merged with non-overlapping `jam::TextEditor::getDefaultKeys()` in `ConfigModel::getUserTree()`).
+  - `theme.md` (single theme file stored under `Id::config` child tree; `ConfigModel::getStyleTree()` starts from `Source/style.css` defaults and overlays disk `theme.md` via `jam::Model::setValuesFrom` + `jam::Model::addChildrenFrom` so missing or newly added keys never fall back to `StyleCustom`'s magenta sentinel; multi-theme directory switching dropped).
 - **Single Hierarchical History Browser (Ruling 40):** One `History` (`h`) entry opens a single hierarchical browser (`commit` → `file diff` via the `patch` `jam::RunProcessor` chain) serving commits, local changes (`v`), incoming/outgoing (`o`), search (`/`), and function history (`F`) through one record shape. Separate `File(s) history` menu entries are removed; final Stage 4 UI layout to be designed next sprint.
 
 ### Concurrency Rules

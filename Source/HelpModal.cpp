@@ -37,7 +37,9 @@ HelpModal::HelpModal (juce::ValueTree stateToUse)
     auto document { std::make_unique<jam::AnsiDocument>() };
 
     document->addLines (helpText.data(), static_cast<int> (helpText.size()));
-    reader.setLiveBlock (std::move (document));
+    jam::Array<std::unique_ptr<jam::Document>> documents;
+    documents.add (std::move (document));
+    reader.setDocuments (std::move (documents));
     reader.setDefaultMode (map::EditorMode::reader);
     reader.setMode (map::EditorMode::reader);
     addAndMakeVisible (reader);

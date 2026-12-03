@@ -5,6 +5,7 @@
     <innerfile refid="_banner_view_8h">BannerView.h</innerfile>
     <innerfile refid="_branch_view_8h">BranchView.h</innerfile>
     <innerfile refid="_commit_inspect_modal_8h">CommitInspectModal.h</innerfile>
+    <innerfile refid="_config_model_8h">ConfigModel.h</innerfile>
     <innerfile refid="_conflict_view_8h">ConflictView.h</innerfile>
     <innerfile refid="_console_document_8h">ConsoleDocument.h</innerfile>
     <innerfile refid="_files_pane_8h">FilesPane.h</innerfile>

@@ -7,6 +7,7 @@
 #include <JuceHeader.h>
 #include "generated/Generated.h"
 #include "TITModel.h"
+#include "ConfigModel.h"
 #include "TITGitProcessor.h"
 
 /**
@@ -189,6 +190,8 @@ private:
 
     /** @brief Toggles the `Id::autoUpdate` user preference and persists `settings.md`. */
     void setPreferenceAutoUpdate();
+    /** @brief Adjusts `Id::updateInterval` by @p delta minutes, clamped to `[minUpdateInterval, 60]`. */
+    void setInterval (int delta);
 
     /** @brief Cancels a running git operation or navigates back to the parent mode. */
     void cancelMode();
@@ -255,8 +258,10 @@ private:
     static constexpr int idleThresholdMs { 30000 };
     static constexpr juce::int64 msPerMinute { 60000 };
     static constexpr int toastPreviewLength { 36 };
+    static constexpr int minUpdateInterval { 1 };
     juce::int64 lastAutoUpdateMs { 0 };
     jam::SharedInstance<TITModel> model { std::in_place };
+    jam::SharedInstance<ConfigModel> config { std::in_place, *model };
     TITGitProcessor git;
     jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
     jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void ()> commands;

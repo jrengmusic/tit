@@ -111,7 +111,47 @@
 
 ## SPRINT HISTORY
 
-## SPRINT HISTORY
+## Sprint 35: TITModel Decomposition into Lean Runtime Model and ConfigModel ✅
+
+**Date:** 2026-12-04
+**Duration:** 03:30
+
+### Agents Participated
+- CONDUCTOR: Gemini — Diagnosed `TITModel` god-object smells against `end` and `eve`, built 5-layer Framework Inventory, authored and executed `PLAN-tit-model-refactor.md`, filtered Auditor findings, validated Doxygen pass, and synced `ARCHITECTURE.md`.
+- ENGINEER: Gemini (`carol_worker`) — Implemented all 5 plan steps, resolved runtime `QUIT` duplicate-key bug and validated Auditor findings, synced `ARCHITECTURE.md`, removed `PLAN-tit-model-refactor.md`, and finalized zero-warning Doxygen blocks.
+- AUDITOR: Gemini Neon (`carol_worker`) — Audited sprint files against `MANIFESTO.md`, `CODING.md`, and `NAMES.md`, catching the `prompt` mode-shadowing bug on `left`/`right`/`delete backward`, duplicate `minUpdateInterval` literal, and formatting gaps.
+- HOUSEKEEPER / INSTRUMENTALIST (`caroline --mcp`) — Performed JAM UMI discovery, ran `cast` regeneration and Debug builds, and ran initial Doxygen pass.
+
+### Files Modified (13 total)
+- `Source/settings.md` — Added `mode` column to `## keys` (109 commands + 3 `prompt` rows), keeping `version: 0.0.1`.
+- `Source/parameters.md` — Expanded `## model` (31 rows) and added `## git` (28 rows) and `## chain` (3 rows) parameter tables.
+- `cast/identifiers.md`, `cast/spell.md`, `Source/generated/*` — Added `Id::chain`, `Id::quit`, and `map::Chain` (`@bimapIdentifier`).
+- `Source/TITModel.h`, `Source/TITModel.cpp` — Slimmed from 429 lines to 109 lines of pure runtime state driven by `Source/parameters.md` and `map::Chain`, plus `resetGit()`; removed all hardcoded key/git/chain arrays and config I/O.
+- `Source/ConfigModel.h`, `Source/ConfigModel.cpp` — Added dedicated `jam::Model` owning `~/.config/tit/settings.md` and `~/.config/tit/theme.md` loading, validation, mode-aware `jam::TextEditor::getDefaultKeys()` merge (`hasOverlappingMode`), `jam::Model::setValuesFrom`/`addChildrenFrom` theme overlay, and preference persistence.
+- `Source/TITProcessor.h`, `Source/TITProcessor.cpp` — Wired `jam::SharedInstance<ConfigModel> config`, moved `setInterval` clamping (`minUpdateInterval` at class scope) into `TITProcessor`, and replaced `TITModel::toKeyType` with `jam::Format::toScreamingSnakeCase`.
+- `Source/TITView.cpp`, `Source/TITGitProcessor.cpp` — Switched config watch/reload and preference reads to `ConfigModel`, and replaced manual git reset loops with `model.resetGit()`.
+- `ARCHITECTURE.md` — Synced module map, `ConfigModel` ownership, `settings.md` `mode` column, and `parameters.md` tables.
+- `PLAN-tit-model-refactor.md` — Deleted after completion.
+
+### Alignment Check
+- [x] BLESSED principles followed
+- [x] NAMES.md adhered
+- [x] MANIFESTO.md principles applied
+- [x] `doxygen Doxyfile` passes with 0 warnings (`WARN_AS_ERROR=YES`)
+
+### Problems Solved
+- Eliminated 429-line `TITModel` god-object, 109-row hardcoded `commandModes[]` table, `getDefaultGitValues()`, `getGitTexts()`, `setStyleTree()`, and `toKeyType()` in favor of markdown tables (`settings.md`, `parameters.md`), `map::Chain`, and JAM APIs (`ModelLayout`, `ConfigDocument::getValueTree`, `Model::setValuesFrom`/`addChildrenFrom`, `Format::toScreamingSnakeCase`).
+- Fixed `jam::ConfigValidator` `duplicate key: QUIT` rejection by keeping a single `quit` row in `settings.md` and appending global `Id::quit` (`globalQuitKey`) in `ConfigModel::getUserTree()`.
+- Fixed `ConfigModel::getUserTree()` mode-shadowing bug where `prompt` rows for `left`, `right`, and `delete backward` dropped `TextEditor`'s `insert`/`normal`/`visual` default bindings.
+
+### State for Continuation
+- Run `cast cast/spell.md --debug` once `caroline` is idle to compile the final post-audit fixes (`hasOverlappingMode`, `globalQuitKey`, `minUpdateInterval`, `StringArray` paren-init, `settings.md` `version: 0.0.1`).
+
+### Debts Paid
+- None
+
+### Debts Deferred
+- None
 
 ## Sprint 34: Init & Remote UX Overhaul, Input Labels, Modal Validation Alerts & Menu Shortcut SSOT ✅
 

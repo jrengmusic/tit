@@ -182,6 +182,8 @@ extern const juce::Identifier navigationCommand;
 extern const juce::Identifier navigationSeq;
 extern const juce::Identifier commitFiles;
 extern const juce::Identifier isLoaded;
+extern const juce::Identifier chain;
+extern const juce::Identifier quit;
 
 /**______________________________END OF NAMESPACE______________________________*/
 }// namespace Id
@@ -764,6 +766,31 @@ struct ConsoleKeyword : public jam::Bimap<int>
     static ConsoleKeyword* getInstance() noexcept
     {
         return jam::SharedInstance<ConsoleKeyword>::getInstance();
+    }
+};
+/** @brief Terminal chain subtrees of TIT. */
+struct Chain : public jam::Bimap<int, juce::Identifier>
+{
+    Chain() : jam::Bimap<int, juce::Identifier> { {
+            { console, juce::Identifier { "console" } },
+            { patch,   juce::Identifier { "patch" } },
+            { base,    juce::Identifier { "base" } },
+            { ours,    juce::Identifier { "ours" } },
+            { theirs,  juce::Identifier { "theirs" } },
+    } } {}
+
+    enum value : int
+    {
+        console = 0,
+        patch   = 1,
+        base    = 2,
+        ours    = 3,
+        theirs  = 4,
+    };
+
+    static Chain* getInstance() noexcept
+    {
+        return jam::SharedInstance<Chain>::getInstance();
     }
 };
 

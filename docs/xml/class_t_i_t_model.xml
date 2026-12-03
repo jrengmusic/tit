@@ -12,13 +12,13 @@
         <name>TITModel</name>
         <qualifiedname>TITModel::TITModel</qualifiedname>
         <briefdescription>
-<para>Constructs the model and registers all parameters from <computeroutput>Source/parameters.md</computeroutput>. </para>
+<para>Default constructor initializing the model state. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITModel.h" line="22" column="5"/>
+        <location file="Source/TITModel.h" line="15" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -27,114 +27,13 @@
         <name>~TITModel</name>
         <qualifiedname>TITModel::~TITModel</qualifiedname>
         <briefdescription>
-<para>Default destructor. </para>
+<para>Destructor for <ref refid="class_t_i_t_model" kindref="compound">TITModel</ref> instance cleanup. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITModel.h" line="25" column="5"/>
-      </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1aebabe61bde90824548d3b14c724a711c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>juce::var</type>
-        <definition>juce::var TITModel::getPreference</definition>
-        <argsstring>(const juce::Identifier &amp;key) const</argsstring>
-        <name>getPreference</name>
-        <qualifiedname>TITModel::getPreference</qualifiedname>
-        <param>
-          <type>const juce::Identifier &amp;</type>
-          <declname>key</declname>
-        </param>
-        <briefdescription>
-<para>Reads the current value of preference <computeroutput>key</computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>key</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Preference identifier (<computeroutput>Id::autoUpdate</computeroutput>, <computeroutput>Id::updateInterval</computeroutput>, <computeroutput>Id::historyCount</computeroutput>). </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>The stored preference value. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITModel.h" line="82" column="15"/>
-      </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1af49b2ef0491fed1b2bf20bf15fda67d0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void TITModel::setPreference</definition>
-        <argsstring>(const juce::Identifier &amp;key, const juce::String &amp;text)</argsstring>
-        <name>setPreference</name>
-        <qualifiedname>TITModel::setPreference</qualifiedname>
-        <param>
-          <type>const juce::Identifier &amp;</type>
-          <declname>key</declname>
-        </param>
-        <param>
-          <type>const juce::String &amp;</type>
-          <declname>text</declname>
-        </param>
-        <briefdescription>
-<para>Writes preference <computeroutput>key</computeroutput> to <computeroutput>~/.config/tit/settings.md</computeroutput> and reloads the model. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>key</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Preference identifier to update. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>text</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Serialized value to write. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITModel.h" line="89" column="10"/>
-      </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1a3ddb48332aa458a7c2a4b2596e5cd90a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void TITModel::setInterval</definition>
-        <argsstring>(int delta)</argsstring>
-        <name>setInterval</name>
-        <qualifiedname>TITModel::setInterval</qualifiedname>
-        <param>
-          <type>int</type>
-          <declname>delta</declname>
-        </param>
-        <briefdescription>
-<para>Adjusts <computeroutput>Id::updateInterval</computeroutput> by <computeroutput>delta</computeroutput> minutes, clamped to <computeroutput>[1, 60]</computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>delta</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Signed minute offset to apply. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITModel.h" line="95" column="10"/>
+        <location file="Source/TITModel.h" line="17" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_model_1a3d0884a7bd9b072c71641af102e201d6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -155,7 +54,7 @@
 <parametername>child</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Replacement <computeroutput>ValueTree</computeroutput> child. </para>
+<para>Child <computeroutput>juce::ValueTree</computeroutput> to store under <computeroutput>state</computeroutput>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -163,22 +62,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITModel.h" line="101" column="10"/>
+        <location file="Source/TITModel.h" line="41" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_t_i_t_model_1a5738b281960a702c4fbd65614f9132d1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void TITModel::loadFromPath</definition>
+        <definition>void TITModel::resetGit</definition>
         <argsstring>()</argsstring>
-        <name>loadFromPath</name>
-        <qualifiedname>TITModel::loadFromPath</qualifiedname>
+        <name>resetGit</name>
+        <qualifiedname>TITModel::resetGit</qualifiedname>
         <briefdescription>
-<para>Loads and validates <computeroutput>~/.config/tit/settings.md</computeroutput> and <computeroutput>~/.config/tit/theme.md</computeroutput> into <computeroutput>state</computeroutput>. </para>
+<para>Resets all <computeroutput>Id::git</computeroutput> parameters except <computeroutput>Id::gitEnvironment</computeroutput> to their <computeroutput>Source/parameters.md</computeroutput> defaults. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITModel.h" line="104" column="10"/>
+        <location file="Source/TITModel.h" line="43" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -198,92 +97,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITModel.h" line="30" column="21"/>
-      </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1a33809075fb8fcb6e4fcdeea20f51e21f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>const std::array&lt; std::pair&lt; juce::Identifier, int &gt;, 15 &gt; &amp;</type>
-        <definition>static const std::array&lt; std::pair&lt; juce::Identifier, int &gt;, 15 &gt; &amp; TITModel::getDefaultGitValues</definition>
-        <argsstring>()</argsstring>
-        <name>getDefaultGitValues</name>
-        <qualifiedname>TITModel::getDefaultGitValues</qualifiedname>
-        <briefdescription>
-<para>Returns the default integer git state parameter pairs. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>Fixed array of <computeroutput>(identifier, defaultValue)</computeroutput> pairs. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITModel.h" line="36" column="29"/>
-      </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1adb8baa39bdd408415d84ddb72d56415f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>const std::array&lt; juce::Identifier, 11 &gt; &amp;</type>
-        <definition>static const std::array&lt; juce::Identifier, 11 &gt; &amp; TITModel::getGitTexts</definition>
-        <argsstring>()</argsstring>
-        <name>getGitTexts</name>
-        <qualifiedname>TITModel::getGitTexts</qualifiedname>
-        <briefdescription>
-<para>Returns the list of text parameter identifiers under the <computeroutput>Id::git</computeroutput> subtree. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>Fixed array of text parameter identifiers. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITModel.h" line="42" column="29"/>
-      </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1ae629eae3932410439a93b774926f9fac" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>juce::ValueTree</type>
-        <definition>static juce::ValueTree TITModel::getDefaultPreferences</definition>
-        <argsstring>()</argsstring>
-        <name>getDefaultPreferences</name>
-        <qualifiedname>TITModel::getDefaultPreferences</qualifiedname>
-        <briefdescription>
-<para>Builds a default <computeroutput>Id::preferences</computeroutput> <computeroutput>ValueTree</computeroutput> from embedded <computeroutput>Source/settings.md</computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>Default preferences <computeroutput>ValueTree</computeroutput>. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITModel.h" line="48" column="28"/>
-      </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1aa85048f9df034e0768a94954db860c52" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>juce::Identifier</type>
-        <definition>static juce::Identifier TITModel::toKeyType</definition>
-        <argsstring>(std::string_view name)</argsstring>
-        <name>toKeyType</name>
-        <qualifiedname>TITModel::toKeyType</qualifiedname>
-        <param>
-          <type>std::string_view</type>
-          <declname>name</declname>
-        </param>
-        <briefdescription>
-<para>Converts a space-separated key name (for example <computeroutput>"reset discard changes"</computeroutput>) to an <computeroutput>UPPER_SNAKE</computeroutput> <computeroutput>juce::Identifier</computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>name</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Key name from <computeroutput>settings.md</computeroutput> or <computeroutput>menu.md</computeroutput>. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Normalized <computeroutput>juce::Identifier</computeroutput>. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITModel.h" line="55" column="29"/>
+        <location file="Source/TITModel.h" line="23" column="21"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_model_1a4b543960c862dbda1ce7fea907160def" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>juce::ValueTree</type>
@@ -296,7 +110,7 @@
           <declname>state</declname>
         </param>
         <briefdescription>
-<para>Returns the currently selected commit <computeroutput>ValueTree</computeroutput> from the active History source. </para>
+<para>Static accessor to retrieve the active commit from state. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -304,17 +118,17 @@
 <parametername>state</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Root <computeroutput>TITModel::state</computeroutput> tree. </para>
+<para>The current state ValueTree </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Selected commit <computeroutput>ValueTree</computeroutput>, or invalid tree if none. </para>
+<simplesect kind="return"><para>juce::ValueTree containing the active commit </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITModel.h" line="62" column="28"/>
+        <location file="Source/TITModel.h" line="29" column="28"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_model_1a0b13bf112b4aa56969bfeb9c20876d21" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>juce::ValueTree</type>
@@ -327,7 +141,7 @@
           <declname>state</declname>
         </param>
         <briefdescription>
-<para>Returns the currently selected file <computeroutput>ValueTree</computeroutput> from the active commit or <computeroutput>allFiles</computeroutput> tree. </para>
+<para>Static accessor to retrieve the active file from state. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -335,183 +149,23 @@
 <parametername>state</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Root <computeroutput>TITModel::state</computeroutput> tree. </para>
+<para>The current state ValueTree </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Selected file <computeroutput>ValueTree</computeroutput>, or invalid tree if none. </para>
+<simplesect kind="return"><para>juce::ValueTree containing the active file </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITModel.h" line="69" column="28"/>
-      </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1a4c583cbfaa424e95db325ddd2eea1c1c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>juce::File</type>
-        <definition>static juce::File TITModel::getConfigFile</definition>
-        <argsstring>(const juce::String &amp;fileName)</argsstring>
-        <name>getConfigFile</name>
-        <qualifiedname>TITModel::getConfigFile</qualifiedname>
-        <param>
-          <type>const juce::String &amp;</type>
-          <declname>fileName</declname>
-        </param>
-        <briefdescription>
-<para>Resolves <computeroutput>fileName</computeroutput> inside <computeroutput>~/.config/tit/</computeroutput> (or returns the directory when empty). </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>fileName</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Relative filename inside the TIT config directory. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>The resolved <computeroutput>juce::File</computeroutput>. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITModel.h" line="75" column="23"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="class_t_i_t_model_1afb643ffcb49a7d1bd0b6b54fb029efb7" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::pair&lt; juce::ValueTree, juce::String &gt;</type>
-        <definition>static std::pair&lt; juce::ValueTree, juce::String &gt; TITModel::getOrCreateConfigTree</definition>
-        <argsstring>(const juce::File &amp;file, const jam::ConfigDocument &amp;defaultDocument, const std::function&lt; juce::String()&gt; &amp;getDefaultText, const std::function&lt; juce::ValueTree(const jam::ConfigDocument &amp;)&gt; &amp;getTree, juce::ValueTree defaultTree)</argsstring>
-        <name>getOrCreateConfigTree</name>
-        <qualifiedname>TITModel::getOrCreateConfigTree</qualifiedname>
-        <param>
-          <type>const juce::File &amp;</type>
-          <declname>file</declname>
-        </param>
-        <param>
-          <type>const jam::ConfigDocument &amp;</type>
-          <declname>defaultDocument</declname>
-        </param>
-        <param>
-          <type>const std::function&lt; juce::String()&gt; &amp;</type>
-          <declname>getDefaultText</declname>
-        </param>
-        <param>
-          <type>const std::function&lt; juce::ValueTree(const jam::ConfigDocument &amp;)&gt; &amp;</type>
-          <declname>getTree</declname>
-        </param>
-        <param>
-          <type>juce::ValueTree</type>
-          <declname>defaultTree</declname>
-        </param>
-        <briefdescription>
-<para>Reads and validates <computeroutput>file</computeroutput> against <computeroutput>defaultDocument</computeroutput>, creating it from <computeroutput>getDefaultText</computeroutput> if missing. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITModel.h" line="108" column="22"/>
-      </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1a5830fcb557a7c5fbe8036e9f525c119a" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>juce::ValueTree</type>
-        <definition>static juce::ValueTree TITModel::getConfigTable</definition>
-        <argsstring>(const jam::ConfigDocument &amp;document, const juce::Identifier &amp;tableId)</argsstring>
-        <name>getConfigTable</name>
-        <qualifiedname>TITModel::getConfigTable</qualifiedname>
-        <param>
-          <type>const jam::ConfigDocument &amp;</type>
-          <declname>document</declname>
-        </param>
-        <param>
-          <type>const juce::Identifier &amp;</type>
-          <declname>tableId</declname>
-        </param>
-        <briefdescription>
-<para>Extracts table <computeroutput>tableId</computeroutput> from <computeroutput>document</computeroutput> as a <computeroutput>ValueTree</computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITModel.h" line="115" column="28"/>
-      </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1a4b834b08ff986f82fe367c2834d5cb3d" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>juce::ValueTree</type>
-        <definition>static juce::ValueTree TITModel::getKeysTree</definition>
-        <argsstring>(const jam::ConfigDocument &amp;document)</argsstring>
-        <name>getKeysTree</name>
-        <qualifiedname>TITModel::getKeysTree</qualifiedname>
-        <param>
-          <type>const jam::ConfigDocument &amp;</type>
-          <declname>document</declname>
-        </param>
-        <briefdescription>
-<para>Builds the <computeroutput>Id::keys</computeroutput> <computeroutput>ValueTree</computeroutput> by overlaying <computeroutput>document</computeroutput> onto embedded defaults. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITModel.h" line="118" column="28"/>
-      </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1a76583a948377bba6a1b82b0afee1c9a0" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>juce::ValueTree</type>
-        <definition>static juce::ValueTree TITModel::getStyleTree</definition>
-        <argsstring>(const jam::ConfigDocument &amp;document)</argsstring>
-        <name>getStyleTree</name>
-        <qualifiedname>TITModel::getStyleTree</qualifiedname>
-        <param>
-          <type>const jam::ConfigDocument &amp;</type>
-          <declname>document</declname>
-        </param>
-        <briefdescription>
-<para>Builds the <computeroutput>Id::config</computeroutput> style <computeroutput>ValueTree</computeroutput> by overlaying <computeroutput>document</computeroutput> onto <computeroutput>Source/style.css</computeroutput> defaults. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITModel.h" line="121" column="28"/>
-      </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1adeefa23eebc7489785a075be8f878481" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>juce::ValueTree</type>
-        <definition>static juce::ValueTree TITModel::getDefaultStyleTree</definition>
-        <argsstring>()</argsstring>
-        <name>getDefaultStyleTree</name>
-        <qualifiedname>TITModel::getDefaultStyleTree</qualifiedname>
-        <briefdescription>
-<para>Parses embedded <computeroutput>Source/style.css</computeroutput> into the baseline style <computeroutput>ValueTree</computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITModel.h" line="124" column="28"/>
-      </memberdef>
-      <memberdef kind="function" id="class_t_i_t_model_1ad4eb1a9ede76e26715ac2b18e720a028" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>const juce::String &amp;</type>
-        <definition>static const juce::String &amp; TITModel::getOrCreateDefaultThemeText</definition>
-        <argsstring>()</argsstring>
-        <name>getOrCreateDefaultThemeText</name>
-        <qualifiedname>TITModel::getOrCreateDefaultThemeText</qualifiedname>
-        <briefdescription>
-<para>Returns the cached default <computeroutput>theme.md</computeroutput> text generated from embedded <computeroutput>Source/style.css</computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITModel.h" line="127" column="31"/>
+        <location file="Source/TITModel.h" line="35" column="28"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Single source of truth <computeroutput>juce::ValueTree</computeroutput> (<computeroutput>TIT</computeroutput>) for git state, preferences, key bindings, and theme styles. </para>
+<para>Runtime <computeroutput>jam::Model</computeroutput> (<computeroutput>TIT</computeroutput>) populated from <computeroutput>Source/parameters.md</computeroutput> and <computeroutput>map::Chain</computeroutput>. </para>
     </briefdescription>
     <detaileddescription>
-<para>Loads parameter schemas from <computeroutput>Source/parameters.md</computeroutput>, validates <computeroutput>~/.config/tit/settings.md</computeroutput> and <computeroutput>~/.config/tit/theme.md</computeroutput> on disk with per-property fallback to embedded defaults, and exposes atomic parameter storage for background processors. </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="1">
@@ -535,28 +189,14 @@
         <label>jam::Model</label>
       </node>
     </collaborationgraph>
-    <location file="Source/TITModel.h" line="18" column="1" bodyfile="Source/TITModel.h" bodystart="19" bodyend="130"/>
+    <location file="Source/TITModel.h" line="11" column="1" bodyfile="Source/TITModel.h" bodystart="12" bodyend="48"/>
     <listofallmembers>
       <member refid="class_t_i_t_model_1a4b543960c862dbda1ce7fea907160def" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getActiveCommit</name></member>
       <member refid="class_t_i_t_model_1a0b13bf112b4aa56969bfeb9c20876d21" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getActiveFile</name></member>
-      <member refid="class_t_i_t_model_1a4c583cbfaa424e95db325ddd2eea1c1c" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getConfigFile</name></member>
-      <member refid="class_t_i_t_model_1a5830fcb557a7c5fbe8036e9f525c119a" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getConfigTable</name></member>
-      <member refid="class_t_i_t_model_1a33809075fb8fcb6e4fcdeea20f51e21f" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getDefaultGitValues</name></member>
-      <member refid="class_t_i_t_model_1ae629eae3932410439a93b774926f9fac" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getDefaultPreferences</name></member>
-      <member refid="class_t_i_t_model_1adeefa23eebc7489785a075be8f878481" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getDefaultStyleTree</name></member>
-      <member refid="class_t_i_t_model_1adb8baa39bdd408415d84ddb72d56415f" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getGitTexts</name></member>
       <member refid="class_t_i_t_model_1af747b69b0039d2f30842be945a707501" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getInstance</name></member>
-      <member refid="class_t_i_t_model_1a4b834b08ff986f82fe367c2834d5cb3d" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getKeysTree</name></member>
-      <member refid="class_t_i_t_model_1afb643ffcb49a7d1bd0b6b54fb029efb7" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getOrCreateConfigTree</name></member>
-      <member refid="class_t_i_t_model_1ad4eb1a9ede76e26715ac2b18e720a028" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getOrCreateDefaultThemeText</name></member>
-      <member refid="class_t_i_t_model_1aebabe61bde90824548d3b14c724a711c" prot="public" virt="non-virtual"><scope>TITModel</scope><name>getPreference</name></member>
-      <member refid="class_t_i_t_model_1a76583a948377bba6a1b82b0afee1c9a0" prot="private" virt="non-virtual"><scope>TITModel</scope><name>getStyleTree</name></member>
-      <member refid="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" prot="public" virt="non-virtual"><scope>TITModel</scope><name>loadFromPath</name></member>
+      <member refid="class_t_i_t_model_1a5738b281960a702c4fbd65614f9132d1" prot="public" virt="non-virtual"><scope>TITModel</scope><name>resetGit</name></member>
       <member refid="class_t_i_t_model_1a3d0884a7bd9b072c71641af102e201d6" prot="public" virt="non-virtual"><scope>TITModel</scope><name>setChild</name></member>
-      <member refid="class_t_i_t_model_1a3ddb48332aa458a7c2a4b2596e5cd90a" prot="public" virt="non-virtual"><scope>TITModel</scope><name>setInterval</name></member>
-      <member refid="class_t_i_t_model_1af49b2ef0491fed1b2bf20bf15fda67d0" prot="public" virt="non-virtual"><scope>TITModel</scope><name>setPreference</name></member>
       <member refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" prot="public" virt="non-virtual"><scope>TITModel</scope><name>TITModel</name></member>
-      <member refid="class_t_i_t_model_1aa85048f9df034e0768a94954db860c52" prot="public" virt="non-virtual"><scope>TITModel</scope><name>toKeyType</name></member>
       <member refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b" prot="public" virt="non-virtual"><scope>TITModel</scope><name>~TITModel</name></member>
     </listofallmembers>
   </compounddef>

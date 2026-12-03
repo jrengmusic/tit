@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_config_model_8h" kind="file" language="C++">
+    <compoundname>ConfigModel.h</compoundname>
+    <includes local="no">JuceHeader.h</includes>
+    <includes refid="_t_i_t_model_8h" local="yes">TITModel.h</includes>
+    <includedby refid="_t_i_t_processor_8h" local="yes">Source/TITProcessor.h</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>Source/ConfigModel.h</label>
+        <link refid="_config_model_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>TITModel.h</label>
+        <link refid="_t_i_t_model_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>JuceHeader.h</label>
+      </node>
+      <node id="4">
+        <label>generated/Generated.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>Source/ConfigModel.h</label>
+        <link refid="_config_model_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Source/TITProcessor.h</label>
+        <link refid="_t_i_t_processor_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Source/TITView.h</label>
+        <link refid="_t_i_t_view_8h"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="class_config_model" prot="public">ConfigModel</innerclass>
+    <briefdescription>
+<para>User configuration, keybinding, and theme overlay model. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;JuceHeader.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_t_i_t_model_8h" kindref="compound">TITModel.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11" refid="class_config_model" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_config_model_1a3ccf414412cae1d6a7dc5ca3735e3be5" kindref="member">ConfigModel</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>jam::Model</highlight></codeline>
+<codeline lineno="12"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="18" refid="class_config_model_1a3ccf414412cae1d6a7dc5ca3735e3be5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="class_config_model_1a3ccf414412cae1d6a7dc5ca3735e3be5" kindref="member">ConfigModel</ref><sp/>(<ref refid="class_t_i_t_model" kindref="compound">TITModel</ref>&amp;<sp/>modelToUse);</highlight></codeline>
+<codeline lineno="20" refid="class_config_model_1aad7d3415bff3619255ef5f72b7f7b1ad" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_config_model_1aad7d3415bff3619255ef5f72b7f7b1ad" kindref="member">~ConfigModel</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal"><sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26" refid="class_config_model_1a468c5f476d4e8a9bd33c4234cc002ce2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="class_config_model_1a3ccf414412cae1d6a7dc5ca3735e3be5" kindref="member">ConfigModel</ref>*<sp/><ref refid="class_config_model_1a468c5f476d4e8a9bd33c4234cc002ce2" kindref="member">getInstance</ref>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="32" refid="class_config_model_1a223ecaaf68111d5fabc069bc2dbe6418" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>juce::File<sp/><ref refid="class_config_model_1a223ecaaf68111d5fabc069bc2dbe6418" kindref="member">getConfigFile</ref><sp/>(const<sp/>juce::String&amp;<sp/>fileName);</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39" refid="class_config_model_1a175d9d479c18231c9304df9abb21d303" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>juce::var<sp/><ref refid="class_config_model_1a175d9d479c18231c9304df9abb21d303" kindref="member">getPreference</ref><sp/>(const<sp/>juce::Identifier&amp;<sp/>key)<sp/>const;</highlight></codeline>
+<codeline lineno="45" refid="class_config_model_1a8614c4c54aee1164f2b0c61fe456f667" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_config_model_1a8614c4c54aee1164f2b0c61fe456f667" kindref="member">setPreference</ref><sp/>(const<sp/>juce::Identifier&amp;<sp/>key,<sp/>const<sp/>juce::String&amp;<sp/>text);</highlight></codeline>
+<codeline lineno="47" refid="class_config_model_1a9bd6573fb88766fcf87301f51fe6e106" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_config_model_1a9bd6573fb88766fcf87301f51fe6e106" kindref="member">loadFromPath</ref>();</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal">private:</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>std::pair&lt;juce::ValueTree,<sp/>juce::String&gt;<sp/>getOrCreateConfigTree<sp/>(const<sp/>juce::File&amp;<sp/>file,</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>const<sp/>jam::ConfigDocument&amp;<sp/>defaultDocument,</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>const<sp/>std::function&lt;juce::String()&gt;&amp;<sp/>getDefaultText,</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>const<sp/>std::function&lt;juce::ValueTree<sp/>(const<sp/>jam::ConfigDocument&amp;)&gt;&amp;<sp/>getTree,</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>juce::ValueTree<sp/>defaultTree);</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>juce::ValueTree<sp/>getUserTree<sp/>(const<sp/>jam::ConfigDocument&amp;<sp/>document);</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>juce::ValueTree<sp/>getStyleTree<sp/>(const<sp/>jam::ConfigDocument&amp;<sp/>document);</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>juce::ValueTree<sp/>getDefaultStyleTree();</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>const<sp/>juce::String&amp;<sp/>getOrCreateDefaultThemeText();</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref>&amp;<sp/>appModel;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//==============================================================================</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/>JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR<sp/>(<ref refid="class_config_model_1a3ccf414412cae1d6a7dc5ca3735e3be5" kindref="member">ConfigModel</ref>)</highlight></codeline>
+<codeline lineno="64"><highlight class="normal">};</highlight></codeline>
+    </programlisting>
+    <location file="Source/ConfigModel.h"/>
+  </compounddef>
+</doxygen>

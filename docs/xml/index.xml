@@ -35,6 +35,21 @@
     <member refid="class_commit_inspect_modal_1a8a6a00f581e0f8a3047440861d3ba8d3" kind="function"><name>setContent</name></member>
     <member refid="class_commit_inspect_modal_1a83f68c465385ab96f224fed5c7eeeef4" kind="function"><name>getModalBounds</name></member>
   </compound>
+  <compound refid="class_config_model" kind="class"><name>ConfigModel</name>
+    <member refid="class_config_model_1a08d2eddc30922d564904d136c9fb63fa" kind="variable"><name>appModel</name></member>
+    <member refid="class_config_model_1a3ccf414412cae1d6a7dc5ca3735e3be5" kind="function"><name>ConfigModel</name></member>
+    <member refid="class_config_model_1aad7d3415bff3619255ef5f72b7f7b1ad" kind="function"><name>~ConfigModel</name></member>
+    <member refid="class_config_model_1a175d9d479c18231c9304df9abb21d303" kind="function"><name>getPreference</name></member>
+    <member refid="class_config_model_1a8614c4c54aee1164f2b0c61fe456f667" kind="function"><name>setPreference</name></member>
+    <member refid="class_config_model_1a9bd6573fb88766fcf87301f51fe6e106" kind="function"><name>loadFromPath</name></member>
+    <member refid="class_config_model_1a468c5f476d4e8a9bd33c4234cc002ce2" kind="function"><name>getInstance</name></member>
+    <member refid="class_config_model_1a223ecaaf68111d5fabc069bc2dbe6418" kind="function"><name>getConfigFile</name></member>
+    <member refid="class_config_model_1a36497e63b3031d4f95f258589ef2cee5" kind="function"><name>getOrCreateConfigTree</name></member>
+    <member refid="class_config_model_1aa2f7026a8b7b892236d62864d751ad0e" kind="function"><name>getUserTree</name></member>
+    <member refid="class_config_model_1ac26065f7fa1c9761548446acf53c0db2" kind="function"><name>getStyleTree</name></member>
+    <member refid="class_config_model_1abd3cabcde9431fdad54585fac498429e" kind="function"><name>getDefaultStyleTree</name></member>
+    <member refid="class_config_model_1a5d65e07c7a2715de69dde8642411efea" kind="function"><name>getOrCreateDefaultThemeText</name></member>
+  </compound>
   <compound refid="class_conflict_view" kind="class"><name>ConflictView</name>
     <member refid="class_conflict_view_1a45a7e60f9f9740d94e1c5a07129981df" kind="typedef"><name>VersionGetters</name></member>
     <member refid="class_conflict_view_1a42e27cf4a1f78365bc744a8fb5b5afb0" kind="typedef"><name>VersionEvents</name></member>
@@ -424,25 +439,11 @@
   <compound refid="class_t_i_t_model" kind="class"><name>TITModel</name>
     <member refid="class_t_i_t_model_1ad46c26fcb3ad24a7af626703fbc61253" kind="function"><name>TITModel</name></member>
     <member refid="class_t_i_t_model_1a9c08db207a80e9ee2fe6e1cedc180f1b" kind="function"><name>~TITModel</name></member>
-    <member refid="class_t_i_t_model_1aebabe61bde90824548d3b14c724a711c" kind="function"><name>getPreference</name></member>
-    <member refid="class_t_i_t_model_1af49b2ef0491fed1b2bf20bf15fda67d0" kind="function"><name>setPreference</name></member>
-    <member refid="class_t_i_t_model_1a3ddb48332aa458a7c2a4b2596e5cd90a" kind="function"><name>setInterval</name></member>
     <member refid="class_t_i_t_model_1a3d0884a7bd9b072c71641af102e201d6" kind="function"><name>setChild</name></member>
-    <member refid="class_t_i_t_model_1ad612b21c4463efbc919895c239c27e00" kind="function"><name>loadFromPath</name></member>
+    <member refid="class_t_i_t_model_1a5738b281960a702c4fbd65614f9132d1" kind="function"><name>resetGit</name></member>
     <member refid="class_t_i_t_model_1af747b69b0039d2f30842be945a707501" kind="function"><name>getInstance</name></member>
-    <member refid="class_t_i_t_model_1a33809075fb8fcb6e4fcdeea20f51e21f" kind="function"><name>getDefaultGitValues</name></member>
-    <member refid="class_t_i_t_model_1adb8baa39bdd408415d84ddb72d56415f" kind="function"><name>getGitTexts</name></member>
-    <member refid="class_t_i_t_model_1ae629eae3932410439a93b774926f9fac" kind="function"><name>getDefaultPreferences</name></member>
-    <member refid="class_t_i_t_model_1aa85048f9df034e0768a94954db860c52" kind="function"><name>toKeyType</name></member>
     <member refid="class_t_i_t_model_1a4b543960c862dbda1ce7fea907160def" kind="function"><name>getActiveCommit</name></member>
     <member refid="class_t_i_t_model_1a0b13bf112b4aa56969bfeb9c20876d21" kind="function"><name>getActiveFile</name></member>
-    <member refid="class_t_i_t_model_1a4c583cbfaa424e95db325ddd2eea1c1c" kind="function"><name>getConfigFile</name></member>
-    <member refid="class_t_i_t_model_1afb643ffcb49a7d1bd0b6b54fb029efb7" kind="function"><name>getOrCreateConfigTree</name></member>
-    <member refid="class_t_i_t_model_1a5830fcb557a7c5fbe8036e9f525c119a" kind="function"><name>getConfigTable</name></member>
-    <member refid="class_t_i_t_model_1a4b834b08ff986f82fe367c2834d5cb3d" kind="function"><name>getKeysTree</name></member>
-    <member refid="class_t_i_t_model_1a76583a948377bba6a1b82b0afee1c9a0" kind="function"><name>getStyleTree</name></member>
-    <member refid="class_t_i_t_model_1adeefa23eebc7489785a075be8f878481" kind="function"><name>getDefaultStyleTree</name></member>
-    <member refid="class_t_i_t_model_1ad4eb1a9ede76e26715ac2b18e720a028" kind="function"><name>getOrCreateDefaultThemeText</name></member>
   </compound>
   <compound refid="class_t_i_t_processor" kind="class"><name>TITProcessor</name>
     <member refid="class_t_i_t_processor_1a667b05149d539a2f16e98f7d26d7cacc" kind="variable"><name>confirmTimerId</name></member>
@@ -452,8 +453,10 @@
     <member refid="class_t_i_t_processor_1a8e33ab0a6f3583165fee3a8495f0bf16" kind="variable"><name>idleThresholdMs</name></member>
     <member refid="class_t_i_t_processor_1a5e90178b5ec6ec57c4393f2487370ed6" kind="variable"><name>msPerMinute</name></member>
     <member refid="class_t_i_t_processor_1ae0e5e3f0a4911d2a303b334e16dd29eb" kind="variable"><name>toastPreviewLength</name></member>
+    <member refid="class_t_i_t_processor_1a66ddb26f039d4a77b1ed33d22c1a269e" kind="variable"><name>minUpdateInterval</name></member>
     <member refid="class_t_i_t_processor_1a467efb0222566cb0d827dc8677f091a2" kind="variable"><name>lastAutoUpdateMs</name></member>
     <member refid="class_t_i_t_processor_1aa07618ef134b8e693b6837caee781501" kind="variable"><name>model</name></member>
+    <member refid="class_t_i_t_processor_1a5b497f4e9d78323ecbc2558eabf6afa4" kind="variable"><name>config</name></member>
     <member refid="class_t_i_t_processor_1a98ca4d57edbe738040b1717a8a5c46d8" kind="variable"><name>git</name></member>
     <member refid="class_t_i_t_processor_1a45e2702bc2b51cf40148886a9e7e6353" kind="variable"><name>events</name></member>
     <member refid="class_t_i_t_processor_1a9ac9e473cacf9a52a5c47c9cb554f000" kind="variable"><name>commands</name></member>
@@ -496,6 +499,7 @@
     <member refid="class_t_i_t_processor_1a96923f030d709722aba7a99997188f85" kind="function"><name>setConfirmation</name></member>
     <member refid="class_t_i_t_processor_1a31b7d3986501298d50997f0f56d6ab1b" kind="function"><name>setAlert</name></member>
     <member refid="class_t_i_t_processor_1abbf7cac88e38875519b8d2fd21594d76" kind="function"><name>setPreferenceAutoUpdate</name></member>
+    <member refid="class_t_i_t_processor_1aedc1451fb8e5a81df971d368e6a31dd9" kind="function"><name>setInterval</name></member>
     <member refid="class_t_i_t_processor_1a03fd34a70f8f65782f8710b9e7063f3d" kind="function"><name>cancelMode</name></member>
     <member refid="class_t_i_t_processor_1a4bfc2067f87aff9f7c47092d3ba0b489" kind="function"><name>readSelectedCommitFiles</name></member>
     <member refid="class_t_i_t_processor_1ab857921a3791f96474c02b925784dcbb" kind="function"><name>readSelectedConflictVersions</name></member>
@@ -597,6 +601,8 @@
   <compound refid="_branch_view_8h" kind="file"><name>BranchView.h</name>
   </compound>
   <compound refid="_commit_inspect_modal_8h" kind="file"><name>CommitInspectModal.h</name>
+  </compound>
+  <compound refid="_config_model_8h" kind="file"><name>ConfigModel.h</name>
   </compound>
   <compound refid="_conflict_view_8h" kind="file"><name>ConflictView.h</name>
   </compound>
