@@ -16,8 +16,7 @@ struct ConsoleDocument : jam::CodeDocument
     /** @brief Git console token types extending `map::SyntaxTokenType`. */
     enum TokenType
     {
-        command = map::SyntaxTokenType::base + 1, ///< Echoed command header line starting with `$ `.
-        finishSuccess,                             ///< Chain completion line starting with `✓`.
+        finishSuccess = map::SyntaxTokenType::base + 1, ///< Chain completion line starting with `✓`.
         finishFailure,                             ///< Chain failure or abort line starting with `✗`.
         diffAdded,                                 ///< Diff addition line starting with `+`.
         diffRemoved,                               ///< Diff removal line starting with `-`.

@@ -125,20 +125,6 @@ private:
      */
     static int getTokenColourId (const jam::Document::Token& token);
 
-    /**
-     * @brief Tokenizes one wrapped row and appends tinted `jam::GlyphArrangement::Run` entries to @p graphics.
-     * @param graphics  Destination attributed graphics receiving runs.
-     * @param cells     Line cells read in place without copying.
-     * @param advances  Pre-measured per-cell advances.
-     * @param rowSpan   Cell range of the wrapped row.
-     * @param indent    Left indent in pixels.
-     * @param rowTop    Vertical offset of the row in pixels.
-     * @param right     Right edge for filled rows.
-     * @param isFilled  True when the row fills to @p right.
-     */
-    void addTokenRuns (jam::AttributedGraphics& graphics, const jam::AttributedString& cells, const jam::Document::Numbers& advances,
-                       juce::Range<int> rowSpan, float indent, float rowTop, float right, bool isFilled) const;
-
     juce::ValueTree state;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TITStyle)

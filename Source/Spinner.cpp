@@ -3,11 +3,7 @@
 Spinner::Spinner()
     : timer ([this]
     {
-        const auto frames { juce::String::fromUTF8 (text::Header::spinnerFrames) };
-
-        if (frames.isNotEmpty())
-            frameIndex = (frameIndex + 1) % frames.length();
-
+        frameIndex = (frameIndex + 1) % static_cast<int> (map::spinnerFrames.capacity);
         repaint();
     })
 {
@@ -44,17 +40,9 @@ void Spinner::stop()
 
 void Spinner::paint (juce::Graphics& g)
 {
-    const auto frames { juce::String::fromUTF8 (text::Header::spinnerFrames) };
+    const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
 
-    if (frames.isNotEmpty())
-    {
-        const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
-        const auto index { frameIndex % frames.length() };
-
-        g.setColour (findColour (map::ColourId::headerViewAccentColourId));
-        g.setFont (juce::Font { style.getMonoBoldFont() });
-        g.drawText (frames.substring (index, index + 1), getLocalBounds(), juce::Justification::centredLeft, false);
-    }
+    style.drawSpinner (g, getLocalBounds(), frameIndex, findColour (map::ColourId::consoleSpinnerColourId));
 }
 
 void Spinner::valueChanged (juce::Value& source)

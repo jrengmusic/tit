@@ -21,8 +21,7 @@ const jam::Bimap<int>& ConsoleDocument::getKeywords() const
 
 std::optional<int> ConsoleDocument::getLineTokenType (std::string_view source)
 {
-    static constexpr std::array<std::pair<std::string_view, int>, 6> linePrefixes { {
-        { text::Footer::consolePromptPrefix, command },
+    static constexpr std::array<std::pair<std::string_view, int>, 5> linePrefixes { {
         { text::Footer::consoleSuccessPrefix, finishSuccess },
         { text::Footer::consoleFailurePrefix, finishFailure },
         { text::Footer::consoleDiffHunkPrefix, diffHunk },

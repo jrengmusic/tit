@@ -59,7 +59,6 @@
 | viewingCommit         | `Viewing commit from`                                     |             |
 | commitDateFormat      | `%b %d, %Y`                                               |             |
 | notOnBranch           | `Not on a branch. Select 'Return to branch' to continue.` |             |
-| spinnerFrames         | `⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏`                                              |             |
 | syncing               | `Syncing...`                                              |             |
 | checkingLocalState    | `Checking local state...`                                 |             |
 | fetchingRemoteUpdates | `Fetching remote updates...`                              |             |
@@ -82,7 +81,7 @@
 | tooSmall              | `Terminal too small. Resize to >= 70 × 20.`                                                             |             |
 | consoleRunning        | `↑↓ scroll  │  Esc abort`                                                                               |             |
 | consoleComplete       | `↑↓ scroll  │  Esc back`                                                                                |             |
-| consolePromptPrefix   | `$ `                                                                                                    |             |
+| consolePromptPrefix   | `   `                                                                                                   |             |
 | consoleSuccessPrefix  | `✓`                                                                                                     |             |
 | consoleFailurePrefix  | `✗`                                                                                                     |             |
 | consoleDiffHunkPrefix | `@@`                                                                                                    |             |

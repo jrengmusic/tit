@@ -38,6 +38,7 @@ void TITGitProcessor::run (const juce::StringArray& commandLines, const juce::St
 {
     pendingCommandLines = commandLines;
     pendingFallbackCommandLines = fallbackCommandLines;
+    activeCommandLine = jam::TextEditor::noCommandLine;
     console.clearHistory();
     model.storeValue (titTag, Id::exitCode, 0);
     model.storeValue (titTag, Id::isRunning, 1);
@@ -81,6 +82,13 @@ void TITGitProcessor::setShellExit()
 
         model.storeValue (titTag, Id::exitCode, exitCode);
 
+        if (activeCommandLine >= 0)
+        {
+            console.setCommandStatus (activeCommandLine, static_cast<int> (exitCode == 0 ? jam::TextEditor::CommandStatus::succeeded
+                                                                                         : jam::TextEditor::CommandStatus::failed));
+            activeCommandLine = jam::TextEditor::noCommandLine;
+        }
+
         if (exitCode != 0)
             pendingCommandLines = std::exchange (pendingFallbackCommandLines, {});
 
@@ -113,7 +121,8 @@ void TITGitProcessor::runNextCommandLine()
         const std::string echoLine { std::string { text::Footer::consolePromptPrefix } + commandLine.toStdString() + std::string { consoleLineBreak } };
 
         pendingCommandLines.remove (0);
-        console.addOutput (echoLine);
+        activeCommandLine = console.addOutput (echoLine);
+        console.setCommandStatus (activeCommandLine, static_cast<int> (jam::TextEditor::CommandStatus::running));
         model.storeValue (titTag, Id::message, commandLine.toRawUTF8(), static_cast<int> (commandLine.getNumBytesAsUTF8()));
         console.run (commandLine, model.state[Id::directory].toString());
     }
@@ -124,6 +133,12 @@ void TITGitProcessor::cancel()
     pendingCommandLines.clear();
     pendingFallbackCommandLines.clear();
     console.close();
+
+    if (activeCommandLine >= 0)
+    {
+        console.setCommandStatus (activeCommandLine, static_cast<int> (jam::TextEditor::CommandStatus::failed));
+        activeCommandLine = jam::TextEditor::noCommandLine;
+    }
 
     const std::string abortLine { std::string { consoleLineBreak } + std::string { text::Footer::consoleAborted } + std::string { consoleLineBreak } };
 
