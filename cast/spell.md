@@ -292,18 +292,6 @@
 |                                               |                           | > > > - [list]: @code:name-entry                               |                  |
 |                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
-| > > > - [list]: @identifiers:ConsoleKeyword   | - [list]: @code:linebreak | @code:namespace                                                | @Identifiers     |
-|                                               |                           | - name: map                                                    |                  |
-| > > - [list]: @identifiers:ConsoleKeyword     |                           |                                                                |                  |
-|                                               |                           | @code:bimap                                                    |                  |
-|                                               |                           | - name: ConsoleKeyword                                         |                  |
-|                                               |                           | - [description]: Git console keyword set.                      |                  |
-|                                               |                           | - base: @bimap                                                 |                  |
-|                                               |                           | - keyType: int                                                 |                  |
-|                                               |                           | - valueType: juce::String                                      |                  |
-|                                               |                           | > > > - [list]: @code:bimap-entry                              |                  |
-|                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
-+-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
 | > > > - [list]: @identifiers:Chain            | - [list]: @code:linebreak | @code:namespace                                                | @Identifiers     |
 |                                               |                           | - name: map                                                    |                  |
 | > > - [list]: @identifiers:Chain              |                           |                                                                |                  |

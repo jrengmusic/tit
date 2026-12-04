@@ -6,7 +6,6 @@
 #pragma once
 #include <JuceHeader.h>
 #include "generated/Generated.h"
-#include "ConsoleDocument.h"
 
 /**
  * @class TITStyle
@@ -107,24 +106,8 @@ public:
                            juce::Rectangle<int> area,
                            const juce::String& sha,
                            const juce::String& text) const;
-    /**
-     * @brief Materialises syntax-tinted `jam::AttributedGraphics` runs for plain console lines while in console mode.
-     * @param line   Line element holding `Id::cells`, `Id::advances`, and `Id::row`.
-     * @param left   Left content offset in pixels.
-     * @param width  Available line width in pixels.
-     * @param scale  Display scale factor.
-     * @return Materialised graphics in console mode, or empty for all other views.
-     */
-    std::optional<jam::AttributedGraphics> getLineGraphics (const jam::Document::Element& line, float left, float width, float scale) const override;
 
 private:
-    /**
-     * @brief Maps one `ConsoleDocument` token to its `map::ColourId::console*ColourId`.
-     * @param token  Parsed document token.
-     * @return CSS colour ID, or `0` when the token uses the default text colour.
-     */
-    static int getTokenColourId (const jam::Document::Token& token);
-
     juce::ValueTree state;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TITStyle)

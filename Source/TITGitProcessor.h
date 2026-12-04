@@ -561,7 +561,7 @@ private:
     std::optional<jam::Model::ParameterAttachment> directoryAttachment;
     juce::StringArray pendingCommandLines;
     juce::StringArray pendingFallbackCommandLines;
-    int activeCommandLine { jam::TextEditor::noCommandLine };
+    int activeCommandLine { jam::ConsoleView::noCommandLine };
     jam::ByteFIFO records;
     juce::ValueTree pendingRecords { jam::Format::toType (Id::reading) };
     jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void ()> feedCompletion;

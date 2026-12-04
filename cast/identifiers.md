@@ -472,43 +472,6 @@
 | branchMismatch             | 26  |
 +----------------------------+-----+
 
-## ConsoleKeyword
-
-```
-@brief Git console keyword set.
-```
-
-+-------------------+-----+----------------+
-| name              | key | value          |
-+===================+=====+================+
-| tokenFatal        | 0   | `fatal`        |
-| tokenError        | 1   | `error`        |
-| tokenRejected     | 2   | `rejected`     |
-| tokenConflict     | 3   | `CONFLICT`     |
-| tokenFailed       | 4   | `Failed`       |
-| tokenAborted      | 5   | `Aborted`      |
-| tokenWarning      | 6   | `warning`      |
-| tokenHint         | 7   | `hint`         |
-| tokenDiverged     | 8   | `diverged`     |
-| tokenBehind       | 9   | `behind`       |
-| tokenDone         | 10  | `Done`         |
-| tokenEverything   | 11  | `Everything`   |
-| tokenSuccessfully | 12  | `Successfully` |
-| tokenAlready      | 13  | `Already`      |
-| tokenRemote       | 14  | `remote`       |
-| tokenHead         | 15  | `HEAD`         |
-| tokenOrigin       | 16  | `origin`       |
-| tokenBranch       | 17  | `branch`       |
-| tokenTag          | 18  | `tag`          |
-| tokenStash        | 19  | `stash`        |
-| tokenCommit       | 20  | `commit`       |
-| tokenMerge        | 21  | `merge`        |
-| tokenRebase       | 22  | `rebase`       |
-| tokenPush         | 23  | `push`         |
-| tokenPull         | 24  | `pull`         |
-| tokenFetch        | 25  | `fetch`        |
-+-------------------+-----+----------------+
-
 ## Chain
 
 ```

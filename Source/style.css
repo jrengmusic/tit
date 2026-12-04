@@ -96,9 +96,9 @@
     --FooterView--textColourId: var(--lagoon);
     --PaneComponent--backgroundColourId: var(--blank);
     --PaneComponent--focusedBackgroundColourId: var(--blank);
-    --PaneComponent--outlineColourId: var(--mediterranea);
+    --PaneComponent--outlineColourId: var(--paradiso);
     --PaneComponent--focusedOutlineColourId: var(--caribbeanBlue);
-    --ProgressBar--backgroundColourId: var(--mediterranea);
+    --ProgressBar--backgroundColourId: var(--corbeau);
     --AlertWindow--backgroundColourId: var(--trappedDarkness);
     --AlertWindow--textColourId: var(--dolphin);
     --TextButton--buttonOnColourId: var(--deepSea);

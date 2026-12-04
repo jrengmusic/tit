@@ -38,7 +38,7 @@ void TITGitProcessor::run (const juce::StringArray& commandLines, const juce::St
 {
     pendingCommandLines = commandLines;
     pendingFallbackCommandLines = fallbackCommandLines;
-    activeCommandLine = jam::TextEditor::noCommandLine;
+    activeCommandLine = jam::ConsoleView::noCommandLine;
     console.clearHistory();
     model.storeValue (titTag, Id::exitCode, 0);
     model.storeValue (titTag, Id::isRunning, 1);
@@ -84,9 +84,9 @@ void TITGitProcessor::setShellExit()
 
         if (activeCommandLine >= 0)
         {
-            console.setCommandStatus (activeCommandLine, static_cast<int> (exitCode == 0 ? jam::TextEditor::CommandStatus::succeeded
-                                                                                         : jam::TextEditor::CommandStatus::failed));
-            activeCommandLine = jam::TextEditor::noCommandLine;
+            console.setCommandStatus (activeCommandLine, static_cast<int> (exitCode == 0 ? jam::ConsoleView::CommandStatus::succeeded
+                                                                                         : jam::ConsoleView::CommandStatus::failed));
+            activeCommandLine = jam::ConsoleView::noCommandLine;
         }
 
         if (exitCode != 0)
@@ -118,11 +118,11 @@ void TITGitProcessor::runNextCommandLine()
     else
     {
         const auto commandLine { pendingCommandLines[0] };
-        const std::string echoLine { std::string { text::Footer::consolePromptPrefix } + commandLine.toStdString() + std::string { consoleLineBreak } };
+        const std::string echoLine { std::string { jam::ConsoleDocument::promptPrefix } + commandLine.toStdString() + std::string { consoleLineBreak } };
 
         pendingCommandLines.remove (0);
         activeCommandLine = console.addOutput (echoLine);
-        console.setCommandStatus (activeCommandLine, static_cast<int> (jam::TextEditor::CommandStatus::running));
+        console.setCommandStatus (activeCommandLine, static_cast<int> (jam::ConsoleView::CommandStatus::running));
         model.storeValue (titTag, Id::message, commandLine.toRawUTF8(), static_cast<int> (commandLine.getNumBytesAsUTF8()));
         console.run (commandLine, model.state[Id::directory].toString());
     }
@@ -136,8 +136,8 @@ void TITGitProcessor::cancel()
 
     if (activeCommandLine >= 0)
     {
-        console.setCommandStatus (activeCommandLine, static_cast<int> (jam::TextEditor::CommandStatus::failed));
-        activeCommandLine = jam::TextEditor::noCommandLine;
+        console.setCommandStatus (activeCommandLine, static_cast<int> (jam::ConsoleView::CommandStatus::failed));
+        activeCommandLine = jam::ConsoleView::noCommandLine;
     }
 
     const std::string abortLine { std::string { consoleLineBreak } + std::string { text::Footer::consoleAborted } + std::string { consoleLineBreak } };
@@ -630,6 +630,11 @@ void TITGitProcessor::addFileEntries (const std::vector<FileEntry>& entries, con
 
 std::vector<TITGitProcessor::FileEntry> TITGitProcessor::getFileEntries (std::string_view body)
 {
+    static constexpr int statusMetaIndex { 4 };
+    static constexpr char binaryCountMarker[] { static_cast<char> (Chars::dash), '\0' };
+    static constexpr char zeroCount[] { static_cast<char> (Chars::zero), '\0' };
+    static constexpr const char* renameArrow { " => " };
+    static constexpr int renameArrowLength { static_cast<int> (std::string_view { renameArrow }.size()) };
     std::vector<FileEntry> entries;
     std::unordered_map<std::string, size_t> indexByPath;
     const auto tab { juce::String::charToString (Chars::tab) };
@@ -643,14 +648,14 @@ std::vector<TITGitProcessor::FileEntry> TITGitProcessor::getFileEntries (std::st
             if (parts.size() >= 2)
             {
                 const auto meta (juce::StringArray::fromTokens (parts[0], false));
-                const auto rawStatus { meta.size() >= 5 ? meta[4] : juce::String { text::Git::statusModified } };
+                const auto rawStatus { meta.size() > statusMetaIndex ? meta[statusMetaIndex] : juce::String { text::Git::statusModified } };
                 const auto status { rawStatus.substring (0, 1) };
                 const auto isRename { status.compare (text::Git::statusRenamed) == 0 and parts.size() >= 3 };
                 const auto filePath { isRename ? parts[2] : parts[1] };
                 const auto oldFilePath { isRename ? parts[1] : juce::String {} };
 
                 indexByPath[filePath.toStdString()] = entries.size();
-                entries.push_back ({ status, filePath, oldFilePath, "0", "0", false });
+                entries.push_back ({ status, filePath, oldFilePath, zeroCount, zeroCount, false });
             }
         }
         else
@@ -659,9 +664,9 @@ std::vector<TITGitProcessor::FileEntry> TITGitProcessor::getFileEntries (std::st
 
             if (fields.size() == numCountFields)
             {
-                const auto isBin { fields[addedField].compare ("-") == 0 and fields[deletedField].compare ("-") == 0 };
+                const auto isBin { fields[addedField].compare (binaryCountMarker) == 0 and fields[deletedField].compare (binaryCountMarker) == 0 };
                 auto filePath { fields[pathField] };
-                const auto arrowIdx { filePath.indexOf (" => ") };
+                const auto arrowIdx { filePath.indexOf (renameArrow) };
 
                 if (arrowIdx >= 0)
                 {
@@ -669,23 +674,23 @@ std::vector<TITGitProcessor::FileEntry> TITGitProcessor::getFileEntries (std::st
                     const auto braceClose { filePath.indexOfChar (Chars::closeBrace) };
 
                     if (braceOpen >= 0 and braceClose > braceOpen)
-                        filePath = filePath.substring (0, braceOpen) + filePath.substring (arrowIdx + 4, braceClose) + filePath.substring (braceClose + 1);
+                        filePath = filePath.substring (0, braceOpen) + filePath.substring (arrowIdx + renameArrowLength, braceClose) + filePath.substring (braceClose + 1);
                     else
-                        filePath = filePath.substring (arrowIdx + 4);
+                        filePath = filePath.substring (arrowIdx + renameArrowLength);
                 }
 
                 if (const auto existingEntry { indexByPath.find (filePath.toStdString()) }; existingEntry != indexByPath.end())
                 {
                     const auto& [matchedPath, entryIndex] { *existingEntry };
 
-                    entries.at (entryIndex).added = isBin ? "0" : fields[addedField];
-                    entries.at (entryIndex).deleted = isBin ? "0" : fields[deletedField];
+                    entries.at (entryIndex).added = isBin ? zeroCount : fields[addedField];
+                    entries.at (entryIndex).deleted = isBin ? zeroCount : fields[deletedField];
                     entries.at (entryIndex).isBinary = isBin;
                 }
                 else
                 {
                     indexByPath[filePath.toStdString()] = entries.size();
-                    entries.push_back ({ text::Git::statusModified, filePath, {}, isBin ? "0" : fields[addedField], isBin ? "0" : fields[deletedField], isBin });
+                    entries.push_back ({ text::Git::statusModified, filePath, {}, isBin ? zeroCount : fields[addedField], isBin ? zeroCount : fields[deletedField], isBin });
                 }
             }
         }
