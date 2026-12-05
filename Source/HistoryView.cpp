@@ -4,7 +4,7 @@ HistoryView::HistoryView (TITModel& modelToUse,
                           jam::Registry::Getters& patchGetters,
                           jam::Registry::Events& patchEvents)
     : jam::MatrixComponent (modelToUse, modelToUse.state.getOrCreateChildWithName (jam::Format::toType (Id::historyMatrix), nullptr))
-    , searchBar (modelToUse.state.getPropertyAsValue (Id::filterText, nullptr))
+    , searchBar (modelToUse.state.getPropertyAsValue (Id::filterText, nullptr), getLookAndFeel())
     , commitModal (modelToUse.state)
     , helpModal (modelToUse.state)
 {

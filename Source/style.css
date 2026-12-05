@@ -26,6 +26,8 @@
     --cyan: #00FFFF;
     --yellow: #FFFF00;
     --magenta: #FF00FF;
+    --crystal: #A1D6E5;
+    --codeHighlight: #00DDEE20;
 }
 
 .appearance {
@@ -55,18 +57,18 @@
     --Markdown--tagBackgroundColourId: var(--corbeau);
     --TextEditor--backgroundColourId: var(--blank);
     --TextEditor--textColourId: var(--dolphin);
-    --TextEditor--highlightColourId: var(--deepSea);
+    --TextEditor--highlightColourId: var(--codeHighlight);
     --TextEditor--addedColourId: var(--sage);
     --TextEditor--modifiedColourId: var(--silkStar);
     --TextEditor--removedColourId: var(--preciousPersimmon);
-    --TextEditorStatusBar--backgroundColourId: var(--trappedDarkness);
-    --TextEditorStatusBar--textColourId: var(--dolphin);
-    --TextEditorStatusBar--normalColourId: var(--caribbeanBlue);
-    --TextEditorStatusBar--visualColourId: var(--silkStar);
-    --TextEditorStatusBar--openColourId: var(--poseidonJr);
+    --TextEditorStatusBar--backgroundColourId: var(--bunker);
+    --TextEditorStatusBar--textColourId: var(--crystal);
+    --TextEditorStatusBar--normalColourId: var(--paradiso);
+    --TextEditorStatusBar--visualColourId: var(--preciousPersimmon);
+    --TextEditorStatusBar--openColourId: var(--silkStar);
     --TextEditorStatusBar--insertColourId: var(--frostbite);
     --TextEditorStatusBar--labelTextColourId: var(--bunker);
-    --TextEditorStatusBar--rulerColourId: var(--deepSea);
+    --TextEditorStatusBar--rulerColourId: var(--mediterranea);
     --HeaderView--backgroundColourId: var(--blank);
     --HeaderView--textColourId: var(--paradiso);
     --HeaderView--labelColourId: var(--dolphin);
@@ -120,6 +122,7 @@
     --Console--diffAddedColourId: var(--sage);
     --Console--diffRemovedColourId: var(--preciousPersimmon);
     --Console--diffHunkColourId: var(--caribbeanBlue);
+    --ScrollBar--thumbColourId: var(--littleMermaid);
     --Markdown--textFontId: var(--text);
     --Markdown--boldFontId: var(--textSemibold);
     --Markdown--italicFontId: var(--textItalic);
@@ -201,9 +204,9 @@
     searchRows: 1;
     singleLineInputRows: 3;
     --PaneComponent--paddingTop: 0em;
-    --PaneComponent--paddingRight: 1em;
+    --PaneComponent--paddingRight: 0em;
     --PaneComponent--paddingBottom: 0em;
-    --PaneComponent--paddingLeft: 1em;
+    --PaneComponent--paddingLeft: 0em;
     splitStep: 4;
     menuWidth: 42;
     bannerPadding: 6;
