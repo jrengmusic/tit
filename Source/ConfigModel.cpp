@@ -124,6 +124,7 @@ void ConfigModel::loadFromPath()
 
     const auto themeFile { getConfigFile (files::theme.toString()) };
     auto [theme, themeError] { getOrCreateConfigTree (themeFile, themeDocument, getOrCreateDefaultThemeText, getStyleTree, getDefaultStyleTree()) };
+    jam::StyleManager::setFlex (theme, themeFile.getParentDirectory());
 
     appModel.setChild (theme);
 
