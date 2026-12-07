@@ -112,7 +112,7 @@ private:
      * @param action  Action string (`pick`, `reword`, `squash`, `fixup`, `drop`).
      * @return Semantic colour ID for rendering @p action.
      */
-    static int getActionColourId (const juce::String& action);
+    static int getActionColourId (const jam::String& action);
 
     juce::ListBox list { {}, this };
 

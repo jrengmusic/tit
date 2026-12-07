@@ -35,7 +35,7 @@ public:
      * @param commandLines          Primary shell commands to run in order.
      * @param fallbackCommandLines  Fallback commands run when a primary command exits non-zero.
      */
-    void run (const juce::StringArray& commandLines, const juce::StringArray& fallbackCommandLines);
+    void run (const jam::Strings& commandLines, const jam::Strings& fallbackCommandLines);
 
     /** @brief Fetches remote updates and refreshes repository state on the worker thread pool. */
     void update();
@@ -50,7 +50,7 @@ public:
      * @brief Writes @p message to `.git/COMMIT_EDITMSG` for the next commit command.
      * @param message  Commit message text to persist.
      */
-    void setCommitMessage (const juce::String& message);
+    void setCommitMessage (std::string_view message);
 
     /**
      * @brief Runs a custom git log @p commandLine with @p argument and streams commits into `Id::reading`.
@@ -58,7 +58,7 @@ public:
      * @param argument     Query argument appended to @p commandLine.
      * @param path         Optional file path when running function-history queries.
      */
-    void read (const juce::String& commandLine, const juce::String& argument, const juce::String& path);
+    void read (std::string_view commandLine, std::string_view argument, std::string_view path);
 
     /** @brief Loads uncommitted working-tree and untracked changes into `Id::reading`. */
     void readChanges();
@@ -67,13 +67,13 @@ public:
      * @brief Loads incoming and outgoing commits relative to @p upstream into `Id::reading`.
      * @param upstream  Upstream ref name (for example `@{u}`).
      */
-    void readIncomingOutgoing (const juce::String& upstream);
+    void readIncomingOutgoing (std::string_view upstream);
 
     /**
      * @brief Loads unmerged conflict files and their three stage commands into `Id::conflict`.
      * @param labels  Display labels for the base, ours, and theirs conflict stages.
      */
-    void readConflicts (const juce::StringArray& labels);
+    void readConflicts (const jam::Strings& labels);
 
     /** @brief Loads local branches and tracking metadata into `Id::branches`. */
     void readBranches();
@@ -82,38 +82,38 @@ public:
      * @brief Loads interactive-rebase commits in @p range into `Id::rebase`.
      * @param range  Git revision range to rewrite.
      */
-    void readRebase (const juce::String& range);
+    void readRebase (std::string_view range);
 
     /**
      * @brief Launches the three conflict-stage preview commands in `versions`.
      * @param patchLines  Three command lines corresponding to base, ours, and theirs.
      */
-    void readVersions (const juce::StringArray& patchLines);
+    void readVersions (const jam::Strings& patchLines);
 
     /**
      * @brief Loads file statuses and diff stats for commit @p hash on demand and caches them in `TITModel::state`.
      * @param hash  Full commit SHA to inspect.
      */
-    void readCommitFiles (const juce::String& hash);
+    void readCommitFiles (std::string_view hash);
 
     /**
      * @brief Loads all repository file paths at revision @p rev into `Id::allFiles`.
      * @param rev  Commit hash or ref (defaults to `HEAD` when empty).
      */
-    void readAllFiles (const juce::String& rev);
+    void readAllFiles (std::string_view rev);
 
     /**
      * @brief Loads `--follow` commit history for @p path into `Id::reading`.
      * @param path  Repository-relative file path.
      */
-    void readFileHistory (const juce::String& path);
+    void readFileHistory (std::string_view path);
 
     /**
      * @brief Loads file diffs comparing commit @p hash against `HEAD` or the dirty working tree into `Id::reading`.
      * @param hash     Base commit SHA to compare from.
      * @param isDirty  True to compare against the working tree; false to compare against `HEAD`.
      */
-    void readCompare (const juce::String& hash, bool isDirty);
+    void readCompare (std::string_view hash, bool isDirty);
 
     /**
      * @brief Loads the active file's diff, full content, or binary/large metadata stub from `TITModel::state`.
@@ -127,7 +127,7 @@ public:
      * @param totalWidth   Target viewer width in terminal columns.
      * @return ANSI-formatted side-by-side diff string.
      */
-    static std::string getSplitDiff (std::string_view unifiedDiff, int totalWidth);
+    static jam::String getSplitDiff (std::string_view unifiedDiff, int totalWidth);
 
     /** @brief Drains pending records from the lock-free `records` FIFO onto `TITModel::state` on the message thread. */
     void setRecords();
@@ -137,7 +137,7 @@ public:
      * @param fileName  Marker filename inside `.git/`.
      * @param text      Marker payload text.
      */
-    void setMarker (const juce::String& fileName, const juce::String& text);
+    void setMarker (std::string_view fileName, std::string_view text);
 
     /**
      * @brief Sets the rebase action (`pick`, `squash`, `fixup`, `reword`) for the selected rebase commit.
@@ -149,7 +149,7 @@ public:
      * @brief Updates the commit message text for the selected rebase commit.
      * @param message  New commit message.
      */
-    void setRebaseMessage (const juce::String& message);
+    void setRebaseMessage (std::string_view message);
 
     /** @brief Writes `.git/TIT_REBASE/todo` and reword message files for interactive rebase execution. */
     void setRebaseFiles();
@@ -164,7 +164,7 @@ public:
      * @brief Creates or selects subdirectory @p name under the current directory and updates `Id::directory`.
      * @param name  Subdirectory name to create or enter.
      */
-    void setRepositoryDirectory (const juce::String& name);
+    void setRepositoryDirectory (std::string_view name);
 
     /** @brief Writes the default `.gitignore` into the active directory when absent. */
     void setGitIgnore() const;
@@ -173,7 +173,7 @@ public:
      * @brief Creates or selects the clone target directory for @p url and updates `Id::directory`.
      * @param url  Remote repository URL used to derive the subdirectory name when `Id::clonePath` is empty.
      */
-    void setCloneDirectory (const juce::String& url);
+    void setCloneDirectory (std::string_view url);
 
     /** @brief Registers global Git LFS filters (`git lfs install`). */
     void setLfsFilters();
@@ -188,7 +188,7 @@ public:
      * @brief Generates an ed25519 SSH key pair for @p email in `~/.ssh/`.
      * @param email  Comment email embedded in the generated SSH key.
      */
-    void addSshKey (const juce::String& email);
+    void addSshKey (std::string_view email);
 
     /**
      * @brief Walks upward from @p directory to locate the enclosing `.git` root.
@@ -202,28 +202,28 @@ public:
      * @param git  The `Id::git` state subtree.
      * @return Full push command line.
      */
-    static juce::String getPushLine (const juce::ValueTree& git);
+    static jam::String getPushLine (const juce::ValueTree& git);
 
     /**
      * @brief Builds the `git push --force` command line for @p git.
      * @param git  The `Id::git` state subtree.
      * @return Full force-push command line.
      */
-    static juce::String getForcePushLine (const juce::ValueTree& git);
+    static jam::String getForcePushLine (const juce::ValueTree& git);
 
     /**
      * @brief Builds the reset-hard-to-origin command sequence for @p git.
      * @param git  The `Id::git` state subtree.
      * @return Command lines to replace local history with remote.
      */
-    static juce::StringArray getReplaceLocalLines (const juce::ValueTree& git);
+    static jam::Strings getReplaceLocalLines (const juce::ValueTree& git);
 
     /**
      * @brief Returns the upstream ref name (`@{u}` or `origin/<branch>`) for @p git.
      * @param git  The `Id::git` state subtree.
      * @return Upstream ref string.
      */
-    static juce::String getUpstream (const juce::ValueTree& git);
+    static jam::String getUpstream (const juce::ValueTree& git);
 
     /**
      * @brief Builds the command lines to rewind HEAD to @p hash.
@@ -231,28 +231,28 @@ public:
      * @param hash  Target commit SHA.
      * @return Rewind command sequence.
      */
-    static juce::StringArray getRewindLines (const juce::ValueTree& git, const juce::String& hash);
+    static jam::Strings getRewindLines (const juce::ValueTree& git, std::string_view hash);
 
     /**
      * @brief Joins @p words with single spaces into one command line.
      * @param words  Command tokens.
      * @return Space-joined command line.
      */
-    static juce::String getLine (const juce::StringArray& words);
+    static jam::String getLine (const jam::Strings& words);
 
     /**
      * @brief Builds the TIT dirty-operation snapshot stash command lines for @p git.
      * @param git  The `Id::git` state subtree.
      * @return Stash push command sequence.
      */
-    static juce::StringArray getStashLines (const juce::ValueTree& git);
+    static jam::Strings getStashLines (const juce::ValueTree& git);
 
     /**
      * @brief Wraps @p changeSet with stash snapshot push and restore commands.
      * @param changeSet  Inner git commands to run cleanly.
      * @return Wrapped dirty-operation command sequence.
      */
-    static juce::StringArray getDirtyLines (const juce::StringArray& changeSet);
+    static jam::Strings getDirtyLines (const jam::Strings& changeSet);
 
     /**
      * @brief Builds commands to discard local changes and execute @p changeSet.
@@ -260,7 +260,7 @@ public:
      * @param changeSet  Follow-up commands after discard.
      * @return Discard-and-run command sequence.
      */
-    static juce::StringArray getDiscardLines (const juce::ValueTree& git, const juce::StringArray& changeSet);
+    static jam::Strings getDiscardLines (const juce::ValueTree& git, const jam::Strings& changeSet);
 
     /**
      * @brief Builds commands to return from time-travel to @p branch.
@@ -268,7 +268,7 @@ public:
      * @param branch  Original branch name to switch back to.
      * @return Return command sequence.
      */
-    static juce::StringArray getReturnLines (const juce::ValueTree& git, const juce::String& branch);
+    static jam::Strings getReturnLines (const juce::ValueTree& git, std::string_view branch);
 
     /**
      * @brief Builds commands to return from time-travel and merge into @p branch.
@@ -276,14 +276,14 @@ public:
      * @param branch  Original branch name.
      * @return Return-and-merge command sequence.
      */
-    static juce::StringArray getReturnMergeLines (const juce::ValueTree& git, const juce::String& branch);
+    static jam::Strings getReturnMergeLines (const juce::ValueTree& git, std::string_view branch);
 
     /**
      * @brief Builds commands to abort a dirty operation and restore the TIT snapshot stash.
      * @param git  The `Id::git` state subtree.
      * @return Dirty-abort command sequence.
      */
-    static juce::StringArray getDirtyAbortLines (const juce::ValueTree& git);
+    static jam::Strings getDirtyAbortLines (const juce::ValueTree& git);
 
     /**
      * @brief Builds commands to enter time-travel at commit @p hash.
@@ -291,7 +291,7 @@ public:
      * @param hash  Commit SHA to check out detached.
      * @return Time-travel command sequence.
      */
-    static juce::StringArray getTimeTravelLines (const juce::ValueTree& git, const juce::String& hash);
+    static jam::Strings getTimeTravelLines (const juce::ValueTree& git, std::string_view hash);
 
     /**
      * @brief Builds commands to stage every chosen conflict resolution in @p conflict.
@@ -299,42 +299,42 @@ public:
      * @param conflict  The `Id::conflict` subtree holding per-file version choices.
      * @return Conflict resolution command sequence.
      */
-    static juce::StringArray getConflictLines (const juce::ValueTree& git, const juce::ValueTree& conflict);
+    static jam::Strings getConflictLines (const juce::ValueTree& git, const juce::ValueTree& conflict);
 
     /**
      * @brief Builds commands to abort the active merge or rebase conflict state.
      * @param git  The `Id::git` state subtree.
      * @return Conflict abort command sequence.
      */
-    static juce::StringArray getConflictAbortLines (const juce::ValueTree& git);
+    static jam::Strings getConflictAbortLines (const juce::ValueTree& git);
 
     /**
      * @brief Returns the revision range for interactive rebase of unpushed commits.
      * @param git  The `Id::git` state subtree.
      * @return Rebase range argument.
      */
-    static juce::String getRebaseRange (const juce::ValueTree& git);
+    static jam::String getRebaseRange (const juce::ValueTree& git);
 
     /**
      * @brief Builds the `git rebase -i` command line using TIT's generated sequence todo file.
      * @param git  The `Id::git` state subtree.
      * @return Interactive rebase command line.
      */
-    static juce::String getRebaseLine (const juce::ValueTree& git);
+    static jam::String getRebaseLine (const juce::ValueTree& git);
 
     /**
      * @brief Builds fallback commands to persist the dirty-operation marker on conflict.
      * @param git  The `Id::git` state subtree.
      * @return Dirty-marker fallback command sequence.
      */
-    static juce::StringArray getDirtyMarkerLines (const juce::ValueTree& git);
+    static jam::Strings getDirtyMarkerLines (const juce::ValueTree& git);
 
     /**
      * @brief Builds commands to write the time-travel marker file.
      * @param git  The `Id::git` state subtree.
      * @return Time-travel marker command sequence.
      */
-    static juce::StringArray getTimeTravelMarkerLines (const juce::ValueTree& git);
+    static jam::Strings getTimeTravelMarkerLines (const juce::ValueTree& git);
 
     /**
      * @brief Builds commands to pin the branch at @p hash and record the original HEAD.
@@ -342,7 +342,7 @@ public:
      * @param hash  Commit SHA to pin at.
      * @return Pin command sequence.
      */
-    static juce::StringArray getPinMarkerLines (const juce::ValueTree& git, const juce::String& hash);
+    static jam::Strings getPinMarkerLines (const juce::ValueTree& git, std::string_view hash);
 
     /**
      * @brief Builds commands to add or switch the `origin` remote to @p url.
@@ -351,7 +351,7 @@ public:
      * @param url         New remote URL.
      * @return Remote update command sequence.
      */
-    static juce::StringArray getRemoteLines (const juce::ValueTree& git, const juce::String& remoteLine, const juce::String& url);
+    static jam::Strings getRemoteLines (const juce::ValueTree& git, std::string_view remoteLine, std::string_view url);
 
     /**
      * @brief Builds the command sequence to initialize a repository on @p branch and optionally add @p remoteUrl.
@@ -359,14 +359,14 @@ public:
      * @param remoteUrl  Optional remote URL; omitted when empty.
      * @return Repository initialization command sequence.
      */
-    static juce::StringArray getInitLines (const juce::String& branch, const juce::String& remoteUrl = {});
+    static jam::Strings getInitLines (std::string_view branch, std::string_view remoteUrl = {});
 
     /**
      * @brief Builds the command sequence to clone @p url into the current directory.
      * @param url  Remote repository URL.
      * @return Repository clone command sequence.
      */
-    static juce::StringArray getCloneLines (const juce::String& url);
+    static jam::Strings getCloneLines (std::string_view url);
 
     /**
      * @brief Builds a reset command sequence starting with @p resetLine.
@@ -374,21 +374,21 @@ public:
      * @param resetLine  Primary reset command line.
      * @return Reset command sequence.
      */
-    static juce::StringArray getResetLines (const juce::ValueTree& git, const juce::String& resetLine);
+    static jam::Strings getResetLines (const juce::ValueTree& git, std::string_view resetLine);
 
     /**
      * @brief Builds commands to abort an in-progress merge.
      * @param git  The `Id::git` state subtree.
      * @return Merge abort command sequence.
      */
-    static juce::StringArray getMergeAbortLines (const juce::ValueTree& git);
+    static jam::Strings getMergeAbortLines (const juce::ValueTree& git);
 
     /**
      * @brief Extracts the repository folder name from remote @p url.
      * @param url  SSH or HTTPS git repository URL.
      * @return Repository name without `.git` suffix.
      */
-    static juce::String getRepositoryName (const juce::String& url);
+    static jam::String getRepositoryName (std::string_view url);
 
     /**
      * @brief Checks whether @p url is a valid remote or local git repository address.
@@ -400,14 +400,14 @@ public:
      * @param url  Candidate remote or repository URL.
      * @return True when @p url matches a valid git address pattern.
      */
-    static bool isValidUrl (const juce::String& url);
+    static bool isValidUrl (std::string_view url);
 
     /**
      * @brief Checks whether @p name is a valid git branch name via `git check-ref-format --branch`.
      * @param name  Candidate branch name.
      * @return True when @p name is non-empty and accepted by git.
      */
-    static bool isValidBranchName (const juce::String& name);
+    static bool isValidBranchName (std::string_view name);
 
     /**
      * @brief Returns the active user SSH private key file under `~/.ssh/`.
@@ -419,7 +419,7 @@ public:
      * @brief Reads the public key text corresponding to `getSshKey()`.
      * @return Public key contents, or empty string if absent.
      */
-    static juce::String getPublicKey();
+    static jam::String getPublicKey();
 
     /**
      * @brief Ensures `~/.ssh/config` contains a `github.com` host block for `getSshKey()`.
@@ -432,7 +432,7 @@ public:
      * @param hash  Full commit SHA.
      * @return 7-character prefix of @p hash.
      */
-    static juce::String getShortHash (const juce::String& hash);
+    static jam::String getShortHash (std::string_view hash);
 
     jam::RunProcessor console;                           ///< Foreground git command PTY chain.
     jam::RunProcessor patch;                             ///< History file diff/content PTY chain.
@@ -446,39 +446,39 @@ private:
     void registerFeedCompletion();
     void setGit (const juce::File& directory) const;
     void setRepositoryGit (const juce::File& directory) const;
-    void setBranchRows (const juce::File& directory, const std::optional<juce::String>& branch, bool hasRemote, bool hasUpstreamBranch, const juce::String& remoteUrl, const juce::String& remoteHead) const;
-    void setCommitRows (const juce::File& directory, const std::optional<juce::String>& head, bool isDetached) const;
+    void setBranchRows (const juce::File& directory, const std::optional<jam::String>& branch, bool hasRemote, bool hasUpstreamBranch, std::string_view remoteUrl, std::string_view remoteHead) const;
+    void setCommitRows (const juce::File& directory, const std::optional<jam::String>& head, bool isDetached) const;
     void setLfsRows (const juce::File& directory) const;
-    void setProtocolRows (const juce::File& directory, const juce::String& titStash) const;
+    void setProtocolRows (const juce::File& directory, std::string_view titStash) const;
     void setTimeline (int commitsAhead, int commitsBehind, bool hasTimeline) const;
-    void storeValue (const juce::Identifier& id, int value) const;
-    void storeValue (const juce::Identifier& id, const juce::String& text) const;
-    void addRecord (int level, const juce::Identifier& type, const juce::NamedValueSet& rows);
+    void storeValue (const jam::Identifier& id, int value) const;
+    void storeValue (const jam::Identifier& id, std::string_view text) const;
+    void addRecord (int level, const jam::Identifier& type, const juce::NamedValueSet& rows);
     void flushRecords();
-    void addCommits (std::string_view output, const juce::String& attributePrefix, const juce::String& patchLine, const juce::String& path);
-    void addFiles (std::string_view counts, const juce::String& patchLine);
-    void addConflictFile (const juce::String& record, const juce::StringArray& labels);
-    void addBranch (const juce::File& directory, const juce::String& record, const juce::String& base);
-    std::string getHistoryText (const juce::File& directory, const juce::String& count);
+    void addCommits (std::string_view output, std::string_view attributePrefix, std::string_view patchLine, std::string_view path);
+    void addFiles (std::string_view counts, std::string_view patchLine);
+    void addConflictFile (std::string_view record, const jam::Strings& labels);
+    void addBranch (const juce::File& directory, std::string_view record, std::string_view base);
+    jam::String getHistoryText (const juce::File& directory, std::string_view count);
 
     static int getGitEnvironment (const juce::File& directory);
-    static int getOperation (const juce::File& gitDirectory, const juce::StringArray& records, bool isOnBranch, bool hasTitStash);
-    static juce::String getCurrentBranch (const juce::File& gitDirectory, const std::optional<juce::String>& branch);
-    static void removeStaleMarkers (const juce::File& gitDirectory, const std::optional<juce::String>& branch, const std::optional<juce::String>& head, bool hasTitStash);
-    static std::pair<int, int> getCommitCounts (const juce::File& directory, const juce::String& branch);
-    static std::pair<int, int> getLeftRightCounts (const juce::File& directory, const juce::String& range);
+    static int getOperation (const juce::File& gitDirectory, const jam::Strings& records, bool isOnBranch, bool hasTitStash);
+    static jam::String getCurrentBranch (const juce::File& gitDirectory, const std::optional<jam::String>& branch);
+    static void removeStaleMarkers (const juce::File& gitDirectory, const std::optional<jam::String>& branch, const std::optional<jam::String>& head, bool hasTitStash);
+    static std::pair<int, int> getCommitCounts (const juce::File& directory, std::string_view branch);
+    static std::pair<int, int> getLeftRightCounts (const juce::File& directory, std::string_view range);
     static bool hasSshKey();
-    static std::pair<int, std::string> getResult (const juce::File& directory, const jam::Strings& arguments, const std::function<void (std::string_view)>& onChunk = {});
-    static std::optional<juce::String> getOutput (const juce::File& directory, const jam::Strings& arguments);
-    static std::string getOutputText (const juce::File& directory, const jam::Strings& arguments);
-    static jam::Strings getArguments (std::string_view commandLine, const juce::String& argument);
+    static std::pair<int, jam::String> getResult (const juce::File& directory, const jam::Strings& arguments, const std::function<void (std::string_view)>& onChunk = {});
+    static std::optional<jam::String> getOutput (const juce::File& directory, const jam::Strings& arguments);
+    static jam::String getOutputText (const juce::File& directory, const jam::Strings& arguments);
+    static jam::Strings getArguments (std::string_view commandLine, std::string_view argument);
     static char getSeparator (const char* hexadecimal);
     static std::vector<std::string_view> getRecords (std::string_view output);
-    static juce::StringArray getFields (std::string_view record);
+    static jam::Strings getFields (std::string_view record);
     static std::string_view getBody (std::string_view record);
-    static juce::ValueTree getRecord (const juce::StringArray& names);
+    static juce::ValueTree getRecord (const jam::Strings& names);
     static void setChildren (juce::ValueTree target, juce::ValueTree source);
-    static juce::String getBranchDetails (const juce::StringArray& fields, bool isCurrent);
+    static jam::String getBranchDetails (const jam::Strings& fields, bool isCurrent);
 
     template <size_t numEntries>
     static int getFirstMatch (const std::array<std::pair<bool, int>, numEntries>& entries, int defaultValue)
@@ -491,22 +491,22 @@ private:
 
     struct FileEntry
     {
-        juce::String status;
-        juce::String path;
-        juce::String oldPath;
-        juce::String added;
-        juce::String deleted;
+        jam::String status;
+        jam::String path;
+        jam::String oldPath;
+        jam::String added;
+        jam::String deleted;
         bool isBinary { false };
     };
 
     void addUnsavedChanges (const juce::File& directory);
-    void addFileEntries (const std::vector<FileEntry>& entries, const juce::String& patchLine);
+    void addFileEntries (const std::vector<FileEntry>& entries, std::string_view patchLine);
     static std::pair<int, int> getDiffTotals (const std::vector<FileEntry>& entries);
     static std::vector<FileEntry> getFileEntries (std::string_view body);
-    static juce::String getPreviewLine (const juce::File& directory, const juce::String& hash, const juce::String& path,
-                                        bool isUnsaved, bool isUntracked, bool isCompare, bool isDirty,
-                                        bool isFullFile, bool isIgnoreWhitespace);
-    static juce::String getSizeText (juce::int64 bytes);
+    static jam::String getPreviewLine (const juce::File& directory, std::string_view hash, std::string_view path,
+                                       bool isUnsaved, bool isUntracked, bool isCompare, bool isDirty,
+                                       bool isFullFile, bool isIgnoreWhitespace);
+    static jam::String getSizeText (juce::int64 bytes);
     static constexpr int threadCount { 1 };
     static constexpr int branchLine { 0 };
     static constexpr int originalHeadLine { 1 };
@@ -550,8 +550,8 @@ private:
     static constexpr int upstreamField { 6 };
     static constexpr int trackField { 7 };
     static constexpr const char* lineEnding { "\n" };
-    const juce::Identifier titTag { jam::Format::toType (Id::tit) };
-    const juce::Identifier gitTag { jam::Format::toType (Id::git) };
+    const jam::Identifier titTag { jam::Identifier::toType (Id::tit) };
+    const jam::Identifier gitTag { jam::Identifier::toType (Id::git) };
     TITModel& model;
     static constexpr int maxRecordsPerTick { 64 };
     static constexpr int shutdownTimeoutMs { 5000 };
@@ -559,12 +559,12 @@ private:
     juce::ThreadPool pool { juce::ThreadPool::Options{}.withNumberOfThreads (threadCount) };
     juce::ThreadPool fetchPool { juce::ThreadPool::Options{}.withNumberOfThreads (threadCount) };
     std::optional<jam::Model::ParameterAttachment> directoryAttachment;
-    juce::StringArray pendingCommandLines;
-    juce::StringArray pendingFallbackCommandLines;
+    jam::Strings pendingCommandLines;
+    jam::Strings pendingFallbackCommandLines;
     int activeCommandLine { jam::ConsoleView::noCommandLine };
     jam::ByteFIFO records;
-    juce::ValueTree pendingRecords { jam::Format::toType (Id::reading) };
-    jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void ()> feedCompletion;
+    juce::ValueTree pendingRecords { jam::Identifier::toType (Id::reading).toJuceIdentifier() };
+    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void ()> feedCompletion;
     std::atomic<uint64_t> previewRequestId { 0 };
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TITGitProcessor)

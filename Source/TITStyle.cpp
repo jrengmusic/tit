@@ -8,7 +8,7 @@ static int getOperationColourId (const juce::ValueTree& git)
         map::ColourId::headerViewDirtyOperationColourId, map::ColourId::headerViewReadyColourId, map::ColourId::headerViewTimeTravelColourId
     };
 
-    return colourIds.at (static_cast<size_t> (static_cast<int> (git.getProperty (Id::operation))));
+    return colourIds.at (static_cast<size_t> (static_cast<int> (git.getProperty (Id::operation.toJuceIdentifier()))));
 }
 
 static int getTimelineColourId (const juce::ValueTree& git)
@@ -18,40 +18,40 @@ static int getTimelineColourId (const juce::ValueTree& git)
         map::ColourId::headerViewBehindColourId, map::ColourId::headerViewBehindColourId
     };
 
-    if (static_cast<int> (git.getProperty (Id::operation)) == map::Operation::timeTraveling)
+    if (static_cast<int> (git.getProperty (Id::operation.toJuceIdentifier())) == map::Operation::timeTraveling)
         return map::ColourId::headerViewWarningColourId;
 
-    return colourIds.at (static_cast<size_t> (static_cast<int> (git.getProperty (Id::timeline))));
+    return colourIds.at (static_cast<size_t> (static_cast<int> (git.getProperty (Id::timeline.toJuceIdentifier()))));
 }
 
-static int getHeaderColourId (const juce::ValueTree& git, const juce::Identifier& rowType, bool isRight)
+static int getHeaderColourId (const juce::ValueTree& git, const jam::Identifier& rowType, bool isRight)
 {
     static const auto headerColours ([]
     {
-        jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, int (const juce::ValueTree&, bool)> map;
+        jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, int (const juce::ValueTree&, bool)> map;
 
-        map.add (jam::Format::toType (Id::directory), [] (const juce::Identifier&, const juce::ValueTree& g, bool right)
+        map.add (jam::Identifier::toType (Id::directory), [] (const jam::Identifier&, const juce::ValueTree& g, bool right)
         {
             return right ? getOperationColourId (g) : static_cast<int> (map::ColourId::headerViewLabelColourId);
         });
 
-        map.add (jam::Format::toType (Id::remote), [] (const juce::Identifier&, const juce::ValueTree& g, bool right)
+        map.add (jam::Identifier::toType (Id::remote), [] (const jam::Identifier&, const juce::ValueTree& g, bool right)
         {
             if (right)
-                return static_cast<int> (static_cast<bool> (g.getProperty (Id::isTitTimeTravel))
+                return static_cast<int> (static_cast<bool> (g.getProperty (Id::isTitTimeTravel.toJuceIdentifier()))
                                              ? map::ColourId::headerViewWarningColourId
                                              : map::ColourId::headerViewAccentColourId);
 
-            return static_cast<int> (g.getProperty (Id::remoteUrl).toString().isNotEmpty()
+            return static_cast<int> (g.getProperty (Id::remoteUrl.toJuceIdentifier()).toString().isNotEmpty()
                                          ? map::ColourId::headerViewAccentColourId
                                          : map::ColourId::headerViewDimmedColourId);
         });
 
-        map.add (jam::Format::toType (Id::workingTree), [] (const juce::Identifier&, const juce::ValueTree& g, bool right)
+        map.add (jam::Identifier::toType (Id::workingTree), [] (const jam::Identifier&, const juce::ValueTree& g, bool right)
         {
-            const auto isRepo { static_cast<int> (g.getProperty (Id::operation)) != map::Operation::notRepo };
-            const auto isDirty { static_cast<int> (g.getProperty (Id::workingTree)) == map::WorkingTree::dirty };
-            const auto isLfsWarning { static_cast<bool> (g.getProperty (Id::isUsingLfs)) and not static_cast<bool> (g.getProperty (Id::isLfsReady)) };
+            const auto isRepo { static_cast<int> (g.getProperty (Id::operation.toJuceIdentifier())) != map::Operation::notRepo };
+            const auto isDirty { static_cast<int> (g.getProperty (Id::workingTree.toJuceIdentifier())) == map::WorkingTree::dirty };
+            const auto isLfsWarning { static_cast<bool> (g.getProperty (Id::isUsingLfs.toJuceIdentifier())) and not static_cast<bool> (g.getProperty (Id::isLfsReady.toJuceIdentifier())) };
 
             if (right)
                 return static_cast<int> (isRepo and isLfsWarning ? map::ColourId::headerViewWarningColourId
@@ -61,20 +61,20 @@ static int getHeaderColourId (const juce::ValueTree& git, const juce::Identifier
                                                 : (isDirty ? map::ColourId::headerViewDirtyColourId : map::ColourId::headerViewCleanColourId));
         });
 
-        map.add (jam::Format::toType (Id::timeline), [] (const juce::Identifier&, const juce::ValueTree& g, bool right)
+        map.add (jam::Identifier::toType (Id::timeline), [] (const jam::Identifier&, const juce::ValueTree& g, bool right)
         {
             return right ? static_cast<int> (map::ColourId::headerViewDimmedColourId) : getTimelineColourId (g);
         });
 
-        auto description = [] (const juce::Identifier&, const juce::ValueTree&, bool right)
+        auto description = [] (const jam::Identifier&, const juce::ValueTree&, bool right)
         {
             return static_cast<int> (right ? map::ColourId::headerViewDimmedColourId : map::ColourId::headerViewTextColourId);
         };
 
-        map.add (jam::Format::toType (Id::workingTreeDescription), description);
-        map.add (jam::Format::toType (Id::timelineDescription), description);
+        map.add (jam::Identifier::toType (Id::workingTreeDescription), description);
+        map.add (jam::Identifier::toType (Id::timelineDescription), description);
 
-        map.add (jam::Format::toType (Id::footer), [] (const juce::Identifier&, const juce::ValueTree&, bool)
+        map.add (jam::Identifier::toType (Id::footer), [] (const jam::Identifier&, const juce::ValueTree&, bool)
         {
             return static_cast<int> (map::ColourId::footerViewTextColourId);
         });
@@ -214,9 +214,9 @@ void TITStyle::drawCommitRow (juce::Graphics& g,
 
 void TITStyle::drawTextLines (juce::Graphics& g,
                               juce::Rectangle<int> area,
-                              const juce::StringArray& lines) const
+                              const jam::Strings& lines) const
 {
-    const auto rowHeight { getMetric (Id::listRowHeight) };
+    const auto rowHeight { getMetric<int> (Id::listRowHeight) };
 
     for (int index { 0 }; index < lines.size() and area.getHeight() >= rowHeight; ++index)
     {
@@ -226,7 +226,7 @@ void TITStyle::drawTextLines (juce::Graphics& g,
         g.setFont (juce::Font { isTitle ? getMonoBoldFont() : getMonoFont() });
         g.setColour (findColour (isTitle ? map::ColourId::markdownTableHeaderColourId
                                          : map::ColourId::popupMenuTextColourId));
-        g.drawText (lines[index], row, juce::Justification::centredLeft, true);
+        g.drawText (lines.at (index).toJuceString(), row, juce::Justification::centredLeft, true);
     }
 }
 
@@ -252,8 +252,8 @@ void TITStyle::drawCommitHeader (juce::Graphics& g,
 void TITStyle::drawLabel (juce::Graphics& g, juce::Label& label)
 {
     const auto* row { label.getParentComponent() };
-    const auto rowType { row != nullptr ? juce::Identifier { row->getComponentID() } : juce::Identifier {} };
-    const auto isFooter { rowType == jam::Format::toType (Id::footer) };
+    const auto rowType { row != nullptr ? jam::Identifier { jam::String { row->getComponentID() } } : jam::Identifier {} };
+    const auto isFooter { rowType == jam::Identifier::toType (Id::footer) };
     const auto backgroundId { isFooter ? static_cast<int> (map::ColourId::footerViewBackgroundColourId)
                                        : static_cast<int> (juce::Label::backgroundColourId) };
 
@@ -267,8 +267,8 @@ void TITStyle::drawLabel (juce::Graphics& g, juce::Label& label)
         }
         else
         {
-            const auto git { state.getChildWithName (jam::Format::toType (Id::git)) };
-            const auto colourId { row != nullptr ? getHeaderColourId (git, rowType, juce::Identifier { label.getComponentID() } == Id::right)
+            const auto git { state.getChildWithName (jam::Identifier::toType (Id::git).toJuceIdentifier()) };
+            const auto colourId { row != nullptr ? getHeaderColourId (git, rowType, jam::Identifier { jam::String { label.getComponentID() } } == Id::right)
                                                  : static_cast<int> (juce::Label::textColourId) };
 
             g.setColour (label.findColour (colourId));

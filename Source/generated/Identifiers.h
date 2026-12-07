@@ -27,163 +27,163 @@ namespace Id
 
 /** @brief TIT vocabulary — the words of the tit command line and of the state tree. */
 
-extern const juce::Identifier help;
-extern const juce::Identifier tit;
-extern const juce::Identifier numKeyPresses;
-extern const juce::Identifier git;
-extern const juce::Identifier gitEnvironment;
-extern const juce::Identifier operation;
-extern const juce::Identifier workingTree;
-extern const juce::Identifier timeline;
-extern const juce::Identifier commitsAhead;
-extern const juce::Identifier commitsBehind;
-extern const juce::Identifier remote;
-extern const juce::Identifier currentBranch;
-extern const juce::Identifier currentHash;
-extern const juce::Identifier hasUpstream;
-extern const juce::Identifier isDetached;
-extern const juce::Identifier isTitTimeTravel;
-extern const juce::Identifier isUsingLfs;
-extern const juce::Identifier isLfsReady;
-extern const juce::Identifier isRunning;
-extern const juce::Identifier exitCode;
-extern const juce::Identifier console;
-extern const juce::Identifier shortcut;
-extern const juce::Identifier emoji;
-extern const juce::Identifier commandLines;
-extern const juce::Identifier isQuitConfirmActive;
-extern const juce::Identifier isClearConfirmActive;
-extern const juce::Identifier remoteUrl;
-extern const juce::Identifier pullMergeDiverged;
-extern const juce::Identifier history;
-extern const juce::Identifier reading;
-extern const juce::Identifier selectedIndex;
-extern const juce::Identifier isCacheReady;
-extern const juce::Identifier numRecords;
-extern const juce::Identifier patch;
-extern const juce::Identifier numCommits;
-extern const juce::Identifier argumentPrefix;
-extern const juce::Identifier argumentSuffix;
-extern const juce::Identifier historyLoading;
-extern const juce::Identifier titStash;
-extern const juce::Identifier originalBranch;
-extern const juce::Identifier originalHead;
-extern const juce::Identifier pinOriginalHead;
-extern const juce::Identifier headHash;
-extern const juce::Identifier isMerging;
-extern const juce::Identifier isRebasing;
-extern const juce::Identifier mergeName;
-extern const juce::Identifier commitDate;
-extern const juce::Identifier conflict;
-extern const juce::Identifier branches;
-extern const juce::Identifier isCurrent;
-extern const juce::Identifier pushedCount;
-extern const juce::Identifier rebase;
-extern const juce::Identifier hasOriginalStash;
-extern const juce::Identifier base;
-extern const juce::Identifier ours;
-extern const juce::Identifier theirs;
-extern const juce::Identifier timeTravelHistory;
-extern const juce::Identifier timeTravelFilesHistory;
-extern const juce::Identifier preferences;
-extern const juce::Identifier autoUpdate;
-extern const juce::Identifier updateInterval;
-extern const juce::Identifier historyCount;
-extern const juce::Identifier isUpdating;
-extern const juce::Identifier isRemoteReachable;
-extern const juce::Identifier lastActivity;
-extern const juce::Identifier setupStep;
-extern const juce::Identifier clonePath;
-extern const juce::Identifier remoteHead;
-extern const juce::Identifier isLfsBinaryAvailable;
-extern const juce::Identifier configAddRemote;
-extern const juce::Identifier minColumns;
-extern const juce::Identifier menuWidth;
-extern const juce::Identifier bannerPadding;
-extern const juce::Identifier bannerSmallRasterSize;
-extern const juce::Identifier bannerLargeRasterSize;
-extern const juce::Identifier minRows;
-extern const juce::Identifier publicKey;
-extern const juce::Identifier listRowHeight;
-extern const juce::Identifier branchListWidthRatio;
-extern const juce::Identifier conflictListWidthRatio;
-extern const juce::Identifier rebaseActionWidth;
-extern const juce::Identifier rebaseShaWidth;
-extern const juce::Identifier setupContentPadding;
-extern const juce::Identifier timelineShaWidth;
-extern const juce::Identifier timelineShaGap;
-extern const juce::Identifier metadataCardHeight;
-extern const juce::Identifier modalSeparatorLength;
-extern const juce::Identifier editorVerticalPadding;
-extern const juce::Identifier bannerRows;
-extern const juce::Identifier descriptionIndent;
-extern const juce::Identifier spinner;
-extern const juce::Identifier spinnerInterval;
-extern const juce::Identifier header;
-extern const juce::Identifier separator;
-extern const juce::Identifier workingTreeDescription;
-extern const juce::Identifier timelineDescription;
-extern const juce::Identifier footer;
-extern const juce::Identifier isEnabled;
-extern const juce::Identifier banner;
-extern const juce::Identifier confirmation;
-extern const juce::Identifier yes;
-extern const juce::Identifier no;
-extern const juce::Identifier cancel;
-extern const juce::Identifier minLeftWidth;
-extern const juce::Identifier minRightWidth;
-extern const juce::Identifier minSplitDiffWidth;
-extern const juce::Identifier shortHash;
-extern const juce::Identifier parents;
-extern const juce::Identifier author;
-extern const juce::Identifier isoDate;
-extern const juce::Identifier relativeDate;
-extern const juce::Identifier refs;
-extern const juce::Identifier subject;
-extern const juce::Identifier hasBody;
-extern const juce::Identifier filesChanged;
-extern const juce::Identifier insertions;
-extern const juce::Identifier deletions;
-extern const juce::Identifier isUnsaved;
-extern const juce::Identifier oldPath;
-extern const juce::Identifier historyState;
-extern const juce::Identifier isZoomed;
-extern const juce::Identifier isCompareMode;
-extern const juce::Identifier compareTarget;
-extern const juce::Identifier isAllFilesMode;
-extern const juce::Identifier isFullFileMode;
-extern const juce::Identifier isSplitDiff;
-extern const juce::Identifier isIgnoreWhitespace;
-extern const juce::Identifier fileHistoryPath;
-extern const juce::Identifier activeModal;
-extern const juce::Identifier filterText;
-extern const juce::Identifier isFilterLocked;
-extern const juce::Identifier toastMessage;
-extern const juce::Identifier metadataStub;
-extern const juce::Identifier allFiles;
-extern const juce::Identifier isActive;
-extern const juce::Identifier fileType;
-extern const juce::Identifier sizeInfo;
-extern const juce::Identifier previewCommand;
-extern const juce::Identifier viewerWidth;
-extern const juce::Identifier splitPreviewText;
-extern const juce::Identifier clipboardText;
-extern const juce::Identifier modalMaxWidth;
-extern const juce::Identifier modalMaxHeight;
-extern const juce::Identifier modalMargin;
-extern const juce::Identifier treeIndent;
-extern const juce::Identifier searchRows;
-extern const juce::Identifier singleLineInputRows;
-extern const juce::Identifier splitStep;
-extern const juce::Identifier historyMatrix;
-extern const juce::Identifier branchMatrix;
-extern const juce::Identifier conflictMatrix;
-extern const juce::Identifier navigationCommand;
-extern const juce::Identifier navigationSeq;
-extern const juce::Identifier commitFiles;
-extern const juce::Identifier isLoaded;
-extern const juce::Identifier chain;
-extern const juce::Identifier quit;
+extern const jam::Identifier help;
+extern const jam::Identifier tit;
+extern const jam::Identifier numKeyPresses;
+extern const jam::Identifier git;
+extern const jam::Identifier gitEnvironment;
+extern const jam::Identifier operation;
+extern const jam::Identifier workingTree;
+extern const jam::Identifier timeline;
+extern const jam::Identifier commitsAhead;
+extern const jam::Identifier commitsBehind;
+extern const jam::Identifier remote;
+extern const jam::Identifier currentBranch;
+extern const jam::Identifier currentHash;
+extern const jam::Identifier hasUpstream;
+extern const jam::Identifier isDetached;
+extern const jam::Identifier isTitTimeTravel;
+extern const jam::Identifier isUsingLfs;
+extern const jam::Identifier isLfsReady;
+extern const jam::Identifier isRunning;
+extern const jam::Identifier exitCode;
+extern const jam::Identifier console;
+extern const jam::Identifier shortcut;
+extern const jam::Identifier emoji;
+extern const jam::Identifier commandLines;
+extern const jam::Identifier isQuitConfirmActive;
+extern const jam::Identifier isClearConfirmActive;
+extern const jam::Identifier remoteUrl;
+extern const jam::Identifier pullMergeDiverged;
+extern const jam::Identifier history;
+extern const jam::Identifier reading;
+extern const jam::Identifier selectedIndex;
+extern const jam::Identifier isCacheReady;
+extern const jam::Identifier numRecords;
+extern const jam::Identifier patch;
+extern const jam::Identifier numCommits;
+extern const jam::Identifier argumentPrefix;
+extern const jam::Identifier argumentSuffix;
+extern const jam::Identifier historyLoading;
+extern const jam::Identifier titStash;
+extern const jam::Identifier originalBranch;
+extern const jam::Identifier originalHead;
+extern const jam::Identifier pinOriginalHead;
+extern const jam::Identifier headHash;
+extern const jam::Identifier isMerging;
+extern const jam::Identifier isRebasing;
+extern const jam::Identifier mergeName;
+extern const jam::Identifier commitDate;
+extern const jam::Identifier conflict;
+extern const jam::Identifier branches;
+extern const jam::Identifier isCurrent;
+extern const jam::Identifier pushedCount;
+extern const jam::Identifier rebase;
+extern const jam::Identifier hasOriginalStash;
+extern const jam::Identifier base;
+extern const jam::Identifier ours;
+extern const jam::Identifier theirs;
+extern const jam::Identifier timeTravelHistory;
+extern const jam::Identifier timeTravelFilesHistory;
+extern const jam::Identifier preferences;
+extern const jam::Identifier autoUpdate;
+extern const jam::Identifier updateInterval;
+extern const jam::Identifier historyCount;
+extern const jam::Identifier isUpdating;
+extern const jam::Identifier isRemoteReachable;
+extern const jam::Identifier lastActivity;
+extern const jam::Identifier setupStep;
+extern const jam::Identifier clonePath;
+extern const jam::Identifier remoteHead;
+extern const jam::Identifier isLfsBinaryAvailable;
+extern const jam::Identifier configAddRemote;
+extern const jam::Identifier minColumns;
+extern const jam::Identifier menuWidth;
+extern const jam::Identifier bannerPadding;
+extern const jam::Identifier bannerSmallRasterSize;
+extern const jam::Identifier bannerLargeRasterSize;
+extern const jam::Identifier minRows;
+extern const jam::Identifier publicKey;
+extern const jam::Identifier listRowHeight;
+extern const jam::Identifier branchListWidthRatio;
+extern const jam::Identifier conflictListWidthRatio;
+extern const jam::Identifier rebaseActionWidth;
+extern const jam::Identifier rebaseShaWidth;
+extern const jam::Identifier setupContentPadding;
+extern const jam::Identifier timelineShaWidth;
+extern const jam::Identifier timelineShaGap;
+extern const jam::Identifier metadataCardHeight;
+extern const jam::Identifier modalSeparatorLength;
+extern const jam::Identifier editorVerticalPadding;
+extern const jam::Identifier bannerRows;
+extern const jam::Identifier descriptionIndent;
+extern const jam::Identifier spinner;
+extern const jam::Identifier spinnerInterval;
+extern const jam::Identifier header;
+extern const jam::Identifier separator;
+extern const jam::Identifier workingTreeDescription;
+extern const jam::Identifier timelineDescription;
+extern const jam::Identifier footer;
+extern const jam::Identifier isEnabled;
+extern const jam::Identifier banner;
+extern const jam::Identifier confirmation;
+extern const jam::Identifier yes;
+extern const jam::Identifier no;
+extern const jam::Identifier cancel;
+extern const jam::Identifier minLeftWidth;
+extern const jam::Identifier minRightWidth;
+extern const jam::Identifier minSplitDiffWidth;
+extern const jam::Identifier shortHash;
+extern const jam::Identifier parents;
+extern const jam::Identifier author;
+extern const jam::Identifier isoDate;
+extern const jam::Identifier relativeDate;
+extern const jam::Identifier refs;
+extern const jam::Identifier subject;
+extern const jam::Identifier hasBody;
+extern const jam::Identifier filesChanged;
+extern const jam::Identifier insertions;
+extern const jam::Identifier deletions;
+extern const jam::Identifier isUnsaved;
+extern const jam::Identifier oldPath;
+extern const jam::Identifier historyState;
+extern const jam::Identifier isZoomed;
+extern const jam::Identifier isCompareMode;
+extern const jam::Identifier compareTarget;
+extern const jam::Identifier isAllFilesMode;
+extern const jam::Identifier isFullFileMode;
+extern const jam::Identifier isSplitDiff;
+extern const jam::Identifier isIgnoreWhitespace;
+extern const jam::Identifier fileHistoryPath;
+extern const jam::Identifier activeModal;
+extern const jam::Identifier filterText;
+extern const jam::Identifier isFilterLocked;
+extern const jam::Identifier toastMessage;
+extern const jam::Identifier metadataStub;
+extern const jam::Identifier allFiles;
+extern const jam::Identifier isActive;
+extern const jam::Identifier fileType;
+extern const jam::Identifier sizeInfo;
+extern const jam::Identifier previewCommand;
+extern const jam::Identifier viewerWidth;
+extern const jam::Identifier splitPreviewText;
+extern const jam::Identifier clipboardText;
+extern const jam::Identifier modalMaxWidth;
+extern const jam::Identifier modalMaxHeight;
+extern const jam::Identifier modalMargin;
+extern const jam::Identifier treeIndent;
+extern const jam::Identifier searchRows;
+extern const jam::Identifier singleLineInputRows;
+extern const jam::Identifier splitStep;
+extern const jam::Identifier historyMatrix;
+extern const jam::Identifier branchMatrix;
+extern const jam::Identifier conflictMatrix;
+extern const jam::Identifier navigationCommand;
+extern const jam::Identifier navigationSeq;
+extern const jam::Identifier commitFiles;
+extern const jam::Identifier isLoaded;
+extern const jam::Identifier chain;
+extern const jam::Identifier quit;
 
 /**______________________________END OF NAMESPACE______________________________*/
 }// namespace Id
@@ -195,10 +195,10 @@ namespace map
 struct GitEnvironment : public jam::Bimap<int>
 {
     GitEnvironment() : jam::Bimap<int> { {
-            { ready,      juce::String::fromUTF8 ("ready") },
-            { needsSetup, juce::String::fromUTF8 ("needsSetup") },
-            { missingGit, juce::String::fromUTF8 ("missingGit") },
-            { missingSsh, juce::String::fromUTF8 ("missingSsh") },
+            { ready,      jam::String { "ready" } },
+            { needsSetup, jam::String { "needsSetup" } },
+            { missingGit, jam::String { "missingGit" } },
+            { missingSsh, jam::String { "missingSsh" } },
     } } {}
 
     enum value : int
@@ -218,8 +218,8 @@ struct GitEnvironment : public jam::Bimap<int>
 struct WorkingTree : public jam::Bimap<int>
 {
     WorkingTree() : jam::Bimap<int> { {
-            { clean, juce::String::fromUTF8 ("clean") },
-            { dirty, juce::String::fromUTF8 ("dirty") },
+            { clean, jam::String { "clean" } },
+            { dirty, jam::String { "dirty" } },
     } } {}
 
     enum value : int
@@ -237,11 +237,11 @@ struct WorkingTree : public jam::Bimap<int>
 struct Timeline : public jam::Bimap<int>
 {
     Timeline() : jam::Bimap<int> { {
-            { none,     juce::String::fromUTF8 ("none") },
-            { inSync,   juce::String::fromUTF8 ("inSync") },
-            { ahead,    juce::String::fromUTF8 ("ahead") },
-            { behind,   juce::String::fromUTF8 ("behind") },
-            { diverged, juce::String::fromUTF8 ("diverged") },
+            { none,     jam::String { "none" } },
+            { inSync,   jam::String { "inSync" } },
+            { ahead,    jam::String { "ahead" } },
+            { behind,   jam::String { "behind" } },
+            { diverged, jam::String { "diverged" } },
     } } {}
 
     enum value : int
@@ -262,15 +262,15 @@ struct Timeline : public jam::Bimap<int>
 struct Operation : public jam::Bimap<int>
 {
     Operation() : jam::Bimap<int> { {
-            { notRepo,        juce::String::fromUTF8 ("notRepo") },
-            { normal,         juce::String::fromUTF8 ("normal") },
-            { merging,        juce::String::fromUTF8 ("merging") },
-            { conflicted,     juce::String::fromUTF8 ("conflicted") },
-            { rebasing,       juce::String::fromUTF8 ("rebasing") },
-            { timeTraveling,  juce::String::fromUTF8 ("timeTraveling") },
-            { dirtyOperation, juce::String::fromUTF8 ("dirtyOperation") },
-            { rewinding,      juce::String::fromUTF8 ("rewinding") },
-            { pinned,         juce::String::fromUTF8 ("pinned") },
+            { notRepo,        jam::String { "notRepo" } },
+            { normal,         jam::String { "normal" } },
+            { merging,        jam::String { "merging" } },
+            { conflicted,     jam::String { "conflicted" } },
+            { rebasing,       jam::String { "rebasing" } },
+            { timeTraveling,  jam::String { "timeTraveling" } },
+            { dirtyOperation, jam::String { "dirtyOperation" } },
+            { rewinding,      jam::String { "rewinding" } },
+            { pinned,         jam::String { "pinned" } },
     } } {}
 
     enum value : int
@@ -295,8 +295,8 @@ struct Operation : public jam::Bimap<int>
 struct Remote : public jam::Bimap<int>
 {
     Remote() : jam::Bimap<int> { {
-            { noRemote,  juce::String::fromUTF8 ("noRemote") },
-            { hasRemote, juce::String::fromUTF8 ("hasRemote") },
+            { noRemote,  jam::String { "noRemote" } },
+            { hasRemote, jam::String { "hasRemote" } },
     } } {}
 
     enum value : int
@@ -314,9 +314,9 @@ struct Remote : public jam::Bimap<int>
 struct Pane : public jam::Bimap<int>
 {
     Pane() : jam::Bimap<int> { {
-            { records, juce::String::fromUTF8 ("records") },
-            { text,    juce::String::fromUTF8 ("text") },
-            { files,   juce::String::fromUTF8 ("files") },
+            { records, jam::String { "records" } },
+            { text,    jam::String { "text" } },
+            { files,   jam::String { "files" } },
     } } {}
 
     enum value : int
@@ -335,9 +335,9 @@ struct Pane : public jam::Bimap<int>
 struct HistoryModal : public jam::Bimap<int>
 {
     HistoryModal() : jam::Bimap<int> { {
-            { none,          juce::String::fromUTF8 ("none") },
-            { commitInspect, juce::String::fromUTF8 ("commitInspect") },
-            { help,          juce::String::fromUTF8 ("help") },
+            { none,          jam::String { "none" } },
+            { commitInspect, jam::String { "commitInspect" } },
+            { help,          jam::String { "help" } },
     } } {}
 
     enum value : int
@@ -356,8 +356,8 @@ struct HistoryModal : public jam::Bimap<int>
 struct HistoryState : public jam::Bimap<int>
 {
     HistoryState() : jam::Bimap<int> { {
-            { browse,  juce::String::fromUTF8 ("browse") },
-            { inspect, juce::String::fromUTF8 ("inspect") },
+            { browse,  jam::String { "browse" } },
+            { inspect, jam::String { "inspect" } },
     } } {}
 
     enum value : int
@@ -375,10 +375,10 @@ struct HistoryState : public jam::Bimap<int>
 struct ConflictPane : public jam::Bimap<int>
 {
     ConflictPane() : jam::Bimap<int> { {
-            { files,  juce::String::fromUTF8 ("files") },
-            { base,   juce::String::fromUTF8 ("base") },
-            { ours,   juce::String::fromUTF8 ("ours") },
-            { theirs, juce::String::fromUTF8 ("theirs") },
+            { files,  jam::String { "files" } },
+            { base,   jam::String { "base" } },
+            { ours,   jam::String { "ours" } },
+            { theirs, jam::String { "theirs" } },
     } } {}
 
     enum value : int
@@ -398,13 +398,13 @@ struct ConflictPane : public jam::Bimap<int>
 struct SetupStep : public jam::Bimap<int>
 {
     SetupStep() : jam::Bimap<int> { {
-            { welcome,       juce::String::fromUTF8 ("welcome") },
-            { prerequisites, juce::String::fromUTF8 ("prerequisites") },
-            { email,         juce::String::fromUTF8 ("email") },
-            { generate,      juce::String::fromUTF8 ("generate") },
-            { displayKey,    juce::String::fromUTF8 ("displayKey") },
-            { complete,      juce::String::fromUTF8 ("complete") },
-            { error,         juce::String::fromUTF8 ("error") },
+            { welcome,       jam::String { "welcome" } },
+            { prerequisites, jam::String { "prerequisites" } },
+            { email,         jam::String { "email" } },
+            { generate,      jam::String { "generate" } },
+            { displayKey,    jam::String { "displayKey" } },
+            { complete,      jam::String { "complete" } },
+            { error,         jam::String { "error" } },
     } } {}
 
     enum value : int
@@ -424,106 +424,106 @@ struct SetupStep : public jam::Bimap<int>
     }
 };
 /** @brief Command-id to command-name map for TIT. */
-struct CommandId : public jam::Bimap<int, juce::Identifier>
+struct CommandId : public jam::Bimap<int, jam::Identifier>
 {
-    CommandId() : jam::Bimap<int, juce::Identifier> { {
-            { push,                    juce::Identifier { "push" } },
-            { pushAutoSync,            juce::Identifier { "pushAutoSync" } },
-            { finalizeMerge,           juce::Identifier { "finalizeMerge" } },
-            { abortMerge,              juce::Identifier { "abortMerge" } },
-            { rebaseContinue,          juce::Identifier { "rebaseContinue" } },
-            { rebaseAbort,             juce::Identifier { "rebaseAbort" } },
-            { commit,                  juce::Identifier { "commit" } },
-            { commitPush,              juce::Identifier { "commitPush" } },
-            { resetDiscardChanges,     juce::Identifier { "resetDiscardChanges" } },
-            { forcePush,               juce::Identifier { "forcePush" } },
-            { replaceLocal,            juce::Identifier { "replaceLocal" } },
-            { pullMerge,               juce::Identifier { "pullMerge" } },
-            { cancel,                  juce::Identifier { "cancel" } },
-            { inputSubmit,             juce::Identifier { "inputSubmit" } },
-            { history,                 juce::Identifier { "history" } },
-            { viewChanges,             juce::Identifier { "viewChanges" } },
-            { incomingOutgoing,        juce::Identifier { "incomingOutgoing" } },
-            { historyTab,              juce::Identifier { "historyTab" } },
-            { functionHistory,         juce::Identifier { "functionHistory" } },
-            { searchHistory,           juce::Identifier { "searchHistory" } },
-            { searchSubmit,            juce::Identifier { "searchSubmit" } },
-            { copyHash,                juce::Identifier { "copyHash" } },
-            { copyFullHash,            juce::Identifier { "copyFullHash" } },
-            { rewind,                  juce::Identifier { "rewind" } },
-            { dirtyPullMerge,          juce::Identifier { "dirtyPullMerge" } },
-            { dirtyContinue,           juce::Identifier { "dirtyContinue" } },
-            { dirtyAbort,              juce::Identifier { "dirtyAbort" } },
-            { timeTravel,              juce::Identifier { "timeTravel" } },
-            { timeTravelReturn,        juce::Identifier { "timeTravelReturn" } },
-            { pin,                     juce::Identifier { "pin" } },
-            { unpin,                   juce::Identifier { "unpin" } },
-            { addRemote,               juce::Identifier { "addRemote" } },
-            { pullRebase,              juce::Identifier { "pullRebase" } },
-            { conflictSpace,           juce::Identifier { "conflictSpace" } },
-            { conflictEnter,           juce::Identifier { "conflictEnter" } },
-            { branchPicker,            juce::Identifier { "branchPicker" } },
-            { branchPickerEnter,       juce::Identifier { "branchPickerEnter" } },
-            { branchPickerAdd,         juce::Identifier { "branchPickerAdd" } },
-            { branchPickerMerge,       juce::Identifier { "branchPickerMerge" } },
-            { branchPickerDelete,      juce::Identifier { "branchPickerDelete" } },
-            { branchPickerRebase,      juce::Identifier { "branchPickerRebase" } },
-            { newBranchNameSubmit,     juce::Identifier { "newBranchNameSubmit" } },
-            { rebaseInteractive,       juce::Identifier { "rebaseInteractive" } },
-            { rebaseSquash,            juce::Identifier { "rebaseSquash" } },
-            { rebaseFixup,             juce::Identifier { "rebaseFixup" } },
-            { rebaseReword,            juce::Identifier { "rebaseReword" } },
-            { rebaseDrop,              juce::Identifier { "rebaseDrop" } },
-            { rebaseMoveDown,          juce::Identifier { "rebaseMoveDown" } },
-            { rebaseMoveUp,            juce::Identifier { "rebaseMoveUp" } },
-            { rebaseApply,             juce::Identifier { "rebaseApply" } },
-            { rewordSubmit,            juce::Identifier { "rewordSubmit" } },
-            { config,                  juce::Identifier { "config" } },
-            { preferences,             juce::Identifier { "preferences" } },
-            { switchRemote,            juce::Identifier { "switchRemote" } },
-            { removeRemote,            juce::Identifier { "removeRemote" } },
-            { init,                    juce::Identifier { "init" } },
-            { clone,                   juce::Identifier { "clone" } },
-            { initHere,                juce::Identifier { "initHere" } },
-            { initSubdir,              juce::Identifier { "initSubdir" } },
-            { cloneHere,               juce::Identifier { "cloneHere" } },
-            { cloneSubdir,             juce::Identifier { "cloneSubdir" } },
-            { initialBranchNameSubmit, juce::Identifier { "initialBranchNameSubmit" } },
-            { repositoryNameSubmit,    juce::Identifier { "repositoryNameSubmit" } },
-            { repositoryUrlSubmit,     juce::Identifier { "repositoryUrlSubmit" } },
-            { remoteUrlSubmit,         juce::Identifier { "remoteUrlSubmit" } },
-            { emailSubmit,             juce::Identifier { "emailSubmit" } },
-            { setupWizardEnter,        juce::Identifier { "setupWizardEnter" } },
-            { preferencesAutoUpdate,   juce::Identifier { "preferencesAutoUpdate" } },
-            { preferencesInterval,     juce::Identifier { "preferencesInterval" } },
-            { preferencesIncrement,    juce::Identifier { "preferencesIncrement" } },
-            { preferencesDecrement,    juce::Identifier { "preferencesDecrement" } },
-            { preferencesIncrementTen, juce::Identifier { "preferencesIncrementTen" } },
-            { preferencesDecrementTen, juce::Identifier { "preferencesDecrementTen" } },
-            { historyFocusLeft,        juce::Identifier { "historyFocusLeft" } },
-            { historyFocusRight,       juce::Identifier { "historyFocusRight" } },
-            { historyFocusNext,        juce::Identifier { "historyFocusNext" } },
-            { historyShrinkLeft,       juce::Identifier { "historyShrinkLeft" } },
-            { historyGrowLeft,         juce::Identifier { "historyGrowLeft" } },
-            { historyResetSplit,       juce::Identifier { "historyResetSplit" } },
-            { historyZoom,             juce::Identifier { "historyZoom" } },
-            { historyToggleAllFiles,   juce::Identifier { "historyToggleAllFiles" } },
-            { historyToggleFullFile,   juce::Identifier { "historyToggleFullFile" } },
-            { historyToggleSplitDiff,  juce::Identifier { "historyToggleSplitDiff" } },
-            { historyToggleWhitespace, juce::Identifier { "historyToggleWhitespace" } },
-            { historyToggleCompare,    juce::Identifier { "historyToggleCompare" } },
-            { historyFileHistory,      juce::Identifier { "historyFileHistory" } },
-            { historyCommitDetails,    juce::Identifier { "historyCommitDetails" } },
-            { historyHelp,             juce::Identifier { "historyHelp" } },
-            { historyCopyCommit,       juce::Identifier { "historyCopyCommit" } },
-            { historyNextHunk,         juce::Identifier { "historyNextHunk" } },
-            { historyPrevHunk,         juce::Identifier { "historyPrevHunk" } },
-            { historyNextMatch,        juce::Identifier { "historyNextMatch" } },
-            { historyPrevMatch,        juce::Identifier { "historyPrevMatch" } },
-            { historyTop,              juce::Identifier { "historyTop" } },
-            { historyBottom,           juce::Identifier { "historyBottom" } },
-            { historyHalfPageDown,     juce::Identifier { "historyHalfPageDown" } },
-            { historyHalfPageUp,       juce::Identifier { "historyHalfPageUp" } },
+    CommandId() : jam::Bimap<int, jam::Identifier> { {
+            { push,                    jam::Identifier { "push" } },
+            { pushAutoSync,            jam::Identifier { "pushAutoSync" } },
+            { finalizeMerge,           jam::Identifier { "finalizeMerge" } },
+            { abortMerge,              jam::Identifier { "abortMerge" } },
+            { rebaseContinue,          jam::Identifier { "rebaseContinue" } },
+            { rebaseAbort,             jam::Identifier { "rebaseAbort" } },
+            { commit,                  jam::Identifier { "commit" } },
+            { commitPush,              jam::Identifier { "commitPush" } },
+            { resetDiscardChanges,     jam::Identifier { "resetDiscardChanges" } },
+            { forcePush,               jam::Identifier { "forcePush" } },
+            { replaceLocal,            jam::Identifier { "replaceLocal" } },
+            { pullMerge,               jam::Identifier { "pullMerge" } },
+            { cancel,                  jam::Identifier { "cancel" } },
+            { inputSubmit,             jam::Identifier { "inputSubmit" } },
+            { history,                 jam::Identifier { "history" } },
+            { viewChanges,             jam::Identifier { "viewChanges" } },
+            { incomingOutgoing,        jam::Identifier { "incomingOutgoing" } },
+            { historyTab,              jam::Identifier { "historyTab" } },
+            { functionHistory,         jam::Identifier { "functionHistory" } },
+            { searchHistory,           jam::Identifier { "searchHistory" } },
+            { searchSubmit,            jam::Identifier { "searchSubmit" } },
+            { copyHash,                jam::Identifier { "copyHash" } },
+            { copyFullHash,            jam::Identifier { "copyFullHash" } },
+            { rewind,                  jam::Identifier { "rewind" } },
+            { dirtyPullMerge,          jam::Identifier { "dirtyPullMerge" } },
+            { dirtyContinue,           jam::Identifier { "dirtyContinue" } },
+            { dirtyAbort,              jam::Identifier { "dirtyAbort" } },
+            { timeTravel,              jam::Identifier { "timeTravel" } },
+            { timeTravelReturn,        jam::Identifier { "timeTravelReturn" } },
+            { pin,                     jam::Identifier { "pin" } },
+            { unpin,                   jam::Identifier { "unpin" } },
+            { addRemote,               jam::Identifier { "addRemote" } },
+            { pullRebase,              jam::Identifier { "pullRebase" } },
+            { conflictSpace,           jam::Identifier { "conflictSpace" } },
+            { conflictEnter,           jam::Identifier { "conflictEnter" } },
+            { branchPicker,            jam::Identifier { "branchPicker" } },
+            { branchPickerEnter,       jam::Identifier { "branchPickerEnter" } },
+            { branchPickerAdd,         jam::Identifier { "branchPickerAdd" } },
+            { branchPickerMerge,       jam::Identifier { "branchPickerMerge" } },
+            { branchPickerDelete,      jam::Identifier { "branchPickerDelete" } },
+            { branchPickerRebase,      jam::Identifier { "branchPickerRebase" } },
+            { newBranchNameSubmit,     jam::Identifier { "newBranchNameSubmit" } },
+            { rebaseInteractive,       jam::Identifier { "rebaseInteractive" } },
+            { rebaseSquash,            jam::Identifier { "rebaseSquash" } },
+            { rebaseFixup,             jam::Identifier { "rebaseFixup" } },
+            { rebaseReword,            jam::Identifier { "rebaseReword" } },
+            { rebaseDrop,              jam::Identifier { "rebaseDrop" } },
+            { rebaseMoveDown,          jam::Identifier { "rebaseMoveDown" } },
+            { rebaseMoveUp,            jam::Identifier { "rebaseMoveUp" } },
+            { rebaseApply,             jam::Identifier { "rebaseApply" } },
+            { rewordSubmit,            jam::Identifier { "rewordSubmit" } },
+            { config,                  jam::Identifier { "config" } },
+            { preferences,             jam::Identifier { "preferences" } },
+            { switchRemote,            jam::Identifier { "switchRemote" } },
+            { removeRemote,            jam::Identifier { "removeRemote" } },
+            { init,                    jam::Identifier { "init" } },
+            { clone,                   jam::Identifier { "clone" } },
+            { initHere,                jam::Identifier { "initHere" } },
+            { initSubdir,              jam::Identifier { "initSubdir" } },
+            { cloneHere,               jam::Identifier { "cloneHere" } },
+            { cloneSubdir,             jam::Identifier { "cloneSubdir" } },
+            { initialBranchNameSubmit, jam::Identifier { "initialBranchNameSubmit" } },
+            { repositoryNameSubmit,    jam::Identifier { "repositoryNameSubmit" } },
+            { repositoryUrlSubmit,     jam::Identifier { "repositoryUrlSubmit" } },
+            { remoteUrlSubmit,         jam::Identifier { "remoteUrlSubmit" } },
+            { emailSubmit,             jam::Identifier { "emailSubmit" } },
+            { setupWizardEnter,        jam::Identifier { "setupWizardEnter" } },
+            { preferencesAutoUpdate,   jam::Identifier { "preferencesAutoUpdate" } },
+            { preferencesInterval,     jam::Identifier { "preferencesInterval" } },
+            { preferencesIncrement,    jam::Identifier { "preferencesIncrement" } },
+            { preferencesDecrement,    jam::Identifier { "preferencesDecrement" } },
+            { preferencesIncrementTen, jam::Identifier { "preferencesIncrementTen" } },
+            { preferencesDecrementTen, jam::Identifier { "preferencesDecrementTen" } },
+            { historyFocusLeft,        jam::Identifier { "historyFocusLeft" } },
+            { historyFocusRight,       jam::Identifier { "historyFocusRight" } },
+            { historyFocusNext,        jam::Identifier { "historyFocusNext" } },
+            { historyShrinkLeft,       jam::Identifier { "historyShrinkLeft" } },
+            { historyGrowLeft,         jam::Identifier { "historyGrowLeft" } },
+            { historyResetSplit,       jam::Identifier { "historyResetSplit" } },
+            { historyZoom,             jam::Identifier { "historyZoom" } },
+            { historyToggleAllFiles,   jam::Identifier { "historyToggleAllFiles" } },
+            { historyToggleFullFile,   jam::Identifier { "historyToggleFullFile" } },
+            { historyToggleSplitDiff,  jam::Identifier { "historyToggleSplitDiff" } },
+            { historyToggleWhitespace, jam::Identifier { "historyToggleWhitespace" } },
+            { historyToggleCompare,    jam::Identifier { "historyToggleCompare" } },
+            { historyFileHistory,      jam::Identifier { "historyFileHistory" } },
+            { historyCommitDetails,    jam::Identifier { "historyCommitDetails" } },
+            { historyHelp,             jam::Identifier { "historyHelp" } },
+            { historyCopyCommit,       jam::Identifier { "historyCopyCommit" } },
+            { historyNextHunk,         jam::Identifier { "historyNextHunk" } },
+            { historyPrevHunk,         jam::Identifier { "historyPrevHunk" } },
+            { historyNextMatch,        jam::Identifier { "historyNextMatch" } },
+            { historyPrevMatch,        jam::Identifier { "historyPrevMatch" } },
+            { historyTop,              jam::Identifier { "historyTop" } },
+            { historyBottom,           jam::Identifier { "historyBottom" } },
+            { historyHalfPageDown,     jam::Identifier { "historyHalfPageDown" } },
+            { historyHalfPageUp,       jam::Identifier { "historyHalfPageUp" } },
     } } {}
 
     enum value : int
@@ -636,33 +636,33 @@ struct CommandId : public jam::Bimap<int, juce::Identifier>
 struct Confirmation : public jam::Bimap<int>
 {
     Confirmation() : jam::Bimap<int> { {
-            { forcePush,                  juce::String::fromUTF8 ("forcePush") },
-            { hardReset,                  juce::String::fromUTF8 ("hardReset") },
-            { pullMerge,                  juce::String::fromUTF8 ("pullMerge") },
-            { pullMergeDiverged,          juce::String::fromUTF8 ("pullMergeDiverged") },
-            { discardChangesRemoteChoice, juce::String::fromUTF8 ("discardChangesRemoteChoice") },
-            { discardChangesLocal,        juce::String::fromUTF8 ("discardChangesLocal") },
-            { rewind,                     juce::String::fromUTF8 ("rewind") },
-            { dirtyPull,                  juce::String::fromUTF8 ("dirtyPull") },
-            { timeTravel,                 juce::String::fromUTF8 ("timeTravel") },
-            { timeTravelReturn,           juce::String::fromUTF8 ("timeTravelReturn") },
-            { stashNotFound,              juce::String::fromUTF8 ("stashNotFound") },
-            { timeTravelReturnDirty,      juce::String::fromUTF8 ("timeTravelReturnDirty") },
-            { timeTravelReturnDirtyStash, juce::String::fromUTF8 ("timeTravelReturnDirtyStash") },
-            { branchSwitchDirty,          juce::String::fromUTF8 ("branchSwitchDirty") },
-            { branchDelete,               juce::String::fromUTF8 ("branchDelete") },
-            { mergeBranch,                juce::String::fromUTF8 ("mergeBranch") },
-            { mergeBranchDirty,           juce::String::fromUTF8 ("mergeBranchDirty") },
-            { pin,                        juce::String::fromUTF8 ("pin") },
-            { pinDirty,                   juce::String::fromUTF8 ("pinDirty") },
-            { unpin,                      juce::String::fromUTF8 ("unpin") },
-            { unpinDirty,                 juce::String::fromUTF8 ("unpinDirty") },
-            { pullRebase,                 juce::String::fromUTF8 ("pullRebase") },
-            { rebaseBranch,               juce::String::fromUTF8 ("rebaseBranch") },
-            { rebaseBranchDirty,          juce::String::fromUTF8 ("rebaseBranchDirty") },
-            { rebaseInteractive,          juce::String::fromUTF8 ("rebaseInteractive") },
-            { removeRemote,               juce::String::fromUTF8 ("removeRemote") },
-            { branchMismatch,             juce::String::fromUTF8 ("branchMismatch") },
+            { forcePush,                  jam::String { "forcePush" } },
+            { hardReset,                  jam::String { "hardReset" } },
+            { pullMerge,                  jam::String { "pullMerge" } },
+            { pullMergeDiverged,          jam::String { "pullMergeDiverged" } },
+            { discardChangesRemoteChoice, jam::String { "discardChangesRemoteChoice" } },
+            { discardChangesLocal,        jam::String { "discardChangesLocal" } },
+            { rewind,                     jam::String { "rewind" } },
+            { dirtyPull,                  jam::String { "dirtyPull" } },
+            { timeTravel,                 jam::String { "timeTravel" } },
+            { timeTravelReturn,           jam::String { "timeTravelReturn" } },
+            { stashNotFound,              jam::String { "stashNotFound" } },
+            { timeTravelReturnDirty,      jam::String { "timeTravelReturnDirty" } },
+            { timeTravelReturnDirtyStash, jam::String { "timeTravelReturnDirtyStash" } },
+            { branchSwitchDirty,          jam::String { "branchSwitchDirty" } },
+            { branchDelete,               jam::String { "branchDelete" } },
+            { mergeBranch,                jam::String { "mergeBranch" } },
+            { mergeBranchDirty,           jam::String { "mergeBranchDirty" } },
+            { pin,                        jam::String { "pin" } },
+            { pinDirty,                   jam::String { "pinDirty" } },
+            { unpin,                      jam::String { "unpin" } },
+            { unpinDirty,                 jam::String { "unpinDirty" } },
+            { pullRebase,                 jam::String { "pullRebase" } },
+            { rebaseBranch,               jam::String { "rebaseBranch" } },
+            { rebaseBranchDirty,          jam::String { "rebaseBranchDirty" } },
+            { rebaseInteractive,          jam::String { "rebaseInteractive" } },
+            { removeRemote,               jam::String { "removeRemote" } },
+            { branchMismatch,             jam::String { "branchMismatch" } },
     } } {}
 
     enum value : int
@@ -702,14 +702,14 @@ struct Confirmation : public jam::Bimap<int>
     }
 };
 /** @brief Terminal chain subtrees of TIT. */
-struct Chain : public jam::Bimap<int, juce::Identifier>
+struct Chain : public jam::Bimap<int, jam::Identifier>
 {
-    Chain() : jam::Bimap<int, juce::Identifier> { {
-            { console, juce::Identifier { "console" } },
-            { patch,   juce::Identifier { "patch" } },
-            { base,    juce::Identifier { "base" } },
-            { ours,    juce::Identifier { "ours" } },
-            { theirs,  juce::Identifier { "theirs" } },
+    Chain() : jam::Bimap<int, jam::Identifier> { {
+            { console, jam::Identifier { "console" } },
+            { patch,   jam::Identifier { "patch" } },
+            { base,    jam::Identifier { "base" } },
+            { ours,    jam::Identifier { "ours" } },
+            { theirs,  jam::Identifier { "theirs" } },
     } } {}
 
     enum value : int

@@ -33,7 +33,7 @@ public:
      * @brief Replaces the displayed text with @p text in reader mode.
      * @param text  Plain UTF-8 text to display.
      */
-    void setText (const juce::String& text);
+    void setText (std::string_view text);
 
 private:
     jam::TextEditor editor;

@@ -16,12 +16,12 @@ void TextView::focusGained (juce::Component::FocusChangeType)
     editor.grabKeyboardFocus();
 }
 
-void TextView::setText (const juce::String& text)
+void TextView::setText (std::string_view text)
 {
-    const auto bytes { (text + juce::String::charToString (Chars::newline)).toStdString() };
+    const auto bytes { jam::String { text } + static_cast<char> (Chars::newline) };
     auto document { std::make_unique<jam::AnsiDocument>() };
 
-    document->addLines (bytes.data(), static_cast<int> (bytes.size()));
+    document->addLines (bytes.data(), bytes.length());
     jam::Array<std::unique_ptr<jam::Document>> documents;
     documents.add (std::move (document));
     editor.setDocuments (std::move (documents));

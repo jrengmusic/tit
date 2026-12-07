@@ -27,7 +27,7 @@ void Spinner::start()
     const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
 
     setVisible (true);
-    timer.startTimer (style.getMetric (Id::spinnerInterval));
+    timer.startTimer (style.getMetric<int> (Id::spinnerInterval));
     repaint();
 }
 

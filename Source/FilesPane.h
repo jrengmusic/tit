@@ -96,11 +96,11 @@ private:
      * @param status  Git file status string.
      * @return Pair of `{ iconId, colourId }`.
      */
-    static std::pair<int, int> getStatusPresentation (const juce::String& status) noexcept;
+    static std::pair<int, int> getStatusPresentation (std::string_view status) noexcept;
 
     jam::FileTreeComponent fileTree;
     jam::Fuzzy::Slab fuzzySlab;
-    jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
+    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
     jam::Function::Map<int, jam::Function::pointerCapacity, void ()> navigation;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (FilesPane)

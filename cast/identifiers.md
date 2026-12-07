@@ -1,178 +1,170 @@
-## index
-
-+-------+------------------+
-| alias | symbol           |
-+=======+==================+
-| @id   | juce::Identifier |
-+-------+------------------+
-
 ## identifiers
 
 ```
 @brief TIT vocabulary — the words of the tit command line and of the state tree.
 ```
 
-+------+------------------------+--------------------------+-------------+
-| type | name                   | value                    | description |
-+======+========================+==========================+=============+
-| @id  | help                   | `help`                   |             |
-| @id  | tit                    | `tit`                    |             |
-| @id  | numKeyPresses          | `numKeyPresses`          |             |
-| @id  | git                    | `git`                    |             |
-| @id  | gitEnvironment         | `gitEnvironment`         |             |
-| @id  | operation              | `operation`              |             |
-| @id  | workingTree            | `workingTree`            |             |
-| @id  | timeline               | `timeline`               |             |
-| @id  | commitsAhead           | `commitsAhead`           |             |
-| @id  | commitsBehind          | `commitsBehind`          |             |
-| @id  | remote                 | `remote`                 |             |
-| @id  | currentBranch          | `currentBranch`          |             |
-| @id  | currentHash            | `currentHash`            |             |
-| @id  | hasUpstream            | `hasUpstream`            |             |
-| @id  | isDetached             | `isDetached`             |             |
-| @id  | isTitTimeTravel        | `isTitTimeTravel`        |             |
-| @id  | isUsingLfs             | `isUsingLfs`             |             |
-| @id  | isLfsReady             | `isLfsReady`             |             |
-| @id  | isRunning              | `isRunning`              |             |
-| @id  | exitCode               | `exitCode`               |             |
-| @id  | console                | `console`                |             |
-| @id  | shortcut               | `shortcut`               |             |
-| @id  | emoji                  | `emoji`                  |             |
-| @id  | commandLines           | `commandLines`           |             |
-| @id  | isQuitConfirmActive    | `isQuitConfirmActive`    |             |
-| @id  | isClearConfirmActive   | `isClearConfirmActive`   |             |
-| @id  | remoteUrl              | `remoteUrl`              |             |
-| @id  | pullMergeDiverged      | `pullMergeDiverged`      |             |
-| @id  | history                | `history`                |             |
-| @id  | reading                | `reading`                |             |
-| @id  | selectedIndex          | `selectedIndex`          |             |
-| @id  | isCacheReady           | `isCacheReady`           |             |
-| @id  | numRecords             | `numRecords`             |             |
-| @id  | patch                  | `patch`                  |             |
-| @id  | numCommits             | `numCommits`             |             |
-| @id  | argumentPrefix         | `argumentPrefix`         |             |
-| @id  | argumentSuffix         | `argumentSuffix`         |             |
-| @id  | historyLoading         | `historyLoading`         |             |
-| @id  | titStash               | `titStash`               |             |
-| @id  | originalBranch         | `originalBranch`         |             |
-| @id  | originalHead           | `originalHead`           |             |
-| @id  | pinOriginalHead        | `pinOriginalHead`        |             |
-| @id  | headHash               | `headHash`               |             |
-| @id  | isMerging              | `isMerging`              |             |
-| @id  | isRebasing             | `isRebasing`             |             |
-| @id  | mergeName              | `mergeName`              |             |
-| @id  | commitDate             | `commitDate`             |             |
-| @id  | conflict               | `conflict`               |             |
-| @id  | branches               | `branches`               |             |
-| @id  | isCurrent              | `isCurrent`              |             |
-| @id  | pushedCount            | `pushedCount`            |             |
-| @id  | rebase                 | `rebase`                 |             |
-| @id  | hasOriginalStash       | `hasOriginalStash`       |             |
-| @id  | base                   | `base`                   |             |
-| @id  | ours                   | `ours`                   |             |
-| @id  | theirs                 | `theirs`                 |             |
-| @id  | timeTravelHistory      | `timeTravelHistory`      |             |
-| @id  | timeTravelFilesHistory | `timeTravelFilesHistory` |             |
-| @id  | preferences            | `preferences`            |             |
-| @id  | autoUpdate             | `autoUpdate`             |             |
-| @id  | updateInterval         | `updateInterval`         |             |
-| @id  | historyCount           | `historyCount`           |             |
-| @id  | isUpdating             | `isUpdating`             |             |
-| @id  | isRemoteReachable      | `isRemoteReachable`      |             |
-| @id  | lastActivity           | `lastActivity`           |             |
-| @id  | setupStep              | `setupStep`              |             |
-| @id  | clonePath              | `clonePath`              |             |
-| @id  | remoteHead             | `remoteHead`             |             |
-| @id  | isLfsBinaryAvailable   | `isLfsBinaryAvailable`   |             |
-| @id  | configAddRemote        | `configAddRemote`        |             |
-| @id  | minColumns             | `minColumns`             |             |
-| @id  | menuWidth              | `menuWidth`              |             |
-| @id  | bannerPadding          | `bannerPadding`          |             |
-| @id  | bannerSmallRasterSize  | `bannerSmallRasterSize`  |             |
-| @id  | bannerLargeRasterSize  | `bannerLargeRasterSize`  |             |
-| @id  | minRows                | `minRows`                |             |
-| @id  | publicKey              | `publicKey`              |             |
-| @id  | listRowHeight          | `listRowHeight`          |             |
-| @id  | branchListWidthRatio   | `branchListWidthRatio`   |             |
-| @id  | conflictListWidthRatio | `conflictListWidthRatio` |             |
-| @id  | rebaseActionWidth      | `rebaseActionWidth`      |             |
-| @id  | rebaseShaWidth         | `rebaseShaWidth`         |             |
-| @id  | setupContentPadding    | `setupContentPadding`    |             |
-| @id  | timelineShaWidth       | `timelineShaWidth`       |             |
-| @id  | timelineShaGap         | `timelineShaGap`         |             |
-| @id  | metadataCardHeight     | `metadataCardHeight`     |             |
-| @id  | modalSeparatorLength   | `modalSeparatorLength`   |             |
-| @id  | editorVerticalPadding  | `editorVerticalPadding`  |             |
-| @id  | bannerRows             | `bannerRows`             |             |
-| @id  | descriptionIndent      | `descriptionIndent`      |             |
-| @id  | spinner                | `spinner`                |             |
-| @id  | spinnerInterval        | `spinnerInterval`        |             |
-| @id  | header                 | `header`                 |             |
-| @id  | separator              | `separator`              |             |
-| @id  | workingTreeDescription | `workingTreeDescription` |             |
-| @id  | timelineDescription    | `timelineDescription`    |             |
-| @id  | footer                 | `footer`                 |             |
-| @id  | isEnabled              | `isEnabled`              |             |
-| @id  | banner                 | `banner`                 |             |
-| @id  | confirmation           | `confirmation`           |             |
-| @id  | yes                    | `yes`                    |             |
-| @id  | no                     | `no`                     |             |
-| @id  | cancel                 | `cancel`                 |             |
-| @id  | minLeftWidth           | `minLeftWidth`           |             |
-| @id  | minRightWidth          | `minRightWidth`          |             |
-| @id  | minSplitDiffWidth      | `minSplitDiffWidth`      |             |
-| @id  | shortHash              | `shortHash`              |             |
-| @id  | parents                | `parents`                |             |
-| @id  | author                 | `author`                 |             |
-| @id  | isoDate                | `isoDate`                |             |
-| @id  | relativeDate           | `relativeDate`           |             |
-| @id  | refs                   | `refs`                   |             |
-| @id  | subject                | `subject`                |             |
-| @id  | hasBody                | `hasBody`                |             |
-| @id  | filesChanged           | `filesChanged`           |             |
-| @id  | insertions             | `insertions`             |             |
-| @id  | deletions              | `deletions`              |             |
-| @id  | isUnsaved              | `isUnsaved`              |             |
-| @id  | oldPath                | `oldPath`                |             |
-| @id  | historyState           | `historyState`           |             |
-| @id  | isZoomed               | `isZoomed`               |             |
-| @id  | isCompareMode          | `isCompareMode`          |             |
-| @id  | compareTarget          | `compareTarget`          |             |
-| @id  | isAllFilesMode         | `isAllFilesMode`         |             |
-| @id  | isFullFileMode         | `isFullFileMode`         |             |
-| @id  | isSplitDiff            | `isSplitDiff`            |             |
-| @id  | isIgnoreWhitespace     | `isIgnoreWhitespace`     |             |
-| @id  | fileHistoryPath        | `fileHistoryPath`        |             |
-| @id  | activeModal            | `activeModal`            |             |
-| @id  | filterText             | `filterText`             |             |
-| @id  | isFilterLocked         | `isFilterLocked`         |             |
-| @id  | toastMessage           | `toastMessage`           |             |
-| @id  | metadataStub           | `metadataStub`           |             |
-| @id  | allFiles               | `allFiles`               |             |
-| @id  | isActive               | `isActive`               |             |
-| @id  | fileType               | `fileType`               |             |
-| @id  | sizeInfo               | `sizeInfo`               |             |
-| @id  | previewCommand         | `previewCommand`         |             |
-| @id  | viewerWidth            | `viewerWidth`            |             |
-| @id  | splitPreviewText       | `splitPreviewText`       |             |
-| @id  | clipboardText          | `clipboardText`          |             |
-| @id  | modalMaxWidth          | `modalMaxWidth`          |             |
-| @id  | modalMaxHeight         | `modalMaxHeight`         |             |
-| @id  | modalMargin            | `modalMargin`            |             |
-| @id  | treeIndent             | `treeIndent`             |             |
-| @id  | searchRows             | `searchRows`             |             |
-| @id  | singleLineInputRows    | `singleLineInputRows`    |             |
-| @id  | splitStep              | `splitStep`              |             |
-| @id  | historyMatrix          | `historyMatrix`          |             |
-| @id  | branchMatrix           | `branchMatrix`           |             |
-| @id  | conflictMatrix         | `conflictMatrix`         |             |
-| @id  | navigationCommand      | `navigationCommand`      |             |
-| @id  | navigationSeq          | `navigationSeq`          |             |
-| @id  | commitFiles            | `commitFiles`            |             |
-| @id  | isLoaded               | `isLoaded`               |             |
-| @id  | chain                  | `chain`                  |             |
-| @id  | quit                   | `quit`                   |             |
-+------+------------------------+--------------------------+-------------+
++------------------------+--------------------------+-------------+
+| name                   | value                    | description |
++========================+==========================+=============+
+| help                   | `help`                   |             |
+| tit                    | `tit`                    |             |
+| numKeyPresses          | `numKeyPresses`          |             |
+| git                    | `git`                    |             |
+| gitEnvironment         | `gitEnvironment`         |             |
+| operation              | `operation`              |             |
+| workingTree            | `workingTree`            |             |
+| timeline               | `timeline`               |             |
+| commitsAhead           | `commitsAhead`           |             |
+| commitsBehind          | `commitsBehind`          |             |
+| remote                 | `remote`                 |             |
+| currentBranch          | `currentBranch`          |             |
+| currentHash            | `currentHash`            |             |
+| hasUpstream            | `hasUpstream`            |             |
+| isDetached             | `isDetached`             |             |
+| isTitTimeTravel        | `isTitTimeTravel`        |             |
+| isUsingLfs             | `isUsingLfs`             |             |
+| isLfsReady             | `isLfsReady`             |             |
+| isRunning              | `isRunning`              |             |
+| exitCode               | `exitCode`               |             |
+| console                | `console`                |             |
+| shortcut               | `shortcut`               |             |
+| emoji                  | `emoji`                  |             |
+| commandLines           | `commandLines`           |             |
+| isQuitConfirmActive    | `isQuitConfirmActive`    |             |
+| isClearConfirmActive   | `isClearConfirmActive`   |             |
+| remoteUrl              | `remoteUrl`              |             |
+| pullMergeDiverged      | `pullMergeDiverged`      |             |
+| history                | `history`                |             |
+| reading                | `reading`                |             |
+| selectedIndex          | `selectedIndex`          |             |
+| isCacheReady           | `isCacheReady`           |             |
+| numRecords             | `numRecords`             |             |
+| patch                  | `patch`                  |             |
+| numCommits             | `numCommits`             |             |
+| argumentPrefix         | `argumentPrefix`         |             |
+| argumentSuffix         | `argumentSuffix`         |             |
+| historyLoading         | `historyLoading`         |             |
+| titStash               | `titStash`               |             |
+| originalBranch         | `originalBranch`         |             |
+| originalHead           | `originalHead`           |             |
+| pinOriginalHead        | `pinOriginalHead`        |             |
+| headHash               | `headHash`               |             |
+| isMerging              | `isMerging`              |             |
+| isRebasing             | `isRebasing`             |             |
+| mergeName              | `mergeName`              |             |
+| commitDate             | `commitDate`             |             |
+| conflict               | `conflict`               |             |
+| branches               | `branches`               |             |
+| isCurrent              | `isCurrent`              |             |
+| pushedCount            | `pushedCount`            |             |
+| rebase                 | `rebase`                 |             |
+| hasOriginalStash       | `hasOriginalStash`       |             |
+| base                   | `base`                   |             |
+| ours                   | `ours`                   |             |
+| theirs                 | `theirs`                 |             |
+| timeTravelHistory      | `timeTravelHistory`      |             |
+| timeTravelFilesHistory | `timeTravelFilesHistory` |             |
+| preferences            | `preferences`            |             |
+| autoUpdate             | `autoUpdate`             |             |
+| updateInterval         | `updateInterval`         |             |
+| historyCount           | `historyCount`           |             |
+| isUpdating             | `isUpdating`             |             |
+| isRemoteReachable      | `isRemoteReachable`      |             |
+| lastActivity           | `lastActivity`           |             |
+| setupStep              | `setupStep`              |             |
+| clonePath              | `clonePath`              |             |
+| remoteHead             | `remoteHead`             |             |
+| isLfsBinaryAvailable   | `isLfsBinaryAvailable`   |             |
+| configAddRemote        | `configAddRemote`        |             |
+| minColumns             | `minColumns`             |             |
+| menuWidth              | `menuWidth`              |             |
+| bannerPadding          | `bannerPadding`          |             |
+| bannerSmallRasterSize  | `bannerSmallRasterSize`  |             |
+| bannerLargeRasterSize  | `bannerLargeRasterSize`  |             |
+| minRows                | `minRows`                |             |
+| publicKey              | `publicKey`              |             |
+| listRowHeight          | `listRowHeight`          |             |
+| branchListWidthRatio   | `branchListWidthRatio`   |             |
+| conflictListWidthRatio | `conflictListWidthRatio` |             |
+| rebaseActionWidth      | `rebaseActionWidth`      |             |
+| rebaseShaWidth         | `rebaseShaWidth`         |             |
+| setupContentPadding    | `setupContentPadding`    |             |
+| timelineShaWidth       | `timelineShaWidth`       |             |
+| timelineShaGap         | `timelineShaGap`         |             |
+| metadataCardHeight     | `metadataCardHeight`     |             |
+| modalSeparatorLength   | `modalSeparatorLength`   |             |
+| editorVerticalPadding  | `editorVerticalPadding`  |             |
+| bannerRows             | `bannerRows`             |             |
+| descriptionIndent      | `descriptionIndent`      |             |
+| spinner                | `spinner`                |             |
+| spinnerInterval        | `spinnerInterval`        |             |
+| header                 | `header`                 |             |
+| separator              | `separator`              |             |
+| workingTreeDescription | `workingTreeDescription` |             |
+| timelineDescription    | `timelineDescription`    |             |
+| footer                 | `footer`                 |             |
+| isEnabled              | `isEnabled`              |             |
+| banner                 | `banner`                 |             |
+| confirmation           | `confirmation`           |             |
+| yes                    | `yes`                    |             |
+| no                     | `no`                     |             |
+| cancel                 | `cancel`                 |             |
+| minLeftWidth           | `minLeftWidth`           |             |
+| minRightWidth          | `minRightWidth`          |             |
+| minSplitDiffWidth      | `minSplitDiffWidth`      |             |
+| shortHash              | `shortHash`              |             |
+| parents                | `parents`                |             |
+| author                 | `author`                 |             |
+| isoDate                | `isoDate`                |             |
+| relativeDate           | `relativeDate`           |             |
+| refs                   | `refs`                   |             |
+| subject                | `subject`                |             |
+| hasBody                | `hasBody`                |             |
+| filesChanged           | `filesChanged`           |             |
+| insertions             | `insertions`             |             |
+| deletions              | `deletions`              |             |
+| isUnsaved              | `isUnsaved`              |             |
+| oldPath                | `oldPath`                |             |
+| historyState           | `historyState`           |             |
+| isZoomed               | `isZoomed`               |             |
+| isCompareMode          | `isCompareMode`          |             |
+| compareTarget          | `compareTarget`          |             |
+| isAllFilesMode         | `isAllFilesMode`         |             |
+| isFullFileMode         | `isFullFileMode`         |             |
+| isSplitDiff            | `isSplitDiff`            |             |
+| isIgnoreWhitespace     | `isIgnoreWhitespace`     |             |
+| fileHistoryPath        | `fileHistoryPath`        |             |
+| activeModal            | `activeModal`            |             |
+| filterText             | `filterText`             |             |
+| isFilterLocked         | `isFilterLocked`         |             |
+| toastMessage           | `toastMessage`           |             |
+| metadataStub           | `metadataStub`           |             |
+| allFiles               | `allFiles`               |             |
+| isActive               | `isActive`               |             |
+| fileType               | `fileType`               |             |
+| sizeInfo               | `sizeInfo`               |             |
+| previewCommand         | `previewCommand`         |             |
+| viewerWidth            | `viewerWidth`            |             |
+| splitPreviewText       | `splitPreviewText`       |             |
+| clipboardText          | `clipboardText`          |             |
+| modalMaxWidth          | `modalMaxWidth`          |             |
+| modalMaxHeight         | `modalMaxHeight`         |             |
+| modalMargin            | `modalMargin`            |             |
+| treeIndent             | `treeIndent`             |             |
+| searchRows             | `searchRows`             |             |
+| singleLineInputRows    | `singleLineInputRows`    |             |
+| splitStep              | `splitStep`              |             |
+| historyMatrix          | `historyMatrix`          |             |
+| branchMatrix           | `branchMatrix`           |             |
+| conflictMatrix         | `conflictMatrix`         |             |
+| navigationCommand      | `navigationCommand`      |             |
+| navigationSeq          | `navigationSeq`          |             |
+| commitFiles            | `commitFiles`            |             |
+| isLoaded               | `isLoaded`               |             |
+| chain                  | `chain`                  |             |
+| quit                   | `quit`                   |             |
++------------------------+--------------------------+-------------+
 
 ## GitEnvironment
 

@@ -86,7 +86,7 @@ public:
      * @brief Copies @p value to the system clipboard and displays a 2-second footer toast.
      * @param value  Text string to copy to the clipboard.
      */
-    void copyToClipboardWithToast (const juce::String& value);
+    void copyToClipboardWithToast (std::string_view value);
 
     /** @brief Registers all History Explorer and input submit command handlers. */
     void registerHistoryCommands();
@@ -127,7 +127,7 @@ public:
 
 private:
     /** @brief Switches to `map::EditorMode::console` and executes @p commandLines via `TITGitProcessor::run()`. */
-    void runGit (const juce::StringArray& commandLines, const juce::StringArray& fallbackCommandLines = {});
+    void runGit (const jam::Strings& commandLines, const jam::Strings& fallbackCommandLines = {});
     /** @brief Returns the `Id::git` child tree from `TITModel::state`. */
     juce::ValueTree getGitTree() const;
 
@@ -220,7 +220,7 @@ private:
      * @brief Returns the three stage labels (`Base`, `Ours`, `Theirs`) for conflict version panes.
      * @return Three-element label array in stage order.
      */
-    juce::StringArray getConflictLabels() const;
+    jam::Strings getConflictLabels() const;
 
     /**
      * @brief Returns the currently selected branch child from `Id::branches`.
@@ -263,9 +263,9 @@ private:
     jam::SharedInstance<TITModel> model { std::in_place };
     jam::SharedInstance<ConfigModel> config { std::in_place, *model };
     TITGitProcessor git;
-    jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
+    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
     jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void ()> commands;
-    jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void (const juce::String&)> inputCommands;
+    jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void (std::string_view)> inputCommands;
     jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void ()> confirmations;
     jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void (int)> confirmedCommands;
     //==============================================================================

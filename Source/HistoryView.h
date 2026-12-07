@@ -63,7 +63,7 @@ private:
     std::unique_ptr<jam::OwnedComponent> createChild (const juce::ValueTree& row) override;
 
     /**
-     * @brief Syncs `MatrixComponent` focused-child changes with `model.state[Id::focusedPane]` and dispatches `events`.
+     * @brief Syncs `MatrixComponent` focused-child changes with `model.state[Id::focusedPane.toJuceIdentifier()]` and dispatches `events`.
      * @param tree      Changed `ValueTree`.
      * @param property  Changed property identifier.
      */
@@ -96,7 +96,7 @@ private:
      */
     bool isLeftPaneFocused() const noexcept;
 
-    jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
+    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
     jam::Function::Map<int, jam::Function::pointerCapacity, void ()> navigation;
     jam::UUID timelineUuid;
     jam::UUID filesUuid { jam::UUID::none() };

@@ -3,7 +3,7 @@
 #include "TITStyle.h"
 
 RebaseView::RebaseView (TITModel& modelToUse)
-    : jam::PaneComponent (modelToUse, modelToUse.state.getChildWithName (jam::Format::toType (Id::rebase)))
+    : jam::PaneComponent (modelToUse, modelToUse.state.getChildWithName (jam::Identifier::toType (Id::rebase).toJuceIdentifier()))
 {
     setWantsKeyboardFocus (true);
     list.setRowHeight (jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::listRowHeight));
@@ -52,72 +52,72 @@ bool RebaseView::keyPressed (const juce::KeyPress& key)
 
 int RebaseView::getNumRows()
 {
-    return model.state.getChildWithName (jam::Format::toType (Id::rebase)).getNumChildren();
+    return model.state.getChildWithName (jam::Identifier::toType (Id::rebase).toJuceIdentifier()).getNumChildren();
 }
 
 void RebaseView::paintListBoxItem (int rowNumber, juce::Graphics& g, int width, int height, bool rowIsSelected)
 {
-    const auto rebase { model.state.getChildWithName (jam::Format::toType (Id::rebase)) };
+    const auto rebase { model.state.getChildWithName (jam::Identifier::toType (Id::rebase).toJuceIdentifier()) };
 
     if (const auto commit { rebase.getChild (rowNumber) }; commit.isValid())
     {
         const auto& style { static_cast<const TITStyle&> (getLookAndFeel()) };
         const auto gap { list.getViewport()->isVerticalScrollBarShown() ? style.getScrollBarContentGap() : 0 };
-        const auto action { commit.getProperty (Id::attribute).toString() };
-        const auto sha { commit.getProperty (Id::shortHash).toString() };
-        const auto subject { commit.getProperty (Id::value).toString() };
+        const jam::String action { commit.getProperty (Id::attribute.toJuceIdentifier()).toString() };
+        const auto sha { commit.getProperty (Id::shortHash.toJuceIdentifier()).toString() };
+        const auto subject { commit.getProperty (Id::value.toJuceIdentifier()).toString() };
 
         style.drawCommitRow (g, { 0, 0, juce::jmax (0, width - gap), height },
-                             action, style.getMetric (Id::rebaseActionWidth), getActionColourId (action),
-                             sha, style.getMetric (Id::rebaseShaWidth),
+                             action.toJuceString(), style.getMetric<int> (Id::rebaseActionWidth), getActionColourId (action),
+                             sha, style.getMetric<int> (Id::rebaseShaWidth),
                              subject, {}, rowIsSelected and hasKeyboardFocus (true));
     }
 }
 
 void RebaseView::selectedRowsChanged (int lastRowSelected)
 {
-    auto rebase { model.state.getChildWithName (jam::Format::toType (Id::rebase)) };
+    auto rebase { model.state.getChildWithName (jam::Identifier::toType (Id::rebase).toJuceIdentifier()) };
 
     if (lastRowSelected >= 0 and lastRowSelected < rebase.getNumChildren())
-        rebase.setProperty (Id::selectedIndex, lastRowSelected, nullptr);
+        rebase.setProperty (Id::selectedIndex.toJuceIdentifier(), lastRowSelected, nullptr);
 }
 
 void RebaseView::valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property)
 {
-    if ((tree.hasType (jam::Format::toType (Id::rebase)) and property == Id::selectedIndex)
-        or (tree.hasType (jam::Format::toType (Id::commit)) and (property == Id::attribute or property == Id::text))
-        or property == Id::mode)
+    if ((tree.hasType (jam::Identifier::toType (Id::rebase).toJuceIdentifier()) and jam::Identifier { property } == Id::selectedIndex)
+        or (tree.hasType (jam::Identifier::toType (Id::commit).toJuceIdentifier()) and (jam::Identifier { property } == Id::attribute or jam::Identifier { property } == Id::text))
+        or jam::Identifier { property } == Id::mode)
         setContent();
 }
 
 void RebaseView::valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree&)
 {
-    if (parent.hasType (jam::Format::toType (Id::rebase)))
+    if (parent.hasType (jam::Identifier::toType (Id::rebase).toJuceIdentifier()))
         setContent();
 }
 
 void RebaseView::valueTreeChildRemoved (juce::ValueTree& parent, juce::ValueTree&, int)
 {
-    if (parent.hasType (jam::Format::toType (Id::rebase)))
+    if (parent.hasType (jam::Identifier::toType (Id::rebase).toJuceIdentifier()))
         setContent();
 }
 
 void RebaseView::valueTreeChildOrderChanged (juce::ValueTree& parent, int, int)
 {
-    if (parent.hasType (jam::Format::toType (Id::rebase)))
+    if (parent.hasType (jam::Identifier::toType (Id::rebase).toJuceIdentifier()))
         setContent();
 }
 
 void RebaseView::setContent()
 {
-    const auto rebase { model.state.getChildWithName (jam::Format::toType (Id::rebase)) };
+    const auto rebase { model.state.getChildWithName (jam::Identifier::toType (Id::rebase).toJuceIdentifier()) };
     const auto count { rebase.getNumChildren() };
 
     list.updateContent();
 
     if (count > 0)
     {
-        const auto selected { juce::jlimit (0, count - 1, static_cast<int> (rebase.getProperty (Id::selectedIndex, 0))) };
+        const auto selected { juce::jlimit (0, count - 1, static_cast<int> (rebase.getProperty (Id::selectedIndex.toJuceIdentifier(), 0))) };
         list.selectRow (selected, false, true);
     }
 
@@ -126,18 +126,18 @@ void RebaseView::setContent()
 
 void RebaseView::moveSelection (int delta)
 {
-    auto rebase { model.state.getChildWithName (jam::Format::toType (Id::rebase)) };
+    auto rebase { model.state.getChildWithName (jam::Identifier::toType (Id::rebase).toJuceIdentifier()) };
     const auto count { rebase.getNumChildren() };
 
     if (count > 0)
     {
-        const auto current { static_cast<int> (rebase.getProperty (Id::selectedIndex, 0)) };
-        rebase.setProperty (Id::selectedIndex, juce::jlimit (0, count - 1, current + delta), nullptr);
+        const auto current { static_cast<int> (rebase.getProperty (Id::selectedIndex.toJuceIdentifier(), 0)) };
+        rebase.setProperty (Id::selectedIndex.toJuceIdentifier(), juce::jlimit (0, count - 1, current + delta), nullptr);
     }
 }
-int RebaseView::getActionColourId (const juce::String& action)
+int RebaseView::getActionColourId (const jam::String& action)
 {
-    static const jam::HashMap<juce::String, int> actionColours {
+    static const jam::HashMap<jam::String, int> actionColours {
         { text::Rebase::drop, map::ColourId::textEditorRemovedColourId },
         { text::Rebase::squash, map::ColourId::textEditorModifiedColourId },
         { text::Rebase::fixup, map::ColourId::textEditorModifiedColourId },

@@ -12,12 +12,12 @@
 
 static void printError (std::string_view argument, std::string_view message)
 {
-    std::string errorLine { ProjectInfo::projectName };
-    errorLine.append (jam::Strings::getView (Id::diagnosticSeparator));
-    errorLine.append (argument);
-    errorLine.append (jam::Strings::getView (Id::diagnosticSeparator));
-    errorLine.append (message);
-    jam::Format::appendUtf8 (errorLine, Chars::newline);
+    const auto errorLine { jam::String { ProjectInfo::projectName }
+                           + Id::diagnosticSeparator
+                           + argument
+                           + Id::diagnosticSeparator
+                           + message
+                           + static_cast<char> (Chars::newline) };
     fwrite (errorLine.data(), sizeof (char), errorLine.size(), stderr);
 }
 
@@ -26,14 +26,14 @@ static constexpr int flagOnlyArgumentCount { 1 };
 
 static void writeVersion()
 {
-    std::string versionLine { ProjectInfo::projectName };
-    jam::Format::appendUtf8 (versionLine, Chars::space);
-    versionLine.append (ProjectInfo::versionString);
-    jam::Format::appendUtf8 (versionLine, Chars::space);
-    jam::Format::appendUtf8 (versionLine, Chars::openParen);
-    versionLine.append (CAST_COMMIT);
-    jam::Format::appendUtf8 (versionLine, Chars::closeParen);
-    jam::Format::appendUtf8 (versionLine, Chars::newline);
+    const auto versionLine { jam::String { ProjectInfo::projectName }
+                             + static_cast<char> (Chars::space)
+                             + ProjectInfo::versionString
+                             + static_cast<char> (Chars::space)
+                             + static_cast<char> (Chars::openParen)
+                             + CAST_COMMIT
+                             + static_cast<char> (Chars::closeParen)
+                             + static_cast<char> (Chars::newline) };
     fwrite (versionLine.data(), sizeof (char), versionLine.size(), stdout);
 }
 
@@ -64,15 +64,15 @@ static void writeHelp()
 }
 
 
-static const jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, int ()>& getFlags()
+static const jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, int ()>& getFlags()
 {
     static const auto flags (
         []
         {
-            jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, int ()> flags;
+            jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, int ()> flags;
 
-            flags.add (Id::version, [] (const juce::Identifier&) { writeVersion(); return EXIT_SUCCESS; });
-            flags.add (Id::help, [] (const juce::Identifier&) { writeHelp(); return EXIT_SUCCESS; });
+            flags.add (Id::version, [] (const jam::Identifier&) { writeVersion(); return EXIT_SUCCESS; });
+            flags.add (Id::help, [] (const jam::Identifier&) { writeHelp(); return EXIT_SUCCESS; });
 
             return flags;
         }()
@@ -91,16 +91,17 @@ static std::string_view getFlagWord (std::string_view argument)
     return {};
 }
 
-static int runArguments (const juce::StringArray& arguments)
+static int runArguments (const jam::Strings& arguments)
 {
-    const auto word { arguments.size() == flagOnlyArgumentCount ? getFlagWord (jam::Strings::getView (arguments[flagArgIndex])) : std::string_view {} };
-    const juce::Identifier flag { word.empty() ? juce::Identifier {} : juce::Identifier { jam::Strings::fromView (word) } };
+    const jam::String argument { arguments.size() >= flagOnlyArgumentCount ? arguments.at (flagArgIndex) : jam::String {} };
+    const auto word { arguments.size() == flagOnlyArgumentCount ? getFlagWord (argument) : std::string_view {} };
+    const jam::Identifier flag { word.empty() ? jam::Identifier {} : jam::Identifier { word } };
 
     if (getFlags().contains (flag)) return getFlags().get (flag);
 
     if (arguments.size() >= flagOnlyArgumentCount)
     {
-        printError (jam::Strings::getView (arguments[flagArgIndex]), text::Diagnostics::failFlagUnknown);
+        printError (argument, text::Diagnostics::failFlagUnknown);
         return EXIT_FAILURE;
     }
 
@@ -125,7 +126,7 @@ protected:
         return std::make_unique<TITProcessor>();
     }
 
-    int runCommandLine (const juce::StringArray& arguments) override
+    int runCommandLine (const jam::Strings& arguments) override
     {
         return runArguments (arguments);
     }

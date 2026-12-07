@@ -62,7 +62,7 @@ private:
     /** @brief Populates the `navigation` and `events` dispatch maps. */
     void registerEvents();
 
-    /** @brief Toggles `consoleView` and `splitEditor` visibility from `metadataStub[Id::isActive]` and `Id::splitPreviewText`. */
+    /** @brief Toggles `consoleView` and `splitEditor` visibility from `metadataStub[Id::isActive.toJuceIdentifier()]` and `Id::splitPreviewText`. */
     void setEditors();
 
     /**
@@ -70,11 +70,11 @@ private:
      * @param needle     Case-insensitive search substring (`@@` for hunks or `Id::filterText`).
      * @param direction  Positive for forward, negative for backward.
      */
-    void jumpToPattern (const juce::String& needle, int direction);
+    void jumpToPattern (std::string_view needle, int direction);
 
     jam::ConsoleView consoleView;
     jam::TextEditor splitEditor;
-    jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
+    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
     jam::Function::Map<int, jam::Function::pointerCapacity, void ()> navigation;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ViewerPane)

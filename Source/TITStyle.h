@@ -92,7 +92,7 @@ public:
      */
     void drawTextLines (juce::Graphics& g,
                         juce::Rectangle<int> area,
-                        const juce::StringArray& lines) const;
+                        const jam::Strings& lines) const;
 
 
     /**

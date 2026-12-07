@@ -8,7 +8,7 @@ class BranchView::ListPane : public jam::PaneComponent,
 {
 public:
     ListPane (jam::Model& modelToUse, juce::ValueTree parentState, jam::UUID uuid)
-        : jam::PaneComponent (modelToUse, parentState, jam::Format::toType (Id::branches), uuid)
+        : jam::PaneComponent (modelToUse, parentState, jam::Identifier::toType (Id::branches), uuid)
     {
         setName (text::Branch::heading);
         setWantsKeyboardFocus (true);
@@ -36,8 +36,8 @@ public:
     {
         jam::PaneComponent::focusGained (cause);
 
-        if (static_cast<int> (model.state.getProperty (Id::focusedPane)) != map::Pane::records)
-            model.state.setProperty (Id::focusedPane, static_cast<int> (map::Pane::records), nullptr);
+        if (static_cast<int> (model.state.getProperty (Id::focusedPane.toJuceIdentifier())) != map::Pane::records)
+            model.state.setProperty (Id::focusedPane.toJuceIdentifier(), static_cast<int> (map::Pane::records), nullptr);
 
         list.repaint();
     }
@@ -62,20 +62,20 @@ public:
 private:
     int getNumRows() override
     {
-        return model.state.getChildWithName (jam::Format::toType (Id::branches)).getNumChildren();
+        return model.state.getChildWithName (jam::Identifier::toType (Id::branches).toJuceIdentifier()).getNumChildren();
     }
 
     void paintListBoxItem (int rowNumber, juce::Graphics& g, int width, int height, bool rowIsSelected) override
     {
-        const auto branches { model.state.getChildWithName (jam::Format::toType (Id::branches)) };
+        const auto branches { model.state.getChildWithName (jam::Identifier::toType (Id::branches).toJuceIdentifier()) };
 
         if (const auto branch { branches.getChild (rowNumber) }; branch.isValid())
         {
             const auto& style { static_cast<const TITStyle&> (getLookAndFeel()) };
             const auto gap { list.getViewport()->isVerticalScrollBarShown() ? style.getScrollBarContentGap() : 0 };
-            const auto attr { branch.getProperty (Id::attribute).toString() };
-            const auto name { branch.getProperty (Id::value).toString() };
-            const bool isCurrent { static_cast<int> (branch.getProperty (Id::isCurrent, 0)) != 0 };
+            const auto attr { branch.getProperty (Id::attribute.toJuceIdentifier()).toString() };
+            const auto name { branch.getProperty (Id::value.toJuceIdentifier()).toString() };
+            const bool isCurrent { static_cast<int> (branch.getProperty (Id::isCurrent.toJuceIdentifier(), 0)) != 0 };
 
             style.drawListRow (g, { 0, 0, juce::jmax (0, width - gap), height }, name, attr,
                                isCurrent ? map::ColourId::consoleSuccessColourId : map::ColourId::paneComponentOutlineColourId,
@@ -85,52 +85,52 @@ private:
 
     void selectedRowsChanged (int lastRowSelected) override
     {
-        auto branches { model.state.getChildWithName (jam::Format::toType (Id::branches)) };
+        auto branches { model.state.getChildWithName (jam::Identifier::toType (Id::branches).toJuceIdentifier()) };
 
         if (lastRowSelected >= 0 and lastRowSelected < branches.getNumChildren())
-            branches.setProperty (Id::selectedIndex, lastRowSelected, nullptr);
+            branches.setProperty (Id::selectedIndex.toJuceIdentifier(), lastRowSelected, nullptr);
     }
 
     void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override
     {
-        if ((tree.hasType (jam::Format::toType (Id::branches)) and property == Id::selectedIndex) or property == Id::mode)
+        if ((tree.hasType (jam::Identifier::toType (Id::branches).toJuceIdentifier()) and jam::Identifier { property } == Id::selectedIndex) or jam::Identifier { property } == Id::mode)
             setContent();
     }
 
     void valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree&) override
     {
-        if (parent.hasType (jam::Format::toType (Id::branches)))
+        if (parent.hasType (jam::Identifier::toType (Id::branches).toJuceIdentifier()))
             setContent();
     }
 
     void valueTreeChildRemoved (juce::ValueTree& parent, juce::ValueTree&, int) override
     {
-        if (parent.hasType (jam::Format::toType (Id::branches)))
+        if (parent.hasType (jam::Identifier::toType (Id::branches).toJuceIdentifier()))
             setContent();
     }
 
     void setContent()
     {
-        const auto branches { model.state.getChildWithName (jam::Format::toType (Id::branches)) };
+        const auto branches { model.state.getChildWithName (jam::Identifier::toType (Id::branches).toJuceIdentifier()) };
         const auto count { branches.getNumChildren() };
 
         list.updateContent();
 
         if (count > 0)
-            list.selectRow (juce::jlimit (0, count - 1, static_cast<int> (branches.getProperty (Id::selectedIndex, 0))), false, true);
+            list.selectRow (juce::jlimit (0, count - 1, static_cast<int> (branches.getProperty (Id::selectedIndex.toJuceIdentifier(), 0))), false, true);
 
         list.repaint();
     }
 
     void moveSelection (int delta)
     {
-        auto branches { model.state.getChildWithName (jam::Format::toType (Id::branches)) };
+        auto branches { model.state.getChildWithName (jam::Identifier::toType (Id::branches).toJuceIdentifier()) };
         const auto count { branches.getNumChildren() };
 
         if (count > 0)
         {
-            const auto current { static_cast<int> (branches.getProperty (Id::selectedIndex, 0)) };
-            branches.setProperty (Id::selectedIndex, juce::jlimit (0, count - 1, current + delta), nullptr);
+            const auto current { static_cast<int> (branches.getProperty (Id::selectedIndex.toJuceIdentifier(), 0)) };
+            branches.setProperty (Id::selectedIndex.toJuceIdentifier(), juce::jlimit (0, count - 1, current + delta), nullptr);
         }
     }
 
@@ -141,7 +141,7 @@ class BranchView::DetailsPane : public jam::PaneComponent,
 {
 public:
     DetailsPane (jam::Model& modelToUse, juce::ValueTree parentState, jam::UUID uuid)
-        : jam::PaneComponent (modelToUse, parentState, jam::Format::toType (Id::branches), uuid)
+        : jam::PaneComponent (modelToUse, parentState, jam::Identifier::toType (Id::branches), uuid)
     {
         initialise();
     }
@@ -167,8 +167,8 @@ public:
     {
         jam::PaneComponent::focusGained (cause);
 
-        if (static_cast<int> (model.state.getProperty (Id::focusedPane)) != map::Pane::text)
-            model.state.setProperty (Id::focusedPane, static_cast<int> (map::Pane::text), nullptr);
+        if (static_cast<int> (model.state.getProperty (Id::focusedPane.toJuceIdentifier())) != map::Pane::text)
+            model.state.setProperty (Id::focusedPane.toJuceIdentifier(), static_cast<int> (map::Pane::text), nullptr);
 
         details.grabKeyboardFocus();
     }
@@ -185,29 +185,29 @@ private:
 
     void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override
     {
-        if ((tree.hasType (jam::Format::toType (Id::branches)) and property == Id::selectedIndex) or property == Id::mode)
+        if ((tree.hasType (jam::Identifier::toType (Id::branches).toJuceIdentifier()) and jam::Identifier { property } == Id::selectedIndex) or jam::Identifier { property } == Id::mode)
             setContent();
     }
 
     void valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree&) override
     {
-        if (parent.hasType (jam::Format::toType (Id::branches)))
+        if (parent.hasType (jam::Identifier::toType (Id::branches).toJuceIdentifier()))
             setContent();
     }
 
     void setContent()
     {
-        const auto branches { model.state.getChildWithName (jam::Format::toType (Id::branches)) };
-        const auto branch { branches.getChild (static_cast<int> (branches.getProperty (Id::selectedIndex, 0))) };
+        const auto branches { model.state.getChildWithName (jam::Identifier::toType (Id::branches).toJuceIdentifier()) };
+        const auto branch { branches.getChild (static_cast<int> (branches.getProperty (Id::selectedIndex.toJuceIdentifier(), 0))) };
 
-        details.setText (branch.getProperty (Id::text).toString());
+        details.setText (jam::String { branch.getProperty (Id::text.toJuceIdentifier()).toString() });
     }
 
     TextView details;
 };
 
 BranchView::BranchView (TITModel& modelToUse)
-    : jam::MatrixComponent (modelToUse, modelToUse.state.getOrCreateChildWithName (jam::Format::toType (Id::branchMatrix), nullptr))
+    : jam::MatrixComponent (modelToUse, modelToUse.state.getOrCreateChildWithName (jam::Identifier::toType (Id::branchMatrix).toJuceIdentifier(), nullptr))
 {
     setOpaque (false);
     setWantsKeyboardFocus (true);
@@ -248,25 +248,25 @@ void BranchView::focusGained (juce::Component::FocusChangeType)
 
 juce::ValueTree BranchView::getBranch() const
 {
-    const auto branches { model.state.getChildWithName (jam::Format::toType (Id::branches)) };
+    const auto branches { model.state.getChildWithName (jam::Identifier::toType (Id::branches).toJuceIdentifier()) };
 
-    return branches.getChild (static_cast<int> (branches.getProperty (Id::selectedIndex, 0)));
+    return branches.getChild (static_cast<int> (branches.getProperty (Id::selectedIndex.toJuceIdentifier(), 0)));
 }
 
 void BranchView::valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property)
 {
     jam::MatrixComponent::valueTreePropertyChanged (tree, property);
 
-    if (tree == state and property == Id::focusedPane)
+    if (tree == state and jam::Identifier { property } == Id::focusedPane)
     {
         const auto focusedUuid { getFocusedChild() };
         const auto nextPane { focusedUuid == listUuid ? static_cast<int> (map::Pane::records) : static_cast<int> (map::Pane::text) };
 
         if (focusedUuid != jam::UUID::none()
-            and static_cast<int> (model.state.getProperty (Id::focusedPane, static_cast<int> (map::Pane::records))) != nextPane)
-            model.state.setProperty (Id::focusedPane, nextPane, nullptr);
+            and static_cast<int> (model.state.getProperty (Id::focusedPane.toJuceIdentifier(), static_cast<int> (map::Pane::records))) != nextPane)
+            model.state.setProperty (Id::focusedPane.toJuceIdentifier(), nextPane, nullptr);
     }
-    else if (property == Id::focusedPane and static_cast<int> (model.state.getProperty (Id::mode)) == map::EditorMode::branchPicker)
+    else if (jam::Identifier { property } == Id::focusedPane and static_cast<int> (model.state.getProperty (Id::mode.toJuceIdentifier())) == map::EditorMode::branchPicker)
     {
         setFocus();
     }
@@ -276,7 +276,7 @@ void BranchView::setFocus()
 {
     if (isShowing() and listUuid != jam::UUID::none() and detailsUuid != jam::UUID::none())
     {
-        const auto targetUuid { static_cast<int> (model.state.getProperty (Id::focusedPane, static_cast<int> (map::Pane::records))) == map::Pane::records
+        const auto targetUuid { static_cast<int> (model.state.getProperty (Id::focusedPane.toJuceIdentifier(), static_cast<int> (map::Pane::records))) == map::Pane::records
                                     ? listUuid
                                     : detailsUuid };
 

@@ -116,7 +116,7 @@ private:
      * @param slab    Reusable fuzzy-matcher scratch slab.
      * @return Ordered vector of source child indices.
      */
-    static std::vector<int> getFilteredIndices (const juce::ValueTree& source, const juce::String& query, jam::Fuzzy::Slab& slab);
+    static std::vector<int> getFilteredIndices (const juce::ValueTree& source, std::string_view query, jam::Fuzzy::Slab& slab);
 
     /**
      * @brief Returns true when @p query is a 4-to-40 character hexadecimal SHA prefix.
@@ -132,7 +132,7 @@ private:
     juce::ListBox list { {}, this };
     std::vector<int> filteredIndices;
     jam::Fuzzy::Slab fuzzySlab;
-    jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
+    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
     jam::Function::Map<int, jam::Function::pointerCapacity, void ()> navigation;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TimelinePane)

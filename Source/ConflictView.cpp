@@ -8,7 +8,7 @@ class ConflictView::FilesPane : public jam::PaneComponent,
 {
 public:
     FilesPane (jam::Model& modelToUse, juce::ValueTree parentState, jam::UUID uuid)
-        : jam::PaneComponent (modelToUse, parentState, jam::Format::toType (Id::conflict), uuid)
+        : jam::PaneComponent (modelToUse, parentState, jam::Identifier::toType (Id::conflict), uuid)
     {
         setName (text::Reading::filesInspectTitle);
         setWantsKeyboardFocus (true);
@@ -36,8 +36,8 @@ public:
     {
         jam::PaneComponent::focusGained (cause);
 
-        if (static_cast<int> (model.state.getProperty (Id::focusedPane)) != map::ConflictPane::files)
-            model.state.setProperty (Id::focusedPane, static_cast<int> (map::ConflictPane::files), nullptr);
+        if (static_cast<int> (model.state.getProperty (Id::focusedPane.toJuceIdentifier())) != map::ConflictPane::files)
+            model.state.setProperty (Id::focusedPane.toJuceIdentifier(), static_cast<int> (map::ConflictPane::files), nullptr);
 
         list.repaint();
     }
@@ -62,20 +62,20 @@ public:
 private:
     int getNumRows() override
     {
-        return model.state.getChildWithName (jam::Format::toType (Id::conflict)).getNumChildren();
+        return model.state.getChildWithName (jam::Identifier::toType (Id::conflict).toJuceIdentifier()).getNumChildren();
     }
 
     void paintListBoxItem (int rowNumber, juce::Graphics& g, int width, int height, bool rowIsSelected) override
     {
-        const auto conflict { model.state.getChildWithName (jam::Format::toType (Id::conflict)) };
+        const auto conflict { model.state.getChildWithName (jam::Identifier::toType (Id::conflict).toJuceIdentifier()) };
 
         if (const auto file { conflict.getChild (rowNumber) }; file.isValid())
         {
             const auto& style { static_cast<const TITStyle&> (getLookAndFeel()) };
             const auto gap { list.getViewport()->isVerticalScrollBarShown() ? style.getScrollBarContentGap() : 0 };
-            const auto mark { file.getProperty (Id::attribute).toString() };
-            const auto path { file.getProperty (Id::value).toString() };
-            const bool isMarked { static_cast<int> (file.getProperty (Id::selectedIndex, -1)) >= 0 };
+            const auto mark { file.getProperty (Id::attribute.toJuceIdentifier()).toString() };
+            const auto path { file.getProperty (Id::value.toJuceIdentifier()).toString() };
+            const bool isMarked { static_cast<int> (file.getProperty (Id::selectedIndex.toJuceIdentifier(), -1)) >= 0 };
 
             style.drawListRow (g, { 0, 0, juce::jmax (0, width - gap), height }, path, mark,
                                isMarked ? map::ColourId::consoleSuccessColourId : map::ColourId::paneComponentOutlineColourId,
@@ -85,54 +85,54 @@ private:
 
     void selectedRowsChanged (int lastRowSelected) override
     {
-        auto conflict { model.state.getChildWithName (jam::Format::toType (Id::conflict)) };
+        auto conflict { model.state.getChildWithName (jam::Identifier::toType (Id::conflict).toJuceIdentifier()) };
 
         if (lastRowSelected >= 0 and lastRowSelected < conflict.getNumChildren())
-            conflict.setProperty (Id::selectedIndex, lastRowSelected, nullptr);
+            conflict.setProperty (Id::selectedIndex.toJuceIdentifier(), lastRowSelected, nullptr);
     }
 
     void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override
     {
-        if ((tree.hasType (jam::Format::toType (Id::conflict)) and property == Id::selectedIndex)
-            or (tree.hasType (jam::Format::toType (Id::file)) and (property == Id::attribute or property == Id::selectedIndex))
-            or property == Id::mode)
+        if ((tree.hasType (jam::Identifier::toType (Id::conflict).toJuceIdentifier()) and jam::Identifier { property } == Id::selectedIndex)
+            or (tree.hasType (jam::Identifier::toType (Id::file).toJuceIdentifier()) and (jam::Identifier { property } == Id::attribute or jam::Identifier { property } == Id::selectedIndex))
+            or jam::Identifier { property } == Id::mode)
             setContent();
     }
 
     void valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree&) override
     {
-        if (parent.hasType (jam::Format::toType (Id::conflict)))
+        if (parent.hasType (jam::Identifier::toType (Id::conflict).toJuceIdentifier()))
             setContent();
     }
 
     void valueTreeChildRemoved (juce::ValueTree& parent, juce::ValueTree&, int) override
     {
-        if (parent.hasType (jam::Format::toType (Id::conflict)))
+        if (parent.hasType (jam::Identifier::toType (Id::conflict).toJuceIdentifier()))
             setContent();
     }
 
     void setContent()
     {
-        const auto conflict { model.state.getChildWithName (jam::Format::toType (Id::conflict)) };
+        const auto conflict { model.state.getChildWithName (jam::Identifier::toType (Id::conflict).toJuceIdentifier()) };
         const auto count { conflict.getNumChildren() };
 
         list.updateContent();
 
         if (count > 0)
-            list.selectRow (juce::jlimit (0, count - 1, static_cast<int> (conflict.getProperty (Id::selectedIndex, 0))), false, true);
+            list.selectRow (juce::jlimit (0, count - 1, static_cast<int> (conflict.getProperty (Id::selectedIndex.toJuceIdentifier(), 0))), false, true);
 
         list.repaint();
     }
 
     void moveSelection (int delta)
     {
-        auto conflict { model.state.getChildWithName (jam::Format::toType (Id::conflict)) };
+        auto conflict { model.state.getChildWithName (jam::Identifier::toType (Id::conflict).toJuceIdentifier()) };
         const auto count { conflict.getNumChildren() };
 
         if (count > 0)
         {
-            const auto current { static_cast<int> (conflict.getProperty (Id::selectedIndex, 0)) };
-            conflict.setProperty (Id::selectedIndex, juce::jlimit (0, count - 1, current + delta), nullptr);
+            const auto current { static_cast<int> (conflict.getProperty (Id::selectedIndex.toJuceIdentifier(), 0)) };
+            conflict.setProperty (Id::selectedIndex.toJuceIdentifier(), juce::jlimit (0, count - 1, current + delta), nullptr);
         }
     }
 
@@ -145,9 +145,9 @@ class ConflictView::VersionPane : public jam::PaneComponent,
 public:
     VersionPane (jam::Model& modelToUse, juce::ValueTree parentState, jam::UUID uuid,
                  int versionIndexToUse, jam::Registry::Getters& getters, jam::Registry::Events& events)
-        : jam::PaneComponent (modelToUse, parentState, jam::Format::toType (Id::conflict), uuid)
+        : jam::PaneComponent (modelToUse, parentState, jam::Identifier::toType (Id::conflict), uuid)
         , versionIndex (versionIndexToUse)
-        , consoleView (modelToUse.state.getChildWithName (jam::Format::toType (getStageId (versionIndexToUse))),
+        , consoleView (modelToUse.state.getChildWithName (jam::Identifier::toType (getStageId (versionIndexToUse)).toJuceIdentifier()),
                        getters, events)
     {
         initialise();
@@ -157,7 +157,7 @@ public:
                  int versionIndexToUse, jam::Registry::Getters& getters, jam::Registry::Events& events)
         : jam::PaneComponent (modelToUse, existingState)
         , versionIndex (versionIndexToUse)
-        , consoleView (modelToUse.state.getChildWithName (jam::Format::toType (getStageId (versionIndexToUse))),
+        , consoleView (modelToUse.state.getChildWithName (jam::Identifier::toType (getStageId (versionIndexToUse)).toJuceIdentifier()),
                        getters, events)
     {
         initialise();
@@ -180,16 +180,16 @@ public:
 
         const auto targetPane { map::ConflictPane::base + versionIndex };
 
-        if (static_cast<int> (model.state.getProperty (Id::focusedPane)) != targetPane)
-            model.state.setProperty (Id::focusedPane, targetPane, nullptr);
+        if (static_cast<int> (model.state.getProperty (Id::focusedPane.toJuceIdentifier())) != targetPane)
+            model.state.setProperty (Id::focusedPane.toJuceIdentifier(), targetPane, nullptr);
 
         consoleView.grabKeyboardFocus();
     }
 
 private:
-    static const juce::Identifier& getStageId (int index) noexcept
+    static const jam::Identifier& getStageId (int index) noexcept
     {
-        static const std::array<juce::Identifier, numVersions> stageIds { Id::base, Id::ours, Id::theirs };
+        static const std::array<jam::Identifier, numVersions> stageIds { Id::base, Id::ours, Id::theirs };
         return stageIds.at (static_cast<size_t> (juce::jlimit (0, numVersions - 1, index)));
     }
 
@@ -204,22 +204,22 @@ private:
 
     void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override
     {
-        if ((tree.hasType (jam::Format::toType (Id::conflict)) and property == Id::selectedIndex) or property == Id::mode)
+        if ((tree.hasType (jam::Identifier::toType (Id::conflict).toJuceIdentifier()) and jam::Identifier { property } == Id::selectedIndex) or jam::Identifier { property } == Id::mode)
             setTitle();
     }
 
     void valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree&) override
     {
-        if (parent.hasType (jam::Format::toType (Id::conflict)))
+        if (parent.hasType (jam::Identifier::toType (Id::conflict).toJuceIdentifier()))
             setTitle();
     }
 
     void setTitle()
     {
-        const auto conflict { model.state.getChildWithName (jam::Format::toType (Id::conflict)) };
-        const auto file { conflict.getChild (static_cast<int> (conflict.getProperty (Id::selectedIndex, 0))) };
+        const auto conflict { model.state.getChildWithName (jam::Identifier::toType (Id::conflict).toJuceIdentifier()) };
+        const auto file { conflict.getChild (static_cast<int> (conflict.getProperty (Id::selectedIndex.toJuceIdentifier(), 0))) };
 
-        setName (file.getChild (versionIndex).getProperty (Id::value).toString().upToFirstOccurrenceOf (juce::String::charToString (Chars::newline), false, false));
+        setName (jam::String { file.getChild (versionIndex).getProperty (Id::value.toJuceIdentifier()).toString() }.upTo (jam::String::charToString (Chars::newline), false).toJuceString());
         repaint();
     }
 
@@ -228,7 +228,7 @@ private:
 };
 
 ConflictView::ConflictView (TITModel& modelToUse, VersionGetters gettersToUse, VersionEvents eventsToUse)
-    : jam::MatrixComponent (modelToUse, modelToUse.state.getOrCreateChildWithName (jam::Format::toType (Id::conflictMatrix), nullptr))
+    : jam::MatrixComponent (modelToUse, modelToUse.state.getOrCreateChildWithName (jam::Identifier::toType (Id::conflictMatrix).toJuceIdentifier(), nullptr))
     , versionGetters (gettersToUse)
     , versionEvents (eventsToUse)
 {
@@ -290,16 +290,16 @@ void ConflictView::focusGained (juce::Component::FocusChangeType)
 
 juce::ValueTree ConflictView::getFile() const
 {
-    const auto conflict { model.state.getChildWithName (jam::Format::toType (Id::conflict)) };
+    const auto conflict { model.state.getChildWithName (jam::Identifier::toType (Id::conflict).toJuceIdentifier()) };
 
-    return conflict.getChild (static_cast<int> (conflict.getProperty (Id::selectedIndex, 0)));
+    return conflict.getChild (static_cast<int> (conflict.getProperty (Id::selectedIndex.toJuceIdentifier(), 0)));
 }
 
 void ConflictView::valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property)
 {
     jam::MatrixComponent::valueTreePropertyChanged (tree, property);
 
-    if (tree == state and property == Id::focusedPane)
+    if (tree == state and jam::Identifier { property } == Id::focusedPane)
     {
         const auto focusedUuid { getFocusedChild() };
 
@@ -310,11 +310,11 @@ void ConflictView::valueTreePropertyChanged (juce::ValueTree& tree, const juce::
                                 : focusedUuid == versionUuids.at (1) ? static_cast<int> (map::ConflictPane::ours)
                                                                      : static_cast<int> (map::ConflictPane::theirs) };
 
-            if (static_cast<int> (model.state.getProperty (Id::focusedPane, static_cast<int> (map::ConflictPane::files))) != nextPane)
-                model.state.setProperty (Id::focusedPane, nextPane, nullptr);
+            if (static_cast<int> (model.state.getProperty (Id::focusedPane.toJuceIdentifier(), static_cast<int> (map::ConflictPane::files))) != nextPane)
+                model.state.setProperty (Id::focusedPane.toJuceIdentifier(), nextPane, nullptr);
         }
     }
-    else if (property == Id::focusedPane and static_cast<int> (model.state.getProperty (Id::mode)) == map::EditorMode::conflictResolve)
+    else if (jam::Identifier { property } == Id::focusedPane and static_cast<int> (model.state.getProperty (Id::mode.toJuceIdentifier())) == map::EditorMode::conflictResolve)
     {
         setFocus();
     }
@@ -324,7 +324,7 @@ void ConflictView::setFocus()
 {
     if (isShowing() and filesUuid != jam::UUID::none() and versionUuids.at (0) != jam::UUID::none())
     {
-        const auto pane { static_cast<int> (model.state.getProperty (Id::focusedPane, static_cast<int> (map::ConflictPane::files))) };
+        const auto pane { static_cast<int> (model.state.getProperty (Id::focusedPane.toJuceIdentifier(), static_cast<int> (map::ConflictPane::files))) };
         const auto targetUuid { pane == map::ConflictPane::files
                                     ? filesUuid
                                     : versionUuids.at (static_cast<size_t> (juce::jlimit (0, numVersions - 1, pane - map::ConflictPane::base))) };

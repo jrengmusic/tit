@@ -44,7 +44,7 @@ private:
      * @param step  Active `map::SetupStep` ordinal.
      * @return Ordered text lines with title at index `0`.
      */
-    juce::StringArray getStepLines (int step) const;
+    jam::Strings getStepLines (int step) const;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (SetupWizardView)
 };

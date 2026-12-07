@@ -127,7 +127,7 @@ private:
     /** @brief Returns true when @p commandId submits `InputView` text. */
     static bool isSubmitCommand (juce::CommandID commandId) noexcept;
 
-    jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
+    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
     jam::SharedInstance<map::CommandId> commandIds { std::in_place };
     std::unique_ptr<jam::ViewPanel> panel;
     std::unique_ptr<jam::ViewPanel> editor;

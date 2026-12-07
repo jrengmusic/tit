@@ -1,7 +1,7 @@
 #include "InputView.h"
 
-InputView::InputView (TITModel& modelToUse, juce::Identifier textPropertyId)
-    : jam::PaneComponent (modelToUse, modelToUse.state, jam::Format::toType (Id::terminalInput), jam::UUID {})
+InputView::InputView (TITModel& modelToUse, jam::Identifier textPropertyId)
+    : jam::PaneComponent (modelToUse, modelToUse.state, jam::Identifier::toType (Id::terminalInput), jam::UUID {})
     , propertyId (textPropertyId)
 {
     setWantsKeyboardFocus (true);
@@ -42,26 +42,26 @@ void InputView::focusGained (juce::Component::FocusChangeType cause)
     editor.grabKeyboardFocus();
 }
 
-void InputView::setDocument (const juce::String& initialText, int editorMode)
+void InputView::setDocument (std::string_view initialText, int editorMode)
 {
     editor.setText (initialText, editorMode, editorMode == map::EditorMode::prompt ? map::EditorMode::prompt : map::EditorMode::normal);
 
-    if (model.state.getProperty (propertyId).toString().compare (initialText) != 0)
-        model.state.setProperty (propertyId, initialText, nullptr);
+    if (jam::String { model.state.getProperty (propertyId.toJuceIdentifier()).toString() }.compare (initialText) != 0)
+        model.state.setProperty (propertyId.toJuceIdentifier(), jam::String { initialText }.toJuceString(), nullptr);
 }
 
-juce::String InputView::getText() const
+jam::String InputView::getText() const
 {
-    return editor.getTextInRange ({ 0, editor.getTotalNumChars() }).trim();
+    return jam::String { editor.getTextInRange ({ 0, editor.getTotalNumChars() }).trim() };
 }
 
 void InputView::valueTreePropertyChanged (juce::ValueTree&, const juce::Identifier& property)
 {
-    if (property == Id::text)
+    if (jam::Identifier { property } == Id::text)
     {
-        const auto next { editor.state.getProperty (Id::text).toString() };
+        const auto next { editor.state.getProperty (Id::text.toJuceIdentifier()).toString() };
 
-        if (model.state.getProperty (propertyId).toString().compare (next) != 0)
-            model.state.setProperty (propertyId, next, nullptr);
+        if (model.state.getProperty (propertyId.toJuceIdentifier()).toString().compare (next) != 0)
+            model.state.setProperty (propertyId.toJuceIdentifier(), next, nullptr);
     }
 }

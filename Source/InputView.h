@@ -13,7 +13,7 @@
  * @brief Bordered pane leaf that hosts a `jam::TextEditor` for multi-line commit/reword input and single-line prompts.
  *
  * Delegates border outline, background fill, and inner padding to `jam::PaneComponent` via `getContentBounds()`,
- * and mirrors `editor.state[Id::text]` onto `model.state[Id::text]` so URL validation and empty-commit guards stay live.
+ * and mirrors `editor.state[Id::text.toJuceIdentifier()]` onto `model.state[Id::text.toJuceIdentifier()]` so URL validation and empty-commit guards stay live.
  */
 class InputView : public jam::PaneComponent,
                   private juce::ValueTree::Listener
@@ -24,7 +24,7 @@ public:
      * @param modelToUse      Shared application model owning `Id::terminalInput`.
      * @param textPropertyId  Property identifier on `model.state` mirrored from the editor text.
      */
-    explicit InputView (TITModel& modelToUse, juce::Identifier textPropertyId = Id::text);
+    explicit InputView (TITModel& modelToUse, jam::Identifier textPropertyId = Id::text);
 
     /** @brief Detaches the `ValueTree` listener from `editor.state`. */
     ~InputView() override;
@@ -43,13 +43,13 @@ public:
      * @param initialText  Initial text to load into the editor.
      * @param editorMode   Initial `map::EditorMode` (`insert` for multi-line, `prompt` for single-line).
      */
-    void setDocument (const juce::String& initialText = {}, int editorMode = map::EditorMode::insert);
+    void setDocument (std::string_view initialText = {}, int editorMode = map::EditorMode::insert);
 
     /**
      * @brief Returns the trimmed document text currently in the editor.
      * @return Trimmed input text.
      */
-    juce::String getText() const;
+    jam::String getText() const;
 
     /**
      * @brief Registers single-line `map::EditorMode::prompt` on @p targetEditor with a hidden status bar and bar caret.
@@ -59,12 +59,12 @@ public:
 
 private:
     /**
-     * @brief Mirrors `editor.state[Id::text]` edits onto `model.state[Id::text]`.
+     * @brief Mirrors `editor.state[Id::text.toJuceIdentifier()]` edits onto `model.state[Id::text.toJuceIdentifier()]`.
      * @param tree      Changed `ValueTree`.
      * @param property  Changed property identifier.
      */
     void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
-    juce::Identifier propertyId;
+    jam::Identifier propertyId;
 
     jam::TextEditor editor;
 

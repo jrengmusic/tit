@@ -5,7 +5,7 @@ HelpModal::HelpModal (juce::ValueTree stateToUse)
 {
     setWantsKeyboardFocus (true);
 
-    const std::string helpText {
+    static constexpr std::string_view helpText {
         "NAVIGATION\n"
         "  j / k / Up / Down       Move selection or scroll\n"
         "  gg / G                  Jump to top / bottom\n"
@@ -78,7 +78,7 @@ bool HelpModal::keyPressed (const juce::KeyPress& key)
 
     if (code == juce::KeyPress::escapeKey or ch == Chars::lowerQ or ch == Chars::question)
     {
-        state.setProperty (Id::activeModal, static_cast<int> (map::HistoryModal::none), nullptr);
+        state.setProperty (Id::activeModal.toJuceIdentifier(), static_cast<int> (map::HistoryModal::none), nullptr);
         return true;
     }
 
@@ -88,9 +88,9 @@ bool HelpModal::keyPressed (const juce::KeyPress& key)
 juce::Rectangle<int> HelpModal::getModalBounds() const
 {
     const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
-    const auto margin { style.getMetric (Id::modalMargin) };
-    const auto width { juce::jmin (style.getMetric (Id::modalMaxWidth), juce::jmax (1, getWidth() - 2 * margin)) };
-    const auto height { juce::jmin (style.getMetric (Id::modalMaxHeight), juce::jmax (1, getHeight() - 2 * margin)) };
+    const auto margin { style.getMetric<int> (Id::modalMargin) };
+    const auto width { juce::jmin (style.getMetric<int> (Id::modalMaxWidth), juce::jmax (1, getWidth() - 2 * margin)) };
+    const auto height { juce::jmin (style.getMetric<int> (Id::modalMaxHeight), juce::jmax (1, getHeight() - 2 * margin)) };
 
     return getLocalBounds().withSizeKeepingCentre (width, height);
 }

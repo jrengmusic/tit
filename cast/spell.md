@@ -31,7 +31,7 @@
 | @GeneratedSource  | ../Source/generated/Generated.cpp      |
 | @Generated        | ../Source/generated/Generated.h        |
 | @bimap            | jam::Bimap<int>                        |
-| @bimapIdentifier  | jam::Bimap<int, juce::Identifier>      |
+| @bimapIdentifier  | jam::Bimap<int, jam::Identifier>       |
 | @confirmationText | jam::LookupTable<int, const char*, 27> |
 +-------------------+----------------------------------------+
 
@@ -156,7 +156,7 @@
 |                                               |                           | - [description]: The readiness of git and SSH on this machine. |                  |
 |                                               |                           | - base: @bimap                                                 |                  |
 |                                               |                           | - keyType: int                                                 |                  |
-|                                               |                           | - valueType: juce::String                                      |                  |
+|                                               |                           | - valueType: jam::String                                       |                  |
 |                                               |                           | > > > - [list]: @code:name-entry                               |                  |
 |                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
@@ -168,7 +168,7 @@
 |                                               |                           | - [description]: The local file changes.                       |                  |
 |                                               |                           | - base: @bimap                                                 |                  |
 |                                               |                           | - keyType: int                                                 |                  |
-|                                               |                           | - valueType: juce::String                                      |                  |
+|                                               |                           | - valueType: jam::String                                       |                  |
 |                                               |                           | > > > - [list]: @code:name-entry                               |                  |
 |                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
@@ -180,7 +180,7 @@
 |                                               |                           | - [description]: The local branch against its remote.          |                  |
 |                                               |                           | - base: @bimap                                                 |                  |
 |                                               |                           | - keyType: int                                                 |                  |
-|                                               |                           | - valueType: juce::String                                      |                  |
+|                                               |                           | - valueType: jam::String                                       |                  |
 |                                               |                           | > > > - [list]: @code:name-entry                               |                  |
 |                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
@@ -192,7 +192,7 @@
 |                                               |                           | - [description]: The git operation in progress.                |                  |
 |                                               |                           | - base: @bimap                                                 |                  |
 |                                               |                           | - keyType: int                                                 |                  |
-|                                               |                           | - valueType: juce::String                                      |                  |
+|                                               |                           | - valueType: jam::String                                       |                  |
 |                                               |                           | > > > - [list]: @code:name-entry                               |                  |
 |                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
@@ -204,7 +204,7 @@
 |                                               |                           | - [description]: The presence of a remote.                     |                  |
 |                                               |                           | - base: @bimap                                                 |                  |
 |                                               |                           | - keyType: int                                                 |                  |
-|                                               |                           | - valueType: juce::String                                      |                  |
+|                                               |                           | - valueType: jam::String                                       |                  |
 |                                               |                           | > > > - [list]: @code:name-entry                               |                  |
 |                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
@@ -216,7 +216,7 @@
 |                                               |                           | - [description]: The panes of the history browser.             |                  |
 |                                               |                           | - base: @bimap                                                 |                  |
 |                                               |                           | - keyType: int                                                 |                  |
-|                                               |                           | - valueType: juce::String                                      |                  |
+|                                               |                           | - valueType: jam::String                                       |                  |
 |                                               |                           | > > > - [list]: @code:name-entry                               |                  |
 |                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
@@ -228,7 +228,7 @@
 |                                               |                           | - [description]: Modal overlays of the history explorer.       |                  |
 |                                               |                           | - base: @bimap                                                 |                  |
 |                                               |                           | - keyType: int                                                 |                  |
-|                                               |                           | - valueType: juce::String                                      |                  |
+|                                               |                           | - valueType: jam::String                                       |                  |
 |                                               |                           | > > > - [list]: @code:name-entry                               |                  |
 |                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
@@ -240,7 +240,7 @@
 |                                               |                           | - [description]: Layout states of the history explorer.        |                  |
 |                                               |                           | - base: @bimap                                                 |                  |
 |                                               |                           | - keyType: int                                                 |                  |
-|                                               |                           | - valueType: juce::String                                      |                  |
+|                                               |                           | - valueType: jam::String                                       |                  |
 |                                               |                           | > > > - [list]: @code:name-entry                               |                  |
 |                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
@@ -252,7 +252,7 @@
 |                                               |                           | - [description]: The panes of the conflict resolver.           |                  |
 |                                               |                           | - base: @bimap                                                 |                  |
 |                                               |                           | - keyType: int                                                 |                  |
-|                                               |                           | - valueType: juce::String                                      |                  |
+|                                               |                           | - valueType: jam::String                                       |                  |
 |                                               |                           | > > > - [list]: @code:name-entry                               |                  |
 |                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
@@ -264,7 +264,7 @@
 |                                               |                           | - [description]: The steps of the setup wizard.                |                  |
 |                                               |                           | - base: @bimap                                                 |                  |
 |                                               |                           | - keyType: int                                                 |                  |
-|                                               |                           | - valueType: juce::String                                      |                  |
+|                                               |                           | - valueType: jam::String                                       |                  |
 |                                               |                           | > > > - [list]: @code:name-entry                               |                  |
 |                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
@@ -276,7 +276,7 @@
 |                                               |                           | - [description]: Command-id to command-name map.               |                  |
 |                                               |                           | - base: @bimapIdentifier                                       |                  |
 |                                               |                           | - keyType: int                                                 |                  |
-|                                               |                           | - valueType: juce::Identifier                                  |                  |
+|                                               |                           | - valueType: jam::Identifier                                   |                  |
 |                                               |                           | > > > - [list]: @code:identifier-entry                         |                  |
 |                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
@@ -288,7 +288,7 @@
 |                                               |                           | - [description]: Confirmation dialogs of TIT.                  |                  |
 |                                               |                           | - base: @bimap                                                 |                  |
 |                                               |                           | - keyType: int                                                 |                  |
-|                                               |                           | - valueType: juce::String                                      |                  |
+|                                               |                           | - valueType: jam::String                                       |                  |
 |                                               |                           | > > > - [list]: @code:name-entry                               |                  |
 |                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
@@ -300,7 +300,7 @@
 |                                               |                           | - [description]: Terminal chain subtrees of TIT.               |                  |
 |                                               |                           | - base: @bimapIdentifier                                       |                  |
 |                                               |                           | - keyType: int                                                 |                  |
-|                                               |                           | - valueType: juce::Identifier                                  |                  |
+|                                               |                           | - valueType: jam::Identifier                                   |                  |
 |                                               |                           | > > > - [list]: @code:identifier-entry                         |                  |
 |                                               |                           | > > - [list]: @code:enum-entry                                 |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
