@@ -2,11 +2,11 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="class_t_i_t_style" kind="class" language="C++" prot="public">
     <compoundname>TITStyle</compoundname>
-    <basecompoundref prot="public" virt="non-virtual">jam::StyleTerminal</basecompoundref>
+    <basecompoundref refid="classjam_1_1StyleTerminal" prot="public" virt="non-virtual">jam::StyleTerminal</basecompoundref>
     <includes refid="_t_i_t_style_8h" local="no">TITStyle.h</includes>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="class_t_i_t_style_1ae1deb933a487dde875e93c4cdac825fa" prot="private" static="no" mutable="no">
-        <type>juce::ValueTree</type>
+        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
         <definition>juce::ValueTree TITStyle::state</definition>
         <argsstring></argsstring>
         <name>state</name>
@@ -17,7 +17,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITStyle.h" line="142" column="21" bodyfile="Source/TITStyle.h" bodystart="142" bodyend="-1"/>
+        <location file="TITStyle.h" line="111" column="21" bodyfile="TITStyle.h" bodystart="111" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_style_1a74b208845146b8c7c282d04ec2c077ef" compoundref="_t_i_t_style_8cpp" startline="252" endline="279">drawLabel</referencedby>
+        <referencedby refid="class_t_i_t_style_1abc2fd8c0afc94bbb84c73a43f4ede889" compoundref="_t_i_t_style_8cpp" startline="88" endline="91">TITStyle</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -28,7 +30,7 @@
         <name>TITStyle</name>
         <qualifiedname>TITStyle::TITStyle</qualifiedname>
         <param>
-          <type>juce::ValueTree</type>
+          <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
           <declname>stateToUse</declname>
         </param>
         <briefdescription>
@@ -40,7 +42,7 @@
 <parametername>stateToUse</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Root <computeroutput>juce::ValueTree</computeroutput> read for active mode and git state. </para>
+<para>Root <computeroutput><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></computeroutput> read for active mode and git state. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -48,7 +50,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITStyle.h" line="22" column="14"/>
+        <location file="TITStyle.h" line="21" column="14" bodyfile="TITStyle.cpp" bodystart="88" bodyend="91"/>
+        <references refid="class_t_i_t_style_1ae1deb933a487dde875e93c4cdac825fa" compoundref="_t_i_t_style_8h" startline="111">state</references>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_style_1a4218ca121c5157186644d66ed13f5eb9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -63,20 +66,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITStyle.h" line="25" column="5"/>
+        <location file="TITStyle.h" line="24" column="5"/>
+        <references refid="class_t_i_t_style_1a488a03101f183b2ceb3730fe2036b6cf" compoundref="_t_i_t_style_8cpp" startline="93" endline="129">drawBracketedShortcut</references>
+        <references refid="class_t_i_t_style_1abcf497b71d3f830554084f6a3656c794" compoundref="_t_i_t_style_8cpp" startline="233" endline="250">drawCommitHeader</references>
+        <references refid="class_t_i_t_style_1a48a83e1383556de8c8aa9758e5694886" compoundref="_t_i_t_style_8cpp" startline="163" endline="213">drawCommitRow</references>
+        <references refid="class_t_i_t_style_1a74b208845146b8c7c282d04ec2c077ef" compoundref="_t_i_t_style_8cpp" startline="252" endline="279">drawLabel</references>
+        <references refid="class_t_i_t_style_1a68266c5c31aeff09e28459bffef58e66" compoundref="_t_i_t_style_8cpp" startline="131" endline="161">drawListRow</references>
+        <references refid="class_t_i_t_style_1abbfd02bc2ac2f4fb0ec40c14cb5354e3" compoundref="_t_i_t_style_8cpp" startline="215" endline="231">drawTextLines</references>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_style_1a74b208845146b8c7c282d04ec2c077ef" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_t_i_t_style_1a74b208845146b8c7c282d04ec2c077ef" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
         <definition>void TITStyle::drawLabel</definition>
         <argsstring>(juce::Graphics &amp;g, juce::Label &amp;label) override</argsstring>
         <name>drawLabel</name>
         <qualifiedname>TITStyle::drawLabel</qualifiedname>
+        <reimplements refid="classjam_1_1StyleTerminal_1a24cf36a33693fe33585f7f59813b9db6">drawLabel</reimplements>
         <param>
-          <type>juce::Graphics &amp;</type>
+          <type><ref refid="classjuce_1_1Graphics" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Graphics</ref> &amp;</type>
           <declname>g</declname>
         </param>
         <param>
-          <type>juce::Label &amp;</type>
+          <type><ref refid="classjuce_1_1Label" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Label</ref> &amp;</type>
           <declname>label</declname>
         </param>
         <briefdescription>
@@ -104,7 +114,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITStyle.h" line="32" column="10"/>
+        <location file="TITStyle.h" line="31" column="10" bodyfile="TITStyle.cpp" bodystart="252" bodyend="279"/>
+        <references refid="classjuce_1_1Label_1a3514f3dd83f249e6e7f786c910b89657a6f527cb4173167f0464b311a2dbcac5c">juce::Label::backgroundColourId</references>
+        <references refid="structChars_1a072990e8cd6b998aa11cca353894a15a">Chars::boxVertical</references>
+        <references refid="classjam_1_1StyleTerminal_1a6a677a49ff67650e54e3b06f8da4238b">jam::StyleTerminal::drawShortcutFooter</references>
+        <references refid="namespaceId_1a77e3f321dd9dbf40fb4dc3b969fbb335" compoundref="_generated_8cpp" startline="122" endline="122">Id::footer</references>
+        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa9e8f2153757052c11cf9076010b97dcb">map::ColourId::footerViewBackgroundColourId</references>
+        <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
+        <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
+        <references refid="_t_i_t_style_8cpp_1ab77b4abdbe311a151190e207bb7cb0fa" compoundref="_t_i_t_style_8cpp" startline="27" endline="86">getHeaderColourId</references>
+        <references refid="classjam_1_1StyleTerminal_1a596a5199ff76fcd1fc6fa3f68fed2e82">jam::StyleTerminal::getLabelFont</references>
+        <references refid="namespaceId_1a14b621ed25cac715440da5fd646e2a54" compoundref="_generated_8cpp" startline="29" endline="29">Id::git</references>
+        <references refid="namespaceId_1a20c10e56fbabef1e37ebdd50173c411a">Id::right</references>
+        <references refid="class_t_i_t_style_1ae1deb933a487dde875e93c4cdac825fa" compoundref="_t_i_t_style_8h" startline="111">state</references>
+        <references refid="classjuce_1_1Label_1a3514f3dd83f249e6e7f786c910b89657aaf2694fbfd052996da35e7c31910e6d5">juce::Label::textColourId</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <referencedby refid="class_t_i_t_style_1a4218ca121c5157186644d66ed13f5eb9">~TITStyle</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_style_1a488a03101f183b2ceb3730fe2036b6cf" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -113,23 +138,23 @@
         <name>drawBracketedShortcut</name>
         <qualifiedname>TITStyle::drawBracketedShortcut</qualifiedname>
         <param>
-          <type>juce::Graphics &amp;</type>
+          <type><ref refid="classjuce_1_1Graphics" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Graphics</ref> &amp;</type>
           <declname>g</declname>
         </param>
         <param>
-          <type>juce::Rectangle&lt; int &gt;</type>
+          <type><ref refid="classjuce_1_1Rectangle" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Rectangle</ref>&lt; int &gt;</type>
           <declname>area</declname>
         </param>
         <param>
-          <type>const juce::String &amp;</type>
+          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
           <declname>text</declname>
         </param>
         <param>
-          <type>juce::Colour</type>
+          <type><ref refid="classjuce_1_1Colour" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Colour</ref></type>
           <declname>bracketColour</declname>
         </param>
         <param>
-          <type>juce::Colour</type>
+          <type><ref refid="classjuce_1_1Colour" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Colour</ref></type>
           <declname>textColour</declname>
         </param>
         <briefdescription>
@@ -181,7 +206,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITStyle.h" line="41" column="10"/>
+        <location file="TITStyle.h" line="40" column="10" bodyfile="TITStyle.cpp" bodystart="93" bodyend="129"/>
+        <references refid="classjuce_1_1Justification_1a02e14cfe87bf4e39860535ae248ca9bea2525652240ea7affe21433329d3ebde0">juce::Justification::centredLeft</references>
+        <references refid="structChars_1a09fb563bc9882fa89f9c6014dd847b90">Chars::closeBracket</references>
+        <references refid="structChars_1ab0e6e951a85086a81e11533c0bcfc422">Chars::colon</references>
+        <references refid="classjuce_1_1LookAndFeel_1af70e8ffcc9049226ddc6e9b798c32dd5">juce::LookAndFeel::findColour</references>
+        <references refid="classjam_1_1StyleCustom_1a6888288d777203cd54b76f79ed39820d">jam::StyleCustom::getMonoBoldFont</references>
+        <references refid="classjam_1_1StyleCustom_1aa3774a851be9574cd9ed28324fb03d55">jam::StyleCustom::getMonoFont</references>
+        <references refid="classjam_1_1StyleCustom_1a7ee422f27f7970a94d110d60caa93b5c">jam::StyleCustom::getMonoMetrics</references>
+        <references refid="classjuce_1_1Rectangle_1a73169c838bc653d9309beedc6618cbfe">juce::Rectangle&lt; typename ValueType &gt;::getWidth</references>
+        <references refid="namespacejuce_1a50060cafc2432519b7611476410dbe22">juce::jmax</references>
+        <references refid="namespacejuce_1a31dc5897289f074362c29fe54016f2dd">juce::jmin</references>
+        <references refid="structChars_1a673ae3d47248ac3b649146befd4cc3c7">Chars::openBracket</references>
+        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa1731f1a8f7855f641b8581738d801f8f">map::ColourId::popupMenuShortcutTextColourId</references>
+        <references refid="classjuce_1_1Rectangle_1aa0a6050d737d96fdd2abcab9e30de741">juce::Rectangle&lt; typename ValueType &gt;::removeFromLeft</references>
+        <references refid="namespacejuce_1af0e7f88f33180df5f8f74d53290e11fc">juce::roundToInt</references>
+        <referencedby refid="class_t_i_t_style_1a4218ca121c5157186644d66ed13f5eb9">~TITStyle</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_style_1a68266c5c31aeff09e28459bffef58e66" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -190,19 +230,19 @@
         <name>drawListRow</name>
         <qualifiedname>TITStyle::drawListRow</qualifiedname>
         <param>
-          <type>juce::Graphics &amp;</type>
+          <type><ref refid="classjuce_1_1Graphics" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Graphics</ref> &amp;</type>
           <declname>g</declname>
         </param>
         <param>
-          <type>juce::Rectangle&lt; int &gt;</type>
+          <type><ref refid="classjuce_1_1Rectangle" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Rectangle</ref>&lt; int &gt;</type>
           <declname>area</declname>
         </param>
         <param>
-          <type>const juce::String &amp;</type>
+          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
           <declname>text</declname>
         </param>
         <param>
-          <type>const juce::String &amp;</type>
+          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
           <declname>rightText</declname>
         </param>
         <param>
@@ -282,7 +322,20 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITStyle.h" line="56" column="10"/>
+        <location file="TITStyle.h" line="55" column="10" bodyfile="TITStyle.cpp" bodystart="131" bodyend="161"/>
+        <references refid="classjuce_1_1Justification_1a02e14cfe87bf4e39860535ae248ca9bea2525652240ea7affe21433329d3ebde0">juce::Justification::centredLeft</references>
+        <references refid="classjuce_1_1Justification_1a02e14cfe87bf4e39860535ae248ca9bea043c829cbbc54c0935d5899c1adaf2c5">juce::Justification::centredRight</references>
+        <references refid="classjuce_1_1LookAndFeel_1af70e8ffcc9049226ddc6e9b798c32dd5">juce::LookAndFeel::findColour</references>
+        <references refid="classjam_1_1StyleCustom_1a6888288d777203cd54b76f79ed39820d">jam::StyleCustom::getMonoBoldFont</references>
+        <references refid="classjam_1_1StyleCustom_1aa3774a851be9574cd9ed28324fb03d55">jam::StyleCustom::getMonoFont</references>
+        <references refid="classjuce_1_1Rectangle_1a73169c838bc653d9309beedc6618cbfe">juce::Rectangle&lt; typename ValueType &gt;::getWidth</references>
+        <references refid="classjuce_1_1String_1af5084463343819f82187154ccb62ea3a">juce::String::isNotEmpty</references>
+        <references refid="classjuce_1_1String_1a163b79b6dce5dc959a80faa9851c7de2">juce::String::length</references>
+        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa97aa9c9ad28c4ffaa0aff026831fff0d">map::ColourId::popupMenuHighlightedBackgroundColourId</references>
+        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aab257d9de075e8098b7acfd300858e2ad">map::ColourId::popupMenuHighlightedTextColourId</references>
+        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa4054be3b7ba156e0908023dcc94acb16">map::ColourId::popupMenuTextColourId</references>
+        <references refid="classjuce_1_1Rectangle_1a2d1810f0e2dee05950a41102dc3d7731">juce::Rectangle&lt; typename ValueType &gt;::removeFromRight</references>
+        <referencedby refid="class_t_i_t_style_1a4218ca121c5157186644d66ed13f5eb9">~TITStyle</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_style_1a48a83e1383556de8c8aa9758e5694886" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -291,15 +344,15 @@
         <name>drawCommitRow</name>
         <qualifiedname>TITStyle::drawCommitRow</qualifiedname>
         <param>
-          <type>juce::Graphics &amp;</type>
+          <type><ref refid="classjuce_1_1Graphics" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Graphics</ref> &amp;</type>
           <declname>g</declname>
         </param>
         <param>
-          <type>juce::Rectangle&lt; int &gt;</type>
+          <type><ref refid="classjuce_1_1Rectangle" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Rectangle</ref>&lt; int &gt;</type>
           <declname>area</declname>
         </param>
         <param>
-          <type>const juce::String &amp;</type>
+          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
           <declname>prefix</declname>
         </param>
         <param>
@@ -311,7 +364,7 @@
           <declname>prefixColourId</declname>
         </param>
         <param>
-          <type>const juce::String &amp;</type>
+          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
           <declname>sha</declname>
         </param>
         <param>
@@ -319,11 +372,11 @@
           <declname>shaWidth</declname>
         </param>
         <param>
-          <type>const juce::String &amp;</type>
+          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
           <declname>subject</declname>
         </param>
         <param>
-          <type>const juce::String &amp;</type>
+          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
           <declname>rightText</declname>
         </param>
         <param>
@@ -419,24 +472,41 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITStyle.h" line="77" column="10"/>
+        <location file="TITStyle.h" line="76" column="10" bodyfile="TITStyle.cpp" bodystart="163" bodyend="213"/>
+        <references refid="classjuce_1_1Justification_1a02e14cfe87bf4e39860535ae248ca9bea2525652240ea7affe21433329d3ebde0">juce::Justification::centredLeft</references>
+        <references refid="classjuce_1_1Justification_1a02e14cfe87bf4e39860535ae248ca9bea043c829cbbc54c0935d5899c1adaf2c5">juce::Justification::centredRight</references>
+        <references refid="structmap_1_1TerminalColourId_1a897f37b841ac304681f7826db19d4adca00cbc80f639267c10dc38bfb6b568d8a">map::TerminalColourId::consoleHashColourId</references>
+        <references refid="classjuce_1_1LookAndFeel_1af70e8ffcc9049226ddc6e9b798c32dd5">juce::LookAndFeel::findColour</references>
+        <references refid="classjam_1_1StyleCustom_1a6888288d777203cd54b76f79ed39820d">jam::StyleCustom::getMonoBoldFont</references>
+        <references refid="classjam_1_1StyleCustom_1aa3774a851be9574cd9ed28324fb03d55">jam::StyleCustom::getMonoFont</references>
+        <references refid="classjuce_1_1Rectangle_1a73169c838bc653d9309beedc6618cbfe">juce::Rectangle&lt; typename ValueType &gt;::getWidth</references>
+        <references refid="classjuce_1_1String_1af5084463343819f82187154ccb62ea3a">juce::String::isNotEmpty</references>
+        <references refid="namespacejuce_1a31dc5897289f074362c29fe54016f2dd">juce::jmin</references>
+        <references refid="classjuce_1_1String_1a163b79b6dce5dc959a80faa9851c7de2">juce::String::length</references>
+        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa61c816323623dfbea0c2e9767e6a4aac">map::ColourId::paneComponentOutlineColourId</references>
+        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa97aa9c9ad28c4ffaa0aff026831fff0d">map::ColourId::popupMenuHighlightedBackgroundColourId</references>
+        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aab257d9de075e8098b7acfd300858e2ad">map::ColourId::popupMenuHighlightedTextColourId</references>
+        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa4054be3b7ba156e0908023dcc94acb16">map::ColourId::popupMenuTextColourId</references>
+        <references refid="classjuce_1_1Rectangle_1aa0a6050d737d96fdd2abcab9e30de741">juce::Rectangle&lt; typename ValueType &gt;::removeFromLeft</references>
+        <references refid="classjuce_1_1Rectangle_1a2d1810f0e2dee05950a41102dc3d7731">juce::Rectangle&lt; typename ValueType &gt;::removeFromRight</references>
+        <referencedby refid="class_t_i_t_style_1a4218ca121c5157186644d66ed13f5eb9">~TITStyle</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_style_1a2311626e0a5cdac5bd1ac536685494d6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_t_i_t_style_1abbfd02bc2ac2f4fb0ec40c14cb5354e3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void TITStyle::drawTextLines</definition>
-        <argsstring>(juce::Graphics &amp;g, juce::Rectangle&lt; int &gt; area, const juce::StringArray &amp;lines) const</argsstring>
+        <argsstring>(juce::Graphics &amp;g, juce::Rectangle&lt; int &gt; area, const jam::Strings &amp;lines) const</argsstring>
         <name>drawTextLines</name>
         <qualifiedname>TITStyle::drawTextLines</qualifiedname>
         <param>
-          <type>juce::Graphics &amp;</type>
+          <type><ref refid="classjuce_1_1Graphics" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Graphics</ref> &amp;</type>
           <declname>g</declname>
         </param>
         <param>
-          <type>juce::Rectangle&lt; int &gt;</type>
+          <type><ref refid="classjuce_1_1Rectangle" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Rectangle</ref>&lt; int &gt;</type>
           <declname>area</declname>
         </param>
         <param>
-          <type>const juce::StringArray &amp;</type>
+          <type>const <ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref> &amp;</type>
           <declname>lines</declname>
         </param>
         <briefdescription>
@@ -472,7 +542,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITStyle.h" line="94" column="10"/>
+        <location file="TITStyle.h" line="93" column="10" bodyfile="TITStyle.cpp" bodystart="215" bodyend="231"/>
+        <references refid="classjam_1_1Strings_1a39cef69c10fe3119b141e623c9c7df37">jam::Strings::at</references>
+        <references refid="classjuce_1_1Justification_1a02e14cfe87bf4e39860535ae248ca9bea2525652240ea7affe21433329d3ebde0">juce::Justification::centredLeft</references>
+        <references refid="classjuce_1_1LookAndFeel_1af70e8ffcc9049226ddc6e9b798c32dd5">juce::LookAndFeel::findColour</references>
+        <references refid="classjuce_1_1Rectangle_1af0576a54be467c9c7eb3bd63ea802a26">juce::Rectangle&lt; typename ValueType &gt;::getHeight</references>
+        <references refid="classjam_1_1StyleCustom_1a09916abb7422e2dec2ae0e8a9759f770">jam::StyleCustom::getMetric</references>
+        <references refid="classjam_1_1StyleCustom_1a6888288d777203cd54b76f79ed39820d">jam::StyleCustom::getMonoBoldFont</references>
+        <references refid="classjam_1_1StyleCustom_1aa3774a851be9574cd9ed28324fb03d55">jam::StyleCustom::getMonoFont</references>
+        <references refid="namespaceId_1a8590d3433a620e01484b52e6dc636581" compoundref="_generated_8cpp" startline="103" endline="103">Id::listRowHeight</references>
+        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aacf7835cb25ae6e99b5ccd158bb59aae5">map::ColourId::markdownTableHeaderColourId</references>
+        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa4054be3b7ba156e0908023dcc94acb16">map::ColourId::popupMenuTextColourId</references>
+        <references refid="classjuce_1_1Rectangle_1a8c2405d2914324a03d2862b89f2c31fd">juce::Rectangle&lt; typename ValueType &gt;::removeFromTop</references>
+        <references refid="classjam_1_1Strings_1a6e9725c26e13e395def58defc50d7259">jam::Strings::size</references>
+        <references refid="classjam_1_1String_1ac856c5ab27a8607434582b0ef5015c8b">jam::String::toJuceString</references>
+        <referencedby refid="class_t_i_t_style_1a4218ca121c5157186644d66ed13f5eb9">~TITStyle</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_style_1abcf497b71d3f830554084f6a3656c794" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -481,19 +565,19 @@
         <name>drawCommitHeader</name>
         <qualifiedname>TITStyle::drawCommitHeader</qualifiedname>
         <param>
-          <type>juce::Graphics &amp;</type>
+          <type><ref refid="classjuce_1_1Graphics" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Graphics</ref> &amp;</type>
           <declname>g</declname>
         </param>
         <param>
-          <type>juce::Rectangle&lt; int &gt;</type>
+          <type><ref refid="classjuce_1_1Rectangle" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Rectangle</ref>&lt; int &gt;</type>
           <declname>area</declname>
         </param>
         <param>
-          <type>const juce::String &amp;</type>
+          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
           <declname>sha</declname>
         </param>
         <param>
-          <type>const juce::String &amp;</type>
+          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
           <declname>text</declname>
         </param>
         <briefdescription>
@@ -537,226 +621,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITStyle.h" line="106" column="10"/>
-      </memberdef>
-      <memberdef kind="function" id="class_t_i_t_style_1a58fa5e9e7ed8d98b579408285beeab12" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>std::optional&lt; jam::AttributedGraphics &gt;</type>
-        <definition>std::optional&lt; jam::AttributedGraphics &gt; TITStyle::getLineGraphics</definition>
-        <argsstring>(const jam::Document::Element &amp;line, float left, float width, float scale) const override</argsstring>
-        <name>getLineGraphics</name>
-        <qualifiedname>TITStyle::getLineGraphics</qualifiedname>
-        <param>
-          <type>const jam::Document::Element &amp;</type>
-          <declname>line</declname>
-        </param>
-        <param>
-          <type>float</type>
-          <declname>left</declname>
-        </param>
-        <param>
-          <type>float</type>
-          <declname>width</declname>
-        </param>
-        <param>
-          <type>float</type>
-          <declname>scale</declname>
-        </param>
-        <briefdescription>
-<para>Materialises syntax-tinted <computeroutput>jam::AttributedGraphics</computeroutput> runs for plain console lines while in console mode. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>line</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Line element holding <computeroutput>Id::cells</computeroutput>, <computeroutput>Id::advances</computeroutput>, and <computeroutput>Id::row</computeroutput>. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>left</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Left content offset in pixels. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>width</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Available line width in pixels. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>scale</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Display scale factor. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Materialised graphics in console mode, or empty for all other views. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITStyle.h" line="118" column="19"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="class_t_i_t_style_1a926f6123be63f9d364fe4b4681a9f678" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>int</type>
-        <definition>static int TITStyle::getTokenColourId</definition>
-        <argsstring>(const jam::Document::Token &amp;token)</argsstring>
-        <name>getTokenColourId</name>
-        <qualifiedname>TITStyle::getTokenColourId</qualifiedname>
-        <param>
-          <type>const jam::Document::Token &amp;</type>
-          <declname>token</declname>
-        </param>
-        <briefdescription>
-<para>Maps one <computeroutput><ref refid="struct_console_document" kindref="compound">ConsoleDocument</ref></computeroutput> token to its <computeroutput>map::ColourId::console*ColourId</computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>token</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Parsed document token. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>CSS colour ID, or <computeroutput>0</computeroutput> when the token uses the default text colour. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITStyle.h" line="126" column="16"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-func">
-      <memberdef kind="function" id="class_t_i_t_style_1a5516e7a591f7d251a3cd398435e5d33e" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void TITStyle::addTokenRuns</definition>
-        <argsstring>(jam::AttributedGraphics &amp;graphics, const jam::AttributedString &amp;cells, const jam::Document::Numbers &amp;advances, juce::Range&lt; int &gt; rowSpan, float indent, float rowTop, float right, bool isFilled) const</argsstring>
-        <name>addTokenRuns</name>
-        <qualifiedname>TITStyle::addTokenRuns</qualifiedname>
-        <param>
-          <type>jam::AttributedGraphics &amp;</type>
-          <declname>graphics</declname>
-        </param>
-        <param>
-          <type>const jam::AttributedString &amp;</type>
-          <declname>cells</declname>
-        </param>
-        <param>
-          <type>const jam::Document::Numbers &amp;</type>
-          <declname>advances</declname>
-        </param>
-        <param>
-          <type>juce::Range&lt; int &gt;</type>
-          <declname>rowSpan</declname>
-        </param>
-        <param>
-          <type>float</type>
-          <declname>indent</declname>
-        </param>
-        <param>
-          <type>float</type>
-          <declname>rowTop</declname>
-        </param>
-        <param>
-          <type>float</type>
-          <declname>right</declname>
-        </param>
-        <param>
-          <type>bool</type>
-          <declname>isFilled</declname>
-        </param>
-        <briefdescription>
-<para>Tokenizes one wrapped row and appends tinted <computeroutput>jam::GlyphArrangement::Run</computeroutput> entries to <computeroutput>graphics</computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>graphics</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Destination attributed graphics receiving runs. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>cells</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Line cells read in place without copying. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>advances</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Pre-measured per-cell advances. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>rowSpan</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Cell range of the wrapped row. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>indent</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Left indent in pixels. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>rowTop</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Vertical offset of the row in pixels. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>right</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Right edge for filled rows. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>isFilled</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>True when the row fills to <computeroutput>right</computeroutput>. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITStyle.h" line="139" column="10"/>
+        <location file="TITStyle.h" line="105" column="10" bodyfile="TITStyle.cpp" bodystart="233" bodyend="250"/>
+        <references refid="classjuce_1_1Justification_1a02e14cfe87bf4e39860535ae248ca9bea2525652240ea7affe21433329d3ebde0">juce::Justification::centredLeft</references>
+        <references refid="structmap_1_1TerminalColourId_1a897f37b841ac304681f7826db19d4adca00cbc80f639267c10dc38bfb6b568d8a">map::TerminalColourId::consoleHashColourId</references>
+        <references refid="classjuce_1_1LookAndFeel_1af70e8ffcc9049226ddc6e9b798c32dd5">juce::LookAndFeel::findColour</references>
+        <references refid="classjam_1_1StyleCustom_1a6888288d777203cd54b76f79ed39820d">jam::StyleCustom::getMonoBoldFont</references>
+        <references refid="classjam_1_1StyleCustom_1aa3774a851be9574cd9ed28324fb03d55">jam::StyleCustom::getMonoFont</references>
+        <references refid="classjuce_1_1Rectangle_1a73169c838bc653d9309beedc6618cbfe">juce::Rectangle&lt; typename ValueType &gt;::getWidth</references>
+        <references refid="classjuce_1_1String_1af5084463343819f82187154ccb62ea3a">juce::String::isNotEmpty</references>
+        <references refid="namespacejuce_1a31dc5897289f074362c29fe54016f2dd">juce::jmin</references>
+        <references refid="classjuce_1_1String_1a163b79b6dce5dc959a80faa9851c7de2">juce::String::length</references>
+        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa4054be3b7ba156e0908023dcc94acb16">map::ColourId::popupMenuTextColourId</references>
+        <references refid="classjuce_1_1Rectangle_1aa0a6050d737d96fdd2abcab9e30de741">juce::Rectangle&lt; typename ValueType &gt;::removeFromLeft</references>
+        <referencedby refid="class_t_i_t_style_1a4218ca121c5157186644d66ed13f5eb9">~TITStyle</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Stateless <computeroutput>jam::StyleTerminal</computeroutput> subclass that colours header/footer labels and console token runs from <computeroutput>style.css</computeroutput>. </para>
+<para>Stateless <computeroutput><ref refid="classjam_1_1StyleTerminal" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::StyleTerminal</ref></computeroutput> subclass that colours header/footer labels and console token runs from <computeroutput>style.css</computeroutput>. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
@@ -767,8 +648,213 @@
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
+      <node id="3">
+        <label>jam::StyleCustom</label>
+        <link refid="classjam_1_1StyleCustom" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
       <node id="2">
         <label>jam::StyleTerminal</label>
+        <link refid="classjam_1_1StyleTerminal" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>juce::AlertWindow::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1AlertWindow_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="14">
+        <label>juce::BubbleComponent::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1BubbleComponent_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="9">
+        <label>juce::Button::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1Button_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="28">
+        <label>juce::CallOutBox::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1CallOutBox_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="17">
+        <label>juce::ComboBox::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1ComboBox_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="30">
+        <label>juce::ConcertinaPanel::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1ConcertinaPanel_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="21">
+        <label>juce::DocumentWindow::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1DocumentWindow_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="34">
+        <label>juce::ExtraLookAndFeelBaseClasses::AudioDeviceSelectorComponentMethods</label>
+        <link refid="structjuce_1_1ExtraLookAndFeelBaseClasses_1_1AudioDeviceSelectorComponentMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="33">
+        <label>juce::ExtraLookAndFeelBaseClasses::KeyMappingEditorComponentMethods</label>
+        <link refid="structjuce_1_1ExtraLookAndFeelBaseClasses_1_1KeyMappingEditorComponentMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="35">
+        <label>juce::ExtraLookAndFeelBaseClasses::LassoComponentMethods</label>
+        <link refid="structjuce_1_1ExtraLookAndFeelBaseClasses_1_1LassoComponentMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="12">
+        <label>juce::FileBrowserComponent::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1FileBrowserComponent_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="25">
+        <label>juce::FilenameComponent::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1FilenameComponent_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="26">
+        <label>juce::GroupComponent::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1GroupComponent_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="10">
+        <label>juce::ImageButton::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1ImageButton_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="18">
+        <label>juce::Label::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1Label_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="7">
+        <label>juce::LookAndFeel</label>
+        <link refid="classjuce_1_1LookAndFeel" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+        <childnode refid="10" relation="public-inheritance">
+        </childnode>
+        <childnode refid="11" relation="public-inheritance">
+        </childnode>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+        <childnode refid="14" relation="public-inheritance">
+        </childnode>
+        <childnode refid="15" relation="public-inheritance">
+        </childnode>
+        <childnode refid="16" relation="public-inheritance">
+        </childnode>
+        <childnode refid="17" relation="public-inheritance">
+        </childnode>
+        <childnode refid="18" relation="public-inheritance">
+        </childnode>
+        <childnode refid="19" relation="public-inheritance">
+        </childnode>
+        <childnode refid="20" relation="public-inheritance">
+        </childnode>
+        <childnode refid="21" relation="public-inheritance">
+        </childnode>
+        <childnode refid="22" relation="public-inheritance">
+        </childnode>
+        <childnode refid="23" relation="public-inheritance">
+        </childnode>
+        <childnode refid="24" relation="public-inheritance">
+        </childnode>
+        <childnode refid="25" relation="public-inheritance">
+        </childnode>
+        <childnode refid="26" relation="public-inheritance">
+        </childnode>
+        <childnode refid="27" relation="public-inheritance">
+        </childnode>
+        <childnode refid="28" relation="public-inheritance">
+        </childnode>
+        <childnode refid="29" relation="public-inheritance">
+        </childnode>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+        <childnode refid="31" relation="public-inheritance">
+        </childnode>
+        <childnode refid="32" relation="public-inheritance">
+        </childnode>
+        <childnode refid="33" relation="public-inheritance">
+        </childnode>
+        <childnode refid="34" relation="public-inheritance">
+        </childnode>
+        <childnode refid="35" relation="public-inheritance">
+        </childnode>
+        <childnode refid="36" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>juce::LookAndFeel_V2</label>
+        <link refid="classjuce_1_1LookAndFeel__V2" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>juce::LookAndFeel_V3</label>
+        <link refid="classjuce_1_1LookAndFeel__V3" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>juce::LookAndFeel_V4</label>
+        <link refid="classjuce_1_1LookAndFeel__V4" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>juce::PopupMenu::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1PopupMenu_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="31">
+        <label>juce::ProgressBar::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1ProgressBar_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="24">
+        <label>juce::PropertyComponent::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1PropertyComponent_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="20">
+        <label>juce::ResizableWindow::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1ResizableWindow_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="8">
+        <label>juce::ScrollBar::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1ScrollBar_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="36">
+        <label>juce::SidePanel::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1SidePanel_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="19">
+        <label>juce::Slider::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1Slider_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="32">
+        <label>juce::StretchableLayoutResizerBar::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1StretchableLayoutResizerBar_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="23">
+        <label>juce::TabbedButtonBar::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1TabbedButtonBar_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="27">
+        <label>juce::TableHeaderComponent::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1TableHeaderComponent_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="11">
+        <label>juce::TextEditor::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1TextEditor_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="29">
+        <label>juce::Toolbar::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1Toolbar_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="22">
+        <label>juce::TooltipWindow::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1TooltipWindow_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="13">
+        <label>juce::TreeView::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1TreeView_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
     </inheritancegraph>
     <collaborationgraph>
@@ -777,24 +863,705 @@
         <link refid="class_t_i_t_style"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
+        <childnode refid="60" relation="usage">
+          <edgelabel>state</edgelabel>
+        </childnode>
+      </node>
+      <node id="38">
+        <label>jam::AnyMap&lt; TypeOfCriticalSectionToUse &gt;</label>
+        <link refid="classjam_1_1AnyMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="39" relation="public-inheritance">
+        </childnode>
+        <childnode refid="40" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+        <childnode refid="42" relation="usage">
+          <edgelabel>types</edgelabel>
+        </childnode>
+      </node>
+      <node id="41">
+        <label>jam::Array&lt; Bucket &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="39" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="37">
+        <label>jam::ColourScheme</label>
+        <link refid="structjam_1_1ColourScheme" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="38" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="39">
+        <label>jam::DummyCriticalSection</label>
+        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="48">
+        <label>jam::GlyphArrangement::Fonts</label>
+        <link refid="structjam_1_1GlyphArrangement_1_1Fonts" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="49" relation="usage">
+          <edgelabel>typefaceIndices</edgelabel>
+        </childnode>
+        <childnode refid="50" relation="usage">
+          <edgelabel>pointHeights</edgelabel>
+        </childnode>
+        <childnode refid="51" relation="usage">
+          <edgelabel>extraKerningFactors</edgelabel>
+        </childnode>
+        <childnode refid="52" relation="usage">
+          <edgelabel>ligatures</edgelabel>
+        </childnode>
+      </node>
+      <node id="53">
+        <label>jam::GlyphRasterizer::Metrics</label>
+        <link refid="structjam_1_1GlyphRasterizer_1_1Metrics" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="52">
+        <label>jam::HashMap&lt; int, bool &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="41" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="51">
+        <label>jam::HashMap&lt; int, float &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="41" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="50">
+        <label>jam::HashMap&lt; int, std::array&lt; float, numFaces &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="41" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="49">
+        <label>jam::HashMap&lt; int, std::array&lt; int, numFaces &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="41" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="42">
+        <label>jam::HashMap&lt; jam::Identifier, jam::AnyMap::Trait &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="41" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="40">
+        <label>jam::HashMap&lt; jam::Identifier, std::unique_ptr&lt; void, Deleter &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="41" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="43">
+        <label>jam::Identifier</label>
+        <link refid="classjam_1_1Identifier" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="43" relation="usage">
+          <edgelabel>null</edgelabel>
+        </childnode>
+        <childnode refid="44" relation="usage">
+          <edgelabel>entry</edgelabel>
+        </childnode>
+      </node>
+      <node id="54">
+        <label>jam::SharedInstance&lt; map::IconId &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="55" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="59">
+        <label>jam::SharedInstance&lt; map::TerminalColourId &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="55" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="57">
+        <label>jam::Size&lt; float &gt;</label>
+        <link refid="structjam_1_1Size" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="58" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="44">
+        <label>jam::String</label>
+        <link refid="classjam_1_1String" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="45" relation="usage">
+          <edgelabel>storage</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>jam::StyleCustom</label>
+        <link refid="classjam_1_1StyleCustom" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+        <childnode refid="37" relation="usage">
+          <edgelabel>colourScheme</edgelabel>
+        </childnode>
+        <childnode refid="43" relation="usage">
+          <edgelabel>sheet</edgelabel>
+        </childnode>
+        <childnode refid="47" relation="usage">
+          <edgelabel>monoFont</edgelabel>
+        </childnode>
+        <childnode refid="48" relation="usage">
+          <edgelabel>monoFonts</edgelabel>
+        </childnode>
+        <childnode refid="53" relation="usage">
+          <edgelabel>monoMetrics</edgelabel>
+        </childnode>
+        <childnode refid="54" relation="usage">
+          <edgelabel>icons</edgelabel>
+        </childnode>
+        <childnode refid="56" relation="usage">
+          <edgelabel>flex</edgelabel>
+        </childnode>
       </node>
       <node id="2">
         <label>jam::StyleTerminal</label>
+        <link refid="classjam_1_1StyleTerminal" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="57" relation="usage">
+          <edgelabel>cellSize</edgelabel>
+        </childnode>
+        <childnode refid="59" relation="usage">
+          <edgelabel>terminalColourId</edgelabel>
+        </childnode>
+      </node>
+      <node id="58">
+        <label>jam::Union&lt; T, T &gt;</label>
+        <link refid="structjam_1_1Union" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="15">
+        <label>juce::AlertWindow::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1AlertWindow_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="14">
+        <label>juce::BubbleComponent::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1BubbleComponent_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="9">
+        <label>juce::Button::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1Button_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="28">
+        <label>juce::CallOutBox::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1CallOutBox_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="17">
+        <label>juce::ComboBox::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1ComboBox_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="30">
+        <label>juce::ConcertinaPanel::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1ConcertinaPanel_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="21">
+        <label>juce::DocumentWindow::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1DocumentWindow_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="34">
+        <label>juce::ExtraLookAndFeelBaseClasses::AudioDeviceSelectorComponentMethods</label>
+        <link refid="structjuce_1_1ExtraLookAndFeelBaseClasses_1_1AudioDeviceSelectorComponentMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="33">
+        <label>juce::ExtraLookAndFeelBaseClasses::KeyMappingEditorComponentMethods</label>
+        <link refid="structjuce_1_1ExtraLookAndFeelBaseClasses_1_1KeyMappingEditorComponentMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="35">
+        <label>juce::ExtraLookAndFeelBaseClasses::LassoComponentMethods</label>
+        <link refid="structjuce_1_1ExtraLookAndFeelBaseClasses_1_1LassoComponentMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="12">
+        <label>juce::FileBrowserComponent::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1FileBrowserComponent_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="25">
+        <label>juce::FilenameComponent::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1FilenameComponent_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="47">
+        <label>juce::FontOptions</label>
+        <link refid="classjuce_1_1FontOptions" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="26">
+        <label>juce::GroupComponent::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1GroupComponent_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="10">
+        <label>juce::ImageButton::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1ImageButton_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="18">
+        <label>juce::Label::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1Label_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="7">
+        <label>juce::LookAndFeel</label>
+        <link refid="classjuce_1_1LookAndFeel" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+        <childnode refid="10" relation="public-inheritance">
+        </childnode>
+        <childnode refid="11" relation="public-inheritance">
+        </childnode>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+        <childnode refid="14" relation="public-inheritance">
+        </childnode>
+        <childnode refid="15" relation="public-inheritance">
+        </childnode>
+        <childnode refid="16" relation="public-inheritance">
+        </childnode>
+        <childnode refid="17" relation="public-inheritance">
+        </childnode>
+        <childnode refid="18" relation="public-inheritance">
+        </childnode>
+        <childnode refid="19" relation="public-inheritance">
+        </childnode>
+        <childnode refid="20" relation="public-inheritance">
+        </childnode>
+        <childnode refid="21" relation="public-inheritance">
+        </childnode>
+        <childnode refid="22" relation="public-inheritance">
+        </childnode>
+        <childnode refid="23" relation="public-inheritance">
+        </childnode>
+        <childnode refid="24" relation="public-inheritance">
+        </childnode>
+        <childnode refid="25" relation="public-inheritance">
+        </childnode>
+        <childnode refid="26" relation="public-inheritance">
+        </childnode>
+        <childnode refid="27" relation="public-inheritance">
+        </childnode>
+        <childnode refid="28" relation="public-inheritance">
+        </childnode>
+        <childnode refid="29" relation="public-inheritance">
+        </childnode>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+        <childnode refid="31" relation="public-inheritance">
+        </childnode>
+        <childnode refid="32" relation="public-inheritance">
+        </childnode>
+        <childnode refid="33" relation="public-inheritance">
+        </childnode>
+        <childnode refid="34" relation="public-inheritance">
+        </childnode>
+        <childnode refid="35" relation="public-inheritance">
+        </childnode>
+        <childnode refid="36" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>juce::LookAndFeel_V2</label>
+        <link refid="classjuce_1_1LookAndFeel__V2" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>juce::LookAndFeel_V3</label>
+        <link refid="classjuce_1_1LookAndFeel__V3" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>juce::LookAndFeel_V4</label>
+        <link refid="classjuce_1_1LookAndFeel__V4" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>juce::PopupMenu::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1PopupMenu_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="31">
+        <label>juce::ProgressBar::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1ProgressBar_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="24">
+        <label>juce::PropertyComponent::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1PropertyComponent_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="20">
+        <label>juce::ResizableWindow::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1ResizableWindow_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="8">
+        <label>juce::ScrollBar::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1ScrollBar_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="36">
+        <label>juce::SidePanel::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1SidePanel_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="19">
+        <label>juce::Slider::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1Slider_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="32">
+        <label>juce::StretchableLayoutResizerBar::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1StretchableLayoutResizerBar_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="23">
+        <label>juce::TabbedButtonBar::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1TabbedButtonBar_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="27">
+        <label>juce::TableHeaderComponent::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1TableHeaderComponent_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="11">
+        <label>juce::TextEditor::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1TextEditor_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="29">
+        <label>juce::Toolbar::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1Toolbar_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="22">
+        <label>juce::TooltipWindow::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1TooltipWindow_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="13">
+        <label>juce::TreeView::LookAndFeelMethods</label>
+        <link refid="structjuce_1_1TreeView_1_1LookAndFeelMethods" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="60">
+        <label>juce::ValueTree</label>
+        <link refid="classjuce_1_1ValueTree" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="56">
+        <label>std::array&lt; Segment, numSegments &gt;</label>
+      </node>
+      <node id="46">
+        <label>std::basic_string&lt; Char &gt;</label>
+      </node>
+      <node id="55">
+        <label>std::shared_ptr&lt; ObjectType &gt;</label>
+      </node>
+      <node id="45">
+        <label>std::string</label>
+        <childnode refid="46" relation="public-inheritance">
+        </childnode>
       </node>
     </collaborationgraph>
-    <location file="Source/TITStyle.h" line="15" column="1" bodyfile="Source/TITStyle.h" bodystart="16" bodyend="145"/>
+    <location file="TITStyle.h" line="14" column="1" bodyfile="TITStyle.h" bodystart="15" bodyend="114"/>
     <listofallmembers>
-      <member refid="class_t_i_t_style_1a5516e7a591f7d251a3cd398435e5d33e" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>addTokenRuns</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V3_1a1aa6ddb7209c8df59e45e195cd7564e9" prot="public" virt="virtual"><scope>TITStyle</scope><name>areLinesDrawnForTreeView</name></member>
+      <member refid="classjam_1_1StyleTerminal_1aa74d5bafafd03ac2490cf42fd982a9b9" prot="public" virt="virtual"><scope>TITStyle</scope><name>areScrollbarButtonsVisible</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a8d5c29e904769ba5f6e7a8d720f0987c" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>cellSize</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1ae661ca43df43fcb79fd863b2b28af502" prot="public" virt="virtual"><scope>TITStyle</scope><name>changeToggleButtonWidthToFitText</name></member>
+      <member refid="classjam_1_1StyleCustom_1a991170367a87eb8fa1089e494cde5730" prot="public" virt="virtual"><scope>TITStyle</scope><name>clearLineCaches</name></member>
+      <member refid="classjam_1_1StyleCustom_1a6bf8bec250b5a77164b339285108e194" prot="protected" virt="non-virtual"><scope>TITStyle</scope><name>colourScheme</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1ad957a460b64b7b66ad09a1ad3975d999" prot="public" virt="virtual"><scope>TITStyle</scope><name>createAlertWindow</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1afb9ed461af3e7a1f85ced6ae343fdf5f" prot="public" virt="virtual"><scope>TITStyle</scope><name>createCaretComponent</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a76ead7857768621e03e1078f9161648e" prot="public" virt="virtual"><scope>TITStyle</scope><name>createComboBoxTextBox</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a21b69bae5088c06e030b353a5f977612" prot="public" virt="virtual"><scope>TITStyle</scope><name>createDocumentWindowButton</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a0e8df98bc000cacc3e779e5f7d6a2f69" prot="public" virt="virtual"><scope>TITStyle</scope><name>createDropShadowerForComponent</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a2cd172e763221a4761fcc64e9b207407" prot="public" virt="virtual"><scope>TITStyle</scope><name>createFileBrowserGoUpButton</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a93dfeb3fa491da9926bc23254e66c6e0" prot="public" virt="virtual"><scope>TITStyle</scope><name>createFileChooserHeaderText</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a5d52f87425841ac3fb4715254cb44b5a" prot="public" virt="virtual"><scope>TITStyle</scope><name>createFilenameComponentBrowseButton</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a516fb40f85b7340c181c706d5d84194e" prot="public" virt="virtual"><scope>TITStyle</scope><name>createFocusOutlineForComponent</name></member>
+      <member refid="classjuce_1_1LookAndFeel_1aa254a0b8ac48d98286c4285ef622b219" prot="public" virt="virtual"><scope>TITStyle</scope><name>createGraphicsContext</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a70e0d180bd98b09c103649a2de341267" prot="public" virt="virtual"><scope>TITStyle</scope><name>createSliderButton</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a1612e463336f05b58c8a3ba95dc66497" prot="public" virt="virtual"><scope>TITStyle</scope><name>createSliderTextBox</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a895a7c86aa3d35b432b9cf60c6892fb1" prot="public" virt="virtual"><scope>TITStyle</scope><name>createTabBarExtrasButton</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1aebe0e011ba8faf80c5ef318eca896421" prot="public" virt="virtual"><scope>TITStyle</scope><name>createTabButtonShape</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V3_1aae786ed91f4a5f27507961e0796338ac" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>createTabTextLayout</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1ab53fd3e8ae1e09b083c2a4155719300a" prot="public" virt="virtual"><scope>TITStyle</scope><name>createToolbarMissingItemsButton</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a383a44e198c127e229f8160e23a9c0ed" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>defaultCellPixelHeight</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a68a5a8c915438852d7e1b6a8b48cfcc8" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>defaultCellPixelWidth</name></member>
+      <member refid="classjam_1_1StyleCustom_1ae9c8c97dbcc4fac5efa73d88c261a86d" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>defaultFontHeight</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a9e40bdabc0bcbae4a722ab1c7ac55588" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawAlertBox</name></member>
+      <member refid="classjam_1_1StyleCustom_1abaf93128cc05dda4d3281fdf81af2cad" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawBarBackground</name></member>
+      <member refid="classjam_1_1StyleCustom_1ae0a195194bbc303e14503febed7ded41" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawBarHighlight</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1aa74216abdbd3bfd7d357303ad7a0bc6e" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawBevel</name></member>
       <member refid="class_t_i_t_style_1a488a03101f183b2ceb3730fe2036b6cf" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawBracketedShortcut</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a7c95125a24590adb13294ec14a5257b7" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawBubble</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a3f38665d323b8417723cd95b5f1f1be1" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawButtonBackground</name></member>
+      <member refid="classjam_1_1StyleCustom_1ac628854e32923ec698308e5345e33949" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawButtonGroupSlidingIndicator</name></member>
+      <member refid="classjam_1_1StyleCustom_1aa4c9a86c867eff18eade7f9205ebb143" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawButtonGroupTrack</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a8eb8d1990892c229e8769372e0efbb3d" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawButtonText</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a75467d2121a11f12d62bc499921bb757" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawCallOutBoxBackground</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1aeaf83ba83d37a010b0ce6a47677755a9" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawComboBox</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1ad6f1ae056c6205d5b6ae23770b8bca97" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawComboBoxTextWhenNothingSelected</name></member>
       <member refid="class_t_i_t_style_1abcf497b71d3f830554084f6a3656c794" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawCommitHeader</name></member>
       <member refid="class_t_i_t_style_1a48a83e1383556de8c8aa9758e5694886" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawCommitRow</name></member>
-      <member refid="class_t_i_t_style_1a74b208845146b8c7c282d04ec2c077ef" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawLabel</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a8e96371723a2dc0329681af161daa2a0" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawConcertinaPanelHeader</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1ab5f252ee2fed466919741291f2a8262c" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawCornerResizer</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a67b439a00bbb436293f503501bb5686d" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawDocumentWindowTitleBar</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a9c534d98a69e29b9dabc33516cb5cc22" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawDrawableButton</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1af28e402051dc74e3eb70653de36f2a05" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawFileBrowserRow</name></member>
+      <member refid="classjam_1_1StyleCustom_1aafa3a6ef306a6c94f7966bcdd72f2986" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawFileTreeItem</name></member>
+      <member refid="classjam_1_1StyleCustom_1aa9a0b642620a4f19e6dbd1202398746f" prot="protected" virt="non-virtual"><scope>TITStyle</scope><name>drawFlexThumb</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1af2d42f54c484c21710749a87f5628321" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawGlassLozenge</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1aa09599d14cfb37ea064c6332e6a8d5a4" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawGlassPointer</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a33a7a2ca25dc346843581656b5c509bb" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawGlassSphere</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1ab762925bae412791ccad052a0c2b58ca" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawGroupComponentOutline</name></member>
+      <member refid="classjam_1_1StyleCustom_1af259662fbb7d3635e4a109b0b82a5077" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawGutter</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1ab61cb5a7f7224e6cab038cac031b6cc6" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawImageButton</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V3_1a9fc748c75dac59f109c46525f593cdb9" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawKeymapChangeButton</name></member>
+      <member refid="class_t_i_t_style_1a74b208845146b8c7c282d04ec2c077ef" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawLabel</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a4931846f25f4bb676688e9010715732a" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawLasso</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a72a3a74db5c1132511db9e14f1722a56" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawLevelMeter</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a8d5218cc63347a6aa5877e981e5eaf3d" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawLinearSlider</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V3_1ac23edbef49d896d8e1faade3a78c6bd9" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawLinearSliderBackground</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a5d69dad4aaa953b49eff9b1917789a16" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawLinearSliderOutline</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a249e91fbdc106d52c77f0812c30b7dfb" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawLinearSliderThumb</name></member>
+      <member refid="classjam_1_1StyleCustom_1a3ce0839fd7c40e8b945f81e931aad927" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawLineNumber</name></member>
       <member refid="class_t_i_t_style_1a68266c5c31aeff09e28459bffef58e66" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawListRow</name></member>
-      <member refid="class_t_i_t_style_1a2311626e0a5cdac5bd1ac536685494d6" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawTextLines</name></member>
-      <member refid="class_t_i_t_style_1a58fa5e9e7ed8d98b579408285beeab12" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>getLineGraphics</name></member>
-      <member refid="class_t_i_t_style_1a926f6123be63f9d364fe4b4681a9f678" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>getTokenColourId</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a7d300866b9e9d3d3361ce396f18415e4" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawMenuBarBackground</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a152a502bdcf4e1a08d86582efb878c3e" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawMenuBarItem</name></member>
+      <member refid="classjam_1_1StyleCustom_1a0477d99eacacb788236321cdf50aeb5f" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPaneBackground</name></member>
+      <member refid="classjam_1_1StyleCustom_1abef3ca30065da9ea9e71d289fa8efead" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>drawPaneCellEdgeLabels</name></member>
+      <member refid="classjam_1_1StyleCustom_1ad60163723ead1d47a7200317b74892da" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>drawPaneCellOutline</name></member>
+      <member refid="classjam_1_1StyleCustom_1a7cdcee88d3a5af52e6973b58ed1e7a57" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPaneEdge</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a8062e7264d6d64442173d50c7770b78a" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPaneEdgeLabelText</name></member>
+      <member refid="classjam_1_1StyleCustom_1a0a1ce19690360ab1e48fc4dd15af28d2" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPaneOutline</name></member>
+      <member refid="classjam_1_1StyleCustom_1aaef03e0e2af86abd8034d41ec7074875" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>drawPaneVectorEdgeLabels</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a15e08b46826705d4521a3ac11c009a42" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawPointer</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a0083b587d86636c9bb279bee560771b5" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPopupMenuBackground</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a1e93263d082a40f8c900ccb7d6810bdc" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPopupMenuBackgroundWithOptions</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a3227a328be846be8a79bb46734e8eede" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPopupMenuColumnSeparatorWithOptions</name></member>
+      <member refid="classjam_1_1StyleTerminal_1aaec6fd4d4c688c75d33f3b06798b3621" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPopupMenuItem</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1aaa2e83a78e47d35d3a16064d2663f5ac" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPopupMenuItemWithOptions</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1afc29574441eb00b1aa697b9f5a27f566" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPopupMenuSectionHeader</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1ad4b9c564b768caf7fb064ad3674f6c5b" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPopupMenuSectionHeaderWithOptions</name></member>
+      <member refid="classjam_1_1StyleTerminal_1af14299c6c81df368d565479067982c52" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPopupMenuUpDownArrow</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a96ea21d4b258de122716854ba0fd2392" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPopupMenuUpDownArrowWithOptions</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a4f46f8b2ecd4c1d3d9d0836b9f49abea" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawProgressBar</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a4efe3023eba5f7a49a154102a9b57ca5" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPropertyComponentBackground</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1ad0db4c82546bdf8f8a0accb76b2cb9f0" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPropertyComponentLabel</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a51dc4fae768887aea19abaad7e768e7b" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawPropertyPanelSectionHeader</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1ac56b85d05033f82cd9f678cfab465cfb" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawResizableFrame</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1ac40ba92ca4b6adc3e556a3d15846a100" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawResizableWindowBorder</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1ae8cafc6e3897f859cbb7c1ce2f1d163c" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawRotarySlider</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a9654077db9d3b6939d86fc25774a0d53" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawScrollbar</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a5f8d0a0a544e7f393b2daa6792373b69" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawScrollbarButton</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a6a677a49ff67650e54e3b06f8da4238b" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawShortcutFooter</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a275ffdf990b001abde2d8f8d10a7e632" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>drawShortcutSegments</name></member>
+      <member refid="classjam_1_1StyleCustom_1a8f9e43f9842194c1ddd3970ebec3c437" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawSpinner</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a0784dcbefaf57f2f483742275fc41a8a" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawSpinningWaitAnimation</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1acc15e98d9968cfc0e37735352b97a126" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawStretchableLayoutResizerBar</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V3_1a20c9057ab2de1ffcd6f60bf81740d7f0" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawTabAreaBehindFrontButton</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a0b1b867c15cee5653a6f284a65610751" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawTabbedButtonBarBackground</name></member>
+      <member refid="classjam_1_1StyleCustom_1af03607040d59f14ffce100c6943db2b2" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawTabButton</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V3_1a31f408e2abb9e779660a8f7001f5c0ad" prot="public" virt="virtual" ambiguityscope="juce::LookAndFeel_V4::"><scope>TITStyle</scope><name>drawTabButton</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a6cdbb04f09b89fa9dfd9d949a6979ed5" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawTabButtonText</name></member>
+      <member refid="classjam_1_1StyleCustom_1a9bf4e6ff4707886c560ec2e875d67124" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawTabLabel</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V3_1af9300cf60bfcb3f2e35bd443b1cc8c47" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawTableHeaderBackground</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a53ab11805f5a06b25355effbb106cb4f" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawTableHeaderColumn</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1ac07de90684a54a0eff8803b83b4dfad2" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawTextEditorOutline</name></member>
+      <member refid="class_t_i_t_style_1abbfd02bc2ac2f4fb0ec40c14cb5354e3" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>drawTextLines</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1acd8a22fc98e5ea0e261c065d83a5a7f3" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawTickBox</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a064eecb436ef4a5278248e1602046d91" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawToggleButton</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1addb59dd20eca272f05e385d524d10bce" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawTooltip</name></member>
+      <member refid="classjam_1_1StyleCustom_1abd97306672f9ae640ecef06b0a2e9814" prot="public" virt="virtual"><scope>TITStyle</scope><name>drawTreeviewPlusMinusBox</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a47d8c83dc6ce9e93a31d8a36a4b50a4a" prot="public" virt="virtual"><scope>TITStyle</scope><name>fillResizableWindowBackground</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a800e19546bf3feff5548889417c63ef3" prot="public" virt="virtual"><scope>TITStyle</scope><name>fillTabButtonShape</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a0e5d53bb73cd5ba6730e88f596fcad0e" prot="public" virt="virtual"><scope>TITStyle</scope><name>fillTextEditorBackground</name></member>
+      <member refid="classjuce_1_1LookAndFeel_1af70e8ffcc9049226ddc6e9b798c32dd5" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>findColour</name></member>
+      <member refid="classjam_1_1StyleCustom_1ab289c73bc7d3f84388a808f6f8399c24" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>flex</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1afe50988d56d0a6817be8b243d1426fc0" prot="public" virt="virtual"><scope>TITStyle</scope><name>getAlertBoxWindowFlags</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a668283714da23c39fb1caf844435ddb8" prot="public" virt="virtual"><scope>TITStyle</scope><name>getAlertWindowButtonHeight</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1afa49ed3cdf4d0d3cc230ec4efd1c405b" prot="public" virt="virtual"><scope>TITStyle</scope><name>getAlertWindowFont</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a869dbdacb03feca1e0621158f9e6e89d" prot="public" virt="virtual"><scope>TITStyle</scope><name>getAlertWindowMessageFont</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a53f15369f915048524e28c25915d04a1" prot="public" virt="virtual"><scope>TITStyle</scope><name>getAlertWindowTitleFont</name></member>
+      <member refid="classjam_1_1StyleCustom_1ad5b2b55637a60e329220b131d596b3d5" prot="public" virt="virtual"><scope>TITStyle</scope><name>getBackgroundArea</name></member>
+      <member refid="classjam_1_1StyleCustom_1a44c5bd9337ee69fd6397c12e60773843" prot="public" virt="virtual"><scope>TITStyle</scope><name>getBevelSize</name></member>
+      <member refid="classjam_1_1StyleCustom_1af4470d5222252948ce1ed9e89fa5d53d" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>getBoldFont</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a509625f435569f34c6f048e28be1fa34" prot="public" virt="virtual"><scope>TITStyle</scope><name>getCallOutBoxBorderSize</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a2360d867d0b5ac6d61bed62b1fb09a48" prot="public" virt="virtual"><scope>TITStyle</scope><name>getCallOutBoxCornerSize</name></member>
+      <member refid="classjam_1_1StyleCustom_1ac5f76385d7f8c6afd351f6a57ff0a8d3" prot="public" virt="virtual"><scope>TITStyle</scope><name>getCapColour</name></member>
+      <member refid="classjam_1_1StyleCustom_1a49d729c53a1fb1b86b86c9c660e51331" prot="public" virt="virtual"><scope>TITStyle</scope><name>getCapExtrusion</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a820eb219ccc6c6a492684d278f7882f3" prot="public" virt="virtual"><scope>TITStyle</scope><name>getComboBoxFont</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1add763f1ad2a1d302470184f82e98707f" prot="public" virt="virtual"><scope>TITStyle</scope><name>getCrossShape</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1ab4369eeca70a5a0902c0fc0f0b28ab80" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>getCurrentColourScheme</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a9a3d2a277916c39b9427ae000a4f7175" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>getDarkColourScheme</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1af3430af877bf047abc218ea111f88616" prot="public" virt="virtual"><scope>TITStyle</scope><name>getDefaultDocumentFileImage</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a54c79ef85426a1c4978f12599b44cbb3" prot="public" virt="virtual"><scope>TITStyle</scope><name>getDefaultFolderImage</name></member>
+      <member refid="classjuce_1_1LookAndFeel_1a48039239cd97019f26b18b11b5a2eb2e" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>getDefaultLookAndFeel</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a58d36add4ea3648b5e95fcaa062c3116" prot="public" virt="virtual"><scope>TITStyle</scope><name>getDefaultMenuBarHeight</name></member>
+      <member refid="classjuce_1_1LookAndFeel_1a0a56369a410ff0133da4a03c8ba16bf4" prot="public" virt="virtual"><scope>TITStyle</scope><name>getDefaultMetricsKind</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a736e57beed594e7e7ab3279cee279dd8" prot="public" virt="virtual"><scope>TITStyle</scope><name>getDefaultProgressBarStyle</name></member>
+      <member refid="classjam_1_1StyleCustom_1a21db8e156baec2b3ceba7fe09b8ba4ee" prot="public" virt="virtual"><scope>TITStyle</scope><name>getDefaultScrollbarWidth</name></member>
+      <member refid="classjam_1_1StyleCustom_1adb6966dd4ffe2e816ee8c666940891f8" prot="public" virt="virtual"><scope>TITStyle</scope><name>getFileIconColourId</name></member>
+      <member refid="classjam_1_1StyleCustom_1a40b168253159bd414d9df8ba6ab2cd2e" prot="public" virt="virtual"><scope>TITStyle</scope><name>getFileIconId</name></member>
+      <member refid="classjam_1_1StyleCustom_1a6aaea8fc4dbcb1f25016a7aa2e2f1f59" prot="public" virt="virtual"><scope>TITStyle</scope><name>getFixedRowHeight</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a4325ca8f523a7b2972fed745be6c1366" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>getGreyColourScheme</name></member>
+      <member refid="classjam_1_1StyleCustom_1a71236c34197f00b9ffb7b4c49c2dc560" prot="public" virt="virtual"><scope>TITStyle</scope><name>getGutterSize</name></member>
+      <member refid="classjam_1_1StyleCustom_1a06ebb0f71faa6ccb410043f44ad1cbf2" prot="public" virt="virtual"><scope>TITStyle</scope><name>getIcon</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a8716a75c0601407becff8e6f38692977" prot="public" virt="virtual"><scope>TITStyle</scope><name>getIdealPopupMenuItemSize</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a63826321bf8c1bcf2b7d393076b77bb8" prot="public" virt="virtual"><scope>TITStyle</scope><name>getIdealPopupMenuItemSizeWithOptions</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a63ea64d9375b32f42d3e7661ec85f1da" prot="public" virt="virtual"><scope>TITStyle</scope><name>getIdealPopupMenuSectionHeaderSizeWithOptions</name></member>
+      <member refid="classjam_1_1StyleCustom_1a6346f5efb3dcba5628b8029122c92896" prot="public" virt="virtual"><scope>TITStyle</scope><name>getKnobExtrusion</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a20969cd744b889cccba49b2db22ae7db" prot="public" virt="virtual"><scope>TITStyle</scope><name>getLabelBorderSize</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a596a5199ff76fcd1fc6fa3f68fed2e82" prot="public" virt="virtual"><scope>TITStyle</scope><name>getLabelFont</name></member>
+      <member refid="classjam_1_1StyleCustom_1a314fbb42419ee87c47b5b8b3ebd14c8f" prot="public" virt="virtual"><scope>TITStyle</scope><name>getLabelWidth</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a0425cd14e96300428d4cac741c85cba8" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>getLightColourScheme</name></member>
+      <member refid="classjam_1_1StyleCustom_1a8e9f4a036e9876d303987fcd830c6d7f" prot="public" virt="virtual"><scope>TITStyle</scope><name>getLineBoldFont</name></member>
+      <member refid="classjam_1_1StyleCustom_1abfb4add0c825b1c965e063ee3dfaf61a" prot="public" virt="virtual"><scope>TITStyle</scope><name>getLineFont</name></member>
+      <member refid="classjam_1_1StyleCustom_1af5665372536beed8e015e55adfd7ce82" prot="public" virt="virtual"><scope>TITStyle</scope><name>getLineFonts</name></member>
+      <member refid="classjam_1_1StyleTerminal_1accf1f0081a48ceb450453234cf27f6da" prot="public" virt="virtual"><scope>TITStyle</scope><name>getLineGraphics</name></member>
+      <member refid="classjam_1_1StyleCustom_1a30073ba23aee19c62fbd27d5eea52447" prot="public" virt="virtual"><scope>TITStyle</scope><name>getLineImage</name></member>
+      <member refid="classjam_1_1StyleCustom_1a255e4cfa96dee633786d36379b2d222b" prot="public" virt="virtual"><scope>TITStyle</scope><name>getLineIndent</name></member>
+      <member refid="classjam_1_1StyleCustom_1a5b491192a99576e4ca1c811b969d61d5" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>getLineIndent</name></member>
+      <member refid="classjam_1_1StyleCustom_1aa14503de39a0d5516ce93def4f4b9f2c" prot="public" virt="virtual"><scope>TITStyle</scope><name>getLineLeft</name></member>
+      <member refid="classjam_1_1StyleCustom_1ad96a6063c0f9ee21164df07156ac9078" prot="public" virt="virtual"><scope>TITStyle</scope><name>getLineMetrics</name></member>
+      <member refid="classjam_1_1StyleCustom_1a3ad868008b89d5b0fe63b396b1052f71" prot="public" virt="virtual"><scope>TITStyle</scope><name>getLinePadding</name></member>
+      <member refid="classjam_1_1StyleCustom_1aa36c128ba59f5a9bc29277e22273bb0c" prot="public" virt="virtual"><scope>TITStyle</scope><name>getLineWidth</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a4db1eede5cc939237a3c77fd52474f17" prot="public" virt="virtual"><scope>TITStyle</scope><name>getMenuBarFont</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1af670f063f404d7d9b294b3d64220a672" prot="public" virt="virtual"><scope>TITStyle</scope><name>getMenuBarItemWidth</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1ae92df57b53895cc990f2f2490ccac758" prot="public" virt="virtual"><scope>TITStyle</scope><name>getMenuWindowFlags</name></member>
+      <member refid="classjam_1_1StyleCustom_1a09916abb7422e2dec2ae0e8a9759f770" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>getMetric</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a0b03424950deea7d2798faf3d7b48b96" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>getMidnightColourScheme</name></member>
+      <member refid="classjam_1_1StyleTerminal_1acc8cf2bda12fd4a9289093d87f8821ae" prot="public" virt="virtual"><scope>TITStyle</scope><name>getMinimumScrollbarThumbSize</name></member>
+      <member refid="classjam_1_1StyleCustom_1a6888288d777203cd54b76f79ed39820d" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>getMonoBoldFont</name></member>
+      <member refid="classjam_1_1StyleCustom_1aa3774a851be9574cd9ed28324fb03d55" prot="public" virt="virtual"><scope>TITStyle</scope><name>getMonoFont</name></member>
+      <member refid="classjam_1_1StyleCustom_1a9ce322cbc2d1e287a5d582a12f623192" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>getMonoFonts</name></member>
+      <member refid="classjam_1_1StyleCustom_1a7ee422f27f7970a94d110d60caa93b5c" prot="public" virt="virtual"><scope>TITStyle</scope><name>getMonoMetrics</name></member>
+      <member refid="classjuce_1_1LookAndFeel_1a027795e8add85c44f2a9c4a5cf399d83" prot="public" virt="virtual"><scope>TITStyle</scope><name>getMouseCursorFor</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a257489b495ebce791e725223b810c2b0" prot="public" virt="virtual"><scope>TITStyle</scope><name>getOptionsForComboBoxPopupMenu</name></member>
+      <member refid="classjam_1_1StyleCustom_1a862bd7cd1e241b58df87c5e01f98e960" prot="public" virt="virtual"><scope>TITStyle</scope><name>getPaneBorderSize</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a8591a1b0f500bfd775b526519d78abe7" prot="public" virt="virtual"><scope>TITStyle</scope><name>getPaneEdgeLabelWidth</name></member>
+      <member refid="classjam_1_1StyleCustom_1a002a6be71ee8b3733a869aa6736ef5d6" prot="public" virt="virtual"><scope>TITStyle</scope><name>getPaneEdgeSize</name></member>
+      <member refid="classjam_1_1StyleCustom_1a49e1d68d5e25bddee72d9f2a6415c4b1" prot="public" virt="virtual"><scope>TITStyle</scope><name>getPanePadding</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a501b97a77efd7a8ddcfacea9d2bdedc8" prot="public" virt="virtual"><scope>TITStyle</scope><name>getParentComponentForMenuOptions</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a78412c78138cac4e819dbeab4b150dc8" prot="public" virt="virtual"><scope>TITStyle</scope><name>getPopupMenuBorderSize</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a9b4b816bcb10903dbe3a30f8b3627cb2" prot="public" virt="virtual"><scope>TITStyle</scope><name>getPopupMenuBorderSizeWithOptions</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a8455088b848fdedc216829440fc007b8" prot="public" virt="virtual"><scope>TITStyle</scope><name>getPopupMenuColumnSeparatorWidthWithOptions</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a883221c882b1ed991ee5794b1ff18d49" prot="public" virt="virtual"><scope>TITStyle</scope><name>getPopupMenuFont</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1adbbf5a86404f2ed1ba7c6e54f121f7ed" prot="public" virt="virtual"><scope>TITStyle</scope><name>getPropertyComponentContentPosition</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1afece2d11e51e30159a35636dc57b885f" prot="public" virt="virtual"><scope>TITStyle</scope><name>getPropertyPanelSectionHeaderHeight</name></member>
+      <member refid="classjam_1_1StyleTerminal_1afd5357285235d2f3daaa531cf5625e88" prot="public" virt="virtual"><scope>TITStyle</scope><name>getScrollbarButtonSize</name></member>
+      <member refid="classjam_1_1StyleCustom_1a6f3f3105eb0f268452ffcdcbb8fde686" prot="public" virt="virtual"><scope>TITStyle</scope><name>getScrollBarContentGap</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a93721bbde2bd9909f424b218c9419025" prot="public" virt="virtual"><scope>TITStyle</scope><name>getScrollbarEffect</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a97f30e255a0eb9d9c77b4eeb89369853" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>getSearchBarPadding</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a7c72c081f6a5c37f672e134b3235210d" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>getSearchPaneHeight</name></member>
+      <member refid="classjam_1_1StyleCustom_1affb9c333281f6db7b6457e8bdf05f020" prot="public" virt="virtual"><scope>TITStyle</scope><name>getSegmentAdvance</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a8d5c284573c176013195d5c9aefd6f17" prot="public" virt="virtual"><scope>TITStyle</scope><name>getSidePanelDismissButtonShape</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a35e03aed63c0c47608bf89325d4528d6" prot="public" virt="virtual"><scope>TITStyle</scope><name>getSidePanelTitleFont</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a5d09eb7834983851de0655130991314d" prot="public" virt="virtual"><scope>TITStyle</scope><name>getSidePanelTitleJustification</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a050b7b1bdd84464f3100f262fa965e60" prot="public" virt="virtual"><scope>TITStyle</scope><name>getSliderEffect</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1ae167562e2b366bc2cdb083616b23a9fb" prot="public" virt="virtual"><scope>TITStyle</scope><name>getSliderLayout</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a263f3a5c1f5b10b76445c2518c2dd879" prot="public" virt="virtual"><scope>TITStyle</scope><name>getSliderPopupFont</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a9a99e17131caf8cf48edcbfd852aad05" prot="public" virt="virtual"><scope>TITStyle</scope><name>getSliderPopupPlacement</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a59631250be456d57a11eac0cf0b9b1fd" prot="public" virt="virtual"><scope>TITStyle</scope><name>getSliderThumbRadius</name></member>
+      <member refid="classjam_1_1StyleCustom_1ae2aea6b2d1dd6e6f8ac023d05ad17a6e" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>getSpinnerFrame</name></member>
+      <member refid="classjam_1_1StyleCustom_1a17091598f98da3e8a887f6443951f425" prot="public" virt="virtual"><scope>TITStyle</scope><name>getTabBarPadding</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1ae0e113cbe4e4b3dc1937bfbe9f380a2e" prot="public" virt="virtual"><scope>TITStyle</scope><name>getTabButtonBestWidth</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a8b18b51e8d100059603ec574aa6ce20f" prot="public" virt="virtual"><scope>TITStyle</scope><name>getTabButtonExtraComponentBounds</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1adb8cb0f9c0745afca83256e521298490" prot="public" virt="virtual"><scope>TITStyle</scope><name>getTabButtonFont</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V3_1a73e2f97478ad855197a3ff09aef375b9" prot="public" virt="virtual"><scope>TITStyle</scope><name>getTabButtonOverlap</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V3_1aaefc3d3583f99e4822ab7805155802e3" prot="public" virt="virtual"><scope>TITStyle</scope><name>getTabButtonSpaceAroundImage</name></member>
+      <member refid="classjam_1_1StyleCustom_1a77f97e10ea9a58d8a2478f17b009448c" prot="public" virt="virtual"><scope>TITStyle</scope><name>getTabFont</name></member>
+      <member refid="classjam_1_1StyleCustom_1a231f9e65d651ee8bb6fb2d3eca9d1868" prot="public" virt="virtual"><scope>TITStyle</scope><name>getTabPadding</name></member>
+      <member refid="classjam_1_1StyleCustom_1a207e6558b4e5ecd99194d350959f5469" prot="public" virt="virtual"><scope>TITStyle</scope><name>getTabText</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1ab4350f7f1a01264ddab938b32f77a701" prot="public" virt="virtual"><scope>TITStyle</scope><name>getTextButtonFont</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a84845ab702904b797b82211a53f7acae" prot="public" virt="virtual"><scope>TITStyle</scope><name>getTextButtonWidthToFitText</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a67608e42eafcabafc1857be452d32dd9" prot="public" virt="virtual"><scope>TITStyle</scope><name>getTickShape</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a6770842ee101c83ef90cffe5fc572ff6" prot="public" virt="virtual"><scope>TITStyle</scope><name>getTooltipBounds</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V3_1a5db6c0e167ab1b9a579e35c93260de09" prot="public" virt="virtual"><scope>TITStyle</scope><name>getTreeViewIndentSize</name></member>
+      <member refid="classjuce_1_1LookAndFeel_1adf675bc31966dcc19b17a8dad35fb4ce" prot="public" virt="virtual"><scope>TITStyle</scope><name>getTypefaceForFont</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a9a9f54335b1e92388c0f24a9bfbbb576" prot="public" virt="virtual"><scope>TITStyle</scope><name>getWidthsForTextButtons</name></member>
+      <member refid="classjam_1_1StyleCustom_1a42d42a5be2fb39607c716e92b4c563e6" prot="public" virt="virtual"><scope>TITStyle</scope><name>getWindowBackendString</name></member>
+      <member refid="classjam_1_1StyleCustom_1aee2dc216e86f3c76df1b8c3b8ed4128f" prot="public" virt="virtual"><scope>TITStyle</scope><name>getWindowBlur</name></member>
+      <member refid="classjam_1_1StyleCustom_1a80cc6814016a85f3b4caa249ac1288f8" prot="public" virt="virtual"><scope>TITStyle</scope><name>getWindowClose</name></member>
+      <member refid="classjam_1_1StyleCustom_1a03f2e6a0d9102b9c1b040cd1b782e966" prot="public" virt="virtual"><scope>TITStyle</scope><name>getWindowOpacity</name></member>
+      <member refid="classjam_1_1StyleCustom_1aadcc61c19b7c69b31354108dc1aceb93" prot="public" virt="virtual"><scope>TITStyle</scope><name>getWindowPadding</name></member>
+      <member refid="classjam_1_1StyleCustom_1a9cc97816ea1bbd9458e6f2bb66448f64" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>hasFlex</name></member>
+      <member refid="classjam_1_1StyleCustom_1af3de61c66deb84e90072c046ea6a6a98" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>icons</name></member>
+      <member refid="classjam_1_1StyleCustom_1a1eb862d3bb472a56bcefeed3567e7f40" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>isCellGrid</name></member>
+      <member refid="classjuce_1_1LookAndFeel_1a9b3a9f0ec9da5dc4023ca0e34090a201" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>isColourSpecified</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a400b487893dd212f3259e4c7e69f8909" prot="public" virt="virtual"><scope>TITStyle</scope><name>isProgressBarOpaque</name></member>
+      <member refid="classjam_1_1StyleCustom_1a0913370b1d818426e2f4de026cb6253d" prot="public" virt="virtual"><scope>TITStyle</scope><name>isToggleOn</name></member>
+      <member refid="classjuce_1_1LookAndFeel_1a230629d5764fd73944649cd5777a2b81" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>isUsingNativeAlertWindows</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1abe654f1ed264004e64668537ebed0c62" prot="public" virt="virtual"><scope>TITStyle</scope><name>layoutFileBrowserComponent</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1acf0a179419a40c6da5d787bebe80c8d9" prot="public" virt="virtual"><scope>TITStyle</scope><name>layoutFilenameComponent</name></member>
+      <member refid="classjuce_1_1LookAndFeel_1a0c8dd553893177c312c12fc12b8a6dce" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>LookAndFeel</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a88016d0f1d4160c3e9d5f52564393575" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>LookAndFeel_V2</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V3_1ac4043b51c8c4b778eee1133dcd252cd6" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>LookAndFeel_V3</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1ad4ac06b990993636e4e7ec02b6c97610" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>LookAndFeel_V4</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a4782d55373268bdf94aee77fc6d73d91" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>LookAndFeel_V4</name></member>
+      <member refid="classjam_1_1StyleCustom_1ab1b7c31b533450bae1538ae0656a9691" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>monoFont</name></member>
+      <member refid="classjam_1_1StyleCustom_1ab75ea56b3fac376a4e981070b97ac61c" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>monoFonts</name></member>
+      <member refid="classjam_1_1StyleCustom_1af729c0dac5dd89164275583358d08dc2" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>monoMetrics</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a3787557ce1afe2fabb73620535225212" prot="public" virt="virtual"><scope>TITStyle</scope><name>paintToolbarBackground</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1ae913a7e95c648decee51632dd49e9b6d" prot="public" virt="virtual"><scope>TITStyle</scope><name>paintToolbarButtonBackground</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1ad58f090ec7f4f0c5c85a78f886ee547c" prot="public" virt="virtual"><scope>TITStyle</scope><name>paintToolbarButtonLabel</name></member>
+      <member refid="classjuce_1_1LookAndFeel_1a2b308c44aac5eab7a163523baf05f68a" prot="public" virt="virtual"><scope>TITStyle</scope><name>playAlertSound</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a03aaa841adbafaf7e89bfddb6ed94a5f" prot="public" virt="virtual"><scope>TITStyle</scope><name>positionComboBoxText</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a53df6b43d02dfad8ba7817dcca3b990a" prot="public" virt="virtual"><scope>TITStyle</scope><name>positionDocumentWindowButtons</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a108be964f016d7c0afcba884f0076f7a" prot="public" virt="virtual"><scope>TITStyle</scope><name>preparePopupMenuWindow</name></member>
+      <member refid="classjam_1_1StyleCustom_1adf15e1e097624879b3133438013ee77e" prot="public" virt="virtual"><scope>TITStyle</scope><name>prepareWindow</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a359a370f7b258ca0008bda680f0ca5ef" prot="public" virt="virtual"><scope>TITStyle</scope><name>setAppearance</name></member>
+      <member refid="classjuce_1_1LookAndFeel_1abdbcae63a1eca75ea44c8d3b87bc7444" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>setColour</name></member>
+      <member refid="classjam_1_1StyleCustom_1a62be37c3352e5219eb7b14fab926fe00" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>setColours</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a9c27631ad29f01d5049405f9912692df" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>setColourScheme</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a118141f5b25e642f533385ba9f5b9623" prot="public" virt="virtual"><scope>TITStyle</scope><name>setComponentEffectForBubbleComponent</name></member>
+      <member refid="classjuce_1_1LookAndFeel_1ac300b777c3cdda99b8e84cd2e39511bc" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>setDefaultLookAndFeel</name></member>
+      <member refid="classjuce_1_1LookAndFeel_1aae6b4785ec4714ff3781f671b625fb15" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>setDefaultSansSerifTypeface</name></member>
+      <member refid="classjuce_1_1LookAndFeel_1a1070adb181f8081462252d0755d089a3" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>setDefaultSansSerifTypefaceName</name></member>
+      <member refid="classjam_1_1StyleCustom_1a7ca0ad9c3c0ba113298c9b3ad6c07efc" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>setFlex</name></member>
+      <member refid="classjam_1_1StyleCustom_1af17828529a38db7d49a876c99ef7d8bc" prot="public" virt="virtual"><scope>TITStyle</scope><name>setLineAdvances</name></member>
+      <member refid="classjam_1_1StyleCustom_1a4c4b401debb7d6657d97fc0f8e363574" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>setMonoFont</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a7efb73d750893346d8231b6f92881b0f" prot="public" virt="virtual"><scope>TITStyle</scope><name>setRowSpans</name></member>
+      <member refid="classjam_1_1StyleCustom_1add43a8b758c6d03a0d284c4775fd9e74" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>setSheet</name></member>
+      <member refid="classjuce_1_1LookAndFeel_1a935fd99e8b293cfba79ce83149bd56f2" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>setUsingNativeAlertWindows</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a155eb77248e156e792dcf5e9e935c04d" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>setWinsize</name></member>
+      <member refid="classjam_1_1StyleCustom_1a947117ab48d026560660fefab231c27b" prot="protected" virt="non-virtual"><scope>TITStyle</scope><name>sheet</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1a2d48b641279753d6a307cf573c5f84ed" prot="public" virt="virtual"><scope>TITStyle</scope><name>shouldPopupMenuScaleWithTargetComponent</name></member>
       <member refid="class_t_i_t_style_1ae1deb933a487dde875e93c4cdac825fa" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>state</name></member>
+      <member refid="classjam_1_1StyleCustom_1a2ee6f96ca5c11eeb82ebb8dc7da385bb" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>StyleCustom</name></member>
+      <member refid="classjam_1_1StyleTerminal_1afabecebf504ccc0c50ce3c4fdc098ee4" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>StyleTerminal</name></member>
+      <member refid="classjam_1_1StyleTerminal_1ae6036c1a24304e8f19768562eba2956a" prot="private" virt="non-virtual"><scope>TITStyle</scope><name>terminalColourId</name></member>
       <member refid="class_t_i_t_style_1abc2fd8c0afc94bbb84c73a43f4ede889" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>TITStyle</name></member>
+      <member refid="classjuce_1_1LookAndFeel_1aafba73c01a3e70c76a2a6adbea3031f2" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>withDefaultMetrics</name></member>
+      <member refid="structjuce_1_1ExtraLookAndFeelBaseClasses_1_1AudioDeviceSelectorComponentMethods_1a1734d4859beaa9d66f7e6adefd5fba94" prot="public" virt="virtual"><scope>TITStyle</scope><name>~AudioDeviceSelectorComponentMethods</name></member>
+      <member refid="structjuce_1_1ExtraLookAndFeelBaseClasses_1_1KeyMappingEditorComponentMethods_1a209c76dba758269ce954150e1aaf23a4" prot="public" virt="virtual"><scope>TITStyle</scope><name>~KeyMappingEditorComponentMethods</name></member>
+      <member refid="structjuce_1_1ExtraLookAndFeelBaseClasses_1_1LassoComponentMethods_1af5f6aced3d221b73570fa96018e351e4" prot="public" virt="virtual"><scope>TITStyle</scope><name>~LassoComponentMethods</name></member>
+      <member refid="classjuce_1_1LookAndFeel_1a6ecf901347ddd273afb65bcb868d46c9" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>~LookAndFeel</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V2_1aea3eeee9de50ece5aea302bd5ed77cbb" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>~LookAndFeel_V2</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V3_1a544baf5d0d7cfbc7ba52a8cbc9eed277" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>~LookAndFeel_V3</name></member>
+      <member refid="classjuce_1_1LookAndFeel__V4_1a902f7a775fcc0aefeb6ee66a2949efe7" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>~LookAndFeel_V4</name></member>
+      <member refid="structjuce_1_1ScrollBar_1_1LookAndFeelMethods_1abc6c07b9b12aa6b8cd07829d0f3d5509" prot="public" virt="virtual" ambiguityscope="jam::juce::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1Button_1_1LookAndFeelMethods_1ae7b72e2650af923bfc7896fe58b5c2dd" prot="public" virt="virtual" ambiguityscope="jam::juce::Button::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1ImageButton_1_1LookAndFeelMethods_1af75bb494bf6cbbb362ace754d8f59bac" prot="public" virt="virtual" ambiguityscope="jam::juce::ImageButton::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1TextEditor_1_1LookAndFeelMethods_1a53502eea289dcddb7e590dde695bb73d" prot="public" virt="virtual" ambiguityscope="jam::juce::TextEditor::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1FileBrowserComponent_1_1LookAndFeelMethods_1ac37adfddcb0225c12c03e055a6a5b762" prot="public" virt="virtual" ambiguityscope="jam::juce::FileBrowserComponent::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1TreeView_1_1LookAndFeelMethods_1a57756f11d3efb27a417602072e536a5b" prot="public" virt="virtual" ambiguityscope="jam::juce::TreeView::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1BubbleComponent_1_1LookAndFeelMethods_1afbdacd86a8100c6e653f163c04ed90bb" prot="public" virt="virtual" ambiguityscope="jam::juce::BubbleComponent::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1AlertWindow_1_1LookAndFeelMethods_1a1a8fc20f284fa89544c3ecff56e374b4" prot="public" virt="virtual" ambiguityscope="jam::juce::AlertWindow::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1PopupMenu_1_1LookAndFeelMethods_1a3761d02a2bf7730d12faaf499bd55152" prot="public" virt="virtual" ambiguityscope="jam::juce::PopupMenu::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1ComboBox_1_1LookAndFeelMethods_1af88b57472d37ff167a37e9f374e3504c" prot="public" virt="virtual" ambiguityscope="jam::juce::ComboBox::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1Label_1_1LookAndFeelMethods_1a07195db9a8934cdb6a13322e8139febd" prot="public" virt="virtual" ambiguityscope="jam::juce::Label::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1Slider_1_1LookAndFeelMethods_1acd3e325bb4bcd8ddcc69220a610a631b" prot="public" virt="virtual" ambiguityscope="jam::juce::Slider::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1ResizableWindow_1_1LookAndFeelMethods_1a19f7075c237ede887959acbbbb1186b8" prot="public" virt="virtual" ambiguityscope="jam::juce::ResizableWindow::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1DocumentWindow_1_1LookAndFeelMethods_1ad0d13a4dabfb7e915d0a4dd8d306fd2a" prot="public" virt="virtual" ambiguityscope="jam::juce::DocumentWindow::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1TooltipWindow_1_1LookAndFeelMethods_1ad0d7cc56b8c630e82fd484e7e0f6e812" prot="public" virt="virtual" ambiguityscope="jam::juce::TooltipWindow::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1TabbedButtonBar_1_1LookAndFeelMethods_1a4c7aa43f5458ed03317593007264b2e9" prot="public" virt="virtual" ambiguityscope="jam::juce::TabbedButtonBar::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1PropertyComponent_1_1LookAndFeelMethods_1ae51304b46dd3f83132f4d52eb73a946d" prot="public" virt="virtual" ambiguityscope="jam::juce::PropertyComponent::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1FilenameComponent_1_1LookAndFeelMethods_1a4b32ad4bebd0bcfdaf07fc44902a3ad2" prot="public" virt="virtual" ambiguityscope="jam::juce::FilenameComponent::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1GroupComponent_1_1LookAndFeelMethods_1ab750d25cc20dee1fed867842dc3b1636" prot="public" virt="virtual" ambiguityscope="jam::juce::GroupComponent::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1TableHeaderComponent_1_1LookAndFeelMethods_1a604c5fe7a6471cd294cd60e62b37c080" prot="public" virt="virtual" ambiguityscope="jam::juce::TableHeaderComponent::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1CallOutBox_1_1LookAndFeelMethods_1a86017add3e39112ca479d581201b6aea" prot="public" virt="virtual" ambiguityscope="jam::juce::CallOutBox::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1Toolbar_1_1LookAndFeelMethods_1a03521857d219e876f33f2659280debf7" prot="public" virt="virtual" ambiguityscope="jam::juce::Toolbar::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1ConcertinaPanel_1_1LookAndFeelMethods_1a8e0cae999e8dff4d44998ae386d299d3" prot="public" virt="virtual" ambiguityscope="jam::juce::ConcertinaPanel::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1ProgressBar_1_1LookAndFeelMethods_1a02c1fb60cd3aa9d153c923f64b4bf3c5" prot="public" virt="virtual" ambiguityscope="jam::juce::ProgressBar::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1StretchableLayoutResizerBar_1_1LookAndFeelMethods_1a5712d53139d5d131f2322644c361dbe9" prot="public" virt="virtual" ambiguityscope="jam::juce::StretchableLayoutResizerBar::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="structjuce_1_1SidePanel_1_1LookAndFeelMethods_1a2fe80bf0473e88d25d908ead14a8a3c8" prot="public" virt="virtual" ambiguityscope="juce::SidePanel::LookAndFeelMethods::"><scope>TITStyle</scope><name>~LookAndFeelMethods</name></member>
+      <member refid="classjam_1_1StyleTerminal_1a75781357a64abe71c62e7b7fb3291962" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>~StyleTerminal</name></member>
       <member refid="class_t_i_t_style_1a4218ca121c5157186644d66ed13f5eb9" prot="public" virt="non-virtual"><scope>TITStyle</scope><name>~TITStyle</name></member>
     </listofallmembers>
   </compounddef>

@@ -2,7 +2,7 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="class_config_model" kind="class" language="C++" prot="public">
     <compoundname>ConfigModel</compoundname>
-    <basecompoundref prot="public" virt="non-virtual">jam::Model</basecompoundref>
+    <basecompoundref refid="classjam_1_1Model" prot="public" virt="non-virtual">jam::Model</basecompoundref>
     <includes refid="_config_model_8h" local="no">ConfigModel.h</includes>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="class_config_model_1a08d2eddc30922d564904d136c9fb63fa" prot="private" static="no" mutable="no">
@@ -17,7 +17,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConfigModel.h" line="60" column="14" bodyfile="Source/ConfigModel.h" bodystart="60" bodyend="-1"/>
+        <location file="ConfigModel.h" line="61" column="14" bodyfile="ConfigModel.h" bodystart="61" bodyend="-1"/>
+        <referencedby refid="class_config_model_1a3ccf414412cae1d6a7dc5ca3735e3be5" compoundref="_config_model_8cpp" startline="3" endline="12">ConfigModel</referencedby>
+        <referencedby refid="class_config_model_1a9bd6573fb88766fcf87301f51fe6e106" compoundref="_config_model_8cpp" startline="111" endline="135">loadFromPath</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -48,7 +50,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConfigModel.h" line="18" column="14"/>
+        <location file="ConfigModel.h" line="18" column="14" bodyfile="ConfigModel.cpp" bodystart="3" bodyend="12"/>
+        <references refid="classjuce_1_1ValueTree_1a98d6f83140f913101a059e611b7dfade">juce::ValueTree::appendChild</references>
+        <references refid="class_config_model_1a08d2eddc30922d564904d136c9fb63fa" compoundref="_config_model_8h" startline="61">appModel</references>
+        <references refid="namespaceId_1af51b983340268ce089aa48edfa58a4e8">Id::config</references>
+        <references refid="classjam_1_1Model_1a4411a8bccc972686f5d8a5431b238a53">jam::Model::getChildWithName</references>
+        <references refid="classjam_1_1Model_1a2434af68c17c84207ac7c992f3e1e8ee">jam::Model::Model</references>
+        <references refid="namespaceId_1a73ad2087887eda39e4e06ceeb1384b82" compoundref="_generated_8cpp" startline="84" endline="84">Id::preferences</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
+        <references refid="namespacefiles_1aeef478cd789989d8c40c150b865f64f4" compoundref="_generated_8cpp" startline="210" endline="210">files::titSettings</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <referencedby refid="class_config_model_1ac8d58280cac5cd49a429ec27ad547818" compoundref="_config_model_8cpp" startline="14" endline="17">getInstance</referencedby>
+        <referencedby refid="class_config_model_1aad7d3415bff3619255ef5f72b7f7b1ad">~ConfigModel</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_config_model_1aad7d3415bff3619255ef5f72b7f7b1ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -63,16 +76,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConfigModel.h" line="20" column="5"/>
+        <location file="ConfigModel.h" line="20" column="5"/>
+        <references refid="class_config_model_1a3ccf414412cae1d6a7dc5ca3735e3be5" compoundref="_config_model_8cpp" startline="3" endline="12">ConfigModel</references>
+        <references refid="class_config_model_1a45bfa121348e479391daa81cd2597161" compoundref="_config_model_8cpp" startline="19" endline="24">getConfigFile</references>
+        <references refid="class_config_model_1a34482d6a7f5059472c07247077eac545" compoundref="_config_model_8cpp" startline="97" endline="101">getDefaultStyleTree</references>
+        <references refid="class_config_model_1ac8d58280cac5cd49a429ec27ad547818" compoundref="_config_model_8cpp" startline="14" endline="17">getInstance</references>
+        <references refid="class_config_model_1a7cacab418995a11da19351262da5effc" compoundref="_config_model_8cpp" startline="32" endline="49">getOrCreateConfigTree</references>
+        <references refid="class_config_model_1ad8872b57a77741920bd51cc426ad13a6" compoundref="_config_model_8cpp" startline="103" endline="109">getOrCreateDefaultThemeText</references>
+        <references refid="class_config_model_1ac7c3d453a36d084eec01d3c177de8a30" compoundref="_config_model_8cpp" startline="26" endline="30">getPreference</references>
+        <references refid="class_config_model_1aea61d2eaec7148541182461837a4b9ae" compoundref="_config_model_8cpp" startline="86" endline="95">getStyleTree</references>
+        <references refid="class_config_model_1a53d89d79cab7c87d236f07f37af8fc64" compoundref="_config_model_8cpp" startline="72" endline="84">getUserTree</references>
+        <references refid="class_config_model_1a9bd6573fb88766fcf87301f51fe6e106" compoundref="_config_model_8cpp" startline="111" endline="135">loadFromPath</references>
+        <references refid="class_config_model_1ade13bbb5cf65e5ad4582c8b6b24418c1" compoundref="_config_model_8cpp" startline="137" endline="150">setPreference</references>
       </memberdef>
-      <memberdef kind="function" id="class_config_model_1a175d9d479c18231c9304df9abb21d303" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>juce::var</type>
+      <memberdef kind="function" id="class_config_model_1ac7c3d453a36d084eec01d3c177de8a30" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjuce_1_1var" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::var</ref></type>
         <definition>juce::var ConfigModel::getPreference</definition>
-        <argsstring>(const juce::Identifier &amp;key) const</argsstring>
+        <argsstring>(const jam::Identifier &amp;key) const</argsstring>
         <name>getPreference</name>
         <qualifiedname>ConfigModel::getPreference</qualifiedname>
         <param>
-          <type>const juce::Identifier &amp;</type>
+          <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref> &amp;</type>
           <declname>key</declname>
         </param>
         <briefdescription>
@@ -94,24 +118,32 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConfigModel.h" line="39" column="15"/>
+        <location file="ConfigModel.h" line="39" column="15" bodyfile="ConfigModel.cpp" bodystart="26" bodyend="30"/>
+        <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
+        <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
+        <references refid="namespaceId_1a73ad2087887eda39e4e06ceeb1384b82" compoundref="_generated_8cpp" startline="84" endline="84">Id::preferences</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <referencedby refid="class_t_i_t_git_processor_1a2dd9d02ab8fa32c56c12890ac9db1568" compoundref="_t_i_t_git_processor_8cpp" startline="181" endline="208">TITGitProcessor::addJob</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a8235492ca742c5cf524f6b9901c8a265" compoundref="_t_i_t_git_processor_8cpp" startline="778" endline="789">TITGitProcessor::readFileHistory</referencedby>
+        <referencedby refid="class_config_model_1aad7d3415bff3619255ef5f72b7f7b1ad">~ConfigModel</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_config_model_1a8614c4c54aee1164f2b0c61fe456f667" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_config_model_1ade13bbb5cf65e5ad4582c8b6b24418c1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void ConfigModel::setPreference</definition>
-        <argsstring>(const juce::Identifier &amp;key, const juce::String &amp;text)</argsstring>
+        <argsstring>(const jam::Identifier &amp;key, const jam::String &amp;text)</argsstring>
         <name>setPreference</name>
         <qualifiedname>ConfigModel::setPreference</qualifiedname>
         <param>
-          <type>const juce::Identifier &amp;</type>
+          <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref> &amp;</type>
           <declname>key</declname>
         </param>
         <param>
-          <type>const juce::String &amp;</type>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>text</declname>
         </param>
         <briefdescription>
-<para>Writes preference <computeroutput>key</computeroutput> to <computeroutput>~/.config/tit/settings.md</computeroutput> and reloads from disk. </para>
+<para>Writes one preference value to the settings file on disk. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -119,7 +151,7 @@
 <parametername>key</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Identifier of the preference to update. </para>
+<para>The preference key. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -127,7 +159,7 @@
 <parametername>text</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>String value to write for <computeroutput>key</computeroutput>. </para>
+<para>The new value text. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -135,7 +167,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConfigModel.h" line="45" column="10"/>
+        <location file="ConfigModel.h" line="46" column="10" bodyfile="ConfigModel.cpp" bodystart="137" bodyend="150"/>
+        <references refid="structjam_1_1MarkdownWriter_1ac935356326efa9be5df79224274a91a9">jam::MarkdownWriter::defaultLineWrap</references>
+        <references refid="class_config_model_1a45bfa121348e479391daa81cd2597161" compoundref="_config_model_8cpp" startline="19" endline="24">getConfigFile</references>
+        <references refid="structjam_1_1MarkdownWriter_1a383f37c77d2d3a05974440fb7ccf9f9f">jam::MarkdownWriter::getText</references>
+        <references refid="class_config_model_1a9bd6573fb88766fcf87301f51fe6e106" compoundref="_config_model_8cpp" startline="111" endline="135">loadFromPath</references>
+        <references refid="namespaceId_1a73ad2087887eda39e4e06ceeb1384b82" compoundref="_generated_8cpp" startline="84" endline="84">Id::preferences</references>
+        <references refid="namespacefiles_1aeef478cd789989d8c40c150b865f64f4" compoundref="_generated_8cpp" startline="210" endline="210">files::titSettings</references>
+        <references refid="classjam_1_1String_1ac856c5ab27a8607434582b0ef5015c8b">jam::String::toJuceString</references>
+        <references refid="namespaceId_1a09bc1f12824822c3cb3289088e11af70">Id::value</references>
+        <referencedby refid="class_config_model_1aad7d3415bff3619255ef5f72b7f7b1ad">~ConfigModel</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_config_model_1a9bd6573fb88766fcf87301f51fe6e106" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -150,13 +191,42 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConfigModel.h" line="47" column="10"/>
+        <location file="ConfigModel.h" line="48" column="10" bodyfile="ConfigModel.cpp" bodystart="111" bodyend="135"/>
+        <references refid="class_config_model_1a08d2eddc30922d564904d136c9fb63fa" compoundref="_config_model_8h" startline="61">appModel</references>
+        <references refid="classjam_1_1String_1a766a452ee9fc4e8cf0a477dc8e1ed8a7">jam::String::charToString</references>
+        <references refid="classjuce_1_1ValueTree_1abd436eb86badef40713c6a28e8ccce84">juce::ValueTree::createCopy</references>
+        <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
+        <references refid="class_config_model_1a45bfa121348e479391daa81cd2597161" compoundref="_config_model_8cpp" startline="19" endline="24">getConfigFile</references>
+        <references refid="class_config_model_1a34482d6a7f5059472c07247077eac545" compoundref="_config_model_8cpp" startline="97" endline="101">getDefaultStyleTree</references>
+        <references refid="class_config_model_1a7cacab418995a11da19351262da5effc" compoundref="_config_model_8cpp" startline="32" endline="49">getOrCreateConfigTree</references>
+        <references refid="class_config_model_1ad8872b57a77741920bd51cc426ad13a6" compoundref="_config_model_8cpp" startline="103" endline="109">getOrCreateDefaultThemeText</references>
+        <references refid="class_config_model_1aea61d2eaec7148541182461837a4b9ae" compoundref="_config_model_8cpp" startline="86" endline="95">getStyleTree</references>
+        <references refid="class_config_model_1a53d89d79cab7c87d236f07f37af8fc64" compoundref="_config_model_8cpp" startline="72" endline="84">getUserTree</references>
+        <references refid="classjam_1_1Strings_1a346a83af973754f899f49eca139bf940">jam::Strings::joinIntoString</references>
+        <references refid="namespaceId_1ae6283527c6224306d38205dbb12dd943">Id::keys</references>
+        <references refid="namespaceId_1a80b970f8a3c17c8b6a493b5b3e135ec4">Id::message</references>
+        <references refid="structChars_1a4691bc69052e757e7325970098922899">Chars::newline</references>
+        <references refid="namespaceId_1a73ad2087887eda39e4e06ceeb1384b82" compoundref="_generated_8cpp" startline="84" endline="84">Id::preferences</references>
+        <references refid="classjam_1_1Strings_1a8796b615219e0705a3bd22ed92d9e389">jam::Strings::removeEmptyStrings</references>
+        <references refid="class_t_i_t_model_1a3d0884a7bd9b072c71641af102e201d6" compoundref="_t_i_t_model_8cpp" startline="108" endline="112">TITModel::setChild</references>
+        <references refid="classjam_1_1StyleManager_1a11191e5b27b5558ca3ea8c4614a587bc">jam::StyleManager::setFlex</references>
+        <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
+        <references refid="classjam_1_1Model_1afd1a5ee11f1e480cb14c0027d6b617b7">jam::Model::setValuesFrom</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
+        <references refid="namespacefiles_1a881377b93cbef98a33f33f062dbfa405">files::theme</references>
+        <references refid="namespacefiles_1aeef478cd789989d8c40c150b865f64f4" compoundref="_generated_8cpp" startline="210" endline="210">files::titSettings</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
+        <references refid="classjam_1_1String_1ac856c5ab27a8607434582b0ef5015c8b">jam::String::toJuceString</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <referencedby refid="class_t_i_t_view_1a033db8a0ed72540cfea99571d3dfb4d3" compoundref="_t_i_t_view_8cpp" startline="175" endline="182">TITView::fileChanged</referencedby>
+        <referencedby refid="class_config_model_1ade13bbb5cf65e5ad4582c8b6b24418c1" compoundref="_config_model_8cpp" startline="137" endline="150">setPreference</referencedby>
+        <referencedby refid="class_config_model_1aad7d3415bff3619255ef5f72b7f7b1ad">~ConfigModel</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="class_config_model_1a468c5f476d4e8a9bd33c4234cc002ce2" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="class_config_model_1ac8d58280cac5cd49a429ec27ad547818" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type><ref refid="class_config_model" kindref="compound">ConfigModel</ref> *</type>
-        <definition>static ConfigModel * ConfigModel::getInstance</definition>
+        <definition>ConfigModel * ConfigModel::getInstance</definition>
         <argsstring>() noexcept</argsstring>
         <name>getInstance</name>
         <qualifiedname>ConfigModel::getInstance</qualifiedname>
@@ -170,16 +240,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConfigModel.h" line="26" column="24"/>
+        <location file="ConfigModel.h" line="26" column="24" bodyfile="ConfigModel.cpp" bodystart="14" bodyend="17"/>
+        <references refid="class_config_model_1a3ccf414412cae1d6a7dc5ca3735e3be5" compoundref="_config_model_8cpp" startline="3" endline="12">ConfigModel</references>
+        <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
+        <referencedby refid="class_t_i_t_git_processor_1a2dd9d02ab8fa32c56c12890ac9db1568" compoundref="_t_i_t_git_processor_8cpp" startline="181" endline="208">TITGitProcessor::addJob</referencedby>
+        <referencedby refid="class_t_i_t_view_1a033db8a0ed72540cfea99571d3dfb4d3" compoundref="_t_i_t_view_8cpp" startline="175" endline="182">TITView::fileChanged</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a8235492ca742c5cf524f6b9901c8a265" compoundref="_t_i_t_git_processor_8cpp" startline="778" endline="789">TITGitProcessor::readFileHistory</referencedby>
+        <referencedby refid="class_config_model_1aad7d3415bff3619255ef5f72b7f7b1ad">~ConfigModel</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_config_model_1a223ecaaf68111d5fabc069bc2dbe6418" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>juce::File</type>
-        <definition>static juce::File ConfigModel::getConfigFile</definition>
-        <argsstring>(const juce::String &amp;fileName)</argsstring>
+      <memberdef kind="function" id="class_config_model_1a45bfa121348e479391daa81cd2597161" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref></type>
+        <definition>juce::File ConfigModel::getConfigFile</definition>
+        <argsstring>(const jam::String &amp;fileName)</argsstring>
         <name>getConfigFile</name>
         <qualifiedname>ConfigModel::getConfigFile</qualifiedname>
         <param>
-          <type>const juce::String &amp;</type>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>fileName</declname>
         </param>
         <briefdescription>
@@ -201,18 +277,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConfigModel.h" line="32" column="23"/>
+        <location file="ConfigModel.h" line="32" column="23" bodyfile="ConfigModel.cpp" bodystart="19" bodyend="24"/>
+        <references refid="namespacefiles_1a6a837ac229fde8d30347f0b1d51d0ab3" compoundref="_generated_8cpp" startline="209" endline="209">files::configDirectory</references>
+        <references refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31">juce::File::getChildFile</references>
+        <references refid="classjuce_1_1File_1a3e0950b0d0dbe71a8bc4a7ed3c7ab067">juce::File::getSpecialLocation</references>
+        <references refid="classjam_1_1String_1ac856c5ab27a8607434582b0ef5015c8b">jam::String::toJuceString</references>
+        <references refid="classjuce_1_1File_1a6efe0648697f59af5952171d5e7b0317afc7a0751112d5d2a2b7a5d139e65b967">juce::File::userHomeDirectory</references>
+        <referencedby refid="class_config_model_1a9bd6573fb88766fcf87301f51fe6e106" compoundref="_config_model_8cpp" startline="111" endline="135">loadFromPath</referencedby>
+        <referencedby refid="class_config_model_1ade13bbb5cf65e5ad4582c8b6b24418c1" compoundref="_config_model_8cpp" startline="137" endline="150">setPreference</referencedby>
+        <referencedby refid="class_config_model_1aad7d3415bff3619255ef5f72b7f7b1ad">~ConfigModel</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="class_config_model_1a36497e63b3031d4f95f258589ef2cee5" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::pair&lt; juce::ValueTree, juce::String &gt;</type>
-        <definition>static std::pair&lt; juce::ValueTree, juce::String &gt; ConfigModel::getOrCreateConfigTree</definition>
-        <argsstring>(const juce::File &amp;file, const jam::ConfigDocument &amp;defaultDocument, const std::function&lt; juce::String()&gt; &amp;getDefaultText, const std::function&lt; juce::ValueTree(const jam::ConfigDocument &amp;)&gt; &amp;getTree, juce::ValueTree defaultTree)</argsstring>
+      <memberdef kind="function" id="class_config_model_1a7cacab418995a11da19351262da5effc" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::pair&lt; <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref>, <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &gt;</type>
+        <definition>std::pair&lt; juce::ValueTree, jam::String &gt; ConfigModel::getOrCreateConfigTree</definition>
+        <argsstring>(const juce::File &amp;file, const jam::ConfigDocument &amp;defaultDocument, const std::function&lt; jam::String()&gt; &amp;getDefaultText, const std::function&lt; juce::ValueTree(const jam::ConfigDocument &amp;)&gt; &amp;getTree, juce::ValueTree defaultTree)</argsstring>
         <name>getOrCreateConfigTree</name>
         <qualifiedname>ConfigModel::getOrCreateConfigTree</qualifiedname>
         <param>
-          <type>const juce::File &amp;</type>
+          <type>const <ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref> &amp;</type>
           <declname>file</declname>
         </param>
         <param>
@@ -220,15 +304,15 @@
           <declname>defaultDocument</declname>
         </param>
         <param>
-          <type>const std::function&lt; juce::String()&gt; &amp;</type>
+          <type>const std::function&lt; <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>()&gt; &amp;</type>
           <declname>getDefaultText</declname>
         </param>
         <param>
-          <type>const std::function&lt; juce::ValueTree(const jam::ConfigDocument &amp;)&gt; &amp;</type>
+          <type>const std::function&lt; <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref>(const jam::ConfigDocument &amp;)&gt; &amp;</type>
           <declname>getTree</declname>
         </param>
         <param>
-          <type>juce::ValueTree</type>
+          <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
           <declname>defaultTree</declname>
         </param>
         <briefdescription>
@@ -237,11 +321,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConfigModel.h" line="50" column="22"/>
+        <location file="ConfigModel.h" line="51" column="22" bodyfile="ConfigModel.cpp" bodystart="32" bodyend="49"/>
+        <references refid="structjam_1_1Document_1_1Validator_1a1275a95db9c777fcceff5c574c561ae0">jam::Document::Validator::isValid</references>
+        <referencedby refid="class_config_model_1a9bd6573fb88766fcf87301f51fe6e106" compoundref="_config_model_8cpp" startline="111" endline="135">loadFromPath</referencedby>
+        <referencedby refid="class_config_model_1aad7d3415bff3619255ef5f72b7f7b1ad">~ConfigModel</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_config_model_1aa2f7026a8b7b892236d62864d751ad0e" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>juce::ValueTree</type>
-        <definition>static juce::ValueTree ConfigModel::getUserTree</definition>
+      <memberdef kind="function" id="class_config_model_1a53d89d79cab7c87d236f07f37af8fc64" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
+        <definition>juce::ValueTree ConfigModel::getUserTree</definition>
         <argsstring>(const jam::ConfigDocument &amp;document)</argsstring>
         <name>getUserTree</name>
         <qualifiedname>ConfigModel::getUserTree</qualifiedname>
@@ -255,11 +342,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConfigModel.h" line="55" column="28"/>
+        <location file="ConfigModel.h" line="56" column="28" bodyfile="ConfigModel.cpp" bodystart="72" bodyend="84"/>
+        <references refid="namespaceId_1af51b983340268ce089aa48edfa58a4e8">Id::config</references>
+        <references refid="classjam_1_1TextEditor_1abbe27b74d34ade878af5cd4c574cf213">jam::TextEditor::getDefaultKeys</references>
+        <references refid="_config_model_8cpp_1aa23b995aa37f1c27089b647f2c426a6f" compoundref="_config_model_8cpp" startline="51" endline="70">hasOverlappingMode</references>
+        <references refid="namespaceId_1ae6283527c6224306d38205dbb12dd943">Id::keys</references>
+        <references refid="namespaceId_1a09adcd8346ce592855bc313ad8860996" compoundref="_generated_8cpp" startline="182" endline="182">Id::quit</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <references refid="namespaceId_1a09bc1f12824822c3cb3289088e11af70">Id::value</references>
+        <referencedby refid="class_config_model_1a9bd6573fb88766fcf87301f51fe6e106" compoundref="_config_model_8cpp" startline="111" endline="135">loadFromPath</referencedby>
+        <referencedby refid="class_config_model_1aad7d3415bff3619255ef5f72b7f7b1ad">~ConfigModel</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_config_model_1ac26065f7fa1c9761548446acf53c0db2" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>juce::ValueTree</type>
-        <definition>static juce::ValueTree ConfigModel::getStyleTree</definition>
+      <memberdef kind="function" id="class_config_model_1aea61d2eaec7148541182461837a4b9ae" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
+        <definition>juce::ValueTree ConfigModel::getStyleTree</definition>
         <argsstring>(const jam::ConfigDocument &amp;document)</argsstring>
         <name>getStyleTree</name>
         <qualifiedname>ConfigModel::getStyleTree</qualifiedname>
@@ -273,11 +370,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConfigModel.h" line="56" column="28"/>
+        <location file="ConfigModel.h" line="57" column="28" bodyfile="ConfigModel.cpp" bodystart="86" bodyend="95"/>
+        <references refid="classjam_1_1Model_1a20c192be5cae95af1e9afcc50901e73a">jam::Model::addChildrenFrom</references>
+        <references refid="namespaceId_1af51b983340268ce089aa48edfa58a4e8">Id::config</references>
+        <references refid="class_config_model_1a34482d6a7f5059472c07247077eac545" compoundref="_config_model_8cpp" startline="97" endline="101">getDefaultStyleTree</references>
+        <references refid="structjam_1_1CssDocument_1a69565f32d043cecc952fd7b07ae871af">jam::CssDocument::getSheetType</references>
+        <references refid="structjam_1_1Document_1a367d65133f164cf9421ff0c3ddf2bbf6">jam::Document::parse</references>
+        <references refid="classjam_1_1Model_1afd1a5ee11f1e480cb14c0027d6b617b7">jam::Model::setValuesFrom</references>
+        <references refid="namespacefiles_1a30b62fd67e6782509e088f4ef1f8d91a">files::styleSheet</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <referencedby refid="class_config_model_1a9bd6573fb88766fcf87301f51fe6e106" compoundref="_config_model_8cpp" startline="111" endline="135">loadFromPath</referencedby>
+        <referencedby refid="class_config_model_1aad7d3415bff3619255ef5f72b7f7b1ad">~ConfigModel</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_config_model_1abd3cabcde9431fdad54585fac498429e" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>juce::ValueTree</type>
-        <definition>static juce::ValueTree ConfigModel::getDefaultStyleTree</definition>
+      <memberdef kind="function" id="class_config_model_1a34482d6a7f5059472c07247077eac545" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
+        <definition>juce::ValueTree ConfigModel::getDefaultStyleTree</definition>
         <argsstring>()</argsstring>
         <name>getDefaultStyleTree</name>
         <qualifiedname>ConfigModel::getDefaultStyleTree</qualifiedname>
@@ -287,11 +394,19 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConfigModel.h" line="57" column="28"/>
+        <location file="ConfigModel.h" line="58" column="28" bodyfile="ConfigModel.cpp" bodystart="97" bodyend="101"/>
+        <references refid="namespaceId_1af51b983340268ce089aa48edfa58a4e8">Id::config</references>
+        <references refid="structjam_1_1CssDocument_1a06dba3501a07a8a9f96fa9db9a177560">jam::CssDocument::getOrCreate</references>
+        <references refid="structjam_1_1CssDocument_1a69565f32d043cecc952fd7b07ae871af">jam::CssDocument::getSheetType</references>
+        <references refid="namespacefiles_1a30b62fd67e6782509e088f4ef1f8d91a">files::styleSheet</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <referencedby refid="class_config_model_1aea61d2eaec7148541182461837a4b9ae" compoundref="_config_model_8cpp" startline="86" endline="95">getStyleTree</referencedby>
+        <referencedby refid="class_config_model_1a9bd6573fb88766fcf87301f51fe6e106" compoundref="_config_model_8cpp" startline="111" endline="135">loadFromPath</referencedby>
+        <referencedby refid="class_config_model_1aad7d3415bff3619255ef5f72b7f7b1ad">~ConfigModel</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_config_model_1a5d65e07c7a2715de69dde8642411efea" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>const juce::String &amp;</type>
-        <definition>static const juce::String &amp; ConfigModel::getOrCreateDefaultThemeText</definition>
+      <memberdef kind="function" id="class_config_model_1ad8872b57a77741920bd51cc426ad13a6" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+        <definition>const jam::String &amp; ConfigModel::getOrCreateDefaultThemeText</definition>
         <argsstring>()</argsstring>
         <name>getOrCreateDefaultThemeText</name>
         <qualifiedname>ConfigModel::getOrCreateDefaultThemeText</qualifiedname>
@@ -301,7 +416,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ConfigModel.h" line="58" column="31"/>
+        <location file="ConfigModel.h" line="59" column="30" bodyfile="ConfigModel.cpp" bodystart="103" bodyend="109"/>
+        <references refid="structjam_1_1CssDocument_1a06dba3501a07a8a9f96fa9db9a177560">jam::CssDocument::getOrCreate</references>
+        <references refid="structjam_1_1MarkdownWriter_1a383f37c77d2d3a05974440fb7ccf9f9f">jam::MarkdownWriter::getText</references>
+        <references refid="structChars_1a4691bc69052e757e7325970098922899">Chars::newline</references>
+        <references refid="namespacefiles_1a30b62fd67e6782509e088f4ef1f8d91a">files::styleSheet</references>
+        <references refid="namespacefiles_1a881377b93cbef98a33f33f062dbfa405">files::theme</references>
+        <referencedby refid="class_config_model_1a9bd6573fb88766fcf87301f51fe6e106" compoundref="_config_model_8cpp" startline="111" endline="135">loadFromPath</referencedby>
+        <referencedby refid="class_config_model_1aad7d3415bff3619255ef5f72b7f7b1ad">~ConfigModel</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -318,6 +440,13 @@
       </node>
       <node id="2">
         <label>jam::Model</label>
+        <link refid="classjam_1_1Model" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>juce::ValueTree::Listener</label>
+        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
     </inheritancegraph>
     <collaborationgraph>
@@ -326,26 +455,172 @@
         <link refid="class_config_model"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
+        <childnode refid="13" relation="usage">
+          <edgelabel>appModel</edgelabel>
+        </childnode>
+      </node>
+      <node id="13">
+        <label>TITModel</label>
+        <link refid="class_t_i_t_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>jam::AnyMap&lt; typename TypeOfCriticalSectionToUse &gt;</label>
+        <link refid="classjam_1_1AnyMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>types</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>jam::Array&lt; Bucket &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>jam::CriticalSection</label>
+        <link refid="classjam_1_1CriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>mutex</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>jam::DummyCriticalSection</label>
+        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="8">
+        <label>jam::HashMap&lt; jam::Identifier, jam::AnyMap::Trait &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="7" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="12">
+        <label>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, std::unique_ptr&lt; ParameterAdapter &gt; &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="7" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>jam::HashMap&lt; jam::Identifier, std::unique_ptr&lt; void, Deleter &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="7" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
       <node id="2">
         <label>jam::Model</label>
+        <link refid="classjam_1_1Model" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>params</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>state</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>valueTreeChanging</edgelabel>
+        </childnode>
+        <childnode refid="12" relation="usage">
+          <edgelabel>adapters</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>juce::ValueTree</label>
+        <link refid="classjuce_1_1ValueTree" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="3">
+        <label>juce::ValueTree::Listener</label>
+        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="11">
+        <label>std::recursive_mutex</label>
       </node>
     </collaborationgraph>
-    <location file="Source/ConfigModel.h" line="11" column="1" bodyfile="Source/ConfigModel.h" bodystart="12" bodyend="64"/>
+    <location file="ConfigModel.h" line="11" column="1" bodyfile="ConfigModel.h" bodystart="12" bodyend="65"/>
     <listofallmembers>
+      <member refid="classjam_1_1Model_1aeb2ed350dbd9430c51ed0ae59e6d816c" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>adapters</name></member>
+      <member refid="classjam_1_1Model_1a20c192be5cae95af1e9afcc50901e73a" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>addChildrenFrom</name></member>
+      <member refid="classjam_1_1Model_1ae5d4d70e706dcc558cf21923125a9176" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>addListener</name></member>
+      <member refid="classjam_1_1Model_1a33f5acd69f6437087508af293bf6c85a" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>addParameterAdapter</name></member>
+      <member refid="classjam_1_1Model_1ae0cb2cc2b04acb47eb9760d92dcedc46" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>appendChild</name></member>
+      <member refid="classjam_1_1Model_1abec66a5e5e341df5a42edbe29ee854ef" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>applyFunctionRecursively</name></member>
+      <member refid="classjam_1_1Model_1a314f6e896821356520303b7573c48423" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>applyFunctionRecursively</name></member>
       <member refid="class_config_model_1a08d2eddc30922d564904d136c9fb63fa" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>appModel</name></member>
+      <member refid="classjam_1_1Model_1a23e6e09a9db25f101832798abb4b26f4" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>attach</name></member>
+      <member refid="classjam_1_1Model_1a0d1165a7ea673857286c5d08e2a9cc9d" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>buildUniqueNodeMap</name></member>
       <member refid="class_config_model_1a3ccf414412cae1d6a7dc5ca3735e3be5" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>ConfigModel</name></member>
-      <member refid="class_config_model_1a223ecaaf68111d5fabc069bc2dbe6418" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getConfigFile</name></member>
-      <member refid="class_config_model_1abd3cabcde9431fdad54585fac498429e" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>getDefaultStyleTree</name></member>
-      <member refid="class_config_model_1a468c5f476d4e8a9bd33c4234cc002ce2" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getInstance</name></member>
-      <member refid="class_config_model_1a36497e63b3031d4f95f258589ef2cee5" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>getOrCreateConfigTree</name></member>
-      <member refid="class_config_model_1a5d65e07c7a2715de69dde8642411efea" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>getOrCreateDefaultThemeText</name></member>
-      <member refid="class_config_model_1a175d9d479c18231c9304df9abb21d303" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getPreference</name></member>
-      <member refid="class_config_model_1ac26065f7fa1c9761548446acf53c0db2" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>getStyleTree</name></member>
-      <member refid="class_config_model_1aa2f7026a8b7b892236d62864d751ad0e" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>getUserTree</name></member>
+      <member refid="classjam_1_1Model_1ae945450377cdffd6540855fd97a74cd9" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>createAndAddParameter</name></member>
+      <member refid="classjam_1_1Model_1ad0da9471955ed6e096346477b3e8e9c2" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>findAndRemoveChild</name></member>
+      <member refid="classjam_1_1Model_1a9eb2e927e025645e46609f37aa6f9304" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>flush</name></member>
+      <member refid="classjam_1_1Model_1a2c06672e93b51f23914e6d77e8d7cb3e" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>forEachProperty</name></member>
+      <member refid="classjam_1_1Model_1a08a4abdab38bb7c9420aa8fc01acad89" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>fromFiles</name></member>
+      <member refid="classjam_1_1Model_1a7f02a97f0aa8e2d69cf84fc9d006484e" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getChildWithID</name></member>
+      <member refid="classjam_1_1Model_1a4411a8bccc972686f5d8a5431b238a53" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getChildWithName</name></member>
+      <member refid="classjam_1_1Model_1a0b0e3e314541fa537966ecda7c1284fb" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getChildWithName</name></member>
+      <member refid="class_config_model_1a45bfa121348e479391daa81cd2597161" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getConfigFile</name></member>
+      <member refid="class_config_model_1a34482d6a7f5059472c07247077eac545" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>getDefaultStyleTree</name></member>
+      <member refid="classjam_1_1Model_1a7d12fc775f6fac24a1ee5511a98f160f" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>getGroupId</name></member>
+      <member refid="class_config_model_1ac8d58280cac5cd49a429ec27ad547818" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getInstance</name></member>
+      <member refid="classjam_1_1Model_1a8ada3115bf4b2e37bd9398c7cbeeebdd" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getInt</name></member>
+      <member refid="classjam_1_1Model_1a77eefb539ce185f9098a72427b061afd" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getInt16</name></member>
+      <member refid="classjam_1_1Model_1a9966d76dd2153025e65ef27a855cd6a4" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getOrCreateChildWithName</name></member>
+      <member refid="classjam_1_1Model_1a7b4ffe08105d68954d5e40071cf4a17e" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getOrCreateChildWithName</name></member>
+      <member refid="class_config_model_1a7cacab418995a11da19351262da5effc" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>getOrCreateConfigTree</name></member>
+      <member refid="class_config_model_1ad8872b57a77741920bd51cc426ad13a6" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>getOrCreateDefaultThemeText</name></member>
+      <member refid="classjam_1_1Model_1a75faefd465e7dcaba81591c11912126d" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getParameter</name></member>
+      <member refid="class_config_model_1ac7c3d453a36d084eec01d3c177de8a30" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getPreference</name></member>
+      <member refid="classjam_1_1Model_1ad8c1feaa5113db3083f9ee5d04e1c979" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getRawParameterValue</name></member>
+      <member refid="class_config_model_1aea61d2eaec7148541182461837a4b9ae" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>getStyleTree</name></member>
+      <member refid="classjam_1_1Model_1a3558f04b54329308fdb76f1505532485" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getTreeProperty</name></member>
+      <member refid="classjam_1_1Model_1a0ed56017b42f90198e2f89bf4e008ed1" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getTreePropertyAsValue</name></member>
+      <member refid="classjam_1_1Model_1a2aaf4fcb62695aa31255f9d89fd61394" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getType</name></member>
+      <member refid="class_config_model_1a53d89d79cab7c87d236f07f37af8fc64" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>getUserTree</name></member>
+      <member refid="classjam_1_1Model_1aabfa1a8af3b0cdcec3cedcb53caa07af" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getValue</name></member>
+      <member refid="classjam_1_1Model_1ab66f040aca008fe58c5a6efdd9e48720" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getValue</name></member>
+      <member refid="classjam_1_1Model_1a226ab1428b89fef3b3b5e458a6ad9567" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getValueFromChildWithID</name></member>
+      <member refid="classjam_1_1Model_1a196a85aaed39ecd0cbc2bcec99c484bf" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getValueFromChildWithProperty</name></member>
+      <member refid="classjam_1_1Model_1a710fd55b83d2e5657e48d49ce5225ea2" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>getXml</name></member>
       <member refid="class_config_model_1a9bd6573fb88766fcf87301f51fe6e106" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>loadFromPath</name></member>
-      <member refid="class_config_model_1a8614c4c54aee1164f2b0c61fe456f667" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>setPreference</name></member>
+      <member refid="classjam_1_1Model_1ac97ca5f948d0f494b0e9945d385c88f2" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>loadState</name></member>
+      <member refid="classjam_1_1Model_1abd38aa125a4885469d76dd8dbd15b2d7" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>loadState</name></member>
+      <member refid="classjam_1_1Model_1a2434af68c17c84207ac7c992f3e1e8ee" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>Model</name></member>
+      <member refid="classjam_1_1Model_1aca68b3505d4b767cfd67c9950f825bdc" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>Model</name></member>
+      <member refid="classjam_1_1Model_1ac2b1be0ad517b16b39bf38e7abb35c68" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>Model</name></member>
+      <member refid="classjam_1_1Model_1a9be603e3c0a76e1f0b6c263066993b63" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>params</name></member>
+      <member refid="classjam_1_1Model_1acbf5ef1a6e71240468f17fe707532bec" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>removeChild</name></member>
+      <member refid="classjam_1_1Model_1a688b7625ae8b2a4d4d1f1643a6b3aa41" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>removeListener</name></member>
+      <member refid="classjam_1_1Model_1a73bb2822ba0b1211ca9e290d57c5cd2d" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>replaceState</name></member>
+      <member refid="class_config_model_1ade13bbb5cf65e5ad4582c8b6b24418c1" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>setPreference</name></member>
+      <member refid="classjam_1_1Model_1a40cbd6a6198f356410fb8828cd7f361f" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>setTreeProperty</name></member>
+      <member refid="classjam_1_1Model_1a32d91f95e6fc42d6ec8ed0773127a5b0" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>setValue</name></member>
+      <member refid="classjam_1_1Model_1afd1a5ee11f1e480cb14c0027d6b617b7" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>setValuesFrom</name></member>
+      <member refid="classjam_1_1Model_1a12033159c1e0fb41d3712a322fc7f029" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>setValuesFrom</name></member>
+      <member refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>state</name></member>
+      <member refid="classjam_1_1Model_1a4a7f090d95e8fcf7f8baa0143710d263" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>storeValue</name></member>
+      <member refid="classjam_1_1Model_1a1c4cc6dd7b0b09deb102edf83bd082de" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>storeValue</name></member>
+      <member refid="classjam_1_1Model_1a6ec69ae045254c97f81b6e816d41cb71" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>toStrings</name></member>
+      <member refid="classjam_1_1Model_1aa5f8ef88be94cef63f41dc6895a00731" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>UniqueNodeMap</name></member>
+      <member refid="classjam_1_1Model_1a054cb31f8f0b13e8ea67953e5fa59a41" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>updateAdapterConnections</name></member>
+      <member refid="classjam_1_1Model_1a29adeb8420789ed0ab348a281cfb865a" prot="private" virt="non-virtual"><scope>ConfigModel</scope><name>valueTreeChanging</name></member>
+      <member refid="classjam_1_1Model_1af47cced4e2e104409035766e12796fd3" prot="public" virt="virtual"><scope>ConfigModel</scope><name>valueTreeChildAdded</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1a5fb2f9f798c9ebb48235ba15759fd48b" prot="public" virt="virtual"><scope>ConfigModel</scope><name>valueTreeChildOrderChanged</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1a09dc85f9c71389f2801c9a7bc582ae1b" prot="public" virt="virtual"><scope>ConfigModel</scope><name>valueTreeChildRemoved</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1a2e39febd013de0ff7da23a5b574055db" prot="public" virt="virtual"><scope>ConfigModel</scope><name>valueTreeParentChanged</name></member>
+      <member refid="classjam_1_1Model_1ab664f3dda27392cd40724b87549d0b6c" prot="public" virt="virtual"><scope>ConfigModel</scope><name>valueTreePropertyChanged</name></member>
+      <member refid="classjam_1_1Model_1a51c3ae7bee8cfe7096ca93c13355c27a" prot="public" virt="virtual"><scope>ConfigModel</scope><name>valueTreeRedirected</name></member>
+      <member refid="classjam_1_1Model_1a5e0284f87a2a71c84edd644b75f4d07f" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>writeToXml</name></member>
       <member refid="class_config_model_1aad7d3415bff3619255ef5f72b7f7b1ad" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>~ConfigModel</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1ab78745617b47f3b12726c0de220e8d9b" prot="public" virt="virtual"><scope>ConfigModel</scope><name>~Listener</name></member>
+      <member refid="classjam_1_1Model_1afb01105d951530920a004ca01b5c54c1" prot="public" virt="non-virtual"><scope>ConfigModel</scope><name>~Model</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

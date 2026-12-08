@@ -118,7 +118,6 @@ extern const jam::Identifier editorVerticalPadding;
 extern const jam::Identifier bannerRows;
 extern const jam::Identifier descriptionIndent;
 extern const jam::Identifier spinner;
-extern const jam::Identifier spinnerInterval;
 extern const jam::Identifier header;
 extern const jam::Identifier separator;
 extern const jam::Identifier workingTreeDescription;

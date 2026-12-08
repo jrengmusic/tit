@@ -10,7 +10,7 @@
         <name>getRowDelta</name>
         <qualifiedname>ListNavigation::getRowDelta</qualifiedname>
         <param>
-          <type>const juce::KeyPress &amp;</type>
+          <type>const <ref refid="classjuce_1_1KeyPress" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::KeyPress</ref> &amp;</type>
           <declname>key</declname>
         </param>
         <briefdescription>
@@ -32,7 +32,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/ListNavigation.h" line="22" column="5" declfile="Source/ListNavigation.h" declline="22" declcolumn="5"/>
+        <location file="ListNavigation.cpp" line="7" column="5" bodyfile="ListNavigation.cpp" bodystart="7" bodyend="19" declfile="ListNavigation.h" declline="22" declcolumn="5"/>
+        <references refid="classjuce_1_1KeyPress_1aabde953b5d66d93e89af4c579dc010c8">juce::KeyPress::downKey</references>
+        <references refid="namespace_list_navigation_1aef3e5d0c35447d2167d40d5531073882" compoundref="_list_navigation_8cpp" startline="7" endline="19">getRowDelta</references>
+        <references refid="structChars_1a7bdda74cd2d495339597426fd9213832">Chars::lowerJ</references>
+        <references refid="structChars_1ab844ee67cda6a13414b30a06ee4e2ab2">Chars::lowerK</references>
+        <references refid="classjuce_1_1KeyPress_1a31d8ad7937707465ddac3628b973a778">juce::KeyPress::upKey</references>
+        <referencedby refid="namespace_list_navigation_1aef3e5d0c35447d2167d40d5531073882" compoundref="_list_navigation_8cpp" startline="7" endline="19">getRowDelta</referencedby>
+        <referencedby refid="class_branch_view_1_1_list_pane_1a2acb4e2e8517c5b877e13f17f169da99" compoundref="_branch_view_8cpp" startline="51" endline="60">BranchView::ListPane::keyPressed</referencedby>
+        <referencedby refid="class_conflict_view_1_1_files_pane_1a1240a86e292b8f578bafdbde4544d091" compoundref="_conflict_view_8cpp" startline="51" endline="60">ConflictView::FilesPane::keyPressed</referencedby>
+        <referencedby refid="class_files_pane_1a2c6e1c41d99494a6190a36aeca1fb2a6" compoundref="_files_pane_8cpp" startline="117" endline="135">FilesPane::keyPressed</referencedby>
+        <referencedby refid="class_rebase_view_1a7c2792598c33423054af3a41f78ec7f1" compoundref="_rebase_view_8cpp" startline="42" endline="51">RebaseView::keyPressed</referencedby>
+        <referencedby refid="class_timeline_pane_1ab9beab43ac3ae67f54c73a585b1e9a55" compoundref="_timeline_pane_8cpp" startline="77" endline="92">TimelinePane::keyPressed</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -40,6 +51,6 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="Source/ListNavigation.h" line="10" column="1"/>
+    <location file="ListNavigation.cpp" line="3" column="1"/>
   </compounddef>
 </doxygen>

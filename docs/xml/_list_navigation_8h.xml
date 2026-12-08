@@ -3,9 +3,15 @@
   <compounddef id="_list_navigation_8h" kind="file" language="C++">
     <compoundname>ListNavigation.h</compoundname>
     <includes local="no">JuceHeader.h</includes>
+    <includedby refid="_branch_view_8cpp" local="yes">BranchView.cpp</includedby>
+    <includedby refid="_conflict_view_8cpp" local="yes">ConflictView.cpp</includedby>
+    <includedby refid="_files_pane_8cpp" local="yes">FilesPane.cpp</includedby>
+    <includedby refid="_list_navigation_8cpp" local="yes">ListNavigation.cpp</includedby>
+    <includedby refid="_rebase_view_8cpp" local="yes">RebaseView.cpp</includedby>
+    <includedby refid="_timeline_pane_8cpp" local="yes">TimelinePane.cpp</includedby>
     <incdepgraph>
       <node id="1">
-        <label>Source/ListNavigation.h</label>
+        <label>ListNavigation.h</label>
         <link refid="_list_navigation_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
@@ -14,6 +20,48 @@
         <label>JuceHeader.h</label>
       </node>
     </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>BranchView.cpp</label>
+        <link refid="_branch_view_8cpp"/>
+      </node>
+      <node id="3">
+        <label>ConflictView.cpp</label>
+        <link refid="_conflict_view_8cpp"/>
+      </node>
+      <node id="4">
+        <label>FilesPane.cpp</label>
+        <link refid="_files_pane_8cpp"/>
+      </node>
+      <node id="5">
+        <label>ListNavigation.cpp</label>
+        <link refid="_list_navigation_8cpp"/>
+      </node>
+      <node id="1">
+        <label>ListNavigation.h</label>
+        <link refid="_list_navigation_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>RebaseView.cpp</label>
+        <link refid="_rebase_view_8cpp"/>
+      </node>
+      <node id="7">
+        <label>TimelinePane.cpp</label>
+        <link refid="_timeline_pane_8cpp"/>
+      </node>
+    </invincdepgraph>
     <innernamespace refid="namespace_list_navigation">ListNavigation</innernamespace>
     <briefdescription>
 <para>Shared keyboard row-navigation helper for list and tree panes. </para>
@@ -30,10 +78,10 @@
 <codeline lineno="14"><highlight class="normal">{</highlight></codeline>
 <codeline lineno="15"><highlight class="normal"></highlight><highlight class="comment">/*____________________________________________________________________________*/</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="16"><highlight class="normal"></highlight></codeline>
-<codeline lineno="22" refid="namespace_list_navigation_1aef3e5d0c35447d2167d40d5531073882" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="namespace_list_navigation_1aef3e5d0c35447d2167d40d5531073882" kindref="member">getRowDelta</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>juce::KeyPress&amp;<sp/>key)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="namespace_list_navigation_1aef3e5d0c35447d2167d40d5531073882" kindref="member">getRowDelta</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>juce::KeyPress&amp;<sp/>key)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="23"><highlight class="normal"></highlight></codeline>
 <codeline lineno="25"><highlight class="normal">}</highlight><highlight class="comment">//<sp/>namespace<sp/>ListNavigation</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
-    <location file="Source/ListNavigation.h"/>
+    <location file="ListNavigation.h"/>
   </compounddef>
 </doxygen>

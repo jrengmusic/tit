@@ -2,6 +2,7 @@
 
 MenuView::MenuView()
     : jam::Model::Component<MenuView> (TITModel::getInstance()->state)
+    , spinner ([this] { list.repaint(); })
 {
     setOpaque (false);
     setInterceptsMouseClicks (false, false);
@@ -14,6 +15,9 @@ MenuView::MenuView()
 
     registerKeys();
     state.addListener (this);
+
+    valueTreePropertyChanged (state, Id::isCacheReady.toJuceIdentifier());
+
     updateContent();
 }
 
@@ -65,6 +69,9 @@ void MenuView::paintListBoxItem (int rowNumber, juce::Graphics& g, int width, in
 
         getLookAndFeel().drawPopupMenuItem (g, { 0, 0, width, height }, isSeparator, isActive, rowIsSelected,
                                             false, false, text, shortcut, nullptr, nullptr);
+
+        if (static_cast<int> (itemTree.getProperty (Id::command.toJuceIdentifier())) == map::CommandId::history and not isActive)
+            spinner.draw (g, static_cast<const jam::StyleCustom&> (getLookAndFeel()), juce::Rectangle<int> { 0, 0, width, height }.reduced (jam::StyleTerminal::popupMenuItemInsetCells, 0));
     }
 }
 
@@ -134,6 +141,14 @@ void MenuView::valueTreePropertyChanged (juce::ValueTree& tree, const juce::Iden
 {
     if (tree.hasType (jam::Identifier::toType (Id::menu).toJuceIdentifier()) and jam::Identifier { property } == Id::selectedIndex)
         updateContent();
+
+    if (tree == state and jam::Identifier { property } == Id::isCacheReady)
+    {
+        if (static_cast<bool> (state.getProperty (Id::isCacheReady.toJuceIdentifier())))
+            spinner.stop();
+        else
+            spinner.start();
+    }
 }
 
 void MenuView::valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree& child)

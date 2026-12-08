@@ -18,7 +18,7 @@ public:
     static constexpr int numPanes { static_cast<int> (map::ConflictPane::theirs) + 1 }; ///< Total panes (files + 3 versions).
     static constexpr int numVersions { static_cast<int> (map::ConflictPane::theirs) - static_cast<int> (map::ConflictPane::base) + 1 }; ///< Number of conflict version panes.
 
-    using VersionGetters = std::array<std::reference_wrapper<jam::Registry::Getters>, numVersions>; ///< Per-version PTY getter registries.
+    using VersionGetters = std::array<std::reference_wrapper<jam::TerminalProcessor::Getters>, numVersions>; ///< Per-version PTY getter registries.
     using VersionEvents = std::array<std::reference_wrapper<jam::Registry::Events>, numVersions>;   ///< Per-version PTY event registries.
 
     /**

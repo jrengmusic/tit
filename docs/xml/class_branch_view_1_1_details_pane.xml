@@ -17,11 +17,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="239" column="14" bodyfile="BranchView.cpp" bodystart="239" bodyend="-1"/>
-        <referencedby refid="class_branch_view_1_1_details_pane_1a3b7fc915558ffe3a95490ed93ad10d96" compoundref="_branch_view_8cpp" startline="199" endline="207">focusGained</referencedby>
-        <referencedby refid="class_branch_view_1_1_details_pane_1a4b58ec1db3ee34b56f8198483fa0f2b6" compoundref="_branch_view_8cpp" startline="210" endline="217">initialise</referencedby>
-        <referencedby refid="class_branch_view_1_1_details_pane_1a2cea235ae7f3c555b7c210962d96c0b1" compoundref="_branch_view_8cpp" startline="193" endline="197">resized</referencedby>
-        <referencedby refid="class_branch_view_1_1_details_pane_1ae4ec8f0e99a8f3304fd4af0ad3d3479e" compoundref="_branch_view_8cpp" startline="231" endline="237">setContent</referencedby>
+        <location file="BranchView.cpp" line="206" column="14" bodyfile="BranchView.cpp" bodystart="206" bodyend="-1"/>
+        <referencedby refid="class_branch_view_1_1_details_pane_1a3b7fc915558ffe3a95490ed93ad10d96" compoundref="_branch_view_8cpp" startline="166" endline="174">focusGained</referencedby>
+        <referencedby refid="class_branch_view_1_1_details_pane_1a4b58ec1db3ee34b56f8198483fa0f2b6" compoundref="_branch_view_8cpp" startline="177" endline="184">initialise</referencedby>
+        <referencedby refid="class_branch_view_1_1_details_pane_1a2cea235ae7f3c555b7c210962d96c0b1" compoundref="_branch_view_8cpp" startline="160" endline="164">resized</referencedby>
+        <referencedby refid="class_branch_view_1_1_details_pane_1ae4ec8f0e99a8f3304fd4af0ad3d3479e" compoundref="_branch_view_8cpp" startline="198" endline="204">setContent</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -49,9 +49,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="176" column="5" bodyfile="BranchView.cpp" bodystart="176" bodyend="180"/>
-        <references refid="class_branch_view_1_1_details_pane_1a4b58ec1db3ee34b56f8198483fa0f2b6" compoundref="_branch_view_8cpp" startline="210" endline="217">initialise</references>
-        <references refid="classjam_1_1PaneComponent_1a22550c599d596267655975cd4e388eab">jam::PaneComponent::PaneComponent</references>
+        <location file="BranchView.cpp" line="143" column="5" bodyfile="BranchView.cpp" bodystart="143" bodyend="147"/>
+        <references refid="class_branch_view_1_1_details_pane_1a4b58ec1db3ee34b56f8198483fa0f2b6" compoundref="_branch_view_8cpp" startline="177" endline="184">initialise</references>
+        <references refid="classjam_1_1PaneComponent_1a97abd7687ce5e0267f7817c82f016884">jam::PaneComponent::PaneComponent</references>
       </memberdef>
       <memberdef kind="function" id="class_branch_view_1_1_details_pane_1a9c5b70e842c8ebcb567456d4f62490fd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -73,9 +73,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="182" column="5" bodyfile="BranchView.cpp" bodystart="182" bodyend="186"/>
-        <references refid="class_branch_view_1_1_details_pane_1a4b58ec1db3ee34b56f8198483fa0f2b6" compoundref="_branch_view_8cpp" startline="210" endline="217">initialise</references>
-        <references refid="classjam_1_1PaneComponent_1a22550c599d596267655975cd4e388eab">jam::PaneComponent::PaneComponent</references>
+        <location file="BranchView.cpp" line="149" column="5" bodyfile="BranchView.cpp" bodystart="149" bodyend="153"/>
+        <references refid="class_branch_view_1_1_details_pane_1a4b58ec1db3ee34b56f8198483fa0f2b6" compoundref="_branch_view_8cpp" startline="177" endline="184">initialise</references>
+        <references refid="classjam_1_1PaneComponent_1a97abd7687ce5e0267f7817c82f016884">jam::PaneComponent::PaneComponent</references>
       </memberdef>
       <memberdef kind="function" id="class_branch_view_1_1_details_pane_1a328372890feb65abfe312622454df115" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -89,7 +89,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="188" column="5" bodyfile="BranchView.cpp" bodystart="188" bodyend="191"/>
+        <location file="BranchView.cpp" line="155" column="5" bodyfile="BranchView.cpp" bodystart="155" bodyend="158"/>
         <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
         <references refid="classjuce_1_1ValueTree_1adb77c358216105c3b9c695269025a909">juce::ValueTree::removeListener</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
@@ -107,8 +107,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="193" column="10" bodyfile="BranchView.cpp" bodystart="193" bodyend="197"/>
-        <references refid="class_branch_view_1_1_details_pane_1a57ad6699d7cc30e480748f23376a5889" compoundref="_branch_view_8cpp" startline="239">details</references>
+        <location file="BranchView.cpp" line="160" column="10" bodyfile="BranchView.cpp" bodystart="160" bodyend="164"/>
+        <references refid="class_branch_view_1_1_details_pane_1a57ad6699d7cc30e480748f23376a5889" compoundref="_branch_view_8cpp" startline="206">details</references>
         <references refid="classjam_1_1PaneComponent_1aa2f98602e5de8731ef435da1db0e7f5f">jam::PaneComponent::getContentBounds</references>
         <references refid="classjam_1_1PaneComponent_1aaa56e52c9257cb73b80b40b144da948e">jam::PaneComponent::resized</references>
         <references refid="classjuce_1_1Component_1ab0878fbc1094b820133124bdd2452630">juce::Component::setBounds</references>
@@ -130,16 +130,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="199" column="10" bodyfile="BranchView.cpp" bodystart="199" bodyend="207"/>
-        <references refid="class_branch_view_1_1_details_pane_1a57ad6699d7cc30e480748f23376a5889" compoundref="_branch_view_8cpp" startline="239">details</references>
-        <references refid="namespaceId_1ae2fa470e662b7e61c0c36e56e37edacd">Id::focusedPane</references>
+        <location file="BranchView.cpp" line="166" column="10" bodyfile="BranchView.cpp" bodystart="166" bodyend="174"/>
+        <references refid="class_branch_view_1_1_details_pane_1a57ad6699d7cc30e480748f23376a5889" compoundref="_branch_view_8cpp" startline="206">details</references>
+        <references refid="namespaceId_1a1d7503b21dc83054f172bd0d4105d000">Id::focusedPane</references>
         <references refid="classjam_1_1PaneComponent_1ab9b78578c5a48794d2df689fbdbaf03a">jam::PaneComponent::focusGained</references>
         <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
         <references refid="classjuce_1_1Component_1a5d3e328e9134d2a336d649b2657bb8d8">juce::Component::grabKeyboardFocus</references>
         <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
         <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa51fa46b94d5115180d24b02f65ed3481" compoundref="_identifiers_8h" startline="317">map::Pane::text</references>
+        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa51fa46b94d5115180d24b02f65ed3481" compoundref="_identifiers_8h" startline="325">map::Pane::text</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -155,18 +156,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="210" column="10" bodyfile="BranchView.cpp" bodystart="210" bodyend="217"/>
+        <location file="BranchView.cpp" line="177" column="10" bodyfile="BranchView.cpp" bodystart="177" bodyend="184"/>
         <references refid="classjuce_1_1Component_1a7cc925a367e95b3807255f8b4a94dddd">juce::Component::addAndMakeVisible</references>
         <references refid="classjuce_1_1ValueTree_1a91ef4df4f2007e83b137a65b5ea59124">juce::ValueTree::addListener</references>
-        <references refid="class_branch_view_1_1_details_pane_1a57ad6699d7cc30e480748f23376a5889" compoundref="_branch_view_8cpp" startline="239">details</references>
+        <references refid="class_branch_view_1_1_details_pane_1a57ad6699d7cc30e480748f23376a5889" compoundref="_branch_view_8cpp" startline="206">details</references>
         <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
-        <references refid="class_branch_view_1_1_details_pane_1ae4ec8f0e99a8f3304fd4af0ad3d3479e" compoundref="_branch_view_8cpp" startline="231" endline="237">setContent</references>
+        <references refid="class_branch_view_1_1_details_pane_1ae4ec8f0e99a8f3304fd4af0ad3d3479e" compoundref="_branch_view_8cpp" startline="198" endline="204">setContent</references>
         <references refid="classjuce_1_1Component_1a8a7af7334f6136ed745b82a1b55d93d1">juce::Component::setName</references>
         <references refid="classjuce_1_1Component_1ab7ddcb4bf8a7c6534f6e1d9a22e6330b">juce::Component::setWantsKeyboardFocus</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
-        <references refid="structtext_1_1_branch_1ae7fa67def30f09926551565b3dcb9e23" compoundref="_text_8h" startline="198" endline="198">text::Branch::tipHeading</references>
-        <referencedby refid="class_branch_view_1_1_details_pane_1a9c5b70e842c8ebcb567456d4f62490fd" compoundref="_branch_view_8cpp" startline="182" endline="186">DetailsPane</referencedby>
-        <referencedby refid="class_branch_view_1_1_details_pane_1a2df1330b7e6e6b02c98f07723fc734cb" compoundref="_branch_view_8cpp" startline="176" endline="180">DetailsPane</referencedby>
+        <references refid="structtext_1_1_branch_1ae7fa67def30f09926551565b3dcb9e23" compoundref="_text_8h" startline="204" endline="204">text::Branch::tipHeading</references>
+        <referencedby refid="class_branch_view_1_1_details_pane_1a9c5b70e842c8ebcb567456d4f62490fd" compoundref="_branch_view_8cpp" startline="149" endline="153">DetailsPane</referencedby>
+        <referencedby refid="class_branch_view_1_1_details_pane_1a2df1330b7e6e6b02c98f07723fc734cb" compoundref="_branch_view_8cpp" startline="143" endline="147">DetailsPane</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_branch_view_1_1_details_pane_1a929a0a41ed992afcebd070c5ca42b84e" prot="private" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -189,13 +190,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="219" column="10" bodyfile="BranchView.cpp" bodystart="219" bodyend="223"/>
-        <references refid="namespaceId_1af9b6c18dc68649d33a866189cc4554fe" compoundref="_generated_8cpp" startline="76" endline="76">Id::branches</references>
+        <location file="BranchView.cpp" line="186" column="10" bodyfile="BranchView.cpp" bodystart="186" bodyend="190"/>
+        <references refid="namespaceId_1a97a1a15636c74fc867a0c6989527f21d" compoundref="_generated_8cpp" startline="74" endline="74">Id::branches</references>
         <references refid="classjuce_1_1ValueTree_1a21ae8143e7abb766a9a3b4961d74be2b">juce::ValueTree::hasType</references>
-        <references refid="namespaceId_1a87a14765b01e623627392462616f3b8d">Id::mode</references>
-        <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="57" endline="57">Id::selectedIndex</references>
-        <references refid="class_branch_view_1_1_details_pane_1ae4ec8f0e99a8f3304fd4af0ad3d3479e" compoundref="_branch_view_8cpp" startline="231" endline="237">setContent</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <references refid="namespaceId_1a4eb643db5dff4fc93871408b171de512">Id::mode</references>
+        <references refid="namespaceId_1ae7569a260cf07733cc72fab731ead816" compoundref="_generated_8cpp" startline="56" endline="56">Id::selectedIndex</references>
+        <references refid="class_branch_view_1_1_details_pane_1ae4ec8f0e99a8f3304fd4af0ad3d3479e" compoundref="_branch_view_8cpp" startline="198" endline="204">setContent</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
       </memberdef>
       <memberdef kind="function" id="class_branch_view_1_1_details_pane_1a4a0dfc24ad7cc958f7eceddd1eca11c9" prot="private" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -217,10 +219,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="225" column="10" bodyfile="BranchView.cpp" bodystart="225" bodyend="229"/>
-        <references refid="namespaceId_1af9b6c18dc68649d33a866189cc4554fe" compoundref="_generated_8cpp" startline="76" endline="76">Id::branches</references>
-        <references refid="class_branch_view_1_1_details_pane_1ae4ec8f0e99a8f3304fd4af0ad3d3479e" compoundref="_branch_view_8cpp" startline="231" endline="237">setContent</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <location file="BranchView.cpp" line="192" column="10" bodyfile="BranchView.cpp" bodystart="192" bodyend="196"/>
+        <references refid="namespaceId_1a97a1a15636c74fc867a0c6989527f21d" compoundref="_generated_8cpp" startline="74" endline="74">Id::branches</references>
+        <references refid="class_branch_view_1_1_details_pane_1ae4ec8f0e99a8f3304fd4af0ad3d3479e" compoundref="_branch_view_8cpp" startline="198" endline="204">setContent</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
       </memberdef>
       <memberdef kind="function" id="class_branch_view_1_1_details_pane_1ae4ec8f0e99a8f3304fd4af0ad3d3479e" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -234,20 +237,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="231" column="10" bodyfile="BranchView.cpp" bodystart="231" bodyend="237"/>
-        <references refid="namespaceId_1af9b6c18dc68649d33a866189cc4554fe" compoundref="_generated_8cpp" startline="76" endline="76">Id::branches</references>
-        <references refid="class_branch_view_1_1_details_pane_1a57ad6699d7cc30e480748f23376a5889" compoundref="_branch_view_8cpp" startline="239">details</references>
+        <location file="BranchView.cpp" line="198" column="10" bodyfile="BranchView.cpp" bodystart="198" bodyend="204"/>
+        <references refid="namespaceId_1a97a1a15636c74fc867a0c6989527f21d" compoundref="_generated_8cpp" startline="74" endline="74">Id::branches</references>
+        <references refid="class_branch_view_1_1_details_pane_1a57ad6699d7cc30e480748f23376a5889" compoundref="_branch_view_8cpp" startline="206">details</references>
         <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
         <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
-        <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="57" endline="57">Id::selectedIndex</references>
-        <references refid="class_text_view_1aa4ccea1317f6df732f402ecc9b9d2156" compoundref="_text_view_8cpp" startline="19" endline="26">TextView::setText</references>
+        <references refid="namespaceId_1ae7569a260cf07733cc72fab731ead816" compoundref="_generated_8cpp" startline="56" endline="56">Id::selectedIndex</references>
+        <references refid="class_text_view_1a209f38cadd6021528367e40ccd595ed2" compoundref="_text_view_8cpp" startline="19" endline="28">TextView::setText</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
-        <references refid="namespaceId_1a287c150cdfda5a8e2deb30b6d987d638">Id::text</references>
-        <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <referencedby refid="class_branch_view_1_1_details_pane_1a4b58ec1db3ee34b56f8198483fa0f2b6" compoundref="_branch_view_8cpp" startline="210" endline="217">initialise</referencedby>
-        <referencedby refid="class_branch_view_1_1_details_pane_1a4a0dfc24ad7cc958f7eceddd1eca11c9" compoundref="_branch_view_8cpp" startline="225" endline="229">valueTreeChildAdded</referencedby>
-        <referencedby refid="class_branch_view_1_1_details_pane_1a929a0a41ed992afcebd070c5ca42b84e" compoundref="_branch_view_8cpp" startline="219" endline="223">valueTreePropertyChanged</referencedby>
+        <references refid="namespaceId_1abfd2ca51157cc2206332942af190fecf">Id::text</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
+        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <referencedby refid="class_branch_view_1_1_details_pane_1a4b58ec1db3ee34b56f8198483fa0f2b6" compoundref="_branch_view_8cpp" startline="177" endline="184">initialise</referencedby>
+        <referencedby refid="class_branch_view_1_1_details_pane_1a4a0dfc24ad7cc958f7eceddd1eca11c9" compoundref="_branch_view_8cpp" startline="192" endline="196">valueTreeChildAdded</referencedby>
+        <referencedby refid="class_branch_view_1_1_details_pane_1a929a0a41ed992afcebd070c5ca42b84e" compoundref="_branch_view_8cpp" startline="186" endline="190">valueTreePropertyChanged</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -298,16 +302,16 @@
         </childnode>
         <childnode refid="7" relation="private-inheritance">
         </childnode>
-        <childnode refid="19" relation="usage">
+        <childnode refid="21" relation="usage">
           <edgelabel>details</edgelabel>
         </childnode>
       </node>
-      <node id="19">
+      <node id="21">
         <label>TextView</label>
         <link refid="class_text_view"/>
         <childnode refid="4" relation="public-inheritance">
         </childnode>
-        <childnode refid="20" relation="usage">
+        <childnode refid="22" relation="usage">
           <edgelabel>editor</edgelabel>
         </childnode>
       </node>
@@ -319,215 +323,275 @@
         <childnode refid="10" relation="usage">
           <edgelabel>entries</edgelabel>
         </childnode>
-        <childnode refid="11" relation="usage">
+        <childnode refid="12" relation="usage">
           <edgelabel>types</edgelabel>
         </childnode>
       </node>
-      <node id="49">
+      <node id="11">
+        <label>jam::Array&lt; Bucket &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="53">
         <label>jam::Array&lt; float &gt;</label>
         <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="9" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="48">
+      <node id="52">
         <label>jam::Array&lt; int &gt;</label>
         <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="9" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="47">
+      <node id="51">
         <label>jam::Array&lt; jam::Document::Index::Entry * &gt;</label>
         <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="9" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="41">
+      <node id="45">
         <label>jam::Array&lt; jam::Document::Property&lt; Value &gt; &gt;</label>
         <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="9" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="38">
+      <node id="42">
         <label>jam::Array&lt; size_t &gt;</label>
         <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="9" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="42">
+      <node id="46">
         <label>jam::Array&lt; std::tuple&lt; size_t, int, int &gt; &gt;</label>
         <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="9" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="32">
+      <node id="35">
         <label>jam::Array&lt; std::unique_ptr&lt; ObjectClass &gt; &gt;</label>
         <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="9" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="30">
+      <node id="14">
+        <label>jam::CriticalSection</label>
+        <link refid="classjam_1_1CriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="15" relation="usage">
+          <edgelabel>mutex</edgelabel>
+        </childnode>
+      </node>
+      <node id="33">
         <label>jam::Document</label>
         <link refid="structjam_1_1Document" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="31" relation="usage">
+        <childnode refid="34" relation="usage">
           <edgelabel>elements</edgelabel>
         </childnode>
-        <childnode refid="33" relation="usage">
+        <childnode refid="36" relation="usage">
           <edgelabel>arena</edgelabel>
         </childnode>
-        <childnode refid="36" relation="usage">
+        <childnode refid="40" relation="usage">
           <edgelabel>source</edgelabel>
         </childnode>
-        <childnode refid="38" relation="usage">
+        <childnode refid="42" relation="usage">
           <edgelabel>lineOffsets</edgelabel>
         </childnode>
-        <childnode refid="39" relation="usage">
+        <childnode refid="43" relation="usage">
           <edgelabel>root</edgelabel>
         </childnode>
-        <childnode refid="42" relation="usage">
+        <childnode refid="46" relation="usage">
           <edgelabel>nameTokens</edgelabel>
         </childnode>
       </node>
-      <node id="39">
+      <node id="43">
         <label>jam::Document::Element</label>
         <link refid="structjam_1_1Document_1_1Element" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="40" relation="usage">
+        <childnode refid="44" relation="usage">
           <edgelabel>id</edgelabel>
         </childnode>
-        <childnode refid="39" relation="usage">
+        <childnode refid="43" relation="usage">
           <edgelabel>firstChild</edgelabel>
           <edgelabel>lastChild</edgelabel>
           <edgelabel>nextSibling</edgelabel>
           <edgelabel>parent</edgelabel>
           <edgelabel>previousSibling</edgelabel>
         </childnode>
-        <childnode refid="41" relation="usage">
+        <childnode refid="45" relation="usage">
           <edgelabel>properties</edgelabel>
         </childnode>
       </node>
-      <node id="44">
+      <node id="48">
         <label>jam::Document::Index</label>
         <link refid="structjam_1_1Document_1_1Index" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="45" relation="usage">
+        <childnode refid="49" relation="usage">
           <edgelabel>entries</edgelabel>
         </childnode>
-        <childnode refid="46" relation="usage">
+        <childnode refid="50" relation="usage">
           <edgelabel>root</edgelabel>
         </childnode>
       </node>
-      <node id="46">
+      <node id="50">
         <label>jam::Document::Index::Entry</label>
         <link refid="structjam_1_1Document_1_1Index_1_1Entry" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="47" relation="usage">
+        <childnode refid="51" relation="usage">
           <edgelabel>children</edgelabel>
         </childnode>
-        <childnode refid="48" relation="usage">
+        <childnode refid="52" relation="usage">
           <edgelabel>numLines</edgelabel>
           <edgelabel>numRows</edgelabel>
         </childnode>
-        <childnode refid="49" relation="usage">
+        <childnode refid="53" relation="usage">
           <edgelabel>numPixels</edgelabel>
         </childnode>
-        <childnode refid="39" relation="usage">
+        <childnode refid="43" relation="usage">
           <edgelabel>line</edgelabel>
         </childnode>
       </node>
-      <node id="101">
-        <label>jam::Function::Map&lt; int, modeCallbackCapacity, bool(jam::TextEditor &amp;, const juce::KeyPress &amp;)&gt;</label>
-        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="102" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="103">
-        <label>jam::Function::Map&lt; int, modeCallbackCapacity, juce::Rectangle&lt; float &gt;(const jam::TextEditor &amp;)&gt;</label>
-        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="102" relation="public-inheritance">
-        </childnode>
+      <node id="9">
+        <label>jam::DummyCriticalSection</label>
+        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
       <node id="104">
-        <label>jam::Function::Map&lt; int, modeCallbackCapacity, void(jam::TextEditor &amp;)&gt;</label>
+        <label>jam::Function::Map&lt; int, modeCallbackCapacity, bool(jam::TextEditor &amp;, const juce::KeyPress &amp;)&gt;</label>
         <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="102" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="105">
-        <label>jam::Function::Map&lt; int, modeCallbackCapacity, void(juce::Graphics &amp;, const jam::TextEditor &amp;)&gt;</label>
-        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="102" relation="public-inheritance">
+        <childnode refid="105" relation="public-inheritance">
         </childnode>
       </node>
       <node id="106">
-        <label>jam::HashMap&lt; Key, void, HashFn, KeyEqual, AllocatorOrContainer, Bucket, BucketContainer, false &gt;&lt; int &gt;</label>
+        <label>jam::Function::Map&lt; int, modeCallbackCapacity, juce::Rectangle&lt; float &gt;(const jam::TextEditor &amp;)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="105" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="107">
+        <label>jam::Function::Map&lt; int, modeCallbackCapacity, void(jam::TextEditor &amp;)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="105" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="108">
+        <label>jam::Function::Map&lt; int, modeCallbackCapacity, void(juce::Graphics &amp;, const jam::TextEditor &amp;)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="105" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="109">
+        <label>jam::HashMap&lt; Key, void, HashFn, KeyEqual, Bucket, false &gt;&lt; int &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="102">
+      <node id="105">
         <label>jam::HashMap&lt; KeyType, std::variant&lt; Overload&lt; KeyType, capacity, Signatures &gt;::Slot... &gt; &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
-      <node id="50">
+      <node id="54">
         <label>jam::HashMap&lt; const jam::Document::Element *, jam::Array&lt; jam::GlyphArrangement::Run &gt; &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="51">
-        <label>jam::HashMap&lt; const jam::Document::Element *, jam::AttributedGraphics &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="90">
-        <label>jam::HashMap&lt; int, int &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="18">
-        <label>jam::HashMap&lt; int, juce::Justification &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="17">
-        <label>jam::HashMap&lt; int, std::unique_ptr&lt; jam::ButtonMenu &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="11">
-        <label>jam::HashMap&lt; juce::Identifier, jam::AnyMap::Trait &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="14">
-        <label>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; ParameterAdapter &gt; &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="10">
-        <label>jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; void, Deleter &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
       <node id="55">
+        <label>jam::HashMap&lt; const jam::Document::Element *, jam::AttributedGraphics &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="93">
+        <label>jam::HashMap&lt; int, int &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="20">
+        <label>jam::HashMap&lt; int, juce::Justification &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="19">
+        <label>jam::HashMap&lt; int, std::unique_ptr&lt; jam::ButtonMenu &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="12">
+        <label>jam::HashMap&lt; jam::Identifier, jam::AnyMap::Trait &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="16">
+        <label>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, std::unique_ptr&lt; ParameterAdapter &gt; &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="10">
+        <label>jam::HashMap&lt; jam::Identifier, std::unique_ptr&lt; void, Deleter &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="59">
         <label>jam::HashMap&lt; juce::int64, jam::AttributedString::Link &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
-      <node id="70">
+      <node id="74">
         <label>jam::HashMap&lt; juce::int64, juce::URL &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
-      <node id="80">
+      <node id="44">
+        <label>jam::Identifier</label>
+        <link refid="classjam_1_1Identifier" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="44" relation="usage">
+          <edgelabel>null</edgelabel>
+        </childnode>
+        <childnode refid="37" relation="usage">
+          <edgelabel>entry</edgelabel>
+        </childnode>
+      </node>
+      <node id="84">
         <label>jam::ImagePreviewComponent</label>
         <link refid="classjam_1_1ImagePreviewComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="4" relation="public-inheritance">
         </childnode>
-        <childnode refid="24" relation="private-inheritance">
+        <childnode refid="26" relation="private-inheritance">
         </childnode>
         <childnode refid="7" relation="private-inheritance">
         </childnode>
-        <childnode refid="81" relation="usage">
+        <childnode refid="85" relation="usage">
           <edgelabel>placement</edgelabel>
         </childnode>
-        <childnode refid="12" relation="usage">
+        <childnode refid="13" relation="usage">
           <edgelabel>images</edgelabel>
         </childnode>
-        <childnode refid="82" relation="usage">
+        <childnode refid="86" relation="usage">
           <edgelabel>decodeJobs</edgelabel>
         </childnode>
-        <childnode refid="83" relation="usage">
+        <childnode refid="87" relation="usage">
           <edgelabel>frameJobs</edgelabel>
         </childnode>
-        <childnode refid="84" relation="usage">
+        <childnode refid="88" relation="usage">
           <edgelabel>previews</edgelabel>
         </childnode>
-        <childnode refid="85" relation="usage">
+        <childnode refid="89" relation="usage">
           <edgelabel>vBlankAttachment</edgelabel>
         </childnode>
       </node>
@@ -539,17 +603,17 @@
         <childnode refid="8" relation="usage">
           <edgelabel>params</edgelabel>
         </childnode>
-        <childnode refid="12" relation="usage">
+        <childnode refid="13" relation="usage">
           <edgelabel>state</edgelabel>
         </childnode>
-        <childnode refid="13" relation="usage">
+        <childnode refid="14" relation="usage">
           <edgelabel>valueTreeChanging</edgelabel>
         </childnode>
-        <childnode refid="14" relation="usage">
+        <childnode refid="16" relation="usage">
           <edgelabel>adapters</edgelabel>
         </childnode>
       </node>
-      <node id="21">
+      <node id="23">
         <label>jam::Model::Object</label>
         <link refid="structjam_1_1Model_1_1Object" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
@@ -562,31 +626,31 @@
           <edgelabel>model</edgelabel>
         </childnode>
       </node>
-      <node id="31">
+      <node id="34">
         <label>jam::Owner&lt; jam::Document::Element &gt;</label>
         <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="32" relation="usage">
+        <childnode refid="35" relation="usage">
           <edgelabel>entries</edgelabel>
         </childnode>
       </node>
-      <node id="45">
+      <node id="49">
         <label>jam::Owner&lt; jam::Document::Index::Entry &gt;</label>
         <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="32" relation="usage">
+        <childnode refid="35" relation="usage">
           <edgelabel>entries</edgelabel>
         </childnode>
       </node>
-      <node id="84">
+      <node id="88">
         <label>jam::Owner&lt; jam::ImagePreviewComponent::ImageFrames &gt;</label>
         <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="32" relation="usage">
+        <childnode refid="35" relation="usage">
           <edgelabel>entries</edgelabel>
         </childnode>
       </node>
-      <node id="69">
+      <node id="73">
         <label>jam::Owner&lt; juce::MemoryOutputStream &gt;</label>
         <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="32" relation="usage">
+        <childnode refid="35" relation="usage">
           <edgelabel>entries</edgelabel>
         </childnode>
       </node>
@@ -595,347 +659,357 @@
         <link refid="classjam_1_1PaneComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="3" relation="public-inheritance">
         </childnode>
-        <childnode refid="15" relation="usage">
+        <childnode refid="17" relation="usage">
           <edgelabel>segment</edgelabel>
         </childnode>
-        <childnode refid="17" relation="usage">
+        <childnode refid="19" relation="usage">
           <edgelabel>cornerMenus</edgelabel>
         </childnode>
-        <childnode refid="18" relation="usage">
+        <childnode refid="20" relation="usage">
           <edgelabel>cornerJustifications</edgelabel>
         </childnode>
       </node>
-      <node id="99">
+      <node id="102">
         <label>jam::SharedInstance&lt; jam::CommandManager &gt;</label>
         <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="16" relation="usage">
+        <childnode refid="18" relation="usage">
           <edgelabel>object</edgelabel>
         </childnode>
       </node>
-      <node id="83">
+      <node id="87">
         <label>jam::SharedInstance&lt; jam::ImagePreviewComponent::FrameJobs &gt;</label>
         <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="16" relation="usage">
+        <childnode refid="18" relation="usage">
           <edgelabel>object</edgelabel>
         </childnode>
       </node>
-      <node id="82">
+      <node id="86">
         <label>jam::SharedInstance&lt; juce::ThreadPool &gt;</label>
         <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="16" relation="usage">
+        <childnode refid="18" relation="usage">
           <edgelabel>object</edgelabel>
         </childnode>
       </node>
-      <node id="89">
+      <node id="28">
         <label>jam::SharedInstance&lt; map::EditorMode &gt;</label>
         <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="16" relation="usage">
+        <childnode refid="18" relation="usage">
           <edgelabel>object</edgelabel>
         </childnode>
       </node>
-      <node id="15">
+      <node id="17">
         <label>jam::SharedInstance&lt; map::Segment &gt;</label>
         <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="16" relation="usage">
+        <childnode refid="18" relation="usage">
           <edgelabel>object</edgelabel>
         </childnode>
       </node>
-      <node id="26">
+      <node id="29">
         <label>jam::SharedInstance&lt; map::TextEditorCommandId &gt;</label>
         <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="16" relation="usage">
+        <childnode refid="18" relation="usage">
           <edgelabel>object</edgelabel>
         </childnode>
       </node>
-      <node id="25">
+      <node id="27">
         <label>jam::SharedInstance&lt; map::VisualMode &gt;</label>
         <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="16" relation="usage">
+        <childnode refid="18" relation="usage">
           <edgelabel>object</edgelabel>
         </childnode>
       </node>
-      <node id="54">
+      <node id="37">
+        <label>jam::String</label>
+        <link refid="classjam_1_1String" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="38" relation="usage">
+          <edgelabel>storage</edgelabel>
+        </childnode>
+      </node>
+      <node id="58">
         <label>jam::TerminalHistory</label>
         <link refid="classjam_1_1TerminalHistory" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="55" relation="usage">
+        <childnode refid="59" relation="usage">
           <edgelabel>links</edgelabel>
         </childnode>
       </node>
-      <node id="66">
+      <node id="70">
         <label>jam::TerminalImageRecord</label>
         <link refid="classjam_1_1TerminalImageRecord" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="67" relation="usage">
+        <childnode refid="71" relation="usage">
           <edgelabel>imageData</edgelabel>
         </childnode>
       </node>
-      <node id="67">
+      <node id="71">
         <label>jam::TerminalRecordRing</label>
         <link refid="classjam_1_1TerminalRecordRing" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="48" relation="usage">
+        <childnode refid="52" relation="usage">
           <edgelabel>cycle</edgelabel>
         </childnode>
       </node>
-      <node id="60">
+      <node id="64">
         <label>jam::TerminalSwap</label>
         <link refid="classjam_1_1TerminalSwap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="61" relation="usage">
+        <childnode refid="65" relation="usage">
           <edgelabel>file</edgelabel>
         </childnode>
-        <childnode refid="66" relation="usage">
+        <childnode refid="70" relation="usage">
           <edgelabel>imageRecord</edgelabel>
         </childnode>
-        <childnode refid="67" relation="usage">
+        <childnode refid="71" relation="usage">
           <edgelabel>lines</edgelabel>
         </childnode>
-        <childnode refid="68" relation="usage">
+        <childnode refid="72" relation="usage">
           <edgelabel>slotExtents</edgelabel>
         </childnode>
-        <childnode refid="69" relation="usage">
+        <childnode refid="73" relation="usage">
           <edgelabel>liveOutputs</edgelabel>
         </childnode>
-        <childnode refid="48" relation="usage">
+        <childnode refid="52" relation="usage">
           <edgelabel>currentStarts</edgelabel>
           <edgelabel>previousStarts</edgelabel>
         </childnode>
       </node>
-      <node id="61">
+      <node id="65">
         <label>jam::TerminalSwapFile</label>
         <link refid="classjam_1_1TerminalSwapFile" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="62" relation="usage">
+        <childnode refid="66" relation="usage">
           <edgelabel>file</edgelabel>
         </childnode>
-        <childnode refid="63" relation="usage">
+        <childnode refid="67" relation="usage">
           <edgelabel>extents</edgelabel>
         </childnode>
       </node>
-      <node id="28">
+      <node id="31">
         <label>jam::TextBlock</label>
         <link refid="classjam_1_1TextBlock" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="29" relation="usage">
+        <childnode refid="32" relation="usage">
           <edgelabel>document</edgelabel>
         </childnode>
-        <childnode refid="43" relation="usage">
+        <childnode refid="47" relation="usage">
           <edgelabel>index</edgelabel>
         </childnode>
-        <childnode refid="50" relation="usage">
+        <childnode refid="54" relation="usage">
           <edgelabel>runs</edgelabel>
         </childnode>
-        <childnode refid="51" relation="usage">
+        <childnode refid="55" relation="usage">
           <edgelabel>graphics</edgelabel>
         </childnode>
       </node>
-      <node id="20">
+      <node id="22">
         <label>jam::TextEditor</label>
         <link refid="classjam_1_1TextEditor" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="4" relation="public-inheritance">
         </childnode>
-        <childnode refid="21" relation="public-inheritance">
-        </childnode>
-        <childnode refid="22" relation="public-inheritance">
-        </childnode>
         <childnode refid="23" relation="public-inheritance">
+        </childnode>
+        <childnode refid="24" relation="public-inheritance">
+        </childnode>
+        <childnode refid="25" relation="public-inheritance">
         </childnode>
         <childnode refid="7" relation="private-inheritance">
         </childnode>
-        <childnode refid="24" relation="private-inheritance">
-        </childnode>
-        <childnode refid="25" relation="usage">
-          <edgelabel>visualMode</edgelabel>
-        </childnode>
-        <childnode refid="26" relation="usage">
-          <edgelabel>textEditorCommandId</edgelabel>
+        <childnode refid="26" relation="private-inheritance">
         </childnode>
         <childnode refid="27" relation="usage">
-          <edgelabel>history</edgelabel>
+          <edgelabel>visualMode</edgelabel>
         </childnode>
         <childnode refid="28" relation="usage">
+          <edgelabel>editorMode</edgelabel>
+        </childnode>
+        <childnode refid="29" relation="usage">
+          <edgelabel>textEditorCommandId</edgelabel>
+        </childnode>
+        <childnode refid="30" relation="usage">
+          <edgelabel>history</edgelabel>
+        </childnode>
+        <childnode refid="31" relation="usage">
           <edgelabel>live</edgelabel>
         </childnode>
-        <childnode refid="52" relation="usage">
+        <childnode refid="56" relation="usage">
           <edgelabel>undoManager</edgelabel>
         </childnode>
-        <childnode refid="54" relation="usage">
+        <childnode refid="58" relation="usage">
           <edgelabel>terminalHistory</edgelabel>
         </childnode>
-        <childnode refid="56" relation="usage">
+        <childnode refid="60" relation="usage">
           <edgelabel>liveJob</edgelabel>
         </childnode>
-        <childnode refid="74" relation="usage">
+        <childnode refid="78" relation="usage">
           <edgelabel>historyJob</edgelabel>
         </childnode>
-        <childnode refid="12" relation="usage">
+        <childnode refid="13" relation="usage">
           <edgelabel>images</edgelabel>
           <edgelabel>terminal</edgelabel>
         </childnode>
-        <childnode refid="77" relation="usage">
+        <childnode refid="81" relation="usage">
           <edgelabel>heldImage</edgelabel>
           <edgelabel>mode</edgelabel>
         </childnode>
-        <childnode refid="78" relation="usage">
+        <childnode refid="82" relation="usage">
           <edgelabel>content</edgelabel>
         </childnode>
-        <childnode refid="79" relation="usage">
+        <childnode refid="83" relation="usage">
           <edgelabel>preview</edgelabel>
         </childnode>
-        <childnode refid="88" relation="usage">
+        <childnode refid="92" relation="usage">
           <edgelabel>statusBar</edgelabel>
         </childnode>
-        <childnode refid="91" relation="usage">
+        <childnode refid="94" relation="usage">
           <edgelabel>gutter</edgelabel>
         </childnode>
-        <childnode refid="92" relation="usage">
+        <childnode refid="95" relation="usage">
           <edgelabel>viewport</edgelabel>
         </childnode>
-        <childnode refid="85" relation="usage">
+        <childnode refid="89" relation="usage">
           <edgelabel>vBlankAttachment</edgelabel>
         </childnode>
-        <childnode refid="99" relation="usage">
+        <childnode refid="102" relation="usage">
           <edgelabel>commandManager</edgelabel>
         </childnode>
-        <childnode refid="100" relation="usage">
+        <childnode refid="103" relation="usage">
           <edgelabel>blockJobs</edgelabel>
         </childnode>
-        <childnode refid="101" relation="usage">
+        <childnode refid="104" relation="usage">
           <edgelabel>keyInputs</edgelabel>
         </childnode>
-        <childnode refid="103" relation="usage">
+        <childnode refid="106" relation="usage">
           <edgelabel>carets</edgelabel>
         </childnode>
-        <childnode refid="104" relation="usage">
+        <childnode refid="107" relation="usage">
           <edgelabel>modeEntries</edgelabel>
         </childnode>
-        <childnode refid="105" relation="usage">
+        <childnode refid="108" relation="usage">
           <edgelabel>modePaints</edgelabel>
         </childnode>
-        <childnode refid="106" relation="usage">
+        <childnode refid="109" relation="usage">
           <edgelabel>statusBarHiddenModes</edgelabel>
           <edgelabel>textInputModes</edgelabel>
         </childnode>
       </node>
-      <node id="58">
+      <node id="62">
         <label>jam::TextEditor::BlockJob</label>
         <link refid="structjam_1_1TextEditor_1_1BlockJob" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="59" relation="public-inheritance">
+        <childnode refid="63" relation="public-inheritance">
         </childnode>
-        <childnode refid="20" relation="usage">
+        <childnode refid="22" relation="usage">
           <edgelabel>owner</edgelabel>
         </childnode>
-        <childnode refid="60" relation="usage">
+        <childnode refid="64" relation="usage">
           <edgelabel>swap</edgelabel>
         </childnode>
         <childnode refid="6" relation="usage">
           <edgelabel>terminalModel</edgelabel>
         </childnode>
-        <childnode refid="40" relation="usage">
+        <childnode refid="44" relation="usage">
           <edgelabel>terminalTag</edgelabel>
         </childnode>
-        <childnode refid="70" relation="usage">
+        <childnode refid="74" relation="usage">
           <edgelabel>directories</edgelabel>
         </childnode>
-        <childnode refid="71" relation="usage">
+        <childnode refid="75" relation="usage">
           <edgelabel>cwd</edgelabel>
         </childnode>
-        <childnode refid="28" relation="usage">
+        <childnode refid="31" relation="usage">
           <edgelabel>block</edgelabel>
         </childnode>
-        <childnode refid="72" relation="usage">
+        <childnode refid="76" relation="usage">
           <edgelabel>isFinished</edgelabel>
         </childnode>
       </node>
-      <node id="78">
+      <node id="82">
         <label>jam::TextEditor::Content</label>
         <link refid="structjam_1_1TextEditor_1_1Content" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="4" relation="public-inheritance">
         </childnode>
-        <childnode refid="20" relation="usage">
+        <childnode refid="22" relation="usage">
           <edgelabel>owner</edgelabel>
         </childnode>
       </node>
-      <node id="75">
+      <node id="79">
         <label>jam::TextEditor::HistoryJob</label>
         <link refid="structjam_1_1TextEditor_1_1HistoryJob" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="58" relation="public-inheritance">
+        <childnode refid="62" relation="public-inheritance">
         </childnode>
-        <childnode refid="76" relation="usage">
+        <childnode refid="80" relation="usage">
           <edgelabel>lines</edgelabel>
         </childnode>
-        <childnode refid="77" relation="usage">
+        <childnode refid="81" relation="usage">
           <edgelabel>heldLine</edgelabel>
         </childnode>
       </node>
-      <node id="57">
+      <node id="61">
         <label>jam::TextEditor::LiveJob</label>
         <link refid="structjam_1_1TextEditor_1_1LiveJob" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="58" relation="public-inheritance">
+        <childnode refid="62" relation="public-inheritance">
         </childnode>
-        <childnode refid="73" relation="usage">
+        <childnode refid="77" relation="usage">
           <edgelabel>liveSlots</edgelabel>
         </childnode>
       </node>
-      <node id="92">
+      <node id="95">
         <label>jam::TextEditor::Viewport</label>
         <link refid="structjam_1_1TextEditor_1_1Viewport" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="93" relation="public-inheritance">
+        <childnode refid="96" relation="public-inheritance">
         </childnode>
-        <childnode refid="20" relation="usage">
+        <childnode refid="22" relation="usage">
           <edgelabel>owner</edgelabel>
         </childnode>
       </node>
-      <node id="91">
+      <node id="94">
         <label>jam::TextEditorGutter</label>
         <link refid="classjam_1_1TextEditorGutter" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="4" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="88">
+      <node id="92">
         <label>jam::TextEditorStatusBar</label>
         <link refid="classjam_1_1TextEditorStatusBar" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="4" relation="public-inheritance">
         </childnode>
         <childnode refid="7" relation="private-inheritance">
         </childnode>
-        <childnode refid="12" relation="usage">
+        <childnode refid="13" relation="usage">
           <edgelabel>terminal</edgelabel>
         </childnode>
-        <childnode refid="89" relation="usage">
+        <childnode refid="28" relation="usage">
           <edgelabel>editorMode</edgelabel>
         </childnode>
-        <childnode refid="25" relation="usage">
+        <childnode refid="27" relation="usage">
           <edgelabel>visualMode</edgelabel>
         </childnode>
-        <childnode refid="90" relation="usage">
+        <childnode refid="93" relation="usage">
           <edgelabel>modeColours</edgelabel>
         </childnode>
       </node>
-      <node id="93">
+      <node id="96">
         <label>jam::Viewport</label>
         <link refid="classjam_1_1Viewport" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="94" relation="public-inheritance">
+        <childnode refid="97" relation="public-inheritance">
         </childnode>
-        <childnode refid="96" relation="usage">
+        <childnode refid="99" relation="usage">
           <edgelabel>updater</edgelabel>
         </childnode>
-        <childnode refid="98" relation="usage">
+        <childnode refid="101" relation="usage">
           <edgelabel>scrollTarget</edgelabel>
         </childnode>
       </node>
-      <node id="73">
+      <node id="77">
         <label>juce::AbstractFifo</label>
         <link refid="classjuce_1_1AbstractFifo" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="97">
+      <node id="100">
         <label>juce::AnimatorUpdater</label>
         <link refid="classjuce_1_1AnimatorUpdater" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="22">
+      <node id="24">
         <label>juce::ApplicationCommandTarget</label>
         <link refid="classjuce_1_1ApplicationCommandTarget" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="24">
+      <node id="26">
         <label>juce::AsyncUpdater</label>
         <link refid="classjuce_1_1AsyncUpdater" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="53">
+      <node id="57">
         <label>juce::ChangeBroadcaster</label>
         <link refid="classjuce_1_1ChangeBroadcaster" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
@@ -945,30 +1019,15 @@
         <childnode refid="5" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="87">
+      <node id="91">
         <label>juce::ComponentListener</label>
         <link refid="classjuce_1_1ComponentListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="86">
+      <node id="90">
         <label>juce::ComponentPeer::VBlankListener</label>
         <link refid="structjuce_1_1ComponentPeer_1_1VBlankListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="13">
-        <label>juce::CriticalSection</label>
-        <link refid="classjuce_1_1CriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="9">
-        <label>juce::DummyCriticalSection</label>
-        <link refid="classjuce_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="40">
-        <label>juce::Identifier</label>
-        <link refid="classjuce_1_1Identifier" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="40" relation="usage">
-          <edgelabel>null</edgelabel>
-        </childnode>
-      </node>
-      <node id="65">
+      <node id="69">
         <label>juce::MemoryMappedFile</label>
         <link refid="classjuce_1_1MemoryMappedFile" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
@@ -976,67 +1035,67 @@
         <label>juce::MouseListener</label>
         <link refid="classjuce_1_1MouseListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="98">
+      <node id="101">
         <label>juce::Point&lt; float &gt;</label>
         <link refid="classjuce_1_1Point" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="76">
+      <node id="80">
         <label>juce::Range&lt; juce::int64 &gt;</label>
         <link refid="classjuce_1_1Range" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="81">
+      <node id="85">
         <label>juce::RectanglePlacement</label>
         <link refid="classjuce_1_1RectanglePlacement" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="95">
+      <node id="98">
         <label>juce::ScrollBar::Listener</label>
         <link refid="classjuce_1_1ScrollBar_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="62">
+      <node id="66">
         <label>juce::TemporaryFile</label>
         <link refid="classjuce_1_1TemporaryFile" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="23">
+      <node id="25">
         <label>juce::TextInputTarget</label>
         <link refid="classjuce_1_1TextInputTarget" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="100">
+      <node id="103">
         <label>juce::ThreadPool</label>
         <link refid="classjuce_1_1ThreadPool" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="59">
+      <node id="63">
         <label>juce::ThreadPoolJob</label>
         <link refid="classjuce_1_1ThreadPoolJob" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="71">
+      <node id="75">
         <label>juce::URL</label>
         <link refid="classjuce_1_1URL" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="52">
+      <node id="56">
         <label>juce::UndoManager</label>
         <link refid="classjuce_1_1UndoManager" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="53" relation="public-inheritance">
+        <childnode refid="57" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="96">
+      <node id="99">
         <label>juce::VBlankAnimatorUpdater</label>
         <link refid="classjuce_1_1VBlankAnimatorUpdater" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="97" relation="private-inheritance">
+        <childnode refid="100" relation="private-inheritance">
         </childnode>
       </node>
-      <node id="85">
+      <node id="89">
         <label>juce::VBlankAttachment</label>
         <link refid="classjuce_1_1VBlankAttachment" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="86" relation="private-inheritance">
+        <childnode refid="90" relation="private-inheritance">
         </childnode>
-        <childnode refid="87" relation="private-inheritance">
+        <childnode refid="91" relation="private-inheritance">
         </childnode>
       </node>
-      <node id="77">
+      <node id="81">
         <label>juce::Value</label>
         <link refid="classjuce_1_1Value" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="12">
+      <node id="13">
         <label>juce::ValueTree</label>
         <link refid="classjuce_1_1ValueTree" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
@@ -1044,97 +1103,100 @@
         <label>juce::ValueTree::Listener</label>
         <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="94">
+      <node id="97">
         <label>juce::Viewport</label>
         <link refid="classjuce_1_1Viewport" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
         <childnode refid="4" relation="public-inheritance">
         </childnode>
-        <childnode refid="87" relation="private-inheritance">
+        <childnode refid="91" relation="private-inheritance">
         </childnode>
-        <childnode refid="95" relation="private-inheritance">
-        </childnode>
-      </node>
-      <node id="68">
-        <label>std::array&lt; int, numLiveSlots &gt;</label>
-      </node>
-      <node id="63">
-        <label>std::array&lt; std::unique_ptr&lt; juce::MemoryMappedFile &gt;, maxExtents &gt;</label>
-        <childnode refid="64" relation="usage">
-          <edgelabel>elements</edgelabel>
+        <childnode refid="98" relation="private-inheritance">
         </childnode>
       </node>
       <node id="72">
-        <label>std::atomic&lt; bool &gt;</label>
+        <label>std::array&lt; int, numLiveSlots &gt;</label>
       </node>
-      <node id="35">
-        <label>std::basic_string&lt; Char &gt;</label>
-      </node>
-      <node id="37">
-        <label>std::basic_string_view&lt; Char &gt;</label>
-      </node>
-      <node id="27">
-        <label>std::map&lt; juce::int64, jam::TextBlock &gt;</label>
-        <childnode refid="28" relation="usage">
+      <node id="67">
+        <label>std::array&lt; std::unique_ptr&lt; juce::MemoryMappedFile &gt;, maxExtents &gt;</label>
+        <childnode refid="68" relation="usage">
           <edgelabel>elements</edgelabel>
         </childnode>
       </node>
-      <node id="16">
+      <node id="76">
+        <label>std::atomic&lt; bool &gt;</label>
+      </node>
+      <node id="39">
+        <label>std::basic_string&lt; Char &gt;</label>
+      </node>
+      <node id="41">
+        <label>std::basic_string_view&lt; Char &gt;</label>
+      </node>
+      <node id="30">
+        <label>std::map&lt; juce::int64, jam::TextBlock &gt;</label>
+        <childnode refid="31" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="15">
+        <label>std::recursive_mutex</label>
+      </node>
+      <node id="18">
         <label>std::shared_ptr&lt; ObjectType &gt;</label>
       </node>
-      <node id="34">
+      <node id="38">
         <label>std::string</label>
-        <childnode refid="35" relation="public-inheritance">
+        <childnode refid="39" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="40">
+        <label>std::string_view</label>
+        <childnode refid="41" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="32">
+        <label>std::unique_ptr&lt; jam::Document &gt;</label>
+        <childnode refid="33" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="47">
+        <label>std::unique_ptr&lt; jam::Document::Index &gt;</label>
+        <childnode refid="48" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="83">
+        <label>std::unique_ptr&lt; jam::ImagePreviewComponent &gt;</label>
+        <childnode refid="84" relation="usage">
+          <edgelabel>ptr</edgelabel>
         </childnode>
       </node>
       <node id="36">
-        <label>std::string_view</label>
-        <childnode refid="37" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="29">
-        <label>std::unique_ptr&lt; jam::Document &gt;</label>
-        <childnode refid="30" relation="usage">
+        <label>std::unique_ptr&lt; jam::String &gt;</label>
+        <childnode refid="37" relation="usage">
           <edgelabel>ptr</edgelabel>
         </childnode>
       </node>
-      <node id="43">
-        <label>std::unique_ptr&lt; jam::Document::Index &gt;</label>
-        <childnode refid="44" relation="usage">
-          <edgelabel>ptr</edgelabel>
-        </childnode>
-      </node>
-      <node id="79">
-        <label>std::unique_ptr&lt; jam::ImagePreviewComponent &gt;</label>
-        <childnode refid="80" relation="usage">
-          <edgelabel>ptr</edgelabel>
-        </childnode>
-      </node>
-      <node id="74">
+      <node id="78">
         <label>std::unique_ptr&lt; jam::TextEditor::HistoryJob &gt;</label>
-        <childnode refid="75" relation="usage">
+        <childnode refid="79" relation="usage">
           <edgelabel>ptr</edgelabel>
         </childnode>
       </node>
-      <node id="56">
+      <node id="60">
         <label>std::unique_ptr&lt; jam::TextEditor::LiveJob &gt;</label>
-        <childnode refid="57" relation="usage">
+        <childnode refid="61" relation="usage">
           <edgelabel>ptr</edgelabel>
         </childnode>
       </node>
-      <node id="64">
+      <node id="68">
         <label>std::unique_ptr&lt; juce::MemoryMappedFile &gt;</label>
-        <childnode refid="65" relation="usage">
-          <edgelabel>ptr</edgelabel>
-        </childnode>
-      </node>
-      <node id="33">
-        <label>std::unique_ptr&lt; std::string &gt;</label>
-        <childnode refid="34" relation="usage">
+        <childnode refid="69" relation="usage">
           <edgelabel>ptr</edgelabel>
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="BranchView.cpp" line="172" column="1" bodyfile="BranchView.cpp" bodystart="174" bodyend="240"/>
+    <location file="BranchView.cpp" line="139" column="1" bodyfile="BranchView.cpp" bodystart="141" bodyend="207"/>
     <listofallmembers>
       <member refid="classjuce_1_1Component_1a7cc925a367e95b3807255f8b4a94dddd" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>addAndMakeVisible</name></member>
       <member refid="classjuce_1_1Component_1ac79decdfaf538a2bdef2f818a280bb8e" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>addAndMakeVisible</name></member>
@@ -1214,7 +1276,7 @@
       <member refid="classjuce_1_1Component_1af69c76dcc83457932faeda609d23f8dc" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>getCurrentlyModalComponent</name></member>
       <member refid="classjuce_1_1Component_1aa5e59f62418294a04f5aa89a422bdede" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>getDescription</name></member>
       <member refid="classjuce_1_1Component_1ad76437b43c97c0da1020584f83dbbfa3" prot="public" virt="virtual"><scope>BranchView::DetailsPane</scope><name>getDesktopScaleFactor</name></member>
-      <member refid="classjam_1_1PaneComponent_1ae774bcf4a24a2424dbfb3a12df68cf09" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>getEdge</name></member>
+      <member refid="classjam_1_1PaneComponent_1a02e3b3e93dc9de89d5802bb2e432b0e3" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>getEdge</name></member>
       <member refid="classjuce_1_1Component_1a61746e7e6eed7a9b1c906f62863f373d" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>getExplicitFocusOrder</name></member>
       <member refid="classjuce_1_1Component_1a5b7a932d5731db79424fbc8acd247805" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>getHeight</name></member>
       <member refid="classjuce_1_1Component_1a88e09219d4ea9e02d35e519910d6c2ef" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>getHelpText</name></member>
@@ -1309,12 +1371,12 @@
       <member refid="classjam_1_1OwnedComponent_1ac40ed7c9e48bc0e5f2fd8a36b2b0accf" prot="public" virt="virtual"><scope>BranchView::DetailsPane</scope><name>moved</name></member>
       <member refid="classjuce_1_1Component_1a0158694e8f42b7cbe83071d319f472d5" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>moveKeyboardFocusToSibling</name></member>
       <member refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6da5d007feb8a19f1323315536e3e119aa6" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>outlineColourId</name></member>
-      <member refid="classjam_1_1OwnedComponent_1a5c9c9d8979e96001f9a6875cd37bd2ad" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>OwnedComponent</name></member>
+      <member refid="classjam_1_1OwnedComponent_1aa078a9af322222a2930b3a8787b00b91" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>OwnedComponent</name></member>
       <member refid="classjam_1_1OwnedComponent_1a9ace6ee541f3ac5a11c84d65b16d693a" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>OwnedComponent</name></member>
       <member refid="classjam_1_1PaneComponent_1a3cc88b058f70c78a382d5276ac45e843" prot="public" virt="virtual"><scope>BranchView::DetailsPane</scope><name>paint</name></member>
       <member refid="classjuce_1_1Component_1a04cb5e9c37e2c043d5ebad5d7708aac9" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>paintEntireComponent</name></member>
       <member refid="classjuce_1_1Component_1a41c4182ac0b65c685145e270cf70b287" prot="public" virt="virtual"><scope>BranchView::DetailsPane</scope><name>paintOverChildren</name></member>
-      <member refid="classjam_1_1PaneComponent_1a22550c599d596267655975cd4e388eab" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>PaneComponent</name></member>
+      <member refid="classjam_1_1PaneComponent_1a97abd7687ce5e0267f7817c82f016884" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>PaneComponent</name></member>
       <member refid="classjam_1_1PaneComponent_1a9ba85c6a8282afff08cc4d777a65b06d" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>PaneComponent</name></member>
       <member refid="classjuce_1_1Component_1ac7d4178571f7cfb6087175ccaf295a94" prot="public" virt="virtual"><scope>BranchView::DetailsPane</scope><name>parentHierarchyChanged</name></member>
       <member refid="classjuce_1_1Component_1a57ddce458149e0c61b5dc30bcde65bc7" prot="public" virt="virtual"><scope>BranchView::DetailsPane</scope><name>parentSizeChanged</name></member>
@@ -1342,6 +1404,9 @@
       <member refid="classjuce_1_1Component_1a25a51c7896cf01093ff7af26ed0f3ec7" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setAccessible</name></member>
       <member refid="classjuce_1_1Component_1a78f5c06806c3d0cc9a3330b16e1cee7f" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setAlpha</name></member>
       <member refid="classjuce_1_1Component_1a7f2af71c2c981fb7c43d7262563d185f" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setAlwaysOnTop</name></member>
+      <member refid="classjam_1_1PaneComponent_1a7725f229db1dd17c6e77668dad71283b" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setBottomLabel</name></member>
+      <member refid="classjam_1_1PaneComponent_1ac55b30a7ebaa542ccbbcb6f543003849" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setBottomLeftLabel</name></member>
+      <member refid="classjam_1_1PaneComponent_1a82318f0e4e8c239a4fea84d3b32e397e" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setBottomRightLabel</name></member>
       <member refid="classjuce_1_1Component_1ab0878fbc1094b820133124bdd2452630" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setBounds</name></member>
       <member refid="classjuce_1_1Component_1a7a916faf0263292e88d89419ff709239" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setBounds</name></member>
       <member refid="classjuce_1_1Component_1a288e82a5acae9c1389e594a1f1832e76" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setBoundsInset</name></member>
@@ -1379,8 +1444,11 @@
       <member refid="classjuce_1_1Component_1a16cfaf51a53a0189ea7570e48eb8eb61" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setRepaintsOnMouseActivity</name></member>
       <member refid="classjuce_1_1Component_1ab11f2db9935bf7a7c1e2661007ffdeb7" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setSize</name></member>
       <member refid="classjuce_1_1Component_1a51b89d7bd4d43ef495f21ceab8c008e6" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setTitle</name></member>
+      <member refid="classjam_1_1PaneComponent_1a86ff7f706e22a3ad5cca5fc9c3125bde" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setTopLabel</name></member>
+      <member refid="classjam_1_1PaneComponent_1a7ea9d2d19ee6ba80803b3bab5797a7a9" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setTopLeftLabel</name></member>
       <member refid="classjuce_1_1Component_1add1c618e3d0e20b9e62869a66002325d" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setTopLeftPosition</name></member>
       <member refid="classjuce_1_1Component_1a0661a33109295bb9e08412a7334e7db8" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setTopLeftPosition</name></member>
+      <member refid="classjam_1_1PaneComponent_1a2fd8cea92e0dd8e93ae72598c8e39f27" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setTopRightLabel</name></member>
       <member refid="classjuce_1_1Component_1a754ab9b1b4d61c3a336c3d59e64c12fc" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setTopRightPosition</name></member>
       <member refid="classjuce_1_1Component_1a90974e83bd3d35520231ed8912cca171" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setTopRightPosition</name></member>
       <member refid="classjuce_1_1Component_1a10e1f90d330f51fcc2010219c02051c9" prot="public" virt="non-virtual"><scope>BranchView::DetailsPane</scope><name>setTransform</name></member>

@@ -2,9 +2,9 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="class_timeline_pane" kind="class" language="C++" prot="public">
     <compoundname>TimelinePane</compoundname>
-    <basecompoundref prot="public" virt="non-virtual">jam::PaneComponent</basecompoundref>
-    <basecompoundref prot="private" virt="non-virtual">juce::ListBoxModel</basecompoundref>
-    <basecompoundref prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
+    <basecompoundref refid="classjam_1_1PaneComponent" prot="public" virt="non-virtual">jam::PaneComponent</basecompoundref>
+    <basecompoundref refid="classjuce_1_1ListBoxModel" prot="private" virt="non-virtual">juce::ListBoxModel</basecompoundref>
+    <basecompoundref refid="classjuce_1_1ValueTree_1_1Listener" prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
     <includes refid="_timeline_pane_8h" local="no">TimelinePane.h</includes>
     <sectiondef kind="private-static-attrib">
       <memberdef kind="variable" id="class_timeline_pane_1ac72392fddc3721453cc37b7792212158" prot="private" static="yes" constexpr="yes" mutable="no">
@@ -20,7 +20,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="128" column="26" bodyfile="Source/TimelinePane.h" bodystart="128" bodyend="128"/>
+        <location file="TimelinePane.h" line="128" column="26" bodyfile="TimelinePane.h" bodystart="128" bodyend="128"/>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1a9d20c1d744b0ad608275130a35888be7" prot="private" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
@@ -35,7 +35,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="129" column="26" bodyfile="Source/TimelinePane.h" bodystart="129" bodyend="129"/>
+        <location file="TimelinePane.h" line="129" column="26" bodyfile="TimelinePane.h" bodystart="129" bodyend="129"/>
+        <referencedby refid="class_timeline_pane_1a2e48d17a57d5b94fd575c7857059c0d7" compoundref="_timeline_pane_8cpp" startline="271" endline="279">isHexPrefixQuery</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1a1d4bd721e97c086ffb3232f6d464b97e" prot="private" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
@@ -50,12 +51,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="130" column="26" bodyfile="Source/TimelinePane.h" bodystart="130" bodyend="130"/>
+        <location file="TimelinePane.h" line="130" column="26" bodyfile="TimelinePane.h" bodystart="130" bodyend="130"/>
+        <referencedby refid="class_timeline_pane_1aea7c939b3b08609df98fb5bef9b426a8" compoundref="_timeline_pane_8cpp" startline="208" endline="263">getFilteredIndices</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="class_timeline_pane_1aa1d7f82c8a759a37d48b4a3a0023af50" prot="private" static="no" mutable="no">
-        <type>juce::ListBox</type>
+        <type><ref refid="classjuce_1_1ListBox" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ListBox</ref></type>
         <definition>juce::ListBox TimelinePane::list</definition>
         <argsstring></argsstring>
         <name>list</name>
@@ -67,7 +69,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="132" column="19" bodyfile="Source/TimelinePane.h" bodystart="132" bodyend="132"/>
+        <location file="TimelinePane.h" line="132" column="19" bodyfile="TimelinePane.h" bodystart="132" bodyend="132"/>
+        <referencedby refid="class_timeline_pane_1ae6b5a361cea1d83bedabbc5e1e5398fd" compoundref="_timeline_pane_8cpp" startline="63" endline="69">focusGained</referencedby>
+        <referencedby refid="class_timeline_pane_1a1f30413865103cb070a0498353fe3aee" compoundref="_timeline_pane_8cpp" startline="71" endline="75">focusLost</referencedby>
+        <referencedby refid="class_timeline_pane_1a7461308256d7905a520228a665c69410" compoundref="_timeline_pane_8cpp" startline="132" endline="138">listBoxItemClicked</referencedby>
+        <referencedby refid="class_timeline_pane_1af78ed3b7722e71287da75be042410d95" compoundref="_timeline_pane_8cpp" startline="265" endline="269">moveSelection</referencedby>
+        <referencedby refid="class_timeline_pane_1a76f3e75f11afb90d27be66a7474e14e8" compoundref="_timeline_pane_8cpp" startline="99" endline="121">paintListBoxItem</referencedby>
+        <referencedby refid="class_timeline_pane_1a68783156b90033f7ca34ffddf3dd8104" compoundref="_timeline_pane_8cpp" startline="145" endline="185">registerEvents</referencedby>
+        <referencedby refid="class_timeline_pane_1ad0513f02c872c5043172ecf8cb74ce31" compoundref="_timeline_pane_8cpp" startline="51" endline="61">resized</referencedby>
+        <referencedby refid="class_timeline_pane_1afddbf397203a4e794dfa867553703d42" compoundref="_timeline_pane_8cpp" startline="193" endline="206">setContent</referencedby>
+        <referencedby refid="class_timeline_pane_1a5098d9343a2f3fe6434f85d44b2346bf" compoundref="_timeline_pane_8cpp" startline="5" endline="17">TimelinePane</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1a7dbb2d36f6e9c0aa81776281a1be361c" prot="private" static="no" mutable="no">
         <type>std::vector&lt; int &gt;</type>
@@ -81,10 +92,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="133" column="17" bodyfile="Source/TimelinePane.h" bodystart="133" bodyend="-1"/>
+        <location file="TimelinePane.h" line="133" column="17" bodyfile="TimelinePane.h" bodystart="133" bodyend="-1"/>
+        <referencedby refid="class_timeline_pane_1a0668f8c643812ae8afd2678cfa02f9e9" compoundref="_timeline_pane_8cpp" startline="94" endline="97">getNumRows</referencedby>
+        <referencedby refid="class_timeline_pane_1af78ed3b7722e71287da75be042410d95" compoundref="_timeline_pane_8cpp" startline="265" endline="269">moveSelection</referencedby>
+        <referencedby refid="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" compoundref="_timeline_pane_8cpp" startline="24" endline="49">paint</referencedby>
+        <referencedby refid="class_timeline_pane_1a76f3e75f11afb90d27be66a7474e14e8" compoundref="_timeline_pane_8cpp" startline="99" endline="121">paintListBoxItem</referencedby>
+        <referencedby refid="class_timeline_pane_1a68783156b90033f7ca34ffddf3dd8104" compoundref="_timeline_pane_8cpp" startline="145" endline="185">registerEvents</referencedby>
+        <referencedby refid="class_timeline_pane_1a9b480124f881511c87f6366831a58894" compoundref="_timeline_pane_8cpp" startline="122" endline="130">selectedRowsChanged</referencedby>
+        <referencedby refid="class_timeline_pane_1afddbf397203a4e794dfa867553703d42" compoundref="_timeline_pane_8cpp" startline="193" endline="206">setContent</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1afd640ad748683b0269cca2b2d2072003" prot="private" static="no" mutable="no">
-        <type>jam::Fuzzy::Slab</type>
+        <type><ref refid="structjam_1_1Fuzzy_1_1Slab" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Fuzzy::Slab</ref></type>
         <definition>jam::Fuzzy::Slab TimelinePane::fuzzySlab</definition>
         <argsstring></argsstring>
         <name>fuzzySlab</name>
@@ -95,11 +113,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="134" column="22" bodyfile="Source/TimelinePane.h" bodystart="134" bodyend="-1"/>
+        <location file="TimelinePane.h" line="134" column="22" bodyfile="TimelinePane.h" bodystart="134" bodyend="-1"/>
+        <referencedby refid="class_timeline_pane_1afddbf397203a4e794dfa867553703d42" compoundref="_timeline_pane_8cpp" startline="193" endline="206">setContent</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="class_timeline_pane_1a107ec8c3ffe5d691a344f658df896324" prot="private" static="no" mutable="no">
-        <type>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(juce::ValueTree &amp;)&gt;</type>
-        <definition>jam::Function::Map&lt;juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&amp;)&gt; TimelinePane::events</definition>
+      <memberdef kind="variable" id="class_timeline_pane_1a04cfc6054aee381d93ab138f5a38a132" prot="private" static="no" mutable="no">
+        <type><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt; <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>, <ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>, void(<ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;)&gt;</type>
+        <definition>jam::Function::Map&lt;jam::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&amp;)&gt; TimelinePane::events</definition>
         <argsstring></argsstring>
         <name>events</name>
         <qualifiedname>TimelinePane::events</qualifiedname>
@@ -109,10 +128,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="135" column="24" bodyfile="Source/TimelinePane.h" bodystart="135" bodyend="-1"/>
+        <location file="TimelinePane.h" line="135" column="24" bodyfile="TimelinePane.h" bodystart="135" bodyend="-1"/>
+        <referencedby refid="class_timeline_pane_1a68783156b90033f7ca34ffddf3dd8104" compoundref="_timeline_pane_8cpp" startline="145" endline="185">registerEvents</referencedby>
+        <referencedby refid="class_timeline_pane_1acea567456331a02de353d362ba2d3564" compoundref="_timeline_pane_8cpp" startline="187" endline="191">valueTreePropertyChanged</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_timeline_pane_1a0f9b8204106662889487c1d24876928f" prot="private" static="no" mutable="no">
-        <type>jam::Function::Map&lt; int, jam::Function::pointerCapacity, void()&gt;</type>
+        <type><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt; int, <ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>, void()&gt;</type>
         <definition>jam::Function::Map&lt;int, jam::Function::pointerCapacity, void ()&gt; TimelinePane::navigation</definition>
         <argsstring></argsstring>
         <name>navigation</name>
@@ -123,7 +144,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="136" column="24" bodyfile="Source/TimelinePane.h" bodystart="136" bodyend="-1"/>
+        <location file="TimelinePane.h" line="136" column="24" bodyfile="TimelinePane.h" bodystart="136" bodyend="-1"/>
+        <referencedby refid="class_timeline_pane_1a68783156b90033f7ca34ffddf3dd8104" compoundref="_timeline_pane_8cpp" startline="145" endline="185">registerEvents</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -134,15 +156,15 @@
         <name>TimelinePane</name>
         <qualifiedname>TimelinePane::TimelinePane</qualifiedname>
         <param>
-          <type>jam::Model &amp;</type>
+          <type><ref refid="classjam_1_1Model" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Model</ref> &amp;</type>
           <declname>modelToUse</declname>
         </param>
         <param>
-          <type>juce::ValueTree</type>
+          <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
           <declname>parentState</declname>
         </param>
         <param>
-          <type>jam::UUID</type>
+          <type><ref refid="structjam_1_1UUID" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::UUID</ref></type>
           <declname>uuid</declname>
         </param>
         <briefdescription>
@@ -154,7 +176,7 @@
 <parametername>modelToUse</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Owning <computeroutput>jam::Model</computeroutput> whose <computeroutput>state</computeroutput> holds commit sources and filter text. </para>
+<para>Owning <computeroutput><ref refid="classjam_1_1Model" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Model</ref></computeroutput> whose <computeroutput>state</computeroutput> holds commit sources and filter text. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -178,7 +200,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="25" column="5"/>
+        <location file="TimelinePane.h" line="25" column="5" bodyfile="TimelinePane.cpp" bodystart="5" bodyend="17"/>
+        <references refid="classjuce_1_1Component_1a7cc925a367e95b3807255f8b4a94dddd">juce::Component::addAndMakeVisible</references>
+        <references refid="classjuce_1_1ValueTree_1a91ef4df4f2007e83b137a65b5ea59124">juce::ValueTree::addListener</references>
+        <references refid="classjuce_1_1ListBox_1a9d5d8bf4e60dbb8994567e9e4187271faab541c44a35b8d71864336eef960fb8e">juce::ListBox::backgroundColourId</references>
+        <references refid="structjam_1_1Instance_1ad5d2bbb58e37d8d260b428b334823140">jam::Instance&lt; StyleManager &gt;::getInstance</references>
+        <references refid="structjam_1_1CssDocument_1a69565f32d043cecc952fd7b07ae871af">jam::CssDocument::getSheetType</references>
+        <references refid="classjuce_1_1ListBox_1a682dbb32eba90de477b36e23a4926f31">juce::ListBox::getViewport</references>
+        <references refid="class_timeline_pane_1aa1d7f82c8a759a37d48b4a3a0023af50" compoundref="_timeline_pane_8h" startline="132" endline="132">list</references>
+        <references refid="namespaceId_1a8590d3433a620e01484b52e6dc636581" compoundref="_generated_8cpp" startline="103" endline="103">Id::listRowHeight</references>
+        <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
+        <references refid="classjam_1_1PaneComponent_1a97abd7687ce5e0267f7817c82f016884">jam::PaneComponent::PaneComponent</references>
+        <references refid="class_timeline_pane_1a68783156b90033f7ca34ffddf3dd8104" compoundref="_timeline_pane_8cpp" startline="145" endline="185">registerEvents</references>
+        <references refid="classjuce_1_1Component_1ab4a634bff4274ede3c56d86fdfcfcde3">juce::Component::setColour</references>
+        <references refid="class_timeline_pane_1afddbf397203a4e794dfa867553703d42" compoundref="_timeline_pane_8cpp" startline="193" endline="206">setContent</references>
+        <references refid="classjuce_1_1ListBox_1a24d4ab4c5e0c7f93d88694354f3a011c">juce::ListBox::setRowHeight</references>
+        <references refid="classjuce_1_1Viewport_1ab0fe435016f47ef0fa5367adce2cde8e">juce::Viewport::setScrollBarsShown</references>
+        <references refid="classjuce_1_1Component_1ab7ddcb4bf8a7c6534f6e1d9a22e6330b">juce::Component::setWantsKeyboardFocus</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
+        <references refid="namespacefiles_1a30b62fd67e6782509e088f4ef1f8d91a">files::styleSheet</references>
+        <references refid="namespacejuce_1_1Colours_1a2d59beef8fef5d9b43c030dc5968a2bb">juce::Colours::transparentBlack</references>
       </memberdef>
       <memberdef kind="function" id="class_timeline_pane_1a6b4670ece6ea9f59304df40870c61be7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -193,20 +234,24 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="28" column="5"/>
+        <location file="TimelinePane.h" line="28" column="5" bodyfile="TimelinePane.cpp" bodystart="19" bodyend="22"/>
+        <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
+        <references refid="classjuce_1_1ValueTree_1adb77c358216105c3b9c695269025a909">juce::ValueTree::removeListener</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
       </memberdef>
-      <memberdef kind="function" id="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
         <definition>void TimelinePane::paint</definition>
         <argsstring>(juce::Graphics &amp;g) override</argsstring>
         <name>paint</name>
         <qualifiedname>TimelinePane::paint</qualifiedname>
+        <reimplements refid="classjam_1_1PaneComponent_1a3cc88b058f70c78a382d5276ac45e843">paint</reimplements>
         <param>
-          <type>juce::Graphics &amp;</type>
+          <type><ref refid="classjuce_1_1Graphics" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Graphics</ref> &amp;</type>
           <declname>g</declname>
         </param>
         <briefdescription>
-<para>Paints the <computeroutput>jam::PaneComponent</computeroutput> border, optional file-history banner, and empty-list message. </para>
+<para>Paints the <computeroutput><ref refid="classjam_1_1PaneComponent" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::PaneComponent</ref></computeroutput> border, optional file-history banner, and empty-list message. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -222,31 +267,65 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="34" column="10"/>
+        <location file="TimelinePane.h" line="34" column="10" bodyfile="TimelinePane.cpp" bodystart="24" bodyend="49"/>
+        <references refid="classjuce_1_1Justification_1a02e14cfe87bf4e39860535ae248ca9bea144d23079b5e08552389424e86d62099">juce::Justification::centred</references>
+        <references refid="classjuce_1_1Justification_1a02e14cfe87bf4e39860535ae248ca9bea2525652240ea7affe21433329d3ebde0">juce::Justification::centredLeft</references>
+        <references refid="structtext_1_1_reading_1aa08dee6395a073781a11f1e69950c520" compoundref="_text_8h" startline="169" endline="169">text::Reading::fileHistoryBanner</references>
+        <references refid="namespaceId_1ab9546d2afdaa607afb965e89a1cb4664" compoundref="_generated_8cpp" startline="153" endline="153">Id::fileHistoryPath</references>
+        <references refid="class_timeline_pane_1a7dbb2d36f6e9c0aa81776281a1be361c" compoundref="_timeline_pane_8h" startline="133">filteredIndices</references>
+        <references refid="namespaceId_1a64ec8d8c9b36dfa429116d8b1be5d39b" compoundref="_generated_8cpp" startline="155" endline="155">Id::filterText</references>
+        <references refid="classjuce_1_1Component_1ab858d73201f7fed14b04f1f79e5c9b58">juce::Component::findColour</references>
+        <references refid="classjam_1_1PaneComponent_1aa2f98602e5de8731ef435da1db0e7f5f">jam::PaneComponent::getContentBounds</references>
+        <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
+        <references refid="structtext_1_1_reading_1aedf71e6000d60b4dc917fb656dfbd5ce" compoundref="_text_8h" startline="152" endline="152">text::Reading::hashPlaceholder</references>
+        <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
+        <references refid="structtext_1_1_reading_1a3e1dd85c8529593a9025c70b1a5aeadd" compoundref="_text_8h" startline="151" endline="151">text::Reading::noCommitMatches</references>
+        <references refid="structtext_1_1_reading_1a02058042bca37e9d3fef78e7776f7f22" compoundref="_text_8h" startline="157" endline="157">text::Reading::noCommitsYet</references>
+        <references refid="classjam_1_1PaneComponent_1a3cc88b058f70c78a382d5276ac45e843">jam::PaneComponent::paint</references>
+        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa2b7ff2febd9e6c96a91647daea567668">map::ColourId::paneComponentFocusedOutlineColourId</references>
+        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa61c816323623dfbea0c2e9767e6a4aac">map::ColourId::paneComponentOutlineColourId</references>
+        <references refid="classjam_1_1String_1a515c0e9212134acdd7869ea2084e73e9">jam::String::replace</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
+        <references refid="classjuce_1_1var_1a9124185792334ed563f6026a93b5cdd8">juce::var::toString</references>
       </memberdef>
-      <memberdef kind="function" id="class_timeline_pane_1ad0513f02c872c5043172ecf8cb74ce31" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_timeline_pane_1ad0513f02c872c5043172ecf8cb74ce31" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
         <definition>void TimelinePane::resized</definition>
         <argsstring>() override</argsstring>
         <name>resized</name>
         <qualifiedname>TimelinePane::resized</qualifiedname>
+        <reimplements refid="classjam_1_1PaneComponent_1aaa56e52c9257cb73b80b40b144da948e">resized</reimplements>
         <briefdescription>
-<para>Lays out the <computeroutput>jam::PaneComponent</computeroutput> chrome and sizes the <computeroutput>juce::ListBox</computeroutput> inside <computeroutput>getContentBounds()</computeroutput>. </para>
+<para>Lays out the <computeroutput><ref refid="classjam_1_1PaneComponent" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::PaneComponent</ref></computeroutput> chrome and sizes the <computeroutput><ref refid="classjuce_1_1ListBox" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ListBox</ref></computeroutput> inside <computeroutput><ref refid="classjam_1_1PaneComponent_1aa2f98602e5de8731ef435da1db0e7f5f" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">getContentBounds()</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="37" column="10"/>
+        <location file="TimelinePane.h" line="37" column="10" bodyfile="TimelinePane.cpp" bodystart="51" bodyend="61"/>
+        <references refid="namespaceId_1ab9546d2afdaa607afb965e89a1cb4664" compoundref="_generated_8cpp" startline="153" endline="153">Id::fileHistoryPath</references>
+        <references refid="classjam_1_1PaneComponent_1aa2f98602e5de8731ef435da1db0e7f5f">jam::PaneComponent::getContentBounds</references>
+        <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
+        <references refid="classjuce_1_1String_1af5084463343819f82187154ccb62ea3a">juce::String::isNotEmpty</references>
+        <references refid="class_timeline_pane_1aa1d7f82c8a759a37d48b4a3a0023af50" compoundref="_timeline_pane_8h" startline="132" endline="132">list</references>
+        <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
+        <references refid="classjam_1_1PaneComponent_1aaa56e52c9257cb73b80b40b144da948e">jam::PaneComponent::resized</references>
+        <references refid="classjuce_1_1Component_1ab0878fbc1094b820133124bdd2452630">juce::Component::setBounds</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
+        <references refid="classjuce_1_1var_1a9124185792334ed563f6026a93b5cdd8">juce::var::toString</references>
+        <referencedby refid="class_timeline_pane_1a68783156b90033f7ca34ffddf3dd8104" compoundref="_timeline_pane_8cpp" startline="145" endline="185">registerEvents</referencedby>
+        <referencedby refid="class_timeline_pane_1afddbf397203a4e794dfa867553703d42" compoundref="_timeline_pane_8cpp" startline="193" endline="206">setContent</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_timeline_pane_1ae6b5a361cea1d83bedabbc5e1e5398fd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_timeline_pane_1ae6b5a361cea1d83bedabbc5e1e5398fd" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
         <definition>void TimelinePane::focusGained</definition>
         <argsstring>(juce::Component::FocusChangeType cause) override</argsstring>
         <name>focusGained</name>
         <qualifiedname>TimelinePane::focusGained</qualifiedname>
+        <reimplements refid="classjam_1_1PaneComponent_1ab9b78578c5a48794d2df689fbdbaf03a">focusGained</reimplements>
         <param>
-          <type>juce::Component::FocusChangeType</type>
+          <type><ref refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Component::FocusChangeType</ref></type>
           <declname>cause</declname>
         </param>
         <briefdescription>
@@ -266,16 +345,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="43" column="10"/>
+        <location file="TimelinePane.h" line="43" column="10" bodyfile="TimelinePane.cpp" bodystart="63" bodyend="69"/>
+        <references refid="namespaceId_1a1d7503b21dc83054f172bd0d4105d000">Id::focusedPane</references>
+        <references refid="classjam_1_1PaneComponent_1ab9b78578c5a48794d2df689fbdbaf03a">jam::PaneComponent::focusGained</references>
+        <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
+        <references refid="class_timeline_pane_1aa1d7f82c8a759a37d48b4a3a0023af50" compoundref="_timeline_pane_8h" startline="132" endline="132">list</references>
+        <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
+        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" compoundref="_identifiers_8h" startline="324">map::Pane::records</references>
+        <references refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308">juce::Component::repaint</references>
+        <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
       </memberdef>
-      <memberdef kind="function" id="class_timeline_pane_1a1f30413865103cb070a0498353fe3aee" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_timeline_pane_1a1f30413865103cb070a0498353fe3aee" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
         <definition>void TimelinePane::focusLost</definition>
         <argsstring>(juce::Component::FocusChangeType cause) override</argsstring>
         <name>focusLost</name>
         <qualifiedname>TimelinePane::focusLost</qualifiedname>
+        <reimplements refid="classjam_1_1PaneComponent_1a823f9ca4e9b8840a1ff7424d77be19e0">focusLost</reimplements>
         <param>
-          <type>juce::Component::FocusChangeType</type>
+          <type><ref refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Component::FocusChangeType</ref></type>
           <declname>cause</declname>
         </param>
         <briefdescription>
@@ -295,16 +385,20 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="49" column="10"/>
+        <location file="TimelinePane.h" line="49" column="10" bodyfile="TimelinePane.cpp" bodystart="71" bodyend="75"/>
+        <references refid="classjam_1_1PaneComponent_1a823f9ca4e9b8840a1ff7424d77be19e0">jam::PaneComponent::focusLost</references>
+        <references refid="class_timeline_pane_1aa1d7f82c8a759a37d48b4a3a0023af50" compoundref="_timeline_pane_8h" startline="132" endline="132">list</references>
+        <references refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308">juce::Component::repaint</references>
       </memberdef>
-      <memberdef kind="function" id="class_timeline_pane_1ab9beab43ac3ae67f54c73a585b1e9a55" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_timeline_pane_1ab9beab43ac3ae67f54c73a585b1e9a55" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
         <definition>bool TimelinePane::keyPressed</definition>
         <argsstring>(const juce::KeyPress &amp;key) override</argsstring>
         <name>keyPressed</name>
         <qualifiedname>TimelinePane::keyPressed</qualifiedname>
+        <reimplements refid="classjuce_1_1Component_1a8e5d67f475076b225e157dcab0895f4d">keyPressed</reimplements>
         <param>
-          <type>const juce::KeyPress &amp;</type>
+          <type>const <ref refid="classjuce_1_1KeyPress" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::KeyPress</ref> &amp;</type>
           <declname>key</declname>
         </param>
         <briefdescription>
@@ -326,16 +420,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="56" column="10"/>
+        <location file="TimelinePane.h" line="56" column="10" bodyfile="TimelinePane.cpp" bodystart="77" bodyend="92"/>
+        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daab2af3bd928f6ee1d88b26ef5db64d04a" compoundref="_identifiers_8h" startline="326">map::Pane::files</references>
+        <references refid="namespaceId_1a1d7503b21dc83054f172bd0d4105d000">Id::focusedPane</references>
+        <references refid="namespace_list_navigation_1aef3e5d0c35447d2167d40d5531073882" compoundref="_list_navigation_8cpp" startline="7" endline="19">ListNavigation::getRowDelta</references>
+        <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
+        <references refid="class_timeline_pane_1af78ed3b7722e71287da75be042410d95" compoundref="_timeline_pane_8cpp" startline="265" endline="269">moveSelection</references>
+        <references refid="classjuce_1_1KeyPress_1ad01ab10eb339733e313bea6de3d68001">juce::KeyPress::returnKey</references>
+        <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
-      <memberdef kind="function" id="class_timeline_pane_1a0668f8c643812ae8afd2678cfa02f9e9" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_timeline_pane_1a0668f8c643812ae8afd2678cfa02f9e9" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>int</type>
         <definition>int TimelinePane::getNumRows</definition>
         <argsstring>() override</argsstring>
         <name>getNumRows</name>
         <qualifiedname>TimelinePane::getNumRows</qualifiedname>
+        <reimplements refid="classjuce_1_1ListBoxModel_1a4acd14009a01e69f82e4a5989c578664">getNumRows</reimplements>
         <briefdescription>
 <para>Returns the number of visible commit rows after filtering. </para>
         </briefdescription>
@@ -346,20 +449,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="62" column="9"/>
+        <location file="TimelinePane.h" line="62" column="9" bodyfile="TimelinePane.cpp" bodystart="94" bodyend="97"/>
+        <references refid="class_timeline_pane_1a7dbb2d36f6e9c0aa81776281a1be361c" compoundref="_timeline_pane_8h" startline="133">filteredIndices</references>
       </memberdef>
-      <memberdef kind="function" id="class_timeline_pane_1a76f3e75f11afb90d27be66a7474e14e8" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_timeline_pane_1a76f3e75f11afb90d27be66a7474e14e8" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
         <definition>void TimelinePane::paintListBoxItem</definition>
         <argsstring>(int rowNumber, juce::Graphics &amp;g, int width, int height, bool rowIsSelected) override</argsstring>
         <name>paintListBoxItem</name>
         <qualifiedname>TimelinePane::paintListBoxItem</qualifiedname>
+        <reimplements refid="classjuce_1_1ListBoxModel_1a25161d6a3c8b2adbdde9010cbe99a7c8">paintListBoxItem</reimplements>
         <param>
           <type>int</type>
           <declname>rowNumber</declname>
         </param>
         <param>
-          <type>juce::Graphics &amp;</type>
+          <type><ref refid="classjuce_1_1Graphics" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Graphics</ref> &amp;</type>
           <declname>g</declname>
         </param>
         <param>
@@ -423,14 +528,47 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="72" column="10"/>
+        <location file="TimelinePane.h" line="72" column="10" bodyfile="TimelinePane.cpp" bodystart="99" bodyend="121"/>
+        <references refid="classjuce_1_1String_1a128e862810bc5e3f16cb70c3c9751867">juce::String::charToString</references>
+        <references refid="structChars_1a09fb563bc9882fa89f9c6014dd847b90">Chars::closeBracket</references>
+        <references refid="structChars_1ab49a1038f17219d6f768eb1575513a0a">Chars::closeParen</references>
+        <references refid="classjam_1_1String_1aeef68f09efe3db06572f701c91030275">jam::String::compare</references>
+        <references refid="structtext_1_1_reading_1a9fa20969f67a766b7708bc11ed78722b" compoundref="_text_8h" startline="156" endline="156">text::Reading::currentBadge</references>
+        <references refid="class_timeline_pane_1a7dbb2d36f6e9c0aa81776281a1be361c" compoundref="_timeline_pane_8h" startline="133">filteredIndices</references>
+        <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
+        <references refid="classjuce_1_1Component_1ad55f2def99fd7d05f6a71ef505e1a43b">juce::Component::getLookAndFeel</references>
+        <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
+        <references refid="classjuce_1_1ListBox_1a682dbb32eba90de477b36e23a4926f31">juce::ListBox::getViewport</references>
+        <references refid="namespaceId_1a14b621ed25cac715440da5fd646e2a54" compoundref="_generated_8cpp" startline="29" endline="29">Id::git</references>
+        <references refid="classjuce_1_1Component_1a837a836f8747415983a6861bbd7498af">juce::Component::hasKeyboardFocus</references>
+        <references refid="namespaceId_1a5884b36aea64b8791f057770af145b2a" compoundref="_generated_8cpp" startline="68" endline="68">Id::headHash</references>
+        <references refid="namespaceId_1aff62c451643fb8433f685237480ecd60">Id::id</references>
+        <references refid="namespaceId_1a81407903f36f3ddaf4d974b3eabab96e" compoundref="_generated_8cpp" startline="143" endline="143">Id::isUnsaved</references>
+        <references refid="classjuce_1_1Viewport_1ae826b81c190efc839840c1d1db9bab4b">juce::Viewport::isVerticalScrollBarShown</references>
+        <references refid="namespacejuce_1a50060cafc2432519b7611476410dbe22">juce::jmax</references>
+        <references refid="class_timeline_pane_1aa1d7f82c8a759a37d48b4a3a0023af50" compoundref="_timeline_pane_8h" startline="132" endline="132">list</references>
+        <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
+        <references refid="structChars_1a673ae3d47248ac3b649146befd4cc3c7">Chars::openBracket</references>
+        <references refid="structChars_1abd3afa51b77bcc972daf75a3a9c7edfa">Chars::openParen</references>
+        <references refid="namespaceId_1a14255bb00ede2c913a8a4d8376dd7aad" compoundref="_generated_8cpp" startline="136" endline="136">Id::relativeDate</references>
+        <references refid="namespaceId_1a5160191d13caf0c0f812900dfc4bc9e8" compoundref="_generated_8cpp" startline="132" endline="132">Id::shortHash</references>
+        <references refid="namespaceId_1ad928a1b0d0ad108a95b6edc0a9227117">Id::source</references>
+        <references refid="structChars_1a04b9b7227a5cdf082413821f7a1c66de">Chars::space</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
+        <references refid="namespaceId_1af8502d976cde9f553b0699d53b684282" compoundref="_generated_8cpp" startline="138" endline="138">Id::subject</references>
+        <references refid="namespaceId_1acbb59a25a523b97a182be34ecc6b536e" compoundref="_generated_8cpp" startline="110" endline="110">Id::timelineShaGap</references>
+        <references refid="namespaceId_1a081fad44bd11d7905004bea51e7c2e38" compoundref="_generated_8cpp" startline="109" endline="109">Id::timelineShaWidth</references>
+        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
+        <references refid="classjuce_1_1var_1a9124185792334ed563f6026a93b5cdd8">juce::var::toString</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
       </memberdef>
-      <memberdef kind="function" id="class_timeline_pane_1a9b480124f881511c87f6366831a58894" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_timeline_pane_1a9b480124f881511c87f6366831a58894" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
         <definition>void TimelinePane::selectedRowsChanged</definition>
         <argsstring>(int lastRowSelected) override</argsstring>
         <name>selectedRowsChanged</name>
         <qualifiedname>TimelinePane::selectedRowsChanged</qualifiedname>
+        <reimplements refid="classjuce_1_1ListBoxModel_1a82addfd179f2a2aff37ea9b08d6479a6">selectedRowsChanged</reimplements>
         <param>
           <type>int</type>
           <declname>lastRowSelected</declname>
@@ -452,20 +590,29 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="78" column="10"/>
+        <location file="TimelinePane.h" line="78" column="10" bodyfile="TimelinePane.cpp" bodystart="122" bodyend="130"/>
+        <references refid="class_timeline_pane_1a7dbb2d36f6e9c0aa81776281a1be361c" compoundref="_timeline_pane_8h" startline="133">filteredIndices</references>
+        <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
+        <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
+        <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
+        <references refid="namespaceId_1ae7569a260cf07733cc72fab731ead816" compoundref="_generated_8cpp" startline="56" endline="56">Id::selectedIndex</references>
+        <references refid="namespaceId_1ad928a1b0d0ad108a95b6edc0a9227117">Id::source</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
+        <references refid="classjuce_1_1var_1a9124185792334ed563f6026a93b5cdd8">juce::var::toString</references>
       </memberdef>
-      <memberdef kind="function" id="class_timeline_pane_1a7461308256d7905a520228a665c69410" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_timeline_pane_1a7461308256d7905a520228a665c69410" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
         <definition>void TimelinePane::listBoxItemClicked</definition>
         <argsstring>(int row, const juce::MouseEvent &amp;event) override</argsstring>
         <name>listBoxItemClicked</name>
         <qualifiedname>TimelinePane::listBoxItemClicked</qualifiedname>
+        <reimplements refid="classjuce_1_1ListBoxModel_1a5d7b1f1395b036feb546ce5d63541285">listBoxItemClicked</reimplements>
         <param>
           <type>int</type>
           <declname>row</declname>
         </param>
         <param>
-          <type>const juce::MouseEvent &amp;</type>
+          <type>const <ref refid="classjuce_1_1MouseEvent" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::MouseEvent</ref> &amp;</type>
           <declname>event</declname>
         </param>
         <briefdescription>
@@ -493,14 +640,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="85" column="10"/>
+        <location file="TimelinePane.h" line="85" column="10" bodyfile="TimelinePane.cpp" bodystart="132" bodyend="138"/>
+        <references refid="namespaceId_1a01c7c7cad21eaacf117098834e68d28f" compoundref="_generated_8cpp" startline="154" endline="154">Id::activeModal</references>
+        <references refid="structmap_1_1_history_modal_1a15415b7c33ea7dad0c4b4b415df1635ea4243d235210abb9395eef0b0eede571d" compoundref="_identifiers_8h" startline="346">map::HistoryModal::commitInspect</references>
+        <references refid="class_timeline_pane_1aa1d7f82c8a759a37d48b4a3a0023af50" compoundref="_timeline_pane_8h" startline="132" endline="132">list</references>
+        <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
+        <references refid="classjuce_1_1ListBox_1ad87d1e492f1e5e66a728909c7f74ba6d">juce::ListBox::selectRow</references>
+        <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
       </memberdef>
-      <memberdef kind="function" id="class_timeline_pane_1a8810abec88e4187543e7881487b93769" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_timeline_pane_1a8810abec88e4187543e7881487b93769" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
         <definition>void TimelinePane::returnKeyPressed</definition>
         <argsstring>(int lastRowSelected) override</argsstring>
         <name>returnKeyPressed</name>
         <qualifiedname>TimelinePane::returnKeyPressed</qualifiedname>
+        <reimplements refid="classjuce_1_1ListBoxModel_1a0de9c01b9e05e8749de82a204df801f5">returnKeyPressed</reimplements>
         <param>
           <type>int</type>
           <declname>lastRowSelected</declname>
@@ -522,24 +677,30 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="91" column="10"/>
+        <location file="TimelinePane.h" line="91" column="10" bodyfile="TimelinePane.cpp" bodystart="140" bodyend="143"/>
+        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daab2af3bd928f6ee1d88b26ef5db64d04a" compoundref="_identifiers_8h" startline="326">map::Pane::files</references>
+        <references refid="namespaceId_1a1d7503b21dc83054f172bd0d4105d000">Id::focusedPane</references>
+        <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
+        <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
       </memberdef>
-      <memberdef kind="function" id="class_timeline_pane_1acea567456331a02de353d362ba2d3564" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_timeline_pane_1acea567456331a02de353d362ba2d3564" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
         <definition>void TimelinePane::valueTreePropertyChanged</definition>
         <argsstring>(juce::ValueTree &amp;tree, const juce::Identifier &amp;property) override</argsstring>
         <name>valueTreePropertyChanged</name>
         <qualifiedname>TimelinePane::valueTreePropertyChanged</qualifiedname>
+        <reimplements refid="classjuce_1_1ValueTree_1_1Listener_1a1a5481aafc0faa40aa3404a10c7b3785">valueTreePropertyChanged</reimplements>
         <param>
-          <type>juce::ValueTree &amp;</type>
+          <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
           <declname>tree</declname>
         </param>
         <param>
-          <type>const juce::Identifier &amp;</type>
+          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
           <declname>property</declname>
         </param>
         <briefdescription>
-<para>Dispatches <computeroutput>model.state</computeroutput> property changes through <computeroutput>events</computeroutput>. </para>
+<para>Dispatches <computeroutput>model.state</computeroutput> property changes through <computeroutput><ref refid="class_timeline_pane_1a04cfc6054aee381d93ab138f5a38a132" kindref="member">events</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -563,7 +724,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="98" column="10"/>
+        <location file="TimelinePane.h" line="98" column="10" bodyfile="TimelinePane.cpp" bodystart="187" bodyend="191"/>
+        <references refid="classjam_1_1HashMap_1a6c08063e0f8c4e80854ec2342e804a3e">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::contains</references>
+        <references refid="class_timeline_pane_1a04cfc6054aee381d93ab138f5a38a132" compoundref="_timeline_pane_8h" startline="135">events</references>
+        <references refid="structjam_1_1Function_1_1Map_1af9fdde9da6fe4521cb50e87d02c974be">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::get</references>
       </memberdef>
       <memberdef kind="function" id="class_timeline_pane_1a68783156b90033f7ca34ffddf3dd8104" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -572,13 +736,48 @@
         <name>registerEvents</name>
         <qualifiedname>TimelinePane::registerEvents</qualifiedname>
         <briefdescription>
-<para>Populates the <computeroutput>navigation</computeroutput> and <computeroutput>events</computeroutput> dispatch maps. </para>
+<para>Populates the <computeroutput><ref refid="class_timeline_pane_1a0f9b8204106662889487c1d24876928f" kindref="member">navigation</ref></computeroutput> and <computeroutput><ref refid="class_timeline_pane_1a04cfc6054aee381d93ab138f5a38a132" kindref="member">events</ref></computeroutput> dispatch maps. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="101" column="10"/>
+        <location file="TimelinePane.h" line="101" column="10" bodyfile="TimelinePane.cpp" bodystart="145" bodyend="185"/>
+        <references refid="structjam_1_1Function_1_1Map_1a00db11c115633978d6894657b19aa50a">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::add</references>
+        <references refid="classjam_1_1HashMap_1a6c08063e0f8c4e80854ec2342e804a3e">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::contains</references>
+        <references refid="class_timeline_pane_1a04cfc6054aee381d93ab138f5a38a132" compoundref="_timeline_pane_8h" startline="135">events</references>
+        <references refid="namespaceId_1ab9546d2afdaa607afb965e89a1cb4664" compoundref="_generated_8cpp" startline="153" endline="153">Id::fileHistoryPath</references>
+        <references refid="class_timeline_pane_1a7dbb2d36f6e9c0aa81776281a1be361c" compoundref="_timeline_pane_8h" startline="133">filteredIndices</references>
+        <references refid="namespaceId_1a64ec8d8c9b36dfa429116d8b1be5d39b" compoundref="_generated_8cpp" startline="155" endline="155">Id::filterText</references>
+        <references refid="namespaceId_1a1d7503b21dc83054f172bd0d4105d000">Id::focusedPane</references>
+        <references refid="structjam_1_1Function_1_1Map_1af9fdde9da6fe4521cb50e87d02c974be">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::get</references>
+        <references refid="classjuce_1_1Component_1a5b7a932d5731db79424fbc8acd247805">juce::Component::getHeight</references>
+        <references refid="classjuce_1_1ValueTree_1a5862b376b4cf88dec5302297a3a0732c">juce::ValueTree::getNumChildren</references>
+        <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
+        <references refid="classjuce_1_1ValueTree_1ac7027d954636d660784dcf930caa89ca">juce::ValueTree::getType</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea57ca058cf1f90deb8873c2969b8d8d31" compoundref="_identifiers_8h" startline="625">map::CommandId::historyBottom</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eafe56ab362cdcc31bbd8da724c116a2a3" compoundref="_identifiers_8h" startline="626">map::CommandId::historyHalfPageDown</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eacf4c755f9f670e22a8b3b98588c9da4c" compoundref="_identifiers_8h" startline="627">map::CommandId::historyHalfPageUp</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eac72b94f6bc2182ee18a21fedf5b4a894" compoundref="_identifiers_8h" startline="624">map::CommandId::historyTop</references>
+        <references refid="classjuce_1_1String_1a1f0c785b3834720c20a115ff82f138de">juce::String::isEmpty</references>
+        <references refid="namespacejuce_1a50060cafc2432519b7611476410dbe22">juce::jmax</references>
+        <references refid="class_timeline_pane_1aa1d7f82c8a759a37d48b4a3a0023af50" compoundref="_timeline_pane_8h" startline="132" endline="132">list</references>
+        <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
+        <references refid="class_timeline_pane_1af78ed3b7722e71287da75be042410d95" compoundref="_timeline_pane_8cpp" startline="265" endline="269">moveSelection</references>
+        <references refid="class_timeline_pane_1a0f9b8204106662889487c1d24876928f" compoundref="_timeline_pane_8h" startline="136">navigation</references>
+        <references refid="namespaceId_1ac389789377e7498fd3e9c09ff75a2df6" compoundref="_generated_8cpp" startline="177" endline="177">Id::navigationCommand</references>
+        <references refid="namespaceId_1ab51608cee17208d0d2320b0a90262002" compoundref="_generated_8cpp" startline="178" endline="178">Id::navigationSeq</references>
+        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" compoundref="_identifiers_8h" startline="324">map::Pane::records</references>
+        <references refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308">juce::Component::repaint</references>
+        <references refid="class_timeline_pane_1ad0513f02c872c5043172ecf8cb74ce31" compoundref="_timeline_pane_8cpp" startline="51" endline="61">resized</references>
+        <references refid="namespaceId_1ae7569a260cf07733cc72fab731ead816" compoundref="_generated_8cpp" startline="56" endline="56">Id::selectedIndex</references>
+        <references refid="classjuce_1_1ListBox_1ad87d1e492f1e5e66a728909c7f74ba6d">juce::ListBox::selectRow</references>
+        <references refid="class_timeline_pane_1afddbf397203a4e794dfa867553703d42" compoundref="_timeline_pane_8cpp" startline="193" endline="206">setContent</references>
+        <references refid="namespaceId_1ad928a1b0d0ad108a95b6edc0a9227117">Id::source</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
+        <references refid="classjuce_1_1var_1a9124185792334ed563f6026a93b5cdd8">juce::var::toString</references>
+        <referencedby refid="class_timeline_pane_1a5098d9343a2f3fe6434f85d44b2346bf" compoundref="_timeline_pane_8cpp" startline="5" endline="17">TimelinePane</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_timeline_pane_1afddbf397203a4e794dfa867553703d42" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -587,13 +786,33 @@
         <name>setContent</name>
         <qualifiedname>TimelinePane::setContent</qualifiedname>
         <briefdescription>
-<para>Rebuilds <computeroutput>filteredIndices</computeroutput> and refreshes <computeroutput>list</computeroutput> selection and bounds. </para>
+<para>Rebuilds <computeroutput><ref refid="class_timeline_pane_1a7dbb2d36f6e9c0aa81776281a1be361c" kindref="member">filteredIndices</ref></computeroutput> and refreshes <computeroutput><ref refid="class_timeline_pane_1aa1d7f82c8a759a37d48b4a3a0023af50" kindref="member">list</ref></computeroutput> selection and bounds. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="104" column="10"/>
+        <location file="TimelinePane.h" line="104" column="10" bodyfile="TimelinePane.cpp" bodystart="193" bodyend="206"/>
+        <references refid="class_timeline_pane_1a7dbb2d36f6e9c0aa81776281a1be361c" compoundref="_timeline_pane_8h" startline="133">filteredIndices</references>
+        <references refid="namespaceId_1a64ec8d8c9b36dfa429116d8b1be5d39b" compoundref="_generated_8cpp" startline="155" endline="155">Id::filterText</references>
+        <references refid="class_timeline_pane_1afd640ad748683b0269cca2b2d2072003" compoundref="_timeline_pane_8h" startline="134">fuzzySlab</references>
+        <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
+        <references refid="class_timeline_pane_1aea7c939b3b08609df98fb5bef9b426a8" compoundref="_timeline_pane_8cpp" startline="208" endline="263">getFilteredIndices</references>
+        <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
+        <references refid="classjuce_1_1ListBox_1a2815a4845f988238bea4093acd257a3c">juce::ListBox::getSelectedRow</references>
+        <references refid="namespacejuce_1a595f2864812b76f88ed833402d0dfc93">juce::jlimit</references>
+        <references refid="class_timeline_pane_1aa1d7f82c8a759a37d48b4a3a0023af50" compoundref="_timeline_pane_8h" startline="132" endline="132">list</references>
+        <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
+        <references refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308">juce::Component::repaint</references>
+        <references refid="class_timeline_pane_1ad0513f02c872c5043172ecf8cb74ce31" compoundref="_timeline_pane_8cpp" startline="51" endline="61">resized</references>
+        <references refid="classjuce_1_1ListBox_1ad87d1e492f1e5e66a728909c7f74ba6d">juce::ListBox::selectRow</references>
+        <references refid="namespaceId_1ad928a1b0d0ad108a95b6edc0a9227117">Id::source</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
+        <references refid="classjuce_1_1var_1a9124185792334ed563f6026a93b5cdd8">juce::var::toString</references>
+        <references refid="classjam_1_1String_1a3a4a7f28405c0e426ebea0aa3db9f402">jam::String::trim</references>
+        <references refid="classjuce_1_1ListBox_1ac633bee35542dc29b756193154843254">juce::ListBox::updateContent</references>
+        <referencedby refid="class_timeline_pane_1a68783156b90033f7ca34ffddf3dd8104" compoundref="_timeline_pane_8cpp" startline="145" endline="185">registerEvents</referencedby>
+        <referencedby refid="class_timeline_pane_1a5098d9343a2f3fe6434f85d44b2346bf" compoundref="_timeline_pane_8cpp" startline="5" endline="17">TimelinePane</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_timeline_pane_1af78ed3b7722e71287da75be042410d95" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -622,30 +841,37 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="110" column="10"/>
+        <location file="TimelinePane.h" line="110" column="10" bodyfile="TimelinePane.cpp" bodystart="265" bodyend="269"/>
+        <references refid="class_timeline_pane_1a7dbb2d36f6e9c0aa81776281a1be361c" compoundref="_timeline_pane_8h" startline="133">filteredIndices</references>
+        <references refid="classjuce_1_1ListBox_1a2815a4845f988238bea4093acd257a3c">juce::ListBox::getSelectedRow</references>
+        <references refid="namespacejuce_1a595f2864812b76f88ed833402d0dfc93">juce::jlimit</references>
+        <references refid="class_timeline_pane_1aa1d7f82c8a759a37d48b4a3a0023af50" compoundref="_timeline_pane_8h" startline="132" endline="132">list</references>
+        <references refid="classjuce_1_1ListBox_1ad87d1e492f1e5e66a728909c7f74ba6d">juce::ListBox::selectRow</references>
+        <referencedby refid="class_timeline_pane_1ab9beab43ac3ae67f54c73a585b1e9a55" compoundref="_timeline_pane_8cpp" startline="77" endline="92">keyPressed</referencedby>
+        <referencedby refid="class_timeline_pane_1a68783156b90033f7ca34ffddf3dd8104" compoundref="_timeline_pane_8cpp" startline="145" endline="185">registerEvents</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="class_timeline_pane_1a85d5d854cf3cf62ffe4517003cb6f608" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_timeline_pane_1aea7c939b3b08609df98fb5bef9b426a8" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; int &gt;</type>
-        <definition>static std::vector&lt; int &gt; TimelinePane::getFilteredIndices</definition>
-        <argsstring>(const juce::ValueTree &amp;source, const juce::String &amp;query, jam::Fuzzy::Slab &amp;slab)</argsstring>
+        <definition>std::vector&lt; int &gt; TimelinePane::getFilteredIndices</definition>
+        <argsstring>(const juce::ValueTree &amp;source, std::string_view query, jam::Fuzzy::Slab &amp;slab)</argsstring>
         <name>getFilteredIndices</name>
         <qualifiedname>TimelinePane::getFilteredIndices</qualifiedname>
         <param>
-          <type>const juce::ValueTree &amp;</type>
+          <type>const <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
           <declname>source</declname>
         </param>
         <param>
-          <type>const juce::String &amp;</type>
+          <type>std::string_view</type>
           <declname>query</declname>
         </param>
         <param>
-          <type>jam::Fuzzy::Slab &amp;</type>
+          <type><ref refid="structjam_1_1Fuzzy_1_1Slab" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Fuzzy::Slab</ref> &amp;</type>
           <declname>slab</declname>
         </param>
         <briefdescription>
-<para>Computes visible commit indices matching <computeroutput>query</computeroutput> by hex SHA prefix or <computeroutput>jam::Fuzzy</computeroutput> score. </para>
+<para>Computes visible commit indices matching <computeroutput>query</computeroutput> by hex SHA prefix or <computeroutput><ref refid="namespacejam_1_1Fuzzy" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Fuzzy</ref></computeroutput> score. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -679,11 +905,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="119" column="24"/>
+        <location file="TimelinePane.h" line="119" column="24" bodyfile="TimelinePane.cpp" bodystart="208" bodyend="263"/>
+        <references refid="namespaceId_1a80710eb02525a9da07bea63e6a96debc" compoundref="_generated_8cpp" startline="134" endline="134">Id::author</references>
+        <references refid="namespaceId_1aff62c451643fb8433f685237480ecd60">Id::id</references>
+        <references refid="class_timeline_pane_1a2e48d17a57d5b94fd575c7857059c0d7" compoundref="_timeline_pane_8cpp" startline="271" endline="279">isHexPrefixQuery</references>
+        <references refid="structjam_1_1Fuzzy_1_1Result_1a437a2ca8f384642b55968ea43b4b7c5b">jam::Fuzzy::Result::isMatch</references>
+        <references refid="structjam_1_1Fuzzy_1_1Pattern_1a0a36dc8d86bc18050d44c67fd7838c42">jam::Fuzzy::Pattern::parse</references>
+        <references refid="namespaceId_1a815e56d66d6173229f0a0d7381307aa6" compoundref="_generated_8cpp" startline="137" endline="137">Id::refs</references>
+        <references refid="structjam_1_1Fuzzy_1_1Result_1a7ec9d8be02e3b294eba5d2b4bf49f724">jam::Fuzzy::Result::score</references>
+        <references refid="class_timeline_pane_1a1d4bd721e97c086ffb3232f6d464b97e" compoundref="_timeline_pane_8h" startline="130" endline="130">shaBoost</references>
+        <references refid="namespaceId_1a5160191d13caf0c0f812900dfc4bc9e8" compoundref="_generated_8cpp" startline="132" endline="132">Id::shortHash</references>
+        <references refid="structChars_1a04b9b7227a5cdf082413821f7a1c66de">Chars::space</references>
+        <references refid="namespaceId_1af8502d976cde9f553b0699d53b684282" compoundref="_generated_8cpp" startline="138" endline="138">Id::subject</references>
+        <references refid="classjam_1_1String_1acab67b1eaa67378514ba2d8f1248797c">jam::String::toLowerCase</references>
+        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
+        <references refid="classjam_1_1String_1a3a4a7f28405c0e426ebea0aa3db9f402">jam::String::trim</references>
+        <referencedby refid="class_timeline_pane_1afddbf397203a4e794dfa867553703d42" compoundref="_timeline_pane_8cpp" startline="193" endline="206">setContent</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_timeline_pane_1a1ca96aa915e53d75443944271b65f350" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="class_timeline_pane_1a2e48d17a57d5b94fd575c7857059c0d7" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
-        <definition>static bool TimelinePane::isHexPrefixQuery</definition>
+        <definition>bool TimelinePane::isHexPrefixQuery</definition>
         <argsstring>(std::string_view query) noexcept</argsstring>
         <name>isHexPrefixQuery</name>
         <qualifiedname>TimelinePane::isHexPrefixQuery</qualifiedname>
@@ -710,11 +951,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TimelinePane.h" line="126" column="17"/>
+        <location file="TimelinePane.h" line="126" column="17" bodyfile="TimelinePane.cpp" bodystart="271" bodyend="279"/>
+        <references refid="class_timeline_pane_1a9d20c1d744b0ad608275130a35888be7" compoundref="_timeline_pane_8h" startline="129" endline="129">maxHexPrefix</references>
+        <referencedby refid="class_timeline_pane_1aea7c939b3b08609df98fb5bef9b426a8" compoundref="_timeline_pane_8cpp" startline="208" endline="263">getFilteredIndices</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para><computeroutput>jam::PaneComponent</computeroutput> leaf that renders commit records in a <computeroutput>juce::ListBox</computeroutput> with hex-prefix and fuzzy filtering. </para>
+<para><computeroutput><ref refid="classjam_1_1PaneComponent" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::PaneComponent</ref></computeroutput> leaf that renders commit records in a <computeroutput><ref refid="classjuce_1_1ListBox" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ListBox</ref></computeroutput> with hex-prefix and fuzzy filtering. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
@@ -724,19 +967,40 @@
         <link refid="class_timeline_pane"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="3" relation="private-inheritance">
+        <childnode refid="6" relation="private-inheritance">
         </childnode>
-        <childnode refid="4" relation="private-inheritance">
+        <childnode refid="7" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>jam::OwnedComponent</label>
+        <link refid="classjam_1_1OwnedComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="4" relation="public-inheritance">
         </childnode>
       </node>
       <node id="2">
         <label>jam::PaneComponent</label>
-      </node>
-      <node id="3">
-        <label>juce::ListBoxModel</label>
+        <link refid="classjam_1_1PaneComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
       </node>
       <node id="4">
+        <label>juce::Component</label>
+        <link refid="classjuce_1_1Component" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>juce::ListBoxModel</label>
+        <link refid="classjuce_1_1ListBoxModel" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="5">
+        <label>juce::MouseListener</label>
+        <link refid="classjuce_1_1MouseListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="7">
         <label>juce::ValueTree::Listener</label>
+        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
     </inheritancegraph>
     <collaborationgraph>
@@ -745,48 +1009,546 @@
         <link refid="class_timeline_pane"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="3" relation="private-inheritance">
+        <childnode refid="21" relation="private-inheritance">
         </childnode>
-        <childnode refid="4" relation="private-inheritance">
+        <childnode refid="7" relation="private-inheritance">
+        </childnode>
+        <childnode refid="22" relation="usage">
+          <edgelabel>list</edgelabel>
+        </childnode>
+        <childnode refid="25" relation="usage">
+          <edgelabel>filteredIndices</edgelabel>
+        </childnode>
+        <childnode refid="26" relation="usage">
+          <edgelabel>fuzzySlab</edgelabel>
+        </childnode>
+        <childnode refid="30" relation="usage">
+          <edgelabel>events</edgelabel>
+        </childnode>
+        <childnode refid="32" relation="usage">
+          <edgelabel>navigation</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>jam::AnyMap&lt; typename TypeOfCriticalSectionToUse &gt;</label>
+        <link refid="classjam_1_1AnyMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+        <childnode refid="12" relation="usage">
+          <edgelabel>types</edgelabel>
+        </childnode>
+      </node>
+      <node id="11">
+        <label>jam::Array&lt; Bucket &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>jam::Array&lt; int16_t &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>jam::Array&lt; int32_t &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>jam::Array&lt; juce::juce_wchar &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>jam::CriticalSection</label>
+        <link refid="classjam_1_1CriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="15" relation="usage">
+          <edgelabel>mutex</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>jam::DummyCriticalSection</label>
+        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="32">
+        <label>jam::Function::Map&lt; int, jam::Function::pointerCapacity, void()&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="31" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void(juce::ValueTree &amp;)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="31" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>jam::Fuzzy::Slab</label>
+        <link refid="structjam_1_1Fuzzy_1_1Slab" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="27" relation="usage">
+          <edgelabel>i16</edgelabel>
+        </childnode>
+        <childnode refid="28" relation="usage">
+          <edgelabel>i32</edgelabel>
+        </childnode>
+        <childnode refid="29" relation="usage">
+          <edgelabel>characters</edgelabel>
+        </childnode>
+      </node>
+      <node id="31">
+        <label>jam::HashMap&lt; KeyType, std::variant&lt; Overload&lt; KeyType, capacity, Signatures &gt;::Slot... &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="20">
+        <label>jam::HashMap&lt; int, juce::Justification &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="19">
+        <label>jam::HashMap&lt; int, std::unique_ptr&lt; jam::ButtonMenu &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="12">
+        <label>jam::HashMap&lt; jam::Identifier, jam::AnyMap::Trait &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="16">
+        <label>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, std::unique_ptr&lt; ParameterAdapter &gt; &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="10">
+        <label>jam::HashMap&lt; jam::Identifier, std::unique_ptr&lt; void, Deleter &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>jam::Model</label>
+        <link refid="classjam_1_1Model" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>params</edgelabel>
+        </childnode>
+        <childnode refid="13" relation="usage">
+          <edgelabel>state</edgelabel>
+        </childnode>
+        <childnode refid="14" relation="usage">
+          <edgelabel>valueTreeChanging</edgelabel>
+        </childnode>
+        <childnode refid="16" relation="usage">
+          <edgelabel>adapters</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>jam::OwnedComponent</label>
+        <link refid="classjam_1_1OwnedComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>model</edgelabel>
         </childnode>
       </node>
       <node id="2">
         <label>jam::PaneComponent</label>
+        <link refid="classjam_1_1PaneComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="17" relation="usage">
+          <edgelabel>segment</edgelabel>
+        </childnode>
+        <childnode refid="19" relation="usage">
+          <edgelabel>cornerMenus</edgelabel>
+        </childnode>
+        <childnode refid="20" relation="usage">
+          <edgelabel>cornerJustifications</edgelabel>
+        </childnode>
       </node>
-      <node id="3">
-        <label>juce::ListBoxModel</label>
+      <node id="17">
+        <label>jam::SharedInstance&lt; map::Segment &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="18" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
       </node>
       <node id="4">
+        <label>juce::Component</label>
+        <link refid="classjuce_1_1Component" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>juce::ListBox</label>
+        <link refid="classjuce_1_1ListBox" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+        <childnode refid="23" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>juce::ListBoxModel</label>
+        <link refid="classjuce_1_1ListBoxModel" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="5">
+        <label>juce::MouseListener</label>
+        <link refid="classjuce_1_1MouseListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="23">
+        <label>juce::SettableTooltipClient</label>
+        <link refid="classjuce_1_1SettableTooltipClient" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="24" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>juce::TooltipClient</label>
+        <link refid="classjuce_1_1TooltipClient" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="13">
+        <label>juce::ValueTree</label>
+        <link refid="classjuce_1_1ValueTree" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="7">
         <label>juce::ValueTree::Listener</label>
+        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="15">
+        <label>std::recursive_mutex</label>
+      </node>
+      <node id="18">
+        <label>std::shared_ptr&lt; ObjectType &gt;</label>
+      </node>
+      <node id="25">
+        <label>std::vector&lt; int &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="Source/TimelinePane.h" line="14" column="1" bodyfile="Source/TimelinePane.h" bodystart="17" bodyend="139"/>
+    <location file="TimelinePane.h" line="14" column="1" bodyfile="TimelinePane.h" bodystart="17" bodyend="139"/>
     <listofallmembers>
-      <member refid="class_timeline_pane_1a107ec8c3ffe5d691a344f658df896324" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>events</name></member>
+      <member refid="classjuce_1_1Component_1a7cc925a367e95b3807255f8b4a94dddd" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>addAndMakeVisible</name></member>
+      <member refid="classjuce_1_1Component_1ac79decdfaf538a2bdef2f818a280bb8e" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>addAndMakeVisible</name></member>
+      <member refid="classjuce_1_1Component_1acf24ca650946a5b313120e2a78f4213b" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>addChildAndSetID</name></member>
+      <member refid="classjuce_1_1Component_1aed11b73938f89474ec0941fa89e36310" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>addChildComponent</name></member>
+      <member refid="classjuce_1_1Component_1a7b757ec814b15ca554c61354b6cd0cc7" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>addChildComponent</name></member>
+      <member refid="classjuce_1_1Component_1a7bbbfd5c9c1683dd4abab248633deaff" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>addComponentListener</name></member>
+      <member refid="classjuce_1_1Component_1a8d7bd030d40b26625000318c5198189a" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>addKeyListener</name></member>
+      <member refid="classjuce_1_1Component_1a83d88112e12fc448b2f1a5d835446aab" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>addMouseListener</name></member>
+      <member refid="classjuce_1_1Component_1a4d1ee673617aaed30a0f1789489f884a" prot="public" virt="virtual"><scope>TimelinePane</scope><name>addToDesktop</name></member>
+      <member refid="classjuce_1_1Component_1a04c9bcc41c777bc510efb302b79cd892" prot="public" virt="virtual"><scope>TimelinePane</scope><name>alphaChanged</name></member>
+      <member refid="classjuce_1_1ListBoxModel_1ae90f7f7c86f8f974b81e9b074c3bec17" prot="private" virt="virtual"><scope>TimelinePane</scope><name>backgroundClicked</name></member>
+      <member refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6da0833c8a814cdcba5299960bcf6040a33" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>backgroundColourId</name></member>
+      <member refid="classjuce_1_1Component_1aad3e09eb0d65ae052c4c7978c31046b1" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>beginDragAutoRepeat</name></member>
+      <member refid="classjuce_1_1Component_1ac1f6364a21760c9bd4c56bca5e5377bf" prot="public" virt="virtual"><scope>TimelinePane</scope><name>broughtToFront</name></member>
+      <member refid="classjuce_1_1Component_1a88b588249d10f8fcca565fc4ac8b356f" prot="public" virt="virtual"><scope>TimelinePane</scope><name>canModalEventBeSentToComponent</name></member>
+      <member refid="classjuce_1_1Component_1ae1dfd55a32af6f6bd9a52dea968e5581" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>centreWithSize</name></member>
+      <member refid="classjuce_1_1Component_1a65cf474b3bf20ecfb2054517c01fe6cf" prot="public" virt="virtual"><scope>TimelinePane</scope><name>childBoundsChanged</name></member>
+      <member refid="classjuce_1_1Component_1a217eb567bcceb7e0bd343b635a4755a9" prot="public" virt="virtual"><scope>TimelinePane</scope><name>childrenChanged</name></member>
+      <member refid="classjuce_1_1Component_1a75ec7a43ed773d35c3309ce028559de8" prot="public" virt="virtual"><scope>TimelinePane</scope><name>colourChanged</name></member>
+      <member refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6d" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>ColourIds</name></member>
+      <member refid="classjuce_1_1Component_1a8eca44b2145f084bd354edc8db696ad7" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>Component</name></member>
+      <member refid="classjuce_1_1Component_1af5adb3418df9abb2bf8a5b5376ac3a01" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>Component</name></member>
+      <member refid="classjuce_1_1Component_1a0063f788f01484e821535209c6938537" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>contains</name></member>
+      <member refid="classjuce_1_1Component_1ad135c1cba96deed34a67c1d78c3ddc5a" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>contains</name></member>
+      <member refid="classjuce_1_1Component_1a188277f08097547aeed9abcfb0057d02" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>copyAllExplicitColoursTo</name></member>
+      <member refid="classjam_1_1PaneComponent_1a6519ffa054a5a5ba06773f548e91cb23" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>cornerJustifications</name></member>
+      <member refid="classjam_1_1PaneComponent_1ae3acdc5c94cce5c9add7e4e6c2d50bf6" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>cornerMenus</name></member>
+      <member refid="classjam_1_1PaneComponent_1af160453b0a079b869e9d9ae0b31b7139" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>cornerSize</name></member>
+      <member refid="classjam_1_1PaneComponent_1abac3d33e594c0856a747525c8a899abb" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>cornerZoneExtent</name></member>
+      <member refid="classjuce_1_1Component_1a95bb57df0447483de6127661178b69a2" prot="public" virt="virtual"><scope>TimelinePane</scope><name>createAccessibilityHandler</name></member>
+      <member refid="classjuce_1_1Component_1a1fc9aaf708e5349095e17ff746348457" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>createComponentSnapshot</name></member>
+      <member refid="classjuce_1_1Component_1a89ae12304d481943462a2b22436287d5" prot="public" virt="virtual"><scope>TimelinePane</scope><name>createFocusTraverser</name></member>
+      <member refid="classjuce_1_1Component_1a91bf4b1d9837aca8688f5c7266d0aa7a" prot="public" virt="virtual"><scope>TimelinePane</scope><name>createKeyboardFocusTraverser</name></member>
+      <member refid="classjuce_1_1Component_1a0be5d779a36fd22ee741e969f0a16bd6" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>deleteAllChildren</name></member>
+      <member refid="classjuce_1_1ListBoxModel_1a24560bf4f53b8538963ec0ffabbe4707" prot="private" virt="virtual"><scope>TimelinePane</scope><name>deleteKeyPressed</name></member>
+      <member refid="classjuce_1_1Component_1a8d9436fe29f1d4fa595be11dee5b7961" prot="public" virt="virtual"><scope>TimelinePane</scope><name>enablementChanged</name></member>
+      <member refid="classjuce_1_1Component_1ab5751ead80ad245c08895b8bddbd7680" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>enterModalState</name></member>
+      <member refid="class_timeline_pane_1a04cfc6054aee381d93ab138f5a38a132" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>events</name></member>
+      <member refid="classjuce_1_1Component_1a4343b1aa375e7870b8d07eb25147c0b2" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>exitModalState</name></member>
       <member refid="class_timeline_pane_1a7dbb2d36f6e9c0aa81776281a1be361c" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>filteredIndices</name></member>
-      <member refid="class_timeline_pane_1ae6b5a361cea1d83bedabbc5e1e5398fd" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>focusGained</name></member>
-      <member refid="class_timeline_pane_1a1f30413865103cb070a0498353fe3aee" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>focusLost</name></member>
+      <member refid="classjuce_1_1Component_1a0e1a6a4c70b52ae625601960589b0112" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>findChildWithID</name></member>
+      <member refid="classjuce_1_1Component_1ab858d73201f7fed14b04f1f79e5c9b58" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>findColour</name></member>
+      <member refid="classjuce_1_1Component_1a4710209bc05c2bdd2317126a05964054" prot="public" virt="virtual"><scope>TimelinePane</scope><name>findControlAtPoint</name></member>
+      <member refid="classjuce_1_1Component_1a5da2a3cd0b7688a98efd62d65ef9cd4d" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>findFocusContainer</name></member>
+      <member refid="classjuce_1_1Component_1aebc08e14047fa4a725920a8929f66e90" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>findKeyboardFocusContainer</name></member>
+      <member refid="classjuce_1_1Component_1ab452f1f9f154bce888a866b8f0f3adde" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>findParentComponentOfClass</name></member>
+      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8aaa0c7a109e37a0b15bfbae4e09df19073" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>focusChangedByMouseClick</name></member>
+      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8aa0802de503d9e83fa04db2b61a60222fa" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>focusChangedByTabKey</name></member>
+      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8aa44f0ae2dc6812f8480beb1eccd9f8edd" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>focusChangedDirectly</name></member>
+      <member refid="classjuce_1_1Component_1aa764d0b8a16859e800a79e7cca6f4d4b" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>FocusChangeDirection</name></member>
+      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8a" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>FocusChangeType</name></member>
+      <member refid="classjuce_1_1Component_1a8fac6e7ef1cc754a3264f2770f96dfdf" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>FocusContainerType</name></member>
+      <member refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6dae273cb53ffd2c124863ad70f413b173c" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>focusedBackgroundColourId</name></member>
+      <member refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6da13d4a1b475eb394facb71bb441c13b3a" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>focusedOutlineColourId</name></member>
+      <member refid="class_timeline_pane_1ae6b5a361cea1d83bedabbc5e1e5398fd" prot="public" virt="virtual"><scope>TimelinePane</scope><name>focusGained</name></member>
+      <member refid="classjuce_1_1Component_1aeb4900a31b1e512d4b6dd4531c0e883f" prot="public" virt="virtual"><scope>TimelinePane</scope><name>focusGainedWithDirection</name></member>
+      <member refid="class_timeline_pane_1a1f30413865103cb070a0498353fe3aee" prot="public" virt="virtual"><scope>TimelinePane</scope><name>focusLost</name></member>
+      <member refid="classjam_1_1PaneComponent_1a2359951ba842ec4a42b39faa5543aa6b" prot="public" virt="virtual"><scope>TimelinePane</scope><name>focusOfChildComponentChanged</name></member>
       <member refid="class_timeline_pane_1afd640ad748683b0269cca2b2d2072003" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>fuzzySlab</name></member>
-      <member refid="class_timeline_pane_1a85d5d854cf3cf62ffe4517003cb6f608" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>getFilteredIndices</name></member>
-      <member refid="class_timeline_pane_1a0668f8c643812ae8afd2678cfa02f9e9" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>getNumRows</name></member>
-      <member refid="class_timeline_pane_1a1ca96aa915e53d75443944271b65f350" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>isHexPrefixQuery</name></member>
-      <member refid="class_timeline_pane_1ab9beab43ac3ae67f54c73a585b1e9a55" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>keyPressed</name></member>
+      <member refid="classjuce_1_1Component_1a861fb2ec2cd56732e46f818c28029151" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getAccessibilityHandler</name></member>
+      <member refid="classjuce_1_1Component_1a81bf838a2c85a59f2240988d18df937b" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getAlpha</name></member>
+      <member refid="classjuce_1_1Component_1a5ebab47d46f8d67881c4189bbb0e7ea9" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getApproximateScaleFactorForComponent</name></member>
+      <member refid="classjuce_1_1Component_1a47d3c5649acb07be6e7cb9e8a609c66e" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getBottom</name></member>
+      <member refid="classjuce_1_1Component_1a8a69adc111c2e30a48f0f01004bc5754" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getBounds</name></member>
+      <member refid="classjuce_1_1Component_1a0828613016832c82866bb28e1221cfa9" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getBoundsInParent</name></member>
+      <member refid="classjuce_1_1Component_1acba6708c8c5742509e95fd1d84492431" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getCachedComponentImage</name></member>
+      <member refid="classjuce_1_1Component_1aa7195794eb5f3fc3666537be9160eedf" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getChildComponent</name></member>
+      <member refid="classjuce_1_1Component_1aee9b64eb905cd35f38e7bfd9242f4b75" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getChildren</name></member>
+      <member refid="classjuce_1_1Component_1af422dddbe5cea14c642c7cdad474f256" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getComponentAt</name></member>
+      <member refid="classjuce_1_1Component_1ad40d5dc42b9a54a31711e4afe315e5d7" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getComponentAt</name></member>
+      <member refid="classjuce_1_1Component_1a48da13115c67ea0402f2955e5b40cd8c" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getComponentAt</name></member>
+      <member refid="classjuce_1_1Component_1ab9e4854d1401eb610e699e703317e7d4" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getComponentEffect</name></member>
+      <member refid="classjuce_1_1Component_1ae7d466d08dfb5b04c2359950d0cc61cd" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getComponentID</name></member>
+      <member refid="classjam_1_1PaneComponent_1aa2f98602e5de8731ef435da1db0e7f5f" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getContentBounds</name></member>
+      <member refid="classjam_1_1PaneComponent_1a781adc4a36e51b6693f8096e8e573014" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getCorner</name></member>
+      <member refid="classjam_1_1PaneComponent_1a100fce848184c63e8bb9b12540e902e3" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>getCornerMenuIconShape</name></member>
+      <member refid="classjuce_1_1Component_1ad26c9d8273fc6efce072b4ab7b5fc44b" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getCurrentlyFocusedComponent</name></member>
+      <member refid="classjuce_1_1Component_1af69c76dcc83457932faeda609d23f8dc" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getCurrentlyModalComponent</name></member>
+      <member refid="classjuce_1_1Component_1aa5e59f62418294a04f5aa89a422bdede" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getDescription</name></member>
+      <member refid="classjuce_1_1Component_1ad76437b43c97c0da1020584f83dbbfa3" prot="public" virt="virtual"><scope>TimelinePane</scope><name>getDesktopScaleFactor</name></member>
+      <member refid="classjuce_1_1ListBoxModel_1ac7df3fc6e06a317f1665a4bf3db36526" prot="private" virt="virtual"><scope>TimelinePane</scope><name>getDragSourceDescription</name></member>
+      <member refid="classjam_1_1PaneComponent_1a02e3b3e93dc9de89d5802bb2e432b0e3" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getEdge</name></member>
+      <member refid="classjuce_1_1Component_1a61746e7e6eed7a9b1c906f62863f373d" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getExplicitFocusOrder</name></member>
+      <member refid="class_timeline_pane_1aea7c939b3b08609df98fb5bef9b426a8" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>getFilteredIndices</name></member>
+      <member refid="classjuce_1_1Component_1a5b7a932d5731db79424fbc8acd247805" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getHeight</name></member>
+      <member refid="classjuce_1_1Component_1a88e09219d4ea9e02d35e519910d6c2ef" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getHelpText</name></member>
+      <member refid="classjuce_1_1Component_1a5319d7aff41cdcaab4cec75f4366fdfe" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getIndexOfChildComponent</name></member>
+      <member refid="classjuce_1_1Component_1a91ac6ce4559a3ae2916cfc6038486bd2" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getInterceptsMouseClicks</name></member>
+      <member refid="classjuce_1_1Component_1a5ee47109487d424a2183bb96583e7ac5" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getLocalArea</name></member>
+      <member refid="classjuce_1_1Component_1a4c72e1d0a9551b929a7bc821f218d583" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getLocalArea</name></member>
+      <member refid="classjuce_1_1Component_1ad886e26b7514369fe38fdc03074b7c80" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getLocalBounds</name></member>
+      <member refid="classjuce_1_1Component_1a691f50778f5c95633d16386e43972659" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getLocalPoint</name></member>
+      <member refid="classjuce_1_1Component_1a400f38e402d08f7b48ddc6822caba872" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getLocalPoint</name></member>
+      <member refid="classjuce_1_1Component_1ad55f2def99fd7d05f6a71ef505e1a43b" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getLookAndFeel</name></member>
+      <member refid="classjuce_1_1Component_1a9e9ed60ca769fec975be0422e17771f5" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getMouseClickGrabsKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1aadd8c51764dfe1bc783e75d9db9e659e" prot="public" virt="virtual"><scope>TimelinePane</scope><name>getMouseCursor</name></member>
+      <member refid="classjuce_1_1ListBoxModel_1a9783f0ed8a9678b53ad050fc80df259b" prot="private" virt="virtual"><scope>TimelinePane</scope><name>getMouseCursorForRow</name></member>
+      <member refid="classjuce_1_1Component_1a928b93c97b1f768dc5d5567867c3daa5" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getMouseXYRelative</name></member>
+      <member refid="classjuce_1_1Component_1afcf312f334d4236f335e40da9dabc934" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getName</name></member>
+      <member refid="classjuce_1_1ListBoxModel_1a60851c60f1638befd1809a2158af4a68" prot="private" virt="virtual"><scope>TimelinePane</scope><name>getNameForRow</name></member>
+      <member refid="classjuce_1_1Component_1a3d625890b17bbb95be95b357388702f5" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getNumChildComponents</name></member>
+      <member refid="classjuce_1_1Component_1a2c9aba5566991dd0ae4f8a08af144693" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getNumCurrentlyModalComponents</name></member>
+      <member refid="class_timeline_pane_1a0668f8c643812ae8afd2678cfa02f9e9" prot="private" virt="virtual"><scope>TimelinePane</scope><name>getNumRows</name></member>
+      <member refid="classjuce_1_1Component_1a3c12bd5015ba92302218485f30410326" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getParentComponent</name></member>
+      <member refid="classjuce_1_1Component_1af98643759ffd0041e9d9a141ff624da4" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getParentHeight</name></member>
+      <member refid="classjuce_1_1Component_1abf129e6ea5d7d7c500d1e576d69a4b87" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getParentMonitorArea</name></member>
+      <member refid="classjuce_1_1Component_1ad97bc006524760c15051a4ae87078221" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getParentWidth</name></member>
+      <member refid="classjuce_1_1Component_1ad13a2ae74f3e252382a58cf3e1e92a58" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getPeer</name></member>
+      <member refid="classjuce_1_1Component_1a56f3175c80b86f25f9298798bc4951b6" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getPosition</name></member>
+      <member refid="classjuce_1_1Component_1ad4adb892000b19ebaf0a9b3b2ee0de6a" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getPositioner</name></member>
+      <member refid="classjuce_1_1Component_1a96a23a7449685d037d8284b18bd9f115" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getProperties</name></member>
+      <member refid="classjuce_1_1Component_1a76057a160282f00fbb237b2116d976a4" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getProperties</name></member>
+      <member refid="classjuce_1_1Component_1af6d233ceaba85b8e07fda92a0c497425" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getRight</name></member>
+      <member refid="classjuce_1_1Component_1a90515286f36d1a4ac148eed78575c83f" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getScreenBounds</name></member>
+      <member refid="classjuce_1_1Component_1adb0eb5140270debae6b5677da07208fc" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getScreenPosition</name></member>
+      <member refid="classjuce_1_1Component_1a498f66e1c0713a97a110ef9b26c97a06" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getScreenX</name></member>
+      <member refid="classjuce_1_1Component_1a3ba2d8019db6a8e1af2085120f52a605" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getScreenY</name></member>
+      <member refid="classjuce_1_1Component_1a3608be9beaa50ab2631662e4ed27eda7" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getTitle</name></member>
+      <member refid="classjuce_1_1ListBoxModel_1a0e57819a0e1b43bcede964d19ece8800" prot="private" virt="virtual"><scope>TimelinePane</scope><name>getTooltipForRow</name></member>
+      <member refid="classjuce_1_1Component_1a1ae53e428bcf27364f85c17290b7dcef" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getTopLevelComponent</name></member>
+      <member refid="classjuce_1_1Component_1a0af216b2700b73bd72692cc1d9865862" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getTransform</name></member>
+      <member refid="classjuce_1_1Component_1ad0ae1847969cde001545ec02a1d5b360" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getViewportIgnoreDragFlag</name></member>
+      <member refid="classjuce_1_1Component_1acee8ceae1aba30f259f1f5df5aed049d" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getWantsKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1ac109beb72e9dafdc724da22b8cb883c0" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getWidth</name></member>
+      <member refid="classjuce_1_1Component_1a3cd89280b3300f41bd466b8bdee8d257" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getWindowHandle</name></member>
+      <member refid="classjuce_1_1Component_1a6123617cab9d2d3f845902ea75c31814" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getX</name></member>
+      <member refid="classjuce_1_1Component_1aa3b86cc30f7794e19d1319b94ce831be" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>getY</name></member>
+      <member refid="classjuce_1_1Component_1a252b2f1df8d4c6002b31548c128f0bf6" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>giveAwayKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1a5d3e328e9134d2a336d649b2657bb8d8" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>grabKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1aa4881c3c7756f4bbba1a6e21e35e233d" prot="public" virt="virtual"><scope>TimelinePane</scope><name>handleCommandMessage</name></member>
+      <member refid="classjuce_1_1Component_1a15ac0055ccf4b3fe8672888f39633ed9" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>hasFocusOutline</name></member>
+      <member refid="classjuce_1_1Component_1a837a836f8747415983a6861bbd7498af" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>hasKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1a0f886e435a8eb6b8eb186609f364f289" prot="public" virt="virtual"><scope>TimelinePane</scope><name>hitTest</name></member>
+      <member refid="classjuce_1_1Component_1a141cb6fe3de0a3bbec35fe39499aae9e" prot="public" virt="virtual"><scope>TimelinePane</scope><name>inputAttemptWhenModal</name></member>
+      <member refid="classjuce_1_1Component_1af215330457ff0deb2ed19d0056a62b26" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>invalidateAccessibilityHandler</name></member>
+      <member refid="classjuce_1_1Component_1a6f01cc73d1ec9659ff344315e5cbe6aa" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>invalidateCachedImageResources</name></member>
+      <member refid="classjuce_1_1Component_1a17294dde2e6a1ddeb45ddcf2eede6ed1" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isAccessible</name></member>
+      <member refid="classjuce_1_1Component_1a5332d39cb9faa185b002859f00865df4" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isAlwaysOnTop</name></member>
+      <member refid="classjuce_1_1Component_1a84a9d0703bef594f5d6affb0fdfc0757" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isBroughtToFrontOnMouseClick</name></member>
+      <member refid="classjuce_1_1Component_1a04c5272d3f216423818a0265b2da0d00" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isColourSpecified</name></member>
+      <member refid="classjuce_1_1Component_1a83a8035d965040eb491d106747899799" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isCurrentlyBlockedByAnotherModalComponent</name></member>
+      <member refid="classjuce_1_1Component_1af1c8576d80384e2d502bd6a05b1540fe" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isCurrentlyModal</name></member>
+      <member refid="classjuce_1_1Component_1ac936a5feadcb2a6f46d84e30e3483d17" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isEnabled</name></member>
+      <member refid="classjuce_1_1Component_1ac560662f8aba5a430f96d7986262503d" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isFocusContainer</name></member>
+      <member refid="class_timeline_pane_1a2e48d17a57d5b94fd575c7857059c0d7" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>isHexPrefixQuery</name></member>
+      <member refid="classjuce_1_1Component_1aa24707eaa3440890e7d28838e6b1cc5a" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isKeyboardFocusContainer</name></member>
+      <member refid="classjuce_1_1Component_1a119d6eee118aca81af113f00b75497ae" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isMouseButtonDown</name></member>
+      <member refid="classjuce_1_1Component_1a9a395e3a065f8b702bbf7019eaf5606c" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isMouseButtonDownAnywhere</name></member>
+      <member refid="classjuce_1_1Component_1abac64674667262f9d3d7fd365b9c70e0" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isMouseOver</name></member>
+      <member refid="classjuce_1_1Component_1a2b336a5c5280dc82dc99d8ed1ba05749" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isMouseOverOrDragging</name></member>
+      <member refid="classjuce_1_1Component_1a92e991ac858aee5c340427ef3f888e50" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isOnDesktop</name></member>
+      <member refid="classjuce_1_1Component_1a53e31728c79c297ab73113b4153aa1ef" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isOpaque</name></member>
+      <member refid="classjuce_1_1Component_1ab5d0123f377bf953f3b7362ab7d2f132" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isPaintingUnclipped</name></member>
+      <member refid="classjuce_1_1Component_1aa776ecb6c825eecbc8b58b7ae329975f" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isParentOf</name></member>
+      <member refid="classjuce_1_1Component_1a6be8f086c546deff3b8865df2c00d16b" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isShowing</name></member>
+      <member refid="classjuce_1_1Component_1a5f594d0c2538fe6b839c906bbb4d262d" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isTransformed</name></member>
+      <member refid="classjuce_1_1Component_1a38e3667e21d7f9ac222699597e8930e7" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>isVisible</name></member>
+      <member refid="class_timeline_pane_1ab9beab43ac3ae67f54c73a585b1e9a55" prot="public" virt="virtual"><scope>TimelinePane</scope><name>keyPressed</name></member>
+      <member refid="classjuce_1_1Component_1a87b407d67bd47cb238114cc55f74474b" prot="public" virt="virtual"><scope>TimelinePane</scope><name>keyStateChanged</name></member>
+      <member refid="classjam_1_1PaneComponent_1a998fa543ca0c283a338863a017d4fa2c" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>lineThickness</name></member>
       <member refid="class_timeline_pane_1aa1d7f82c8a759a37d48b4a3a0023af50" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>list</name></member>
-      <member refid="class_timeline_pane_1a7461308256d7905a520228a665c69410" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>listBoxItemClicked</name></member>
+      <member refid="class_timeline_pane_1a7461308256d7905a520228a665c69410" prot="private" virt="virtual"><scope>TimelinePane</scope><name>listBoxItemClicked</name></member>
+      <member refid="classjuce_1_1ListBoxModel_1aa5a0c4e4a4e5ea7f6e64b765b9478d7e" prot="private" virt="virtual"><scope>TimelinePane</scope><name>listBoxItemDoubleClicked</name></member>
+      <member refid="classjuce_1_1ListBoxModel_1afe6b5b3f5d0f2b5dd405563cf7bce49d" prot="private" virt="virtual"><scope>TimelinePane</scope><name>listWasScrolled</name></member>
+      <member refid="classjuce_1_1Component_1a9f02070fbc6984642898d657a37f0dd3" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>localAreaToGlobal</name></member>
+      <member refid="classjuce_1_1Component_1ab5a932015f46a85bb803282d97e0d5a0" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>localAreaToGlobal</name></member>
+      <member refid="classjuce_1_1Component_1acd96b47d21fb902a8155dbf75b112acf" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>localPointToGlobal</name></member>
+      <member refid="classjuce_1_1Component_1aca7ef1076cad3b7ea920e53a0e4c6d9d" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>localPointToGlobal</name></member>
+      <member refid="classjam_1_1PaneComponent_1a61f593ba608342c7ad9f8b34ffb15228" prot="public" virt="virtual"><scope>TimelinePane</scope><name>lookAndFeelChanged</name></member>
       <member refid="class_timeline_pane_1a9d20c1d744b0ad608275130a35888be7" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>maxHexPrefix</name></member>
+      <member refid="classjuce_1_1ListBoxModel_1a6214411a83420b7260be7aab76b1daf7" prot="private" virt="virtual"><scope>TimelinePane</scope><name>mayDragToExternalWindows</name></member>
       <member refid="class_timeline_pane_1ac72392fddc3721453cc37b7792212158" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>minHexPrefix</name></member>
+      <member refid="classjuce_1_1Component_1a6f8d23a3dfcc0c2263ee7a35f62bbb98" prot="public" virt="virtual"><scope>TimelinePane</scope><name>minimisationStateChanged</name></member>
+      <member refid="classjam_1_1PaneComponent_1a009019c028de788ca38a655954641ee1" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>minimumPaneExtent</name></member>
+      <member refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>model</name></member>
+      <member refid="classjuce_1_1Component_1af012ae5941d04dcb93a15b7d2b2bf2e5" prot="public" virt="virtual"><scope>TimelinePane</scope><name>modifierKeysChanged</name></member>
+      <member refid="classjuce_1_1Component_1abbc89da2d3a8bcc6a19564fafe14c022" prot="public" virt="virtual"><scope>TimelinePane</scope><name>mouseDoubleClick</name></member>
+      <member refid="classjam_1_1PaneComponent_1af80cdc8f30425731ab3faca356323537" prot="public" virt="virtual"><scope>TimelinePane</scope><name>mouseDown</name></member>
+      <member refid="classjuce_1_1Component_1a0fcca5205b830b29437ce7ab919c8a03" prot="public" virt="virtual"><scope>TimelinePane</scope><name>mouseDrag</name></member>
+      <member refid="classjam_1_1PaneComponent_1a134e8f326d5aaec12deccc3fe32109cf" prot="public" virt="virtual"><scope>TimelinePane</scope><name>mouseEnter</name></member>
+      <member refid="classjam_1_1PaneComponent_1af8c170be522613e5f7ed23d912e29125" prot="public" virt="virtual"><scope>TimelinePane</scope><name>mouseExit</name></member>
+      <member refid="classjuce_1_1Component_1a035ac341fe3bdfbd192e4e52e65a6321" prot="public" virt="virtual"><scope>TimelinePane</scope><name>mouseMagnify</name></member>
+      <member refid="classjam_1_1PaneComponent_1a8e663ab88c6ee39e8f2095492dd50847" prot="public" virt="virtual"><scope>TimelinePane</scope><name>mouseMove</name></member>
+      <member refid="classjuce_1_1Component_1a7bcba00dd9de0243c64a3bdd243e546c" prot="public" virt="virtual"><scope>TimelinePane</scope><name>mouseUp</name></member>
+      <member refid="classjuce_1_1Component_1ac4e550aa5f0067f2673a74a2f78bec4e" prot="public" virt="virtual"><scope>TimelinePane</scope><name>mouseWheelMove</name></member>
+      <member refid="classjam_1_1OwnedComponent_1ac40ed7c9e48bc0e5f2fd8a36b2b0accf" prot="public" virt="virtual"><scope>TimelinePane</scope><name>moved</name></member>
+      <member refid="classjuce_1_1Component_1a0158694e8f42b7cbe83071d319f472d5" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>moveKeyboardFocusToSibling</name></member>
       <member refid="class_timeline_pane_1af78ed3b7722e71287da75be042410d95" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>moveSelection</name></member>
       <member refid="class_timeline_pane_1a0f9b8204106662889487c1d24876928f" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>navigation</name></member>
-      <member refid="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>paint</name></member>
-      <member refid="class_timeline_pane_1a76f3e75f11afb90d27be66a7474e14e8" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>paintListBoxItem</name></member>
+      <member refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6da5d007feb8a19f1323315536e3e119aa6" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>outlineColourId</name></member>
+      <member refid="classjam_1_1OwnedComponent_1aa078a9af322222a2930b3a8787b00b91" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>OwnedComponent</name></member>
+      <member refid="classjam_1_1OwnedComponent_1a9ace6ee541f3ac5a11c84d65b16d693a" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>OwnedComponent</name></member>
+      <member refid="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" prot="public" virt="virtual"><scope>TimelinePane</scope><name>paint</name></member>
+      <member refid="classjuce_1_1Component_1a04cb5e9c37e2c043d5ebad5d7708aac9" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>paintEntireComponent</name></member>
+      <member refid="class_timeline_pane_1a76f3e75f11afb90d27be66a7474e14e8" prot="private" virt="virtual"><scope>TimelinePane</scope><name>paintListBoxItem</name></member>
+      <member refid="classjuce_1_1Component_1a41c4182ac0b65c685145e270cf70b287" prot="public" virt="virtual"><scope>TimelinePane</scope><name>paintOverChildren</name></member>
+      <member refid="classjam_1_1PaneComponent_1a97abd7687ce5e0267f7817c82f016884" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>PaneComponent</name></member>
+      <member refid="classjam_1_1PaneComponent_1a9ba85c6a8282afff08cc4d777a65b06d" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>PaneComponent</name></member>
+      <member refid="classjuce_1_1Component_1ac7d4178571f7cfb6087175ccaf295a94" prot="public" virt="virtual"><scope>TimelinePane</scope><name>parentHierarchyChanged</name></member>
+      <member refid="classjuce_1_1Component_1a57ddce458149e0c61b5dc30bcde65bc7" prot="public" virt="virtual"><scope>TimelinePane</scope><name>parentSizeChanged</name></member>
+      <member refid="classjuce_1_1Component_1a875c0680228d0b246f87f8a038ff6b4b" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>postCommandMessage</name></member>
+      <member refid="classjuce_1_1Component_1a41cf3620107ee85c793ef658e81f7175" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>proportionOfHeight</name></member>
+      <member refid="classjuce_1_1Component_1a06269c7e4691852353960e510265374f" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>proportionOfWidth</name></member>
+      <member refid="classjuce_1_1Component_1a5256dfe10e8d0fe855955f84da070f4d" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>reallyContains</name></member>
+      <member refid="classjuce_1_1Component_1afaa7c01bd839da26e1c8ed6276511929" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>reallyContains</name></member>
+      <member refid="classjuce_1_1ListBoxModel_1a3a9e4f1aa9184e686b9d83a57599c6be" prot="private" virt="virtual"><scope>TimelinePane</scope><name>refreshComponentForRow</name></member>
       <member refid="class_timeline_pane_1a68783156b90033f7ca34ffddf3dd8104" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>registerEvents</name></member>
-      <member refid="class_timeline_pane_1ad0513f02c872c5043172ecf8cb74ce31" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>resized</name></member>
-      <member refid="class_timeline_pane_1a8810abec88e4187543e7881487b93769" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>returnKeyPressed</name></member>
-      <member refid="class_timeline_pane_1a9b480124f881511c87f6366831a58894" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>selectedRowsChanged</name></member>
+      <member refid="classjam_1_1OwnedComponent_1aeb7c5f64b1e019464873b6e8863b6009" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>registerParameters</name></member>
+      <member refid="classjuce_1_1Component_1aab256cd1d4ebc06d15bd4e46c720cc2c" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>removeAllChildren</name></member>
+      <member refid="classjuce_1_1Component_1aa5c55b1b36db653dfd5a8d2b6555f98b" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>removeChildComponent</name></member>
+      <member refid="classjuce_1_1Component_1ac17f54978ca3b11ca258c91a1682b078" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>removeChildComponent</name></member>
+      <member refid="classjuce_1_1Component_1aa87d640771e8185ef3f4f6ff1844a3b2" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>removeColour</name></member>
+      <member refid="classjuce_1_1Component_1a14b57c983629aa6c61b1471e4a7601a6" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>removeComponentListener</name></member>
+      <member refid="classjuce_1_1Component_1a39181675b0bda44aa2a32a2b5773e759" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>removeFromDesktop</name></member>
+      <member refid="classjuce_1_1Component_1af3f592f985fd53ebe13bdd1d29019749" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>removeKeyListener</name></member>
+      <member refid="classjuce_1_1Component_1a92ac247aa6af5c14971143789ef12a7e" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>removeMouseListener</name></member>
+      <member refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>repaint</name></member>
+      <member refid="classjuce_1_1Component_1a3cc6d9cdf49c4aa3cd96e04c184026ed" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>repaint</name></member>
+      <member refid="classjuce_1_1Component_1a2941de5459d6e640ac1e7657517c0553" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>repaint</name></member>
+      <member refid="class_timeline_pane_1ad0513f02c872c5043172ecf8cb74ce31" prot="public" virt="virtual"><scope>TimelinePane</scope><name>resized</name></member>
+      <member refid="class_timeline_pane_1a8810abec88e4187543e7881487b93769" prot="private" virt="virtual"><scope>TimelinePane</scope><name>returnKeyPressed</name></member>
+      <member refid="classjuce_1_1Component_1aa3901d48aea078a30bfdf63f3652ac42" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>runModalLoop</name></member>
+      <member refid="classjam_1_1PaneComponent_1a027ec2cccabd8e63cc227366f89ce711" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>segment</name></member>
+      <member refid="class_timeline_pane_1a9b480124f881511c87f6366831a58894" prot="private" virt="virtual"><scope>TimelinePane</scope><name>selectedRowsChanged</name></member>
+      <member refid="classjuce_1_1Component_1a747ecd4dd166ec1c6f5508a1e6eab9c5" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>sendLookAndFeelChange</name></member>
+      <member refid="classjuce_1_1Component_1a25a51c7896cf01093ff7af26ed0f3ec7" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setAccessible</name></member>
+      <member refid="classjuce_1_1Component_1a78f5c06806c3d0cc9a3330b16e1cee7f" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setAlpha</name></member>
+      <member refid="classjuce_1_1Component_1a7f2af71c2c981fb7c43d7262563d185f" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setAlwaysOnTop</name></member>
+      <member refid="classjam_1_1PaneComponent_1a7725f229db1dd17c6e77668dad71283b" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setBottomLabel</name></member>
+      <member refid="classjam_1_1PaneComponent_1ac55b30a7ebaa542ccbbcb6f543003849" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setBottomLeftLabel</name></member>
+      <member refid="classjam_1_1PaneComponent_1a82318f0e4e8c239a4fea84d3b32e397e" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setBottomRightLabel</name></member>
+      <member refid="classjuce_1_1Component_1ab0878fbc1094b820133124bdd2452630" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setBounds</name></member>
+      <member refid="classjuce_1_1Component_1a7a916faf0263292e88d89419ff709239" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setBounds</name></member>
+      <member refid="classjuce_1_1Component_1a288e82a5acae9c1389e594a1f1832e76" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setBoundsInset</name></member>
+      <member refid="classjuce_1_1Component_1afe69542dfb3d274a4519b3bc53162fe9" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setBoundsRelative</name></member>
+      <member refid="classjuce_1_1Component_1ac01cfcc312051afb4467ab3067969466" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setBoundsRelative</name></member>
+      <member refid="classjuce_1_1Component_1a9a0f1e7f54c5c9bacebc3dd028f71525" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setBoundsToFit</name></member>
+      <member refid="classjuce_1_1Component_1a239b0ed188460aed4382c670b5afb5e5" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setBroughtToFrontOnMouseClick</name></member>
+      <member refid="classjuce_1_1Component_1aaee47f5eae3503983f5761e6b7768615" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setBufferedToImage</name></member>
+      <member refid="classjuce_1_1Component_1afa6b11822a8f9aae17f7d08b73b8a2de" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setCachedComponentImage</name></member>
+      <member refid="classjuce_1_1Component_1a86f714a4ee23934ffb92e8cb7cc9dd5c" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setCentrePosition</name></member>
+      <member refid="classjuce_1_1Component_1a968a81c9078c32928f52ad63da2c751b" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setCentrePosition</name></member>
+      <member refid="classjuce_1_1Component_1a2d3dec0f18b45f9e5308205b3728cf3a" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setCentreRelative</name></member>
+      <member refid="classjuce_1_1Component_1ab4a634bff4274ede3c56d86fdfcfcde3" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setColour</name></member>
+      <member refid="classjuce_1_1Component_1adb681d4dba945fd23faa006fa5c4b1c2" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setComponentEffect</name></member>
+      <member refid="classjuce_1_1Component_1a190b586046ade66445e0ed23c2e9587f" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setComponentID</name></member>
       <member refid="class_timeline_pane_1afddbf397203a4e794dfa867553703d42" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>setContent</name></member>
+      <member refid="classjam_1_1PaneComponent_1ae0dfd48559c6f37ef16cc4b0e9a5beb1" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>setCornerButtons</name></member>
+      <member refid="classjam_1_1PaneComponent_1aaddf00beff3b1f419b9553e87fa90834" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>setCornerHover</name></member>
+      <member refid="classjam_1_1PaneComponent_1ab20fa0c0f557a151af2fe41ac6753037" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setCornerMenuAction</name></member>
+      <member refid="classjam_1_1PaneComponent_1a6de6216f9b2f51c31df5b29744c1510f" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setCornerMenuFactory</name></member>
+      <member refid="classjuce_1_1Component_1a842845eee5be204fa512b13e0ef13a4b" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setDescription</name></member>
+      <member refid="classjuce_1_1Component_1a8a3928e0a8124fc44a24dfc11afbaf91" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setEnabled</name></member>
+      <member refid="classjuce_1_1Component_1ad5b9e906fd9222cc67686bb080cbae58" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setExplicitFocusOrder</name></member>
+      <member refid="classjuce_1_1Component_1a54d2dd432e5d4ba549c6e66349a0c13b" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setFocusContainerType</name></member>
+      <member refid="classjuce_1_1Component_1ab76b1a1cbac597be27c63b081f62c1ca" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setHasFocusOutline</name></member>
+      <member refid="classjuce_1_1Component_1ad84ab870f0f31829fac6d9714ecf4558" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setHelpText</name></member>
+      <member refid="classjuce_1_1Component_1a2b0bfe259bcbc2e4f87d972aba0d0f1c" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setInterceptsMouseClicks</name></member>
+      <member refid="classjuce_1_1Component_1a07777e2f034b1c47efc66967f98bdfa0" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setLookAndFeel</name></member>
+      <member refid="classjuce_1_1Component_1abae9ee1cc71155087c5096b45cac9e39" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setMouseClickGrabsKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1a86eae51f335c478f4638746b15f9d1ec" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setMouseCursor</name></member>
+      <member refid="classjuce_1_1Component_1a8a7af7334f6136ed745b82a1b55d93d1" prot="public" virt="virtual"><scope>TimelinePane</scope><name>setName</name></member>
+      <member refid="classjuce_1_1Component_1a862fe9788d2f2a16f9ad2bb7d8f2e0ec" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setOpaque</name></member>
+      <member refid="classjuce_1_1Component_1a7e94e31b62cbc8fb6b45b2a6343bdd18" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setPaintingIsUnclipped</name></member>
+      <member refid="classjuce_1_1Component_1a4add225c19023c515716f92d019393ae" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setPositioner</name></member>
+      <member refid="classjuce_1_1Component_1a16cfaf51a53a0189ea7570e48eb8eb61" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setRepaintsOnMouseActivity</name></member>
+      <member refid="classjuce_1_1Component_1ab11f2db9935bf7a7c1e2661007ffdeb7" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setSize</name></member>
+      <member refid="classjuce_1_1Component_1a51b89d7bd4d43ef495f21ceab8c008e6" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setTitle</name></member>
+      <member refid="classjam_1_1PaneComponent_1a86ff7f706e22a3ad5cca5fc9c3125bde" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setTopLabel</name></member>
+      <member refid="classjam_1_1PaneComponent_1a7ea9d2d19ee6ba80803b3bab5797a7a9" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setTopLeftLabel</name></member>
+      <member refid="classjuce_1_1Component_1add1c618e3d0e20b9e62869a66002325d" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setTopLeftPosition</name></member>
+      <member refid="classjuce_1_1Component_1a0661a33109295bb9e08412a7334e7db8" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setTopLeftPosition</name></member>
+      <member refid="classjam_1_1PaneComponent_1a2fd8cea92e0dd8e93ae72598c8e39f27" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setTopRightLabel</name></member>
+      <member refid="classjuce_1_1Component_1a754ab9b1b4d61c3a336c3d59e64c12fc" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setTopRightPosition</name></member>
+      <member refid="classjuce_1_1Component_1a90974e83bd3d35520231ed8912cca171" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setTopRightPosition</name></member>
+      <member refid="classjuce_1_1Component_1a10e1f90d330f51fcc2010219c02051c9" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setTransform</name></member>
+      <member refid="classjuce_1_1Component_1ad661b379b482222e0d59da5c7b6b07a1" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setViewportIgnoreDragFlag</name></member>
+      <member refid="classjuce_1_1Component_1ac85c5bf98ad6ffc1a252cad38f1aca40" prot="public" virt="virtual"><scope>TimelinePane</scope><name>setVisible</name></member>
+      <member refid="classjuce_1_1Component_1ab7ddcb4bf8a7c6534f6e1d9a22e6330b" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>setWantsKeyboardFocus</name></member>
       <member refid="class_timeline_pane_1a1d4bd721e97c086ffb3232f6d464b97e" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>shaBoost</name></member>
       <member refid="class_timeline_pane_1a5098d9343a2f3fe6434f85d44b2346bf" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>TimelinePane</name></member>
-      <member refid="class_timeline_pane_1acea567456331a02de353d362ba2d3564" prot="private" virt="non-virtual"><scope>TimelinePane</scope><name>valueTreePropertyChanged</name></member>
+      <member refid="classjuce_1_1Component_1a66265db6f483d493d0f3ccdddad65b25" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>toBack</name></member>
+      <member refid="classjuce_1_1Component_1a253c1e1027791f67f7aa6e4261ca604f" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>toBehind</name></member>
+      <member refid="classjuce_1_1Component_1a68b9958705577cf5ed361210b29f3a4e" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>toFront</name></member>
+      <member refid="classjuce_1_1Component_1a3473c2f12f1da1cad74ce2e7f38b2239" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>unfocusAllComponents</name></member>
+      <member refid="classjuce_1_1Component_1aceedc525d7b689b85d3f60027418131c" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>updateMouseCursor</name></member>
+      <member refid="classjuce_1_1Component_1ab854fa4dae56ad80bf408dbbe6310bdb" prot="public" virt="virtual"><scope>TimelinePane</scope><name>userTriedToCloseWindow</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1ac26fa68e6f4625f71b52ab6fe776e0dc" prot="private" virt="virtual"><scope>TimelinePane</scope><name>valueTreeChildAdded</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1a5fb2f9f798c9ebb48235ba15759fd48b" prot="private" virt="virtual"><scope>TimelinePane</scope><name>valueTreeChildOrderChanged</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1a09dc85f9c71389f2801c9a7bc582ae1b" prot="private" virt="virtual"><scope>TimelinePane</scope><name>valueTreeChildRemoved</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1a2e39febd013de0ff7da23a5b574055db" prot="private" virt="virtual"><scope>TimelinePane</scope><name>valueTreeParentChanged</name></member>
+      <member refid="class_timeline_pane_1acea567456331a02de353d362ba2d3564" prot="private" virt="virtual"><scope>TimelinePane</scope><name>valueTreePropertyChanged</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1aa46de90c3746a395792a632219e404f2" prot="private" virt="virtual"><scope>TimelinePane</scope><name>valueTreeRedirected</name></member>
+      <member refid="classjuce_1_1Component_1a7affbdd36141b5e8dfbfc13fc5c4d128" prot="public" virt="virtual"><scope>TimelinePane</scope><name>visibilityChanged</name></member>
+      <member refid="classjuce_1_1Component_1af05a47b1a669b0af6d0ad39f71a8de75" prot="public" virt="virtual"><scope>TimelinePane</scope><name>windowControlClickedClose</name></member>
+      <member refid="classjuce_1_1Component_1ac3252468bfe619eabc2b58bce21f44c2" prot="public" virt="virtual"><scope>TimelinePane</scope><name>windowControlClickedMaximise</name></member>
+      <member refid="classjuce_1_1Component_1afa8f7596bbb458085d52c24707932d14" prot="public" virt="virtual"><scope>TimelinePane</scope><name>windowControlClickedMinimise</name></member>
+      <member refid="classjuce_1_1Component_1a02e7a20532c82a435105e26d9ffd8657" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>WindowControlKind</name></member>
+      <member refid="classjuce_1_1Component_1a8f874a0cbd6600cd6d2ce5584b8e95e3" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>withDefaultMetrics</name></member>
+      <member refid="classjuce_1_1Component_1ac12a29e18888b4666c8c85b14887c62e" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>~Component</name></member>
+      <member refid="classjuce_1_1ListBoxModel_1aa47486e341eee2b68ca07f5763d4d734" prot="private" virt="virtual"><scope>TimelinePane</scope><name>~ListBoxModel</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1ab78745617b47f3b12726c0de220e8d9b" prot="private" virt="virtual"><scope>TimelinePane</scope><name>~Listener</name></member>
+      <member refid="classjuce_1_1MouseListener_1a49d55c29b4537826f1d2d1edb3231630" prot="public" virt="virtual"><scope>TimelinePane</scope><name>~MouseListener</name></member>
+      <member refid="classjam_1_1OwnedComponent_1ac8c4e9a325946b1c7932089366ef36de" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>~OwnedComponent</name></member>
+      <member refid="classjam_1_1PaneComponent_1a72b7394ef3e662391bc51a842bfc6d83" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>~PaneComponent</name></member>
       <member refid="class_timeline_pane_1a6b4670ece6ea9f59304df40870c61be7" prot="public" virt="non-virtual"><scope>TimelinePane</scope><name>~TimelinePane</name></member>
     </listofallmembers>
   </compounddef>

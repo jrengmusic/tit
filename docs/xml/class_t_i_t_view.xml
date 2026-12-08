@@ -3,12 +3,12 @@
   <compounddef id="class_t_i_t_view" kind="class" language="C++" prot="public">
     <compoundname>TITView</compoundname>
     <basecompoundref prot="public" virt="non-virtual">jam::TerminalView</basecompoundref>
-    <basecompoundref prot="public" virt="non-virtual">juce::ApplicationCommandTarget</basecompoundref>
+    <basecompoundref refid="classjuce_1_1ApplicationCommandTarget" prot="public" virt="non-virtual">juce::ApplicationCommandTarget</basecompoundref>
     <includes refid="_t_i_t_view_8h" local="no">TITView.h</includes>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="class_t_i_t_view_1a775913df3cc1dd814e17777efb981561" prot="private" static="no" mutable="no">
-        <type>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(juce::ValueTree &amp;)&gt;</type>
-        <definition>jam::Function::Map&lt;juce::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&amp;)&gt; TITView::events</definition>
+      <memberdef kind="variable" id="class_t_i_t_view_1afa59c904a333bbd7a5f0433a4aa67625" prot="private" static="no" mutable="no">
+        <type><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt; <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>, <ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>, void(<ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;)&gt;</type>
+        <definition>jam::Function::Map&lt;jam::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&amp;)&gt; TITView::events</definition>
         <argsstring></argsstring>
         <name>events</name>
         <qualifiedname>TITView::events</qualifiedname>
@@ -18,10 +18,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="130" column="24" bodyfile="Source/TITView.h" bodystart="130" bodyend="-1"/>
+        <location file="TITView.h" line="130" column="24" bodyfile="TITView.h" bodystart="130" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" compoundref="_t_i_t_view_8cpp" startline="270" endline="328">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_view_1af3c0441e18d92324134a482abdcc3e8d" compoundref="_t_i_t_view_8cpp" startline="429" endline="433">valueTreePropertyChanged</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1a4c017ffc2144cbd2acea12fe7a74f61e" prot="private" static="no" mutable="no">
-        <type>jam::SharedInstance&lt; map::CommandId &gt;</type>
+        <type><ref refid="classjam_1_1SharedInstance" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::SharedInstance</ref>&lt; <ref refid="structmap_1_1_command_id" kindref="compound">map::CommandId</ref> &gt;</type>
         <definition>jam::SharedInstance&lt;map::CommandId&gt; TITView::commandIds</definition>
         <argsstring></argsstring>
         <name>commandIds</name>
@@ -33,10 +35,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="131" column="25" bodyfile="Source/TITView.h" bodystart="131" bodyend="131"/>
+        <location file="TITView.h" line="131" column="25" bodyfile="TITView.h" bodystart="131" bodyend="131"/>
+        <referencedby refid="class_t_i_t_view_1a210379635de7f335f6ac15093e98b281" compoundref="_t_i_t_view_8cpp" startline="189" endline="192">getAllCommands</referencedby>
+        <referencedby refid="class_t_i_t_view_1a8cdd4055183d140c69ec8d7dd5790b62" compoundref="_t_i_t_view_8cpp" startline="194" endline="198">getCommandInfo</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1a43208a374f1e6479c11f8224c3da003b" prot="private" static="no" mutable="no">
-        <type>std::unique_ptr&lt; jam::ViewPanel &gt;</type>
+        <type>std::unique_ptr&lt; <ref refid="classjam_1_1ViewPanel" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ViewPanel</ref> &gt;</type>
         <definition>std::unique_ptr&lt;jam::ViewPanel&gt; TITView::panel</definition>
         <argsstring></argsstring>
         <name>panel</name>
@@ -47,10 +51,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="132" column="21" bodyfile="Source/TITView.h" bodystart="132" bodyend="-1"/>
+        <location file="TITView.h" line="132" column="21" bodyfile="TITView.h" bodystart="132" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" compoundref="_t_i_t_view_8cpp" startline="74" endline="125">resized</referencedby>
+        <referencedby refid="class_t_i_t_view_1adad2fd10d9ff0c06da38020e65579a45" compoundref="_t_i_t_view_8cpp" startline="330" endline="340">setHeaderRowsVisible</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1af8f381aec67f0ea3d082db823dc2dbd7" prot="private" static="no" mutable="no">
-        <type>std::unique_ptr&lt; jam::ViewPanel &gt;</type>
+        <type>std::unique_ptr&lt; <ref refid="classjam_1_1ViewPanel" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ViewPanel</ref> &gt;</type>
         <definition>std::unique_ptr&lt;jam::ViewPanel&gt; TITView::editor</definition>
         <argsstring></argsstring>
         <name>editor</name>
@@ -61,10 +67,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="133" column="21" bodyfile="Source/TITView.h" bodystart="133" bodyend="-1"/>
+        <location file="TITView.h" line="133" column="21" bodyfile="TITView.h" bodystart="133" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" compoundref="_t_i_t_view_8cpp" startline="74" endline="125">resized</referencedby>
+        <referencedby refid="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" compoundref="_t_i_t_view_8cpp" startline="342" endline="392">setActiveView</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1a317aa1eef7c26e2f6e9951907f4c49b7" prot="private" static="no" mutable="no">
-        <type>jam::PaneComponent</type>
+        <type><ref refid="classjam_1_1PaneComponent" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::PaneComponent</ref></type>
         <definition>jam::PaneComponent TITView::consolePane</definition>
         <argsstring></argsstring>
         <name>consolePane</name>
@@ -75,7 +83,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="134" column="24" bodyfile="Source/TITView.h" bodystart="134" bodyend="-1"/>
+        <location file="TITView.h" line="134" column="24" bodyfile="TITView.h" bodystart="134" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" compoundref="_t_i_t_view_8cpp" startline="74" endline="125">resized</referencedby>
+        <referencedby refid="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" compoundref="_t_i_t_view_8cpp" startline="342" endline="392">setActiveView</referencedby>
+        <referencedby refid="class_t_i_t_view_1ae84c43071df78c48f15fe5cabb0dee80" compoundref="_t_i_t_view_8cpp" startline="4" endline="61">TITView</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1a234b86db764a4a80bf5697a39af193e5" prot="private" static="no" mutable="no">
         <type>jam::ConsoleView</type>
@@ -89,7 +100,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="135" column="22" bodyfile="Source/TITView.h" bodystart="135" bodyend="-1"/>
+        <location file="TITView.h" line="135" column="22" bodyfile="TITView.h" bodystart="135" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" compoundref="_t_i_t_view_8cpp" startline="74" endline="125">resized</referencedby>
+        <referencedby refid="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" compoundref="_t_i_t_view_8cpp" startline="342" endline="392">setActiveView</referencedby>
+        <referencedby refid="class_t_i_t_view_1ae84c43071df78c48f15fe5cabb0dee80" compoundref="_t_i_t_view_8cpp" startline="4" endline="61">TITView</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1a5bf3967491f552d3c406c97a2359822b" prot="private" static="no" mutable="no">
         <type><ref refid="class_input_view" kindref="compound">InputView</ref></type>
@@ -103,7 +117,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="136" column="15" bodyfile="Source/TITView.h" bodystart="136" bodyend="-1"/>
+        <location file="TITView.h" line="136" column="15" bodyfile="TITView.h" bodystart="136" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_view_1a299a954aca2bef85d737b0aedc3add7b" compoundref="_t_i_t_view_8cpp" startline="145" endline="173">keyPressed</referencedby>
+        <referencedby refid="class_t_i_t_view_1a31ae7f12a2a4d47d510fa0d2897d3bd9" compoundref="_t_i_t_view_8cpp" startline="200" endline="215">perform</referencedby>
+        <referencedby refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" compoundref="_t_i_t_view_8cpp" startline="270" endline="328">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" compoundref="_t_i_t_view_8cpp" startline="74" endline="125">resized</referencedby>
+        <referencedby refid="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" compoundref="_t_i_t_view_8cpp" startline="342" endline="392">setActiveView</referencedby>
+        <referencedby refid="class_t_i_t_view_1ae84c43071df78c48f15fe5cabb0dee80" compoundref="_t_i_t_view_8cpp" startline="4" endline="61">TITView</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1a0695e966d7f72b4c1d901bd0b50cc8d5" prot="private" static="no" mutable="no">
         <type><ref refid="class_input_view" kindref="compound">InputView</ref></type>
@@ -117,7 +137,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="137" column="15" bodyfile="Source/TITView.h" bodystart="137" bodyend="-1"/>
+        <location file="TITView.h" line="137" column="15" bodyfile="TITView.h" bodystart="137" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_view_1a299a954aca2bef85d737b0aedc3add7b" compoundref="_t_i_t_view_8cpp" startline="145" endline="173">keyPressed</referencedby>
+        <referencedby refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" compoundref="_t_i_t_view_8cpp" startline="270" endline="328">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" compoundref="_t_i_t_view_8cpp" startline="74" endline="125">resized</referencedby>
+        <referencedby refid="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" compoundref="_t_i_t_view_8cpp" startline="342" endline="392">setActiveView</referencedby>
+        <referencedby refid="class_t_i_t_view_1ae84c43071df78c48f15fe5cabb0dee80" compoundref="_t_i_t_view_8cpp" startline="4" endline="61">TITView</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1ad2c67b9307f44b02dd256187317d3b0c" prot="private" static="no" mutable="no">
         <type><ref refid="class_history_view" kindref="compound">HistoryView</ref></type>
@@ -131,7 +156,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="138" column="17" bodyfile="Source/TITView.h" bodystart="138" bodyend="-1"/>
+        <location file="TITView.h" line="138" column="17" bodyfile="TITView.h" bodystart="138" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" compoundref="_t_i_t_view_8cpp" startline="74" endline="125">resized</referencedby>
+        <referencedby refid="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" compoundref="_t_i_t_view_8cpp" startline="342" endline="392">setActiveView</referencedby>
+        <referencedby refid="class_t_i_t_view_1ae84c43071df78c48f15fe5cabb0dee80" compoundref="_t_i_t_view_8cpp" startline="4" endline="61">TITView</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1ab46a070290a1d0ff44452fd5dc4a1742" prot="private" static="no" mutable="no">
         <type><ref refid="class_branch_view" kindref="compound">BranchView</ref></type>
@@ -145,7 +173,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="139" column="16" bodyfile="Source/TITView.h" bodystart="139" bodyend="-1"/>
+        <location file="TITView.h" line="139" column="16" bodyfile="TITView.h" bodystart="139" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" compoundref="_t_i_t_view_8cpp" startline="74" endline="125">resized</referencedby>
+        <referencedby refid="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" compoundref="_t_i_t_view_8cpp" startline="342" endline="392">setActiveView</referencedby>
+        <referencedby refid="class_t_i_t_view_1ae84c43071df78c48f15fe5cabb0dee80" compoundref="_t_i_t_view_8cpp" startline="4" endline="61">TITView</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1a2737d357499df19649ad638df831e90a" prot="private" static="no" mutable="no">
         <type><ref refid="class_conflict_view" kindref="compound">ConflictView</ref></type>
@@ -159,7 +190,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="140" column="18" bodyfile="Source/TITView.h" bodystart="140" bodyend="-1"/>
+        <location file="TITView.h" line="140" column="18" bodyfile="TITView.h" bodystart="140" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" compoundref="_t_i_t_view_8cpp" startline="74" endline="125">resized</referencedby>
+        <referencedby refid="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" compoundref="_t_i_t_view_8cpp" startline="342" endline="392">setActiveView</referencedby>
+        <referencedby refid="class_t_i_t_view_1ae84c43071df78c48f15fe5cabb0dee80" compoundref="_t_i_t_view_8cpp" startline="4" endline="61">TITView</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1afcb0d1d9c5b0a292dd34499047490463" prot="private" static="no" mutable="no">
         <type><ref refid="class_rebase_view" kindref="compound">RebaseView</ref></type>
@@ -173,7 +207,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="141" column="16" bodyfile="Source/TITView.h" bodystart="141" bodyend="-1"/>
+        <location file="TITView.h" line="141" column="16" bodyfile="TITView.h" bodystart="141" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" compoundref="_t_i_t_view_8cpp" startline="74" endline="125">resized</referencedby>
+        <referencedby refid="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" compoundref="_t_i_t_view_8cpp" startline="342" endline="392">setActiveView</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1a0c12d27e42b65f346130418bc6fe3e50" prot="private" static="no" mutable="no">
         <type><ref refid="class_setup_wizard_view" kindref="compound">SetupWizardView</ref></type>
@@ -187,10 +223,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="142" column="21" bodyfile="Source/TITView.h" bodystart="142" bodyend="-1"/>
+        <location file="TITView.h" line="142" column="21" bodyfile="TITView.h" bodystart="142" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" compoundref="_t_i_t_view_8cpp" startline="74" endline="125">resized</referencedby>
+        <referencedby refid="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" compoundref="_t_i_t_view_8cpp" startline="342" endline="392">setActiveView</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_view_1a555db81d9834cd59e224f5b855a9f517" prot="private" static="no" mutable="no">
-        <type>juce::ScopedMessageBox</type>
+        <type><ref refid="classjuce_1_1ScopedMessageBox" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ScopedMessageBox</ref></type>
         <definition>juce::ScopedMessageBox TITView::messageBox</definition>
         <argsstring></argsstring>
         <name>messageBox</name>
@@ -201,7 +239,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="143" column="28" bodyfile="Source/TITView.h" bodystart="143" bodyend="-1"/>
+        <location file="TITView.h" line="143" column="28" bodyfile="TITView.h" bodystart="143" bodyend="-1"/>
+        <referencedby refid="class_t_i_t_view_1af101a00d5db2bf7805ff8b0f4e1ffa33" compoundref="_t_i_t_view_8cpp" startline="217" endline="262">showMessageBox</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -232,7 +271,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="37" column="14"/>
+        <location file="TITView.h" line="37" column="14" bodyfile="TITView.cpp" bodystart="4" bodyend="61"/>
+        <references refid="class_t_i_t_view_1ab46a070290a1d0ff44452fd5dc4a1742" compoundref="_t_i_t_view_8h" startline="139">branchView</references>
+        <references refid="class_t_i_t_view_1a2737d357499df19649ad638df831e90a" compoundref="_t_i_t_view_8h" startline="140">conflictView</references>
+        <references refid="class_t_i_t_view_1a317aa1eef7c26e2f6e9951907f4c49b7" compoundref="_t_i_t_view_8h" startline="134">consolePane</references>
+        <references refid="class_t_i_t_view_1a234b86db764a4a80bf5697a39af193e5" compoundref="_t_i_t_view_8h" startline="135">consoleView</references>
+        <references refid="class_t_i_t_processor_1a311740365f0e70a327b662e3bd93f847" compoundref="_t_i_t_processor_8cpp" startline="1720" endline="1723">TITProcessor::getVersionGetters</references>
+        <references refid="class_t_i_t_view_1ad2c67b9307f44b02dd256187317d3b0c" compoundref="_t_i_t_view_8h" startline="138">historyView</references>
+        <references refid="class_t_i_t_view_1a5bf3967491f552d3c406c97a2359822b" compoundref="_t_i_t_view_8h" startline="136">inputView</references>
+        <references refid="class_t_i_t_view_1a0695e966d7f72b4c1d901bd0b50cc8d5" compoundref="_t_i_t_view_8h" startline="137">remoteInputView</references>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -247,7 +294,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="40" column="5"/>
+        <location file="TITView.h" line="40" column="5"/>
+        <references refid="class_t_i_t_view_1a033db8a0ed72540cfea99571d3dfb4d3" compoundref="_t_i_t_view_8cpp" startline="175" endline="182">fileChanged</references>
+        <references refid="class_t_i_t_view_1a155931117204fdfc57b732b816c059fb" compoundref="_t_i_t_view_8cpp" startline="137" endline="144">focusDefaultChild</references>
+        <references refid="class_t_i_t_view_1a6f1dab870e195b7b4fe7e0253ad78f05" compoundref="_t_i_t_view_8cpp" startline="132" endline="135">focusGained</references>
+        <references refid="class_t_i_t_view_1a210379635de7f335f6ac15093e98b281" compoundref="_t_i_t_view_8cpp" startline="189" endline="192">getAllCommands</references>
+        <references refid="class_t_i_t_view_1a8cdd4055183d140c69ec8d7dd5790b62" compoundref="_t_i_t_view_8cpp" startline="194" endline="198">getCommandInfo</references>
+        <references refid="class_t_i_t_view_1ad3d98551cb66b4591a69d4ce0ccfffb8" compoundref="_t_i_t_view_8cpp" startline="184" endline="187">getNextCommandTarget</references>
+        <references refid="class_t_i_t_view_1a1214191e0aa7cf0fda864dd04720c4b7" compoundref="_t_i_t_view_8cpp" startline="394" endline="397">isInputMode</references>
+        <references refid="class_t_i_t_view_1a0e64a66cb217fa3b454f09b6a5a20a70" compoundref="_t_i_t_view_8cpp" startline="399" endline="411">isSingleLineInputMode</references>
+        <references refid="class_t_i_t_view_1ad203b8d45fb47b16428321c30020a6e8" compoundref="_t_i_t_view_8cpp" startline="264" endline="268">isSpaceAvailable</references>
+        <references refid="class_t_i_t_view_1a151f8b70f024e165ddc169b587b62ca2" compoundref="_t_i_t_view_8cpp" startline="413" endline="427">isSubmitCommand</references>
+        <references refid="class_t_i_t_view_1a299a954aca2bef85d737b0aedc3add7b" compoundref="_t_i_t_view_8cpp" startline="145" endline="173">keyPressed</references>
+        <references refid="class_t_i_t_view_1acdce7ceb0f8197b6da9032d951e3a139" compoundref="_t_i_t_view_8cpp" startline="127" endline="130">lookAndFeelChanged</references>
+        <references refid="class_t_i_t_view_1a4863d92f31fb8ba598677efe884a35f9" compoundref="_t_i_t_view_8cpp" startline="63" endline="72">paint</references>
+        <references refid="class_t_i_t_view_1a31ae7f12a2a4d47d510fa0d2897d3bd9" compoundref="_t_i_t_view_8cpp" startline="200" endline="215">perform</references>
+        <references refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" compoundref="_t_i_t_view_8cpp" startline="270" endline="328">registerEvents</references>
+        <references refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" compoundref="_t_i_t_view_8cpp" startline="74" endline="125">resized</references>
+        <references refid="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" compoundref="_t_i_t_view_8cpp" startline="342" endline="392">setActiveView</references>
+        <references refid="class_t_i_t_view_1adad2fd10d9ff0c06da38020e65579a45" compoundref="_t_i_t_view_8cpp" startline="330" endline="340">setHeaderRowsVisible</references>
+        <references refid="class_t_i_t_view_1af101a00d5db2bf7805ff8b0f4e1ffa33" compoundref="_t_i_t_view_8cpp" startline="217" endline="262">showMessageBox</references>
+        <references refid="class_t_i_t_view_1af3c0441e18d92324134a482abdcc3e8d" compoundref="_t_i_t_view_8cpp" startline="429" endline="433">valueTreePropertyChanged</references>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1a4863d92f31fb8ba598677efe884a35f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -256,7 +323,7 @@
         <name>paint</name>
         <qualifiedname>TITView::paint</qualifiedname>
         <param>
-          <type>juce::Graphics &amp;</type>
+          <type><ref refid="classjuce_1_1Graphics" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Graphics</ref> &amp;</type>
           <declname>g</declname>
         </param>
         <briefdescription>
@@ -276,7 +343,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="46" column="10"/>
+        <location file="TITView.h" line="46" column="10" bodyfile="TITView.cpp" bodystart="63" bodyend="72"/>
+        <references refid="classjuce_1_1Justification_1a02e14cfe87bf4e39860535ae248ca9bea144d23079b5e08552389424e86d62099">juce::Justification::centred</references>
+        <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
+        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa53a7f90a10bd4489e3e346b31e5d8aa7">map::ColourId::headerViewBackgroundColourId</references>
+        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa8209f4992983fd392e95d5b77d9a50f0">map::ColourId::headerViewTextColourId</references>
+        <references refid="class_t_i_t_view_1ad203b8d45fb47b16428321c30020a6e8" compoundref="_t_i_t_view_8cpp" startline="264" endline="268">isSpaceAvailable</references>
+        <references refid="structtext_1_1_footer_1adaae9edab5c6990662979025c6d04245" compoundref="_text_8h" startline="95" endline="95">text::Footer::tooSmall</references>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -285,13 +359,44 @@
         <name>resized</name>
         <qualifiedname>TITView::resized</qualifiedname>
         <briefdescription>
-<para>Lays out the chrome <computeroutput>panel</computeroutput> and central <computeroutput>editor</computeroutput> panels within the terminal bounds. </para>
+<para>Lays out the chrome <computeroutput><ref refid="class_t_i_t_view_1a43208a374f1e6479c11f8224c3da003b" kindref="member">panel</ref></computeroutput> and central <computeroutput><ref refid="class_t_i_t_view_1af8f381aec67f0ea3d082db823dc2dbd7" kindref="member">editor</ref></computeroutput> panels within the terminal bounds. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="49" column="10"/>
+        <location file="TITView.h" line="49" column="10" bodyfile="TITView.cpp" bodystart="74" bodyend="125"/>
+        <references refid="class_t_i_t_view_1ab46a070290a1d0ff44452fd5dc4a1742" compoundref="_t_i_t_view_8h" startline="139">branchView</references>
+        <references refid="class_t_i_t_view_1a2737d357499df19649ad638df831e90a" compoundref="_t_i_t_view_8h" startline="140">conflictView</references>
+        <references refid="class_t_i_t_view_1a317aa1eef7c26e2f6e9951907f4c49b7" compoundref="_t_i_t_view_8h" startline="134">consolePane</references>
+        <references refid="class_t_i_t_view_1a234b86db764a4a80bf5697a39af193e5" compoundref="_t_i_t_view_8h" startline="135">consoleView</references>
+        <references refid="class_t_i_t_view_1af8f381aec67f0ea3d082db823dc2dbd7" compoundref="_t_i_t_view_8h" startline="133">editor</references>
+        <references refid="namespaceId_1a117e90d30b68a3fced7dc2d37f667015" compoundref="_generated_8cpp" startline="113" endline="113">Id::editorVerticalPadding</references>
+        <references refid="classjuce_1_1Component_1a0e1a6a4c70b52ae625601960589b0112">juce::Component::findChildWithID</references>
+        <references refid="namespaceId_1a77e3f321dd9dbf40fb4dc3b969fbb335" compoundref="_generated_8cpp" startline="122" endline="122">Id::footer</references>
+        <references refid="classjam_1_1PaneComponent_1aa2f98602e5de8731ef435da1db0e7f5f">jam::PaneComponent::getContentBounds</references>
+        <references refid="structjam_1_1Instance_1ad5d2bbb58e37d8d260b428b334823140">jam::Instance&lt; StyleManager &gt;::getInstance</references>
+        <references refid="structjam_1_1CssDocument_1a69565f32d043cecc952fd7b07ae871af">jam::CssDocument::getSheetType</references>
+        <references refid="namespaceId_1ad46ea56190f82bbeabb0c5f8e8d1a8a1" compoundref="_generated_8cpp" startline="118" endline="118">Id::header</references>
+        <references refid="class_t_i_t_view_1ad2c67b9307f44b02dd256187317d3b0c" compoundref="_t_i_t_view_8h" startline="138">historyView</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aad78f3e63bb2649f37423571852171c8">map::EditorMode::initialBranchName</references>
+        <references refid="class_t_i_t_view_1a5bf3967491f552d3c406c97a2359822b" compoundref="_t_i_t_view_8h" startline="136">inputView</references>
+        <references refid="class_t_i_t_view_1a0e64a66cb217fa3b454f09b6a5a20a70" compoundref="_t_i_t_view_8cpp" startline="399" endline="411">isSingleLineInputMode</references>
+        <references refid="class_t_i_t_view_1ad203b8d45fb47b16428321c30020a6e8" compoundref="_t_i_t_view_8cpp" startline="264" endline="268">isSpaceAvailable</references>
+        <references refid="namespaceId_1a4eb643db5dff4fc93871408b171de512">Id::mode</references>
+        <references refid="class_t_i_t_view_1a43208a374f1e6479c11f8224c3da003b" compoundref="_t_i_t_view_8h" startline="132">panel</references>
+        <references refid="class_t_i_t_view_1afcb0d1d9c5b0a292dd34499047490463" compoundref="_t_i_t_view_8h" startline="141">rebaseView</references>
+        <references refid="class_t_i_t_view_1a0695e966d7f72b4c1d901bd0b50cc8d5" compoundref="_t_i_t_view_8h" startline="137">remoteInputView</references>
+        <references refid="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" compoundref="_t_i_t_view_8cpp" startline="342" endline="392">setActiveView</references>
+        <references refid="classjuce_1_1Component_1ab0878fbc1094b820133124bdd2452630">juce::Component::setBounds</references>
+        <references refid="class_t_i_t_view_1a0c12d27e42b65f346130418bc6fe3e50" compoundref="_t_i_t_view_8h" startline="142">setupWizardView</references>
+        <references refid="classjuce_1_1Component_1ac85c5bf98ad6ffc1a252cad38f1aca40">juce::Component::setVisible</references>
+        <references refid="namespaceId_1ade6496c6af9819f6419cf30c3a72dee3" compoundref="_generated_8cpp" startline="172" endline="172">Id::singleLineInputRows</references>
+        <references refid="namespacefiles_1a30b62fd67e6782509e088f4ef1f8d91a">files::styleSheet</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <referencedby refid="class_t_i_t_view_1acdce7ceb0f8197b6da9032d951e3a139" compoundref="_t_i_t_view_8cpp" startline="127" endline="130">lookAndFeelChanged</referencedby>
+        <referencedby refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" compoundref="_t_i_t_view_8cpp" startline="270" endline="328">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1acdce7ceb0f8197b6da9032d951e3a139" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -300,13 +405,15 @@
         <name>lookAndFeelChanged</name>
         <qualifiedname>TITView::lookAndFeelChanged</qualifiedname>
         <briefdescription>
-<para>Relays out child views and <computeroutput>consoleView</computeroutput> content bounds when LookAndFeel border insets change. </para>
+<para>Relays out child views and <computeroutput><ref refid="class_t_i_t_view_1a234b86db764a4a80bf5697a39af193e5" kindref="member">consoleView</ref></computeroutput> content bounds when LookAndFeel border insets change. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="52" column="10"/>
+        <location file="TITView.h" line="52" column="10" bodyfile="TITView.cpp" bodystart="127" bodyend="130"/>
+        <references refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" compoundref="_t_i_t_view_8cpp" startline="74" endline="125">resized</references>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1a6f1dab870e195b7b4fe7e0253ad78f05" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -315,7 +422,7 @@
         <name>focusGained</name>
         <qualifiedname>TITView::focusGained</qualifiedname>
         <param>
-          <type>juce::Component::FocusChangeType</type>
+          <type><ref refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Component::FocusChangeType</ref></type>
           <declname>cause</declname>
         </param>
         <briefdescription>
@@ -335,7 +442,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="58" column="10"/>
+        <location file="TITView.h" line="58" column="10" bodyfile="TITView.cpp" bodystart="132" bodyend="135"/>
+        <references refid="class_t_i_t_view_1a155931117204fdfc57b732b816c059fb" compoundref="_t_i_t_view_8cpp" startline="137" endline="144">focusDefaultChild</references>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1a299a954aca2bef85d737b0aedc3add7b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -344,7 +453,7 @@
         <name>keyPressed</name>
         <qualifiedname>TITView::keyPressed</qualifiedname>
         <param>
-          <type>const juce::KeyPress &amp;</type>
+          <type>const <ref refid="classjuce_1_1KeyPress" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::KeyPress</ref> &amp;</type>
           <declname>key</declname>
         </param>
         <briefdescription>
@@ -366,7 +475,20 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="65" column="10"/>
+        <location file="TITView.h" line="65" column="10" bodyfile="TITView.cpp" bodystart="145" bodyend="173"/>
+        <references refid="classjuce_1_1Time_1a55375cafcd3f7868e4ebffec4f4f9ce6">juce::Time::currentTimeMillis</references>
+        <references refid="classjuce_1_1KeyPress_1aabde953b5d66d93e89af4c579dc010c8">juce::KeyPress::downKey</references>
+        <references refid="classjuce_1_1Component_1a5d3e328e9134d2a336d649b2657bb8d8">juce::Component::grabKeyboardFocus</references>
+        <references refid="classjuce_1_1Component_1a837a836f8747415983a6861bbd7498af">juce::Component::hasKeyboardFocus</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aad78f3e63bb2649f37423571852171c8">map::EditorMode::initialBranchName</references>
+        <references refid="class_t_i_t_view_1a5bf3967491f552d3c406c97a2359822b" compoundref="_t_i_t_view_8h" startline="136">inputView</references>
+        <references refid="namespaceId_1a5e57dc821f4842e54b861fdf350ee323" compoundref="_generated_8cpp" startline="90" endline="90">Id::lastActivity</references>
+        <references refid="namespaceId_1a4eb643db5dff4fc93871408b171de512">Id::mode</references>
+        <references refid="class_t_i_t_view_1a0695e966d7f72b4c1d901bd0b50cc8d5" compoundref="_t_i_t_view_8h" startline="137">remoteInputView</references>
+        <references refid="classjuce_1_1KeyPress_1a587fbeb27c5e239e11780f3e4a7d89b8">juce::KeyPress::tabKey</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
+        <references refid="classjuce_1_1KeyPress_1a31d8ad7937707465ddac3628b973a778">juce::KeyPress::upKey</references>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1a033db8a0ed72540cfea99571d3dfb4d3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -375,7 +497,7 @@
         <name>fileChanged</name>
         <qualifiedname>TITView::fileChanged</qualifiedname>
         <param>
-          <type>const juce::File &amp;</type>
+          <type>const <ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref> &amp;</type>
           <declname>file</declname>
         </param>
         <param>
@@ -407,38 +529,46 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="72" column="10"/>
+        <location file="TITView.h" line="72" column="10" bodyfile="TITView.cpp" bodystart="175" bodyend="182"/>
+        <references refid="class_config_model_1ac8d58280cac5cd49a429ec27ad547818" compoundref="_config_model_8cpp" startline="14" endline="17">ConfigModel::getInstance</references>
+        <references refid="class_config_model_1a9bd6573fb88766fcf87301f51fe6e106" compoundref="_config_model_8cpp" startline="111" endline="135">ConfigModel::loadFromPath</references>
+        <references refid="structExtensions_1a276b0574178fe3ea61ea0b623e3e4238">Extensions::md</references>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_view_1ad3d98551cb66b4591a69d4ce0ccfffb8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>juce::ApplicationCommandTarget *</type>
+      <memberdef kind="function" id="class_t_i_t_view_1ad3d98551cb66b4591a69d4ce0ccfffb8" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="classjuce_1_1ApplicationCommandTarget" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ApplicationCommandTarget</ref> *</type>
         <definition>juce::ApplicationCommandTarget * TITView::getNextCommandTarget</definition>
         <argsstring>() override</argsstring>
         <name>getNextCommandTarget</name>
         <qualifiedname>TITView::getNextCommandTarget</qualifiedname>
+        <reimplements refid="classjuce_1_1ApplicationCommandTarget_1a850faf6a4eae6dc990717dbc555ec6da">getNextCommandTarget</reimplements>
         <briefdescription>
 <para>Returns the next command target in the component hierarchy. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>Next <computeroutput>juce::ApplicationCommandTarget</computeroutput>, or <computeroutput>nullptr</computeroutput>. </para>
+<para><simplesect kind="return"><para>Next <computeroutput><ref refid="classjuce_1_1ApplicationCommandTarget" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ApplicationCommandTarget</ref></computeroutput>, or <computeroutput>nullptr</computeroutput>. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="78" column="36"/>
+        <location file="TITView.h" line="78" column="36" bodyfile="TITView.cpp" bodystart="184" bodyend="187"/>
+        <references refid="classjuce_1_1ApplicationCommandTarget_1ae24d13c8c8ed73bdb1870463d5d08a32">juce::ApplicationCommandTarget::findFirstTargetParentComponent</references>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_view_1a210379635de7f335f6ac15093e98b281" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_t_i_t_view_1a210379635de7f335f6ac15093e98b281" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
         <definition>void TITView::getAllCommands</definition>
         <argsstring>(juce::Array&lt; juce::CommandID &gt; &amp;commands) override</argsstring>
         <name>getAllCommands</name>
         <qualifiedname>TITView::getAllCommands</qualifiedname>
+        <reimplements refid="classjuce_1_1ApplicationCommandTarget_1a9a65216f9c2effc190091d3e3dba524d">getAllCommands</reimplements>
         <param>
-          <type>juce::Array&lt; juce::CommandID &gt; &amp;</type>
+          <type><ref refid="classjuce_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Array</ref>&lt; <ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref> &gt; &amp;</type>
           <declname>commands</declname>
         </param>
         <briefdescription>
-<para>Registers all <computeroutput>map::CommandId</computeroutput> entries with <computeroutput>juce::ApplicationCommandManager</computeroutput>. </para>
+<para>Registers all <computeroutput><ref refid="structmap_1_1_command_id" kindref="compound">map::CommandId</ref></computeroutput> entries with <computeroutput><ref refid="classjuce_1_1ApplicationCommandManager" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ApplicationCommandManager</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -454,20 +584,24 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="84" column="10"/>
+        <location file="TITView.h" line="84" column="10" bodyfile="TITView.cpp" bodystart="189" bodyend="192"/>
+        <references refid="classjam_1_1CommandManager_1a68ef387379c6191019ac6f014a113942">jam::CommandManager::addCommands</references>
+        <references refid="class_t_i_t_view_1a4c017ffc2144cbd2acea12fe7a74f61e" compoundref="_t_i_t_view_8h" startline="131" endline="131">commandIds</references>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_view_1a8cdd4055183d140c69ec8d7dd5790b62" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_t_i_t_view_1a8cdd4055183d140c69ec8d7dd5790b62" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
         <definition>void TITView::getCommandInfo</definition>
         <argsstring>(juce::CommandID commandID, juce::ApplicationCommandInfo &amp;result) override</argsstring>
         <name>getCommandInfo</name>
         <qualifiedname>TITView::getCommandInfo</qualifiedname>
+        <reimplements refid="classjuce_1_1ApplicationCommandTarget_1a905b8960640a93a96d1ed5d4404ea388">getCommandInfo</reimplements>
         <param>
-          <type>juce::CommandID</type>
+          <type><ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref></type>
           <declname>commandID</declname>
         </param>
         <param>
-          <type>juce::ApplicationCommandInfo &amp;</type>
+          <type><ref refid="structjuce_1_1ApplicationCommandInfo" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ApplicationCommandInfo</ref> &amp;</type>
           <declname>result</declname>
         </param>
         <briefdescription>
@@ -495,16 +629,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="91" column="10"/>
+        <location file="TITView.h" line="91" column="10" bodyfile="TITView.cpp" bodystart="194" bodyend="198"/>
+        <references refid="class_t_i_t_view_1a4c017ffc2144cbd2acea12fe7a74f61e" compoundref="_t_i_t_view_8h" startline="131" endline="131">commandIds</references>
+        <references refid="classjam_1_1SharedInstance_1aa40090df6ebded23ecbed9e567b6332d">jam::SharedInstance&lt; typename ObjectType &gt;::get</references>
+        <references refid="classjuce_1_1ApplicationCommandTarget_1a5e230aa6b8045b24cb567e2c7f1ffb66">juce::ApplicationCommandTarget::isCommandActive</references>
+        <references refid="structjuce_1_1ApplicationCommandInfo_1a7047f5f2ac1b7851301fa6bc9863c44e">juce::ApplicationCommandInfo::setActive</references>
+        <references refid="classjam_1_1CommandManager_1a082d89fb8272ff7122bd3cb974afd847">jam::CommandManager::setInfo</references>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_view_1a31ae7f12a2a4d47d510fa0d2897d3bd9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_t_i_t_view_1a31ae7f12a2a4d47d510fa0d2897d3bd9" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
         <definition>bool TITView::perform</definition>
         <argsstring>(const InvocationInfo &amp;info) override</argsstring>
         <name>perform</name>
         <qualifiedname>TITView::perform</qualifiedname>
+        <reimplements refid="classjuce_1_1ApplicationCommandTarget_1ac43c03b7ce2e4ba49aa0436ec679f0c2">perform</reimplements>
         <param>
-          <type>const InvocationInfo &amp;</type>
+          <type>const <ref refid="structjuce_1_1ApplicationCommandTarget_1_1InvocationInfo" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">InvocationInfo</ref> &amp;</type>
           <declname>info</declname>
         </param>
         <briefdescription>
@@ -526,7 +667,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="98" column="10"/>
+        <location file="TITView.h" line="98" column="10" bodyfile="TITView.cpp" bodystart="200" bodyend="215"/>
+        <references refid="class_input_view_1a9df9648cff23ba5f26dd768a27cdedca" compoundref="_input_view_8cpp" startline="53" endline="56">InputView::getText</references>
+        <references refid="class_t_i_t_view_1a5bf3967491f552d3c406c97a2359822b" compoundref="_t_i_t_view_8h" startline="136">inputView</references>
+        <references refid="class_t_i_t_view_1a151f8b70f024e165ddc169b587b62ca2" compoundref="_t_i_t_view_8cpp" startline="413" endline="427">isSubmitCommand</references>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -537,13 +682,19 @@
         <name>isSpaceAvailable</name>
         <qualifiedname>TITView::isSpaceAvailable</qualifiedname>
         <briefdescription>
-<para>Returns true when the terminal meets <computeroutput>Id::minColumns</computeroutput> by <computeroutput>Id::minRows</computeroutput>. </para>
+<para>Returns true when the terminal meets <computeroutput><ref refid="namespaceId_1af2c6c90680b3f22d3bfcca231b0138af" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::minColumns</ref></computeroutput> by <computeroutput><ref refid="namespaceId_1a6e55f96f6ae81cd8fa7c003d3a9fb278" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::minRows</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="102" column="10"/>
+        <location file="TITView.h" line="102" column="10" bodyfile="TITView.cpp" bodystart="264" bodyend="268"/>
+        <references refid="namespaceId_1af2c6c90680b3f22d3bfcca231b0138af" compoundref="_generated_8cpp" startline="96" endline="96">Id::minColumns</references>
+        <references refid="namespaceId_1a6e55f96f6ae81cd8fa7c003d3a9fb278" compoundref="_generated_8cpp" startline="101" endline="101">Id::minRows</references>
+        <referencedby refid="class_t_i_t_view_1a4863d92f31fb8ba598677efe884a35f9" compoundref="_t_i_t_view_8cpp" startline="63" endline="72">paint</referencedby>
+        <referencedby refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" compoundref="_t_i_t_view_8cpp" startline="74" endline="125">resized</referencedby>
+        <referencedby refid="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" compoundref="_t_i_t_view_8cpp" startline="342" endline="392">setActiveView</referencedby>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -552,13 +703,66 @@
         <name>registerEvents</name>
         <qualifiedname>TITView::registerEvents</qualifiedname>
         <briefdescription>
-<para>Registers <computeroutput>ValueTree</computeroutput> property listeners for <computeroutput>Id::operation</computeroutput> and <computeroutput>Id::mode</computeroutput>. </para>
+<para>Registers <computeroutput>ValueTree</computeroutput> property listeners for <computeroutput><ref refid="namespaceId_1a28206e8002264d8ae85232b65cd62567" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::operation</ref></computeroutput> and <computeroutput><ref refid="namespaceId_1a4eb643db5dff4fc93871408b171de512" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::mode</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="105" column="10"/>
+        <location file="TITView.h" line="105" column="10" bodyfile="TITView.cpp" bodystart="270" bodyend="328"/>
+        <references refid="structjam_1_1Function_1_1Map_1a00db11c115633978d6894657b19aa50a">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::add</references>
+        <references refid="classjam_1_1HashMap_1ac09f8103460a799910fee1a605d57f56">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::at</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a3536fb0a1346d75a9ed44c3a1d2fba75">map::EditorMode::branchName</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a8d29f92c8cb341c76a8c35fa8bafeab8">map::EditorMode::branchPicker</references>
+        <references refid="namespaceId_1aa5246cfd17290f2510af006ee790b76e">Id::command</references>
+        <references refid="structtext_1_1_footer_1a92b06d33c4d5a24371532f5bfd3ee6c5" compoundref="_text_8h" startline="141" endline="141">text::Footer::commitMessage</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a2053811de2fd8bd326830c2fdf1fa3d4">map::EditorMode::confirmation</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853af0c440c686d375dd15f8c24c40df376f">map::EditorMode::conflictResolve</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a9ec9f9a68f2c1bb11de2dff4667bbc71">map::EditorMode::email</references>
+        <references refid="structtext_1_1_setup_1a5ed590bf364ba82c08486663dcb02a76" compoundref="_text_8h" startline="233" endline="233">text::Setup::emailPrompt</references>
+        <references refid="class_t_i_t_view_1afa59c904a333bbd7a5f0433a4aa67625" compoundref="_t_i_t_view_8h" startline="130">events</references>
+        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fabe7a616dc8c6a052c8a31c7d454fcefd" compoundref="_identifiers_8h" startline="386">map::ConflictPane::files</references>
+        <references refid="namespaceId_1a1d7503b21dc83054f172bd0d4105d000">Id::focusedPane</references>
+        <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
+        <references refid="namespaceId_1a14b621ed25cac715440da5fd646e2a54" compoundref="_generated_8cpp" startline="29" endline="29">Id::git</references>
+        <references refid="classjuce_1_1ValueTree_1a21ae8143e7abb766a9a3b4961d74be2b">juce::ValueTree::hasType</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a096ef837bff59912ea0b0a490e2cece5">map::EditorMode::history</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aad78f3e63bb2649f37423571852171c8">map::EditorMode::initialBranchName</references>
+        <references refid="structtext_1_1_repository_1ab0d84aad280d0f721d1f815d7ed39a7f" compoundref="_text_8h" startline="255" endline="255">text::Repository::initialBranchName</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a0456bc3e91ba55968dc6b45808d1ea1b">map::EditorMode::input</references>
+        <references refid="class_t_i_t_view_1a5bf3967491f552d3c406c97a2359822b" compoundref="_t_i_t_view_8h" startline="136">inputView</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853af0237786ac2c032129b66bd31fb095f1">map::EditorMode::insert</references>
+        <references refid="class_t_i_t_view_1a1214191e0aa7cf0fda864dd04720c4b7" compoundref="_t_i_t_view_8cpp" startline="394" endline="397">isInputMode</references>
+        <references refid="class_t_i_t_view_1a0e64a66cb217fa3b454f09b6a5a20a70" compoundref="_t_i_t_view_8cpp" startline="399" endline="411">isSingleLineInputMode</references>
+        <references refid="namespaceId_1a4eb643db5dff4fc93871408b171de512">Id::mode</references>
+        <references refid="structtext_1_1_branch_1a9a3bb635c3264a4ea609d2aeb69d50f0" compoundref="_text_8h" startline="208" endline="208">text::Branch::newBranchName</references>
+        <references refid="structtext_1_1_repository_1a542d44995014f9d4658f81736da16b39" compoundref="_text_8h" startline="265" endline="265">text::Repository::newRemoteUrl</references>
+        <references refid="structmap_1_1_operation_1a0c6cb833da89c567a5caf09da51d91a4a461932d4d9be5693ea0fbc0848ab4352" compoundref="_identifiers_8h" startline="278">map::Operation::notRepo</references>
+        <references refid="namespaceId_1a28206e8002264d8ae85232b65cd62567" compoundref="_generated_8cpp" startline="31" endline="31">Id::operation</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a54da2fd056c0590a86c620f089c543be">map::EditorMode::prompt</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853ad55808364fee858c63cb5fdfea5b2dd2">map::EditorMode::rebaseReword</references>
+        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" compoundref="_identifiers_8h" startline="324">map::Pane::records</references>
+        <references refid="class_t_i_t_view_1a0695e966d7f72b4c1d901bd0b50cc8d5" compoundref="_t_i_t_view_8h" startline="137">remoteInputView</references>
+        <references refid="namespaceId_1a71ca0900df11ae78000094fe6696fd78" compoundref="_generated_8cpp" startline="52" endline="52">Id::remoteUrl</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a1852038dd09f3a705bbebc3441682fe2">map::EditorMode::remoteUrl</references>
+        <references refid="structtext_1_1_repository_1a6e79938c72cf46ce9fada68873975094" compoundref="_text_8h" startline="263" endline="263">text::Repository::remoteUrl</references>
+        <references refid="structtext_1_1_repository_1a6adb955abf55f02f3cf0b6885cb64516" compoundref="_text_8h" startline="264" endline="264">text::Repository::remoteUrlOptional</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a39f31fb3c54f86cd41f4758219856fc2">map::EditorMode::repositoryName</references>
+        <references refid="structtext_1_1_repository_1ac44af5686d5c76c8f7e3fd267069166f" compoundref="_text_8h" startline="258" endline="258">text::Repository::repositoryName</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a5018137aca2e6c5bca08f294804aea2b">map::EditorMode::repositoryUrl</references>
+        <references refid="structtext_1_1_repository_1ae9639a62d2334e33862d53106db72771" compoundref="_text_8h" startline="260" endline="260">text::Repository::repositoryUrl</references>
+        <references refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" compoundref="_t_i_t_view_8cpp" startline="74" endline="125">resized</references>
+        <references refid="structtext_1_1_footer_1a77e11ef72a796e1261ab6cbfa0c42e1c" compoundref="_text_8h" startline="142" endline="142">text::Footer::rewordCommit</references>
+        <references refid="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" compoundref="_t_i_t_view_8cpp" startline="342" endline="392">setActiveView</references>
+        <references refid="class_input_view_1abd999e3bef887ee005080cc091ccc284" compoundref="_input_view_8cpp" startline="45" endline="51">InputView::setDocument</references>
+        <references refid="class_t_i_t_view_1adad2fd10d9ff0c06da38020e65579a45" compoundref="_t_i_t_view_8cpp" startline="330" endline="340">setHeaderRowsVisible</references>
+        <references refid="classjam_1_1PaneComponent_1a7ea9d2d19ee6ba80803b3bab5797a7a9">jam::PaneComponent::setTopLeftLabel</references>
+        <references refid="class_t_i_t_view_1af101a00d5db2bf7805ff8b0f4e1ffa33" compoundref="_t_i_t_view_8cpp" startline="217" endline="262">showMessageBox</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea9b54294f0a907e3c7e638707ab71ee0f" compoundref="_identifiers_8h" startline="584">map::CommandId::switchRemote</references>
+        <references refid="namespaceId_1abfd2ca51157cc2206332942af190fecf">Id::text</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1adad2fd10d9ff0c06da38020e65579a45" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -577,7 +781,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="108" column="10"/>
+        <location file="TITView.h" line="108" column="10" bodyfile="TITView.cpp" bodystart="330" bodyend="340"/>
+        <references refid="classjuce_1_1Component_1a0e1a6a4c70b52ae625601960589b0112">juce::Component::findChildWithID</references>
+        <references refid="namespaceId_1ad46ea56190f82bbeabb0c5f8e8d1a8a1" compoundref="_generated_8cpp" startline="118" endline="118">Id::header</references>
+        <references refid="class_t_i_t_view_1a43208a374f1e6479c11f8224c3da003b" compoundref="_t_i_t_view_8h" startline="132">panel</references>
+        <references refid="namespaceId_1a4b0380c17df6136f874cf36fdecda2d3" compoundref="_generated_8cpp" startline="33" endline="33">Id::timeline</references>
+        <references refid="namespaceId_1a58c4d5c9358275a859165267db4c906d" compoundref="_generated_8cpp" startline="121" endline="121">Id::timelineDescription</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <references refid="namespaceId_1ae2cb296f67a721b7f5084b52bc40c74a" compoundref="_generated_8cpp" startline="120" endline="120">Id::workingTreeDescription</references>
+        <referencedby refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" compoundref="_t_i_t_view_8cpp" startline="270" endline="328">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -586,13 +799,39 @@
         <name>setActiveView</name>
         <qualifiedname>TITView::setActiveView</qualifiedname>
         <briefdescription>
-<para>Synchronizes central view visibility and keyboard focus with <computeroutput>Id::mode</computeroutput>. </para>
+<para>Synchronizes central view visibility and keyboard focus with <computeroutput><ref refid="namespaceId_1a4eb643db5dff4fc93871408b171de512" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::mode</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="111" column="10"/>
+        <location file="TITView.h" line="111" column="10" bodyfile="TITView.cpp" bodystart="342" bodyend="392"/>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a8d29f92c8cb341c76a8c35fa8bafeab8">map::EditorMode::branchPicker</references>
+        <references refid="class_t_i_t_view_1ab46a070290a1d0ff44452fd5dc4a1742" compoundref="_t_i_t_view_8h" startline="139">branchView</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853af0c440c686d375dd15f8c24c40df376f">map::EditorMode::conflictResolve</references>
+        <references refid="class_t_i_t_view_1a2737d357499df19649ad638df831e90a" compoundref="_t_i_t_view_8h" startline="140">conflictView</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a4594fd418648dd8cf5fa00968799ca23">map::EditorMode::console</references>
+        <references refid="class_t_i_t_view_1a317aa1eef7c26e2f6e9951907f4c49b7" compoundref="_t_i_t_view_8h" startline="134">consolePane</references>
+        <references refid="class_t_i_t_view_1a234b86db764a4a80bf5697a39af193e5" compoundref="_t_i_t_view_8h" startline="135">consoleView</references>
+        <references refid="class_t_i_t_view_1af8f381aec67f0ea3d082db823dc2dbd7" compoundref="_t_i_t_view_8h" startline="133">editor</references>
+        <references refid="class_t_i_t_view_1a155931117204fdfc57b732b816c059fb" compoundref="_t_i_t_view_8cpp" startline="137" endline="144">focusDefaultChild</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a096ef837bff59912ea0b0a490e2cece5">map::EditorMode::history</references>
+        <references refid="class_t_i_t_view_1ad2c67b9307f44b02dd256187317d3b0c" compoundref="_t_i_t_view_8h" startline="138">historyView</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aad78f3e63bb2649f37423571852171c8">map::EditorMode::initialBranchName</references>
+        <references refid="class_t_i_t_view_1a5bf3967491f552d3c406c97a2359822b" compoundref="_t_i_t_view_8h" startline="136">inputView</references>
+        <references refid="class_t_i_t_view_1a1214191e0aa7cf0fda864dd04720c4b7" compoundref="_t_i_t_view_8cpp" startline="394" endline="397">isInputMode</references>
+        <references refid="class_t_i_t_view_1ad203b8d45fb47b16428321c30020a6e8" compoundref="_t_i_t_view_8cpp" startline="264" endline="268">isSpaceAvailable</references>
+        <references refid="namespaceId_1a4eb643db5dff4fc93871408b171de512">Id::mode</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a6194d42c63dd74814026b1a66f6b23d0">map::EditorMode::rebaseList</references>
+        <references refid="class_t_i_t_view_1afcb0d1d9c5b0a292dd34499047490463" compoundref="_t_i_t_view_8h" startline="141">rebaseView</references>
+        <references refid="class_t_i_t_view_1a0695e966d7f72b4c1d901bd0b50cc8d5" compoundref="_t_i_t_view_8h" startline="137">remoteInputView</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aa12aa6a95cd91e9f7c1fdc51a05a5d53">map::EditorMode::search</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853ac4d716124dcb0e259f7a2d827127b920">map::EditorMode::setupWizard</references>
+        <references refid="class_t_i_t_view_1a0c12d27e42b65f346130418bc6fe3e50" compoundref="_t_i_t_view_8h" startline="142">setupWizardView</references>
+        <references refid="classjuce_1_1Component_1ac85c5bf98ad6ffc1a252cad38f1aca40">juce::Component::setVisible</references>
+        <referencedby refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" compoundref="_t_i_t_view_8cpp" startline="270" endline="328">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" compoundref="_t_i_t_view_8cpp" startline="74" endline="125">resized</referencedby>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1a155931117204fdfc57b732b816c059fb" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -607,7 +846,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="114" column="10"/>
+        <location file="TITView.h" line="114" column="10" bodyfile="TITView.cpp" bodystart="137" bodyend="144"/>
+        <referencedby refid="class_t_i_t_view_1a6f1dab870e195b7b4fe7e0253ad78f05" compoundref="_t_i_t_view_8cpp" startline="132" endline="135">focusGained</referencedby>
+        <referencedby refid="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" compoundref="_t_i_t_view_8cpp" startline="342" endline="392">setActiveView</referencedby>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1af101a00d5db2bf7805ff8b0f4e1ffa33" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -616,13 +858,29 @@
         <name>showMessageBox</name>
         <qualifiedname>TITView::showMessageBox</qualifiedname>
         <briefdescription>
-<para>Opens a scoped <computeroutput>jam::MessageBox</computeroutput> from the <computeroutput>Id::confirmation</computeroutput> subtree. </para>
+<para>Opens a scoped <computeroutput><ref refid="structjam_1_1MessageBox" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::MessageBox</ref></computeroutput> from the <computeroutput><ref refid="namespaceId_1a9e7e0691e5a3c52d8b6679ecceafda57" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::confirmation</ref></computeroutput> subtree. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="117" column="10"/>
+        <location file="TITView.h" line="117" column="10" bodyfile="TITView.cpp" bodystart="217" bodyend="262"/>
+        <references refid="namespaceId_1aa8445ab6817b84923cf596e146806f38" compoundref="_generated_8cpp" startline="128" endline="128">Id::cancel</references>
+        <references refid="namespaceId_1a9e7e0691e5a3c52d8b6679ecceafda57" compoundref="_generated_8cpp" startline="125" endline="125">Id::confirmation</references>
+        <references refid="namespaceId_1a4e5ad837101ba980975849349f14bc08">Id::description</references>
+        <references refid="classjam_1_1Identifier_1a9760d54245a3e8e229853306b49f6f08">jam::Identifier::isValid</references>
+        <references refid="class_t_i_t_view_1a555db81d9834cd59e224f5b855a9f517" compoundref="_t_i_t_view_8h" startline="143">messageBox</references>
+        <references refid="namespaceId_1a29619c0d88085287d8af8a6093eef2f5" compoundref="_generated_8cpp" startline="127" endline="127">Id::no</references>
+        <references refid="structjam_1_1MessageBox_1ae7ed7f402fedc741769c65f717361fdb">jam::MessageBox::showScopedAlert</references>
+        <references refid="structjam_1_1MessageBox_1a5f8ed3fe1962012dc70b230370108d4f">jam::MessageBox::showScopedYesNoBox</references>
+        <references refid="structjam_1_1MessageBox_1a146b6cb43141ad3c583a9e80df4b5a33">jam::MessageBox::showScopedYesNoCancelBox</references>
+        <references refid="namespaceId_1a1e9e65c53a55869422db6d82551070cc">Id::title</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
+        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <references refid="namespaceId_1af5e7321b9ea6f63a56b58e7d62531be4" compoundref="_generated_8cpp" startline="126" endline="126">Id::yes</references>
+        <referencedby refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" compoundref="_t_i_t_view_8cpp" startline="270" endline="328">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_view_1af3c0441e18d92324134a482abdcc3e8d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -631,27 +889,31 @@
         <name>valueTreePropertyChanged</name>
         <qualifiedname>TITView::valueTreePropertyChanged</qualifiedname>
         <param>
-          <type>juce::ValueTree &amp;</type>
+          <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
           <declname>tree</declname>
         </param>
         <param>
-          <type>const juce::Identifier &amp;</type>
+          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
           <declname>property</declname>
         </param>
         <briefdescription>
-<para>Dispatches <computeroutput>ValueTree</computeroutput> property changes through the <computeroutput>events</computeroutput> LUT. </para>
+<para>Dispatches <computeroutput>ValueTree</computeroutput> property changes through the <computeroutput><ref refid="class_t_i_t_view_1afa59c904a333bbd7a5f0433a4aa67625" kindref="member">events</ref></computeroutput> LUT. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="119" column="10"/>
+        <location file="TITView.h" line="119" column="10" bodyfile="TITView.cpp" bodystart="429" bodyend="433"/>
+        <references refid="classjam_1_1HashMap_1a6c08063e0f8c4e80854ec2342e804a3e">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::contains</references>
+        <references refid="class_t_i_t_view_1afa59c904a333bbd7a5f0433a4aa67625" compoundref="_t_i_t_view_8h" startline="130">events</references>
+        <references refid="structjam_1_1Function_1_1Map_1af9fdde9da6fe4521cb50e87d02c974be">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::get</references>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="class_t_i_t_view_1aeee82c1a0e20dc0c7c28a1af164f8d18" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="class_t_i_t_view_1a1214191e0aa7cf0fda864dd04720c4b7" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
-        <definition>static bool TITView::isInputMode</definition>
+        <definition>bool TITView::isInputMode</definition>
         <argsstring>(int mode) noexcept</argsstring>
         <name>isInputMode</name>
         <qualifiedname>TITView::isInputMode</qualifiedname>
@@ -660,17 +922,23 @@
           <declname>mode</declname>
         </param>
         <briefdescription>
-<para>Returns true when <computeroutput>mode</computeroutput> is a text-input <computeroutput>map::EditorMode</computeroutput>. </para>
+<para>Returns true when <computeroutput>mode</computeroutput> is a text-input <computeroutput><ref refid="structmap_1_1EditorMode" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::EditorMode</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="122" column="17"/>
+        <location file="TITView.h" line="122" column="17" bodyfile="TITView.cpp" bodystart="394" bodyend="397"/>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a0456bc3e91ba55968dc6b45808d1ea1b">map::EditorMode::input</references>
+        <references refid="class_t_i_t_view_1a0e64a66cb217fa3b454f09b6a5a20a70" compoundref="_t_i_t_view_8cpp" startline="399" endline="411">isSingleLineInputMode</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853ad55808364fee858c63cb5fdfea5b2dd2">map::EditorMode::rebaseReword</references>
+        <referencedby refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" compoundref="_t_i_t_view_8cpp" startline="270" endline="328">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_view_1a7e14271f0ca7db72eb7f6050b7a7cb59" compoundref="_t_i_t_view_8cpp" startline="342" endline="392">setActiveView</referencedby>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_view_1a5c6897a828f4ce9f6aa9ee992efb5316" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="class_t_i_t_view_1a0e64a66cb217fa3b454f09b6a5a20a70" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
-        <definition>static bool TITView::isSingleLineInputMode</definition>
+        <definition>bool TITView::isSingleLineInputMode</definition>
         <argsstring>(int mode) noexcept</argsstring>
         <name>isSingleLineInputMode</name>
         <qualifiedname>TITView::isSingleLineInputMode</qualifiedname>
@@ -679,22 +947,33 @@
           <declname>mode</declname>
         </param>
         <briefdescription>
-<para>Returns true when <computeroutput>mode</computeroutput> uses single-line <computeroutput>map::EditorMode::prompt</computeroutput> input. </para>
+<para>Returns true when <computeroutput>mode</computeroutput> uses single-line <computeroutput><ref refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a54da2fd056c0590a86c620f089c543be" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::EditorMode::prompt</ref></computeroutput> input. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="125" column="17"/>
+        <location file="TITView.h" line="125" column="17" bodyfile="TITView.cpp" bodystart="399" bodyend="411"/>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a3536fb0a1346d75a9ed44c3a1d2fba75">map::EditorMode::branchName</references>
+        <references refid="classjam_1_1HashMap_1a6c08063e0f8c4e80854ec2342e804a3e">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::contains</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a9ec9f9a68f2c1bb11de2dff4667bbc71">map::EditorMode::email</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853aad78f3e63bb2649f37423571852171c8">map::EditorMode::initialBranchName</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a1852038dd09f3a705bbebc3441682fe2">map::EditorMode::remoteUrl</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a39f31fb3c54f86cd41f4758219856fc2">map::EditorMode::repositoryName</references>
+        <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a5018137aca2e6c5bca08f294804aea2b">map::EditorMode::repositoryUrl</references>
+        <referencedby refid="class_t_i_t_view_1a1214191e0aa7cf0fda864dd04720c4b7" compoundref="_t_i_t_view_8cpp" startline="394" endline="397">isInputMode</referencedby>
+        <referencedby refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" compoundref="_t_i_t_view_8cpp" startline="270" endline="328">registerEvents</referencedby>
+        <referencedby refid="class_t_i_t_view_1a3303875bb4ae00527d6f60673f95a742" compoundref="_t_i_t_view_8cpp" startline="74" endline="125">resized</referencedby>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_view_1a2b3f1c67d08a114ede2053983165035b" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="class_t_i_t_view_1a151f8b70f024e165ddc169b587b62ca2" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
-        <definition>static bool TITView::isSubmitCommand</definition>
+        <definition>bool TITView::isSubmitCommand</definition>
         <argsstring>(juce::CommandID commandId) noexcept</argsstring>
         <name>isSubmitCommand</name>
         <qualifiedname>TITView::isSubmitCommand</qualifiedname>
         <param>
-          <type>juce::CommandID</type>
+          <type><ref refid="namespacejuce_1a4d7e27662ad1aa7d15466d2ce0d5a6d7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::CommandID</ref></type>
           <declname>commandId</declname>
         </param>
         <briefdescription>
@@ -704,13 +983,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITView.h" line="128" column="17"/>
+        <location file="TITView.h" line="128" column="17" bodyfile="TITView.cpp" bodystart="413" bodyend="427"/>
+        <references refid="classjam_1_1HashMap_1a6c08063e0f8c4e80854ec2342e804a3e">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::contains</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea6e3d04878ed82cbc9186e71a039d8765" compoundref="_identifiers_8h" startline="596">map::CommandId::emailSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea26c38009b9b34289c73a45149475ded7" compoundref="_identifiers_8h" startline="592">map::CommandId::initialBranchNameSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea586702134a2f69d4af02fdfcc5f79fea" compoundref="_identifiers_8h" startline="544">map::CommandId::inputSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea00399c8e3fc6078e1516da4611595cc0" compoundref="_identifiers_8h" startline="572">map::CommandId::newBranchNameSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea559e8e2479c8e8223e21202340d3d08b" compoundref="_identifiers_8h" startline="595">map::CommandId::remoteUrlSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ea13b6739270c004ee7f48101c61d1e8a0" compoundref="_identifiers_8h" startline="593">map::CommandId::repositoryNameSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876ead124c055904ee8b5a13e8880dcf6c843" compoundref="_identifiers_8h" startline="594">map::CommandId::repositoryUrlSubmit</references>
+        <references refid="structmap_1_1_command_id_1adff7ea23de4d8f617929b519da47876eac26dfaa7de8e9fe54f063d596276f77a" compoundref="_identifiers_8h" startline="581">map::CommandId::rewordSubmit</references>
+        <referencedby refid="class_t_i_t_view_1a31ae7f12a2a4d47d510fa0d2897d3bd9" compoundref="_t_i_t_view_8cpp" startline="200" endline="215">perform</referencedby>
+        <referencedby refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf">~TITView</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Stateless root terminal view that hosts declarative <computeroutput>ViewPanel</computeroutput> layouts, central views (<computeroutput>jam::ConsoleView</computeroutput>, <computeroutput><ref refid="class_input_view" kindref="compound">InputView</ref></computeroutput>, <computeroutput><ref refid="class_history_view" kindref="compound">HistoryView</ref></computeroutput>, <computeroutput><ref refid="class_branch_view" kindref="compound">BranchView</ref></computeroutput>, <computeroutput><ref refid="class_conflict_view" kindref="compound">ConflictView</ref></computeroutput>, <computeroutput><ref refid="class_rebase_view" kindref="compound">RebaseView</ref></computeroutput>, <computeroutput><ref refid="class_setup_wizard_view" kindref="compound">SetupWizardView</ref></computeroutput>), and routes commands. config/theme reloads, enforces the minimum terminal size gate, and opens scoped <computeroutput>jam::MessageBox</computeroutput> dialogs reactively when <computeroutput>Id::mode</computeroutput> enters <computeroutput>map::EditorMode::confirmation</computeroutput>. </para>
+<para>Stateless root terminal view that hosts declarative <computeroutput>ViewPanel</computeroutput> layouts, central views (<computeroutput>jam::ConsoleView</computeroutput>, <computeroutput><ref refid="class_input_view" kindref="compound">InputView</ref></computeroutput>, <computeroutput><ref refid="class_history_view" kindref="compound">HistoryView</ref></computeroutput>, <computeroutput><ref refid="class_branch_view" kindref="compound">BranchView</ref></computeroutput>, <computeroutput><ref refid="class_conflict_view" kindref="compound">ConflictView</ref></computeroutput>, <computeroutput><ref refid="class_rebase_view" kindref="compound">RebaseView</ref></computeroutput>, <computeroutput><ref refid="class_setup_wizard_view" kindref="compound">SetupWizardView</ref></computeroutput>), and routes commands. </para>
     </briefdescription>
     <detaileddescription>
+<para>config/theme reloads, enforces the minimum terminal size gate, and opens scoped <computeroutput><ref refid="structjam_1_1MessageBox" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::MessageBox</ref></computeroutput> dialogs reactively when <computeroutput><ref refid="namespaceId_1a4eb643db5dff4fc93871408b171de512" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::mode</ref></computeroutput> enters <computeroutput><ref refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a2053811de2fd8bd326830c2fdf1fa3d4" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map::EditorMode::confirmation</ref></computeroutput>. </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="1">
@@ -726,9 +1017,123 @@
       </node>
       <node id="3">
         <label>juce::ApplicationCommandTarget</label>
+        <link refid="classjuce_1_1ApplicationCommandTarget" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
     </inheritancegraph>
     <collaborationgraph>
+      <node id="134">
+        <label>BranchView</label>
+        <link refid="class_branch_view"/>
+        <childnode refid="119" relation="public-inheritance">
+        </childnode>
+        <childnode refid="127" relation="usage">
+          <edgelabel>detailsUuid</edgelabel>
+          <edgelabel>listUuid</edgelabel>
+        </childnode>
+      </node>
+      <node id="130">
+        <label>CommitInspectModal</label>
+        <link refid="class_commit_inspect_modal"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+        <childnode refid="131" relation="public-inheritance">
+        </childnode>
+        <childnode refid="21" relation="private-inheritance">
+        </childnode>
+        <childnode refid="37" relation="usage">
+          <edgelabel>reader</edgelabel>
+        </childnode>
+      </node>
+      <node id="135">
+        <label>ConflictView</label>
+        <link refid="class_conflict_view"/>
+        <childnode refid="119" relation="public-inheritance">
+        </childnode>
+        <childnode refid="136" relation="usage">
+          <edgelabel>versionGetters</edgelabel>
+        </childnode>
+        <childnode refid="137" relation="usage">
+          <edgelabel>versionEvents</edgelabel>
+        </childnode>
+        <childnode refid="127" relation="usage">
+          <edgelabel>filesUuid</edgelabel>
+        </childnode>
+        <childnode refid="138" relation="usage">
+          <edgelabel>versionUuids</edgelabel>
+        </childnode>
+      </node>
+      <node id="132">
+        <label>HelpModal</label>
+        <link refid="class_help_modal"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+        <childnode refid="133" relation="public-inheritance">
+        </childnode>
+        <childnode refid="37" relation="usage">
+          <edgelabel>reader</edgelabel>
+        </childnode>
+      </node>
+      <node id="118">
+        <label>HistoryView</label>
+        <link refid="class_history_view"/>
+        <childnode refid="119" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>events</edgelabel>
+        </childnode>
+        <childnode refid="126" relation="usage">
+          <edgelabel>navigation</edgelabel>
+        </childnode>
+        <childnode refid="127" relation="usage">
+          <edgelabel>filesUuid</edgelabel>
+          <edgelabel>timelineUuid</edgelabel>
+          <edgelabel>viewerUuid</edgelabel>
+        </childnode>
+        <childnode refid="128" relation="usage">
+          <edgelabel>searchBar</edgelabel>
+        </childnode>
+        <childnode refid="130" relation="usage">
+          <edgelabel>commitModal</edgelabel>
+        </childnode>
+        <childnode refid="132" relation="usage">
+          <edgelabel>helpModal</edgelabel>
+        </childnode>
+      </node>
+      <node id="32">
+        <label>InputView</label>
+        <link refid="class_input_view"/>
+        <childnode refid="18" relation="public-inheritance">
+        </childnode>
+        <childnode refid="21" relation="private-inheritance">
+        </childnode>
+        <childnode refid="33" relation="usage">
+          <edgelabel>propertyId</edgelabel>
+        </childnode>
+        <childnode refid="37" relation="usage">
+          <edgelabel>editor</edgelabel>
+        </childnode>
+      </node>
+      <node id="139">
+        <label>RebaseView</label>
+        <link refid="class_rebase_view"/>
+        <childnode refid="18" relation="public-inheritance">
+        </childnode>
+        <childnode refid="140" relation="private-inheritance">
+        </childnode>
+        <childnode refid="21" relation="private-inheritance">
+        </childnode>
+        <childnode refid="141" relation="usage">
+          <edgelabel>list</edgelabel>
+        </childnode>
+      </node>
+      <node id="144">
+        <label>SetupWizardView</label>
+        <link refid="class_setup_wizard_view"/>
+        <childnode refid="18" relation="public-inheritance">
+        </childnode>
+        <childnode refid="21" relation="private-inheritance">
+        </childnode>
+      </node>
       <node id="1">
         <label>TITView</label>
         <link refid="class_t_i_t_view"/>
@@ -736,41 +1141,1151 @@
         </childnode>
         <childnode refid="3" relation="public-inheritance">
         </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>events</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>commandIds</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>editor</edgelabel>
+          <edgelabel>panel</edgelabel>
+        </childnode>
+        <childnode refid="18" relation="usage">
+          <edgelabel>consolePane</edgelabel>
+        </childnode>
+        <childnode refid="32" relation="usage">
+          <edgelabel>inputView</edgelabel>
+          <edgelabel>remoteInputView</edgelabel>
+        </childnode>
+        <childnode refid="118" relation="usage">
+          <edgelabel>historyView</edgelabel>
+        </childnode>
+        <childnode refid="134" relation="usage">
+          <edgelabel>branchView</edgelabel>
+        </childnode>
+        <childnode refid="135" relation="usage">
+          <edgelabel>conflictView</edgelabel>
+        </childnode>
+        <childnode refid="139" relation="usage">
+          <edgelabel>rebaseView</edgelabel>
+        </childnode>
+        <childnode refid="144" relation="usage">
+          <edgelabel>setupWizardView</edgelabel>
+        </childnode>
+        <childnode refid="145" relation="usage">
+          <edgelabel>messageBox</edgelabel>
+        </childnode>
+      </node>
+      <node id="22">
+        <label>jam::AnyMap&lt; typename TypeOfCriticalSectionToUse &gt;</label>
+        <link refid="classjam_1_1AnyMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+        <childnode refid="23" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+        <childnode refid="24" relation="usage">
+          <edgelabel>types</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>jam::Array&lt; Bucket &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="62">
+        <label>jam::Array&lt; float &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="61">
+        <label>jam::Array&lt; int &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="60">
+        <label>jam::Array&lt; jam::Document::Index::Entry * &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="54">
+        <label>jam::Array&lt; jam::Document::Property&lt; Value &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="52">
+        <label>jam::Array&lt; size_t &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="55">
+        <label>jam::Array&lt; std::tuple&lt; size_t, int, int &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>jam::Array&lt; std::unique_ptr&lt; ObjectClass &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>jam::CriticalSection</label>
+        <link refid="classjam_1_1CriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="27" relation="usage">
+          <edgelabel>mutex</edgelabel>
+        </childnode>
+      </node>
+      <node id="47">
+        <label>jam::Document</label>
+        <link refid="structjam_1_1Document" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="48" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+        <childnode refid="49" relation="usage">
+          <edgelabel>arena</edgelabel>
+        </childnode>
+        <childnode refid="50" relation="usage">
+          <edgelabel>source</edgelabel>
+        </childnode>
+        <childnode refid="52" relation="usage">
+          <edgelabel>lineOffsets</edgelabel>
+        </childnode>
+        <childnode refid="53" relation="usage">
+          <edgelabel>root</edgelabel>
+        </childnode>
+        <childnode refid="55" relation="usage">
+          <edgelabel>nameTokens</edgelabel>
+        </childnode>
+      </node>
+      <node id="53">
+        <label>jam::Document::Element</label>
+        <link refid="structjam_1_1Document_1_1Element" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="33" relation="usage">
+          <edgelabel>id</edgelabel>
+        </childnode>
+        <childnode refid="53" relation="usage">
+          <edgelabel>firstChild</edgelabel>
+          <edgelabel>lastChild</edgelabel>
+          <edgelabel>nextSibling</edgelabel>
+          <edgelabel>parent</edgelabel>
+          <edgelabel>previousSibling</edgelabel>
+        </childnode>
+        <childnode refid="54" relation="usage">
+          <edgelabel>properties</edgelabel>
+        </childnode>
+      </node>
+      <node id="57">
+        <label>jam::Document::Index</label>
+        <link refid="structjam_1_1Document_1_1Index" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="58" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+        <childnode refid="59" relation="usage">
+          <edgelabel>root</edgelabel>
+        </childnode>
+      </node>
+      <node id="59">
+        <label>jam::Document::Index::Entry</label>
+        <link refid="structjam_1_1Document_1_1Index_1_1Entry" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="60" relation="usage">
+          <edgelabel>children</edgelabel>
+        </childnode>
+        <childnode refid="61" relation="usage">
+          <edgelabel>numLines</edgelabel>
+          <edgelabel>numRows</edgelabel>
+        </childnode>
+        <childnode refid="62" relation="usage">
+          <edgelabel>numPixels</edgelabel>
+        </childnode>
+        <childnode refid="53" relation="usage">
+          <edgelabel>line</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>jam::DummyCriticalSection</label>
+        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="126">
+        <label>jam::Function::Map&lt; int, jam::Function::pointerCapacity, void()&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="113">
+        <label>jam::Function::Map&lt; int, modeCallbackCapacity, bool(jam::TextEditor &amp;, const juce::KeyPress &amp;)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="114">
+        <label>jam::Function::Map&lt; int, modeCallbackCapacity, juce::Rectangle&lt; float &gt;(const jam::TextEditor &amp;)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="115">
+        <label>jam::Function::Map&lt; int, modeCallbackCapacity, void(jam::TextEditor &amp;)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="116">
+        <label>jam::Function::Map&lt; int, modeCallbackCapacity, void(juce::Graphics &amp;, const jam::TextEditor &amp;)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void(juce::ValueTree &amp;)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="117">
+        <label>jam::HashMap&lt; Key, void, HashFn, KeyEqual, Bucket, false &gt;&lt; int &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="5">
+        <label>jam::HashMap&lt; KeyType, std::variant&lt; Overload&lt; KeyType, capacity, Signatures &gt;::Slot... &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="63">
+        <label>jam::HashMap&lt; const jam::Document::Element *, jam::Array&lt; jam::GlyphArrangement::Run &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="64">
+        <label>jam::HashMap&lt; const jam::Document::Element *, jam::AttributedGraphics &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="102">
+        <label>jam::HashMap&lt; int, int &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="31">
+        <label>jam::HashMap&lt; int, juce::Justification &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="30">
+        <label>jam::HashMap&lt; int, std::unique_ptr&lt; jam::ButtonMenu &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="24">
+        <label>jam::HashMap&lt; jam::Identifier, jam::AnyMap::Trait &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="28">
+        <label>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, std::unique_ptr&lt; ParameterAdapter &gt; &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="23">
+        <label>jam::HashMap&lt; jam::Identifier, std::unique_ptr&lt; void, Deleter &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="122">
+        <label>jam::HashMap&lt; jam::UUID, std::unique_ptr&lt; jam::Model::Attachment &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="121">
+        <label>jam::HashMap&lt; jam::UUID, std::unique_ptr&lt; jam::OwnedComponent &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="68">
+        <label>jam::HashMap&lt; juce::int64, jam::AttributedString::Link &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="83">
+        <label>jam::HashMap&lt; juce::int64, juce::URL &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="33">
+        <label>jam::Identifier</label>
+        <link refid="classjam_1_1Identifier" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="33" relation="usage">
+          <edgelabel>null</edgelabel>
+        </childnode>
+        <childnode refid="34" relation="usage">
+          <edgelabel>entry</edgelabel>
+        </childnode>
+      </node>
+      <node id="93">
+        <label>jam::ImagePreviewComponent</label>
+        <link refid="classjam_1_1ImagePreviewComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+        <childnode refid="40" relation="private-inheritance">
+        </childnode>
+        <childnode refid="21" relation="private-inheritance">
+        </childnode>
+        <childnode refid="94" relation="usage">
+          <edgelabel>placement</edgelabel>
+        </childnode>
+        <childnode refid="25" relation="usage">
+          <edgelabel>images</edgelabel>
+        </childnode>
+        <childnode refid="95" relation="usage">
+          <edgelabel>decodeJobs</edgelabel>
+        </childnode>
+        <childnode refid="96" relation="usage">
+          <edgelabel>frameJobs</edgelabel>
+        </childnode>
+        <childnode refid="97" relation="usage">
+          <edgelabel>previews</edgelabel>
+        </childnode>
+        <childnode refid="98" relation="usage">
+          <edgelabel>vBlankAttachment</edgelabel>
+        </childnode>
+      </node>
+      <node id="15">
+        <label>jam::Instance&lt; ViewPanel &gt;</label>
+        <link refid="structjam_1_1Instance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="119">
+        <label>jam::MatrixComponent</label>
+        <link refid="classjam_1_1MatrixComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="120" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="123" relation="usage">
+          <edgelabel>position</edgelabel>
+        </childnode>
+        <childnode refid="124" relation="usage">
+          <edgelabel>bars</edgelabel>
+        </childnode>
+        <childnode refid="125" relation="usage">
+          <edgelabel>matrixCommandId</edgelabel>
+        </childnode>
+        <childnode refid="111" relation="usage">
+          <edgelabel>commandManager</edgelabel>
+        </childnode>
+      </node>
+      <node id="20">
+        <label>jam::Model</label>
+        <link refid="classjam_1_1Model" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="21" relation="public-inheritance">
+        </childnode>
+        <childnode refid="22" relation="usage">
+          <edgelabel>params</edgelabel>
+        </childnode>
+        <childnode refid="25" relation="usage">
+          <edgelabel>state</edgelabel>
+        </childnode>
+        <childnode refid="26" relation="usage">
+          <edgelabel>valueTreeChanging</edgelabel>
+        </childnode>
+        <childnode refid="28" relation="usage">
+          <edgelabel>adapters</edgelabel>
+        </childnode>
+      </node>
+      <node id="131">
+        <label>jam::Model::Component&lt; CommitInspectModal &gt;</label>
+      </node>
+      <node id="133">
+        <label>jam::Model::Component&lt; HelpModal &gt;</label>
+      </node>
+      <node id="38">
+        <label>jam::Model::Object</label>
+        <link refid="structjam_1_1Model_1_1Object" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="19">
+        <label>jam::OwnedComponent</label>
+        <link refid="classjam_1_1OwnedComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+        <childnode refid="20" relation="usage">
+          <edgelabel>model</edgelabel>
+        </childnode>
+      </node>
+      <node id="48">
+        <label>jam::Owner&lt; jam::Document::Element &gt;</label>
+        <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="17" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+      </node>
+      <node id="58">
+        <label>jam::Owner&lt; jam::Document::Index::Entry &gt;</label>
+        <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="17" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+      </node>
+      <node id="97">
+        <label>jam::Owner&lt; jam::ImagePreviewComponent::ImageFrames &gt;</label>
+        <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="17" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+      </node>
+      <node id="16">
+        <label>jam::Owner&lt; juce::Component &gt;</label>
+        <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="17" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+      </node>
+      <node id="82">
+        <label>jam::Owner&lt; juce::MemoryOutputStream &gt;</label>
+        <link refid="classjam_1_1Owner" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="17" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+      </node>
+      <node id="120">
+        <label>jam::OwnerComponent</label>
+        <link refid="classjam_1_1OwnerComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="19" relation="public-inheritance">
+        </childnode>
+        <childnode refid="21" relation="protected-inheritance">
+        </childnode>
+        <childnode refid="121" relation="usage">
+          <edgelabel>children</edgelabel>
+        </childnode>
+        <childnode refid="122" relation="usage">
+          <edgelabel>attachments</edgelabel>
+        </childnode>
+        <childnode refid="33" relation="usage">
+          <edgelabel>focusedChildId</edgelabel>
+        </childnode>
+      </node>
+      <node id="18">
+        <label>jam::PaneComponent</label>
+        <link refid="classjam_1_1PaneComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="19" relation="public-inheritance">
+        </childnode>
+        <childnode refid="29" relation="usage">
+          <edgelabel>segment</edgelabel>
+        </childnode>
+        <childnode refid="30" relation="usage">
+          <edgelabel>cornerMenus</edgelabel>
+        </childnode>
+        <childnode refid="31" relation="usage">
+          <edgelabel>cornerJustifications</edgelabel>
+        </childnode>
+      </node>
+      <node id="12">
+        <label>jam::ScaledContent</label>
+        <link refid="classjam_1_1ScaledContent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+        <childnode refid="13" relation="usage">
+          <edgelabel>targetComponent</edgelabel>
+        </childnode>
+      </node>
+      <node id="128">
+        <label>jam::SearchBar</label>
+        <link refid="classjam_1_1SearchBar" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="37" relation="public-inheritance">
+        </childnode>
+        <childnode refid="129" relation="private-inheritance">
+        </childnode>
+        <childnode refid="90" relation="usage">
+          <edgelabel>editorValue</edgelabel>
+          <edgelabel>targetValue</edgelabel>
+        </childnode>
+        <childnode refid="34" relation="usage">
+          <edgelabel>lastSyncedText</edgelabel>
+        </childnode>
+      </node>
+      <node id="111">
+        <label>jam::SharedInstance&lt; jam::CommandManager &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="96">
+        <label>jam::SharedInstance&lt; jam::ImagePreviewComponent::FrameJobs &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="95">
+        <label>jam::SharedInstance&lt; juce::ThreadPool &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>jam::SharedInstance&lt; map::CommandId &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="42">
+        <label>jam::SharedInstance&lt; map::EditorMode &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="125">
+        <label>jam::SharedInstance&lt; map::MatrixCommandId &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="123">
+        <label>jam::SharedInstance&lt; map::Position &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="29">
+        <label>jam::SharedInstance&lt; map::Segment &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="43">
+        <label>jam::SharedInstance&lt; map::TextEditorCommandId &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="41">
+        <label>jam::SharedInstance&lt; map::VisualMode &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="34">
+        <label>jam::String</label>
+        <link refid="classjam_1_1String" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="35" relation="usage">
+          <edgelabel>storage</edgelabel>
+        </childnode>
+      </node>
+      <node id="67">
+        <label>jam::TerminalHistory</label>
+        <link refid="classjam_1_1TerminalHistory" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="68" relation="usage">
+          <edgelabel>links</edgelabel>
+        </childnode>
+      </node>
+      <node id="79">
+        <label>jam::TerminalImageRecord</label>
+        <link refid="classjam_1_1TerminalImageRecord" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="80" relation="usage">
+          <edgelabel>imageData</edgelabel>
+        </childnode>
+      </node>
+      <node id="80">
+        <label>jam::TerminalRecordRing</label>
+        <link refid="classjam_1_1TerminalRecordRing" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="61" relation="usage">
+          <edgelabel>cycle</edgelabel>
+        </childnode>
+      </node>
+      <node id="73">
+        <label>jam::TerminalSwap</label>
+        <link refid="classjam_1_1TerminalSwap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="74" relation="usage">
+          <edgelabel>file</edgelabel>
+        </childnode>
+        <childnode refid="79" relation="usage">
+          <edgelabel>imageRecord</edgelabel>
+        </childnode>
+        <childnode refid="80" relation="usage">
+          <edgelabel>lines</edgelabel>
+        </childnode>
+        <childnode refid="81" relation="usage">
+          <edgelabel>slotExtents</edgelabel>
+        </childnode>
+        <childnode refid="82" relation="usage">
+          <edgelabel>liveOutputs</edgelabel>
+        </childnode>
+        <childnode refid="61" relation="usage">
+          <edgelabel>currentStarts</edgelabel>
+          <edgelabel>previousStarts</edgelabel>
+        </childnode>
+      </node>
+      <node id="74">
+        <label>jam::TerminalSwapFile</label>
+        <link refid="classjam_1_1TerminalSwapFile" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="75" relation="usage">
+          <edgelabel>file</edgelabel>
+        </childnode>
+        <childnode refid="76" relation="usage">
+          <edgelabel>extents</edgelabel>
+        </childnode>
       </node>
       <node id="2">
         <label>jam::TerminalView</label>
       </node>
+      <node id="45">
+        <label>jam::TextBlock</label>
+        <link refid="classjam_1_1TextBlock" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="46" relation="usage">
+          <edgelabel>document</edgelabel>
+        </childnode>
+        <childnode refid="56" relation="usage">
+          <edgelabel>index</edgelabel>
+        </childnode>
+        <childnode refid="63" relation="usage">
+          <edgelabel>runs</edgelabel>
+        </childnode>
+        <childnode refid="64" relation="usage">
+          <edgelabel>graphics</edgelabel>
+        </childnode>
+      </node>
+      <node id="37">
+        <label>jam::TextEditor</label>
+        <link refid="classjam_1_1TextEditor" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+        <childnode refid="38" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="39" relation="public-inheritance">
+        </childnode>
+        <childnode refid="21" relation="private-inheritance">
+        </childnode>
+        <childnode refid="40" relation="private-inheritance">
+        </childnode>
+        <childnode refid="41" relation="usage">
+          <edgelabel>visualMode</edgelabel>
+        </childnode>
+        <childnode refid="42" relation="usage">
+          <edgelabel>editorMode</edgelabel>
+        </childnode>
+        <childnode refid="43" relation="usage">
+          <edgelabel>textEditorCommandId</edgelabel>
+        </childnode>
+        <childnode refid="44" relation="usage">
+          <edgelabel>history</edgelabel>
+        </childnode>
+        <childnode refid="45" relation="usage">
+          <edgelabel>live</edgelabel>
+        </childnode>
+        <childnode refid="65" relation="usage">
+          <edgelabel>undoManager</edgelabel>
+        </childnode>
+        <childnode refid="67" relation="usage">
+          <edgelabel>terminalHistory</edgelabel>
+        </childnode>
+        <childnode refid="69" relation="usage">
+          <edgelabel>liveJob</edgelabel>
+        </childnode>
+        <childnode refid="87" relation="usage">
+          <edgelabel>historyJob</edgelabel>
+        </childnode>
+        <childnode refid="25" relation="usage">
+          <edgelabel>images</edgelabel>
+          <edgelabel>terminal</edgelabel>
+        </childnode>
+        <childnode refid="90" relation="usage">
+          <edgelabel>heldImage</edgelabel>
+          <edgelabel>mode</edgelabel>
+        </childnode>
+        <childnode refid="91" relation="usage">
+          <edgelabel>content</edgelabel>
+        </childnode>
+        <childnode refid="92" relation="usage">
+          <edgelabel>preview</edgelabel>
+        </childnode>
+        <childnode refid="101" relation="usage">
+          <edgelabel>statusBar</edgelabel>
+        </childnode>
+        <childnode refid="103" relation="usage">
+          <edgelabel>gutter</edgelabel>
+        </childnode>
+        <childnode refid="104" relation="usage">
+          <edgelabel>viewport</edgelabel>
+        </childnode>
+        <childnode refid="98" relation="usage">
+          <edgelabel>vBlankAttachment</edgelabel>
+        </childnode>
+        <childnode refid="111" relation="usage">
+          <edgelabel>commandManager</edgelabel>
+        </childnode>
+        <childnode refid="112" relation="usage">
+          <edgelabel>blockJobs</edgelabel>
+        </childnode>
+        <childnode refid="113" relation="usage">
+          <edgelabel>keyInputs</edgelabel>
+        </childnode>
+        <childnode refid="114" relation="usage">
+          <edgelabel>carets</edgelabel>
+        </childnode>
+        <childnode refid="115" relation="usage">
+          <edgelabel>modeEntries</edgelabel>
+        </childnode>
+        <childnode refid="116" relation="usage">
+          <edgelabel>modePaints</edgelabel>
+        </childnode>
+        <childnode refid="117" relation="usage">
+          <edgelabel>statusBarHiddenModes</edgelabel>
+          <edgelabel>textInputModes</edgelabel>
+        </childnode>
+      </node>
+      <node id="71">
+        <label>jam::TextEditor::BlockJob</label>
+        <link refid="structjam_1_1TextEditor_1_1BlockJob" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="72" relation="public-inheritance">
+        </childnode>
+        <childnode refid="37" relation="usage">
+          <edgelabel>owner</edgelabel>
+        </childnode>
+        <childnode refid="73" relation="usage">
+          <edgelabel>swap</edgelabel>
+        </childnode>
+        <childnode refid="20" relation="usage">
+          <edgelabel>terminalModel</edgelabel>
+        </childnode>
+        <childnode refid="33" relation="usage">
+          <edgelabel>terminalTag</edgelabel>
+        </childnode>
+        <childnode refid="83" relation="usage">
+          <edgelabel>directories</edgelabel>
+        </childnode>
+        <childnode refid="84" relation="usage">
+          <edgelabel>cwd</edgelabel>
+        </childnode>
+        <childnode refid="45" relation="usage">
+          <edgelabel>block</edgelabel>
+        </childnode>
+        <childnode refid="85" relation="usage">
+          <edgelabel>isFinished</edgelabel>
+        </childnode>
+      </node>
+      <node id="91">
+        <label>jam::TextEditor::Content</label>
+        <link refid="structjam_1_1TextEditor_1_1Content" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+        <childnode refid="37" relation="usage">
+          <edgelabel>owner</edgelabel>
+        </childnode>
+      </node>
+      <node id="88">
+        <label>jam::TextEditor::HistoryJob</label>
+        <link refid="structjam_1_1TextEditor_1_1HistoryJob" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="71" relation="public-inheritance">
+        </childnode>
+        <childnode refid="89" relation="usage">
+          <edgelabel>lines</edgelabel>
+        </childnode>
+        <childnode refid="90" relation="usage">
+          <edgelabel>heldLine</edgelabel>
+        </childnode>
+      </node>
+      <node id="70">
+        <label>jam::TextEditor::LiveJob</label>
+        <link refid="structjam_1_1TextEditor_1_1LiveJob" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="71" relation="public-inheritance">
+        </childnode>
+        <childnode refid="86" relation="usage">
+          <edgelabel>liveSlots</edgelabel>
+        </childnode>
+      </node>
+      <node id="104">
+        <label>jam::TextEditor::Viewport</label>
+        <link refid="structjam_1_1TextEditor_1_1Viewport" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="105" relation="public-inheritance">
+        </childnode>
+        <childnode refid="37" relation="usage">
+          <edgelabel>owner</edgelabel>
+        </childnode>
+      </node>
+      <node id="103">
+        <label>jam::TextEditorGutter</label>
+        <link refid="classjam_1_1TextEditorGutter" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="101">
+        <label>jam::TextEditorStatusBar</label>
+        <link refid="classjam_1_1TextEditorStatusBar" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+        <childnode refid="21" relation="private-inheritance">
+        </childnode>
+        <childnode refid="25" relation="usage">
+          <edgelabel>terminal</edgelabel>
+        </childnode>
+        <childnode refid="42" relation="usage">
+          <edgelabel>editorMode</edgelabel>
+        </childnode>
+        <childnode refid="41" relation="usage">
+          <edgelabel>visualMode</edgelabel>
+        </childnode>
+        <childnode refid="102" relation="usage">
+          <edgelabel>modeColours</edgelabel>
+        </childnode>
+      </node>
+      <node id="127">
+        <label>jam::UUID</label>
+        <link refid="structjam_1_1UUID" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="11">
+        <label>jam::ViewPanel</label>
+        <link refid="classjam_1_1ViewPanel" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+        <childnode refid="15" relation="public-inheritance">
+        </childnode>
+        <childnode refid="16" relation="usage">
+          <edgelabel>children</edgelabel>
+        </childnode>
+      </node>
+      <node id="105">
+        <label>jam::Viewport</label>
+        <link refid="classjam_1_1Viewport" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="106" relation="public-inheritance">
+        </childnode>
+        <childnode refid="108" relation="usage">
+          <edgelabel>updater</edgelabel>
+        </childnode>
+        <childnode refid="110" relation="usage">
+          <edgelabel>scrollTarget</edgelabel>
+        </childnode>
+      </node>
+      <node id="86">
+        <label>juce::AbstractFifo</label>
+        <link refid="classjuce_1_1AbstractFifo" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="109">
+        <label>juce::AnimatorUpdater</label>
+        <link refid="classjuce_1_1AnimatorUpdater" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
       <node id="3">
         <label>juce::ApplicationCommandTarget</label>
+        <link refid="classjuce_1_1ApplicationCommandTarget" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="40">
+        <label>juce::AsyncUpdater</label>
+        <link refid="classjuce_1_1AsyncUpdater" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="66">
+        <label>juce::ChangeBroadcaster</label>
+        <link refid="classjuce_1_1ChangeBroadcaster" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="13">
+        <label>juce::Component</label>
+        <link refid="classjuce_1_1Component" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="14" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="100">
+        <label>juce::ComponentListener</label>
+        <link refid="classjuce_1_1ComponentListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="99">
+        <label>juce::ComponentPeer::VBlankListener</label>
+        <link refid="structjuce_1_1ComponentPeer_1_1VBlankListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="141">
+        <label>juce::ListBox</label>
+        <link refid="classjuce_1_1ListBox" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+        <childnode refid="142" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="140">
+        <label>juce::ListBoxModel</label>
+        <link refid="classjuce_1_1ListBoxModel" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="78">
+        <label>juce::MemoryMappedFile</label>
+        <link refid="classjuce_1_1MemoryMappedFile" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="14">
+        <label>juce::MouseListener</label>
+        <link refid="classjuce_1_1MouseListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="124">
+        <label>juce::OwnedArray&lt; jam::PaneEdge &gt;</label>
+        <link refid="classjuce_1_1OwnedArray" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="110">
+        <label>juce::Point&lt; float &gt;</label>
+        <link refid="classjuce_1_1Point" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="89">
+        <label>juce::Range&lt; juce::int64 &gt;</label>
+        <link refid="classjuce_1_1Range" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="94">
+        <label>juce::RectanglePlacement</label>
+        <link refid="classjuce_1_1RectanglePlacement" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="145">
+        <label>juce::ScopedMessageBox</label>
+        <link refid="classjuce_1_1ScopedMessageBox" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="107">
+        <label>juce::ScrollBar::Listener</label>
+        <link refid="classjuce_1_1ScrollBar_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="142">
+        <label>juce::SettableTooltipClient</label>
+        <link refid="classjuce_1_1SettableTooltipClient" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="143" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="75">
+        <label>juce::TemporaryFile</label>
+        <link refid="classjuce_1_1TemporaryFile" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="39">
+        <label>juce::TextInputTarget</label>
+        <link refid="classjuce_1_1TextInputTarget" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="112">
+        <label>juce::ThreadPool</label>
+        <link refid="classjuce_1_1ThreadPool" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="72">
+        <label>juce::ThreadPoolJob</label>
+        <link refid="classjuce_1_1ThreadPoolJob" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="143">
+        <label>juce::TooltipClient</label>
+        <link refid="classjuce_1_1TooltipClient" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="84">
+        <label>juce::URL</label>
+        <link refid="classjuce_1_1URL" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="65">
+        <label>juce::UndoManager</label>
+        <link refid="classjuce_1_1UndoManager" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="66" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="108">
+        <label>juce::VBlankAnimatorUpdater</label>
+        <link refid="classjuce_1_1VBlankAnimatorUpdater" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="109" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="98">
+        <label>juce::VBlankAttachment</label>
+        <link refid="classjuce_1_1VBlankAttachment" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="99" relation="private-inheritance">
+        </childnode>
+        <childnode refid="100" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="90">
+        <label>juce::Value</label>
+        <link refid="classjuce_1_1Value" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="129">
+        <label>juce::Value::Listener</label>
+        <link refid="classjuce_1_1Value_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="25">
+        <label>juce::ValueTree</label>
+        <link refid="classjuce_1_1ValueTree" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="21">
+        <label>juce::ValueTree::Listener</label>
+        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="106">
+        <label>juce::Viewport</label>
+        <link refid="classjuce_1_1Viewport" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+        <childnode refid="100" relation="private-inheritance">
+        </childnode>
+        <childnode refid="107" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="81">
+        <label>std::array&lt; int, numLiveSlots &gt;</label>
+      </node>
+      <node id="138">
+        <label>std::array&lt; jam::UUID, numVersions &gt;</label>
+        <childnode refid="127" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="137">
+        <label>std::array&lt; std::reference_wrapper&lt; jam::Registry::Events &gt;, numVersions &gt;</label>
+      </node>
+      <node id="136">
+        <label>std::array&lt; std::reference_wrapper&lt; jam::TerminalProcessor::Getters &gt;, numVersions &gt;</label>
+      </node>
+      <node id="76">
+        <label>std::array&lt; std::unique_ptr&lt; juce::MemoryMappedFile &gt;, maxExtents &gt;</label>
+        <childnode refid="77" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="85">
+        <label>std::atomic&lt; bool &gt;</label>
+      </node>
+      <node id="36">
+        <label>std::basic_string&lt; Char &gt;</label>
+      </node>
+      <node id="51">
+        <label>std::basic_string_view&lt; Char &gt;</label>
+      </node>
+      <node id="44">
+        <label>std::map&lt; juce::int64, jam::TextBlock &gt;</label>
+        <childnode refid="45" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="27">
+        <label>std::recursive_mutex</label>
+      </node>
+      <node id="9">
+        <label>std::shared_ptr&lt; ObjectType &gt;</label>
+      </node>
+      <node id="35">
+        <label>std::string</label>
+        <childnode refid="36" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="50">
+        <label>std::string_view</label>
+        <childnode refid="51" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="46">
+        <label>std::unique_ptr&lt; jam::Document &gt;</label>
+        <childnode refid="47" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="56">
+        <label>std::unique_ptr&lt; jam::Document::Index &gt;</label>
+        <childnode refid="57" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="92">
+        <label>std::unique_ptr&lt; jam::ImagePreviewComponent &gt;</label>
+        <childnode refid="93" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="49">
+        <label>std::unique_ptr&lt; jam::String &gt;</label>
+        <childnode refid="34" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="87">
+        <label>std::unique_ptr&lt; jam::TextEditor::HistoryJob &gt;</label>
+        <childnode refid="88" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="69">
+        <label>std::unique_ptr&lt; jam::TextEditor::LiveJob &gt;</label>
+        <childnode refid="70" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="10">
+        <label>std::unique_ptr&lt; jam::ViewPanel &gt;</label>
+        <childnode refid="11" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="77">
+        <label>std::unique_ptr&lt; juce::MemoryMappedFile &gt;</label>
+        <childnode refid="78" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
       </node>
     </collaborationgraph>
-    <location file="Source/TITView.h" line="28" column="1" bodyfile="Source/TITView.h" bodystart="31" bodyend="146"/>
+    <location file="TITView.h" line="28" column="1" bodyfile="TITView.h" bodystart="31" bodyend="146"/>
     <listofallmembers>
+      <member refid="classjuce_1_1ApplicationCommandTarget_1a5a443f4581a70d662ec4c76fead2d3de" prot="public" virt="non-virtual"><scope>TITView</scope><name>ApplicationCommandTarget</name></member>
       <member refid="class_t_i_t_view_1ab46a070290a1d0ff44452fd5dc4a1742" prot="private" virt="non-virtual"><scope>TITView</scope><name>branchView</name></member>
       <member refid="class_t_i_t_view_1a4c017ffc2144cbd2acea12fe7a74f61e" prot="private" virt="non-virtual"><scope>TITView</scope><name>commandIds</name></member>
       <member refid="class_t_i_t_view_1a2737d357499df19649ad638df831e90a" prot="private" virt="non-virtual"><scope>TITView</scope><name>conflictView</name></member>
       <member refid="class_t_i_t_view_1a317aa1eef7c26e2f6e9951907f4c49b7" prot="private" virt="non-virtual"><scope>TITView</scope><name>consolePane</name></member>
       <member refid="class_t_i_t_view_1a234b86db764a4a80bf5697a39af193e5" prot="private" virt="non-virtual"><scope>TITView</scope><name>consoleView</name></member>
       <member refid="class_t_i_t_view_1af8f381aec67f0ea3d082db823dc2dbd7" prot="private" virt="non-virtual"><scope>TITView</scope><name>editor</name></member>
-      <member refid="class_t_i_t_view_1a775913df3cc1dd814e17777efb981561" prot="private" virt="non-virtual"><scope>TITView</scope><name>events</name></member>
+      <member refid="class_t_i_t_view_1afa59c904a333bbd7a5f0433a4aa67625" prot="private" virt="non-virtual"><scope>TITView</scope><name>events</name></member>
       <member refid="class_t_i_t_view_1a033db8a0ed72540cfea99571d3dfb4d3" prot="public" virt="non-virtual"><scope>TITView</scope><name>fileChanged</name></member>
+      <member refid="classjuce_1_1ApplicationCommandTarget_1ae24d13c8c8ed73bdb1870463d5d08a32" prot="public" virt="non-virtual"><scope>TITView</scope><name>findFirstTargetParentComponent</name></member>
       <member refid="class_t_i_t_view_1a155931117204fdfc57b732b816c059fb" prot="private" virt="non-virtual"><scope>TITView</scope><name>focusDefaultChild</name></member>
       <member refid="class_t_i_t_view_1a6f1dab870e195b7b4fe7e0253ad78f05" prot="public" virt="non-virtual"><scope>TITView</scope><name>focusGained</name></member>
-      <member refid="class_t_i_t_view_1a210379635de7f335f6ac15093e98b281" prot="public" virt="non-virtual"><scope>TITView</scope><name>getAllCommands</name></member>
-      <member refid="class_t_i_t_view_1a8cdd4055183d140c69ec8d7dd5790b62" prot="public" virt="non-virtual"><scope>TITView</scope><name>getCommandInfo</name></member>
-      <member refid="class_t_i_t_view_1ad3d98551cb66b4591a69d4ce0ccfffb8" prot="public" virt="non-virtual"><scope>TITView</scope><name>getNextCommandTarget</name></member>
+      <member refid="class_t_i_t_view_1a210379635de7f335f6ac15093e98b281" prot="public" virt="virtual"><scope>TITView</scope><name>getAllCommands</name></member>
+      <member refid="class_t_i_t_view_1a8cdd4055183d140c69ec8d7dd5790b62" prot="public" virt="virtual"><scope>TITView</scope><name>getCommandInfo</name></member>
+      <member refid="class_t_i_t_view_1ad3d98551cb66b4591a69d4ce0ccfffb8" prot="public" virt="virtual"><scope>TITView</scope><name>getNextCommandTarget</name></member>
+      <member refid="classjuce_1_1ApplicationCommandTarget_1a3106dff749edb744b485afcd0d762887" prot="public" virt="non-virtual"><scope>TITView</scope><name>getTargetForCommand</name></member>
       <member refid="class_t_i_t_view_1ad2c67b9307f44b02dd256187317d3b0c" prot="private" virt="non-virtual"><scope>TITView</scope><name>historyView</name></member>
       <member refid="class_t_i_t_view_1a5bf3967491f552d3c406c97a2359822b" prot="private" virt="non-virtual"><scope>TITView</scope><name>inputView</name></member>
-      <member refid="class_t_i_t_view_1aeee82c1a0e20dc0c7c28a1af164f8d18" prot="private" virt="non-virtual"><scope>TITView</scope><name>isInputMode</name></member>
-      <member refid="class_t_i_t_view_1a5c6897a828f4ce9f6aa9ee992efb5316" prot="private" virt="non-virtual"><scope>TITView</scope><name>isSingleLineInputMode</name></member>
+      <member refid="classjuce_1_1ApplicationCommandTarget_1af7e67bec47d0817e1806a4bb51aa480f" prot="public" virt="non-virtual"><scope>TITView</scope><name>invoke</name></member>
+      <member refid="classjuce_1_1ApplicationCommandTarget_1ab78d89b7cf280fe92bc03babb157e228" prot="public" virt="non-virtual"><scope>TITView</scope><name>invokeDirectly</name></member>
+      <member refid="classjuce_1_1ApplicationCommandTarget_1a5e230aa6b8045b24cb567e2c7f1ffb66" prot="public" virt="non-virtual"><scope>TITView</scope><name>isCommandActive</name></member>
+      <member refid="class_t_i_t_view_1a1214191e0aa7cf0fda864dd04720c4b7" prot="private" virt="non-virtual"><scope>TITView</scope><name>isInputMode</name></member>
+      <member refid="class_t_i_t_view_1a0e64a66cb217fa3b454f09b6a5a20a70" prot="private" virt="non-virtual"><scope>TITView</scope><name>isSingleLineInputMode</name></member>
       <member refid="class_t_i_t_view_1ad203b8d45fb47b16428321c30020a6e8" prot="private" virt="non-virtual"><scope>TITView</scope><name>isSpaceAvailable</name></member>
-      <member refid="class_t_i_t_view_1a2b3f1c67d08a114ede2053983165035b" prot="private" virt="non-virtual"><scope>TITView</scope><name>isSubmitCommand</name></member>
+      <member refid="class_t_i_t_view_1a151f8b70f024e165ddc169b587b62ca2" prot="private" virt="non-virtual"><scope>TITView</scope><name>isSubmitCommand</name></member>
       <member refid="class_t_i_t_view_1a299a954aca2bef85d737b0aedc3add7b" prot="public" virt="non-virtual"><scope>TITView</scope><name>keyPressed</name></member>
       <member refid="class_t_i_t_view_1acdce7ceb0f8197b6da9032d951e3a139" prot="public" virt="non-virtual"><scope>TITView</scope><name>lookAndFeelChanged</name></member>
       <member refid="class_t_i_t_view_1a555db81d9834cd59e224f5b855a9f517" prot="private" virt="non-virtual"><scope>TITView</scope><name>messageBox</name></member>
       <member refid="class_t_i_t_view_1a4863d92f31fb8ba598677efe884a35f9" prot="public" virt="non-virtual"><scope>TITView</scope><name>paint</name></member>
       <member refid="class_t_i_t_view_1a43208a374f1e6479c11f8224c3da003b" prot="private" virt="non-virtual"><scope>TITView</scope><name>panel</name></member>
-      <member refid="class_t_i_t_view_1a31ae7f12a2a4d47d510fa0d2897d3bd9" prot="public" virt="non-virtual"><scope>TITView</scope><name>perform</name></member>
+      <member refid="class_t_i_t_view_1a31ae7f12a2a4d47d510fa0d2897d3bd9" prot="public" virt="virtual"><scope>TITView</scope><name>perform</name></member>
       <member refid="class_t_i_t_view_1afcb0d1d9c5b0a292dd34499047490463" prot="private" virt="non-virtual"><scope>TITView</scope><name>rebaseView</name></member>
       <member refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" prot="private" virt="non-virtual"><scope>TITView</scope><name>registerEvents</name></member>
       <member refid="class_t_i_t_view_1a0695e966d7f72b4c1d901bd0b50cc8d5" prot="private" virt="non-virtual"><scope>TITView</scope><name>remoteInputView</name></member>
@@ -781,6 +2296,7 @@
       <member refid="class_t_i_t_view_1af101a00d5db2bf7805ff8b0f4e1ffa33" prot="private" virt="non-virtual"><scope>TITView</scope><name>showMessageBox</name></member>
       <member refid="class_t_i_t_view_1ae84c43071df78c48f15fe5cabb0dee80" prot="public" virt="non-virtual"><scope>TITView</scope><name>TITView</name></member>
       <member refid="class_t_i_t_view_1af3c0441e18d92324134a482abdcc3e8d" prot="private" virt="non-virtual"><scope>TITView</scope><name>valueTreePropertyChanged</name></member>
+      <member refid="classjuce_1_1ApplicationCommandTarget_1a63f4993b755ec2dbabfe9a064841322b" prot="public" virt="virtual"><scope>TITView</scope><name>~ApplicationCommandTarget</name></member>
       <member refid="class_t_i_t_view_1a20328b244ec91339e721d4719436d7bf" prot="public" virt="non-virtual"><scope>TITView</scope><name>~TITView</name></member>
     </listofallmembers>
   </compounddef>

@@ -193,7 +193,7 @@ void TITStyle::drawCommitRow (juce::Graphics& g,
 
     g.setFont (juce::Font { getMonoBoldFont() });
     g.setColour (findColour (isSelected ? map::ColourId::popupMenuHighlightedTextColourId
-                                        : map::ColourId::consoleHashColourId));
+                                        : map::TerminalColourId::consoleHashColourId));
     g.drawText (sha, shaArea, juce::Justification::centredLeft, false);
 
     g.setFont (juce::Font { getMonoFont() });
@@ -240,7 +240,7 @@ void TITStyle::drawCommitHeader (juce::Graphics& g,
         const auto shaArea { area.removeFromLeft (juce::jmin (sha.length() + 1, area.getWidth())) };
 
         g.setFont (juce::Font { getMonoBoldFont() });
-        g.setColour (findColour (map::ColourId::consoleHashColourId));
+        g.setColour (findColour (map::TerminalColourId::consoleHashColourId));
         g.drawText (sha, shaArea, juce::Justification::centredLeft, false);
     }
 

@@ -98,7 +98,6 @@
 | bannerRows             | `bannerRows`             |             |
 | descriptionIndent      | `descriptionIndent`      |             |
 | spinner                | `spinner`                |             |
-| spinnerInterval        | `spinnerInterval`        |             |
 | header                 | `header`                 |             |
 | separator              | `separator`              |             |
 | workingTreeDescription | `workingTreeDescription` |             |

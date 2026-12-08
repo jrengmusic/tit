@@ -2,8 +2,8 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="class_setup_wizard_view" kind="class" language="C++" prot="public">
     <compoundname>SetupWizardView</compoundname>
-    <basecompoundref prot="public" virt="non-virtual">jam::PaneComponent</basecompoundref>
-    <basecompoundref prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
+    <basecompoundref refid="classjam_1_1PaneComponent" prot="public" virt="non-virtual">jam::PaneComponent</basecompoundref>
+    <basecompoundref refid="classjuce_1_1ValueTree_1_1Listener" prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
     <includes refid="_setup_wizard_view_8h" local="no">SetupWizardView.h</includes>
     <sectiondef kind="public-func">
       <memberdef kind="function" id="class_setup_wizard_view_1a8f5bd4ce3c0713f17933d3a737cac73e" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
@@ -17,7 +17,7 @@
           <declname>modelToUse</declname>
         </param>
         <briefdescription>
-<para>Constructs the setup wizard bound to <computeroutput>TITModel::state</computeroutput>. </para>
+<para>Constructs the setup wizard bound to <computeroutput><ref refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">TITModel::state</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -25,7 +25,7 @@
 <parametername>modelToUse</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Application model holding <computeroutput>Id::setupStep</computeroutput>, <computeroutput>Id::gitEnvironment</computeroutput>, and <computeroutput>Id::publicKey</computeroutput>. </para>
+<para><ref refid="class_application" kindref="compound">Application</ref> model holding <computeroutput><ref refid="namespaceId_1ace38c168871459c3130b209e923a5864" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::setupStep</ref></computeroutput>, <computeroutput><ref refid="namespaceId_1a2c8c1a884a4cb3f5e13c157d21ab2774" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::gitEnvironment</ref></computeroutput>, and <computeroutput><ref refid="namespaceId_1a44c23cd28392788876a4d87c32ad8030" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::publicKey</ref></computeroutput>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -33,7 +33,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/SetupWizardView.h" line="23" column="14"/>
+        <location file="SetupWizardView.h" line="23" column="14" bodyfile="SetupWizardView.cpp" bodystart="4" bodyend="9"/>
+        <references refid="classjuce_1_1ValueTree_1a91ef4df4f2007e83b137a65b5ea59124">juce::ValueTree::addListener</references>
+        <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
+        <references refid="classjam_1_1PaneComponent_1a97abd7687ce5e0267f7817c82f016884">jam::PaneComponent::PaneComponent</references>
+        <references refid="classjuce_1_1Component_1ab7ddcb4bf8a7c6534f6e1d9a22e6330b">juce::Component::setWantsKeyboardFocus</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
       </memberdef>
       <memberdef kind="function" id="class_setup_wizard_view_1a9016353eccbb975a80dd21774ac262d2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -48,20 +53,24 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/SetupWizardView.h" line="26" column="5"/>
+        <location file="SetupWizardView.h" line="26" column="5" bodyfile="SetupWizardView.cpp" bodystart="11" bodyend="14"/>
+        <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
+        <references refid="classjuce_1_1ValueTree_1adb77c358216105c3b9c695269025a909">juce::ValueTree::removeListener</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
       </memberdef>
-      <memberdef kind="function" id="class_setup_wizard_view_1a155642a50439099868f37b97bf0cfc57" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_setup_wizard_view_1a155642a50439099868f37b97bf0cfc57" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
         <definition>void SetupWizardView::paint</definition>
         <argsstring>(juce::Graphics &amp;g) override</argsstring>
         <name>paint</name>
         <qualifiedname>SetupWizardView::paint</qualifiedname>
+        <reimplements refid="classjam_1_1PaneComponent_1a3cc88b058f70c78a382d5276ac45e843">paint</reimplements>
         <param>
-          <type>juce::Graphics &amp;</type>
+          <type><ref refid="classjuce_1_1Graphics" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Graphics</ref> &amp;</type>
           <declname>g</declname>
         </param>
         <briefdescription>
-<para>Paints the pane frame and delegates step lines to <computeroutput><ref refid="class_t_i_t_style_1a2311626e0a5cdac5bd1ac536685494d6" kindref="member">TITStyle::drawTextLines()</ref></computeroutput>. </para>
+<para>Paints the pane frame and delegates step lines to <computeroutput><ref refid="class_t_i_t_style_1abbfd02bc2ac2f4fb0ec40c14cb5354e3" kindref="member">TITStyle::drawTextLines()</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -77,22 +86,33 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/SetupWizardView.h" line="32" column="10"/>
+        <location file="SetupWizardView.h" line="32" column="10" bodyfile="SetupWizardView.cpp" bodystart="16" bodyend="25"/>
+        <references refid="classjam_1_1PaneComponent_1aa2f98602e5de8731ef435da1db0e7f5f">jam::PaneComponent::getContentBounds</references>
+        <references refid="classjuce_1_1Component_1ad55f2def99fd7d05f6a71ef505e1a43b">juce::Component::getLookAndFeel</references>
+        <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
+        <references refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">getStepLines</references>
+        <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
+        <references refid="classjam_1_1PaneComponent_1a3cc88b058f70c78a382d5276ac45e843">jam::PaneComponent::paint</references>
+        <references refid="namespaceId_1a62f5644374905176d97961ea51304018" compoundref="_generated_8cpp" startline="108" endline="108">Id::setupContentPadding</references>
+        <references refid="namespaceId_1ace38c168871459c3130b209e923a5864" compoundref="_generated_8cpp" startline="91" endline="91">Id::setupStep</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
+        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41eaa9ac1a090e55aacb530619f1a5f856e0" compoundref="_identifiers_8h" startline="412">map::SetupStep::welcome</references>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
-      <memberdef kind="function" id="class_setup_wizard_view_1a55cd6ceb29667278462dcfabe099ac64" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_setup_wizard_view_1a55cd6ceb29667278462dcfabe099ac64" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
         <definition>void SetupWizardView::valueTreePropertyChanged</definition>
         <argsstring>(juce::ValueTree &amp;tree, const juce::Identifier &amp;property) override</argsstring>
         <name>valueTreePropertyChanged</name>
         <qualifiedname>SetupWizardView::valueTreePropertyChanged</qualifiedname>
+        <reimplements refid="classjuce_1_1ValueTree_1_1Listener_1a1a5481aafc0faa40aa3404a10c7b3785">valueTreePropertyChanged</reimplements>
         <param>
-          <type>juce::ValueTree &amp;</type>
+          <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
           <declname>tree</declname>
         </param>
         <param>
-          <type>const juce::Identifier &amp;</type>
+          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
           <declname>property</declname>
         </param>
         <briefdescription>
@@ -104,7 +124,7 @@
 <parametername>tree</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Modified <computeroutput>juce::ValueTree</computeroutput>. </para>
+<para>Modified <computeroutput><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></computeroutput>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -120,11 +140,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/SetupWizardView.h" line="40" column="10"/>
+        <location file="SetupWizardView.h" line="40" column="10" bodyfile="SetupWizardView.cpp" bodystart="27" bodyend="32"/>
+        <references refid="namespaceId_1a2c8c1a884a4cb3f5e13c157d21ab2774" compoundref="_generated_8cpp" startline="30" endline="30">Id::gitEnvironment</references>
+        <references refid="namespaceId_1a80b970f8a3c17c8b6a493b5b3e135ec4">Id::message</references>
+        <references refid="namespaceId_1a4eb643db5dff4fc93871408b171de512">Id::mode</references>
+        <references refid="namespaceId_1a44c23cd28392788876a4d87c32ad8030" compoundref="_generated_8cpp" startline="102" endline="102">Id::publicKey</references>
+        <references refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308">juce::Component::repaint</references>
+        <references refid="namespaceId_1ace38c168871459c3130b209e923a5864" compoundref="_generated_8cpp" startline="91" endline="91">Id::setupStep</references>
       </memberdef>
-      <memberdef kind="function" id="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>juce::StringArray</type>
-        <definition>juce::StringArray SetupWizardView::getStepLines</definition>
+      <memberdef kind="function" id="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
+        <definition>jam::Strings SetupWizardView::getStepLines</definition>
         <argsstring>(int step) const</argsstring>
         <name>getStepLines</name>
         <qualifiedname>SetupWizardView::getStepLines</qualifiedname>
@@ -133,7 +159,7 @@
           <declname>step</declname>
         </param>
         <briefdescription>
-<para>Builds the display lines for the requested <computeroutput>map::SetupStep</computeroutput>. </para>
+<para>Builds the display lines for the requested <computeroutput><ref refid="structmap_1_1_setup_step" kindref="compound">map::SetupStep</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -141,7 +167,7 @@
 <parametername>step</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Active <computeroutput>map::SetupStep</computeroutput> ordinal. </para>
+<para>Active <computeroutput><ref refid="structmap_1_1_setup_step" kindref="compound">map::SetupStep</ref></computeroutput> ordinal. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -151,11 +177,56 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/SetupWizardView.h" line="47" column="23"/>
+        <location file="SetupWizardView.h" line="47" column="18" bodyfile="SetupWizardView.cpp" bodystart="34" bodyend="129"/>
+        <references refid="classjam_1_1String_1a766a452ee9fc4e8cf0a477dc8e1ed8a7">jam::String::charToString</references>
+        <references refid="structChars_1a09fb563bc9882fa89f9c6014dd847b90">Chars::closeBracket</references>
+        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ea64ed96948a13fa20b1dc8305abcb9f2f" compoundref="_identifiers_8h" startline="417">map::SetupStep::complete</references>
+        <references refid="structtext_1_1_setup_1aeef608a35b34fa4754138ba3f160f796" compoundref="_text_8h" startline="250" endline="250">text::Setup::completeBody</references>
+        <references refid="structtext_1_1_setup_1a52e95d6eb33a8c5c3361d8d459cf8277" compoundref="_text_8h" startline="249" endline="249">text::Setup::completeTitle</references>
+        <references refid="classjam_1_1Strings_1a64b920b330b88da7fdeaf98b07acb414">jam::Strings::contains</references>
+        <references refid="structtext_1_1_setup_1ac4a225e28e0673ebe0660c3322c70b66" compoundref="_text_8h" startline="226" endline="226">text::Setup::continueButton</references>
+        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ea2a272a582e36a4d5982bc535e04e4566" compoundref="_identifiers_8h" startline="416">map::SetupStep::displayKey</references>
+        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ea2fba76bab8fcd0f2aeead4801d3ce9de" compoundref="_identifiers_8h" startline="418">map::SetupStep::error</references>
+        <references refid="structtext_1_1_setup_1a2f9dbf8349a5019ab3eec23793d93960" compoundref="_text_8h" startline="247" endline="247">text::Setup::errorHint</references>
+        <references refid="structtext_1_1_setup_1af3b20b3d36c42aec063f57f4d4e588f3" compoundref="_text_8h" startline="246" endline="246">text::Setup::errorTitle</references>
+        <references refid="classjam_1_1Strings_1ac5112305dd20a089aee59e4717d8faea">jam::Strings::fromLines</references>
+        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ead2e277ef142a4afcbdbd449fdc15bb79" compoundref="_identifiers_8h" startline="415">map::SetupStep::generate</references>
+        <references refid="structtext_1_1_setup_1a0e8e22deb36d44d96efeb257841f66dd" compoundref="_text_8h" startline="237" endline="237">text::Setup::generateTitle</references>
+        <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
+        <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
+        <references refid="namespaceId_1a14b621ed25cac715440da5fd646e2a54" compoundref="_generated_8cpp" startline="29" endline="29">Id::git</references>
+        <references refid="namespaceId_1a2c8c1a884a4cb3f5e13c157d21ab2774" compoundref="_generated_8cpp" startline="30" endline="30">Id::gitEnvironment</references>
+        <references refid="structtext_1_1_setup_1a687814f29665e68381f72ec658fddbe5" compoundref="_text_8h" startline="227" endline="227">text::Setup::gitFound</references>
+        <references refid="structtext_1_1_setup_1a36012376bf8c95ad443c27b8a51788b9" compoundref="_text_8h" startline="228" endline="228">text::Setup::gitMissing</references>
+        <references refid="structtext_1_1_setup_1a856505437301d3f5354e15da6eca1382" compoundref="_text_8h" startline="248" endline="248">text::Setup::goBack</references>
+        <references refid="structtext_1_1_setup_1ada292eae4af5933f29e0ddee6fc81f6b" compoundref="_text_8h" startline="231" endline="231">text::Setup::installTools</references>
+        <references refid="classjam_1_1String_1a124b521f4d85cdacc59d4cdbbd09047e">jam::String::isNotEmpty</references>
+        <references refid="structtext_1_1_setup_1a1696116d8558d770864417e014a80e43" compoundref="_text_8h" startline="239" endline="239">text::Setup::keyCopied</references>
+        <references refid="structtext_1_1_setup_1a14de3ac4de4befc4425fde22f178459c" compoundref="_text_8h" startline="238" endline="238">text::Setup::keyTitle</references>
+        <references refid="namespaceId_1a80b970f8a3c17c8b6a493b5b3e135ec4">Id::message</references>
+        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a980f54d4d328016293062c2e510c97d8" compoundref="_identifiers_8h" startline="208">map::GitEnvironment::missingGit</references>
+        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a257f9e9f997c1f7d492fb5f47f5efcc1" compoundref="_identifiers_8h" startline="209">map::GitEnvironment::missingSsh</references>
+        <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
+        <references refid="structChars_1a673ae3d47248ac3b649146befd4cc3c7">Chars::openBracket</references>
+        <references refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd">jam::Function::pointerCapacity</references>
+        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41ea088edf7fa82692dcd1242edc65427afd" compoundref="_identifiers_8h" startline="413">map::SetupStep::prerequisites</references>
+        <references refid="structtext_1_1_setup_1a84206728786fe76c8d13a6909d914890" compoundref="_text_8h" startline="240" endline="240">text::Setup::providers</references>
+        <references refid="namespaceId_1a44c23cd28392788876a4d87c32ad8030" compoundref="_generated_8cpp" startline="102" endline="102">Id::publicKey</references>
+        <references refid="structmap_1_1_git_environment_1a3e37282637c4d66f83f57f8afb6998b2a0d1f3d4895fc9ede0cc690c1777b3571" compoundref="_identifiers_8h" startline="206">map::GitEnvironment::ready</references>
+        <references refid="structtext_1_1_setup_1a905b16d0a5fbeebfbe0e1a3ff53e4abf" compoundref="_text_8h" startline="232" endline="232">text::Setup::recheck</references>
+        <references refid="structtext_1_1_setup_1a8cc409a646b380324194230bfaafc4b3" compoundref="_text_8h" startline="229" endline="229">text::Setup::sshFound</references>
+        <references refid="structtext_1_1_setup_1a07576b884eb55041e8d833ccdbf48238" compoundref="_text_8h" startline="230" endline="230">text::Setup::sshMissing</references>
+        <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
+        <references refid="classjuce_1_1var_1a9124185792334ed563f6026a93b5cdd8">juce::var::toString</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <references refid="structmap_1_1_setup_step_1a5b172bbe802858895d16b6649af8a41eaa9ac1a090e55aacb530619f1a5f856e0" compoundref="_identifiers_8h" startline="412">map::SetupStep::welcome</references>
+        <references refid="structtext_1_1_setup_1a9cf14a0017119ec56a6a0bde9b696176" compoundref="_text_8h" startline="225" endline="225">text::Setup::welcomeBody</references>
+        <references refid="structtext_1_1_setup_1add90a158f1091d8507cbe342cc7ca75a" compoundref="_text_8h" startline="224" endline="224">text::Setup::welcomeTitle</references>
+        <referencedby refid="class_setup_wizard_view_1a155642a50439099868f37b97bf0cfc57" compoundref="_setup_wizard_view_8cpp" startline="16" endline="25">paint</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Renders the active <computeroutput>map::SetupStep</computeroutput> instructions inside a <computeroutput>jam::PaneComponent</computeroutput>. </para>
+<para>Renders the active <computeroutput><ref refid="structmap_1_1_setup_step" kindref="compound">map::SetupStep</ref></computeroutput> instructions inside a <computeroutput><ref refid="classjam_1_1PaneComponent" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::PaneComponent</ref></computeroutput>. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
@@ -165,14 +236,34 @@
         <link refid="class_setup_wizard_view"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="3" relation="private-inheritance">
+        <childnode refid="6" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>jam::OwnedComponent</label>
+        <link refid="classjam_1_1OwnedComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="4" relation="public-inheritance">
         </childnode>
       </node>
       <node id="2">
         <label>jam::PaneComponent</label>
+        <link refid="classjam_1_1PaneComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
       </node>
-      <node id="3">
+      <node id="4">
+        <label>juce::Component</label>
+        <link refid="classjuce_1_1Component" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>juce::MouseListener</label>
+        <link refid="classjuce_1_1MouseListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="6">
         <label>juce::ValueTree::Listener</label>
+        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
     </inheritancegraph>
     <collaborationgraph>
@@ -181,22 +272,426 @@
         <link refid="class_setup_wizard_view"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="3" relation="private-inheritance">
+        <childnode refid="7" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>jam::AnyMap&lt; typename TypeOfCriticalSectionToUse &gt;</label>
+        <link refid="classjam_1_1AnyMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+        <childnode refid="12" relation="usage">
+          <edgelabel>types</edgelabel>
+        </childnode>
+      </node>
+      <node id="11">
+        <label>jam::Array&lt; Bucket &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>jam::CriticalSection</label>
+        <link refid="classjam_1_1CriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="15" relation="usage">
+          <edgelabel>mutex</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>jam::DummyCriticalSection</label>
+        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="20">
+        <label>jam::HashMap&lt; int, juce::Justification &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="19">
+        <label>jam::HashMap&lt; int, std::unique_ptr&lt; jam::ButtonMenu &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="12">
+        <label>jam::HashMap&lt; jam::Identifier, jam::AnyMap::Trait &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="16">
+        <label>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, std::unique_ptr&lt; ParameterAdapter &gt; &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="10">
+        <label>jam::HashMap&lt; jam::Identifier, std::unique_ptr&lt; void, Deleter &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>jam::Model</label>
+        <link refid="classjam_1_1Model" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>params</edgelabel>
+        </childnode>
+        <childnode refid="13" relation="usage">
+          <edgelabel>state</edgelabel>
+        </childnode>
+        <childnode refid="14" relation="usage">
+          <edgelabel>valueTreeChanging</edgelabel>
+        </childnode>
+        <childnode refid="16" relation="usage">
+          <edgelabel>adapters</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>jam::OwnedComponent</label>
+        <link refid="classjam_1_1OwnedComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>model</edgelabel>
         </childnode>
       </node>
       <node id="2">
         <label>jam::PaneComponent</label>
+        <link refid="classjam_1_1PaneComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="17" relation="usage">
+          <edgelabel>segment</edgelabel>
+        </childnode>
+        <childnode refid="19" relation="usage">
+          <edgelabel>cornerMenus</edgelabel>
+        </childnode>
+        <childnode refid="20" relation="usage">
+          <edgelabel>cornerJustifications</edgelabel>
+        </childnode>
       </node>
-      <node id="3">
+      <node id="17">
+        <label>jam::SharedInstance&lt; map::Segment &gt;</label>
+        <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="18" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>juce::Component</label>
+        <link refid="classjuce_1_1Component" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>juce::MouseListener</label>
+        <link refid="classjuce_1_1MouseListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="13">
+        <label>juce::ValueTree</label>
+        <link refid="classjuce_1_1ValueTree" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="7">
         <label>juce::ValueTree::Listener</label>
+        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="15">
+        <label>std::recursive_mutex</label>
+      </node>
+      <node id="18">
+        <label>std::shared_ptr&lt; ObjectType &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="Source/SetupWizardView.h" line="15" column="1" bodyfile="Source/SetupWizardView.h" bodystart="17" bodyend="50"/>
+    <location file="SetupWizardView.h" line="15" column="1" bodyfile="SetupWizardView.h" bodystart="17" bodyend="50"/>
     <listofallmembers>
-      <member refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" prot="private" virt="non-virtual"><scope>SetupWizardView</scope><name>getStepLines</name></member>
-      <member refid="class_setup_wizard_view_1a155642a50439099868f37b97bf0cfc57" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>paint</name></member>
+      <member refid="classjuce_1_1Component_1a7cc925a367e95b3807255f8b4a94dddd" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>addAndMakeVisible</name></member>
+      <member refid="classjuce_1_1Component_1ac79decdfaf538a2bdef2f818a280bb8e" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>addAndMakeVisible</name></member>
+      <member refid="classjuce_1_1Component_1acf24ca650946a5b313120e2a78f4213b" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>addChildAndSetID</name></member>
+      <member refid="classjuce_1_1Component_1aed11b73938f89474ec0941fa89e36310" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>addChildComponent</name></member>
+      <member refid="classjuce_1_1Component_1a7b757ec814b15ca554c61354b6cd0cc7" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>addChildComponent</name></member>
+      <member refid="classjuce_1_1Component_1a7bbbfd5c9c1683dd4abab248633deaff" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>addComponentListener</name></member>
+      <member refid="classjuce_1_1Component_1a8d7bd030d40b26625000318c5198189a" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>addKeyListener</name></member>
+      <member refid="classjuce_1_1Component_1a83d88112e12fc448b2f1a5d835446aab" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>addMouseListener</name></member>
+      <member refid="classjuce_1_1Component_1a4d1ee673617aaed30a0f1789489f884a" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>addToDesktop</name></member>
+      <member refid="classjuce_1_1Component_1a04c9bcc41c777bc510efb302b79cd892" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>alphaChanged</name></member>
+      <member refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6da0833c8a814cdcba5299960bcf6040a33" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>backgroundColourId</name></member>
+      <member refid="classjuce_1_1Component_1aad3e09eb0d65ae052c4c7978c31046b1" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>beginDragAutoRepeat</name></member>
+      <member refid="classjuce_1_1Component_1ac1f6364a21760c9bd4c56bca5e5377bf" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>broughtToFront</name></member>
+      <member refid="classjuce_1_1Component_1a88b588249d10f8fcca565fc4ac8b356f" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>canModalEventBeSentToComponent</name></member>
+      <member refid="classjuce_1_1Component_1ae1dfd55a32af6f6bd9a52dea968e5581" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>centreWithSize</name></member>
+      <member refid="classjuce_1_1Component_1a65cf474b3bf20ecfb2054517c01fe6cf" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>childBoundsChanged</name></member>
+      <member refid="classjuce_1_1Component_1a217eb567bcceb7e0bd343b635a4755a9" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>childrenChanged</name></member>
+      <member refid="classjuce_1_1Component_1a75ec7a43ed773d35c3309ce028559de8" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>colourChanged</name></member>
+      <member refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6d" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>ColourIds</name></member>
+      <member refid="classjuce_1_1Component_1a8eca44b2145f084bd354edc8db696ad7" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>Component</name></member>
+      <member refid="classjuce_1_1Component_1af5adb3418df9abb2bf8a5b5376ac3a01" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>Component</name></member>
+      <member refid="classjuce_1_1Component_1a0063f788f01484e821535209c6938537" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>contains</name></member>
+      <member refid="classjuce_1_1Component_1ad135c1cba96deed34a67c1d78c3ddc5a" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>contains</name></member>
+      <member refid="classjuce_1_1Component_1a188277f08097547aeed9abcfb0057d02" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>copyAllExplicitColoursTo</name></member>
+      <member refid="classjam_1_1PaneComponent_1a6519ffa054a5a5ba06773f548e91cb23" prot="private" virt="non-virtual"><scope>SetupWizardView</scope><name>cornerJustifications</name></member>
+      <member refid="classjam_1_1PaneComponent_1ae3acdc5c94cce5c9add7e4e6c2d50bf6" prot="private" virt="non-virtual"><scope>SetupWizardView</scope><name>cornerMenus</name></member>
+      <member refid="classjam_1_1PaneComponent_1af160453b0a079b869e9d9ae0b31b7139" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>cornerSize</name></member>
+      <member refid="classjam_1_1PaneComponent_1abac3d33e594c0856a747525c8a899abb" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>cornerZoneExtent</name></member>
+      <member refid="classjuce_1_1Component_1a95bb57df0447483de6127661178b69a2" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>createAccessibilityHandler</name></member>
+      <member refid="classjuce_1_1Component_1a1fc9aaf708e5349095e17ff746348457" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>createComponentSnapshot</name></member>
+      <member refid="classjuce_1_1Component_1a89ae12304d481943462a2b22436287d5" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>createFocusTraverser</name></member>
+      <member refid="classjuce_1_1Component_1a91bf4b1d9837aca8688f5c7266d0aa7a" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>createKeyboardFocusTraverser</name></member>
+      <member refid="classjuce_1_1Component_1a0be5d779a36fd22ee741e969f0a16bd6" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>deleteAllChildren</name></member>
+      <member refid="classjuce_1_1Component_1a8d9436fe29f1d4fa595be11dee5b7961" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>enablementChanged</name></member>
+      <member refid="classjuce_1_1Component_1ab5751ead80ad245c08895b8bddbd7680" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>enterModalState</name></member>
+      <member refid="classjuce_1_1Component_1a4343b1aa375e7870b8d07eb25147c0b2" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>exitModalState</name></member>
+      <member refid="classjuce_1_1Component_1a0e1a6a4c70b52ae625601960589b0112" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>findChildWithID</name></member>
+      <member refid="classjuce_1_1Component_1ab858d73201f7fed14b04f1f79e5c9b58" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>findColour</name></member>
+      <member refid="classjuce_1_1Component_1a4710209bc05c2bdd2317126a05964054" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>findControlAtPoint</name></member>
+      <member refid="classjuce_1_1Component_1a5da2a3cd0b7688a98efd62d65ef9cd4d" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>findFocusContainer</name></member>
+      <member refid="classjuce_1_1Component_1aebc08e14047fa4a725920a8929f66e90" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>findKeyboardFocusContainer</name></member>
+      <member refid="classjuce_1_1Component_1ab452f1f9f154bce888a866b8f0f3adde" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>findParentComponentOfClass</name></member>
+      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8aaa0c7a109e37a0b15bfbae4e09df19073" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>focusChangedByMouseClick</name></member>
+      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8aa0802de503d9e83fa04db2b61a60222fa" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>focusChangedByTabKey</name></member>
+      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8aa44f0ae2dc6812f8480beb1eccd9f8edd" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>focusChangedDirectly</name></member>
+      <member refid="classjuce_1_1Component_1aa764d0b8a16859e800a79e7cca6f4d4b" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>FocusChangeDirection</name></member>
+      <member refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8a" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>FocusChangeType</name></member>
+      <member refid="classjuce_1_1Component_1a8fac6e7ef1cc754a3264f2770f96dfdf" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>FocusContainerType</name></member>
+      <member refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6dae273cb53ffd2c124863ad70f413b173c" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>focusedBackgroundColourId</name></member>
+      <member refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6da13d4a1b475eb394facb71bb441c13b3a" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>focusedOutlineColourId</name></member>
+      <member refid="classjam_1_1PaneComponent_1ab9b78578c5a48794d2df689fbdbaf03a" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>focusGained</name></member>
+      <member refid="classjuce_1_1Component_1aeb4900a31b1e512d4b6dd4531c0e883f" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>focusGainedWithDirection</name></member>
+      <member refid="classjam_1_1PaneComponent_1a823f9ca4e9b8840a1ff7424d77be19e0" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>focusLost</name></member>
+      <member refid="classjam_1_1PaneComponent_1a2359951ba842ec4a42b39faa5543aa6b" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>focusOfChildComponentChanged</name></member>
+      <member refid="classjuce_1_1Component_1a861fb2ec2cd56732e46f818c28029151" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getAccessibilityHandler</name></member>
+      <member refid="classjuce_1_1Component_1a81bf838a2c85a59f2240988d18df937b" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getAlpha</name></member>
+      <member refid="classjuce_1_1Component_1a5ebab47d46f8d67881c4189bbb0e7ea9" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getApproximateScaleFactorForComponent</name></member>
+      <member refid="classjuce_1_1Component_1a47d3c5649acb07be6e7cb9e8a609c66e" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getBottom</name></member>
+      <member refid="classjuce_1_1Component_1a8a69adc111c2e30a48f0f01004bc5754" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getBounds</name></member>
+      <member refid="classjuce_1_1Component_1a0828613016832c82866bb28e1221cfa9" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getBoundsInParent</name></member>
+      <member refid="classjuce_1_1Component_1acba6708c8c5742509e95fd1d84492431" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getCachedComponentImage</name></member>
+      <member refid="classjuce_1_1Component_1aa7195794eb5f3fc3666537be9160eedf" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getChildComponent</name></member>
+      <member refid="classjuce_1_1Component_1aee9b64eb905cd35f38e7bfd9242f4b75" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getChildren</name></member>
+      <member refid="classjuce_1_1Component_1af422dddbe5cea14c642c7cdad474f256" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getComponentAt</name></member>
+      <member refid="classjuce_1_1Component_1ad40d5dc42b9a54a31711e4afe315e5d7" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getComponentAt</name></member>
+      <member refid="classjuce_1_1Component_1a48da13115c67ea0402f2955e5b40cd8c" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getComponentAt</name></member>
+      <member refid="classjuce_1_1Component_1ab9e4854d1401eb610e699e703317e7d4" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getComponentEffect</name></member>
+      <member refid="classjuce_1_1Component_1ae7d466d08dfb5b04c2359950d0cc61cd" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getComponentID</name></member>
+      <member refid="classjam_1_1PaneComponent_1aa2f98602e5de8731ef435da1db0e7f5f" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getContentBounds</name></member>
+      <member refid="classjam_1_1PaneComponent_1a781adc4a36e51b6693f8096e8e573014" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getCorner</name></member>
+      <member refid="classjam_1_1PaneComponent_1a100fce848184c63e8bb9b12540e902e3" prot="private" virt="non-virtual"><scope>SetupWizardView</scope><name>getCornerMenuIconShape</name></member>
+      <member refid="classjuce_1_1Component_1ad26c9d8273fc6efce072b4ab7b5fc44b" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getCurrentlyFocusedComponent</name></member>
+      <member refid="classjuce_1_1Component_1af69c76dcc83457932faeda609d23f8dc" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getCurrentlyModalComponent</name></member>
+      <member refid="classjuce_1_1Component_1aa5e59f62418294a04f5aa89a422bdede" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getDescription</name></member>
+      <member refid="classjuce_1_1Component_1ad76437b43c97c0da1020584f83dbbfa3" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>getDesktopScaleFactor</name></member>
+      <member refid="classjam_1_1PaneComponent_1a02e3b3e93dc9de89d5802bb2e432b0e3" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getEdge</name></member>
+      <member refid="classjuce_1_1Component_1a61746e7e6eed7a9b1c906f62863f373d" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getExplicitFocusOrder</name></member>
+      <member refid="classjuce_1_1Component_1a5b7a932d5731db79424fbc8acd247805" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getHeight</name></member>
+      <member refid="classjuce_1_1Component_1a88e09219d4ea9e02d35e519910d6c2ef" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getHelpText</name></member>
+      <member refid="classjuce_1_1Component_1a5319d7aff41cdcaab4cec75f4366fdfe" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getIndexOfChildComponent</name></member>
+      <member refid="classjuce_1_1Component_1a91ac6ce4559a3ae2916cfc6038486bd2" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getInterceptsMouseClicks</name></member>
+      <member refid="classjuce_1_1Component_1a5ee47109487d424a2183bb96583e7ac5" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getLocalArea</name></member>
+      <member refid="classjuce_1_1Component_1a4c72e1d0a9551b929a7bc821f218d583" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getLocalArea</name></member>
+      <member refid="classjuce_1_1Component_1ad886e26b7514369fe38fdc03074b7c80" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getLocalBounds</name></member>
+      <member refid="classjuce_1_1Component_1a691f50778f5c95633d16386e43972659" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getLocalPoint</name></member>
+      <member refid="classjuce_1_1Component_1a400f38e402d08f7b48ddc6822caba872" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getLocalPoint</name></member>
+      <member refid="classjuce_1_1Component_1ad55f2def99fd7d05f6a71ef505e1a43b" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getLookAndFeel</name></member>
+      <member refid="classjuce_1_1Component_1a9e9ed60ca769fec975be0422e17771f5" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getMouseClickGrabsKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1aadd8c51764dfe1bc783e75d9db9e659e" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>getMouseCursor</name></member>
+      <member refid="classjuce_1_1Component_1a928b93c97b1f768dc5d5567867c3daa5" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getMouseXYRelative</name></member>
+      <member refid="classjuce_1_1Component_1afcf312f334d4236f335e40da9dabc934" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getName</name></member>
+      <member refid="classjuce_1_1Component_1a3d625890b17bbb95be95b357388702f5" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getNumChildComponents</name></member>
+      <member refid="classjuce_1_1Component_1a2c9aba5566991dd0ae4f8a08af144693" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getNumCurrentlyModalComponents</name></member>
+      <member refid="classjuce_1_1Component_1a3c12bd5015ba92302218485f30410326" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getParentComponent</name></member>
+      <member refid="classjuce_1_1Component_1af98643759ffd0041e9d9a141ff624da4" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getParentHeight</name></member>
+      <member refid="classjuce_1_1Component_1abf129e6ea5d7d7c500d1e576d69a4b87" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getParentMonitorArea</name></member>
+      <member refid="classjuce_1_1Component_1ad97bc006524760c15051a4ae87078221" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getParentWidth</name></member>
+      <member refid="classjuce_1_1Component_1ad13a2ae74f3e252382a58cf3e1e92a58" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getPeer</name></member>
+      <member refid="classjuce_1_1Component_1a56f3175c80b86f25f9298798bc4951b6" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getPosition</name></member>
+      <member refid="classjuce_1_1Component_1ad4adb892000b19ebaf0a9b3b2ee0de6a" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getPositioner</name></member>
+      <member refid="classjuce_1_1Component_1a96a23a7449685d037d8284b18bd9f115" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getProperties</name></member>
+      <member refid="classjuce_1_1Component_1a76057a160282f00fbb237b2116d976a4" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getProperties</name></member>
+      <member refid="classjuce_1_1Component_1af6d233ceaba85b8e07fda92a0c497425" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getRight</name></member>
+      <member refid="classjuce_1_1Component_1a90515286f36d1a4ac148eed78575c83f" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getScreenBounds</name></member>
+      <member refid="classjuce_1_1Component_1adb0eb5140270debae6b5677da07208fc" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getScreenPosition</name></member>
+      <member refid="classjuce_1_1Component_1a498f66e1c0713a97a110ef9b26c97a06" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getScreenX</name></member>
+      <member refid="classjuce_1_1Component_1a3ba2d8019db6a8e1af2085120f52a605" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getScreenY</name></member>
+      <member refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" prot="private" virt="non-virtual"><scope>SetupWizardView</scope><name>getStepLines</name></member>
+      <member refid="classjuce_1_1Component_1a3608be9beaa50ab2631662e4ed27eda7" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getTitle</name></member>
+      <member refid="classjuce_1_1Component_1a1ae53e428bcf27364f85c17290b7dcef" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getTopLevelComponent</name></member>
+      <member refid="classjuce_1_1Component_1a0af216b2700b73bd72692cc1d9865862" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getTransform</name></member>
+      <member refid="classjuce_1_1Component_1ad0ae1847969cde001545ec02a1d5b360" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getViewportIgnoreDragFlag</name></member>
+      <member refid="classjuce_1_1Component_1acee8ceae1aba30f259f1f5df5aed049d" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getWantsKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1ac109beb72e9dafdc724da22b8cb883c0" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getWidth</name></member>
+      <member refid="classjuce_1_1Component_1a3cd89280b3300f41bd466b8bdee8d257" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getWindowHandle</name></member>
+      <member refid="classjuce_1_1Component_1a6123617cab9d2d3f845902ea75c31814" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getX</name></member>
+      <member refid="classjuce_1_1Component_1aa3b86cc30f7794e19d1319b94ce831be" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>getY</name></member>
+      <member refid="classjuce_1_1Component_1a252b2f1df8d4c6002b31548c128f0bf6" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>giveAwayKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1a5d3e328e9134d2a336d649b2657bb8d8" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>grabKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1aa4881c3c7756f4bbba1a6e21e35e233d" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>handleCommandMessage</name></member>
+      <member refid="classjuce_1_1Component_1a15ac0055ccf4b3fe8672888f39633ed9" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>hasFocusOutline</name></member>
+      <member refid="classjuce_1_1Component_1a837a836f8747415983a6861bbd7498af" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>hasKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1a0f886e435a8eb6b8eb186609f364f289" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>hitTest</name></member>
+      <member refid="classjuce_1_1Component_1a141cb6fe3de0a3bbec35fe39499aae9e" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>inputAttemptWhenModal</name></member>
+      <member refid="classjuce_1_1Component_1af215330457ff0deb2ed19d0056a62b26" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>invalidateAccessibilityHandler</name></member>
+      <member refid="classjuce_1_1Component_1a6f01cc73d1ec9659ff344315e5cbe6aa" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>invalidateCachedImageResources</name></member>
+      <member refid="classjuce_1_1Component_1a17294dde2e6a1ddeb45ddcf2eede6ed1" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isAccessible</name></member>
+      <member refid="classjuce_1_1Component_1a5332d39cb9faa185b002859f00865df4" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isAlwaysOnTop</name></member>
+      <member refid="classjuce_1_1Component_1a84a9d0703bef594f5d6affb0fdfc0757" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isBroughtToFrontOnMouseClick</name></member>
+      <member refid="classjuce_1_1Component_1a04c5272d3f216423818a0265b2da0d00" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isColourSpecified</name></member>
+      <member refid="classjuce_1_1Component_1a83a8035d965040eb491d106747899799" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isCurrentlyBlockedByAnotherModalComponent</name></member>
+      <member refid="classjuce_1_1Component_1af1c8576d80384e2d502bd6a05b1540fe" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isCurrentlyModal</name></member>
+      <member refid="classjuce_1_1Component_1ac936a5feadcb2a6f46d84e30e3483d17" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isEnabled</name></member>
+      <member refid="classjuce_1_1Component_1ac560662f8aba5a430f96d7986262503d" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isFocusContainer</name></member>
+      <member refid="classjuce_1_1Component_1aa24707eaa3440890e7d28838e6b1cc5a" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isKeyboardFocusContainer</name></member>
+      <member refid="classjuce_1_1Component_1a119d6eee118aca81af113f00b75497ae" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isMouseButtonDown</name></member>
+      <member refid="classjuce_1_1Component_1a9a395e3a065f8b702bbf7019eaf5606c" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isMouseButtonDownAnywhere</name></member>
+      <member refid="classjuce_1_1Component_1abac64674667262f9d3d7fd365b9c70e0" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isMouseOver</name></member>
+      <member refid="classjuce_1_1Component_1a2b336a5c5280dc82dc99d8ed1ba05749" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isMouseOverOrDragging</name></member>
+      <member refid="classjuce_1_1Component_1a92e991ac858aee5c340427ef3f888e50" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isOnDesktop</name></member>
+      <member refid="classjuce_1_1Component_1a53e31728c79c297ab73113b4153aa1ef" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isOpaque</name></member>
+      <member refid="classjuce_1_1Component_1ab5d0123f377bf953f3b7362ab7d2f132" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isPaintingUnclipped</name></member>
+      <member refid="classjuce_1_1Component_1aa776ecb6c825eecbc8b58b7ae329975f" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isParentOf</name></member>
+      <member refid="classjuce_1_1Component_1a6be8f086c546deff3b8865df2c00d16b" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isShowing</name></member>
+      <member refid="classjuce_1_1Component_1a5f594d0c2538fe6b839c906bbb4d262d" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isTransformed</name></member>
+      <member refid="classjuce_1_1Component_1a38e3667e21d7f9ac222699597e8930e7" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>isVisible</name></member>
+      <member refid="classjuce_1_1Component_1a8e5d67f475076b225e157dcab0895f4d" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>keyPressed</name></member>
+      <member refid="classjuce_1_1Component_1a87b407d67bd47cb238114cc55f74474b" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>keyStateChanged</name></member>
+      <member refid="classjam_1_1PaneComponent_1a998fa543ca0c283a338863a017d4fa2c" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>lineThickness</name></member>
+      <member refid="classjuce_1_1Component_1a9f02070fbc6984642898d657a37f0dd3" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>localAreaToGlobal</name></member>
+      <member refid="classjuce_1_1Component_1ab5a932015f46a85bb803282d97e0d5a0" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>localAreaToGlobal</name></member>
+      <member refid="classjuce_1_1Component_1acd96b47d21fb902a8155dbf75b112acf" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>localPointToGlobal</name></member>
+      <member refid="classjuce_1_1Component_1aca7ef1076cad3b7ea920e53a0e4c6d9d" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>localPointToGlobal</name></member>
+      <member refid="classjam_1_1PaneComponent_1a61f593ba608342c7ad9f8b34ffb15228" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>lookAndFeelChanged</name></member>
+      <member refid="classjuce_1_1Component_1a6f8d23a3dfcc0c2263ee7a35f62bbb98" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>minimisationStateChanged</name></member>
+      <member refid="classjam_1_1PaneComponent_1a009019c028de788ca38a655954641ee1" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>minimumPaneExtent</name></member>
+      <member refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>model</name></member>
+      <member refid="classjuce_1_1Component_1af012ae5941d04dcb93a15b7d2b2bf2e5" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>modifierKeysChanged</name></member>
+      <member refid="classjuce_1_1Component_1abbc89da2d3a8bcc6a19564fafe14c022" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>mouseDoubleClick</name></member>
+      <member refid="classjam_1_1PaneComponent_1af80cdc8f30425731ab3faca356323537" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>mouseDown</name></member>
+      <member refid="classjuce_1_1Component_1a0fcca5205b830b29437ce7ab919c8a03" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>mouseDrag</name></member>
+      <member refid="classjam_1_1PaneComponent_1a134e8f326d5aaec12deccc3fe32109cf" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>mouseEnter</name></member>
+      <member refid="classjam_1_1PaneComponent_1af8c170be522613e5f7ed23d912e29125" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>mouseExit</name></member>
+      <member refid="classjuce_1_1Component_1a035ac341fe3bdfbd192e4e52e65a6321" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>mouseMagnify</name></member>
+      <member refid="classjam_1_1PaneComponent_1a8e663ab88c6ee39e8f2095492dd50847" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>mouseMove</name></member>
+      <member refid="classjuce_1_1Component_1a7bcba00dd9de0243c64a3bdd243e546c" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>mouseUp</name></member>
+      <member refid="classjuce_1_1Component_1ac4e550aa5f0067f2673a74a2f78bec4e" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>mouseWheelMove</name></member>
+      <member refid="classjam_1_1OwnedComponent_1ac40ed7c9e48bc0e5f2fd8a36b2b0accf" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>moved</name></member>
+      <member refid="classjuce_1_1Component_1a0158694e8f42b7cbe83071d319f472d5" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>moveKeyboardFocusToSibling</name></member>
+      <member refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6da5d007feb8a19f1323315536e3e119aa6" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>outlineColourId</name></member>
+      <member refid="classjam_1_1OwnedComponent_1aa078a9af322222a2930b3a8787b00b91" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>OwnedComponent</name></member>
+      <member refid="classjam_1_1OwnedComponent_1a9ace6ee541f3ac5a11c84d65b16d693a" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>OwnedComponent</name></member>
+      <member refid="class_setup_wizard_view_1a155642a50439099868f37b97bf0cfc57" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>paint</name></member>
+      <member refid="classjuce_1_1Component_1a04cb5e9c37e2c043d5ebad5d7708aac9" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>paintEntireComponent</name></member>
+      <member refid="classjuce_1_1Component_1a41c4182ac0b65c685145e270cf70b287" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>paintOverChildren</name></member>
+      <member refid="classjam_1_1PaneComponent_1a97abd7687ce5e0267f7817c82f016884" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>PaneComponent</name></member>
+      <member refid="classjam_1_1PaneComponent_1a9ba85c6a8282afff08cc4d777a65b06d" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>PaneComponent</name></member>
+      <member refid="classjuce_1_1Component_1ac7d4178571f7cfb6087175ccaf295a94" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>parentHierarchyChanged</name></member>
+      <member refid="classjuce_1_1Component_1a57ddce458149e0c61b5dc30bcde65bc7" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>parentSizeChanged</name></member>
+      <member refid="classjuce_1_1Component_1a875c0680228d0b246f87f8a038ff6b4b" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>postCommandMessage</name></member>
+      <member refid="classjuce_1_1Component_1a41cf3620107ee85c793ef658e81f7175" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>proportionOfHeight</name></member>
+      <member refid="classjuce_1_1Component_1a06269c7e4691852353960e510265374f" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>proportionOfWidth</name></member>
+      <member refid="classjuce_1_1Component_1a5256dfe10e8d0fe855955f84da070f4d" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>reallyContains</name></member>
+      <member refid="classjuce_1_1Component_1afaa7c01bd839da26e1c8ed6276511929" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>reallyContains</name></member>
+      <member refid="classjam_1_1OwnedComponent_1aeb7c5f64b1e019464873b6e8863b6009" prot="private" virt="non-virtual"><scope>SetupWizardView</scope><name>registerParameters</name></member>
+      <member refid="classjuce_1_1Component_1aab256cd1d4ebc06d15bd4e46c720cc2c" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>removeAllChildren</name></member>
+      <member refid="classjuce_1_1Component_1aa5c55b1b36db653dfd5a8d2b6555f98b" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>removeChildComponent</name></member>
+      <member refid="classjuce_1_1Component_1ac17f54978ca3b11ca258c91a1682b078" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>removeChildComponent</name></member>
+      <member refid="classjuce_1_1Component_1aa87d640771e8185ef3f4f6ff1844a3b2" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>removeColour</name></member>
+      <member refid="classjuce_1_1Component_1a14b57c983629aa6c61b1471e4a7601a6" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>removeComponentListener</name></member>
+      <member refid="classjuce_1_1Component_1a39181675b0bda44aa2a32a2b5773e759" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>removeFromDesktop</name></member>
+      <member refid="classjuce_1_1Component_1af3f592f985fd53ebe13bdd1d29019749" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>removeKeyListener</name></member>
+      <member refid="classjuce_1_1Component_1a92ac247aa6af5c14971143789ef12a7e" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>removeMouseListener</name></member>
+      <member refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>repaint</name></member>
+      <member refid="classjuce_1_1Component_1a3cc6d9cdf49c4aa3cd96e04c184026ed" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>repaint</name></member>
+      <member refid="classjuce_1_1Component_1a2941de5459d6e640ac1e7657517c0553" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>repaint</name></member>
+      <member refid="classjam_1_1PaneComponent_1aaa56e52c9257cb73b80b40b144da948e" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>resized</name></member>
+      <member refid="classjuce_1_1Component_1aa3901d48aea078a30bfdf63f3652ac42" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>runModalLoop</name></member>
+      <member refid="classjam_1_1PaneComponent_1a027ec2cccabd8e63cc227366f89ce711" prot="private" virt="non-virtual"><scope>SetupWizardView</scope><name>segment</name></member>
+      <member refid="classjuce_1_1Component_1a747ecd4dd166ec1c6f5508a1e6eab9c5" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>sendLookAndFeelChange</name></member>
+      <member refid="classjuce_1_1Component_1a25a51c7896cf01093ff7af26ed0f3ec7" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setAccessible</name></member>
+      <member refid="classjuce_1_1Component_1a78f5c06806c3d0cc9a3330b16e1cee7f" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setAlpha</name></member>
+      <member refid="classjuce_1_1Component_1a7f2af71c2c981fb7c43d7262563d185f" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setAlwaysOnTop</name></member>
+      <member refid="classjam_1_1PaneComponent_1a7725f229db1dd17c6e77668dad71283b" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setBottomLabel</name></member>
+      <member refid="classjam_1_1PaneComponent_1ac55b30a7ebaa542ccbbcb6f543003849" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setBottomLeftLabel</name></member>
+      <member refid="classjam_1_1PaneComponent_1a82318f0e4e8c239a4fea84d3b32e397e" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setBottomRightLabel</name></member>
+      <member refid="classjuce_1_1Component_1ab0878fbc1094b820133124bdd2452630" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setBounds</name></member>
+      <member refid="classjuce_1_1Component_1a7a916faf0263292e88d89419ff709239" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setBounds</name></member>
+      <member refid="classjuce_1_1Component_1a288e82a5acae9c1389e594a1f1832e76" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setBoundsInset</name></member>
+      <member refid="classjuce_1_1Component_1afe69542dfb3d274a4519b3bc53162fe9" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setBoundsRelative</name></member>
+      <member refid="classjuce_1_1Component_1ac01cfcc312051afb4467ab3067969466" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setBoundsRelative</name></member>
+      <member refid="classjuce_1_1Component_1a9a0f1e7f54c5c9bacebc3dd028f71525" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setBoundsToFit</name></member>
+      <member refid="classjuce_1_1Component_1a239b0ed188460aed4382c670b5afb5e5" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setBroughtToFrontOnMouseClick</name></member>
+      <member refid="classjuce_1_1Component_1aaee47f5eae3503983f5761e6b7768615" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setBufferedToImage</name></member>
+      <member refid="classjuce_1_1Component_1afa6b11822a8f9aae17f7d08b73b8a2de" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setCachedComponentImage</name></member>
+      <member refid="classjuce_1_1Component_1a86f714a4ee23934ffb92e8cb7cc9dd5c" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setCentrePosition</name></member>
+      <member refid="classjuce_1_1Component_1a968a81c9078c32928f52ad63da2c751b" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setCentrePosition</name></member>
+      <member refid="classjuce_1_1Component_1a2d3dec0f18b45f9e5308205b3728cf3a" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setCentreRelative</name></member>
+      <member refid="classjuce_1_1Component_1ab4a634bff4274ede3c56d86fdfcfcde3" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setColour</name></member>
+      <member refid="classjuce_1_1Component_1adb681d4dba945fd23faa006fa5c4b1c2" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setComponentEffect</name></member>
+      <member refid="classjuce_1_1Component_1a190b586046ade66445e0ed23c2e9587f" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setComponentID</name></member>
+      <member refid="classjam_1_1PaneComponent_1ae0dfd48559c6f37ef16cc4b0e9a5beb1" prot="private" virt="non-virtual"><scope>SetupWizardView</scope><name>setCornerButtons</name></member>
+      <member refid="classjam_1_1PaneComponent_1aaddf00beff3b1f419b9553e87fa90834" prot="private" virt="non-virtual"><scope>SetupWizardView</scope><name>setCornerHover</name></member>
+      <member refid="classjam_1_1PaneComponent_1ab20fa0c0f557a151af2fe41ac6753037" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setCornerMenuAction</name></member>
+      <member refid="classjam_1_1PaneComponent_1a6de6216f9b2f51c31df5b29744c1510f" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setCornerMenuFactory</name></member>
+      <member refid="classjuce_1_1Component_1a842845eee5be204fa512b13e0ef13a4b" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setDescription</name></member>
+      <member refid="classjuce_1_1Component_1a8a3928e0a8124fc44a24dfc11afbaf91" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setEnabled</name></member>
+      <member refid="classjuce_1_1Component_1ad5b9e906fd9222cc67686bb080cbae58" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setExplicitFocusOrder</name></member>
+      <member refid="classjuce_1_1Component_1a54d2dd432e5d4ba549c6e66349a0c13b" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setFocusContainerType</name></member>
+      <member refid="classjuce_1_1Component_1ab76b1a1cbac597be27c63b081f62c1ca" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setHasFocusOutline</name></member>
+      <member refid="classjuce_1_1Component_1ad84ab870f0f31829fac6d9714ecf4558" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setHelpText</name></member>
+      <member refid="classjuce_1_1Component_1a2b0bfe259bcbc2e4f87d972aba0d0f1c" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setInterceptsMouseClicks</name></member>
+      <member refid="classjuce_1_1Component_1a07777e2f034b1c47efc66967f98bdfa0" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setLookAndFeel</name></member>
+      <member refid="classjuce_1_1Component_1abae9ee1cc71155087c5096b45cac9e39" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setMouseClickGrabsKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1a86eae51f335c478f4638746b15f9d1ec" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setMouseCursor</name></member>
+      <member refid="classjuce_1_1Component_1a8a7af7334f6136ed745b82a1b55d93d1" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>setName</name></member>
+      <member refid="classjuce_1_1Component_1a862fe9788d2f2a16f9ad2bb7d8f2e0ec" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setOpaque</name></member>
+      <member refid="classjuce_1_1Component_1a7e94e31b62cbc8fb6b45b2a6343bdd18" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setPaintingIsUnclipped</name></member>
+      <member refid="classjuce_1_1Component_1a4add225c19023c515716f92d019393ae" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setPositioner</name></member>
+      <member refid="classjuce_1_1Component_1a16cfaf51a53a0189ea7570e48eb8eb61" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setRepaintsOnMouseActivity</name></member>
+      <member refid="classjuce_1_1Component_1ab11f2db9935bf7a7c1e2661007ffdeb7" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setSize</name></member>
+      <member refid="classjuce_1_1Component_1a51b89d7bd4d43ef495f21ceab8c008e6" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setTitle</name></member>
+      <member refid="classjam_1_1PaneComponent_1a86ff7f706e22a3ad5cca5fc9c3125bde" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setTopLabel</name></member>
+      <member refid="classjam_1_1PaneComponent_1a7ea9d2d19ee6ba80803b3bab5797a7a9" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setTopLeftLabel</name></member>
+      <member refid="classjuce_1_1Component_1add1c618e3d0e20b9e62869a66002325d" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setTopLeftPosition</name></member>
+      <member refid="classjuce_1_1Component_1a0661a33109295bb9e08412a7334e7db8" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setTopLeftPosition</name></member>
+      <member refid="classjam_1_1PaneComponent_1a2fd8cea92e0dd8e93ae72598c8e39f27" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setTopRightLabel</name></member>
+      <member refid="classjuce_1_1Component_1a754ab9b1b4d61c3a336c3d59e64c12fc" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setTopRightPosition</name></member>
+      <member refid="classjuce_1_1Component_1a90974e83bd3d35520231ed8912cca171" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setTopRightPosition</name></member>
+      <member refid="classjuce_1_1Component_1a10e1f90d330f51fcc2010219c02051c9" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setTransform</name></member>
       <member refid="class_setup_wizard_view_1a8f5bd4ce3c0713f17933d3a737cac73e" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>SetupWizardView</name></member>
-      <member refid="class_setup_wizard_view_1a55cd6ceb29667278462dcfabe099ac64" prot="private" virt="non-virtual"><scope>SetupWizardView</scope><name>valueTreePropertyChanged</name></member>
+      <member refid="classjuce_1_1Component_1ad661b379b482222e0d59da5c7b6b07a1" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setViewportIgnoreDragFlag</name></member>
+      <member refid="classjuce_1_1Component_1ac85c5bf98ad6ffc1a252cad38f1aca40" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>setVisible</name></member>
+      <member refid="classjuce_1_1Component_1ab7ddcb4bf8a7c6534f6e1d9a22e6330b" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>setWantsKeyboardFocus</name></member>
+      <member refid="classjuce_1_1Component_1a66265db6f483d493d0f3ccdddad65b25" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>toBack</name></member>
+      <member refid="classjuce_1_1Component_1a253c1e1027791f67f7aa6e4261ca604f" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>toBehind</name></member>
+      <member refid="classjuce_1_1Component_1a68b9958705577cf5ed361210b29f3a4e" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>toFront</name></member>
+      <member refid="classjuce_1_1Component_1a3473c2f12f1da1cad74ce2e7f38b2239" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>unfocusAllComponents</name></member>
+      <member refid="classjuce_1_1Component_1aceedc525d7b689b85d3f60027418131c" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>updateMouseCursor</name></member>
+      <member refid="classjuce_1_1Component_1ab854fa4dae56ad80bf408dbbe6310bdb" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>userTriedToCloseWindow</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1ac26fa68e6f4625f71b52ab6fe776e0dc" prot="private" virt="virtual"><scope>SetupWizardView</scope><name>valueTreeChildAdded</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1a5fb2f9f798c9ebb48235ba15759fd48b" prot="private" virt="virtual"><scope>SetupWizardView</scope><name>valueTreeChildOrderChanged</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1a09dc85f9c71389f2801c9a7bc582ae1b" prot="private" virt="virtual"><scope>SetupWizardView</scope><name>valueTreeChildRemoved</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1a2e39febd013de0ff7da23a5b574055db" prot="private" virt="virtual"><scope>SetupWizardView</scope><name>valueTreeParentChanged</name></member>
+      <member refid="class_setup_wizard_view_1a55cd6ceb29667278462dcfabe099ac64" prot="private" virt="virtual"><scope>SetupWizardView</scope><name>valueTreePropertyChanged</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1aa46de90c3746a395792a632219e404f2" prot="private" virt="virtual"><scope>SetupWizardView</scope><name>valueTreeRedirected</name></member>
+      <member refid="classjuce_1_1Component_1a7affbdd36141b5e8dfbfc13fc5c4d128" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>visibilityChanged</name></member>
+      <member refid="classjuce_1_1Component_1af05a47b1a669b0af6d0ad39f71a8de75" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>windowControlClickedClose</name></member>
+      <member refid="classjuce_1_1Component_1ac3252468bfe619eabc2b58bce21f44c2" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>windowControlClickedMaximise</name></member>
+      <member refid="classjuce_1_1Component_1afa8f7596bbb458085d52c24707932d14" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>windowControlClickedMinimise</name></member>
+      <member refid="classjuce_1_1Component_1a02e7a20532c82a435105e26d9ffd8657" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>WindowControlKind</name></member>
+      <member refid="classjuce_1_1Component_1a8f874a0cbd6600cd6d2ce5584b8e95e3" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>withDefaultMetrics</name></member>
+      <member refid="classjuce_1_1Component_1ac12a29e18888b4666c8c85b14887c62e" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>~Component</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1ab78745617b47f3b12726c0de220e8d9b" prot="private" virt="virtual"><scope>SetupWizardView</scope><name>~Listener</name></member>
+      <member refid="classjuce_1_1MouseListener_1a49d55c29b4537826f1d2d1edb3231630" prot="public" virt="virtual"><scope>SetupWizardView</scope><name>~MouseListener</name></member>
+      <member refid="classjam_1_1OwnedComponent_1ac8c4e9a325946b1c7932089366ef36de" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>~OwnedComponent</name></member>
+      <member refid="classjam_1_1PaneComponent_1a72b7394ef3e662391bc51a842bfc6d83" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>~PaneComponent</name></member>
       <member refid="class_setup_wizard_view_1a9016353eccbb975a80dd21774ac262d2" prot="public" virt="non-virtual"><scope>SetupWizardView</scope><name>~SetupWizardView</name></member>
     </listofallmembers>
   </compounddef>

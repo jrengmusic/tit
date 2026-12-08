@@ -82,6 +82,8 @@ private:
 
     jam::Function::Map<int, jam::Function::pointerCapacity, void ()> keys;
     juce::ListBox list { {}, this };
+    /** @brief Spinner painted in the History row while `isCacheReady` is 0. Each frame repaints the list. */
+    jam::Spinner spinner;
 
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MenuView)

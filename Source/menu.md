@@ -23,7 +23,7 @@ version: 0.0.1
 | view changes              | string | View changes          | 🔍    |
 | incoming outgoing         | string | Incoming / outgoing   | 🔀    |
 | history                   | string | History               | 📜    |
-| history loading           | string | History...            | ⠋     |
+| history loading           | string | History...            |       |
 | dirty pull merge          | string | Pull (save changes)   | 🔺    |
 | pull rebase               | string | Pull (rebase)         | 📥    |
 | unpin                     | string | Unpin                 | 📌    |

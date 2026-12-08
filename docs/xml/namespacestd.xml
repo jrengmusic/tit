@@ -33,8 +33,8 @@
     <innerclass refid="classstd_1_1exception" prot="public">std::exception</innerclass>
     <innerclass refid="classstd_1_1forward__list" prot="public">std::forward_list</innerclass>
     <innerclass refid="classstd_1_1fstream" prot="public">std::fstream</innerclass>
+    <innerclass refid="structstd_1_1hash_3_01jam_1_1Identifier_01_4" prot="public">std::hash&lt; jam::Identifier &gt;</innerclass>
     <innerclass refid="structstd_1_1hash_3_01jam_1_1UUID_01_4" prot="public">std::hash&lt; jam::UUID &gt;</innerclass>
-    <innerclass refid="structstd_1_1hash_3_01juce_1_1Identifier_01_4" prot="public">std::hash&lt; juce::Identifier &gt;</innerclass>
     <innerclass refid="classstd_1_1ifstream" prot="public">std::ifstream</innerclass>
     <innerclass refid="classstd_1_1invalid__argument" prot="public">std::invalid_argument</innerclass>
     <innerclass refid="classstd_1_1ios" prot="public">std::ios</innerclass>
@@ -112,6 +112,6 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml" line="191023" column="1"/>
+    <location file="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml" line="195546" column="1"/>
   </compounddef>
 </doxygen>

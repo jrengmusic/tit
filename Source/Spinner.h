@@ -20,7 +20,7 @@ public:
     /** @brief Constructs the spinner and registers its activity value listener. */
     Spinner();
 
-    /** @brief Stops the timer and detaches the value listener. */
+    /** @brief Detaches the value listener. */
     ~Spinner() override;
 
     /**
@@ -29,24 +29,24 @@ public:
      */
     juce::Value& getValueObject() noexcept override;
 
-    /** @brief Starts the animation timer. */
-    void start();
-
-    /** @brief Stops the animation timer and repaints. */
-    void stop();
-
     /**
-     * @brief Paints the current Braille spinner frame when active.
+     * @brief Paints the current Braille spinner frame. The spinner is visible only while active.
      * @param g  Target graphics context.
      */
     void paint (juce::Graphics& g) override;
 
 private:
+    /** @brief Shows the spinner and starts the animation. */
+    void start();
+
+    /** @brief Stops the animation and hides the spinner. */
+    void stop();
+
     void valueChanged (juce::Value& source) override;
 
     juce::Value value;
-    int frameIndex { 0 };
-    juce::TimedCallback timer;
+    /** @brief Animation of this component. Each frame repaints it. */
+    jam::Spinner spinner;
 
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Spinner)

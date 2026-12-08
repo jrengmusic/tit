@@ -27,7 +27,7 @@ public:
      * @param patchGetters  Lock-free PTY getters forwarded to `ViewerPane`.
      * @param patchEvents   PTY event map forwarded to `ViewerPane`.
      */
-    HistoryView (TITModel& modelToUse, jam::Registry::Getters& patchGetters, jam::Registry::Events& patchEvents);
+    HistoryView (TITModel& modelToUse, jam::TerminalProcessor::Getters& patchGetters, jam::Registry::Events& patchEvents);
 
     /** @brief Detaches the `ValueTree` listener from `model.state`. */
     ~HistoryView() override;

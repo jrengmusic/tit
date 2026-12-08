@@ -78,7 +78,7 @@ private:
             const bool isCurrent { static_cast<int> (branch.getProperty (Id::isCurrent.toJuceIdentifier(), 0)) != 0 };
 
             style.drawListRow (g, { 0, 0, juce::jmax (0, width - gap), height }, name, attr,
-                               isCurrent ? map::ColourId::consoleSuccessColourId : map::ColourId::paneComponentOutlineColourId,
+                               isCurrent ? map::TerminalColourId::consoleSuccessColourId : map::ColourId::paneComponentOutlineColourId,
                                rowIsSelected and hasKeyboardFocus (true), isCurrent);
         }
     }

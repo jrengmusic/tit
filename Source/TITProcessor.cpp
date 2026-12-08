@@ -215,7 +215,7 @@ jam::Model& TITProcessor::getModel() noexcept
     return *model;
 }
 
-jam::Registry::Getters& TITProcessor::getConsoleGetters() noexcept
+jam::TerminalProcessor::Getters& TITProcessor::getConsoleGetters() noexcept
 {
     return git.console.userInterfaceGetters;
 }
@@ -1487,7 +1487,7 @@ void TITProcessor::valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree
         readSelectedConflictVersions();
 }
 
-jam::Registry::Getters& TITProcessor::getPatchGetters() noexcept
+jam::TerminalProcessor::Getters& TITProcessor::getPatchGetters() noexcept
 {
     return git.patch.userInterfaceGetters;
 }
@@ -1717,7 +1717,7 @@ void TITProcessor::registerHistoryCommands()
             copyToClipboardWithToast (fullMsg);
     });
 }
-jam::Registry::Getters& TITProcessor::getVersionGetters (int index) noexcept
+jam::TerminalProcessor::Getters& TITProcessor::getVersionGetters (int index) noexcept
 {
     return git.versions.at (static_cast<size_t> (juce::jlimit (0, TITGitProcessor::numVersions - 1, index))).userInterfaceGetters;
 }

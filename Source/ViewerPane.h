@@ -25,7 +25,7 @@ public:
      * @param patchEvents   PTY event map for the `patch` `jam::ConsoleView`.
      */
     ViewerPane (jam::Model& modelToUse, juce::ValueTree parentState, jam::UUID uuid,
-                jam::Registry::Getters& patchGetters, jam::Registry::Events& patchEvents);
+                jam::TerminalProcessor::Getters& patchGetters, jam::Registry::Events& patchEvents);
 
     /** @brief Detaches the `ValueTree` listener from `model.state`. */
     ~ViewerPane() override;

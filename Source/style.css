@@ -227,7 +227,6 @@
     descriptionIndent: 3;
     scrollBarThickness: 1;
     scrollBarContentGap: 1;
-    spinnerInterval: 100;
 }
 @font-face {
     font-family: "--text";

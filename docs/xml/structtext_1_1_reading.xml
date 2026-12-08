@@ -17,8 +17,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="141" column="39" bodyfile="generated/Text.h" bodystart="141" bodyend="141"/>
-        <referencedby refid="class_t_i_t_git_processor_1a3927e87c94ba616497e3f6e60b7d800e" compoundref="_t_i_t_git_processor_8cpp" startline="530" endline="573">TITGitProcessor::addCommits</referencedby>
+        <location file="generated/Text.h" line="147" column="39" bodyfile="generated/Text.h" bodystart="147" bodyend="147"/>
+        <referencedby refid="class_t_i_t_git_processor_1aeb911e104f97e39bccafb0ad5f8bcd8e" compoundref="_t_i_t_git_processor_8cpp" startline="580" endline="624">TITGitProcessor::addCommits</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a56d081929863244e939c530c8d29e4be" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -33,10 +33,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="142" column="39" bodyfile="generated/Text.h" bodystart="142" bodyend="142"/>
-        <referencedby refid="class_t_i_t_git_processor_1ae938279b1a7b4afa311299c75968df4e" compoundref="_t_i_t_git_processor_8cpp" startline="593" endline="613">TITGitProcessor::addFileEntries</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a4539c4ee6c477daaf3c22eaeb0661d66" compoundref="_t_i_t_git_processor_8cpp" startline="484" endline="528">TITGitProcessor::addUnsavedChanges</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a008bca74187510d00a1a99ee117775dc" compoundref="_t_i_t_git_processor_8cpp" startline="766" endline="862">TITGitProcessor::readFilePreview</referencedby>
+        <location file="generated/Text.h" line="148" column="39" bodyfile="generated/Text.h" bodystart="148" bodyend="148"/>
+        <referencedby refid="class_t_i_t_git_processor_1a6c5b83cf5d151e7e602b21eb810aa6ae" compoundref="_t_i_t_git_processor_8cpp" startline="645" endline="665">TITGitProcessor::addFileEntries</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a4539c4ee6c477daaf3c22eaeb0661d66" compoundref="_t_i_t_git_processor_8cpp" startline="534" endline="578">TITGitProcessor::addUnsavedChanges</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a008bca74187510d00a1a99ee117775dc" compoundref="_t_i_t_git_processor_8cpp" startline="823" endline="919">TITGitProcessor::readFilePreview</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a9bdc37c45e7ef081f0113b95eb339c91" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -51,8 +51,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="143" column="39" bodyfile="generated/Text.h" bodystart="143" bodyend="143"/>
-        <referencedby refid="class_t_i_t_git_processor_1ae938279b1a7b4afa311299c75968df4e" compoundref="_t_i_t_git_processor_8cpp" startline="593" endline="613">TITGitProcessor::addFileEntries</referencedby>
+        <location file="generated/Text.h" line="149" column="39" bodyfile="generated/Text.h" bodystart="149" bodyend="149"/>
+        <referencedby refid="class_t_i_t_git_processor_1a6c5b83cf5d151e7e602b21eb810aa6ae" compoundref="_t_i_t_git_processor_8cpp" startline="645" endline="665">TITGitProcessor::addFileEntries</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a09153b02830662af565d138f4fd0d5b6" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -67,7 +67,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="144" column="39" bodyfile="generated/Text.h" bodystart="144" bodyend="144"/>
+        <location file="generated/Text.h" line="150" column="39" bodyfile="generated/Text.h" bodystart="150" bodyend="150"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a3e1dd85c8529593a9025c70b1a5aeadd" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -82,8 +82,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="145" column="39" bodyfile="generated/Text.h" bodystart="145" bodyend="145"/>
-        <referencedby refid="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" compoundref="_timeline_pane_8cpp" startline="22" endline="47">TimelinePane::paint</referencedby>
+        <location file="generated/Text.h" line="151" column="39" bodyfile="generated/Text.h" bodystart="151" bodyend="151"/>
+        <referencedby refid="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" compoundref="_timeline_pane_8cpp" startline="24" endline="49">TimelinePane::paint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1aedf71e6000d60b4dc917fb656dfbd5ce" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -98,14 +98,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="146" column="39" bodyfile="generated/Text.h" bodystart="146" bodyend="146"/>
-        <referencedby refid="class_t_i_t_git_processor_1ae0844cbf1f2c1a8c42d099ad84ed0c35" compoundref="_t_i_t_git_processor_8cpp" startline="1018" endline="1039">TITGitProcessor::addConflictFile</referencedby>
-        <referencedby refid="class_t_i_t_processor_1af0fe8c9639cea1083cb961a10e02cd63" compoundref="_t_i_t_processor_8cpp" startline="1394" endline="1403">TITProcessor::copyToClipboardWithToast</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a7382f88086d429686e9caefa1268fd57" compoundref="_t_i_t_git_processor_8cpp" startline="1060" endline="1079">TITGitProcessor::getBranchDetails</referencedby>
-        <referencedby refid="class_t_i_t_processor_1a0b4f4efaaa14d577b269086186366ed2" compoundref="_t_i_t_processor_8cpp" startline="1603" endline="1625">TITProcessor::getConflictLabels</referencedby>
-        <referencedby refid="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" compoundref="_timeline_pane_8cpp" startline="22" endline="47">TimelinePane::paint</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a5fc9d27c96b1b8027c467bcb7bf62946" compoundref="_t_i_t_git_processor_8cpp" startline="734" endline="764">TITGitProcessor::readCompare</referencedby>
-        <referencedby refid="class_t_i_t_processor_1ae646ad307a4826df1642033216a38c7b" compoundref="_t_i_t_processor_8cpp" startline="1814" endline="1858">TITProcessor::registerConflictCommands</referencedby>
+        <location file="generated/Text.h" line="152" column="39" bodyfile="generated/Text.h" bodystart="152" bodyend="152"/>
+        <referencedby refid="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" compoundref="_timeline_pane_8cpp" startline="24" endline="49">TimelinePane::paint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a7ab2c17e478f29a049646b012c2822ea" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -120,7 +114,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="147" column="39" bodyfile="generated/Text.h" bodystart="147" bodyend="147"/>
+        <location file="generated/Text.h" line="153" column="39" bodyfile="generated/Text.h" bodystart="153" bodyend="153"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a855bccc8d8fd186c5d1d4ea5868e936a" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -135,8 +129,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="148" column="39" bodyfile="generated/Text.h" bodystart="148" bodyend="148"/>
-        <referencedby refid="class_t_i_t_git_processor_1a4539c4ee6c477daaf3c22eaeb0661d66" compoundref="_t_i_t_git_processor_8cpp" startline="484" endline="528">TITGitProcessor::addUnsavedChanges</referencedby>
+        <location file="generated/Text.h" line="154" column="39" bodyfile="generated/Text.h" bodystart="154" bodyend="154"/>
+        <referencedby refid="class_t_i_t_git_processor_1a4539c4ee6c477daaf3c22eaeb0661d66" compoundref="_t_i_t_git_processor_8cpp" startline="534" endline="578">TITGitProcessor::addUnsavedChanges</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a1960e4379d6fa8f2ccfc736092535a19" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -151,10 +145,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="149" column="39" bodyfile="generated/Text.h" bodystart="149" bodyend="149"/>
-        <referencedby refid="class_t_i_t_git_processor_1a4539c4ee6c477daaf3c22eaeb0661d66" compoundref="_t_i_t_git_processor_8cpp" startline="484" endline="528">TITGitProcessor::addUnsavedChanges</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a5fc9d27c96b1b8027c467bcb7bf62946" compoundref="_t_i_t_git_processor_8cpp" startline="734" endline="764">TITGitProcessor::readCompare</referencedby>
-        <referencedby refid="class_t_i_t_processor_1abc3f2f656ac78aee22594b53d0ae5d7e" compoundref="_t_i_t_processor_8cpp" startline="1405" endline="1589">TITProcessor::registerHistoryCommands</referencedby>
+        <location file="generated/Text.h" line="155" column="39" bodyfile="generated/Text.h" bodystart="155" bodyend="155"/>
+        <referencedby refid="class_t_i_t_git_processor_1a4539c4ee6c477daaf3c22eaeb0661d66" compoundref="_t_i_t_git_processor_8cpp" startline="534" endline="578">TITGitProcessor::addUnsavedChanges</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a17eaf831d0483ba6341ceeddc9668144" compoundref="_t_i_t_git_processor_8cpp" startline="791" endline="821">TITGitProcessor::readCompare</referencedby>
+        <referencedby refid="class_t_i_t_processor_1abc3f2f656ac78aee22594b53d0ae5d7e" compoundref="_t_i_t_processor_8cpp" startline="1528" endline="1719">TITProcessor::registerHistoryCommands</referencedby>
+        <referencedby refid="class_commit_inspect_modal_1a8a6a00f581e0f8a3047440861d3ba8d3" compoundref="_commit_inspect_modal_8cpp" startline="78" endline="130">CommitInspectModal::setContent</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a9fa20969f67a766b7708bc11ed78722b" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -169,8 +164,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="150" column="39" bodyfile="generated/Text.h" bodystart="150" bodyend="150"/>
-        <referencedby refid="class_timeline_pane_1a76f3e75f11afb90d27be66a7474e14e8" compoundref="_timeline_pane_8cpp" startline="109" endline="158">TimelinePane::paintListBoxItem</referencedby>
+        <location file="generated/Text.h" line="156" column="39" bodyfile="generated/Text.h" bodystart="156" bodyend="156"/>
+        <referencedby refid="class_timeline_pane_1a76f3e75f11afb90d27be66a7474e14e8" compoundref="_timeline_pane_8cpp" startline="99" endline="121">TimelinePane::paintListBoxItem</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a02058042bca37e9d3fef78e7776f7f22" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -185,8 +180,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="151" column="39" bodyfile="generated/Text.h" bodystart="151" bodyend="151"/>
-        <referencedby refid="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" compoundref="_timeline_pane_8cpp" startline="22" endline="47">TimelinePane::paint</referencedby>
+        <location file="generated/Text.h" line="157" column="39" bodyfile="generated/Text.h" bodystart="157" bodyend="157"/>
+        <referencedby refid="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" compoundref="_timeline_pane_8cpp" startline="24" endline="49">TimelinePane::paint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a4c2c831b8ad2826c4fe81021db5820ba" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -201,7 +196,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="152" column="39" bodyfile="generated/Text.h" bodystart="152" bodyend="152"/>
+        <location file="generated/Text.h" line="158" column="39" bodyfile="generated/Text.h" bodystart="158" bodyend="158"/>
         <referencedby refid="class_history_view_1a7f0f36b6f291cbb5d1aad56158678d48" compoundref="_history_view_8cpp" startline="225" endline="258">HistoryView::setPaneTitles</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a09b2b5f7148981c412073f20e35bdd2e" prot="public" static="yes" constexpr="yes" mutable="no">
@@ -217,7 +212,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="153" column="39" bodyfile="generated/Text.h" bodystart="153" bodyend="153"/>
+        <location file="generated/Text.h" line="159" column="39" bodyfile="generated/Text.h" bodystart="159" bodyend="159"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a3677c3fde3a19bbd493093ada2b3aa1b" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -232,8 +227,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="154" column="39" bodyfile="generated/Text.h" bodystart="154" bodyend="154"/>
-        <referencedby refid="class_conflict_view_1_1_files_pane_1ac16f98a43abeed0d939eb224031089e5" compoundref="_conflict_view_8cpp" startline="8" endline="20">ConflictView::FilesPane::FilesPane</referencedby>
+        <location file="generated/Text.h" line="160" column="39" bodyfile="generated/Text.h" bodystart="160" bodyend="160"/>
+        <referencedby refid="class_conflict_view_1_1_files_pane_1ac16f98a43abeed0d939eb224031089e5" compoundref="_conflict_view_8cpp" startline="10" endline="22">ConflictView::FilesPane::FilesPane</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a94c8a93fa9a000ca433f0d66c14ae764" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -248,7 +243,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="155" column="39" bodyfile="generated/Text.h" bodystart="155" bodyend="155"/>
+        <location file="generated/Text.h" line="161" column="39" bodyfile="generated/Text.h" bodystart="161" bodyend="161"/>
         <referencedby refid="class_history_view_1a7f0f36b6f291cbb5d1aad56158678d48" compoundref="_history_view_8cpp" startline="225" endline="258">HistoryView::setPaneTitles</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1ae6a9823558324bce7ea7c64c95435954" prot="public" static="yes" constexpr="yes" mutable="no">
@@ -264,8 +259,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="156" column="39" bodyfile="generated/Text.h" bodystart="156" bodyend="156"/>
-        <referencedby refid="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" compoundref="_files_pane_8cpp" startline="50" endline="100">FilesPane::paint</referencedby>
+        <location file="generated/Text.h" line="162" column="39" bodyfile="generated/Text.h" bodystart="162" bodyend="162"/>
+        <referencedby refid="class_files_pane_1a4574c08307420befbdfe04c313db1ae3" compoundref="_files_pane_8cpp" startline="175" endline="260">FilesPane::setTree</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a0a7dd576ea3c01eabdc79de0ccaf84bd" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -280,8 +275,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="157" column="39" bodyfile="generated/Text.h" bodystart="157" bodyend="157"/>
-        <referencedby refid="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" compoundref="_files_pane_8cpp" startline="50" endline="100">FilesPane::paint</referencedby>
+        <location file="generated/Text.h" line="163" column="39" bodyfile="generated/Text.h" bodystart="163" bodyend="163"/>
+        <referencedby refid="class_files_pane_1a4574c08307420befbdfe04c313db1ae3" compoundref="_files_pane_8cpp" startline="175" endline="260">FilesPane::setTree</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1aaea6b294ea778d3780fb5262ce0c6697" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -296,8 +291,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="158" column="39" bodyfile="generated/Text.h" bodystart="158" bodyend="158"/>
-        <referencedby refid="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" compoundref="_files_pane_8cpp" startline="50" endline="100">FilesPane::paint</referencedby>
+        <location file="generated/Text.h" line="164" column="39" bodyfile="generated/Text.h" bodystart="164" bodyend="164"/>
+        <referencedby refid="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" compoundref="_files_pane_8cpp" startline="58" endline="82">FilesPane::paint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1ad6fee1c44bfede4e93d0fc20d7c97d41" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -312,7 +307,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="159" column="39" bodyfile="generated/Text.h" bodystart="159" bodyend="159"/>
+        <location file="generated/Text.h" line="165" column="39" bodyfile="generated/Text.h" bodystart="165" bodyend="165"/>
         <referencedby refid="class_history_view_1a7f0f36b6f291cbb5d1aad56158678d48" compoundref="_history_view_8cpp" startline="225" endline="258">HistoryView::setPaneTitles</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a13d4f9dee63f24d9e098efb1b31b4ffe" prot="public" static="yes" constexpr="yes" mutable="no">
@@ -328,7 +323,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="160" column="39" bodyfile="generated/Text.h" bodystart="160" bodyend="160"/>
+        <location file="generated/Text.h" line="166" column="39" bodyfile="generated/Text.h" bodystart="166" bodyend="166"/>
         <referencedby refid="class_history_view_1a7f0f36b6f291cbb5d1aad56158678d48" compoundref="_history_view_8cpp" startline="225" endline="258">HistoryView::setPaneTitles</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1ad6ccdc9de695d6a9027ed9b4cad655c8" prot="public" static="yes" constexpr="yes" mutable="no">
@@ -344,7 +339,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="161" column="39" bodyfile="generated/Text.h" bodystart="161" bodyend="161"/>
+        <location file="generated/Text.h" line="167" column="39" bodyfile="generated/Text.h" bodystart="167" bodyend="167"/>
         <referencedby refid="class_history_view_1a7f0f36b6f291cbb5d1aad56158678d48" compoundref="_history_view_8cpp" startline="225" endline="258">HistoryView::setPaneTitles</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1abe1b72e7db0029b036af63230a8ac7ae" prot="public" static="yes" constexpr="yes" mutable="no">
@@ -360,8 +355,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="162" column="39" bodyfile="generated/Text.h" bodystart="162" bodyend="162"/>
-        <referencedby refid="class_t_i_t_git_processor_1a5fc9d27c96b1b8027c467bcb7bf62946" compoundref="_t_i_t_git_processor_8cpp" startline="734" endline="764">TITGitProcessor::readCompare</referencedby>
+        <location file="generated/Text.h" line="168" column="39" bodyfile="generated/Text.h" bodystart="168" bodyend="168"/>
+        <referencedby refid="class_t_i_t_git_processor_1a17eaf831d0483ba6341ceeddc9668144" compoundref="_t_i_t_git_processor_8cpp" startline="791" endline="821">TITGitProcessor::readCompare</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1aa08dee6395a073781a11f1e69950c520" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -376,8 +371,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="163" column="39" bodyfile="generated/Text.h" bodystart="163" bodyend="163"/>
-        <referencedby refid="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" compoundref="_timeline_pane_8cpp" startline="22" endline="47">TimelinePane::paint</referencedby>
+        <location file="generated/Text.h" line="169" column="39" bodyfile="generated/Text.h" bodystart="169" bodyend="169"/>
+        <referencedby refid="class_timeline_pane_1a2b2935b0101acef630c892ee3c798255" compoundref="_timeline_pane_8cpp" startline="24" endline="49">TimelinePane::paint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a3d14e17e3c5e9c7794ac6feccf9f1c3d" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -392,10 +387,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="164" column="39" bodyfile="generated/Text.h" bodystart="164" bodyend="164"/>
-        <referencedby refid="class_t_i_t_git_processor_1ae938279b1a7b4afa311299c75968df4e" compoundref="_t_i_t_git_processor_8cpp" startline="593" endline="613">TITGitProcessor::addFileEntries</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a008bca74187510d00a1a99ee117775dc" compoundref="_t_i_t_git_processor_8cpp" startline="766" endline="862">TITGitProcessor::readFilePreview</referencedby>
-        <referencedby refid="class_files_pane_1a4574c08307420befbdfe04c313db1ae3" compoundref="_files_pane_8cpp" startline="211" endline="266">FilesPane::setTree</referencedby>
+        <location file="generated/Text.h" line="170" column="39" bodyfile="generated/Text.h" bodystart="170" bodyend="170"/>
+        <referencedby refid="class_t_i_t_git_processor_1a6c5b83cf5d151e7e602b21eb810aa6ae" compoundref="_t_i_t_git_processor_8cpp" startline="645" endline="665">TITGitProcessor::addFileEntries</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a008bca74187510d00a1a99ee117775dc" compoundref="_t_i_t_git_processor_8cpp" startline="823" endline="919">TITGitProcessor::readFilePreview</referencedby>
+        <referencedby refid="class_files_pane_1a4574c08307420befbdfe04c313db1ae3" compoundref="_files_pane_8cpp" startline="175" endline="260">FilesPane::setTree</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a4c8c8174fa4ca37f8c826afab051ec47" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -410,8 +405,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="165" column="39" bodyfile="generated/Text.h" bodystart="165" bodyend="165"/>
-        <referencedby refid="class_t_i_t_git_processor_1a008bca74187510d00a1a99ee117775dc" compoundref="_t_i_t_git_processor_8cpp" startline="766" endline="862">TITGitProcessor::readFilePreview</referencedby>
+        <location file="generated/Text.h" line="171" column="39" bodyfile="generated/Text.h" bodystart="171" bodyend="171"/>
+        <referencedby refid="class_t_i_t_git_processor_1a008bca74187510d00a1a99ee117775dc" compoundref="_t_i_t_git_processor_8cpp" startline="823" endline="919">TITGitProcessor::readFilePreview</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1ac76840f1512836d383d110251444df42" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -426,8 +421,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="166" column="39" bodyfile="generated/Text.h" bodystart="166" bodyend="166"/>
-        <referencedby refid="class_t_i_t_processor_1af0fe8c9639cea1083cb961a10e02cd63" compoundref="_t_i_t_processor_8cpp" startline="1394" endline="1403">TITProcessor::copyToClipboardWithToast</referencedby>
+        <location file="generated/Text.h" line="172" column="39" bodyfile="generated/Text.h" bodystart="172" bodyend="172"/>
+        <referencedby refid="class_t_i_t_processor_1afdc7ccb71e372a5d5b161f09f804c1f7" compoundref="_t_i_t_processor_8cpp" startline="1516" endline="1526">TITProcessor::copyToClipboardWithToast</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a39ec35039c957afbac36da90b310d670" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -442,7 +437,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="167" column="39" bodyfile="generated/Text.h" bodystart="167" bodyend="167"/>
+        <location file="generated/Text.h" line="173" column="39" bodyfile="generated/Text.h" bodystart="173" bodyend="173"/>
         <referencedby refid="class_commit_inspect_modal_1aaf80433e1b48af453b7892051279b5ec" compoundref="_commit_inspect_modal_8cpp" startline="18" endline="32">CommitInspectModal::paint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1af0b3712336c40cbb997fad6d806a20e7" prot="public" static="yes" constexpr="yes" mutable="no">
@@ -458,8 +453,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="168" column="39" bodyfile="generated/Text.h" bodystart="168" bodyend="168"/>
-        <referencedby refid="class_help_modal_1aa8fd0c84a62ff01351d4d011a6a1a674" compoundref="_help_modal_8cpp" startline="46" endline="60">HelpModal::paint</referencedby>
+        <location file="generated/Text.h" line="174" column="39" bodyfile="generated/Text.h" bodystart="174" bodyend="174"/>
+        <referencedby refid="class_help_modal_1aa8fd0c84a62ff01351d4d011a6a1a674" compoundref="_help_modal_8cpp" startline="48" endline="62">HelpModal::paint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a1301aa1b67136e615e2a4bbac87dfb4e" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -474,9 +469,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="169" column="39" bodyfile="generated/Text.h" bodystart="169" bodyend="169"/>
-        <referencedby refid="class_viewer_pane_1af595157d2c0fb2795bb5cee393fed4b5" compoundref="_viewer_pane_8cpp" startline="23" endline="63">ViewerPane::paint</referencedby>
-        <referencedby refid="class_files_pane_1a4574c08307420befbdfe04c313db1ae3" compoundref="_files_pane_8cpp" startline="211" endline="266">FilesPane::setTree</referencedby>
+        <location file="generated/Text.h" line="175" column="39" bodyfile="generated/Text.h" bodystart="175" bodyend="175"/>
+        <referencedby refid="class_viewer_pane_1af595157d2c0fb2795bb5cee393fed4b5" compoundref="_viewer_pane_8cpp" startline="23" endline="62">ViewerPane::paint</referencedby>
+        <referencedby refid="class_files_pane_1a4574c08307420befbdfe04c313db1ae3" compoundref="_files_pane_8cpp" startline="175" endline="260">FilesPane::setTree</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1a46ec199c8e7107d845d62a0572159c1a" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -491,8 +486,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="170" column="39" bodyfile="generated/Text.h" bodystart="170" bodyend="170"/>
-        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+        <location file="generated/Text.h" line="176" column="39" bodyfile="generated/Text.h" bodystart="176" bodyend="176"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="166">getFooterHint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_reading_1af6e347cffd656d38100430f713246d8d" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -507,8 +502,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="171" column="39" bodyfile="generated/Text.h" bodystart="171" bodyend="171"/>
-        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+        <location file="generated/Text.h" line="177" column="39" bodyfile="generated/Text.h" bodystart="177" bodyend="177"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="166">getFooterHint</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -516,7 +511,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="generated/Text.h" line="139" column="1" bodyfile="generated/Text.h" bodystart="140" bodyend="172"/>
+    <location file="generated/Text.h" line="145" column="1" bodyfile="generated/Text.h" bodystart="146" bodyend="178"/>
     <listofallmembers>
       <member refid="structtext_1_1_reading_1a56d081929863244e939c530c8d29e4be" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>addedMark</name></member>
       <member refid="structtext_1_1_reading_1ae6a9823558324bce7ea7c64c95435954" prot="public" virt="non-virtual"><scope>text::Reading</scope><name>allFilesToggle</name></member>

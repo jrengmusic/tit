@@ -144,5 +144,5 @@ int RebaseView::getActionColourId (const jam::String& action)
         { text::Rebase::reword, map::ColourId::ansiColour6ColourId },
     };
 
-    return actionColours.contains (action) ? actionColours.at (action) : static_cast<int> (map::ColourId::consoleSuccessColourId);
+    return actionColours.contains (action) ? actionColours.at (action) : static_cast<int> (map::TerminalColourId::consoleSuccessColourId);
 }

@@ -231,7 +231,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="660" column="5" bodyfile="generated/Identifiers.h" bodystart="661" bodyend="689"/>
+        <location file="generated/Identifiers.h" line="668" column="5" bodyfile="generated/Identifiers.h" bodystart="669" bodyend="697"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -247,37 +247,36 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="630" column="5" bodyfile="generated/Identifiers.h" bodystart="630" bodyend="658"/>
+        <location file="generated/Identifiers.h" line="638" column="5" bodyfile="generated/Identifiers.h" bodystart="638" bodyend="666"/>
         <references refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d">jam::Bimap&lt; int &gt;::Bimap</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a7118e7f16cbd3c0682e311afb8a9e066" compoundref="_identifiers_8h" startline="676">branchDelete</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797aea16b5cd6f1b437347379598842cc1b3" compoundref="_identifiers_8h" startline="688">branchMismatch</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797acf5318e5ec558e096066ef565653c5ae" compoundref="_identifiers_8h" startline="675">branchSwitchDirty</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ac262ca26377f2d87f6feb4a8048d0ee9" compoundref="_identifiers_8h" startline="669">dirtyPull</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a4284deb09cff40ac2909c2fe2224a55b" compoundref="_identifiers_8h" startline="667">discardChangesLocal</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a607d65b07e8d2e7d3c401dbe6f02b7e0" compoundref="_identifiers_8h" startline="666">discardChangesRemoteChoice</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a4ec46fadd438e0e9ab9ec2d72e9d8425" compoundref="_identifiers_8h" startline="662">forcePush</references>
-        <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a56c99045a707a82666a2586538ae01d0" compoundref="_identifiers_8h" startline="663">hardReset</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a4226a54887946e2b974d30546ba8e7fe" compoundref="_identifiers_8h" startline="677">mergeBranch</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ada613f8748fbb4a6010f0b08bf8d3c04" compoundref="_identifiers_8h" startline="678">mergeBranchDirty</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ae3b261a358313113c40ae9b7a5c348f3" compoundref="_identifiers_8h" startline="679">pin</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ac5c21130d4a15f131569d8922057ac03" compoundref="_identifiers_8h" startline="680">pinDirty</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a76a9f1f984fafe4f1ac29206731a5b78" compoundref="_identifiers_8h" startline="664">pullMerge</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a0ab0a6f4b8ef53cbb715aaec811f7a74" compoundref="_identifiers_8h" startline="665">pullMergeDiverged</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a138b41b433b56cf546405a22028b4aca" compoundref="_identifiers_8h" startline="683">pullRebase</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a64190a72c194f62b96682ee08fd8ef5b" compoundref="_identifiers_8h" startline="684">rebaseBranch</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a663b7de5064183214816e161f9f1a7bc" compoundref="_identifiers_8h" startline="685">rebaseBranchDirty</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a3ccd127f2b71f3dc4754ced6e5843474" compoundref="_identifiers_8h" startline="686">rebaseInteractive</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a53099e8a776b13f1166993c5ea23d726" compoundref="_identifiers_8h" startline="687">removeRemote</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a5831b8b1cf53e8ad2b0700f604ef10bc" compoundref="_identifiers_8h" startline="668">rewind</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797aa37962834282fcf9e8dfca79c984710e" compoundref="_identifiers_8h" startline="672">stashNotFound</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a1a28b38ec5c56c06c936f331420303a0" compoundref="_identifiers_8h" startline="670">timeTravel</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797af42df2120232ab0e3807a542091917a0" compoundref="_identifiers_8h" startline="671">timeTravelReturn</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a1beb4c9a6a4d2232f7e55ea666ea58ae" compoundref="_identifiers_8h" startline="673">timeTravelReturnDirty</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797aabcd927ccc99494d75647b714adbead8" compoundref="_identifiers_8h" startline="674">timeTravelReturnDirtyStash</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a7654859c05886f2997871e8c45e255c2" compoundref="_identifiers_8h" startline="681">unpin</references>
-        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a3cb25e66854ab5530ee6bc947cf6bb87" compoundref="_identifiers_8h" startline="682">unpinDirty</references>
-        <referencedby refid="structmap_1_1_confirmation_1aa7eaec9f5cd2b4bf155d17757c048e31" compoundref="_identifiers_8h" startline="691" endline="694">getInstance</referencedby>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a7118e7f16cbd3c0682e311afb8a9e066" compoundref="_identifiers_8h" startline="684">branchDelete</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797aea16b5cd6f1b437347379598842cc1b3" compoundref="_identifiers_8h" startline="696">branchMismatch</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797acf5318e5ec558e096066ef565653c5ae" compoundref="_identifiers_8h" startline="683">branchSwitchDirty</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ac262ca26377f2d87f6feb4a8048d0ee9" compoundref="_identifiers_8h" startline="677">dirtyPull</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a4284deb09cff40ac2909c2fe2224a55b" compoundref="_identifiers_8h" startline="675">discardChangesLocal</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a607d65b07e8d2e7d3c401dbe6f02b7e0" compoundref="_identifiers_8h" startline="674">discardChangesRemoteChoice</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a4ec46fadd438e0e9ab9ec2d72e9d8425" compoundref="_identifiers_8h" startline="670">forcePush</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a56c99045a707a82666a2586538ae01d0" compoundref="_identifiers_8h" startline="671">hardReset</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a4226a54887946e2b974d30546ba8e7fe" compoundref="_identifiers_8h" startline="685">mergeBranch</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ada613f8748fbb4a6010f0b08bf8d3c04" compoundref="_identifiers_8h" startline="686">mergeBranchDirty</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ae3b261a358313113c40ae9b7a5c348f3" compoundref="_identifiers_8h" startline="687">pin</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797ac5c21130d4a15f131569d8922057ac03" compoundref="_identifiers_8h" startline="688">pinDirty</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a76a9f1f984fafe4f1ac29206731a5b78" compoundref="_identifiers_8h" startline="672">pullMerge</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a0ab0a6f4b8ef53cbb715aaec811f7a74" compoundref="_identifiers_8h" startline="673">pullMergeDiverged</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a138b41b433b56cf546405a22028b4aca" compoundref="_identifiers_8h" startline="691">pullRebase</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a64190a72c194f62b96682ee08fd8ef5b" compoundref="_identifiers_8h" startline="692">rebaseBranch</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a663b7de5064183214816e161f9f1a7bc" compoundref="_identifiers_8h" startline="693">rebaseBranchDirty</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a3ccd127f2b71f3dc4754ced6e5843474" compoundref="_identifiers_8h" startline="694">rebaseInteractive</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a53099e8a776b13f1166993c5ea23d726" compoundref="_identifiers_8h" startline="695">removeRemote</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a5831b8b1cf53e8ad2b0700f604ef10bc" compoundref="_identifiers_8h" startline="676">rewind</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797aa37962834282fcf9e8dfca79c984710e" compoundref="_identifiers_8h" startline="680">stashNotFound</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a1a28b38ec5c56c06c936f331420303a0" compoundref="_identifiers_8h" startline="678">timeTravel</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797af42df2120232ab0e3807a542091917a0" compoundref="_identifiers_8h" startline="679">timeTravelReturn</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a1beb4c9a6a4d2232f7e55ea666ea58ae" compoundref="_identifiers_8h" startline="681">timeTravelReturnDirty</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797aabcd927ccc99494d75647b714adbead8" compoundref="_identifiers_8h" startline="682">timeTravelReturnDirtyStash</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a7654859c05886f2997871e8c45e255c2" compoundref="_identifiers_8h" startline="689">unpin</references>
+        <references refid="structmap_1_1_confirmation_1aa7acc095cb4ed8f346c7099626ffb797a3cb25e66854ab5530ee6bc947cf6bb87" compoundref="_identifiers_8h" startline="690">unpinDirty</references>
+        <referencedby refid="structmap_1_1_confirmation_1aa7eaec9f5cd2b4bf155d17757c048e31" compoundref="_identifiers_8h" startline="699" endline="702">getInstance</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -293,8 +292,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Identifiers.h" line="691" column="25" bodyfile="generated/Identifiers.h" bodystart="691" bodyend="694"/>
-        <references refid="structmap_1_1_confirmation_1adbe7f63c0e6929c4ca81daa7ee37b9b1" compoundref="_identifiers_8h" startline="630" endline="658">Confirmation</references>
+        <location file="generated/Identifiers.h" line="699" column="25" bodyfile="generated/Identifiers.h" bodystart="699" bodyend="702"/>
+        <references refid="structmap_1_1_confirmation_1adbe7f63c0e6929c4ca81daa7ee37b9b1" compoundref="_identifiers_8h" startline="638" endline="666">Confirmation</references>
         <references refid="classjam_1_1SharedInstance_1a00f678ef16ebfd779b3d11585b28e973">jam::SharedInstance&lt; typename ObjectType &gt;::getInstance</references>
       </memberdef>
     </sectiondef>
@@ -316,23 +315,39 @@
       </node>
     </inheritancegraph>
     <collaborationgraph>
+      <node id="4">
+        <label>jam::Array&lt; Bucket &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
       <node id="2">
         <label>jam::Bimap&lt; int &gt;</label>
         <link refid="classjam_1_1Bimap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="3" relation="usage">
           <edgelabel>map</edgelabel>
         </childnode>
-        <childnode refid="4" relation="usage">
+        <childnode refid="6" relation="usage">
           <edgelabel>inverse</edgelabel>
         </childnode>
+      </node>
+      <node id="5">
+        <label>jam::DummyCriticalSection</label>
+        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
       <node id="3">
         <label>jam::HashMap&lt; KeyType, ValueType &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
-      <node id="4">
+      <node id="6">
         <label>jam::HashMap&lt; ValueType, KeyType &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
       <node id="1">
         <label>map::Confirmation</label>
@@ -341,7 +356,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="generated/Identifiers.h" line="628" column="1" bodyfile="generated/Identifiers.h" bodystart="629" bodyend="695"/>
+    <location file="generated/Identifiers.h" line="636" column="1" bodyfile="generated/Identifiers.h" bodystart="637" bodyend="703"/>
     <listofallmembers>
       <member refid="classjam_1_1Bimap_1a7501b0f4d75ed7f108044179e60597fb" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>add</name></member>
       <member refid="classjam_1_1Bimap_1a0b6d2a3c783749ceaaca233ea1ccec8d" prot="public" virt="non-virtual"><scope>map::Confirmation</scope><name>Bimap</name></member>

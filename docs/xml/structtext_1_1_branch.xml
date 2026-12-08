@@ -17,8 +17,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="189" column="39" bodyfile="generated/Text.h" bodystart="189" bodyend="189"/>
-        <referencedby refid="class_t_i_t_git_processor_1a4dd084e69595b6d66cba6c602b01ab18" compoundref="_t_i_t_git_processor_8cpp" startline="1041" endline="1058">TITGitProcessor::addBranch</referencedby>
+        <location file="generated/Text.h" line="195" column="39" bodyfile="generated/Text.h" bodystart="195" bodyend="195"/>
+        <referencedby refid="class_t_i_t_git_processor_1aeabc4c8a70f898b21b32cc9f6a1fa3f9" compoundref="_t_i_t_git_processor_8cpp" startline="1106" endline="1125">TITGitProcessor::addBranch</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_branch_1a03b84bc2af5d384523825c0bbceb9e25" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -33,9 +33,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="190" column="39" bodyfile="generated/Text.h" bodystart="190" bodyend="190"/>
-        <referencedby refid="class_t_i_t_git_processor_1a4dd084e69595b6d66cba6c602b01ab18" compoundref="_t_i_t_git_processor_8cpp" startline="1041" endline="1058">TITGitProcessor::addBranch</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a7382f88086d429686e9caefa1268fd57" compoundref="_t_i_t_git_processor_8cpp" startline="1060" endline="1079">TITGitProcessor::getBranchDetails</referencedby>
+        <location file="generated/Text.h" line="196" column="39" bodyfile="generated/Text.h" bodystart="196" bodyend="196"/>
+        <referencedby refid="class_t_i_t_git_processor_1aeabc4c8a70f898b21b32cc9f6a1fa3f9" compoundref="_t_i_t_git_processor_8cpp" startline="1106" endline="1125">TITGitProcessor::addBranch</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a66d01b900b80b955ff3b901f67d31934" compoundref="_t_i_t_git_processor_8cpp" startline="1127" endline="1147">TITGitProcessor::getBranchDetails</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_branch_1a815fea0c1ab750a18bb108aff8ef6bde" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -50,8 +50,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="191" column="39" bodyfile="generated/Text.h" bodystart="191" bodyend="191"/>
-        <referencedby refid="class_t_i_t_git_processor_1a4dd084e69595b6d66cba6c602b01ab18" compoundref="_t_i_t_git_processor_8cpp" startline="1041" endline="1058">TITGitProcessor::addBranch</referencedby>
+        <location file="generated/Text.h" line="197" column="39" bodyfile="generated/Text.h" bodystart="197" bodyend="197"/>
+        <referencedby refid="class_t_i_t_git_processor_1aeabc4c8a70f898b21b32cc9f6a1fa3f9" compoundref="_t_i_t_git_processor_8cpp" startline="1106" endline="1125">TITGitProcessor::addBranch</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_branch_1aebc842ece6a748baeb2f4e54d390b3a3" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -66,9 +66,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="192" column="39" bodyfile="generated/Text.h" bodystart="192" bodyend="192"/>
-        <referencedby refid="class_t_i_t_git_processor_1a7382f88086d429686e9caefa1268fd57" compoundref="_t_i_t_git_processor_8cpp" startline="1060" endline="1079">TITGitProcessor::getBranchDetails</referencedby>
-        <referencedby refid="class_branch_view_1_1_list_pane_1a8c3ecf56ad25c08f31228f600c315349" compoundref="_branch_view_8cpp" startline="8" endline="20">BranchView::ListPane::ListPane</referencedby>
+        <location file="generated/Text.h" line="198" column="39" bodyfile="generated/Text.h" bodystart="198" bodyend="198"/>
+        <referencedby refid="class_t_i_t_git_processor_1a66d01b900b80b955ff3b901f67d31934" compoundref="_t_i_t_git_processor_8cpp" startline="1127" endline="1147">TITGitProcessor::getBranchDetails</referencedby>
+        <referencedby refid="class_branch_view_1_1_list_pane_1a8c3ecf56ad25c08f31228f600c315349" compoundref="_branch_view_8cpp" startline="10" endline="22">BranchView::ListPane::ListPane</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_branch_1a9ad9b160fcc9453b6ed17e6683b8dcb5" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -83,8 +83,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="193" column="39" bodyfile="generated/Text.h" bodystart="193" bodyend="193"/>
-        <referencedby refid="class_t_i_t_git_processor_1a7382f88086d429686e9caefa1268fd57" compoundref="_t_i_t_git_processor_8cpp" startline="1060" endline="1079">TITGitProcessor::getBranchDetails</referencedby>
+        <location file="generated/Text.h" line="199" column="39" bodyfile="generated/Text.h" bodystart="199" bodyend="199"/>
+        <referencedby refid="class_t_i_t_git_processor_1a66d01b900b80b955ff3b901f67d31934" compoundref="_t_i_t_git_processor_8cpp" startline="1127" endline="1147">TITGitProcessor::getBranchDetails</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_branch_1a2c863cdc0b81459d17a0d570f06cecdb" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -99,8 +99,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="194" column="39" bodyfile="generated/Text.h" bodystart="194" bodyend="194"/>
-        <referencedby refid="class_t_i_t_git_processor_1a7382f88086d429686e9caefa1268fd57" compoundref="_t_i_t_git_processor_8cpp" startline="1060" endline="1079">TITGitProcessor::getBranchDetails</referencedby>
+        <location file="generated/Text.h" line="200" column="39" bodyfile="generated/Text.h" bodystart="200" bodyend="200"/>
+        <referencedby refid="class_t_i_t_git_processor_1a66d01b900b80b955ff3b901f67d31934" compoundref="_t_i_t_git_processor_8cpp" startline="1127" endline="1147">TITGitProcessor::getBranchDetails</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_branch_1a59b4c4ee31bd85d48539668f509c782e" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -115,8 +115,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="195" column="39" bodyfile="generated/Text.h" bodystart="195" bodyend="195"/>
-        <referencedby refid="class_t_i_t_git_processor_1a7382f88086d429686e9caefa1268fd57" compoundref="_t_i_t_git_processor_8cpp" startline="1060" endline="1079">TITGitProcessor::getBranchDetails</referencedby>
+        <location file="generated/Text.h" line="201" column="39" bodyfile="generated/Text.h" bodystart="201" bodyend="201"/>
+        <referencedby refid="class_t_i_t_git_processor_1a66d01b900b80b955ff3b901f67d31934" compoundref="_t_i_t_git_processor_8cpp" startline="1127" endline="1147">TITGitProcessor::getBranchDetails</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_branch_1a6b86b0cc3cff753a21263d69ff257cdc" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -131,8 +131,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="196" column="39" bodyfile="generated/Text.h" bodystart="196" bodyend="196"/>
-        <referencedby refid="class_t_i_t_git_processor_1a7382f88086d429686e9caefa1268fd57" compoundref="_t_i_t_git_processor_8cpp" startline="1060" endline="1079">TITGitProcessor::getBranchDetails</referencedby>
+        <location file="generated/Text.h" line="202" column="39" bodyfile="generated/Text.h" bodystart="202" bodyend="202"/>
+        <referencedby refid="class_t_i_t_git_processor_1a66d01b900b80b955ff3b901f67d31934" compoundref="_t_i_t_git_processor_8cpp" startline="1127" endline="1147">TITGitProcessor::getBranchDetails</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_branch_1ae79d4e4faed7cd7a819584a9b3588573" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -147,8 +147,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="197" column="39" bodyfile="generated/Text.h" bodystart="197" bodyend="197"/>
-        <referencedby refid="class_t_i_t_git_processor_1a7382f88086d429686e9caefa1268fd57" compoundref="_t_i_t_git_processor_8cpp" startline="1060" endline="1079">TITGitProcessor::getBranchDetails</referencedby>
+        <location file="generated/Text.h" line="203" column="39" bodyfile="generated/Text.h" bodystart="203" bodyend="203"/>
+        <referencedby refid="class_t_i_t_git_processor_1a66d01b900b80b955ff3b901f67d31934" compoundref="_t_i_t_git_processor_8cpp" startline="1127" endline="1147">TITGitProcessor::getBranchDetails</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_branch_1ae7fa67def30f09926551565b3dcb9e23" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -163,9 +163,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="198" column="39" bodyfile="generated/Text.h" bodystart="198" bodyend="198"/>
-        <referencedby refid="class_t_i_t_git_processor_1a7382f88086d429686e9caefa1268fd57" compoundref="_t_i_t_git_processor_8cpp" startline="1060" endline="1079">TITGitProcessor::getBranchDetails</referencedby>
-        <referencedby refid="class_branch_view_1_1_details_pane_1a4b58ec1db3ee34b56f8198483fa0f2b6" compoundref="_branch_view_8cpp" startline="210" endline="217">BranchView::DetailsPane::initialise</referencedby>
+        <location file="generated/Text.h" line="204" column="39" bodyfile="generated/Text.h" bodystart="204" bodyend="204"/>
+        <referencedby refid="class_t_i_t_git_processor_1a66d01b900b80b955ff3b901f67d31934" compoundref="_t_i_t_git_processor_8cpp" startline="1127" endline="1147">TITGitProcessor::getBranchDetails</referencedby>
+        <referencedby refid="class_branch_view_1_1_details_pane_1a4b58ec1db3ee34b56f8198483fa0f2b6" compoundref="_branch_view_8cpp" startline="177" endline="184">BranchView::DetailsPane::initialise</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_branch_1a1b5d8fe1d3ea08f7d08e74b98d76e840" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -180,8 +180,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="199" column="39" bodyfile="generated/Text.h" bodystart="199" bodyend="199"/>
-        <referencedby refid="class_t_i_t_git_processor_1a7382f88086d429686e9caefa1268fd57" compoundref="_t_i_t_git_processor_8cpp" startline="1060" endline="1079">TITGitProcessor::getBranchDetails</referencedby>
+        <location file="generated/Text.h" line="205" column="39" bodyfile="generated/Text.h" bodystart="205" bodyend="205"/>
+        <referencedby refid="class_t_i_t_git_processor_1a66d01b900b80b955ff3b901f67d31934" compoundref="_t_i_t_git_processor_8cpp" startline="1127" endline="1147">TITGitProcessor::getBranchDetails</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_branch_1ac2594b62fadbf09eb60df52fa58cb279" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -196,8 +196,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="200" column="39" bodyfile="generated/Text.h" bodystart="200" bodyend="200"/>
-        <referencedby refid="class_t_i_t_git_processor_1a7382f88086d429686e9caefa1268fd57" compoundref="_t_i_t_git_processor_8cpp" startline="1060" endline="1079">TITGitProcessor::getBranchDetails</referencedby>
+        <location file="generated/Text.h" line="206" column="39" bodyfile="generated/Text.h" bodystart="206" bodyend="206"/>
+        <referencedby refid="class_t_i_t_git_processor_1a66d01b900b80b955ff3b901f67d31934" compoundref="_t_i_t_git_processor_8cpp" startline="1127" endline="1147">TITGitProcessor::getBranchDetails</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_branch_1a2a786564aff27cfdaeeec3bb602ebe94" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -212,8 +212,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="201" column="39" bodyfile="generated/Text.h" bodystart="201" bodyend="201"/>
-        <referencedby refid="class_t_i_t_git_processor_1a7382f88086d429686e9caefa1268fd57" compoundref="_t_i_t_git_processor_8cpp" startline="1060" endline="1079">TITGitProcessor::getBranchDetails</referencedby>
+        <location file="generated/Text.h" line="207" column="39" bodyfile="generated/Text.h" bodystart="207" bodyend="207"/>
+        <referencedby refid="class_t_i_t_git_processor_1a66d01b900b80b955ff3b901f67d31934" compoundref="_t_i_t_git_processor_8cpp" startline="1127" endline="1147">TITGitProcessor::getBranchDetails</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_branch_1a9a3bb635c3264a4ea609d2aeb69d50f0" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -228,7 +228,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="202" column="39" bodyfile="generated/Text.h" bodystart="202" bodyend="202"/>
+        <location file="generated/Text.h" line="208" column="39" bodyfile="generated/Text.h" bodystart="208" bodyend="208"/>
+        <referencedby refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" compoundref="_t_i_t_view_8cpp" startline="270" endline="328">TITView::registerEvents</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_branch_1aee77cafb512fbc9db371d6d81d54c092" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -243,8 +244,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="203" column="39" bodyfile="generated/Text.h" bodystart="203" bodyend="203"/>
-        <referencedby refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" compoundref="_t_i_t_processor_8cpp" startline="1214" endline="1339">TITProcessor::setMenu</referencedby>
+        <location file="generated/Text.h" line="209" column="39" bodyfile="generated/Text.h" bodystart="209" bodyend="209"/>
+        <referencedby refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" compoundref="_t_i_t_processor_8cpp" startline="1332" endline="1461">TITProcessor::setMenu</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_branch_1ac76386e672e69ffad15590b9aa6d7ebe" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -259,8 +260,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="204" column="39" bodyfile="generated/Text.h" bodystart="204" bodyend="204"/>
-        <referencedby refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" compoundref="_t_i_t_processor_8cpp" startline="1214" endline="1339">TITProcessor::setMenu</referencedby>
+        <location file="generated/Text.h" line="210" column="39" bodyfile="generated/Text.h" bodystart="210" bodyend="210"/>
+        <referencedby refid="class_t_i_t_processor_1a12c1579e9b987b55b503cd239b71fc02" compoundref="_t_i_t_processor_8cpp" startline="1332" endline="1461">TITProcessor::setMenu</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -268,7 +269,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="generated/Text.h" line="187" column="1" bodyfile="generated/Text.h" bodystart="188" bodyend="205"/>
+    <location file="generated/Text.h" line="193" column="1" bodyfile="generated/Text.h" bodystart="194" bodyend="211"/>
     <listofallmembers>
       <member refid="structtext_1_1_branch_1ac2594b62fadbf09eb60df52fa58cb279" prot="public" virt="non-virtual"><scope>text::Branch</scope><name>author</name></member>
       <member refid="structtext_1_1_branch_1a67f0a77b8a5bbb9696b82363ba749d27" prot="public" virt="non-virtual"><scope>text::Branch</scope><name>currentMark</name></member>

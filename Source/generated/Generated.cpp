@@ -114,7 +114,6 @@ namespace Id
     const jam::Identifier bannerRows             { "bannerRows" };
     const jam::Identifier descriptionIndent      { "descriptionIndent" };
     const jam::Identifier spinner                { "spinner" };
-    const jam::Identifier spinnerInterval        { "spinnerInterval" };
     const jam::Identifier header                 { "header" };
     const jam::Identifier separator              { "separator" };
     const jam::Identifier workingTreeDescription { "workingTreeDescription" };

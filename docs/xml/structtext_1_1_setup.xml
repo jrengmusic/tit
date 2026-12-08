@@ -17,8 +17,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="218" column="39" bodyfile="generated/Text.h" bodystart="218" bodyend="218"/>
-        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+        <location file="generated/Text.h" line="224" column="39" bodyfile="generated/Text.h" bodystart="224" bodyend="224"/>
+        <referencedby refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">SetupWizardView::getStepLines</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a9cf14a0017119ec56a6a0bde9b696176" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -33,8 +33,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="219" column="39" bodyfile="generated/Text.h" bodystart="219" bodyend="219"/>
-        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+        <location file="generated/Text.h" line="225" column="39" bodyfile="generated/Text.h" bodystart="225" bodyend="225"/>
+        <referencedby refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">SetupWizardView::getStepLines</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1ac4a225e28e0673ebe0660c3322c70b66" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -49,8 +49,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="220" column="39" bodyfile="generated/Text.h" bodystart="220" bodyend="220"/>
-        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+        <location file="generated/Text.h" line="226" column="39" bodyfile="generated/Text.h" bodystart="226" bodyend="226"/>
+        <referencedby refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">SetupWizardView::getStepLines</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a687814f29665e68381f72ec658fddbe5" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -65,8 +65,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="221" column="39" bodyfile="generated/Text.h" bodystart="221" bodyend="221"/>
-        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+        <location file="generated/Text.h" line="227" column="39" bodyfile="generated/Text.h" bodystart="227" bodyend="227"/>
+        <referencedby refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">SetupWizardView::getStepLines</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a36012376bf8c95ad443c27b8a51788b9" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -81,8 +81,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="222" column="39" bodyfile="generated/Text.h" bodystart="222" bodyend="222"/>
-        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+        <location file="generated/Text.h" line="228" column="39" bodyfile="generated/Text.h" bodystart="228" bodyend="228"/>
+        <referencedby refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">SetupWizardView::getStepLines</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a8cc409a646b380324194230bfaafc4b3" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -97,8 +97,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="223" column="39" bodyfile="generated/Text.h" bodystart="223" bodyend="223"/>
-        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+        <location file="generated/Text.h" line="229" column="39" bodyfile="generated/Text.h" bodystart="229" bodyend="229"/>
+        <referencedby refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">SetupWizardView::getStepLines</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a07576b884eb55041e8d833ccdbf48238" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -113,8 +113,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="224" column="39" bodyfile="generated/Text.h" bodystart="224" bodyend="224"/>
-        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+        <location file="generated/Text.h" line="230" column="39" bodyfile="generated/Text.h" bodystart="230" bodyend="230"/>
+        <referencedby refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">SetupWizardView::getStepLines</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1ada292eae4af5933f29e0ddee6fc81f6b" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -129,8 +129,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="225" column="39" bodyfile="generated/Text.h" bodystart="225" bodyend="225"/>
-        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+        <location file="generated/Text.h" line="231" column="39" bodyfile="generated/Text.h" bodystart="231" bodyend="231"/>
+        <referencedby refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">SetupWizardView::getStepLines</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a905b16d0a5fbeebfbe0e1a3ff53e4abf" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -145,8 +145,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="226" column="39" bodyfile="generated/Text.h" bodystart="226" bodyend="226"/>
-        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+        <location file="generated/Text.h" line="232" column="39" bodyfile="generated/Text.h" bodystart="232" bodyend="232"/>
+        <referencedby refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">SetupWizardView::getStepLines</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a5ed590bf364ba82c08486663dcb02a76" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -161,7 +161,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="227" column="39" bodyfile="generated/Text.h" bodystart="227" bodyend="227"/>
+        <location file="generated/Text.h" line="233" column="39" bodyfile="generated/Text.h" bodystart="233" bodyend="233"/>
+        <referencedby refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" compoundref="_t_i_t_view_8cpp" startline="270" endline="328">TITView::registerEvents</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a386d11e3b3e245f5fc1dc38eb019a22a" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -176,8 +177,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="228" column="39" bodyfile="generated/Text.h" bodystart="228" bodyend="228"/>
-        <referencedby refid="class_t_i_t_processor_1a89c58a94a5fb2396673b0928fad9286a" compoundref="_t_i_t_processor_8cpp" startline="1932" endline="2008">TITProcessor::registerSetupCommands</referencedby>
+        <location file="generated/Text.h" line="234" column="39" bodyfile="generated/Text.h" bodystart="234" bodyend="234"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a8f38608e5f686a0a373cf20dd397827a" compoundref="_t_i_t_processor_8cpp" startline="239" endline="269">getInputError</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a8f98eb23508ef6313501e4d6616c87be" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -192,8 +193,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="229" column="39" bodyfile="generated/Text.h" bodystart="229" bodyend="229"/>
-        <referencedby refid="class_t_i_t_processor_1a89c58a94a5fb2396673b0928fad9286a" compoundref="_t_i_t_processor_8cpp" startline="1932" endline="2008">TITProcessor::registerSetupCommands</referencedby>
+        <location file="generated/Text.h" line="235" column="39" bodyfile="generated/Text.h" bodystart="235" bodyend="235"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a8f38608e5f686a0a373cf20dd397827a" compoundref="_t_i_t_processor_8cpp" startline="239" endline="269">getInputError</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a60174613abe13985d2c2e5c391f94e1a" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -208,8 +209,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="230" column="39" bodyfile="generated/Text.h" bodystart="230" bodyend="230"/>
-        <referencedby refid="class_t_i_t_processor_1a89c58a94a5fb2396673b0928fad9286a" compoundref="_t_i_t_processor_8cpp" startline="1932" endline="2008">TITProcessor::registerSetupCommands</referencedby>
+        <location file="generated/Text.h" line="236" column="39" bodyfile="generated/Text.h" bodystart="236" bodyend="236"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a8f38608e5f686a0a373cf20dd397827a" compoundref="_t_i_t_processor_8cpp" startline="239" endline="269">getInputError</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a0e8e22deb36d44d96efeb257841f66dd" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -224,8 +225,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="231" column="39" bodyfile="generated/Text.h" bodystart="231" bodyend="231"/>
-        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+        <location file="generated/Text.h" line="237" column="39" bodyfile="generated/Text.h" bodystart="237" bodyend="237"/>
+        <referencedby refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">SetupWizardView::getStepLines</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a14de3ac4de4befc4425fde22f178459c" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -240,8 +241,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="232" column="39" bodyfile="generated/Text.h" bodystart="232" bodyend="232"/>
-        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+        <location file="generated/Text.h" line="238" column="39" bodyfile="generated/Text.h" bodystart="238" bodyend="238"/>
+        <referencedby refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">SetupWizardView::getStepLines</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a1696116d8558d770864417e014a80e43" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -256,8 +257,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="233" column="39" bodyfile="generated/Text.h" bodystart="233" bodyend="233"/>
-        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+        <location file="generated/Text.h" line="239" column="39" bodyfile="generated/Text.h" bodystart="239" bodyend="239"/>
+        <referencedby refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">SetupWizardView::getStepLines</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a84206728786fe76c8d13a6909d914890" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -272,8 +273,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="234" column="39" bodyfile="generated/Text.h" bodystart="234" bodyend="234"/>
-        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+        <location file="generated/Text.h" line="240" column="39" bodyfile="generated/Text.h" bodystart="240" bodyend="240"/>
+        <referencedby refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">SetupWizardView::getStepLines</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a552c0f38419bd1a89b54ab47724ccce0" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -288,8 +289,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="235" column="39" bodyfile="generated/Text.h" bodystart="235" bodyend="235"/>
-        <referencedby refid="class_t_i_t_git_processor_1a436e6f8558cb5f515a3c805f4bad9175" compoundref="_t_i_t_git_processor_8cpp" startline="1856" endline="1864">TITGitProcessor::addSshConfig</referencedby>
+        <location file="generated/Text.h" line="241" column="39" bodyfile="generated/Text.h" bodystart="241" bodyend="241"/>
+        <referencedby refid="class_t_i_t_git_processor_1a436e6f8558cb5f515a3c805f4bad9175" compoundref="_t_i_t_git_processor_8cpp" startline="1960" endline="1968">TITGitProcessor::addSshConfig</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a5957b3424692794c17304bd0ae24c47e" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -304,8 +305,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="236" column="39" bodyfile="generated/Text.h" bodystart="236" bodyend="236"/>
-        <referencedby refid="class_t_i_t_git_processor_1a436e6f8558cb5f515a3c805f4bad9175" compoundref="_t_i_t_git_processor_8cpp" startline="1856" endline="1864">TITGitProcessor::addSshConfig</referencedby>
+        <location file="generated/Text.h" line="242" column="39" bodyfile="generated/Text.h" bodystart="242" bodyend="242"/>
+        <referencedby refid="class_t_i_t_git_processor_1a436e6f8558cb5f515a3c805f4bad9175" compoundref="_t_i_t_git_processor_8cpp" startline="1960" endline="1968">TITGitProcessor::addSshConfig</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a636e245a4db593544ef84533218f5339" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -320,8 +321,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="237" column="39" bodyfile="generated/Text.h" bodystart="237" bodyend="237"/>
-        <referencedby refid="class_t_i_t_git_processor_1a436e6f8558cb5f515a3c805f4bad9175" compoundref="_t_i_t_git_processor_8cpp" startline="1856" endline="1864">TITGitProcessor::addSshConfig</referencedby>
+        <location file="generated/Text.h" line="243" column="39" bodyfile="generated/Text.h" bodystart="243" bodyend="243"/>
+        <referencedby refid="class_t_i_t_git_processor_1a436e6f8558cb5f515a3c805f4bad9175" compoundref="_t_i_t_git_processor_8cpp" startline="1960" endline="1968">TITGitProcessor::addSshConfig</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a74c68e0dd0b9b8b35d8f8903de323361" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -336,7 +337,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="238" column="39" bodyfile="generated/Text.h" bodystart="238" bodyend="238"/>
+        <location file="generated/Text.h" line="244" column="39" bodyfile="generated/Text.h" bodystart="244" bodyend="244"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a82631965008ccc648007586bd90d11d1" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -351,7 +352,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="239" column="39" bodyfile="generated/Text.h" bodystart="239" bodyend="239"/>
+        <location file="generated/Text.h" line="245" column="39" bodyfile="generated/Text.h" bodystart="245" bodyend="245"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1af3b20b3d36c42aec063f57f4d4e588f3" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -366,8 +367,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="240" column="39" bodyfile="generated/Text.h" bodystart="240" bodyend="240"/>
-        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+        <location file="generated/Text.h" line="246" column="39" bodyfile="generated/Text.h" bodystart="246" bodyend="246"/>
+        <referencedby refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">SetupWizardView::getStepLines</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a2f9dbf8349a5019ab3eec23793d93960" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -382,8 +383,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="241" column="39" bodyfile="generated/Text.h" bodystart="241" bodyend="241"/>
-        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+        <location file="generated/Text.h" line="247" column="39" bodyfile="generated/Text.h" bodystart="247" bodyend="247"/>
+        <referencedby refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">SetupWizardView::getStepLines</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a856505437301d3f5354e15da6eca1382" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -398,8 +399,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="242" column="39" bodyfile="generated/Text.h" bodystart="242" bodyend="242"/>
-        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+        <location file="generated/Text.h" line="248" column="39" bodyfile="generated/Text.h" bodystart="248" bodyend="248"/>
+        <referencedby refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">SetupWizardView::getStepLines</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1a52e95d6eb33a8c5c3361d8d459cf8277" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -414,8 +415,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="243" column="39" bodyfile="generated/Text.h" bodystart="243" bodyend="243"/>
-        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+        <location file="generated/Text.h" line="249" column="39" bodyfile="generated/Text.h" bodystart="249" bodyend="249"/>
+        <referencedby refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">SetupWizardView::getStepLines</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_setup_1aeef608a35b34fa4754138ba3f160f796" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -430,8 +431,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="244" column="39" bodyfile="generated/Text.h" bodystart="244" bodyend="244"/>
-        <referencedby refid="class_setup_wizard_view_1a1ad1c9316be949fb445b390b2185d430" compoundref="_setup_wizard_view_8cpp" startline="43" endline="138">SetupWizardView::getStepLines</referencedby>
+        <location file="generated/Text.h" line="250" column="39" bodyfile="generated/Text.h" bodystart="250" bodyend="250"/>
+        <referencedby refid="class_setup_wizard_view_1a41380c203b948a621eec65e0f8970bcc" compoundref="_setup_wizard_view_8cpp" startline="34" endline="129">SetupWizardView::getStepLines</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -439,7 +440,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="generated/Text.h" line="216" column="1" bodyfile="generated/Text.h" bodystart="217" bodyend="245"/>
+    <location file="generated/Text.h" line="222" column="1" bodyfile="generated/Text.h" bodystart="223" bodyend="251"/>
     <listofallmembers>
       <member refid="structtext_1_1_setup_1a5957b3424692794c17304bd0ae24c47e" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>addKeysToAgent</name></member>
       <member refid="structtext_1_1_setup_1aeef608a35b34fa4754138ba3f160f796" prot="public" virt="non-virtual"><scope>text::Setup</scope><name>completeBody</name></member>

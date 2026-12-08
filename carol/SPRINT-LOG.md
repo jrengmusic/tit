@@ -111,6 +111,58 @@
 
 ## SPRINT HISTORY
 
+## Sprint 36: History Cache Ready Fix, One `jam::Spinner`, and Config getOrCreate Contract ✅
+
+**Date:** 2026-12-08
+**Duration:** Not measured.
+
+### Agents Participated
+- CONDUCTOR: Claude — Found the History regression and the config segfault. Wrote and executed `PLAN-history-cache-spinner-ssot.md`. Validated each Engineer return by its own read. Ruled on the 12 Auditor findings. Synced SPEC.md and ARCHITECTURE.md. Wrote and corrected the doxygen blocks.
+- Engineer: implemented PLAN steps 2-7, the config fixes, and the accepted audit fixes.
+- Auditor: one wholesale audit over the tit and JAM files of the sprint. 12 findings and one bug.
+- Housekeeper (caroline): read the `jam_tui` include rows of `jam/user-modules-info.md`. Wrote the `jam_Spinner.h` doxygen patch.
+- Instrumentalist (caroline): verification builds 1 and 2, and git-diff evidence.
+
+### Files Modified (24 total)
+- `Source/TITGitProcessor.cpp:398-411` — the history feed completion stores `isCacheReady` 1 and flushes. No code set it back to 1 before this, so History stayed `History...`.
+- `Source/TITGitProcessor.cpp:181-212` — `addJob` captures `directoryGeneration`, and writes its records only when the generation is still current. This is the same check as `update()` (:77, :86).
+- `jam/jam_tui/view/jam_Spinner.h/.cpp` — new `jam::Spinner`: the frame index, the 80 ms `juce::TimedCallback`, and the `StyleCustom::drawSpinner()` call with `consoleSpinnerColourId`. It is the one spinner (ARCHITECT: "all spinner must be SSOT, the one that ConsoleView use").
+- `jam/jam_tui/view/jam_ConsoleView.h/.cpp` — owns one `jam::Spinner`. Its own frame and timer members are gone.
+- `Source/Spinner.h/.cpp` — the header spinner owns one `jam::Spinner`. `start` and `stop` are private.
+- `Source/MenuView.h/.cpp` — the History row paints one `jam::Spinner` while the row is inactive. The constructor and `valueTreePropertyChanged` share one start or stop decision.
+- `jam/jam_terminal/style/jam_StyleTerminal.h:25-26/.cpp` — public `popupMenuItemInsetCells`, read by `drawPopupMenuItem()` and the MenuView overlay.
+- `jam/jam_style/jam_StyleCustom.h/.cpp` — `getSpinnerFrame` is private and does not wrap the index again. `jam::Spinner` owns the range.
+- `Source/menu.md:26`, `Source/style.css`, `cast/identifiers.md` — the fixed `⠋` glyph and `spinnerInterval` are gone.
+- `jam/user-modules-info.md:6301-6302` — the `jam_Spinner` include rows, before ConsoleView. The cast spell writes `jam_tui.h/.cpp` from these rows.
+- `jam/jam_markdown/document/jam_ConfigDocument.cpp:1053-1073` — `getOrCreateFileDocument` writes the default text when the file is missing, then checks the version (ARCHITECT: "if config not found on disk, means virgin. write. then check version, etc.").
+- `jam/jam_markdown/document/jam_ConfigDocument.cpp:166-176`, `jam_ConfigValidator.cpp` — alias keys no longer need to be in `map::ColourId` or `map::FontId`. The writer and the reader shape the key by text only, and the default document decides validity (ARCHITECT: "why asking to hardcode any logic?").
+- `jam/jam_markdown/document/jam_ConfigDocument.h/.cpp` — `isFaceKey` and `isColourKey` replace three copies of the face and colour row tests.
+- `ARCHITECTURE.md:43, :48, :82, :89`, `SPEC.md` — one `jam::Spinner`, the `jam_tui` listing, and no File(s) history (Ruling 40).
+
+### Alignment Check
+- [x] BLESSED principles followed
+- [x] NAMES.md adhered
+- [x] MANIFESTO.md principles applied
+
+### Problems Solved
+- History stuck at `History...`: nothing set `isCacheReady` back to 1. The history feed completion now sets it.
+- `rm -rf ~/.config/tit/` then `tit` gave a segfault. Sprint 196 of JAM moved the terminal colour ids out of `map::ColourId`. Then the default theme text failed the `alias` rule, `ConfigDocument::getOrCreate (files::theme, …)` returned null (`ConfigModel.cpp:114`), and `getVersion()` dereferenced it.
+- The build failed with `no type named 'Spinner'`: the `jam_Spinner` include lines were in the generated headers, not in `user-modules-info.md`.
+- Auditor findings F1, F2, F5-F9, F12 and the stale-job bug are resolved. F3, F4, F10 and F11 are rejected: F3 by `jam_ConfigValidator.h:37` (the `window` rule keeps CssWriter output valid), F4 by `jam_Document.h:1325-1328` (no second copy exists), F10 because the carried default is the contract fallback, and F11 by ARCHITECT's "write. then check version".
+
+### State for Continuation
+- Verification build 2: `cast cast/spell.md` exit 0, no errors, no warnings.
+- After the alias-key change there is no runtime report. Remove `~/.config/tit/` before the next run. A `theme.md` written before the change has terminal keys in long form, and they fail `failUnknownKey`.
+- The JAM doxygen XML is not regenerated: `ninja doxygen` has no `build.ninja` in the JAM root. Housekeeper patched `jam_Spinner.h` only. CONDUCTOR wrote the other blocks.
+- ling only indexes JAM and tit. The changes to `jam::ConsoleView`, `jam::StyleTerminal`, `jam::StyleCustom` and the config path reach every JAM app. Those apps are not checked.
+- `PLAN-history-cache-spinner-ssot.md` is complete and deleted. `PLAN-stage-4b.md` status is not checked.
+
+### Debts Paid
+- None
+
+### Debts Deferred
+- None
+
 ## Sprint 35: TITModel Decomposition into Lean Runtime Model and ConfigModel ✅
 
 **Date:** 2026-12-04

@@ -3,21 +3,22 @@
   <compounddef id="_files_pane_8h" kind="file" language="C++">
     <compoundname>FilesPane.h</compoundname>
     <includes local="no">JuceHeader.h</includes>
-    <includes local="yes">generated/Generated.h</includes>
+    <includes refid="_generated_8h" local="yes">generated/Generated.h</includes>
     <includes refid="_t_i_t_model_8h" local="yes">TITModel.h</includes>
-    <includedby refid="_history_view_8h" local="yes">Source/HistoryView.h</includedby>
+    <includedby refid="_files_pane_8cpp" local="yes">FilesPane.cpp</includedby>
+    <includedby refid="_history_view_8h" local="yes">HistoryView.h</includedby>
     <incdepgraph>
       <node id="1">
-        <label>Source/FilesPane.h</label>
+        <label>FilesPane.h</label>
         <link refid="_files_pane_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="4" relation="include">
+        <childnode refid="8" relation="include">
         </childnode>
       </node>
-      <node id="4">
+      <node id="8">
         <label>TITModel.h</label>
         <link refid="_t_i_t_model_8h"/>
         <childnode refid="2" relation="include">
@@ -25,34 +26,83 @@
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="2">
-        <label>JuceHeader.h</label>
+      <node id="7">
+        <label>Files.h</label>
+        <link refid="_files_8h"/>
       </node>
       <node id="3">
         <label>generated/Generated.h</label>
+        <link refid="_generated_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>Identifiers.h</label>
+        <link refid="_identifiers_8h"/>
+      </node>
+      <node id="4">
+        <label>ProjectInfo.h</label>
+        <link refid="_project_info_8h"/>
+      </node>
+      <node id="6">
+        <label>Text.h</label>
+        <link refid="_text_8h"/>
+      </node>
+      <node id="2">
+        <label>JuceHeader.h</label>
       </node>
     </incdepgraph>
     <invincdepgraph>
+      <node id="2">
+        <label>FilesPane.cpp</label>
+        <link refid="_files_pane_8cpp"/>
+      </node>
       <node id="1">
-        <label>Source/FilesPane.h</label>
+        <label>FilesPane.h</label>
         <link refid="_files_pane_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-      </node>
-      <node id="2">
-        <label>Source/HistoryView.h</label>
-        <link refid="_history_view_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
       </node>
+      <node id="4">
+        <label>HistoryView.cpp</label>
+        <link refid="_history_view_8cpp"/>
+      </node>
       <node id="3">
-        <label>Source/TITView.h</label>
+        <label>HistoryView.h</label>
+        <link refid="_history_view_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>TITProcessor.cpp</label>
+        <link refid="_t_i_t_processor_8cpp"/>
+      </node>
+      <node id="7">
+        <label>TITView.cpp</label>
+        <link refid="_t_i_t_view_8cpp"/>
+      </node>
+      <node id="5">
+        <label>TITView.h</label>
         <link refid="_t_i_t_view_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
       </node>
     </invincdepgraph>
     <innerclass refid="class_files_pane" prot="public">FilesPane</innerclass>
     <briefdescription>
-<para>Changed-files and full-tree <computeroutput>jam::PaneComponent</computeroutput> for the TIT history explorer. </para>
+<para>Changed-files and full-tree <computeroutput><ref refid="classjam_1_1PaneComponent" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::PaneComponent</ref></computeroutput> for the TIT history explorer. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
@@ -61,52 +111,52 @@
 <codeline lineno="5"><highlight class="normal"></highlight></codeline>
 <codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;JuceHeader.h&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;generated/Generated.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_generated_8h" kindref="compound">generated/Generated.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_t_i_t_model_8h" kindref="compound">TITModel.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="10"><highlight class="normal"></highlight></codeline>
-<codeline lineno="15" refid="class_files_pane" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_files_pane_1aa70a4f36ccf4cfffb42bd32fd820f69c" kindref="member">FilesPane</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>jam::PaneComponent,</highlight></codeline>
-<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/>juce::ValueTree::Listener</highlight></codeline>
+<codeline lineno="15" refid="class_files_pane" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_files_pane_1aa70a4f36ccf4cfffb42bd32fd820f69c" kindref="member">FilesPane</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1PaneComponent" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::PaneComponent</ref>,</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1ValueTree_1_1Listener" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree::Listener</ref></highlight></codeline>
 <codeline lineno="17"><highlight class="normal">{</highlight></codeline>
 <codeline lineno="18"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="25" refid="class_files_pane_1aa70a4f36ccf4cfffb42bd32fd820f69c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_files_pane_1aa70a4f36ccf4cfffb42bd32fd820f69c" kindref="member">FilesPane</ref><sp/>(jam::Model&amp;<sp/>modelToUse,<sp/>juce::ValueTree<sp/>parentState,<sp/>jam::UUID<sp/>uuid);</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_files_pane_1aa70a4f36ccf4cfffb42bd32fd820f69c" kindref="member">FilesPane</ref><sp/>(<ref refid="classjam_1_1Model" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Model</ref>&amp;<sp/>modelToUse,<sp/><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref><sp/>parentState,<sp/><ref refid="structjam_1_1UUID" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::UUID</ref><sp/>uuid);</highlight></codeline>
 <codeline lineno="26"><highlight class="normal"></highlight></codeline>
-<codeline lineno="32" refid="class_files_pane_1adb7cc21f7bf448e762ab67db5739c5bd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_files_pane_1adb7cc21f7bf448e762ab67db5739c5bd" kindref="member">FilesPane</ref><sp/>(jam::Model&amp;<sp/>modelToUse,<sp/>juce::ValueTree<sp/>existingState);</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_files_pane_1aa70a4f36ccf4cfffb42bd32fd820f69c" kindref="member">FilesPane</ref><sp/>(<ref refid="classjam_1_1Model" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Model</ref>&amp;<sp/>modelToUse,<sp/><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref><sp/>existingState);</highlight></codeline>
 <codeline lineno="33"><highlight class="normal"></highlight></codeline>
-<codeline lineno="35" refid="class_files_pane_1a1fa34b99c2bf289746e1ae0c607b8fc1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_files_pane_1a1fa34b99c2bf289746e1ae0c607b8fc1" kindref="member">~FilesPane</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_files_pane_1aa70a4f36ccf4cfffb42bd32fd820f69c" kindref="member">~FilesPane</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="36"><highlight class="normal"></highlight></codeline>
-<codeline lineno="41" refid="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" kindref="member">paint</ref><sp/>(juce::Graphics&amp;<sp/>g)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_files_pane_1ad8da6e2e368fe3fa9241b89807d97834" kindref="member">paint</ref><sp/>(<ref refid="classjuce_1_1Graphics" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Graphics</ref>&amp;<sp/>g)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="42"><highlight class="normal"></highlight></codeline>
-<codeline lineno="44" refid="class_files_pane_1aa502b15deebe09b8ce39e22af0096257" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_files_pane_1aa502b15deebe09b8ce39e22af0096257" kindref="member">resized</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_files_pane_1aa502b15deebe09b8ce39e22af0096257" kindref="member">resized</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="45"><highlight class="normal"></highlight></codeline>
-<codeline lineno="50" refid="class_files_pane_1abb6c3cf90b1d905668b181436d1d94f1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_files_pane_1abb6c3cf90b1d905668b181436d1d94f1" kindref="member">focusGained</ref><sp/>(juce::Component::FocusChangeType<sp/>cause)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_files_pane_1abb6c3cf90b1d905668b181436d1d94f1" kindref="member">focusGained</ref><sp/>(<ref refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Component::FocusChangeType</ref><sp/>cause)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="51"><highlight class="normal"></highlight></codeline>
-<codeline lineno="56" refid="class_files_pane_1ae9e2b37eaed122a134e06f67decfc2ba" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_files_pane_1ae9e2b37eaed122a134e06f67decfc2ba" kindref="member">focusLost</ref><sp/>(juce::Component::FocusChangeType<sp/>cause)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_files_pane_1ae9e2b37eaed122a134e06f67decfc2ba" kindref="member">focusLost</ref><sp/>(<ref refid="classjuce_1_1Component_1a7e166cfd0a7244f70b7761c10d78dc8a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Component::FocusChangeType</ref><sp/>cause)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="57"><highlight class="normal"></highlight></codeline>
-<codeline lineno="63" refid="class_files_pane_1a2c6e1c41d99494a6190a36aeca1fb2a6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_files_pane_1a2c6e1c41d99494a6190a36aeca1fb2a6" kindref="member">keyPressed</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>juce::KeyPress&amp;<sp/>key)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_files_pane_1a2c6e1c41d99494a6190a36aeca1fb2a6" kindref="member">keyPressed</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1KeyPress" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::KeyPress</ref>&amp;<sp/>key)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="64"><highlight class="normal"></highlight></codeline>
 <codeline lineno="65"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>initialise();</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_files_pane_1afacc1b44158b110174caff8a53649791" kindref="member">initialise</ref>();</highlight></codeline>
 <codeline lineno="68"><highlight class="normal"></highlight></codeline>
-<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>valueTreePropertyChanged<sp/>(juce::ValueTree&amp;<sp/>tree,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>juce::Identifier&amp;<sp/>property)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_files_pane_1a14fb4d302087d994cfcab58d9fab7859" kindref="member">valueTreePropertyChanged</ref><sp/>(<ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref>&amp;<sp/>tree,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>&amp;<sp/>property)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="75"><highlight class="normal"></highlight></codeline>
-<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>registerEvents();</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_files_pane_1a6d22055f9a6984edb2740f5c48677add" kindref="member">registerEvents</ref>();</highlight></codeline>
 <codeline lineno="78"><highlight class="normal"></highlight></codeline>
-<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>setTree();</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_files_pane_1a4574c08307420befbdfe04c313db1ae3" kindref="member">setTree</ref>();</highlight></codeline>
 <codeline lineno="81"><highlight class="normal"></highlight></codeline>
-<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>compactSingleChildDirectories<sp/>(juce::ValueTree&amp;<sp/>directoryTree);</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_files_pane_1a3f33b9b1178560221392b6801beff95a" kindref="member">compactSingleChildDirectories</ref><sp/>(<ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref>&amp;<sp/>directoryTree);</highlight></codeline>
 <codeline lineno="87"><highlight class="normal"></highlight></codeline>
-<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>getHeaderRows()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_files_pane_1a7158934fecc3ebe5d29e9fcc30ce21aa" kindref="member">getHeaderRows</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="93"><highlight class="normal"></highlight></codeline>
-<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/>static<sp/>std::pair&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">&gt;<sp/>getStatusPresentation<sp/>(const<sp/>juce::String&amp;<sp/>status)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::pair&lt;int,<sp/>int&gt;<sp/><ref refid="class_files_pane_1a6b5e213369f5b6775fb5e8240a4ba1ce" kindref="member">getStatusPresentation</ref><sp/>(std::string_view<sp/>status)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="100"><highlight class="normal"></highlight></codeline>
-<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::FileTreeComponent<sp/>fileTree;</highlight></codeline>
-<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Fuzzy::Slab<sp/>fuzzySlab;</highlight></codeline>
-<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Function::Map&lt;juce::Identifier,<sp/>jam::Function::pointerCapacity,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>(juce::ValueTree&amp;)&gt;<sp/>events;</highlight></codeline>
-<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::Function::Map&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/>jam::Function::pointerCapacity,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>()&gt;<sp/>navigation;</highlight></codeline>
+<codeline lineno="101" refid="class_files_pane_1a0958ddd851de2f9b47d276d15e7ede0c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1FileTreeComponent" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::FileTreeComponent</ref><sp/><ref refid="class_files_pane_1a0958ddd851de2f9b47d276d15e7ede0c" kindref="member">fileTree</ref>;</highlight></codeline>
+<codeline lineno="102" refid="class_files_pane_1a11c4fe9e25b89f1bcaa28ae1c571161b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1Fuzzy_1_1Slab" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Fuzzy::Slab</ref><sp/><ref refid="class_files_pane_1a11c4fe9e25b89f1bcaa28ae1c571161b" kindref="member">fuzzySlab</ref>;</highlight></codeline>
+<codeline lineno="103" refid="class_files_pane_1aef818a2400ed27070a9d4e200c8a4242" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt;<ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>,<sp/><ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>,<sp/>void<sp/>(<ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref>&amp;)&gt;<sp/><ref refid="class_files_pane_1aef818a2400ed27070a9d4e200c8a4242" kindref="member">events</ref>;</highlight></codeline>
+<codeline lineno="104" refid="class_files_pane_1aac4b8f72e9b4aaf1c29beff73fc354e1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt;int,<sp/><ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>,<sp/>void<sp/>()&gt;<sp/><ref refid="class_files_pane_1aac4b8f72e9b4aaf1c29beff73fc354e1" kindref="member">navigation</ref>;</highlight></codeline>
 <codeline lineno="105"><highlight class="normal"></highlight></codeline>
-<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/>JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR<sp/>(<ref refid="class_files_pane_1aa70a4f36ccf4cfffb42bd32fd820f69c" kindref="member">FilesPane</ref>)</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="juce__PlatformDefs_8h_1a851b02724a8158a7f746c66b5758b3dd" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR</ref><sp/>(<ref refid="class_files_pane_1aa70a4f36ccf4cfffb42bd32fd820f69c" kindref="member">FilesPane</ref>)</highlight></codeline>
 <codeline lineno="107"><highlight class="normal">};</highlight></codeline>
     </programlisting>
-    <location file="Source/FilesPane.h"/>
+    <location file="FilesPane.h"/>
   </compounddef>
 </doxygen>

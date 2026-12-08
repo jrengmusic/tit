@@ -18,7 +18,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="90" column="39" bodyfile="generated/Text.h" bodystart="90" bodyend="90"/>
-        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="1145" endline="1170">TITProcessor::setFooter</referencedby>
+        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="1263" endline="1288">TITProcessor::setFooter</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1af46cbae76aa5f435a34823067e7e6852" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -34,7 +34,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="91" column="39" bodyfile="generated/Text.h" bodystart="91" bodyend="91"/>
-        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="1145" endline="1170">TITProcessor::setFooter</referencedby>
+        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="1263" endline="1288">TITProcessor::setFooter</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a08db387d09b0a9113fa941fe6799db1f" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -50,7 +50,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="92" column="39" bodyfile="generated/Text.h" bodystart="92" bodyend="92"/>
-        <referencedby refid="class_t_i_t_processor_1a2b0817b8a30c82c0ab84090af5cbe546" compoundref="_t_i_t_processor_8cpp" startline="588" endline="604">TITProcessor::systemRequestedQuit</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a2b0817b8a30c82c0ab84090af5cbe546" compoundref="_t_i_t_processor_8cpp" startline="659" endline="675">TITProcessor::systemRequestedQuit</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1ad39ace6eaea92bd67acaf2ccdd415a0b" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -66,6 +66,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="93" column="39" bodyfile="generated/Text.h" bodystart="93" bodyend="93"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a8f38608e5f686a0a373cf20dd397827a" compoundref="_t_i_t_processor_8cpp" startline="239" endline="269">getInputError</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a509ecf1efe65a6652f3781e41300d208" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -81,7 +82,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="94" column="39" bodyfile="generated/Text.h" bodystart="94" bodyend="94"/>
-        <referencedby refid="class_t_i_t_git_processor_1a60f20bc9a0a2c27cb32e2ccf6b599e51" compoundref="_t_i_t_git_processor_8cpp" startline="121" endline="133">TITGitProcessor::cancel</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a60f20bc9a0a2c27cb32e2ccf6b599e51" compoundref="_t_i_t_git_processor_8cpp" startline="155" endline="174">TITGitProcessor::cancel</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1adaae9edab5c6990662979025c6d04245" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -97,7 +98,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="95" column="39" bodyfile="generated/Text.h" bodystart="95" bodyend="95"/>
-        <referencedby refid="class_t_i_t_view_1a4863d92f31fb8ba598677efe884a35f9" compoundref="_t_i_t_view_8cpp" startline="58" endline="67">TITView::paint</referencedby>
+        <referencedby refid="class_t_i_t_view_1a4863d92f31fb8ba598677efe884a35f9" compoundref="_t_i_t_view_8cpp" startline="63" endline="72">TITView::paint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1aaf87e4d0d09ee26c26f2a0cd48335624" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -113,7 +114,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="96" column="39" bodyfile="generated/Text.h" bodystart="96" bodyend="96"/>
-        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="166">getFooterHint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a04f1a3da1b1a8ca829da7c105b57f166" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -129,7 +130,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="97" column="39" bodyfile="generated/Text.h" bodystart="97" bodyend="97"/>
-        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="166">getFooterHint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1aac5979ca39cd3a93d90cb0ecb1d34a9d" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -137,7 +138,7 @@
         <argsstring></argsstring>
         <name>consolePromptPrefix</name>
         <qualifiedname>text::Footer::consolePromptPrefix</qualifiedname>
-        <initializer>{ &quot;$ &quot;                                                                                                                                                                                            }</initializer>
+        <initializer>{ &quot;   &quot;                                                                                                                                                                                           }</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -145,8 +146,6 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="98" column="39" bodyfile="generated/Text.h" bodystart="98" bodyend="98"/>
-        <referencedby refid="struct_console_document_1aca4cbd0814d9249110dca6368d1a1ca1" compoundref="_console_document_8cpp" startline="22" endline="38">ConsoleDocument::getLineTokenType</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1abcd257d67e1492a205606161d1f40ba0" compoundref="_t_i_t_git_processor_8cpp" startline="92" endline="119">TITGitProcessor::runNextCommandLine</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a5b42adb8094aaf05633cdef329ea400a" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -162,7 +161,6 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="99" column="39" bodyfile="generated/Text.h" bodystart="99" bodyend="99"/>
-        <referencedby refid="struct_console_document_1aca4cbd0814d9249110dca6368d1a1ca1" compoundref="_console_document_8cpp" startline="22" endline="38">ConsoleDocument::getLineTokenType</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1ab3c5e10f289343db2c9e5d14b2a14ca2" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -178,7 +176,6 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="100" column="39" bodyfile="generated/Text.h" bodystart="100" bodyend="100"/>
-        <referencedby refid="struct_console_document_1aca4cbd0814d9249110dca6368d1a1ca1" compoundref="_console_document_8cpp" startline="22" endline="38">ConsoleDocument::getLineTokenType</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1af4e7590309dfcf85999268b5f92210a3" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -194,7 +191,6 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="101" column="39" bodyfile="generated/Text.h" bodystart="101" bodyend="101"/>
-        <referencedby refid="struct_console_document_1aca4cbd0814d9249110dca6368d1a1ca1" compoundref="_console_document_8cpp" startline="22" endline="38">ConsoleDocument::getLineTokenType</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a6fbab1700056b6189af4c450c1baf961" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -210,7 +206,6 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="102" column="39" bodyfile="generated/Text.h" bodystart="102" bodyend="102"/>
-        <referencedby refid="struct_console_document_1aca4cbd0814d9249110dca6368d1a1ca1" compoundref="_console_document_8cpp" startline="22" endline="38">ConsoleDocument::getLineTokenType</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a7c12f24a6d20627444a3ba051beeb4e0" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -226,7 +221,6 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="103" column="39" bodyfile="generated/Text.h" bodystart="103" bodyend="103"/>
-        <referencedby refid="struct_console_document_1aca4cbd0814d9249110dca6368d1a1ca1" compoundref="_console_document_8cpp" startline="22" endline="38">ConsoleDocument::getLineTokenType</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a695aef8a3ceaa2f76b1b2ce1e0fa6961" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -242,7 +236,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="104" column="39" bodyfile="generated/Text.h" bodystart="104" bodyend="104"/>
-        <referencedby refid="class_t_i_t_git_processor_1abcd257d67e1492a205606161d1f40ba0" compoundref="_t_i_t_git_processor_8cpp" startline="92" endline="119">TITGitProcessor::runNextCommandLine</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1abcd257d67e1492a205606161d1f40ba0" compoundref="_t_i_t_git_processor_8cpp" startline="127" endline="153">TITGitProcessor::runNextCommandLine</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a520b48218b9607d63cde446819cb84bf" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -258,7 +252,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="105" column="39" bodyfile="generated/Text.h" bodystart="105" bodyend="105"/>
-        <referencedby refid="class_t_i_t_git_processor_1abcd257d67e1492a205606161d1f40ba0" compoundref="_t_i_t_git_processor_8cpp" startline="92" endline="119">TITGitProcessor::runNextCommandLine</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1abcd257d67e1492a205606161d1f40ba0" compoundref="_t_i_t_git_processor_8cpp" startline="127" endline="153">TITGitProcessor::runNextCommandLine</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a3629c1b817d35913f4906ed265f55916" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -274,7 +268,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="106" column="39" bodyfile="generated/Text.h" bodystart="106" bodyend="106"/>
-        <referencedby refid="class_t_i_t_git_processor_1a60f20bc9a0a2c27cb32e2ccf6b599e51" compoundref="_t_i_t_git_processor_8cpp" startline="121" endline="133">TITGitProcessor::cancel</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a60f20bc9a0a2c27cb32e2ccf6b599e51" compoundref="_t_i_t_git_processor_8cpp" startline="155" endline="174">TITGitProcessor::cancel</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1ae4d66fe431f6e5e3669fae53d56e9bd8" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -290,7 +284,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="107" column="39" bodyfile="generated/Text.h" bodystart="107" bodyend="107"/>
-        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="166">getFooterHint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a845fb828df4abdc960fe4c0a969d298d" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -306,7 +300,23 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/Text.h" line="108" column="39" bodyfile="generated/Text.h" bodystart="108" bodyend="108"/>
-        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="166">getFooterHint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a6e0159f18bb9c3143bee6da71bcf37d3" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::inputDual</definition>
+        <argsstring></argsstring>
+        <name>inputDual</name>
+        <qualifiedname>text::Footer::inputDual</qualifiedname>
+        <initializer>{ &quot;Tab switch  \xe2\x94\x82  Enter submit  \xe2\x94\x82  Esc back&quot;                                                                                                                                }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="109" column="39" bodyfile="generated/Text.h" bodystart="109" bodyend="109"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="166">getFooterHint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a78ed90c19a113505fc2e48d537546054" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -321,8 +331,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="109" column="39" bodyfile="generated/Text.h" bodystart="109" bodyend="109"/>
-        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+        <location file="generated/Text.h" line="110" column="39" bodyfile="generated/Text.h" bodystart="110" bodyend="110"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="166">getFooterHint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1aa2e3c46ff641060d5c68ce7abc884ae3" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -337,7 +347,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="110" column="39" bodyfile="generated/Text.h" bodystart="110" bodyend="110"/>
+        <location file="generated/Text.h" line="111" column="39" bodyfile="generated/Text.h" bodystart="111" bodyend="111"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a388f42c32cc6210f36c8f8afeddd37ac" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -352,7 +362,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="111" column="39" bodyfile="generated/Text.h" bodystart="111" bodyend="111"/>
+        <location file="generated/Text.h" line="112" column="39" bodyfile="generated/Text.h" bodystart="112" bodyend="112"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a1b1d272fa55c642f2567a66f309c51a5" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -367,7 +377,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="112" column="39" bodyfile="generated/Text.h" bodystart="112" bodyend="112"/>
+        <location file="generated/Text.h" line="113" column="39" bodyfile="generated/Text.h" bodystart="113" bodyend="113"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a3a41e38c220fe75987e3c216345bd4e0" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -382,7 +392,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="113" column="39" bodyfile="generated/Text.h" bodystart="113" bodyend="113"/>
+        <location file="generated/Text.h" line="114" column="39" bodyfile="generated/Text.h" bodystart="114" bodyend="114"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a2b2b9ec33e05513463d658cff96bb867" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -397,8 +407,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="114" column="39" bodyfile="generated/Text.h" bodystart="114" bodyend="114"/>
-        <referencedby refid="class_t_i_t_processor_1ae646ad307a4826df1642033216a38c7b" compoundref="_t_i_t_processor_8cpp" startline="1814" endline="1858">TITProcessor::registerConflictCommands</referencedby>
+        <location file="generated/Text.h" line="115" column="39" bodyfile="generated/Text.h" bodystart="115" bodyend="115"/>
+        <referencedby refid="class_t_i_t_processor_1ae646ad307a4826df1642033216a38c7b" compoundref="_t_i_t_processor_8cpp" startline="1950" endline="1990">TITProcessor::registerConflictCommands</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a76a18432767a874aade98821f588b3ff" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -413,8 +423,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="115" column="39" bodyfile="generated/Text.h" bodystart="115" bodyend="115"/>
-        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+        <location file="generated/Text.h" line="116" column="39" bodyfile="generated/Text.h" bodystart="116" bodyend="116"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="166">getFooterHint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1ad964ecaebb5d4cd1b8e08c20c7fc10f5" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -429,8 +439,24 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="116" column="39" bodyfile="generated/Text.h" bodystart="116" bodyend="116"/>
-        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+        <location file="generated/Text.h" line="117" column="39" bodyfile="generated/Text.h" bodystart="117" bodyend="117"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="166">getFooterHint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1ad1d1e0fbacc5d2b9b75402c3dcd52cd2" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::conflictMarkAll</definition>
+        <argsstring></argsstring>
+        <name>conflictMarkAll</name>
+        <qualifiedname>text::Footer::conflictMarkAll</qualifiedname>
+        <initializer>{ &quot;Mark all <ref refid="namespacefiles" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">files</ref> with SPACE before continuing&quot;                                                                                                                                                   }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="118" column="39" bodyfile="generated/Text.h" bodystart="118" bodyend="118"/>
+        <referencedby refid="class_t_i_t_processor_1ae646ad307a4826df1642033216a38c7b" compoundref="_t_i_t_processor_8cpp" startline="1950" endline="1990">TITProcessor::registerConflictCommands</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a8dd3243e52a9e20e7c74cf20493ef24f" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -445,8 +471,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="117" column="39" bodyfile="generated/Text.h" bodystart="117" bodyend="117"/>
-        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+        <location file="generated/Text.h" line="119" column="39" bodyfile="generated/Text.h" bodystart="119" bodyend="119"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="166">getFooterHint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1adf930d29864ab6913fa7235f0ef541cb" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -461,8 +487,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="118" column="39" bodyfile="generated/Text.h" bodystart="118" bodyend="118"/>
-        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+        <location file="generated/Text.h" line="120" column="39" bodyfile="generated/Text.h" bodystart="120" bodyend="120"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="166">getFooterHint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1ae80e3c66cb4f81447ced10262286642c" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -477,8 +503,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="119" column="39" bodyfile="generated/Text.h" bodystart="119" bodyend="119"/>
-        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+        <location file="generated/Text.h" line="121" column="39" bodyfile="generated/Text.h" bodystart="121" bodyend="121"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="166">getFooterHint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1ae430e2c33f482c4d227d1f96ff2c8d45" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -493,8 +519,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="120" column="39" bodyfile="generated/Text.h" bodystart="120" bodyend="120"/>
-        <referencedby refid="class_t_i_t_processor_1adcdc11df1e3a570f05821e92e8f8b4db" compoundref="_t_i_t_processor_8cpp" startline="1643" endline="1812">TITProcessor::registerBranchCommands</referencedby>
+        <location file="generated/Text.h" line="122" column="39" bodyfile="generated/Text.h" bodystart="122" bodyend="122"/>
+        <referencedby refid="class_t_i_t_processor_1adcdc11df1e3a570f05821e92e8f8b4db" compoundref="_t_i_t_processor_8cpp" startline="1777" endline="1948">TITProcessor::registerBranchCommands</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a19474c87b2bd89b4821b3dddc55c5801" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -509,8 +535,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="121" column="39" bodyfile="generated/Text.h" bodystart="121" bodyend="121"/>
-        <referencedby refid="class_t_i_t_processor_1a338b8603499168d72c3f9b87506ffde0" compoundref="_t_i_t_processor_8cpp" startline="1860" endline="1930">TITProcessor::registerRebaseCommands</referencedby>
+        <location file="generated/Text.h" line="123" column="39" bodyfile="generated/Text.h" bodystart="123" bodyend="123"/>
+        <referencedby refid="class_t_i_t_processor_1a338b8603499168d72c3f9b87506ffde0" compoundref="_t_i_t_processor_8cpp" startline="1992" endline="2066">TITProcessor::registerRebaseCommands</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1ac50814429d6d715718287047c9b717fb" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -525,8 +551,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="122" column="39" bodyfile="generated/Text.h" bodystart="122" bodyend="122"/>
-        <referencedby refid="class_t_i_t_processor_1a338b8603499168d72c3f9b87506ffde0" compoundref="_t_i_t_processor_8cpp" startline="1860" endline="1930">TITProcessor::registerRebaseCommands</referencedby>
+        <location file="generated/Text.h" line="124" column="39" bodyfile="generated/Text.h" bodystart="124" bodyend="124"/>
+        <referencedby refid="class_t_i_t_processor_1a338b8603499168d72c3f9b87506ffde0" compoundref="_t_i_t_processor_8cpp" startline="1992" endline="2066">TITProcessor::registerRebaseCommands</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a1285ad9a27e29137dbf96d152a449201" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -541,7 +567,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="123" column="39" bodyfile="generated/Text.h" bodystart="123" bodyend="123"/>
+        <location file="generated/Text.h" line="125" column="39" bodyfile="generated/Text.h" bodystart="125" bodyend="125"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a8f38608e5f686a0a373cf20dd397827a" compoundref="_t_i_t_processor_8cpp" startline="239" endline="269">getInputError</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1ac995f061545cb7e0de1f98e1cbd978de" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -556,8 +583,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="124" column="39" bodyfile="generated/Text.h" bodystart="124" bodyend="124"/>
-        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="1145" endline="1170">TITProcessor::setFooter</referencedby>
+        <location file="generated/Text.h" line="126" column="39" bodyfile="generated/Text.h" bodystart="126" bodyend="126"/>
+        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="1263" endline="1288">TITProcessor::setFooter</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1acef901fd69d7739e22a3660b3148332c" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -572,8 +599,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="125" column="39" bodyfile="generated/Text.h" bodystart="125" bodyend="125"/>
-        <referencedby refid="class_t_i_t_git_processor_1a4aecdde612da317c8f86a48556b3c485" compoundref="_t_i_t_git_processor_8cpp" startline="1816" endline="1830">TITGitProcessor::setLfsFilters</referencedby>
+        <location file="generated/Text.h" line="127" column="39" bodyfile="generated/Text.h" bodystart="127" bodyend="127"/>
+        <referencedby refid="class_t_i_t_git_processor_1a4aecdde612da317c8f86a48556b3c485" compoundref="_t_i_t_git_processor_8cpp" startline="1916" endline="1934">TITGitProcessor::setLfsFilters</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1ab8828452c857b411d0c27b5e8a485e26" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -588,9 +615,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="126" column="39" bodyfile="generated/Text.h" bodystart="126" bodyend="126"/>
-        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="1145" endline="1170">TITProcessor::setFooter</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a4aecdde612da317c8f86a48556b3c485" compoundref="_t_i_t_git_processor_8cpp" startline="1816" endline="1830">TITGitProcessor::setLfsFilters</referencedby>
+        <location file="generated/Text.h" line="128" column="39" bodyfile="generated/Text.h" bodystart="128" bodyend="128"/>
+        <referencedby refid="class_t_i_t_processor_1af7ab636354fb96317f9da6b27254db3b" compoundref="_t_i_t_processor_8cpp" startline="1263" endline="1288">TITProcessor::setFooter</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a4aecdde612da317c8f86a48556b3c485" compoundref="_t_i_t_git_processor_8cpp" startline="1916" endline="1934">TITGitProcessor::setLfsFilters</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a13aa7d54e31bd073b57f1a40d2320980" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -605,8 +632,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="127" column="39" bodyfile="generated/Text.h" bodystart="127" bodyend="127"/>
-        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="161">getFooterHint</referencedby>
+        <location file="generated/Text.h" line="129" column="39" bodyfile="generated/Text.h" bodystart="129" bodyend="129"/>
+        <referencedby refid="_t_i_t_processor_8cpp_1a19742ec6a72491fcc3ff5df97af99008" compoundref="_t_i_t_processor_8cpp" startline="115" endline="166">getFooterHint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a2bed35d3c5dda5999ad3b40b3f17db25" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -621,7 +648,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="128" column="39" bodyfile="generated/Text.h" bodystart="128" bodyend="128"/>
+        <location file="generated/Text.h" line="130" column="39" bodyfile="generated/Text.h" bodystart="130" bodyend="130"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a7a0f2f9bf2db4f1fc6064d54a7e27806" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -636,7 +663,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="129" column="39" bodyfile="generated/Text.h" bodystart="129" bodyend="129"/>
+        <location file="generated/Text.h" line="131" column="39" bodyfile="generated/Text.h" bodystart="131" bodyend="131"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1aa6b11d11331d9158f0669c47f837bad5" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -651,7 +678,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="130" column="39" bodyfile="generated/Text.h" bodystart="130" bodyend="130"/>
+        <location file="generated/Text.h" line="132" column="39" bodyfile="generated/Text.h" bodystart="132" bodyend="132"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a909248d5bbbae988960828268b39414f" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -666,7 +693,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="131" column="39" bodyfile="generated/Text.h" bodystart="131" bodyend="131"/>
+        <location file="generated/Text.h" line="133" column="39" bodyfile="generated/Text.h" bodystart="133" bodyend="133"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1ab4b35c757f2bc5c7cb96c6f46688ca7d" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -681,7 +708,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="132" column="39" bodyfile="generated/Text.h" bodystart="132" bodyend="132"/>
+        <location file="generated/Text.h" line="134" column="39" bodyfile="generated/Text.h" bodystart="134" bodyend="134"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1adfdb8768e0246223f1be39d77afab0c2" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -696,7 +723,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="133" column="39" bodyfile="generated/Text.h" bodystart="133" bodyend="133"/>
+        <location file="generated/Text.h" line="135" column="39" bodyfile="generated/Text.h" bodystart="135" bodyend="135"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a6f3cc5e1e43d7fb9233fb1a59297aee0" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -711,7 +738,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="134" column="39" bodyfile="generated/Text.h" bodystart="134" bodyend="134"/>
+        <location file="generated/Text.h" line="136" column="39" bodyfile="generated/Text.h" bodystart="136" bodyend="136"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1a00842e5a3b713841c40a0d14b4ea6d7a" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -726,7 +753,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="135" column="39" bodyfile="generated/Text.h" bodystart="135" bodyend="135"/>
+        <location file="generated/Text.h" line="137" column="39" bodyfile="generated/Text.h" bodystart="137" bodyend="137"/>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_footer_1ad5cd46261e89d94d0bb625edd6fb7a5d" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -741,8 +768,72 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="136" column="39" bodyfile="generated/Text.h" bodystart="136" bodyend="136"/>
-        <referencedby refid="class_t_i_t_processor_1a96923f030d709722aba7a99997188f85" compoundref="_t_i_t_processor_8cpp" startline="534" endline="557">TITProcessor::setConfirmation</referencedby>
+        <location file="generated/Text.h" line="138" column="39" bodyfile="generated/Text.h" bodystart="138" bodyend="138"/>
+        <referencedby refid="class_t_i_t_processor_1a96923f030d709722aba7a99997188f85" compoundref="_t_i_t_processor_8cpp" startline="592" endline="615">TITProcessor::setConfirmation</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a018d840074965c60cfa4b8ccb580ac20" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::ok</definition>
+        <argsstring></argsstring>
+        <name>ok</name>
+        <qualifiedname>text::Footer::ok</qualifiedname>
+        <initializer>{ &quot;OK&quot;                                                                                                                                                                                            }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="139" column="39" bodyfile="generated/Text.h" bodystart="139" bodyend="139"/>
+        <referencedby refid="class_t_i_t_processor_1a31b7d3986501298d50997f0f56d6ab1b" compoundref="_t_i_t_processor_8cpp" startline="617" endline="628">TITProcessor::setAlert</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1aa11872fdb53d126c53fb69b04f3017e4" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::invalidInput</definition>
+        <argsstring></argsstring>
+        <name>invalidInput</name>
+        <qualifiedname>text::Footer::invalidInput</qualifiedname>
+        <initializer>{ &quot;Invalid Input&quot;                                                                                                                                                                                 }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="140" column="39" bodyfile="generated/Text.h" bodystart="140" bodyend="140"/>
+        <referencedby refid="class_t_i_t_processor_1a227bf87a3d8b74f289adcf06a580c500" compoundref="_t_i_t_processor_8cpp" startline="271" endline="290">TITProcessor::performInput</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a92b06d33c4d5a24371532f5bfd3ee6c5" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::commitMessage</definition>
+        <argsstring></argsstring>
+        <name>commitMessage</name>
+        <qualifiedname>text::Footer::commitMessage</qualifiedname>
+        <initializer>{ &quot;Commit message:&quot;                                                                                                                                                                               }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="141" column="39" bodyfile="generated/Text.h" bodystart="141" bodyend="141"/>
+        <referencedby refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" compoundref="_t_i_t_view_8cpp" startline="270" endline="328">TITView::registerEvents</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_footer_1a77e11ef72a796e1261ab6cbfa0c42e1c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Footer::rewordCommit</definition>
+        <argsstring></argsstring>
+        <name>rewordCommit</name>
+        <qualifiedname>text::Footer::rewordCommit</qualifiedname>
+        <initializer>{ &quot;Reword commit:&quot;                                                                                                                                                                                }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="142" column="39" bodyfile="generated/Text.h" bodystart="142" bodyend="142"/>
+        <referencedby refid="class_t_i_t_view_1a03c7d4276825aeefa585276b6d308b0b" compoundref="_t_i_t_view_8cpp" startline="270" endline="328">TITView::registerEvents</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -750,7 +841,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="generated/Text.h" line="88" column="1" bodyfile="generated/Text.h" bodystart="89" bodyend="137"/>
+    <location file="generated/Text.h" line="88" column="1" bodyfile="generated/Text.h" bodystart="89" bodyend="143"/>
     <listofallmembers>
       <member refid="structtext_1_1_footer_1a509ecf1efe65a6652f3781e41300d208" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>aborted</name></member>
       <member refid="structtext_1_1_footer_1a1285ad9a27e29137dbf96d152a449201" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>branchNameEmpty</name></member>
@@ -759,9 +850,11 @@
       <member refid="structtext_1_1_footer_1ad5cd46261e89d94d0bb625edd6fb7a5d" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>cancel</name></member>
       <member refid="structtext_1_1_footer_1af46cbae76aa5f435a34823067e7e6852" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>clearConfirm</name></member>
       <member refid="structtext_1_1_footer_1ac50814429d6d715718287047c9b717fb" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>commitFirst</name></member>
+      <member refid="structtext_1_1_footer_1a92b06d33c4d5a24371532f5bfd3ee6c5" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>commitMessage</name></member>
       <member refid="structtext_1_1_footer_1ad39ace6eaea92bd67acaf2ccdd415a0b" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>commitMessageEmpty</name></member>
       <member refid="structtext_1_1_footer_1ae4d66fe431f6e5e3669fae53d56e9bd8" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>confirmation</name></member>
       <member refid="structtext_1_1_footer_1a76a18432767a874aade98821f588b3ff" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>conflictFiles</name></member>
+      <member refid="structtext_1_1_footer_1ad1d1e0fbacc5d2b9b75402c3dcd52cd2" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>conflictMarkAll</name></member>
       <member refid="structtext_1_1_footer_1ad964ecaebb5d4cd1b8e08c20c7fc10f5" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>conflictVersion</name></member>
       <member refid="structtext_1_1_footer_1a3629c1b817d35913f4906ed265f55916" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>consoleAborted</name></member>
       <member refid="structtext_1_1_footer_1a04f1a3da1b1a8ca829da7c105b57f166" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>consoleComplete</name></member>
@@ -779,11 +872,14 @@
       <member refid="structtext_1_1_footer_1aa2e3c46ff641060d5c68ce7abc884ae3" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>history</name></member>
       <member refid="structtext_1_1_footer_1a2bed35d3c5dda5999ad3b40b3f17db25" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>initializingRepo</name></member>
       <member refid="structtext_1_1_footer_1a845fb828df4abdc960fe4c0a969d298d" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>input</name></member>
+      <member refid="structtext_1_1_footer_1a6e0159f18bb9c3143bee6da71bcf37d3" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>inputDual</name></member>
+      <member refid="structtext_1_1_footer_1aa11872fdb53d126c53fb69b04f3017e4" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>invalidInput</name></member>
       <member refid="structtext_1_1_footer_1a78ed90c19a113505fc2e48d537546054" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>invalidUrl</name></member>
       <member refid="structtext_1_1_footer_1acef901fd69d7739e22a3660b3148332c" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>lfsInstalled</name></member>
       <member refid="structtext_1_1_footer_1ab8828452c857b411d0c27b5e8a485e26" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>lfsMissing</name></member>
       <member refid="structtext_1_1_footer_1a2b2b9ec33e05513463d658cff96bb867" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>marked</name></member>
       <member refid="structtext_1_1_footer_1a19474c87b2bd89b4821b3dddc55c5801" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>noUnpushedCommits</name></member>
+      <member refid="structtext_1_1_footer_1a018d840074965c60cfa4b8ccb580ac20" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>ok</name></member>
       <member refid="structtext_1_1_footer_1a08db387d09b0a9113fa941fe6799db1f" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>operationInProgress</name></member>
       <member refid="structtext_1_1_footer_1a13aa7d54e31bd073b57f1a40d2320980" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>preferences</name></member>
       <member refid="structtext_1_1_footer_1ae430e2c33f482c4d227d1f96ff2c8d45" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>pushedCommits</name></member>
@@ -796,6 +892,7 @@
       <member refid="structtext_1_1_footer_1ac995f061545cb7e0de1f98e1cbd978de" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>remoteUnreachable</name></member>
       <member refid="structtext_1_1_footer_1adfdb8768e0246223f1be39d77afab0c2" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>remoteUrlUpdated</name></member>
       <member refid="structtext_1_1_footer_1a00842e5a3b713841c40a0d14b4ea6d7a" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>repositoryInitialized</name></member>
+      <member refid="structtext_1_1_footer_1a77e11ef72a796e1261ab6cbfa0c42e1c" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>rewordCommit</name></member>
       <member refid="structtext_1_1_footer_1a1b1d272fa55c642f2567a66f309c51a5" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>search</name></member>
       <member refid="structtext_1_1_footer_1a909248d5bbbae988960828268b39414f" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>settingUpstream</name></member>
       <member refid="structtext_1_1_footer_1adaae9edab5c6990662979025c6d04245" prot="public" virt="non-virtual"><scope>text::Footer</scope><name>tooSmall</name></member>

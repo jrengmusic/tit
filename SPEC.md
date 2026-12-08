@@ -328,7 +328,6 @@ Pull (rebase) is absent when the tree is `Dirty`.
 **History actions** (always shown in `Normal`):
 
 - History
-- File(s) history
 
 **Remote setup** (only when `Remote = NoRemote`):
 
@@ -339,7 +338,6 @@ Pull (rebase) is absent when the tree is `Dirty`.
 #### When Operation = TimeTraveling
 
 - History (view other commits while time traveling)
-- File(s) history (view file changes and diffs)
 - Return: the label is `Return to {branch}` when the branch is known, and `Return to branch` when it is not.
 
 The branch is known when the time travel marker names it, or when the repository has one local branch only.
@@ -348,7 +346,6 @@ The return paths are in Section 5.9.
 #### When Operation = Pinned
 
 - History
-- File(s) history
 - Discard all changes (`x`): only when `Dirty`. It shows the dialog `confirm_discard_changes_local`.
 - Unpin
 
@@ -376,12 +373,7 @@ No menu. The conflict resolver opens (Section 5.12). Escape in the resolver abor
 #### History items while the cache builds
 
 TIT builds a cache of the history at the start and after each change of HEAD.
-While it builds, the History and File(s) history items are inactive, and each shows a turning spinner frame:
-
-| Item | Label before a count exists | Label with a count |
-|---|---|---|
-| History | `History...` | `History {n}/{total}` (example: `History 12/100`) |
-| File(s) history | `Files...` | `Files {n}/{total}` (example: `Files 12/100`) |
+While it builds, the History item is inactive. Its label is `History...`, and a turning spinner frame shows in its icon slot.
 
 The spinner frames are `⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏`.
 
@@ -437,10 +429,8 @@ Each item of every menu. Text is exact. `—` marks an empty cell.
 | `push_auto_sync` | 📤 | Push (auto sync) | `]` | Merge remote changes then push — TIT handles conflicts |
 | `incoming_outgoing` | 🔀 | Incoming / outgoing | `o` | View the commits a pull or push will transfer |
 | `history` | 📜 | History | `h` | View and navigate through commit history |
-| `file_history` | 📄 | File(s) history | `f` | View history of specific files |
 | `add_remote` | 🔗 | Add remote | `r` | Configure a remote repository URL |
 | `time_travel_history` | 🕒 | History | `h` | View commit history while time traveling |
-| `time_travel_files_history` | 📄 | File(s) history | `g` | Browse file changes and diffs |
 | `time_travel_return` | 🔙 | Return | `r` | Return without merging changes |
 | `unpin` | 📌 | Unpin | `u` | Return the branch to where it was before the pin |
 | `init_here` | 📍 | Initialize directory | `1` | Create repository here |
@@ -464,7 +454,7 @@ Each item of every menu. Text is exact. `—` marks an empty cell.
 | `preferences_theme` | 🎨 | Theme | — | Cycle through available themes |
 
 The label of `time_travel_return` changes to `Return to {branch}` or `Return to branch` (Section 5.1, TimeTraveling).
-While the history cache builds, a turning spinner frame replaces the emoji of History and File(s) history.
+While the history cache builds, a turning spinner frame replaces the emoji of History.
 
 **Items that no menu shows.** These items have no menu. Another command does their work.
 
@@ -1523,8 +1513,6 @@ The columns are `key`, `type`, `value`, `mode`, `description`. `value` holds one
 | `incoming outgoing` | `string` | `o` | `menuNormal` | Incoming / outgoing. |
 | `add remote` | `string` | `r` | `menuNormal menuConfig` | Add remote. With a remote: Pull (rebase) in `menuNormal`, Remove Remote in `menuConfig`. |
 | `history` | `string` | `h` | `menuNormal menuTimeTraveling menuPinned` | History. |
-| `file history` | `string` | `f` | `menuNormal menuPinned` | File(s) history. |
-| `file history` | `string` | `g` | `menuTimeTraveling` | File(s) history. |
 | `time travel return` | `string` | `r` | `menuTimeTraveling` | Return. |
 | `unpin` | `string` | `u` | `menuPinned` | Unpin. |
 | `finalize merge` | `string` | `f` | `menuMerging` | Finalize merge. |
@@ -1955,7 +1943,7 @@ An end-user can:
 - [ ] See `Remote unreachable — showing cached state` when the first fetch fails.
 - [ ] Open History and see the commits, and the files of a commit with their line counts.
 - [ ] See the diff of a file with the changed characters marked.
-- [ ] See History and File(s) history inactive, with `History 12/100` or `Files 12/100`, while the cache builds.
+- [ ] See History inactive, labelled `History...` with a turning spinner frame, while the cache builds.
 - [ ] Open View changes with a dirty tree and see each changed file with its diff.
 - [ ] Open Incoming / outgoing and see the commits that a pull gives and the commits that a push gives.
 - [ ] Search the history for a text and see `No commit matches` when no commit matches.

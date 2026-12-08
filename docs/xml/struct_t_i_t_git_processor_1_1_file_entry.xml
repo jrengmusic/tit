@@ -3,9 +3,9 @@
   <compounddef id="struct_t_i_t_git_processor_1_1_file_entry" kind="struct" language="C++" prot="private">
     <compoundname>TITGitProcessor::FileEntry</compoundname>
     <sectiondef kind="public-attrib">
-      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1a0012f881537a80c7a3fa7c1333429fea" prot="public" static="no" mutable="no">
-        <type>juce::String</type>
-        <definition>juce::String TITGitProcessor::FileEntry::status</definition>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1af8199c9a34064377ba29001ca00b3759" prot="public" static="no" mutable="no">
+        <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
+        <definition>jam::String TITGitProcessor::FileEntry::status</definition>
         <argsstring></argsstring>
         <name>status</name>
         <qualifiedname>TITGitProcessor::FileEntry::status</qualifiedname>
@@ -15,11 +15,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="494" column="22" bodyfile="Source/TITGitProcessor.h" bodystart="494" bodyend="-1"/>
+        <location file="TITGitProcessor.h" line="494" column="21" bodyfile="TITGitProcessor.h" bodystart="494" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1a7dc9f78df5ad45e15cffb63a0db5d994" prot="public" static="no" mutable="no">
-        <type>juce::String</type>
-        <definition>juce::String TITGitProcessor::FileEntry::path</definition>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1af1be67eee8b459c8d18bd288f7f91969" prot="public" static="no" mutable="no">
+        <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
+        <definition>jam::String TITGitProcessor::FileEntry::path</definition>
         <argsstring></argsstring>
         <name>path</name>
         <qualifiedname>TITGitProcessor::FileEntry::path</qualifiedname>
@@ -29,11 +29,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="495" column="22" bodyfile="Source/TITGitProcessor.h" bodystart="495" bodyend="-1"/>
+        <location file="TITGitProcessor.h" line="495" column="21" bodyfile="TITGitProcessor.h" bodystart="495" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1a1970ac44e62991646d26dcbc8f2d8f3e" prot="public" static="no" mutable="no">
-        <type>juce::String</type>
-        <definition>juce::String TITGitProcessor::FileEntry::oldPath</definition>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1a90a53479f302ea02d700bfe3ad2be830" prot="public" static="no" mutable="no">
+        <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
+        <definition>jam::String TITGitProcessor::FileEntry::oldPath</definition>
         <argsstring></argsstring>
         <name>oldPath</name>
         <qualifiedname>TITGitProcessor::FileEntry::oldPath</qualifiedname>
@@ -43,11 +43,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="496" column="22" bodyfile="Source/TITGitProcessor.h" bodystart="496" bodyend="-1"/>
+        <location file="TITGitProcessor.h" line="496" column="21" bodyfile="TITGitProcessor.h" bodystart="496" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1a7792802403d65102064517d3856095d0" prot="public" static="no" mutable="no">
-        <type>juce::String</type>
-        <definition>juce::String TITGitProcessor::FileEntry::added</definition>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1aee975428af0b2df77687536c4124c2b4" prot="public" static="no" mutable="no">
+        <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
+        <definition>jam::String TITGitProcessor::FileEntry::added</definition>
         <argsstring></argsstring>
         <name>added</name>
         <qualifiedname>TITGitProcessor::FileEntry::added</qualifiedname>
@@ -57,11 +57,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="497" column="22" bodyfile="Source/TITGitProcessor.h" bodystart="497" bodyend="-1"/>
+        <location file="TITGitProcessor.h" line="497" column="21" bodyfile="TITGitProcessor.h" bodystart="497" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1a620092c8d48df843954ccad9833bffa5" prot="public" static="no" mutable="no">
-        <type>juce::String</type>
-        <definition>juce::String TITGitProcessor::FileEntry::deleted</definition>
+      <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1abdee93dca140137e1965387c4b67b7a0" prot="public" static="no" mutable="no">
+        <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
+        <definition>jam::String TITGitProcessor::FileEntry::deleted</definition>
         <argsstring></argsstring>
         <name>deleted</name>
         <qualifiedname>TITGitProcessor::FileEntry::deleted</qualifiedname>
@@ -71,7 +71,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="498" column="22" bodyfile="Source/TITGitProcessor.h" bodystart="498" bodyend="-1"/>
+        <location file="TITGitProcessor.h" line="498" column="21" bodyfile="TITGitProcessor.h" bodystart="498" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_t_i_t_git_processor_1_1_file_entry_1aa58269717502b87a351009fb3f7467ad" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -86,21 +86,49 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="499" column="14" bodyfile="Source/TITGitProcessor.h" bodystart="499" bodyend="499"/>
+        <location file="TITGitProcessor.h" line="499" column="14" bodyfile="TITGitProcessor.h" bodystart="499" bodyend="499"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="Source/TITGitProcessor.h" line="492" column="5" bodyfile="Source/TITGitProcessor.h" bodystart="493" bodyend="500"/>
+    <collaborationgraph>
+      <node id="1">
+        <label>TITGitProcessor::FileEntry</label>
+        <link refid="struct_t_i_t_git_processor_1_1_file_entry"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>added</edgelabel>
+          <edgelabel>deleted</edgelabel>
+          <edgelabel>oldPath</edgelabel>
+          <edgelabel>path</edgelabel>
+          <edgelabel>status</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>jam::String</label>
+        <link refid="classjam_1_1String" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>storage</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>std::basic_string&lt; Char &gt;</label>
+      </node>
+      <node id="3">
+        <label>std::string</label>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="TITGitProcessor.h" line="492" column="5" bodyfile="TITGitProcessor.h" bodystart="493" bodyend="500"/>
     <listofallmembers>
-      <member refid="struct_t_i_t_git_processor_1_1_file_entry_1a7792802403d65102064517d3856095d0" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>added</name></member>
-      <member refid="struct_t_i_t_git_processor_1_1_file_entry_1a620092c8d48df843954ccad9833bffa5" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>deleted</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_file_entry_1aee975428af0b2df77687536c4124c2b4" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>added</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_file_entry_1abdee93dca140137e1965387c4b67b7a0" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>deleted</name></member>
       <member refid="struct_t_i_t_git_processor_1_1_file_entry_1aa58269717502b87a351009fb3f7467ad" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>isBinary</name></member>
-      <member refid="struct_t_i_t_git_processor_1_1_file_entry_1a1970ac44e62991646d26dcbc8f2d8f3e" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>oldPath</name></member>
-      <member refid="struct_t_i_t_git_processor_1_1_file_entry_1a7dc9f78df5ad45e15cffb63a0db5d994" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>path</name></member>
-      <member refid="struct_t_i_t_git_processor_1_1_file_entry_1a0012f881537a80c7a3fa7c1333429fea" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>status</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_file_entry_1a90a53479f302ea02d700bfe3ad2be830" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>oldPath</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_file_entry_1af1be67eee8b459c8d18bd288f7f91969" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>path</name></member>
+      <member refid="struct_t_i_t_git_processor_1_1_file_entry_1af8199c9a34064377ba29001ca00b3759" prot="public" virt="non-virtual"><scope>TITGitProcessor::FileEntry</scope><name>status</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

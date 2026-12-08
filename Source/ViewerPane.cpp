@@ -1,7 +1,7 @@
 #include "ViewerPane.h"
 
 ViewerPane::ViewerPane (jam::Model& modelToUse, juce::ValueTree parentState, jam::UUID uuid,
-                        jam::Registry::Getters& patchGetters, jam::Registry::Events& patchEvents)
+                        jam::TerminalProcessor::Getters& patchGetters, jam::Registry::Events& patchEvents)
     : jam::PaneComponent (modelToUse, parentState, jam::Identifier::toType (Id::history), uuid)
     , consoleView (modelToUse.state.getChildWithName (jam::Identifier::toType (Id::patch).toJuceIdentifier()), patchGetters, patchEvents)
 {

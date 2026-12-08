@@ -479,6 +479,7 @@ Assets/tit_logo.svg
 Source/parameters.md
 Source/layout/PanelLayout.html
 Source/layout/ViewLayout.html
+Assets/scrollbar.svg
 )
 
 juce_add_binary_data(${PROJECT_NAME}_BinaryData

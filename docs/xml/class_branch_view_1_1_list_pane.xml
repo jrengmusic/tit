@@ -5,24 +5,6 @@
     <basecompoundref refid="classjam_1_1PaneComponent" prot="public" virt="non-virtual">jam::PaneComponent</basecompoundref>
     <basecompoundref refid="classjuce_1_1ListBoxModel" prot="private" virt="non-virtual">juce::ListBoxModel</basecompoundref>
     <basecompoundref refid="classjuce_1_1ValueTree_1_1Listener" prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
-    <sectiondef kind="private-static-attrib">
-      <memberdef kind="variable" id="class_branch_view_1_1_list_pane_1aa734b1ac7e884a982c150df74556334a" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int BranchView::ListPane::rowHeight</definition>
-        <argsstring></argsstring>
-        <name>rowHeight</name>
-        <qualifiedname>BranchView::ListPane::rowHeight</qualifiedname>
-        <initializer>{ 1 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="BranchView.cpp" line="168" column="26" bodyfile="BranchView.cpp" bodystart="168" bodyend="168"/>
-        <referencedby refid="class_branch_view_1_1_list_pane_1a8c3ecf56ad25c08f31228f600c315349" compoundref="_branch_view_8cpp" startline="8" endline="20">ListPane</referencedby>
-      </memberdef>
-    </sectiondef>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="class_branch_view_1_1_list_pane_1a5d133f6da593acacbb920c2777e89896" prot="private" static="no" mutable="no">
         <type><ref refid="classjuce_1_1ListBox" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ListBox</ref></type>
@@ -37,13 +19,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="169" column="19" bodyfile="BranchView.cpp" bodystart="169" bodyend="169"/>
-        <referencedby refid="class_branch_view_1_1_list_pane_1ad9c3343764f145ae3a5837fce57e8ead" compoundref="_branch_view_8cpp" startline="33" endline="41">focusGained</referencedby>
-        <referencedby refid="class_branch_view_1_1_list_pane_1af2739a1540d59bf0620a675292749531" compoundref="_branch_view_8cpp" startline="43" endline="47">focusLost</referencedby>
-        <referencedby refid="class_branch_view_1_1_list_pane_1a8c3ecf56ad25c08f31228f600c315349" compoundref="_branch_view_8cpp" startline="8" endline="20">ListPane</referencedby>
-        <referencedby refid="class_branch_view_1_1_list_pane_1a7fd2859ee8c389dbb56a826d73102b49" compoundref="_branch_view_8cpp" startline="78" endline="115">paintListBoxItem</referencedby>
-        <referencedby refid="class_branch_view_1_1_list_pane_1a76a1f4218884ca2a574f8796a1c36068" compoundref="_branch_view_8cpp" startline="27" endline="31">resized</referencedby>
-        <referencedby refid="class_branch_view_1_1_list_pane_1ac419bd38e48c7583d2446ed75d0d564d" compoundref="_branch_view_8cpp" startline="143" endline="154">setContent</referencedby>
+        <location file="BranchView.cpp" line="137" column="19" bodyfile="BranchView.cpp" bodystart="137" bodyend="137"/>
+        <referencedby refid="class_branch_view_1_1_list_pane_1ad9c3343764f145ae3a5837fce57e8ead" compoundref="_branch_view_8cpp" startline="35" endline="43">focusGained</referencedby>
+        <referencedby refid="class_branch_view_1_1_list_pane_1af2739a1540d59bf0620a675292749531" compoundref="_branch_view_8cpp" startline="45" endline="49">focusLost</referencedby>
+        <referencedby refid="class_branch_view_1_1_list_pane_1a8c3ecf56ad25c08f31228f600c315349" compoundref="_branch_view_8cpp" startline="10" endline="22">ListPane</referencedby>
+        <referencedby refid="class_branch_view_1_1_list_pane_1a7fd2859ee8c389dbb56a826d73102b49" compoundref="_branch_view_8cpp" startline="68" endline="84">paintListBoxItem</referencedby>
+        <referencedby refid="class_branch_view_1_1_list_pane_1a76a1f4218884ca2a574f8796a1c36068" compoundref="_branch_view_8cpp" startline="29" endline="33">resized</referencedby>
+        <referencedby refid="class_branch_view_1_1_list_pane_1ac419bd38e48c7583d2446ed75d0d564d" compoundref="_branch_view_8cpp" startline="112" endline="123">setContent</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -71,23 +53,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="8" column="5" bodyfile="BranchView.cpp" bodystart="8" bodyend="20"/>
+        <location file="BranchView.cpp" line="10" column="5" bodyfile="BranchView.cpp" bodystart="10" bodyend="22"/>
         <references refid="classjuce_1_1Component_1a7cc925a367e95b3807255f8b4a94dddd">juce::Component::addAndMakeVisible</references>
         <references refid="classjuce_1_1ValueTree_1a91ef4df4f2007e83b137a65b5ea59124">juce::ValueTree::addListener</references>
         <references refid="classjuce_1_1ListBox_1a9d5d8bf4e60dbb8994567e9e4187271faab541c44a35b8d71864336eef960fb8e">juce::ListBox::backgroundColourId</references>
+        <references refid="structjam_1_1Instance_1ad5d2bbb58e37d8d260b428b334823140">jam::Instance&lt; StyleManager &gt;::getInstance</references>
+        <references refid="structjam_1_1CssDocument_1a69565f32d043cecc952fd7b07ae871af">jam::CssDocument::getSheetType</references>
         <references refid="classjuce_1_1ListBox_1a682dbb32eba90de477b36e23a4926f31">juce::ListBox::getViewport</references>
-        <references refid="structtext_1_1_branch_1aebc842ece6a748baeb2f4e54d390b3a3" compoundref="_text_8h" startline="192" endline="192">text::Branch::heading</references>
-        <references refid="class_branch_view_1_1_list_pane_1a5d133f6da593acacbb920c2777e89896" compoundref="_branch_view_8cpp" startline="169" endline="169">list</references>
+        <references refid="structtext_1_1_branch_1aebc842ece6a748baeb2f4e54d390b3a3" compoundref="_text_8h" startline="198" endline="198">text::Branch::heading</references>
+        <references refid="class_branch_view_1_1_list_pane_1a5d133f6da593acacbb920c2777e89896" compoundref="_branch_view_8cpp" startline="137" endline="137">list</references>
+        <references refid="namespaceId_1a8590d3433a620e01484b52e6dc636581" compoundref="_generated_8cpp" startline="103" endline="103">Id::listRowHeight</references>
         <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
-        <references refid="classjam_1_1PaneComponent_1a22550c599d596267655975cd4e388eab">jam::PaneComponent::PaneComponent</references>
-        <references refid="class_branch_view_1_1_list_pane_1aa734b1ac7e884a982c150df74556334a" compoundref="_branch_view_8cpp" startline="168" endline="168">rowHeight</references>
+        <references refid="classjam_1_1PaneComponent_1a97abd7687ce5e0267f7817c82f016884">jam::PaneComponent::PaneComponent</references>
         <references refid="classjuce_1_1Component_1ab4a634bff4274ede3c56d86fdfcfcde3">juce::Component::setColour</references>
-        <references refid="class_branch_view_1_1_list_pane_1ac419bd38e48c7583d2446ed75d0d564d" compoundref="_branch_view_8cpp" startline="143" endline="154">setContent</references>
+        <references refid="class_branch_view_1_1_list_pane_1ac419bd38e48c7583d2446ed75d0d564d" compoundref="_branch_view_8cpp" startline="112" endline="123">setContent</references>
         <references refid="classjuce_1_1Component_1a8a7af7334f6136ed745b82a1b55d93d1">juce::Component::setName</references>
         <references refid="classjuce_1_1ListBox_1a24d4ab4c5e0c7f93d88694354f3a011c">juce::ListBox::setRowHeight</references>
         <references refid="classjuce_1_1Viewport_1ab0fe435016f47ef0fa5367adce2cde8e">juce::Viewport::setScrollBarsShown</references>
         <references refid="classjuce_1_1Component_1ab7ddcb4bf8a7c6534f6e1d9a22e6330b">juce::Component::setWantsKeyboardFocus</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
+        <references refid="namespacefiles_1a30b62fd67e6782509e088f4ef1f8d91a">files::styleSheet</references>
         <references refid="namespacejuce_1_1Colours_1a2d59beef8fef5d9b43c030dc5968a2bb">juce::Colours::transparentBlack</references>
       </memberdef>
       <memberdef kind="function" id="class_branch_view_1_1_list_pane_1a524ed967f8953d258d32627d4ab3dec8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -102,7 +87,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="22" column="5" bodyfile="BranchView.cpp" bodystart="22" bodyend="25"/>
+        <location file="BranchView.cpp" line="24" column="5" bodyfile="BranchView.cpp" bodystart="24" bodyend="27"/>
         <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
         <references refid="classjuce_1_1ValueTree_1adb77c358216105c3b9c695269025a909">juce::ValueTree::removeListener</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
@@ -120,9 +105,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="27" column="10" bodyfile="BranchView.cpp" bodystart="27" bodyend="31"/>
+        <location file="BranchView.cpp" line="29" column="10" bodyfile="BranchView.cpp" bodystart="29" bodyend="33"/>
         <references refid="classjam_1_1PaneComponent_1aa2f98602e5de8731ef435da1db0e7f5f">jam::PaneComponent::getContentBounds</references>
-        <references refid="class_branch_view_1_1_list_pane_1a5d133f6da593acacbb920c2777e89896" compoundref="_branch_view_8cpp" startline="169" endline="169">list</references>
+        <references refid="class_branch_view_1_1_list_pane_1a5d133f6da593acacbb920c2777e89896" compoundref="_branch_view_8cpp" startline="137" endline="137">list</references>
         <references refid="classjam_1_1PaneComponent_1aaa56e52c9257cb73b80b40b144da948e">jam::PaneComponent::resized</references>
         <references refid="classjuce_1_1Component_1ab0878fbc1094b820133124bdd2452630">juce::Component::setBounds</references>
       </memberdef>
@@ -143,16 +128,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="33" column="10" bodyfile="BranchView.cpp" bodystart="33" bodyend="41"/>
-        <references refid="namespaceId_1ae2fa470e662b7e61c0c36e56e37edacd">Id::focusedPane</references>
+        <location file="BranchView.cpp" line="35" column="10" bodyfile="BranchView.cpp" bodystart="35" bodyend="43"/>
+        <references refid="namespaceId_1a1d7503b21dc83054f172bd0d4105d000">Id::focusedPane</references>
         <references refid="classjam_1_1PaneComponent_1ab9b78578c5a48794d2df689fbdbaf03a">jam::PaneComponent::focusGained</references>
         <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
-        <references refid="class_branch_view_1_1_list_pane_1a5d133f6da593acacbb920c2777e89896" compoundref="_branch_view_8cpp" startline="169" endline="169">list</references>
+        <references refid="class_branch_view_1_1_list_pane_1a5d133f6da593acacbb920c2777e89896" compoundref="_branch_view_8cpp" startline="137" endline="137">list</references>
         <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
-        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" compoundref="_identifiers_8h" startline="316">map::Pane::records</references>
+        <references refid="structmap_1_1_pane_1a5776697665590f8b6ee58f30b3ce24daa9fc9c597766430c2b28ecab3e767b4db" compoundref="_identifiers_8h" startline="324">map::Pane::records</references>
         <references refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308">juce::Component::repaint</references>
         <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
       </memberdef>
       <memberdef kind="function" id="class_branch_view_1_1_list_pane_1af2739a1540d59bf0620a675292749531" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -171,9 +157,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="43" column="10" bodyfile="BranchView.cpp" bodystart="43" bodyend="47"/>
+        <location file="BranchView.cpp" line="45" column="10" bodyfile="BranchView.cpp" bodystart="45" bodyend="49"/>
         <references refid="classjam_1_1PaneComponent_1a823f9ca4e9b8840a1ff7424d77be19e0">jam::PaneComponent::focusLost</references>
-        <references refid="class_branch_view_1_1_list_pane_1a5d133f6da593acacbb920c2777e89896" compoundref="_branch_view_8cpp" startline="169" endline="169">list</references>
+        <references refid="class_branch_view_1_1_list_pane_1a5d133f6da593acacbb920c2777e89896" compoundref="_branch_view_8cpp" startline="137" endline="137">list</references>
         <references refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308">juce::Component::repaint</references>
       </memberdef>
       <memberdef kind="function" id="class_branch_view_1_1_list_pane_1a2acb4e2e8517c5b877e13f17f169da99" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
@@ -193,10 +179,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="49" column="10" bodyfile="BranchView.cpp" bodystart="49" bodyend="70"/>
-        <references refid="classjuce_1_1KeyPress_1aabde953b5d66d93e89af4c579dc010c8">juce::KeyPress::downKey</references>
-        <references refid="class_branch_view_1_1_list_pane_1a06b7b1840219c95f03e8a16d03aae25b" compoundref="_branch_view_8cpp" startline="156" endline="166">moveSelection</references>
-        <references refid="classjuce_1_1KeyPress_1a31d8ad7937707465ddac3628b973a778">juce::KeyPress::upKey</references>
+        <location file="BranchView.cpp" line="51" column="10" bodyfile="BranchView.cpp" bodystart="51" bodyend="60"/>
+        <references refid="namespace_list_navigation_1aef3e5d0c35447d2167d40d5531073882" compoundref="_list_navigation_8cpp" startline="7" endline="19">ListNavigation::getRowDelta</references>
+        <references refid="class_branch_view_1_1_list_pane_1a06b7b1840219c95f03e8a16d03aae25b" compoundref="_branch_view_8cpp" startline="125" endline="135">moveSelection</references>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -213,13 +198,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="73" column="9" bodyfile="BranchView.cpp" bodystart="73" bodyend="76"/>
-        <references refid="namespaceId_1af9b6c18dc68649d33a866189cc4554fe" compoundref="_generated_8cpp" startline="76" endline="76">Id::branches</references>
+        <location file="BranchView.cpp" line="63" column="9" bodyfile="BranchView.cpp" bodystart="63" bodyend="66"/>
+        <references refid="namespaceId_1a97a1a15636c74fc867a0c6989527f21d" compoundref="_generated_8cpp" startline="74" endline="74">Id::branches</references>
         <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
         <references refid="classjuce_1_1ValueTree_1a5862b376b4cf88dec5302297a3a0732c">juce::ValueTree::getNumChildren</references>
         <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
       </memberdef>
       <memberdef kind="function" id="class_branch_view_1_1_list_pane_1a7fd2859ee8c389dbb56a826d73102b49" prot="private" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -254,31 +239,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="78" column="10" bodyfile="BranchView.cpp" bodystart="78" bodyend="115"/>
-        <references refid="namespaceId_1a94c76264661561d772dc084f543c4d73">Id::attribute</references>
-        <references refid="namespaceId_1af9b6c18dc68649d33a866189cc4554fe" compoundref="_generated_8cpp" startline="76" endline="76">Id::branches</references>
-        <references refid="classjuce_1_1Justification_1a02e14cfe87bf4e39860535ae248ca9bea2525652240ea7affe21433329d3ebde0">juce::Justification::centredLeft</references>
-        <references refid="classjuce_1_1Justification_1a02e14cfe87bf4e39860535ae248ca9bea043c829cbbc54c0935d5899c1adaf2c5">juce::Justification::centredRight</references>
-        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aae7f73f52f348e1322adb8ab2d189c86a">map::ColourId::consoleSuccessColourId</references>
-        <references refid="classjuce_1_1Component_1ab858d73201f7fed14b04f1f79e5c9b58">juce::Component::findColour</references>
+        <location file="BranchView.cpp" line="68" column="10" bodyfile="BranchView.cpp" bodystart="68" bodyend="84"/>
+        <references refid="namespaceId_1aaae78e6d7ce0c6b8a8d444d75aecc846">Id::attribute</references>
+        <references refid="namespaceId_1a97a1a15636c74fc867a0c6989527f21d" compoundref="_generated_8cpp" startline="74" endline="74">Id::branches</references>
+        <references refid="structmap_1_1TerminalColourId_1a897f37b841ac304681f7826db19d4adcab7a68321182f0821614e6af519d7d19e">map::TerminalColourId::consoleSuccessColourId</references>
         <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
         <references refid="classjuce_1_1Component_1ad55f2def99fd7d05f6a71ef505e1a43b">juce::Component::getLookAndFeel</references>
         <references refid="classjuce_1_1ListBox_1a682dbb32eba90de477b36e23a4926f31">juce::ListBox::getViewport</references>
         <references refid="classjuce_1_1Component_1a837a836f8747415983a6861bbd7498af">juce::Component::hasKeyboardFocus</references>
-        <references refid="namespaceId_1a283bf7ab9f7dce0fbaea0325106613ee" compoundref="_generated_8cpp" startline="77" endline="77">Id::isCurrent</references>
-        <references refid="classjuce_1_1Identifier_1aa11734917f2bc61608c3bcd3e6611a6c">juce::Identifier::isValid</references>
+        <references refid="namespaceId_1a9b0d987d308e809308a724004c9c7404" compoundref="_generated_8cpp" startline="75" endline="75">Id::isCurrent</references>
+        <references refid="classjam_1_1Identifier_1a9760d54245a3e8e229853306b49f6f08">jam::Identifier::isValid</references>
         <references refid="classjuce_1_1Viewport_1ae826b81c190efc839840c1d1db9bab4b">juce::Viewport::isVerticalScrollBarShown</references>
         <references refid="namespacejuce_1a50060cafc2432519b7611476410dbe22">juce::jmax</references>
-        <references refid="class_branch_view_1_1_list_pane_1a5d133f6da593acacbb920c2777e89896" compoundref="_branch_view_8cpp" startline="169" endline="169">list</references>
+        <references refid="class_branch_view_1_1_list_pane_1a5d133f6da593acacbb920c2777e89896" compoundref="_branch_view_8cpp" startline="137" endline="137">list</references>
         <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
         <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa61c816323623dfbea0c2e9767e6a4aac">map::ColourId::paneComponentOutlineColourId</references>
-        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa97aa9c9ad28c4ffaa0aff026831fff0d">map::ColourId::popupMenuHighlightedBackgroundColourId</references>
-        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aab257d9de075e8098b7acfd300858e2ad">map::ColourId::popupMenuHighlightedTextColourId</references>
-        <references refid="structmap_1_1ColourId_1a10b2ed2df72734edbce86effcfa7709aa4054be3b7ba156e0908023dcc94acb16">map::ColourId::popupMenuTextColourId</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
-        <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <references refid="namespaceId_1aa31dd51a36cc1b369f63f498441108e8">Id::value</references>
+        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <references refid="namespaceId_1a09bc1f12824822c3cb3289088e11af70">Id::value</references>
       </memberdef>
       <memberdef kind="function" id="class_branch_view_1_1_list_pane_1ac204212fe140fed4a65ac5946a33ce2c" prot="private" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -297,13 +276,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="117" column="10" bodyfile="BranchView.cpp" bodystart="117" bodyend="123"/>
-        <references refid="namespaceId_1af9b6c18dc68649d33a866189cc4554fe" compoundref="_generated_8cpp" startline="76" endline="76">Id::branches</references>
+        <location file="BranchView.cpp" line="86" column="10" bodyfile="BranchView.cpp" bodystart="86" bodyend="92"/>
+        <references refid="namespaceId_1a97a1a15636c74fc867a0c6989527f21d" compoundref="_generated_8cpp" startline="74" endline="74">Id::branches</references>
         <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
         <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
-        <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="57" endline="57">Id::selectedIndex</references>
+        <references refid="namespaceId_1ae7569a260cf07733cc72fab731ead816" compoundref="_generated_8cpp" startline="56" endline="56">Id::selectedIndex</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
       </memberdef>
       <memberdef kind="function" id="class_branch_view_1_1_list_pane_1a1eb5459bd605a5cf8437d0f007fb6c53" prot="private" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -326,13 +305,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="125" column="10" bodyfile="BranchView.cpp" bodystart="125" bodyend="129"/>
-        <references refid="namespaceId_1af9b6c18dc68649d33a866189cc4554fe" compoundref="_generated_8cpp" startline="76" endline="76">Id::branches</references>
+        <location file="BranchView.cpp" line="94" column="10" bodyfile="BranchView.cpp" bodystart="94" bodyend="98"/>
+        <references refid="namespaceId_1a97a1a15636c74fc867a0c6989527f21d" compoundref="_generated_8cpp" startline="74" endline="74">Id::branches</references>
         <references refid="classjuce_1_1ValueTree_1a21ae8143e7abb766a9a3b4961d74be2b">juce::ValueTree::hasType</references>
-        <references refid="namespaceId_1a87a14765b01e623627392462616f3b8d">Id::mode</references>
-        <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="57" endline="57">Id::selectedIndex</references>
-        <references refid="class_branch_view_1_1_list_pane_1ac419bd38e48c7583d2446ed75d0d564d" compoundref="_branch_view_8cpp" startline="143" endline="154">setContent</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <references refid="namespaceId_1a4eb643db5dff4fc93871408b171de512">Id::mode</references>
+        <references refid="namespaceId_1ae7569a260cf07733cc72fab731ead816" compoundref="_generated_8cpp" startline="56" endline="56">Id::selectedIndex</references>
+        <references refid="class_branch_view_1_1_list_pane_1ac419bd38e48c7583d2446ed75d0d564d" compoundref="_branch_view_8cpp" startline="112" endline="123">setContent</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
       </memberdef>
       <memberdef kind="function" id="class_branch_view_1_1_list_pane_1ab5a07319a1395d5bbc052dbef886f9ff" prot="private" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -354,10 +334,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="131" column="10" bodyfile="BranchView.cpp" bodystart="131" bodyend="135"/>
-        <references refid="namespaceId_1af9b6c18dc68649d33a866189cc4554fe" compoundref="_generated_8cpp" startline="76" endline="76">Id::branches</references>
-        <references refid="class_branch_view_1_1_list_pane_1ac419bd38e48c7583d2446ed75d0d564d" compoundref="_branch_view_8cpp" startline="143" endline="154">setContent</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <location file="BranchView.cpp" line="100" column="10" bodyfile="BranchView.cpp" bodystart="100" bodyend="104"/>
+        <references refid="namespaceId_1a97a1a15636c74fc867a0c6989527f21d" compoundref="_generated_8cpp" startline="74" endline="74">Id::branches</references>
+        <references refid="class_branch_view_1_1_list_pane_1ac419bd38e48c7583d2446ed75d0d564d" compoundref="_branch_view_8cpp" startline="112" endline="123">setContent</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
       </memberdef>
       <memberdef kind="function" id="class_branch_view_1_1_list_pane_1ac4576b7a306b379a5d8d777a8e51d80c" prot="private" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -382,10 +363,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="137" column="10" bodyfile="BranchView.cpp" bodystart="137" bodyend="141"/>
-        <references refid="namespaceId_1af9b6c18dc68649d33a866189cc4554fe" compoundref="_generated_8cpp" startline="76" endline="76">Id::branches</references>
-        <references refid="class_branch_view_1_1_list_pane_1ac419bd38e48c7583d2446ed75d0d564d" compoundref="_branch_view_8cpp" startline="143" endline="154">setContent</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <location file="BranchView.cpp" line="106" column="10" bodyfile="BranchView.cpp" bodystart="106" bodyend="110"/>
+        <references refid="namespaceId_1a97a1a15636c74fc867a0c6989527f21d" compoundref="_generated_8cpp" startline="74" endline="74">Id::branches</references>
+        <references refid="class_branch_view_1_1_list_pane_1ac419bd38e48c7583d2446ed75d0d564d" compoundref="_branch_view_8cpp" startline="112" endline="123">setContent</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
       </memberdef>
       <memberdef kind="function" id="class_branch_view_1_1_list_pane_1ac419bd38e48c7583d2446ed75d0d564d" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -399,22 +381,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="143" column="10" bodyfile="BranchView.cpp" bodystart="143" bodyend="154"/>
-        <references refid="namespaceId_1af9b6c18dc68649d33a866189cc4554fe" compoundref="_generated_8cpp" startline="76" endline="76">Id::branches</references>
+        <location file="BranchView.cpp" line="112" column="10" bodyfile="BranchView.cpp" bodystart="112" bodyend="123"/>
+        <references refid="namespaceId_1a97a1a15636c74fc867a0c6989527f21d" compoundref="_generated_8cpp" startline="74" endline="74">Id::branches</references>
         <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
         <references refid="namespacejuce_1a595f2864812b76f88ed833402d0dfc93">juce::jlimit</references>
-        <references refid="class_branch_view_1_1_list_pane_1a5d133f6da593acacbb920c2777e89896" compoundref="_branch_view_8cpp" startline="169" endline="169">list</references>
+        <references refid="class_branch_view_1_1_list_pane_1a5d133f6da593acacbb920c2777e89896" compoundref="_branch_view_8cpp" startline="137" endline="137">list</references>
         <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
         <references refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308">juce::Component::repaint</references>
-        <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="57" endline="57">Id::selectedIndex</references>
+        <references refid="namespaceId_1ae7569a260cf07733cc72fab731ead816" compoundref="_generated_8cpp" startline="56" endline="56">Id::selectedIndex</references>
         <references refid="classjuce_1_1ListBox_1ad87d1e492f1e5e66a728909c7f74ba6d">juce::ListBox::selectRow</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
         <references refid="classjuce_1_1ListBox_1ac633bee35542dc29b756193154843254">juce::ListBox::updateContent</references>
-        <referencedby refid="class_branch_view_1_1_list_pane_1a8c3ecf56ad25c08f31228f600c315349" compoundref="_branch_view_8cpp" startline="8" endline="20">ListPane</referencedby>
-        <referencedby refid="class_branch_view_1_1_list_pane_1ab5a07319a1395d5bbc052dbef886f9ff" compoundref="_branch_view_8cpp" startline="131" endline="135">valueTreeChildAdded</referencedby>
-        <referencedby refid="class_branch_view_1_1_list_pane_1ac4576b7a306b379a5d8d777a8e51d80c" compoundref="_branch_view_8cpp" startline="137" endline="141">valueTreeChildRemoved</referencedby>
-        <referencedby refid="class_branch_view_1_1_list_pane_1a1eb5459bd605a5cf8437d0f007fb6c53" compoundref="_branch_view_8cpp" startline="125" endline="129">valueTreePropertyChanged</referencedby>
+        <referencedby refid="class_branch_view_1_1_list_pane_1a8c3ecf56ad25c08f31228f600c315349" compoundref="_branch_view_8cpp" startline="10" endline="22">ListPane</referencedby>
+        <referencedby refid="class_branch_view_1_1_list_pane_1ab5a07319a1395d5bbc052dbef886f9ff" compoundref="_branch_view_8cpp" startline="100" endline="104">valueTreeChildAdded</referencedby>
+        <referencedby refid="class_branch_view_1_1_list_pane_1ac4576b7a306b379a5d8d777a8e51d80c" compoundref="_branch_view_8cpp" startline="106" endline="110">valueTreeChildRemoved</referencedby>
+        <referencedby refid="class_branch_view_1_1_list_pane_1a1eb5459bd605a5cf8437d0f007fb6c53" compoundref="_branch_view_8cpp" startline="94" endline="98">valueTreePropertyChanged</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_branch_view_1_1_list_pane_1a06b7b1840219c95f03e8a16d03aae25b" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -432,15 +415,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="BranchView.cpp" line="156" column="10" bodyfile="BranchView.cpp" bodystart="156" bodyend="166"/>
-        <references refid="namespaceId_1af9b6c18dc68649d33a866189cc4554fe" compoundref="_generated_8cpp" startline="76" endline="76">Id::branches</references>
+        <location file="BranchView.cpp" line="125" column="10" bodyfile="BranchView.cpp" bodystart="125" bodyend="135"/>
+        <references refid="namespaceId_1a97a1a15636c74fc867a0c6989527f21d" compoundref="_generated_8cpp" startline="74" endline="74">Id::branches</references>
         <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
         <references refid="namespacejuce_1a595f2864812b76f88ed833402d0dfc93">juce::jlimit</references>
         <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
-        <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="57" endline="57">Id::selectedIndex</references>
+        <references refid="namespaceId_1ae7569a260cf07733cc72fab731ead816" compoundref="_generated_8cpp" startline="56" endline="56">Id::selectedIndex</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <referencedby refid="class_branch_view_1_1_list_pane_1a2acb4e2e8517c5b877e13f17f169da99" compoundref="_branch_view_8cpp" startline="49" endline="70">keyPressed</referencedby>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <referencedby refid="class_branch_view_1_1_list_pane_1a2acb4e2e8517c5b877e13f17f169da99" compoundref="_branch_view_8cpp" startline="51" endline="60">keyPressed</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -495,11 +478,11 @@
         <link refid="class_branch_view_1_1_list_pane"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="19" relation="private-inheritance">
+        <childnode refid="21" relation="private-inheritance">
         </childnode>
         <childnode refid="7" relation="private-inheritance">
         </childnode>
-        <childnode refid="20" relation="usage">
+        <childnode refid="22" relation="usage">
           <edgelabel>list</edgelabel>
         </childnode>
       </node>
@@ -511,29 +494,61 @@
         <childnode refid="10" relation="usage">
           <edgelabel>entries</edgelabel>
         </childnode>
-        <childnode refid="11" relation="usage">
+        <childnode refid="12" relation="usage">
           <edgelabel>types</edgelabel>
         </childnode>
       </node>
-      <node id="18">
-        <label>jam::HashMap&lt; int, juce::Justification &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="17">
-        <label>jam::HashMap&lt; int, std::unique_ptr&lt; jam::ButtonMenu &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
       <node id="11">
-        <label>jam::HashMap&lt; juce::Identifier, jam::AnyMap::Trait &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <label>jam::Array&lt; Bucket &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
       </node>
       <node id="14">
-        <label>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; ParameterAdapter &gt; &gt; &gt;</label>
+        <label>jam::CriticalSection</label>
+        <link refid="classjam_1_1CriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="15" relation="usage">
+          <edgelabel>mutex</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>jam::DummyCriticalSection</label>
+        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="20">
+        <label>jam::HashMap&lt; int, juce::Justification &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="19">
+        <label>jam::HashMap&lt; int, std::unique_ptr&lt; jam::ButtonMenu &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="12">
+        <label>jam::HashMap&lt; jam::Identifier, jam::AnyMap::Trait &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="16">
+        <label>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, std::unique_ptr&lt; ParameterAdapter &gt; &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
       <node id="10">
-        <label>jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; void, Deleter &gt; &gt;</label>
+        <label>jam::HashMap&lt; jam::Identifier, std::unique_ptr&lt; void, Deleter &gt; &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
       <node id="6">
         <label>jam::Model</label>
@@ -543,13 +558,13 @@
         <childnode refid="8" relation="usage">
           <edgelabel>params</edgelabel>
         </childnode>
-        <childnode refid="12" relation="usage">
+        <childnode refid="13" relation="usage">
           <edgelabel>state</edgelabel>
         </childnode>
-        <childnode refid="13" relation="usage">
+        <childnode refid="14" relation="usage">
           <edgelabel>valueTreeChanging</edgelabel>
         </childnode>
-        <childnode refid="14" relation="usage">
+        <childnode refid="16" relation="usage">
           <edgelabel>adapters</edgelabel>
         </childnode>
       </node>
@@ -567,20 +582,20 @@
         <link refid="classjam_1_1PaneComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="3" relation="public-inheritance">
         </childnode>
-        <childnode refid="15" relation="usage">
+        <childnode refid="17" relation="usage">
           <edgelabel>segment</edgelabel>
         </childnode>
-        <childnode refid="17" relation="usage">
+        <childnode refid="19" relation="usage">
           <edgelabel>cornerMenus</edgelabel>
         </childnode>
-        <childnode refid="18" relation="usage">
+        <childnode refid="20" relation="usage">
           <edgelabel>cornerJustifications</edgelabel>
         </childnode>
       </node>
-      <node id="15">
+      <node id="17">
         <label>jam::SharedInstance&lt; map::Segment &gt;</label>
         <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="16" relation="usage">
+        <childnode refid="18" relation="usage">
           <edgelabel>object</edgelabel>
         </childnode>
       </node>
@@ -590,23 +605,15 @@
         <childnode refid="5" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="13">
-        <label>juce::CriticalSection</label>
-        <link refid="classjuce_1_1CriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="9">
-        <label>juce::DummyCriticalSection</label>
-        <link refid="classjuce_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="20">
+      <node id="22">
         <label>juce::ListBox</label>
         <link refid="classjuce_1_1ListBox" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
         <childnode refid="4" relation="public-inheritance">
         </childnode>
-        <childnode refid="21" relation="public-inheritance">
+        <childnode refid="23" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="19">
+      <node id="21">
         <label>juce::ListBoxModel</label>
         <link refid="classjuce_1_1ListBoxModel" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
@@ -614,17 +621,17 @@
         <label>juce::MouseListener</label>
         <link refid="classjuce_1_1MouseListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="21">
+      <node id="23">
         <label>juce::SettableTooltipClient</label>
         <link refid="classjuce_1_1SettableTooltipClient" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="22" relation="public-inheritance">
+        <childnode refid="24" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="22">
+      <node id="24">
         <label>juce::TooltipClient</label>
         <link refid="classjuce_1_1TooltipClient" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="12">
+      <node id="13">
         <label>juce::ValueTree</label>
         <link refid="classjuce_1_1ValueTree" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
@@ -632,11 +639,14 @@
         <label>juce::ValueTree::Listener</label>
         <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="16">
+      <node id="15">
+        <label>std::recursive_mutex</label>
+      </node>
+      <node id="18">
         <label>std::shared_ptr&lt; ObjectType &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="BranchView.cpp" line="3" column="1" bodyfile="BranchView.cpp" bodystart="6" bodyend="170"/>
+    <location file="BranchView.cpp" line="5" column="1" bodyfile="BranchView.cpp" bodystart="8" bodyend="138"/>
     <listofallmembers>
       <member refid="classjuce_1_1Component_1a7cc925a367e95b3807255f8b4a94dddd" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>addAndMakeVisible</name></member>
       <member refid="classjuce_1_1Component_1ac79decdfaf538a2bdef2f818a280bb8e" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>addAndMakeVisible</name></member>
@@ -716,7 +726,7 @@
       <member refid="classjuce_1_1Component_1aa5e59f62418294a04f5aa89a422bdede" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>getDescription</name></member>
       <member refid="classjuce_1_1Component_1ad76437b43c97c0da1020584f83dbbfa3" prot="public" virt="virtual"><scope>BranchView::ListPane</scope><name>getDesktopScaleFactor</name></member>
       <member refid="classjuce_1_1ListBoxModel_1ac7df3fc6e06a317f1665a4bf3db36526" prot="private" virt="virtual"><scope>BranchView::ListPane</scope><name>getDragSourceDescription</name></member>
-      <member refid="classjam_1_1PaneComponent_1ae774bcf4a24a2424dbfb3a12df68cf09" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>getEdge</name></member>
+      <member refid="classjam_1_1PaneComponent_1a02e3b3e93dc9de89d5802bb2e432b0e3" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>getEdge</name></member>
       <member refid="classjuce_1_1Component_1a61746e7e6eed7a9b1c906f62863f373d" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>getExplicitFocusOrder</name></member>
       <member refid="classjuce_1_1Component_1a5b7a932d5731db79424fbc8acd247805" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>getHeight</name></member>
       <member refid="classjuce_1_1Component_1a88e09219d4ea9e02d35e519910d6c2ef" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>getHelpText</name></member>
@@ -821,13 +831,13 @@
       <member refid="classjuce_1_1Component_1a0158694e8f42b7cbe83071d319f472d5" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>moveKeyboardFocusToSibling</name></member>
       <member refid="class_branch_view_1_1_list_pane_1a06b7b1840219c95f03e8a16d03aae25b" prot="private" virt="non-virtual"><scope>BranchView::ListPane</scope><name>moveSelection</name></member>
       <member refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6da5d007feb8a19f1323315536e3e119aa6" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>outlineColourId</name></member>
-      <member refid="classjam_1_1OwnedComponent_1a5c9c9d8979e96001f9a6875cd37bd2ad" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>OwnedComponent</name></member>
+      <member refid="classjam_1_1OwnedComponent_1aa078a9af322222a2930b3a8787b00b91" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>OwnedComponent</name></member>
       <member refid="classjam_1_1OwnedComponent_1a9ace6ee541f3ac5a11c84d65b16d693a" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>OwnedComponent</name></member>
       <member refid="classjam_1_1PaneComponent_1a3cc88b058f70c78a382d5276ac45e843" prot="public" virt="virtual"><scope>BranchView::ListPane</scope><name>paint</name></member>
       <member refid="classjuce_1_1Component_1a04cb5e9c37e2c043d5ebad5d7708aac9" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>paintEntireComponent</name></member>
       <member refid="class_branch_view_1_1_list_pane_1a7fd2859ee8c389dbb56a826d73102b49" prot="private" virt="virtual"><scope>BranchView::ListPane</scope><name>paintListBoxItem</name></member>
       <member refid="classjuce_1_1Component_1a41c4182ac0b65c685145e270cf70b287" prot="public" virt="virtual"><scope>BranchView::ListPane</scope><name>paintOverChildren</name></member>
-      <member refid="classjam_1_1PaneComponent_1a22550c599d596267655975cd4e388eab" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>PaneComponent</name></member>
+      <member refid="classjam_1_1PaneComponent_1a97abd7687ce5e0267f7817c82f016884" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>PaneComponent</name></member>
       <member refid="classjam_1_1PaneComponent_1a9ba85c6a8282afff08cc4d777a65b06d" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>PaneComponent</name></member>
       <member refid="classjuce_1_1Component_1ac7d4178571f7cfb6087175ccaf295a94" prot="public" virt="virtual"><scope>BranchView::ListPane</scope><name>parentHierarchyChanged</name></member>
       <member refid="classjuce_1_1Component_1a57ddce458149e0c61b5dc30bcde65bc7" prot="public" virt="virtual"><scope>BranchView::ListPane</scope><name>parentSizeChanged</name></member>
@@ -851,7 +861,6 @@
       <member refid="classjuce_1_1Component_1a2941de5459d6e640ac1e7657517c0553" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>repaint</name></member>
       <member refid="class_branch_view_1_1_list_pane_1a76a1f4218884ca2a574f8796a1c36068" prot="public" virt="virtual"><scope>BranchView::ListPane</scope><name>resized</name></member>
       <member refid="classjuce_1_1ListBoxModel_1a0de9c01b9e05e8749de82a204df801f5" prot="private" virt="virtual"><scope>BranchView::ListPane</scope><name>returnKeyPressed</name></member>
-      <member refid="class_branch_view_1_1_list_pane_1aa734b1ac7e884a982c150df74556334a" prot="private" virt="non-virtual"><scope>BranchView::ListPane</scope><name>rowHeight</name></member>
       <member refid="classjuce_1_1Component_1aa3901d48aea078a30bfdf63f3652ac42" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>runModalLoop</name></member>
       <member refid="classjam_1_1PaneComponent_1a027ec2cccabd8e63cc227366f89ce711" prot="private" virt="non-virtual"><scope>BranchView::ListPane</scope><name>segment</name></member>
       <member refid="class_branch_view_1_1_list_pane_1ac204212fe140fed4a65ac5946a33ce2c" prot="private" virt="virtual"><scope>BranchView::ListPane</scope><name>selectedRowsChanged</name></member>
@@ -859,6 +868,9 @@
       <member refid="classjuce_1_1Component_1a25a51c7896cf01093ff7af26ed0f3ec7" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setAccessible</name></member>
       <member refid="classjuce_1_1Component_1a78f5c06806c3d0cc9a3330b16e1cee7f" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setAlpha</name></member>
       <member refid="classjuce_1_1Component_1a7f2af71c2c981fb7c43d7262563d185f" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setAlwaysOnTop</name></member>
+      <member refid="classjam_1_1PaneComponent_1a7725f229db1dd17c6e77668dad71283b" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setBottomLabel</name></member>
+      <member refid="classjam_1_1PaneComponent_1ac55b30a7ebaa542ccbbcb6f543003849" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setBottomLeftLabel</name></member>
+      <member refid="classjam_1_1PaneComponent_1a82318f0e4e8c239a4fea84d3b32e397e" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setBottomRightLabel</name></member>
       <member refid="classjuce_1_1Component_1ab0878fbc1094b820133124bdd2452630" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setBounds</name></member>
       <member refid="classjuce_1_1Component_1a7a916faf0263292e88d89419ff709239" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setBounds</name></member>
       <member refid="classjuce_1_1Component_1a288e82a5acae9c1389e594a1f1832e76" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setBoundsInset</name></member>
@@ -896,8 +908,11 @@
       <member refid="classjuce_1_1Component_1a16cfaf51a53a0189ea7570e48eb8eb61" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setRepaintsOnMouseActivity</name></member>
       <member refid="classjuce_1_1Component_1ab11f2db9935bf7a7c1e2661007ffdeb7" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setSize</name></member>
       <member refid="classjuce_1_1Component_1a51b89d7bd4d43ef495f21ceab8c008e6" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setTitle</name></member>
+      <member refid="classjam_1_1PaneComponent_1a86ff7f706e22a3ad5cca5fc9c3125bde" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setTopLabel</name></member>
+      <member refid="classjam_1_1PaneComponent_1a7ea9d2d19ee6ba80803b3bab5797a7a9" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setTopLeftLabel</name></member>
       <member refid="classjuce_1_1Component_1add1c618e3d0e20b9e62869a66002325d" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setTopLeftPosition</name></member>
       <member refid="classjuce_1_1Component_1a0661a33109295bb9e08412a7334e7db8" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setTopLeftPosition</name></member>
+      <member refid="classjam_1_1PaneComponent_1a2fd8cea92e0dd8e93ae72598c8e39f27" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setTopRightLabel</name></member>
       <member refid="classjuce_1_1Component_1a754ab9b1b4d61c3a336c3d59e64c12fc" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setTopRightPosition</name></member>
       <member refid="classjuce_1_1Component_1a90974e83bd3d35520231ed8912cca171" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setTopRightPosition</name></member>
       <member refid="classjuce_1_1Component_1a10e1f90d330f51fcc2010219c02051c9" prot="public" virt="non-virtual"><scope>BranchView::ListPane</scope><name>setTransform</name></member>

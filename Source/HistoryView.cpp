@@ -1,7 +1,7 @@
 #include "HistoryView.h"
 
 HistoryView::HistoryView (TITModel& modelToUse,
-                          jam::Registry::Getters& patchGetters,
+                          jam::TerminalProcessor::Getters& patchGetters,
                           jam::Registry::Events& patchEvents)
     : jam::MatrixComponent (modelToUse, modelToUse.state.getOrCreateChildWithName (jam::Identifier::toType (Id::historyMatrix).toJuceIdentifier(), nullptr))
     , searchBar (modelToUse.state.getPropertyAsValue (Id::filterText.toJuceIdentifier(), nullptr), getLookAndFeel())

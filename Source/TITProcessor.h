@@ -46,7 +46,7 @@ public:
      * @brief Returns the console PTY getter registry for `jam::ConsoleView`.
      * @return Reference to `TITGitProcessor::console`'s getter registry.
      */
-    jam::Registry::Getters& getConsoleGetters() noexcept;
+    jam::TerminalProcessor::Getters& getConsoleGetters() noexcept;
 
     /**
      * @brief Returns the console PTY event bus for `jam::ConsoleView`.
@@ -58,7 +58,7 @@ public:
      * @brief Returns the patch PTY getter registry for `ViewerPane`.
      * @return Reference to `TITGitProcessor::patch`'s getter registry.
      */
-    jam::Registry::Getters& getPatchGetters() noexcept;
+    jam::TerminalProcessor::Getters& getPatchGetters() noexcept;
 
     /**
      * @brief Returns the patch PTY event bus for `ViewerPane`.
@@ -70,7 +70,7 @@ public:
      * @param index  Zero-based conflict version index (`0` = base, `1` = ours, `2` = theirs).
      * @return Reference to the version PTY chain's getter registry.
      */
-    jam::Registry::Getters& getVersionGetters (int index) noexcept;
+    jam::TerminalProcessor::Getters& getVersionGetters (int index) noexcept;
 
     /**
      * @brief Returns the event bus for conflict version pane @p index.

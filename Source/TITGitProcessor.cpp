@@ -183,7 +183,8 @@ void TITGitProcessor::addJob()
     directoryGeneration.fetch_add (1, std::memory_order_acq_rel);
     model.storeValue (titTag, Id::isCacheReady, 0);
     model.storeValue (jam::Identifier::toType (Id::history), Id::numCommits, 0);
-    pool.addJob ([this, directory = juce::File { model.state[Id::directory.toJuceIdentifier()].toString() }, count = jam::String { ConfigModel::getInstance()->getPreference (Id::historyCount).toString() }]
+    const auto generation { directoryGeneration.load (std::memory_order_acquire) };
+    pool.addJob ([this, generation, directory = juce::File { model.state[Id::directory.toJuceIdentifier()].toString() }, count = jam::String { ConfigModel::getInstance()->getPreference (Id::historyCount).toString() }]
     {
         const bool hasGitDirectory { directory.getChildFile (files::gitDirectory.toString().toJuceString()).exists() };
         auto historyFuture { std::async (std::launch::async, [this, directory, count, hasGitDirectory]
@@ -195,15 +196,18 @@ void TITGitProcessor::addJob()
 
         const auto historyText { historyFuture.get() };
 
-        if (model.getParameter<jam::Parameter<int>> (gitTag, Id::operation)->getValue() != map::Operation::notRepo)
+        if (directoryGeneration.load (std::memory_order_acquire) == generation)
         {
-            if (model.getParameter<jam::Parameter<int>> (gitTag, Id::workingTree)->getValue() == map::WorkingTree::dirty)
-                addUnsavedChanges (directory);
+            if (model.getParameter<jam::Parameter<int>> (gitTag, Id::operation)->getValue() != map::Operation::notRepo)
+            {
+                if (model.getParameter<jam::Parameter<int>> (gitTag, Id::workingTree)->getValue() == map::WorkingTree::dirty)
+                    addUnsavedChanges (directory);
 
-            addCommits (historyText, {}, text::Git::showPatch, {});
+                addCommits (historyText, {}, text::Git::showPatch, {});
+            }
+
+            addRecord (recordLevel, jam::Identifier::toType (Id::history), {});
         }
-
-        addRecord (recordLevel, jam::Identifier::toType (Id::history), {});
     });
 }
 
@@ -397,11 +401,18 @@ void TITGitProcessor::setRecords()
 
 void TITGitProcessor::registerFeedCompletion()
 {
-    for (const auto& type : { Id::history, Id::reading, Id::conflict, Id::branches, Id::rebase, Id::allFiles })
+    for (const auto& type : { Id::reading, Id::conflict, Id::branches, Id::rebase, Id::allFiles })
         feedCompletion.add (jam::Identifier::toType (type), [this] (const jam::Identifier& id)
         {
             setChildren (model.state.getChildWithName (id.toJuceIdentifier()), pendingRecords);
         });
+
+    feedCompletion.add (jam::Identifier::toType (Id::history), [this] (const jam::Identifier& id)
+    {
+        setChildren (model.state.getChildWithName (id.toJuceIdentifier()), pendingRecords);
+        model.storeValue (titTag, Id::isCacheReady, 1);
+        model.flush();
+    });
 
     feedCompletion.add (jam::Identifier::toType (Id::metadataStub), [this] (const jam::Identifier&)
     {

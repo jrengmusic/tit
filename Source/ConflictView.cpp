@@ -78,7 +78,7 @@ private:
             const bool isMarked { static_cast<int> (file.getProperty (Id::selectedIndex.toJuceIdentifier(), -1)) >= 0 };
 
             style.drawListRow (g, { 0, 0, juce::jmax (0, width - gap), height }, path, mark,
-                               isMarked ? map::ColourId::consoleSuccessColourId : map::ColourId::paneComponentOutlineColourId,
+                               isMarked ? map::TerminalColourId::consoleSuccessColourId : map::ColourId::paneComponentOutlineColourId,
                                rowIsSelected and hasKeyboardFocus (true), false);
         }
     }
@@ -144,7 +144,7 @@ class ConflictView::VersionPane : public jam::PaneComponent,
 {
 public:
     VersionPane (jam::Model& modelToUse, juce::ValueTree parentState, jam::UUID uuid,
-                 int versionIndexToUse, jam::Registry::Getters& getters, jam::Registry::Events& events)
+                 int versionIndexToUse, jam::TerminalProcessor::Getters& getters, jam::Registry::Events& events)
         : jam::PaneComponent (modelToUse, parentState, jam::Identifier::toType (Id::conflict), uuid)
         , versionIndex (versionIndexToUse)
         , consoleView (modelToUse.state.getChildWithName (jam::Identifier::toType (getStageId (versionIndexToUse)).toJuceIdentifier()),
@@ -154,7 +154,7 @@ public:
     }
 
     VersionPane (jam::Model& modelToUse, juce::ValueTree existingState,
-                 int versionIndexToUse, jam::Registry::Getters& getters, jam::Registry::Events& events)
+                 int versionIndexToUse, jam::TerminalProcessor::Getters& getters, jam::Registry::Events& events)
         : jam::PaneComponent (modelToUse, existingState)
         , versionIndex (versionIndexToUse)
         , consoleView (modelToUse.state.getChildWithName (jam::Identifier::toType (getStageId (versionIndexToUse)).toJuceIdentifier()),

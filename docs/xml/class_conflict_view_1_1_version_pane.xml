@@ -17,11 +17,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ConflictView.cpp" line="260" column="9" bodyfile="ConflictView.cpp" bodystart="260" bodyend="-1"/>
-        <referencedby refid="class_conflict_view_1_1_version_pane_1a257243e98f7b4ac75812ac4d00ab64c4" compoundref="_conflict_view_8cpp" startline="211" endline="221">focusGained</referencedby>
-        <referencedby refid="class_conflict_view_1_1_version_pane_1acc7f494f8a4acc6f1516233d1f348bd2" compoundref="_conflict_view_8cpp" startline="251" endline="258">setTitle</referencedby>
-        <referencedby refid="class_conflict_view_1_1_version_pane_1ad63f80be0f2307ac5a553b499da779fd" compoundref="_conflict_view_8cpp" startline="189" endline="198">VersionPane</referencedby>
-        <referencedby refid="class_conflict_view_1_1_version_pane_1aafbdf617eead3121e89c0749b5466c68" compoundref="_conflict_view_8cpp" startline="178" endline="187">VersionPane</referencedby>
+        <location file="ConflictView.cpp" line="226" column="9" bodyfile="ConflictView.cpp" bodystart="226" bodyend="-1"/>
+        <referencedby refid="class_conflict_view_1_1_version_pane_1a257243e98f7b4ac75812ac4d00ab64c4" compoundref="_conflict_view_8cpp" startline="177" endline="187">focusGained</referencedby>
+        <referencedby refid="class_conflict_view_1_1_version_pane_1acc7f494f8a4acc6f1516233d1f348bd2" compoundref="_conflict_view_8cpp" startline="217" endline="224">setTitle</referencedby>
+        <referencedby refid="class_conflict_view_1_1_version_pane_1a7220652e4235cfcf9efcb416bcfc1935" compoundref="_conflict_view_8cpp" startline="156" endline="164">VersionPane</referencedby>
+        <referencedby refid="class_conflict_view_1_1_version_pane_1a46ae5f8f01a90169644b4048e1e0719f" compoundref="_conflict_view_8cpp" startline="146" endline="154">VersionPane</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_conflict_view_1_1_version_pane_1af665632fb6f21decddec51b42a9d63cc" prot="private" static="no" mutable="no">
         <type>jam::ConsoleView</type>
@@ -35,19 +35,19 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ConflictView.cpp" line="261" column="22" bodyfile="ConflictView.cpp" bodystart="261" bodyend="-1"/>
-        <referencedby refid="class_conflict_view_1_1_version_pane_1a257243e98f7b4ac75812ac4d00ab64c4" compoundref="_conflict_view_8cpp" startline="211" endline="221">focusGained</referencedby>
-        <referencedby refid="class_conflict_view_1_1_version_pane_1a0fc477ccc09b2df78f4e444fb6be9199" compoundref="_conflict_view_8cpp" startline="230" endline="237">initialise</referencedby>
-        <referencedby refid="class_conflict_view_1_1_version_pane_1a0e70b8af3d36ceafb69cd19ee166a254" compoundref="_conflict_view_8cpp" startline="205" endline="209">resized</referencedby>
-        <referencedby refid="class_conflict_view_1_1_version_pane_1ad63f80be0f2307ac5a553b499da779fd" compoundref="_conflict_view_8cpp" startline="189" endline="198">VersionPane</referencedby>
-        <referencedby refid="class_conflict_view_1_1_version_pane_1aafbdf617eead3121e89c0749b5466c68" compoundref="_conflict_view_8cpp" startline="178" endline="187">VersionPane</referencedby>
+        <location file="ConflictView.cpp" line="227" column="22" bodyfile="ConflictView.cpp" bodystart="227" bodyend="-1"/>
+        <referencedby refid="class_conflict_view_1_1_version_pane_1a257243e98f7b4ac75812ac4d00ab64c4" compoundref="_conflict_view_8cpp" startline="177" endline="187">focusGained</referencedby>
+        <referencedby refid="class_conflict_view_1_1_version_pane_1a0fc477ccc09b2df78f4e444fb6be9199" compoundref="_conflict_view_8cpp" startline="196" endline="203">initialise</referencedby>
+        <referencedby refid="class_conflict_view_1_1_version_pane_1a0e70b8af3d36ceafb69cd19ee166a254" compoundref="_conflict_view_8cpp" startline="171" endline="175">resized</referencedby>
+        <referencedby refid="class_conflict_view_1_1_version_pane_1a7220652e4235cfcf9efcb416bcfc1935" compoundref="_conflict_view_8cpp" startline="156" endline="164">VersionPane</referencedby>
+        <referencedby refid="class_conflict_view_1_1_version_pane_1a46ae5f8f01a90169644b4048e1e0719f" compoundref="_conflict_view_8cpp" startline="146" endline="154">VersionPane</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="class_conflict_view_1_1_version_pane_1aafbdf617eead3121e89c0749b5466c68" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="class_conflict_view_1_1_version_pane_1a46ae5f8f01a90169644b4048e1e0719f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
         <definition>ConflictView::VersionPane::VersionPane</definition>
-        <argsstring>(jam::Model &amp;modelToUse, juce::ValueTree parentState, jam::UUID uuid, int versionIndexToUse, jam::RunProcessor &amp;chain)</argsstring>
+        <argsstring>(jam::Model &amp;modelToUse, juce::ValueTree parentState, jam::UUID uuid, int versionIndexToUse, jam::TerminalProcessor::Getters &amp;getters, jam::Registry::Events &amp;events)</argsstring>
         <name>VersionPane</name>
         <qualifiedname>ConflictView::VersionPane::VersionPane</qualifiedname>
         <param>
@@ -67,8 +67,12 @@
           <declname>versionIndexToUse</declname>
         </param>
         <param>
-          <type>jam::RunProcessor &amp;</type>
-          <declname>chain</declname>
+          <type><ref refid="classjam_1_1TerminalProcessor_1ad63e8b45c620e6634072ef1ffa7b2cb5" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalProcessor::Getters</ref> &amp;</type>
+          <declname>getters</declname>
+        </param>
+        <param>
+          <type><ref refid="classjam_1_1Registry_1a2dc4882aa942d5ea07dc7c47e889c077" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Registry::Events</ref> &amp;</type>
+          <declname>events</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -76,17 +80,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ConflictView.cpp" line="178" column="5" bodyfile="ConflictView.cpp" bodystart="178" bodyend="187"/>
-        <references refid="class_conflict_view_1_1_version_pane_1af665632fb6f21decddec51b42a9d63cc" compoundref="_conflict_view_8cpp" startline="261">consoleView</references>
-        <references refid="class_conflict_view_1_1_version_pane_1a5eddc88ff99b415478dc73c98d01ff03" compoundref="_conflict_view_8cpp" startline="224" endline="228">getStageId</references>
-        <references refid="class_conflict_view_1_1_version_pane_1a0fc477ccc09b2df78f4e444fb6be9199" compoundref="_conflict_view_8cpp" startline="230" endline="237">initialise</references>
-        <references refid="classjam_1_1PaneComponent_1a22550c599d596267655975cd4e388eab">jam::PaneComponent::PaneComponent</references>
-        <references refid="class_conflict_view_1_1_version_pane_1abf0b9c79ef909cb9a048dd72cb67c89f" compoundref="_conflict_view_8cpp" startline="260">versionIndex</references>
+        <location file="ConflictView.cpp" line="146" column="5" bodyfile="ConflictView.cpp" bodystart="146" bodyend="154"/>
+        <references refid="class_conflict_view_1_1_version_pane_1af665632fb6f21decddec51b42a9d63cc" compoundref="_conflict_view_8cpp" startline="227">consoleView</references>
+        <references refid="class_conflict_view_1_1_version_pane_1acd6e40c09e4ad9ba12849890bb9c0b03" compoundref="_conflict_view_8cpp" startline="190" endline="194">getStageId</references>
+        <references refid="class_conflict_view_1_1_version_pane_1a0fc477ccc09b2df78f4e444fb6be9199" compoundref="_conflict_view_8cpp" startline="196" endline="203">initialise</references>
+        <references refid="classjam_1_1PaneComponent_1a97abd7687ce5e0267f7817c82f016884">jam::PaneComponent::PaneComponent</references>
+        <references refid="class_conflict_view_1_1_version_pane_1abf0b9c79ef909cb9a048dd72cb67c89f" compoundref="_conflict_view_8cpp" startline="226">versionIndex</references>
       </memberdef>
-      <memberdef kind="function" id="class_conflict_view_1_1_version_pane_1ad63f80be0f2307ac5a553b499da779fd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="class_conflict_view_1_1_version_pane_1a7220652e4235cfcf9efcb416bcfc1935" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
         <definition>ConflictView::VersionPane::VersionPane</definition>
-        <argsstring>(jam::Model &amp;modelToUse, juce::ValueTree existingState, int versionIndexToUse, jam::RunProcessor &amp;chain)</argsstring>
+        <argsstring>(jam::Model &amp;modelToUse, juce::ValueTree existingState, int versionIndexToUse, jam::TerminalProcessor::Getters &amp;getters, jam::Registry::Events &amp;events)</argsstring>
         <name>VersionPane</name>
         <qualifiedname>ConflictView::VersionPane::VersionPane</qualifiedname>
         <param>
@@ -102,8 +106,12 @@
           <declname>versionIndexToUse</declname>
         </param>
         <param>
-          <type>jam::RunProcessor &amp;</type>
-          <declname>chain</declname>
+          <type><ref refid="classjam_1_1TerminalProcessor_1ad63e8b45c620e6634072ef1ffa7b2cb5" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::TerminalProcessor::Getters</ref> &amp;</type>
+          <declname>getters</declname>
+        </param>
+        <param>
+          <type><ref refid="classjam_1_1Registry_1a2dc4882aa942d5ea07dc7c47e889c077" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Registry::Events</ref> &amp;</type>
+          <declname>events</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -111,12 +119,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ConflictView.cpp" line="189" column="5" bodyfile="ConflictView.cpp" bodystart="189" bodyend="198"/>
-        <references refid="class_conflict_view_1_1_version_pane_1af665632fb6f21decddec51b42a9d63cc" compoundref="_conflict_view_8cpp" startline="261">consoleView</references>
-        <references refid="class_conflict_view_1_1_version_pane_1a5eddc88ff99b415478dc73c98d01ff03" compoundref="_conflict_view_8cpp" startline="224" endline="228">getStageId</references>
-        <references refid="class_conflict_view_1_1_version_pane_1a0fc477ccc09b2df78f4e444fb6be9199" compoundref="_conflict_view_8cpp" startline="230" endline="237">initialise</references>
-        <references refid="classjam_1_1PaneComponent_1a22550c599d596267655975cd4e388eab">jam::PaneComponent::PaneComponent</references>
-        <references refid="class_conflict_view_1_1_version_pane_1abf0b9c79ef909cb9a048dd72cb67c89f" compoundref="_conflict_view_8cpp" startline="260">versionIndex</references>
+        <location file="ConflictView.cpp" line="156" column="5" bodyfile="ConflictView.cpp" bodystart="156" bodyend="164"/>
+        <references refid="class_conflict_view_1_1_version_pane_1af665632fb6f21decddec51b42a9d63cc" compoundref="_conflict_view_8cpp" startline="227">consoleView</references>
+        <references refid="class_conflict_view_1_1_version_pane_1acd6e40c09e4ad9ba12849890bb9c0b03" compoundref="_conflict_view_8cpp" startline="190" endline="194">getStageId</references>
+        <references refid="class_conflict_view_1_1_version_pane_1a0fc477ccc09b2df78f4e444fb6be9199" compoundref="_conflict_view_8cpp" startline="196" endline="203">initialise</references>
+        <references refid="classjam_1_1PaneComponent_1a97abd7687ce5e0267f7817c82f016884">jam::PaneComponent::PaneComponent</references>
+        <references refid="class_conflict_view_1_1_version_pane_1abf0b9c79ef909cb9a048dd72cb67c89f" compoundref="_conflict_view_8cpp" startline="226">versionIndex</references>
       </memberdef>
       <memberdef kind="function" id="class_conflict_view_1_1_version_pane_1a0f62ee32672bdfe80c1611f0a3a2ea90" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -130,7 +138,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ConflictView.cpp" line="200" column="5" bodyfile="ConflictView.cpp" bodystart="200" bodyend="203"/>
+        <location file="ConflictView.cpp" line="166" column="5" bodyfile="ConflictView.cpp" bodystart="166" bodyend="169"/>
         <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
         <references refid="classjuce_1_1ValueTree_1adb77c358216105c3b9c695269025a909">juce::ValueTree::removeListener</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
@@ -148,8 +156,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ConflictView.cpp" line="205" column="10" bodyfile="ConflictView.cpp" bodystart="205" bodyend="209"/>
-        <references refid="class_conflict_view_1_1_version_pane_1af665632fb6f21decddec51b42a9d63cc" compoundref="_conflict_view_8cpp" startline="261">consoleView</references>
+        <location file="ConflictView.cpp" line="171" column="10" bodyfile="ConflictView.cpp" bodystart="171" bodyend="175"/>
+        <references refid="class_conflict_view_1_1_version_pane_1af665632fb6f21decddec51b42a9d63cc" compoundref="_conflict_view_8cpp" startline="227">consoleView</references>
         <references refid="classjam_1_1PaneComponent_1aa2f98602e5de8731ef435da1db0e7f5f">jam::PaneComponent::getContentBounds</references>
         <references refid="classjam_1_1PaneComponent_1aaa56e52c9257cb73b80b40b144da948e">jam::PaneComponent::resized</references>
       </memberdef>
@@ -170,22 +178,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ConflictView.cpp" line="211" column="10" bodyfile="ConflictView.cpp" bodystart="211" bodyend="221"/>
-        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fae069d706ab704fbac2e0b5520d03807a" compoundref="_identifiers_8h" startline="379">map::ConflictPane::base</references>
-        <references refid="class_conflict_view_1_1_version_pane_1af665632fb6f21decddec51b42a9d63cc" compoundref="_conflict_view_8cpp" startline="261">consoleView</references>
-        <references refid="namespaceId_1ae2fa470e662b7e61c0c36e56e37edacd">Id::focusedPane</references>
+        <location file="ConflictView.cpp" line="177" column="10" bodyfile="ConflictView.cpp" bodystart="177" bodyend="187"/>
+        <references refid="structmap_1_1_conflict_pane_1a3f1a7d014317841ec259c15ecdf06a7fae069d706ab704fbac2e0b5520d03807a" compoundref="_identifiers_8h" startline="387">map::ConflictPane::base</references>
+        <references refid="class_conflict_view_1_1_version_pane_1af665632fb6f21decddec51b42a9d63cc" compoundref="_conflict_view_8cpp" startline="227">consoleView</references>
+        <references refid="namespaceId_1a1d7503b21dc83054f172bd0d4105d000">Id::focusedPane</references>
         <references refid="classjam_1_1PaneComponent_1ab9b78578c5a48794d2df689fbdbaf03a">jam::PaneComponent::focusGained</references>
         <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
         <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
         <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
-        <references refid="class_conflict_view_1_1_version_pane_1abf0b9c79ef909cb9a048dd72cb67c89f" compoundref="_conflict_view_8cpp" startline="260">versionIndex</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
+        <references refid="class_conflict_view_1_1_version_pane_1abf0b9c79ef909cb9a048dd72cb67c89f" compoundref="_conflict_view_8cpp" startline="226">versionIndex</references>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="class_conflict_view_1_1_version_pane_1a5eddc88ff99b415478dc73c98d01ff03" prot="private" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
-        <definition>static const juce::Identifier &amp; ConflictView::VersionPane::getStageId</definition>
+      <memberdef kind="function" id="class_conflict_view_1_1_version_pane_1acd6e40c09e4ad9ba12849890bb9c0b03" prot="private" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref> &amp;</type>
+        <definition>static const jam::Identifier &amp; ConflictView::VersionPane::getStageId</definition>
         <argsstring>(int index) noexcept</argsstring>
         <name>getStageId</name>
         <qualifiedname>ConflictView::VersionPane::getStageId</qualifiedname>
@@ -199,14 +208,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ConflictView.cpp" line="224" column="35" bodyfile="ConflictView.cpp" bodystart="224" bodyend="228"/>
-        <references refid="namespaceId_1a8006424465e298e80c8ac50a7299e845" compoundref="_generated_8cpp" startline="81" endline="81">Id::base</references>
+        <location file="ConflictView.cpp" line="190" column="34" bodyfile="ConflictView.cpp" bodystart="190" bodyend="194"/>
+        <references refid="namespaceId_1afe847b657e5f204ce2894fda6daa815a" compoundref="_generated_8cpp" startline="79" endline="79">Id::base</references>
         <references refid="namespacejuce_1a595f2864812b76f88ed833402d0dfc93">juce::jlimit</references>
-        <references refid="class_t_i_t_git_processor_1a3f25c1b2806d21893e236b7c6bbf120d" compoundref="_t_i_t_git_processor_8h" startline="21" endline="21">TITGitProcessor::numVersions</references>
-        <references refid="namespaceId_1ab7862d63577bf46b1f511b130266fb38" compoundref="_generated_8cpp" startline="82" endline="82">Id::ours</references>
-        <references refid="namespaceId_1aa7c5dd0deb7d402fbe8769e2f21bc780" compoundref="_generated_8cpp" startline="83" endline="83">Id::theirs</references>
-        <referencedby refid="class_conflict_view_1_1_version_pane_1ad63f80be0f2307ac5a553b499da779fd" compoundref="_conflict_view_8cpp" startline="189" endline="198">VersionPane</referencedby>
-        <referencedby refid="class_conflict_view_1_1_version_pane_1aafbdf617eead3121e89c0749b5466c68" compoundref="_conflict_view_8cpp" startline="178" endline="187">VersionPane</referencedby>
+        <references refid="class_conflict_view_1a2c6d34966f93558d3a2b2e106b80a20f" compoundref="_conflict_view_8h" startline="19" endline="19">ConflictView::numVersions</references>
+        <references refid="namespaceId_1a5392eff32db8a29beadcc3052f7388b9" compoundref="_generated_8cpp" startline="80" endline="80">Id::ours</references>
+        <references refid="namespaceId_1a83c608adc15f0a2d1c609b5a6a3966f7" compoundref="_generated_8cpp" startline="81" endline="81">Id::theirs</references>
+        <referencedby refid="class_conflict_view_1_1_version_pane_1a7220652e4235cfcf9efcb416bcfc1935" compoundref="_conflict_view_8cpp" startline="156" endline="164">VersionPane</referencedby>
+        <referencedby refid="class_conflict_view_1_1_version_pane_1a46ae5f8f01a90169644b4048e1e0719f" compoundref="_conflict_view_8cpp" startline="146" endline="154">VersionPane</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -222,17 +231,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ConflictView.cpp" line="230" column="10" bodyfile="ConflictView.cpp" bodystart="230" bodyend="237"/>
+        <location file="ConflictView.cpp" line="196" column="10" bodyfile="ConflictView.cpp" bodystart="196" bodyend="203"/>
         <references refid="classjuce_1_1Component_1a7cc925a367e95b3807255f8b4a94dddd">juce::Component::addAndMakeVisible</references>
         <references refid="classjuce_1_1ValueTree_1a91ef4df4f2007e83b137a65b5ea59124">juce::ValueTree::addListener</references>
-        <references refid="class_conflict_view_1_1_version_pane_1af665632fb6f21decddec51b42a9d63cc" compoundref="_conflict_view_8cpp" startline="261">consoleView</references>
+        <references refid="class_conflict_view_1_1_version_pane_1af665632fb6f21decddec51b42a9d63cc" compoundref="_conflict_view_8cpp" startline="227">consoleView</references>
         <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
         <references refid="structmap_1_1EditorMode_1af67efbc764886fff6fe608ff83c3e853a759024efcddab973936f9d598d24cdb7">map::EditorMode::reader</references>
-        <references refid="class_conflict_view_1_1_version_pane_1acc7f494f8a4acc6f1516233d1f348bd2" compoundref="_conflict_view_8cpp" startline="251" endline="258">setTitle</references>
+        <references refid="class_conflict_view_1_1_version_pane_1acc7f494f8a4acc6f1516233d1f348bd2" compoundref="_conflict_view_8cpp" startline="217" endline="224">setTitle</references>
         <references refid="classjuce_1_1Component_1ab7ddcb4bf8a7c6534f6e1d9a22e6330b">juce::Component::setWantsKeyboardFocus</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
-        <referencedby refid="class_conflict_view_1_1_version_pane_1ad63f80be0f2307ac5a553b499da779fd" compoundref="_conflict_view_8cpp" startline="189" endline="198">VersionPane</referencedby>
-        <referencedby refid="class_conflict_view_1_1_version_pane_1aafbdf617eead3121e89c0749b5466c68" compoundref="_conflict_view_8cpp" startline="178" endline="187">VersionPane</referencedby>
+        <referencedby refid="class_conflict_view_1_1_version_pane_1a7220652e4235cfcf9efcb416bcfc1935" compoundref="_conflict_view_8cpp" startline="156" endline="164">VersionPane</referencedby>
+        <referencedby refid="class_conflict_view_1_1_version_pane_1a46ae5f8f01a90169644b4048e1e0719f" compoundref="_conflict_view_8cpp" startline="146" endline="154">VersionPane</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_conflict_view_1_1_version_pane_1ac53e9d69718d9d22af8b6dc6574f6624" prot="private" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -255,13 +264,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ConflictView.cpp" line="239" column="10" bodyfile="ConflictView.cpp" bodystart="239" bodyend="243"/>
-        <references refid="namespaceId_1ae464c3bb1cfa07795b079fd452b9232e" compoundref="_generated_8cpp" startline="75" endline="75">Id::conflict</references>
+        <location file="ConflictView.cpp" line="205" column="10" bodyfile="ConflictView.cpp" bodystart="205" bodyend="209"/>
+        <references refid="namespaceId_1a4f2814b502dde2b62367f73a3c04e193" compoundref="_generated_8cpp" startline="73" endline="73">Id::conflict</references>
         <references refid="classjuce_1_1ValueTree_1a21ae8143e7abb766a9a3b4961d74be2b">juce::ValueTree::hasType</references>
-        <references refid="namespaceId_1a87a14765b01e623627392462616f3b8d">Id::mode</references>
-        <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="57" endline="57">Id::selectedIndex</references>
-        <references refid="class_conflict_view_1_1_version_pane_1acc7f494f8a4acc6f1516233d1f348bd2" compoundref="_conflict_view_8cpp" startline="251" endline="258">setTitle</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <references refid="namespaceId_1a4eb643db5dff4fc93871408b171de512">Id::mode</references>
+        <references refid="namespaceId_1ae7569a260cf07733cc72fab731ead816" compoundref="_generated_8cpp" startline="56" endline="56">Id::selectedIndex</references>
+        <references refid="class_conflict_view_1_1_version_pane_1acc7f494f8a4acc6f1516233d1f348bd2" compoundref="_conflict_view_8cpp" startline="217" endline="224">setTitle</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
       </memberdef>
       <memberdef kind="function" id="class_conflict_view_1_1_version_pane_1a1e6391d1eee9b5a4c549987eef218bdf" prot="private" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -283,10 +293,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ConflictView.cpp" line="245" column="10" bodyfile="ConflictView.cpp" bodystart="245" bodyend="249"/>
-        <references refid="namespaceId_1ae464c3bb1cfa07795b079fd452b9232e" compoundref="_generated_8cpp" startline="75" endline="75">Id::conflict</references>
-        <references refid="class_conflict_view_1_1_version_pane_1acc7f494f8a4acc6f1516233d1f348bd2" compoundref="_conflict_view_8cpp" startline="251" endline="258">setTitle</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <location file="ConflictView.cpp" line="211" column="10" bodyfile="ConflictView.cpp" bodystart="211" bodyend="215"/>
+        <references refid="namespaceId_1a4f2814b502dde2b62367f73a3c04e193" compoundref="_generated_8cpp" startline="73" endline="73">Id::conflict</references>
+        <references refid="class_conflict_view_1_1_version_pane_1acc7f494f8a4acc6f1516233d1f348bd2" compoundref="_conflict_view_8cpp" startline="217" endline="224">setTitle</references>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
       </memberdef>
       <memberdef kind="function" id="class_conflict_view_1_1_version_pane_1acc7f494f8a4acc6f1516233d1f348bd2" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -300,22 +311,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ConflictView.cpp" line="251" column="10" bodyfile="ConflictView.cpp" bodystart="251" bodyend="258"/>
-        <references refid="namespaceId_1ae464c3bb1cfa07795b079fd452b9232e" compoundref="_generated_8cpp" startline="75" endline="75">Id::conflict</references>
+        <location file="ConflictView.cpp" line="217" column="10" bodyfile="ConflictView.cpp" bodystart="217" bodyend="224"/>
+        <references refid="classjam_1_1String_1a766a452ee9fc4e8cf0a477dc8e1ed8a7">jam::String::charToString</references>
+        <references refid="namespaceId_1a4f2814b502dde2b62367f73a3c04e193" compoundref="_generated_8cpp" startline="73" endline="73">Id::conflict</references>
         <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
         <references refid="classjam_1_1OwnedComponent_1a6ff53079c596e6a8295c1b7bc5bbbcc4">jam::OwnedComponent::model</references>
+        <references refid="structChars_1a4691bc69052e757e7325970098922899">Chars::newline</references>
         <references refid="classjuce_1_1Component_1a8a7b37be680ae337c88ea0d4c244d308">juce::Component::repaint</references>
-        <references refid="namespaceId_1a707df3d56a36ca535b582180d25ca1c1" compoundref="_generated_8cpp" startline="57" endline="57">Id::selectedIndex</references>
+        <references refid="namespaceId_1ae7569a260cf07733cc72fab731ead816" compoundref="_generated_8cpp" startline="56" endline="56">Id::selectedIndex</references>
         <references refid="classjuce_1_1Component_1a8a7af7334f6136ed745b82a1b55d93d1">juce::Component::setName</references>
         <references refid="classjam_1_1Model_1aef4cd7ff33d3393980f2d12217e49857">jam::Model::state</references>
-        <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <references refid="classjuce_1_1String_1a104293243d3705433aba984bfe16c483">juce::String::upToFirstOccurrenceOf</references>
-        <references refid="namespaceId_1aa31dd51a36cc1b369f63f498441108e8">Id::value</references>
-        <references refid="class_conflict_view_1_1_version_pane_1abf0b9c79ef909cb9a048dd72cb67c89f" compoundref="_conflict_view_8cpp" startline="260">versionIndex</references>
-        <referencedby refid="class_conflict_view_1_1_version_pane_1a0fc477ccc09b2df78f4e444fb6be9199" compoundref="_conflict_view_8cpp" startline="230" endline="237">initialise</referencedby>
-        <referencedby refid="class_conflict_view_1_1_version_pane_1a1e6391d1eee9b5a4c549987eef218bdf" compoundref="_conflict_view_8cpp" startline="245" endline="249">valueTreeChildAdded</referencedby>
-        <referencedby refid="class_conflict_view_1_1_version_pane_1ac53e9d69718d9d22af8b6dc6574f6624" compoundref="_conflict_view_8cpp" startline="239" endline="243">valueTreePropertyChanged</referencedby>
+        <references refid="classjam_1_1Identifier_1abfa7d2069a99c58e8e7472c5e1b9e402">jam::Identifier::toJuceIdentifier</references>
+        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <references refid="classjam_1_1String_1aeed432af3b2392c83cdc36c8c6bd24b8">jam::String::upTo</references>
+        <references refid="namespaceId_1a09bc1f12824822c3cb3289088e11af70">Id::value</references>
+        <references refid="class_conflict_view_1_1_version_pane_1abf0b9c79ef909cb9a048dd72cb67c89f" compoundref="_conflict_view_8cpp" startline="226">versionIndex</references>
+        <referencedby refid="class_conflict_view_1_1_version_pane_1a0fc477ccc09b2df78f4e444fb6be9199" compoundref="_conflict_view_8cpp" startline="196" endline="203">initialise</referencedby>
+        <referencedby refid="class_conflict_view_1_1_version_pane_1a1e6391d1eee9b5a4c549987eef218bdf" compoundref="_conflict_view_8cpp" startline="211" endline="215">valueTreeChildAdded</referencedby>
+        <referencedby refid="class_conflict_view_1_1_version_pane_1ac53e9d69718d9d22af8b6dc6574f6624" compoundref="_conflict_view_8cpp" startline="205" endline="209">valueTreePropertyChanged</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -375,29 +389,61 @@
         <childnode refid="10" relation="usage">
           <edgelabel>entries</edgelabel>
         </childnode>
-        <childnode refid="11" relation="usage">
+        <childnode refid="12" relation="usage">
           <edgelabel>types</edgelabel>
         </childnode>
       </node>
-      <node id="18">
-        <label>jam::HashMap&lt; int, juce::Justification &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="17">
-        <label>jam::HashMap&lt; int, std::unique_ptr&lt; jam::ButtonMenu &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
       <node id="11">
-        <label>jam::HashMap&lt; juce::Identifier, jam::AnyMap::Trait &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <label>jam::Array&lt; Bucket &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
       </node>
       <node id="14">
-        <label>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; ParameterAdapter &gt; &gt; &gt;</label>
+        <label>jam::CriticalSection</label>
+        <link refid="classjam_1_1CriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="15" relation="usage">
+          <edgelabel>mutex</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>jam::DummyCriticalSection</label>
+        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="20">
+        <label>jam::HashMap&lt; int, juce::Justification &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="19">
+        <label>jam::HashMap&lt; int, std::unique_ptr&lt; jam::ButtonMenu &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="12">
+        <label>jam::HashMap&lt; jam::Identifier, jam::AnyMap::Trait &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="16">
+        <label>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, std::unique_ptr&lt; ParameterAdapter &gt; &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
       <node id="10">
-        <label>jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; void, Deleter &gt; &gt;</label>
+        <label>jam::HashMap&lt; jam::Identifier, std::unique_ptr&lt; void, Deleter &gt; &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
       <node id="6">
         <label>jam::Model</label>
@@ -407,13 +453,13 @@
         <childnode refid="8" relation="usage">
           <edgelabel>params</edgelabel>
         </childnode>
-        <childnode refid="12" relation="usage">
+        <childnode refid="13" relation="usage">
           <edgelabel>state</edgelabel>
         </childnode>
-        <childnode refid="13" relation="usage">
+        <childnode refid="14" relation="usage">
           <edgelabel>valueTreeChanging</edgelabel>
         </childnode>
-        <childnode refid="14" relation="usage">
+        <childnode refid="16" relation="usage">
           <edgelabel>adapters</edgelabel>
         </childnode>
       </node>
@@ -431,20 +477,20 @@
         <link refid="classjam_1_1PaneComponent" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="3" relation="public-inheritance">
         </childnode>
-        <childnode refid="15" relation="usage">
+        <childnode refid="17" relation="usage">
           <edgelabel>segment</edgelabel>
         </childnode>
-        <childnode refid="17" relation="usage">
+        <childnode refid="19" relation="usage">
           <edgelabel>cornerMenus</edgelabel>
         </childnode>
-        <childnode refid="18" relation="usage">
+        <childnode refid="20" relation="usage">
           <edgelabel>cornerJustifications</edgelabel>
         </childnode>
       </node>
-      <node id="15">
+      <node id="17">
         <label>jam::SharedInstance&lt; map::Segment &gt;</label>
         <link refid="classjam_1_1SharedInstance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="16" relation="usage">
+        <childnode refid="18" relation="usage">
           <edgelabel>object</edgelabel>
         </childnode>
       </node>
@@ -454,19 +500,11 @@
         <childnode refid="5" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="13">
-        <label>juce::CriticalSection</label>
-        <link refid="classjuce_1_1CriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="9">
-        <label>juce::DummyCriticalSection</label>
-        <link refid="classjuce_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
       <node id="5">
         <label>juce::MouseListener</label>
         <link refid="classjuce_1_1MouseListener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="12">
+      <node id="13">
         <label>juce::ValueTree</label>
         <link refid="classjuce_1_1ValueTree" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
@@ -474,11 +512,14 @@
         <label>juce::ValueTree::Listener</label>
         <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="16">
+      <node id="15">
+        <label>std::recursive_mutex</label>
+      </node>
+      <node id="18">
         <label>std::shared_ptr&lt; ObjectType &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="ConflictView.cpp" line="174" column="1" bodyfile="ConflictView.cpp" bodystart="176" bodyend="262"/>
+    <location file="ConflictView.cpp" line="142" column="1" bodyfile="ConflictView.cpp" bodystart="144" bodyend="228"/>
     <listofallmembers>
       <member refid="classjuce_1_1Component_1a7cc925a367e95b3807255f8b4a94dddd" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>addAndMakeVisible</name></member>
       <member refid="classjuce_1_1Component_1ac79decdfaf538a2bdef2f818a280bb8e" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>addAndMakeVisible</name></member>
@@ -556,7 +597,7 @@
       <member refid="classjuce_1_1Component_1af69c76dcc83457932faeda609d23f8dc" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>getCurrentlyModalComponent</name></member>
       <member refid="classjuce_1_1Component_1aa5e59f62418294a04f5aa89a422bdede" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>getDescription</name></member>
       <member refid="classjuce_1_1Component_1ad76437b43c97c0da1020584f83dbbfa3" prot="public" virt="virtual"><scope>ConflictView::VersionPane</scope><name>getDesktopScaleFactor</name></member>
-      <member refid="classjam_1_1PaneComponent_1ae774bcf4a24a2424dbfb3a12df68cf09" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>getEdge</name></member>
+      <member refid="classjam_1_1PaneComponent_1a02e3b3e93dc9de89d5802bb2e432b0e3" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>getEdge</name></member>
       <member refid="classjuce_1_1Component_1a61746e7e6eed7a9b1c906f62863f373d" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>getExplicitFocusOrder</name></member>
       <member refid="classjuce_1_1Component_1a5b7a932d5731db79424fbc8acd247805" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>getHeight</name></member>
       <member refid="classjuce_1_1Component_1a88e09219d4ea9e02d35e519910d6c2ef" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>getHelpText</name></member>
@@ -588,7 +629,7 @@
       <member refid="classjuce_1_1Component_1adb0eb5140270debae6b5677da07208fc" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>getScreenPosition</name></member>
       <member refid="classjuce_1_1Component_1a498f66e1c0713a97a110ef9b26c97a06" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>getScreenX</name></member>
       <member refid="classjuce_1_1Component_1a3ba2d8019db6a8e1af2085120f52a605" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>getScreenY</name></member>
-      <member refid="class_conflict_view_1_1_version_pane_1a5eddc88ff99b415478dc73c98d01ff03" prot="private" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>getStageId</name></member>
+      <member refid="class_conflict_view_1_1_version_pane_1acd6e40c09e4ad9ba12849890bb9c0b03" prot="private" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>getStageId</name></member>
       <member refid="classjuce_1_1Component_1a3608be9beaa50ab2631662e4ed27eda7" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>getTitle</name></member>
       <member refid="classjuce_1_1Component_1a1ae53e428bcf27364f85c17290b7dcef" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>getTopLevelComponent</name></member>
       <member refid="classjuce_1_1Component_1a0af216b2700b73bd72692cc1d9865862" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>getTransform</name></member>
@@ -652,12 +693,12 @@
       <member refid="classjam_1_1OwnedComponent_1ac40ed7c9e48bc0e5f2fd8a36b2b0accf" prot="public" virt="virtual"><scope>ConflictView::VersionPane</scope><name>moved</name></member>
       <member refid="classjuce_1_1Component_1a0158694e8f42b7cbe83071d319f472d5" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>moveKeyboardFocusToSibling</name></member>
       <member refid="classjam_1_1PaneComponent_1a74c730c98072b0fe47a91a5bf57c3c6da5d007feb8a19f1323315536e3e119aa6" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>outlineColourId</name></member>
-      <member refid="classjam_1_1OwnedComponent_1a5c9c9d8979e96001f9a6875cd37bd2ad" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>OwnedComponent</name></member>
+      <member refid="classjam_1_1OwnedComponent_1aa078a9af322222a2930b3a8787b00b91" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>OwnedComponent</name></member>
       <member refid="classjam_1_1OwnedComponent_1a9ace6ee541f3ac5a11c84d65b16d693a" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>OwnedComponent</name></member>
       <member refid="classjam_1_1PaneComponent_1a3cc88b058f70c78a382d5276ac45e843" prot="public" virt="virtual"><scope>ConflictView::VersionPane</scope><name>paint</name></member>
       <member refid="classjuce_1_1Component_1a04cb5e9c37e2c043d5ebad5d7708aac9" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>paintEntireComponent</name></member>
       <member refid="classjuce_1_1Component_1a41c4182ac0b65c685145e270cf70b287" prot="public" virt="virtual"><scope>ConflictView::VersionPane</scope><name>paintOverChildren</name></member>
-      <member refid="classjam_1_1PaneComponent_1a22550c599d596267655975cd4e388eab" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>PaneComponent</name></member>
+      <member refid="classjam_1_1PaneComponent_1a97abd7687ce5e0267f7817c82f016884" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>PaneComponent</name></member>
       <member refid="classjam_1_1PaneComponent_1a9ba85c6a8282afff08cc4d777a65b06d" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>PaneComponent</name></member>
       <member refid="classjuce_1_1Component_1ac7d4178571f7cfb6087175ccaf295a94" prot="public" virt="virtual"><scope>ConflictView::VersionPane</scope><name>parentHierarchyChanged</name></member>
       <member refid="classjuce_1_1Component_1a57ddce458149e0c61b5dc30bcde65bc7" prot="public" virt="virtual"><scope>ConflictView::VersionPane</scope><name>parentSizeChanged</name></member>
@@ -685,6 +726,9 @@
       <member refid="classjuce_1_1Component_1a25a51c7896cf01093ff7af26ed0f3ec7" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setAccessible</name></member>
       <member refid="classjuce_1_1Component_1a78f5c06806c3d0cc9a3330b16e1cee7f" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setAlpha</name></member>
       <member refid="classjuce_1_1Component_1a7f2af71c2c981fb7c43d7262563d185f" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setAlwaysOnTop</name></member>
+      <member refid="classjam_1_1PaneComponent_1a7725f229db1dd17c6e77668dad71283b" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setBottomLabel</name></member>
+      <member refid="classjam_1_1PaneComponent_1ac55b30a7ebaa542ccbbcb6f543003849" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setBottomLeftLabel</name></member>
+      <member refid="classjam_1_1PaneComponent_1a82318f0e4e8c239a4fea84d3b32e397e" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setBottomRightLabel</name></member>
       <member refid="classjuce_1_1Component_1ab0878fbc1094b820133124bdd2452630" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setBounds</name></member>
       <member refid="classjuce_1_1Component_1a7a916faf0263292e88d89419ff709239" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setBounds</name></member>
       <member refid="classjuce_1_1Component_1a288e82a5acae9c1389e594a1f1832e76" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setBoundsInset</name></member>
@@ -722,8 +766,11 @@
       <member refid="classjuce_1_1Component_1ab11f2db9935bf7a7c1e2661007ffdeb7" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setSize</name></member>
       <member refid="class_conflict_view_1_1_version_pane_1acc7f494f8a4acc6f1516233d1f348bd2" prot="private" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setTitle</name></member>
       <member refid="classjuce_1_1Component_1a51b89d7bd4d43ef495f21ceab8c008e6" prot="public" virt="non-virtual" ambiguityscope="jam::PaneComponent::"><scope>ConflictView::VersionPane</scope><name>setTitle</name></member>
+      <member refid="classjam_1_1PaneComponent_1a86ff7f706e22a3ad5cca5fc9c3125bde" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setTopLabel</name></member>
+      <member refid="classjam_1_1PaneComponent_1a7ea9d2d19ee6ba80803b3bab5797a7a9" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setTopLeftLabel</name></member>
       <member refid="classjuce_1_1Component_1add1c618e3d0e20b9e62869a66002325d" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setTopLeftPosition</name></member>
       <member refid="classjuce_1_1Component_1a0661a33109295bb9e08412a7334e7db8" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setTopLeftPosition</name></member>
+      <member refid="classjam_1_1PaneComponent_1a2fd8cea92e0dd8e93ae72598c8e39f27" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setTopRightLabel</name></member>
       <member refid="classjuce_1_1Component_1a754ab9b1b4d61c3a336c3d59e64c12fc" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setTopRightPosition</name></member>
       <member refid="classjuce_1_1Component_1a90974e83bd3d35520231ed8912cca171" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setTopRightPosition</name></member>
       <member refid="classjuce_1_1Component_1a10e1f90d330f51fcc2010219c02051c9" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>setTransform</name></member>
@@ -743,8 +790,8 @@
       <member refid="class_conflict_view_1_1_version_pane_1ac53e9d69718d9d22af8b6dc6574f6624" prot="private" virt="virtual"><scope>ConflictView::VersionPane</scope><name>valueTreePropertyChanged</name></member>
       <member refid="classjuce_1_1ValueTree_1_1Listener_1aa46de90c3746a395792a632219e404f2" prot="private" virt="virtual"><scope>ConflictView::VersionPane</scope><name>valueTreeRedirected</name></member>
       <member refid="class_conflict_view_1_1_version_pane_1abf0b9c79ef909cb9a048dd72cb67c89f" prot="private" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>versionIndex</name></member>
-      <member refid="class_conflict_view_1_1_version_pane_1aafbdf617eead3121e89c0749b5466c68" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>VersionPane</name></member>
-      <member refid="class_conflict_view_1_1_version_pane_1ad63f80be0f2307ac5a553b499da779fd" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>VersionPane</name></member>
+      <member refid="class_conflict_view_1_1_version_pane_1a46ae5f8f01a90169644b4048e1e0719f" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>VersionPane</name></member>
+      <member refid="class_conflict_view_1_1_version_pane_1a7220652e4235cfcf9efcb416bcfc1935" prot="public" virt="non-virtual"><scope>ConflictView::VersionPane</scope><name>VersionPane</name></member>
       <member refid="classjuce_1_1Component_1a7affbdd36141b5e8dfbfc13fc5c4d128" prot="public" virt="virtual"><scope>ConflictView::VersionPane</scope><name>visibilityChanged</name></member>
       <member refid="classjuce_1_1Component_1af05a47b1a669b0af6d0ad39f71a8de75" prot="public" virt="virtual"><scope>ConflictView::VersionPane</scope><name>windowControlClickedClose</name></member>
       <member refid="classjuce_1_1Component_1ac3252468bfe619eabc2b58bce21f44c2" prot="public" virt="virtual"><scope>ConflictView::VersionPane</scope><name>windowControlClickedMaximise</name></member>

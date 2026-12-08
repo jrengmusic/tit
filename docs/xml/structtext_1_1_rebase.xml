@@ -17,10 +17,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="209" column="39" bodyfile="generated/Text.h" bodystart="209" bodyend="209"/>
-        <referencedby refid="class_t_i_t_git_processor_1a105be427c9a7c56821909f00c9b60684" compoundref="_t_i_t_git_processor_8cpp" startline="243" endline="259">TITGitProcessor::readRebase</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1abc95a9635d301072e5eea63cfac3d4b7" compoundref="_t_i_t_git_processor_8cpp" startline="1644" endline="1651">TITGitProcessor::setRebaseAction</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a9633712d7bcc8011ed1d1cab2b81df0b" compoundref="_t_i_t_git_processor_8cpp" startline="1675" endline="1700">TITGitProcessor::setRebaseFiles</referencedby>
+        <location file="generated/Text.h" line="215" column="39" bodyfile="generated/Text.h" bodystart="215" bodyend="215"/>
+        <referencedby refid="class_t_i_t_git_processor_1a45a70860f5a5344a44e0409e04896be2" compoundref="_t_i_t_git_processor_8cpp" startline="295" endline="315">TITGitProcessor::readRebase</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1abc95a9635d301072e5eea63cfac3d4b7" compoundref="_t_i_t_git_processor_8cpp" startline="1712" endline="1719">TITGitProcessor::setRebaseAction</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a9633712d7bcc8011ed1d1cab2b81df0b" compoundref="_t_i_t_git_processor_8cpp" startline="1743" endline="1768">TITGitProcessor::setRebaseFiles</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_rebase_1a864b49c8d51e6da04c1474759e45eb53" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -35,9 +35,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="210" column="39" bodyfile="generated/Text.h" bodystart="210" bodyend="210"/>
-        <referencedby refid="class_rebase_view_1a6f1a0787995deefdc0bc66f28cb8525f" compoundref="_rebase_view_8cpp" startline="170" endline="176">RebaseView::getActionColourId</referencedby>
-        <referencedby refid="class_t_i_t_processor_1a338b8603499168d72c3f9b87506ffde0" compoundref="_t_i_t_processor_8cpp" startline="1860" endline="1930">TITProcessor::registerRebaseCommands</referencedby>
+        <location file="generated/Text.h" line="216" column="39" bodyfile="generated/Text.h" bodystart="216" bodyend="216"/>
+        <referencedby refid="class_rebase_view_1ab4c693583b11802e2934712732c9223a" compoundref="_rebase_view_8cpp" startline="138" endline="148">RebaseView::getActionColourId</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a338b8603499168d72c3f9b87506ffde0" compoundref="_t_i_t_processor_8cpp" startline="1992" endline="2066">TITProcessor::registerRebaseCommands</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_rebase_1abd4de068c7f2de87decc92fbff680440" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -52,9 +52,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="211" column="39" bodyfile="generated/Text.h" bodystart="211" bodyend="211"/>
-        <referencedby refid="class_rebase_view_1a6f1a0787995deefdc0bc66f28cb8525f" compoundref="_rebase_view_8cpp" startline="170" endline="176">RebaseView::getActionColourId</referencedby>
-        <referencedby refid="class_t_i_t_processor_1a338b8603499168d72c3f9b87506ffde0" compoundref="_t_i_t_processor_8cpp" startline="1860" endline="1930">TITProcessor::registerRebaseCommands</referencedby>
+        <location file="generated/Text.h" line="217" column="39" bodyfile="generated/Text.h" bodystart="217" bodyend="217"/>
+        <referencedby refid="class_rebase_view_1ab4c693583b11802e2934712732c9223a" compoundref="_rebase_view_8cpp" startline="138" endline="148">RebaseView::getActionColourId</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a338b8603499168d72c3f9b87506ffde0" compoundref="_t_i_t_processor_8cpp" startline="1992" endline="2066">TITProcessor::registerRebaseCommands</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_rebase_1a9102aba828f218123703909d657e6c40" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -69,10 +69,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="212" column="39" bodyfile="generated/Text.h" bodystart="212" bodyend="212"/>
-        <referencedby refid="class_rebase_view_1a6f1a0787995deefdc0bc66f28cb8525f" compoundref="_rebase_view_8cpp" startline="170" endline="176">RebaseView::getActionColourId</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a9633712d7bcc8011ed1d1cab2b81df0b" compoundref="_t_i_t_git_processor_8cpp" startline="1675" endline="1700">TITGitProcessor::setRebaseFiles</referencedby>
-        <referencedby refid="class_t_i_t_git_processor_1a509dac559b9cff5d63d9d4a48ec15869" compoundref="_t_i_t_git_processor_8cpp" startline="1653" endline="1660">TITGitProcessor::setRebaseMessage</referencedby>
+        <location file="generated/Text.h" line="218" column="39" bodyfile="generated/Text.h" bodystart="218" bodyend="218"/>
+        <referencedby refid="class_rebase_view_1ab4c693583b11802e2934712732c9223a" compoundref="_rebase_view_8cpp" startline="138" endline="148">RebaseView::getActionColourId</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a9633712d7bcc8011ed1d1cab2b81df0b" compoundref="_t_i_t_git_processor_8cpp" startline="1743" endline="1768">TITGitProcessor::setRebaseFiles</referencedby>
+        <referencedby refid="class_t_i_t_git_processor_1a7489d0bcb48b01e9c024944a618974cc" compoundref="_t_i_t_git_processor_8cpp" startline="1721" endline="1728">TITGitProcessor::setRebaseMessage</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structtext_1_1_rebase_1aa0068bf4b52d55b9cd1b9825666d22cd" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>const char *const</type>
@@ -87,9 +87,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Text.h" line="213" column="39" bodyfile="generated/Text.h" bodystart="213" bodyend="213"/>
-        <referencedby refid="class_rebase_view_1a6f1a0787995deefdc0bc66f28cb8525f" compoundref="_rebase_view_8cpp" startline="170" endline="176">RebaseView::getActionColourId</referencedby>
-        <referencedby refid="class_t_i_t_processor_1a338b8603499168d72c3f9b87506ffde0" compoundref="_t_i_t_processor_8cpp" startline="1860" endline="1930">TITProcessor::registerRebaseCommands</referencedby>
+        <location file="generated/Text.h" line="219" column="39" bodyfile="generated/Text.h" bodystart="219" bodyend="219"/>
+        <referencedby refid="class_rebase_view_1ab4c693583b11802e2934712732c9223a" compoundref="_rebase_view_8cpp" startline="138" endline="148">RebaseView::getActionColourId</referencedby>
+        <referencedby refid="class_t_i_t_processor_1a338b8603499168d72c3f9b87506ffde0" compoundref="_t_i_t_processor_8cpp" startline="1992" endline="2066">TITProcessor::registerRebaseCommands</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -97,7 +97,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="generated/Text.h" line="207" column="1" bodyfile="generated/Text.h" bodystart="208" bodyend="214"/>
+    <location file="generated/Text.h" line="213" column="1" bodyfile="generated/Text.h" bodystart="214" bodyend="220"/>
     <listofallmembers>
       <member refid="structtext_1_1_rebase_1aa0068bf4b52d55b9cd1b9825666d22cd" prot="public" virt="non-virtual"><scope>text::Rebase</scope><name>drop</name></member>
       <member refid="structtext_1_1_rebase_1abd4de068c7f2de87decc92fbff680440" prot="public" virt="non-virtual"><scope>text::Rebase</scope><name>fixup</name></member>
