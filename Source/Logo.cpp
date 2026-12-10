@@ -3,7 +3,7 @@
 juce::Image getLogo (int width, int height)
 {
     const auto drawable { jam::Svg::getDrawable (BinaryData::getString (files::titLogo).c_str()) };
-    jassert (drawable != nullptr);
+    assert (drawable != nullptr and "getLogo: the logo SVG parses into a drawable");
     const auto bounds { drawable->getDrawableBounds().getSmallestIntegerContainer() };
     const auto targetWidth { width > 0 ? width : bounds.getWidth() };
     const auto targetHeight { height > 0 ? height : bounds.getHeight() };

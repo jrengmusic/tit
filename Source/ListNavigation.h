@@ -19,7 +19,7 @@ namespace ListNavigation
  * @param key  Keyboard event delivered to a list or tree pane.
  * @return Signed row step (`-1`, `0`, or `+1`).
  */
-int getRowDelta (const juce::KeyPress& key) noexcept;
+int getRowDelta (const jam::KeyPress& key) noexcept;
 
 /**______________________________END OF NAMESPACE______________________________*/
 }// namespace ListNavigation

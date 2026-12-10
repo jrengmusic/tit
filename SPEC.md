@@ -620,7 +620,7 @@ The console shows the output of each git command chain that TIT runs inside a 1-
 - Each command that streams progress runs with `--progress`.
 - A progress line that ends with a carriage return replaces the last line of the console.
 - A line that ends with a newline adds a line.
-- `ConsoleDocument` (subclass of `jam::CodeDocument`) tokenizes plain console lines, and `TITStyle::getLineGraphics()` materialises colour runs from `--Console--*ColourId` in `style.css` while preserving any explicit ANSI colour git emits.
+- `ConsoleDocument` (subclass of `jam::CodeDocument`) tokenizes plain console lines, and `StyleSheet::getLineGraphics()` materialises colour runs from `--Console--*ColourId` in `style.css` while preserving any explicit ANSI colour git emits.
 - `↑` `↓` `k` `j` `page up` `page down` scroll the console. The console editor owns these keys (Section 6.3).
 - Escape while a command runs: aborts the command. The footer shows `Operation aborted by user`.
 - Escape after the command ends: closes the console.
@@ -662,7 +662,7 @@ TIT supports Git LFS. LFS has no menu item and no key.
 | Search history (Section 5.11) | `Search history:` | — |
 **Rules:**
 
-- Each input (`InputView`) inherits `jam::PaneComponent`, which paints the 1-cell rounded border and applies CSS inner padding (`--PaneComponent--paddingTop/Right/Bottom/Left`) through `StyleTerminal::getPaneBorderSize()` and `PaneComponent::getContentBounds()`.
+- Each input (`InputView`) inherits `jam::PaneComponent`, which paints the 1-cell rounded border and applies CSS inner padding (`--PaneComponent--paddingTop/Right/Bottom/Left`) through `StyleSheet::getPaneBorderSize()` and `PaneComponent::getContentBounds()`.
 - Single-line inputs (`branchName`, `email`, `initialBranchName`, `repositoryName`, `repositoryUrl`, `remoteUrl`) open in `map::EditorMode::prompt` centered at 3 rows (`singleLineInputRows` metric) with a hidden `statusBar`, direct typing, left/right navigation (including end-of-line append position), `Backspace`, steady-bar hardware cursor, `Enter` submit, and `Escape` cancel back to menu. `SearchBar` uses the same `jam::TextEditor` `prompt` mode synced to `Id::filterText`.
 - The commit message and the reword are multi-line editors with the full vim core (`insert`, `normal`, `visual` character/line/block) opening in `insert` mode with native hardware terminal cursors (`DECSCUSR` steady bar in `insert`, steady block in `normal`/`visual`).
 - In `insert` mode, arrow keys navigate freely in all directions, `Backspace` deletes backward, `Shift+Return` (or `Ctrl+J`) inserts a newline (`split line`), and `Escape` returns to `normal` mode.
@@ -1040,7 +1040,7 @@ Manual Detached (dirty)
 **Entry:**
 
 - **History (`h`)** is the single hierarchical browser entry: browse top-level commits, then drill down to changed files and per-file diffs (no separate `File(s) history` menu item).
-- **History Explorer Layout & Interaction:** Implemented as a two-pane sliding window (`jam::MatrixComponent`) with `browse` (`[1] TIMELINE` + `[2] FILES`) and `inspect` (`[1] FILES` + `[2] VIEWER`) states, default focus on `TimelinePane`, focus-gated selection highlights (selection persists on Model), hidden horizontal scrollbars, right scrollbar content gap via `StyleCustom::getScrollBarContentGap()`, renderer-agnostic `jam::FileTreeComponent` with cast-generated NF PUA `map::IconId` file/folder/git icons and coloured `+n`/`-n`/`~n` stat tokens (no trailing `/` on folder names), bold SSOT `consoleHashColourId` hashes across all views, `jreng-filter-strip` `:root` palette (no `--safflower`), SGR mouse click/wheel/focus routing, synthetic `UNSAVED` top row when dirty, fuzzy filter bar (`/`), side-by-side/inline diff and full-file viewer (`s`/`v`/`w`/`c`/`t`/`H`/`K`/`?`), and Vim pane focus (`ctrl+h`/`ctrl+l`/`tab`, `ctrl+w` split/zoom).
+- **History Explorer Layout & Interaction:** Implemented as a two-pane sliding window (`jam::MatrixComponent`) with `browse` (`[1] TIMELINE` + `[2] FILES`) and `inspect` (`[1] FILES` + `[2] VIEWER`) states, default focus on `TimelinePane`, focus-gated selection highlights (selection persists on Model), hidden horizontal scrollbars, right scrollbar content gap via `StyleSheet::getScrollBarContentGap()`, renderer-agnostic `jam::FileTreeComponent` with cast-generated NF PUA `map::IconId` file/folder/git icons and coloured `+n`/`-n`/`~n` stat tokens (no trailing `/` on folder names), bold SSOT `consoleHashColourId` hashes across all views, `jreng-filter-strip` `:root` palette (no `--safflower`), SGR mouse click/wheel/focus routing, synthetic `UNSAVED` top row when dirty, fuzzy filter bar (`/`), side-by-side/inline diff and full-file viewer (`s`/`v`/`w`/`c`/`t`/`H`/`K`/`?`), and Vim pane focus (`ctrl+h`/`ctrl+l`/`tab`, `ctrl+w` split/zoom).
 - TIT has no blame.
 
 **The cache.** At the start, TIT reads the last 100 commits into a cache. The user row `history count` sets the count (Section 7).
@@ -1991,7 +1991,7 @@ The system:
 - ✅ The state is a `jam::Model`.
 - ✅ Every command goes through `jam::CommandManager`. The key sheet maps a key to a command.
 - ✅ A change of the state is an event. The event builds the menu items and the key sheet.
-- ✅ Every view is a `juce::Component` in a `TerminalWindow`.
+- ✅ Every view is a `jam::Component` in a `TerminalWindow`.
 - ✅ Text input and text output use `jam::TextEditor`.
 - ✅ git runs only as a child process.
 - ❌ No layout is fixed in this specification.

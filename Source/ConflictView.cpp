@@ -3,7 +3,7 @@
 #include "TITStyle.h"
 
 class ConflictView::FilesPane : public jam::PaneComponent,
-                                private juce::ListBoxModel,
+                                private jam::ListBoxModel,
                                 private juce::ValueTree::Listener
 {
 public:
@@ -12,10 +12,9 @@ public:
     {
         setName (text::Reading::filesInspectTitle);
         setWantsKeyboardFocus (true);
-        list.setRowHeight (jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::listRowHeight));
         list.setWantsKeyboardFocus (false);
-        list.getViewport()->setScrollBarsShown (true, false);
-        list.setColour (juce::ListBox::backgroundColourId, juce::Colours::transparentBlack);
+        list.getViewport().setScrollBarsShown (true, false);
+        list.setColour (map::ColourId::listBoxBackgroundColourId, juce::Colours::transparentBlack);
         addAndMakeVisible (list);
         model.state.addListener (this);
         setContent();
@@ -32,7 +31,7 @@ public:
         list.setBounds (getContentBounds());
     }
 
-    void focusGained (juce::Component::FocusChangeType cause) override
+    void focusGained (jam::Component::FocusChangeType cause) override
     {
         jam::PaneComponent::focusGained (cause);
 
@@ -42,13 +41,13 @@ public:
         list.repaint();
     }
 
-    void focusLost (juce::Component::FocusChangeType cause) override
+    void focusLost (jam::Component::FocusChangeType cause) override
     {
         jam::PaneComponent::focusLost (cause);
         list.repaint();
     }
 
-    bool keyPressed (const juce::KeyPress& key) override
+    bool keyPressed (const jam::KeyPress& key) override
     {
         if (const auto delta { ListNavigation::getRowDelta (key) }; delta != 0)
         {
@@ -65,19 +64,19 @@ private:
         return model.state.getChildWithName (jam::Identifier::toType (Id::conflict).toJuceIdentifier()).getNumChildren();
     }
 
-    void paintListBoxItem (int rowNumber, juce::Graphics& g, int width, int height, bool rowIsSelected) override
+    void paintListBoxItem (int rowNumber, jam::Graphics& g, int width, int height, bool rowIsSelected) override
     {
         const auto conflict { model.state.getChildWithName (jam::Identifier::toType (Id::conflict).toJuceIdentifier()) };
 
         if (const auto file { conflict.getChild (rowNumber) }; file.isValid())
         {
-            const auto& style { static_cast<const TITStyle&> (getLookAndFeel()) };
-            const auto gap { list.getViewport()->isVerticalScrollBarShown() ? style.getScrollBarContentGap() : 0 };
-            const auto mark { file.getProperty (Id::attribute.toJuceIdentifier()).toString() };
-            const auto path { file.getProperty (Id::value.toJuceIdentifier()).toString() };
+            const auto& style { getStyle() };
+            const auto gap { list.getViewport().isVerticalScrollBarShown() ? style.getScrollBarContentGap() : 0 };
+            const jam::String mark { file.getProperty (Id::attribute.toJuceIdentifier()).toString() };
+            const jam::String path { file.getProperty (Id::value.toJuceIdentifier()).toString() };
             const bool isMarked { static_cast<int> (file.getProperty (Id::selectedIndex.toJuceIdentifier(), -1)) >= 0 };
 
-            style.drawListRow (g, { 0, 0, juce::jmax (0, width - gap), height }, path, mark,
+            TITStyle::drawListRow (style, g, { 0, 0, jam::Math::max (0, width - gap), height }, path, mark,
                                isMarked ? map::TerminalColourId::consoleSuccessColourId : map::ColourId::paneComponentOutlineColourId,
                                rowIsSelected and hasKeyboardFocus (true), false);
         }
@@ -119,7 +118,7 @@ private:
         list.updateContent();
 
         if (count > 0)
-            list.selectRow (juce::jlimit (0, count - 1, static_cast<int> (conflict.getProperty (Id::selectedIndex.toJuceIdentifier(), 0))), false, true);
+            list.selectRow (jam::Math::clip (static_cast<int> (conflict.getProperty (Id::selectedIndex.toJuceIdentifier(), 0)), 0, count - 1), false, true);
 
         list.repaint();
     }
@@ -132,11 +131,11 @@ private:
         if (count > 0)
         {
             const auto current { static_cast<int> (conflict.getProperty (Id::selectedIndex.toJuceIdentifier(), 0)) };
-            conflict.setProperty (Id::selectedIndex.toJuceIdentifier(), juce::jlimit (0, count - 1, current + delta), nullptr);
+            conflict.setProperty (Id::selectedIndex.toJuceIdentifier(), jam::Math::clip (current + delta, 0, count - 1), nullptr);
         }
     }
 
-    juce::ListBox list { {}, this };
+    jam::ListBox list { {}, this };
 };
 
 class ConflictView::VersionPane : public jam::PaneComponent,
@@ -174,7 +173,7 @@ public:
         consoleView.setBounds (getContentBounds());
     }
 
-    void focusGained (juce::Component::FocusChangeType cause) override
+    void focusGained (jam::Component::FocusChangeType cause) override
     {
         jam::PaneComponent::focusGained (cause);
 
@@ -190,7 +189,7 @@ private:
     static const jam::Identifier& getStageId (int index) noexcept
     {
         static const std::array<jam::Identifier, numVersions> stageIds { Id::base, Id::ours, Id::theirs };
-        return stageIds.at (static_cast<size_t> (juce::jlimit (0, numVersions - 1, index)));
+        return stageIds.at (static_cast<size_t> (jam::Math::clip (index, 0, numVersions - 1)));
     }
 
     void initialise()
@@ -219,7 +218,7 @@ private:
         const auto conflict { model.state.getChildWithName (jam::Identifier::toType (Id::conflict).toJuceIdentifier()) };
         const auto file { conflict.getChild (static_cast<int> (conflict.getProperty (Id::selectedIndex.toJuceIdentifier(), 0))) };
 
-        setName (jam::String { file.getChild (versionIndex).getProperty (Id::value.toJuceIdentifier()).toString() }.upTo (jam::String::charToString (Chars::newline), false).toJuceString());
+        setName (jam::String { file.getChild (versionIndex).getProperty (Id::value.toJuceIdentifier()).toString() }.upTo (jam::String::charToString (Chars::newline), false));
         repaint();
     }
 
@@ -233,7 +232,7 @@ ConflictView::ConflictView (TITModel& modelToUse, VersionGetters gettersToUse, V
     , versionEvents (eventsToUse)
 {
     static constexpr float versionSplitRatio { 1.0f / static_cast<float> (numVersions) };
-    const auto listRatio { jam::StyleManager::getInstance()->getMetrics<float> (jam::CssDocument::getSheetType (files::styleSheet), Id::conflictListWidthRatio) };
+    const auto listRatio { getStyle().getMetric<float> (Id::conflictListWidthRatio) };
 
     setOpaque (false);
     setWantsKeyboardFocus (true);
@@ -263,7 +262,7 @@ ConflictView::~ConflictView()
 
 std::unique_ptr<jam::OwnedComponent> ConflictView::createChild (jam::UUID uuid)
 {
-    const auto index { juce::jlimit (0, numVersions - 1, nextVersionIndex) };
+    const auto index { jam::Math::clip (nextVersionIndex, 0, numVersions - 1) };
     const auto slot { static_cast<size_t> (index) };
 
     return std::make_unique<VersionPane> (model, state, uuid, index, versionGetters.at (slot).get(), versionEvents.at (slot).get());
@@ -271,7 +270,7 @@ std::unique_ptr<jam::OwnedComponent> ConflictView::createChild (jam::UUID uuid)
 
 std::unique_ptr<jam::OwnedComponent> ConflictView::createChild (const juce::ValueTree& row)
 {
-    const auto index { juce::jlimit (0, numVersions - 1, nextVersionIndex) };
+    const auto index { jam::Math::clip (nextVersionIndex, 0, numVersions - 1) };
     const auto slot { static_cast<size_t> (index) };
 
     return std::make_unique<VersionPane> (model, row, index, versionGetters.at (slot).get(), versionEvents.at (slot).get());
@@ -283,7 +282,7 @@ void ConflictView::visibilityChanged()
         setFocus();
 }
 
-void ConflictView::focusGained (juce::Component::FocusChangeType)
+void ConflictView::focusGained (jam::Component::FocusChangeType)
 {
     setFocus();
 }
@@ -327,7 +326,7 @@ void ConflictView::setFocus()
         const auto pane { static_cast<int> (model.state.getProperty (Id::focusedPane.toJuceIdentifier(), static_cast<int> (map::ConflictPane::files))) };
         const auto targetUuid { pane == map::ConflictPane::files
                                     ? filesUuid
-                                    : versionUuids.at (static_cast<size_t> (juce::jlimit (0, numVersions - 1, pane - map::ConflictPane::base))) };
+                                    : versionUuids.at (static_cast<size_t> (jam::Math::clip (pane - map::ConflictPane::base, 0, numVersions - 1))) };
 
         setFocusedChild (targetUuid);
         MatrixComponent::get (targetUuid).grabKeyboardFocus();

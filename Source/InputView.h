@@ -36,7 +36,7 @@ public:
      * @brief Repaints the focused border and forwards keyboard focus to the inner `jam::TextEditor`.
      * @param cause  Reason for the focus change.
      */
-    void focusGained (juce::Component::FocusChangeType cause) override;
+    void focusGained (jam::Component::FocusChangeType cause) override;
 
     /**
      * @brief Replaces the editor document text and activates @p editorMode.

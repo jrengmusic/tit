@@ -428,7 +428,7 @@ static void addNormalMenuItems (juce::ValueTree& menuTree, const jam::ConfigDocu
     }
 }
 
-std::unique_ptr<juce::Component> TITProcessor::createView()
+std::unique_ptr<jam::Component> TITProcessor::createView()
 {
     auto view { std::make_unique<TITView> (*this) };
     setModeFromOperation();
@@ -568,34 +568,13 @@ juce::CommandID TITProcessor::getCommandId (juce::CommandID commandId) const
     return commandId;
 }
 
-static jam::String formatText (std::string_view pattern, std::initializer_list<std::string_view> args)
-{
-    static constexpr std::string_view placeholder { "%s" };
-    jam::String result;
-    result.reserve (pattern.size());
-    size_t offset { 0 };
-
-    for (const auto arg : args)
-    {
-        if (const auto pos { pattern.find (placeholder, offset) }; pos != std::string_view::npos)
-        {
-            result.append (pattern.substr (offset, pos - offset));
-            result.append (arg);
-            offset = pos + placeholder.size();
-        }
-    }
-
-    result.append (pattern.substr (offset));
-    return result;
-}
-
 void TITProcessor::setConfirmation (juce::CommandID commandId, int dialog,
                                     std::initializer_list<std::string_view> titleArgs,
                                     std::initializer_list<std::string_view> explanationArgs,
                                     bool hasCancel)
 {
-    const auto titleText { titleArgs.size() > 0 ? formatText (map::confirmationTitle[dialog], titleArgs) : jam::String {} };
-    const auto explanationText { explanationArgs.size() > 0 ? formatText (map::confirmationExplanation[dialog], explanationArgs) : jam::String {} };
+    const auto titleText { titleArgs.size() > 0 ? TITGitProcessor::formatText (map::confirmationTitle[dialog], titleArgs) : jam::String {} };
+    const auto explanationText { explanationArgs.size() > 0 ? TITGitProcessor::formatText (map::confirmationExplanation[dialog], explanationArgs) : jam::String {} };
     const auto titleView { titleArgs.size() > 0 ? std::string_view { titleText } : std::string_view { map::confirmationTitle[dialog] } };
     const auto explanationView { explanationArgs.size() > 0 ? std::string_view { explanationText } : std::string_view { map::confirmationExplanation[dialog] } };
 
@@ -701,7 +680,7 @@ void TITProcessor::setInterval (int delta)
     static constexpr int maxUpdateInterval { 60 };
 
     config->setPreference (Id::updateInterval,
-                           jam::String { juce::jlimit (minUpdateInterval, maxUpdateInterval, static_cast<int> (config->getPreference (Id::updateInterval)) + delta) });
+                           jam::String { jam::Math::clip (static_cast<int> (config->getPreference (Id::updateInterval)) + delta, minUpdateInterval, maxUpdateInterval) });
 }
 
 void TITProcessor::cancelMode()
@@ -1226,7 +1205,7 @@ void TITProcessor::setHeader()
         const auto isRepo { static_cast<int> (gitTree.getProperty (Id::operation.toJuceIdentifier())) != map::Operation::notRepo };
         const auto isDirty { static_cast<int> (gitTree.getProperty (Id::workingTree.toJuceIdentifier())) == map::WorkingTree::dirty };
         const auto space { jam::String::charToString (Chars::space) };
-        const auto indentCells { jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::descriptionIndent) };
+        const auto indentCells { jam::Desktop::getInstance().getDefaultStyle().getMetric<int> (Id::descriptionIndent) };
         jam::String indent;
         for (int index { 0 }; index < indentCells; ++index)
             indent.append (space);
@@ -1366,7 +1345,7 @@ void TITProcessor::setMenu()
             const auto gitTree { state.getChildWithName (jam::Identifier::toType (Id::git).toJuceIdentifier()) };
             const auto isCacheReady { static_cast<bool> (state.getProperty (Id::isCacheReady.toJuceIdentifier())) };
             const jam::String branch { gitTree.getProperty (Id::originalBranch.toJuceIdentifier()).toString() };
-            const auto returnLabel { branch.isNotEmpty() ? formatText (text::Branch::returnToBranch, { branch })
+            const auto returnLabel { branch.isNotEmpty() ? TITGitProcessor::formatText (text::Branch::returnToBranch, { branch })
                                                          : jam::String { text::Branch::returnToBranchFallback } };
 
             addMenuItem (menuTree, doc, isCacheReady ? "time travel history" : "history loading", map::CommandId::history, isCacheReady);
@@ -1420,7 +1399,7 @@ void TITProcessor::setMenu()
             const auto autoUpdate { static_cast<bool> (preferences.getProperty (jam::Identifier::toType (Id::autoUpdate).toJuceIdentifier())) ? std::string_view { text::Preferences::on }
                                                                                                                         : std::string_view { text::Preferences::off } };
             const jam::String intervalValue { preferences.getProperty (jam::Identifier::toType (Id::updateInterval).toJuceIdentifier()).toString() };
-            const auto interval { formatText (text::Preferences::minutes, { intervalValue }) };
+            const auto interval { TITGitProcessor::formatText (text::Preferences::minutes, { intervalValue }) };
 
             addMenuItem (menuTree, doc, "preferences auto update", map::CommandId::preferencesAutoUpdate, true, autoUpdate);
             addMenuItem (menuTree, doc, "preferences interval", map::CommandId::preferencesInterval, true, interval);
@@ -1453,7 +1432,7 @@ void TITProcessor::setMenu()
     const auto previousMenu { model->state.getChildWithName (jam::Identifier::toType (Id::menu).toJuceIdentifier()) };
     const auto previousIndex { static_cast<int> (previousMenu.getProperty (Id::selectedIndex.toJuceIdentifier(), 0)) };
     const auto selectedIndex { mode == map::EditorMode::menuPreferences and menuTree.getNumChildren() > 0
-                                   ? juce::jlimit (0, menuTree.getNumChildren() - 1, previousIndex)
+                                   ? jam::Math::clip (previousIndex, 0, menuTree.getNumChildren() - 1)
                                    : 0 };
 
     menuTree.setProperty (Id::selectedIndex.toJuceIdentifier(), selectedIndex, nullptr);
@@ -1510,7 +1489,7 @@ void TITProcessor::readSelectedCommitFiles()
 
 void TITProcessor::requestFilePreview()
 {
-    git.readFilePreview (jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::minSplitDiffWidth));
+    git.readFilePreview (jam::Desktop::getInstance().getDefaultStyle().getMetric<int> (Id::minSplitDiffWidth));
 }
 
 void TITProcessor::copyToClipboardWithToast (std::string_view value)
@@ -1519,7 +1498,7 @@ void TITProcessor::copyToClipboardWithToast (std::string_view value)
     juce::SystemClipboard::copyTextToClipboard (valueString.toJuceString());
 
     const auto preview { valueString.length() > toastPreviewLength ? valueString.substring (0, static_cast<size_t> (toastPreviewLength)) + "..." : valueString };
-    const auto toast { formatText (text::Reading::copiedToast, { preview }) };
+    const auto toast { TITGitProcessor::formatText (text::Reading::copiedToast, { preview }) };
 
     model->state.setProperty (Id::toastMessage.toJuceIdentifier(), toast.toJuceString(), nullptr);
     startTimer (confirmTimerId, confirmTimeoutMs);
@@ -1719,12 +1698,12 @@ void TITProcessor::registerHistoryCommands()
 }
 jam::TerminalProcessor::Getters& TITProcessor::getVersionGetters (int index) noexcept
 {
-    return git.versions.at (static_cast<size_t> (juce::jlimit (0, TITGitProcessor::numVersions - 1, index))).userInterfaceGetters;
+    return git.versions.at (static_cast<size_t> (jam::Math::clip (index, 0, TITGitProcessor::numVersions - 1))).userInterfaceGetters;
 }
 
 jam::Registry::Events& TITProcessor::getVersionEvents (int index) noexcept
 {
-    return git.versions.at (static_cast<size_t> (juce::jlimit (0, TITGitProcessor::numVersions - 1, index))).chainEvents;
+    return git.versions.at (static_cast<size_t> (jam::Math::clip (index, 0, TITGitProcessor::numVersions - 1))).chainEvents;
 }
 
 juce::ValueTree TITProcessor::getSelectedBranch() const
@@ -1748,14 +1727,14 @@ jam::Strings TITProcessor::getConflictLabels() const
 
     if (hasStash)
         return { text::Conflict::base,
-                 formatText (text::Conflict::merged, { branch }),
+                 TITGitProcessor::formatText (text::Conflict::merged, { branch }),
                  text::Conflict::stashed };
 
     const auto& incoming { isMerging and mergeName.isNotEmpty() ? mergeName : branch };
 
     return { text::Conflict::base,
-             formatText (text::Conflict::current, { branch }),
-             formatText (text::Conflict::incoming, { incoming }) };
+             TITGitProcessor::formatText (text::Conflict::current, { branch }),
+             TITGitProcessor::formatText (text::Conflict::incoming, { incoming }) };
 }
 
 void TITProcessor::readSelectedConflictVersions()
@@ -1957,13 +1936,13 @@ void TITProcessor::registerConflictCommands()
         {
             const auto conflict { model->state.getChildWithName (jam::Identifier::toType (Id::conflict).toJuceIdentifier()) };
             auto file { conflict.getChild (static_cast<int> (conflict.getProperty (Id::selectedIndex.toJuceIdentifier(), 0))) };
-            const auto versionIndex { juce::jlimit (0, TITGitProcessor::numVersions - 1, pane - map::ConflictPane::base) };
+            const auto versionIndex { jam::Math::clip (pane - map::ConflictPane::base, 0, TITGitProcessor::numVersions - 1) };
 
             if (file.isValid())
             {
                 const auto label { jam::String { file.getChild (versionIndex).getProperty (Id::value.toJuceIdentifier()).toString() }.upTo (jam::String::charToString (Chars::newline), false) };
                 const jam::String filePath { file.getProperty (Id::value.toJuceIdentifier()).toString() };
-                const auto toast { formatText (text::Footer::marked, { filePath, label }) };
+                const auto toast { TITGitProcessor::formatText (text::Footer::marked, { filePath, label }) };
 
                 file.setProperty (Id::selectedIndex.toJuceIdentifier(), versionIndex, nullptr);
                 file.setProperty (Id::attribute.toJuceIdentifier(), label.toJuceString(), nullptr);
@@ -2157,10 +2136,10 @@ void TITProcessor::pollRemoteUpdate()
     if (isEnabled and not isBusy and hasRemote and autoUpdateModes.contains (mode))
     {
         const auto now { juce::Time::currentTimeMillis() };
-        const auto lastActivity { static_cast<juce::int64> (model->state.getProperty (Id::lastActivity.toJuceIdentifier(), juce::int64 { 0 })) };
-        const auto intervalMinutes { juce::jmax (minUpdateInterval, static_cast<int> (config->getPreference (Id::updateInterval))) };
+        const auto lastActivity { static_cast<int64_t> (model->state.getProperty (Id::lastActivity.toJuceIdentifier(), int64_t { 0 })) };
+        const auto intervalMinutes { jam::Math::max (minUpdateInterval, static_cast<int> (config->getPreference (Id::updateInterval))) };
 
-        if (now - lastActivity >= idleThresholdMs and now - lastAutoUpdateMs >= static_cast<juce::int64> (intervalMinutes) * msPerMinute)
+        if (now - lastActivity >= idleThresholdMs and now - lastAutoUpdateMs >= static_cast<int64_t> (intervalMinutes) * msPerMinute)
         {
             lastAutoUpdateMs = now;
             git.update();

@@ -55,27 +55,27 @@ FilesPane::~FilesPane()
     model.state.removeListener (this);
 }
 
-void FilesPane::paint (juce::Graphics& g)
+void FilesPane::paint (jam::Graphics& g)
 {
     jam::PaneComponent::paint (g);
 
-    const auto& titStyle { static_cast<const TITStyle&> (getLookAndFeel()) };
+    const auto& style { getStyle() };
     auto inner { getContentBounds() };
     const auto headerRows { getHeaderRows() };
     const auto commit { TITModel::getActiveCommit (model.state) };
 
     if (headerRows > 0 and commit.isValid() and inner.getHeight() > headerRows)
     {
-        const auto sha { commit.getProperty (Id::shortHash.toJuceIdentifier()).toString() };
-        const auto subject { commit.getProperty (Id::subject.toJuceIdentifier()).toString() };
-        const auto author { commit.getProperty (Id::author.toJuceIdentifier()).toString() };
-        const auto relDate { commit.getProperty (Id::relativeDate.toJuceIdentifier()).toString() };
-        const auto meta { author.isNotEmpty() ? " (" + author + ", " + relDate + ")" : juce::String {} };
+        const jam::String sha { commit.getProperty (Id::shortHash.toJuceIdentifier()).toString() };
+        const jam::String subject { commit.getProperty (Id::subject.toJuceIdentifier()).toString() };
+        const jam::String author { commit.getProperty (Id::author.toJuceIdentifier()).toString() };
+        const jam::String relDate { commit.getProperty (Id::relativeDate.toJuceIdentifier()).toString() };
+        const jam::String meta { author.isNotEmpty() ? jam::String { " (" } + author + ", " + relDate + ")" : jam::String {} };
 
-        titStyle.drawCommitHeader (g, inner.removeFromTop (1), sha, subject + meta);
+        TITStyle::drawCommitHeader (style, g, inner.removeFromTop (1), sha, subject + meta);
 
         if (headerRows > 1)
-            titStyle.drawBracketedShortcut (g, inner.removeFromTop (1), text::Reading::fullMessageHint,
+            TITStyle::drawBracketedShortcut (style, g, inner.removeFromTop (1), text::Reading::fullMessageHint,
                                             findColour (map::ColourId::paneComponentOutlineColourId),
                                             findColour (map::ColourId::footerViewTextColourId));
     }
@@ -85,7 +85,7 @@ void FilesPane::resized()
 {
     jam::PaneComponent::resized();
 
-    const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
+    const auto& style { getStyle() };
 
     fileTree.setIndentSize (style.getMetric<int> (Id::treeIndent));
 
@@ -98,7 +98,7 @@ void FilesPane::resized()
     fileTree.setBounds (inner);
 }
 
-void FilesPane::focusGained (juce::Component::FocusChangeType cause)
+void FilesPane::focusGained (jam::Component::FocusChangeType cause)
 {
     jam::PaneComponent::focusGained (cause);
 
@@ -108,13 +108,13 @@ void FilesPane::focusGained (juce::Component::FocusChangeType cause)
     fileTree.repaint();
 }
 
-void FilesPane::focusLost (juce::Component::FocusChangeType cause)
+void FilesPane::focusLost (jam::Component::FocusChangeType cause)
 {
     jam::PaneComponent::focusLost (cause);
     fileTree.repaint();
 }
 
-bool FilesPane::keyPressed (const juce::KeyPress& key)
+bool FilesPane::keyPressed (const jam::KeyPress& key)
 {
     if (const auto delta { ListNavigation::getRowDelta (key) }; delta != 0)
     {
@@ -124,10 +124,10 @@ bool FilesPane::keyPressed (const juce::KeyPress& key)
 
     if (not key.getModifiers().isAnyModifierKeyDown())
     {
-        if (key.getTextCharacter() == Chars::lowerH or key.getKeyCode() == juce::KeyPress::leftKey)
+        if (key.getTextCharacter() == Chars::lowerH or key.getKeyCode() == jam::KeyPress::leftKey)
             return fileTree.collapseOrSelectParent();
 
-        if (key.getKeyCode() == juce::KeyPress::returnKey)
+        if (key.getKeyCode() == jam::KeyPress::returnKey)
             return fileTree.toggleOrActivateSelected();
     }
 
@@ -193,7 +193,7 @@ void FilesPane::setTree()
         for (int index { 0 }; index < commit.getNumChildren(); ++index)
         {
             const auto child { commit.getChild (index) };
-            changedByPath.addOrReplace (jam::String { child.getProperty (Id::id.toJuceIdentifier()).toString() }, child);
+            changedByPath.set (jam::String { child.getProperty (Id::id.toJuceIdentifier()).toString() }, child);
         }
     }
 

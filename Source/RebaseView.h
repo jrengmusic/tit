@@ -13,7 +13,7 @@
  * @brief Displays unpushed commits with editable rebase actions inside a `jam::PaneComponent`.
  */
 class RebaseView : public jam::PaneComponent,
-                   private juce::ListBoxModel,
+                   private jam::ListBoxModel,
                    private juce::ValueTree::Listener
 {
 public:
@@ -33,20 +33,20 @@ public:
      * @brief Repaints active selection styling when focus enters the pane.
      * @param cause  Reason for the focus change.
      */
-    void focusGained (juce::Component::FocusChangeType cause) override;
+    void focusGained (jam::Component::FocusChangeType cause) override;
 
     /**
      * @brief Repaints active selection styling when focus leaves the pane.
      * @param cause  Reason for the focus change.
      */
-    void focusLost (juce::Component::FocusChangeType cause) override;
+    void focusLost (jam::Component::FocusChangeType cause) override;
 
     /**
      * @brief Handles row-selection movement via `ListNavigation::getRowDelta()`.
      * @param key  Incoming key press event.
      * @return True when the key moved selection.
      */
-    bool keyPressed (const juce::KeyPress& key) override;
+    bool keyPressed (const jam::KeyPress& key) override;
 
 private:
     /** @brief Returns the number of commits in `Id::rebase`. */
@@ -60,7 +60,7 @@ private:
      * @param height         Row height in cells.
      * @param rowIsSelected  True when the row is selected.
      */
-    void paintListBoxItem (int rowNumber, juce::Graphics& g, int width, int height, bool rowIsSelected) override;
+    void paintListBoxItem (int rowNumber, jam::Graphics& g, int width, int height, bool rowIsSelected) override;
 
     /**
      * @brief Writes the newly selected row index back to `Id::rebase`.
@@ -114,7 +114,7 @@ private:
      */
     static int getActionColourId (const jam::String& action);
 
-    juce::ListBox list { {}, this };
+    jam::ListBox list { {}, this };
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (RebaseView)
 };

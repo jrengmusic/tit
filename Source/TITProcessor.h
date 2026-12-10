@@ -95,7 +95,7 @@ public:
      * @brief Creates the root `TITView` and projects initial mode, header, footer, and menu state.
      * @return Newly constructed `TITView` component.
      */
-    std::unique_ptr<juce::Component> createView() override;
+    std::unique_ptr<jam::Component> createView() override;
     /**
      * @brief Reports whether @p commandId is currently executable in the active menu and git state.
      * @param commandId  The `map::CommandId` to query.
@@ -256,10 +256,10 @@ private:
     static constexpr int confirmTimeoutMs { 2000 };
     static constexpr int pollIntervalMs { 10000 };
     static constexpr int idleThresholdMs { 30000 };
-    static constexpr juce::int64 msPerMinute { 60000 };
+    static constexpr int64_t msPerMinute { 60000 };
     static constexpr int toastPreviewLength { 36 };
     static constexpr int minUpdateInterval { 1 };
-    juce::int64 lastAutoUpdateMs { 0 };
+    int64_t lastAutoUpdateMs { 0 };
     jam::SharedInstance<TITModel> model { std::in_place };
     jam::SharedInstance<ConfigModel> config { std::in_place, *model };
     TITGitProcessor git;

@@ -175,15 +175,6 @@ public:
      */
     void setCloneDirectory (std::string_view url);
 
-    /** @brief Registers global Git LFS filters (`git lfs install`). */
-    void setLfsFilters();
-
-    /**
-     * @brief Checks whether the active directory has no visible files or subdirectories.
-     * @return True when the active directory is empty.
-     */
-    bool isEmptyDirectory() const;
-
     /**
      * @brief Generates an ed25519 SSH key pair for @p email in `~/.ssh/`.
      * @param email  Comment email embedded in the generated SSH key.
@@ -434,6 +425,8 @@ public:
      */
     static jam::String getShortHash (std::string_view hash);
 
+    static jam::String formatText (std::string_view pattern, std::initializer_list<std::string_view> args);
+
     jam::RunProcessor console;                           ///< Foreground git command PTY chain.
     jam::RunProcessor patch;                             ///< History file diff/content PTY chain.
     std::array<jam::RunProcessor, numVersions> versions; ///< Three-way conflict preview PTY chains.
@@ -461,7 +454,7 @@ private:
     void addBranch (const juce::File& directory, std::string_view record, std::string_view base);
     jam::String getHistoryText (const juce::File& directory, std::string_view count);
 
-    static int getGitEnvironment (const juce::File& directory);
+    static int getGitEnvironment();
     static int getOperation (const juce::File& gitDirectory, const jam::Strings& records, bool isOnBranch, bool hasTitStash);
     static jam::String getCurrentBranch (const juce::File& gitDirectory, const std::optional<jam::String>& branch);
     static void removeStaleMarkers (const juce::File& gitDirectory, const std::optional<jam::String>& branch, const std::optional<jam::String>& head, bool hasTitStash);
@@ -506,14 +499,14 @@ private:
     static jam::String getPreviewLine (const juce::File& directory, std::string_view hash, std::string_view path,
                                        bool isUnsaved, bool isUntracked, bool isCompare, bool isDirty,
                                        bool isFullFile, bool isIgnoreWhitespace);
-    static jam::String getSizeText (juce::int64 bytes);
+    static jam::String getSizeText (int64_t bytes);
     static constexpr int threadCount { 1 };
     static constexpr int branchLine { 0 };
     static constexpr int originalHeadLine { 1 };
     static constexpr int stashLine { 1 };
     static constexpr int pinnedHashLine { 2 };
     static constexpr int recordsCapacity { 4 * 1024 * 1024 };
-    static constexpr juce::int64 maxPreviewBytes { 1024 * 1024 };
+    static constexpr int64_t maxPreviewBytes { 1024 * 1024 };
     static constexpr int maxPreviewLines { 20000 };
     static constexpr int recordLevel { 0 };
     static constexpr int childLevel { 1 };

@@ -11,7 +11,7 @@
  * @class TextView
  * @brief Stateless `jam::TextEditor` wrapper configured for read-only text inspection.
  */
-class TextView : public juce::Component
+class TextView : public jam::Component
 {
 public:
     /** @brief Constructs the read-only text view and mounts its `jam::TextEditor`. */
@@ -27,7 +27,7 @@ public:
      * @brief Forwards keyboard focus to the inner `jam::TextEditor`.
      * @param cause  Reason for the focus change.
      */
-    void focusGained (juce::Component::FocusChangeType cause) override;
+    void focusGained (jam::Component::FocusChangeType cause) override;
 
     /**
      * @brief Replaces the displayed text with @p text in reader mode.

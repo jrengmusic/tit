@@ -12,7 +12,7 @@
  * @brief `jam::Model::Object` animated spinner driven by a boolean `juce::Value`.
  */
 class Spinner
-    : public juce::Component
+    : public jam::Component
     , public jam::Model::Object
     , private juce::Value::Listener
 {
@@ -33,7 +33,7 @@ public:
      * @brief Paints the current Braille spinner frame. The spinner is visible only while active.
      * @param g  Target graphics context.
      */
-    void paint (juce::Graphics& g) override;
+    void paint (jam::Graphics& g) override;
 
 private:
     /** @brief Shows the spinner and starts the animation. */

@@ -32,7 +32,7 @@ public:
      * @brief Forwards keyboard focus to the active child pane.
      * @param cause  Reason for the focus change.
      */
-    void focusGained (juce::Component::FocusChangeType cause) override;
+    void focusGained (jam::Component::FocusChangeType cause) override;
 
     /**
      * @brief Returns the currently selected branch child from `Id::branches`.

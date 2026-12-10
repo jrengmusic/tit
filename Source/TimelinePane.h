@@ -12,7 +12,7 @@
  * @brief `jam::PaneComponent` leaf that renders commit records in a `juce::ListBox` with hex-prefix and fuzzy filtering.
  */
 class TimelinePane : public jam::PaneComponent,
-                     private juce::ListBoxModel,
+                     private jam::ListBoxModel,
                      private juce::ValueTree::Listener
 {
 public:
@@ -31,7 +31,7 @@ public:
      * @brief Paints the `jam::PaneComponent` border, optional file-history banner, and empty-list message.
      * @param g  Target graphics context.
      */
-    void paint (juce::Graphics& g) override;
+    void paint (jam::Graphics& g) override;
 
     /** @brief Lays out the `jam::PaneComponent` chrome and sizes the `juce::ListBox` inside `getContentBounds()`. */
     void resized() override;
@@ -40,20 +40,20 @@ public:
      * @brief Repaints the border and active selection highlight when this pane gains keyboard focus.
      * @param cause  Reason for the focus change.
      */
-    void focusGained (juce::Component::FocusChangeType cause) override;
+    void focusGained (jam::Component::FocusChangeType cause) override;
 
     /**
      * @brief Repaints the border and clears the active selection highlight when this pane loses keyboard focus.
      * @param cause  Reason for the focus change.
      */
-    void focusLost (juce::Component::FocusChangeType cause) override;
+    void focusLost (jam::Component::FocusChangeType cause) override;
 
     /**
      * @brief Handles `j`/`k` row movement and `l`/`Right`/`Return` focus advance to `FilesPane`.
      * @param key  Pressed key event.
      * @return True when consumed.
      */
-    bool keyPressed (const juce::KeyPress& key) override;
+    bool keyPressed (const jam::KeyPress& key) override;
 private:
     /**
      * @brief Returns the number of visible commit rows after filtering.
@@ -69,7 +69,7 @@ private:
      * @param height         Row height in cells.
      * @param rowIsSelected  True when the row is selected.
      */
-    void paintListBoxItem (int rowNumber, juce::Graphics& g, int width, int height, bool rowIsSelected) override;
+    void paintListBoxItem (int rowNumber, jam::Graphics& g, int width, int height, bool rowIsSelected) override;
 
     /**
      * @brief Publishes the selected commit index onto the active commit source `ValueTree`.
@@ -82,7 +82,7 @@ private:
      * @param row    Clicked visible row index.
      * @param event  Mouse event details.
      */
-    void listBoxItemClicked (int row, const juce::MouseEvent& event) override;
+    void listBoxItemClicked (int row, const jam::MouseEvent& event) override;
 
     /**
      * @brief Advances focus to `FilesPane` when `Return` is pressed on a row.
@@ -129,7 +129,7 @@ private:
     static constexpr int maxHexPrefix { 40 };
     static constexpr int shaBoost { 100000 };
 
-    juce::ListBox list { {}, this };
+    jam::ListBox list { {}, this };
     std::vector<int> filteredIndices;
     jam::Fuzzy::Slab fuzzySlab;
     jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;

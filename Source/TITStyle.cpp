@@ -1,4 +1,5 @@
 #include "TITStyle.h"
+#include "TITModel.h"
 
 static int getOperationColourId (const juce::ValueTree& git)
 {
@@ -82,198 +83,212 @@ static int getHeaderColourId (const juce::ValueTree& git, const jam::Identifier&
         return map;
     }());
 
-    return headerColours.contains (rowType) ? headerColours.get (rowType, git, isRight) : static_cast<int> (juce::Label::textColourId);
+    return headerColours.contains (rowType) ? headerColours.get (rowType, git, isRight) : static_cast<int> (map::ColourId::labelTextColourId);
 }
 
-TITStyle::TITStyle (juce::ValueTree stateToUse)
-    : state (stateToUse)
+static void drawLabel (const jam::StyleSheet& style, jam::Graphics& g, const jam::Label& label)
 {
-}
+    const auto* row { label.getParentComponent() };
+    const auto rowType { row != nullptr ? jam::Identifier { row->getComponentID() } : jam::Identifier {} };
+    const bool isFooter { rowType == jam::Identifier::toType (Id::footer) };
 
-void TITStyle::drawBracketedShortcut (juce::Graphics& g,
-                                      juce::Rectangle<int> area,
-                                      const juce::String& text,
-                                      juce::Colour bracketColour,
-                                      juce::Colour textColour) const
-{
-    const auto cellWidth { juce::jmax (1.0f, getMonoMetrics().cellWidth) };
-    const auto colon { text.indexOfChar (Chars::colon) };
-    const auto closeBracket { text.indexOfChar (Chars::closeBracket) };
-    const auto keyEnd { colon > 1 ? colon : closeBracket };
+    g.fillAll (label.findColour (isFooter ? map::ColourId::footerViewBackgroundColourId : map::ColourId::labelBackgroundColourId));
 
-    if (keyEnd > 1 and text.startsWithChar (Chars::openBracket))
+    if (not label.isBeingEdited())
     {
-        const auto openWidth { juce::jmin (area.getWidth(), juce::roundToInt (cellWidth)) };
-        const auto key { text.substring (1, keyEnd) };
-        const auto suffix { text.substring (keyEnd) };
-        const auto keyWidth { juce::jmin (area.getWidth() - openWidth, juce::roundToInt (static_cast<float> (key.length()) * cellWidth)) };
+        if (isFooter and label.getText().contains (Chars::boxVertical))
+        {
+            jam::StyleTerminal::drawShortcutFooter (style, g, label);
+        }
+        else
+        {
+            const auto git { TITModel::getInstance()->state.getChildWithName (jam::Identifier::toType (Id::git).toJuceIdentifier()) };
+            const bool isRight { jam::Identifier { label.getComponentID() } == Id::right };
 
-        g.setFont (juce::Font { getMonoFont() });
+            jam::StyleTerminal::drawLabelText (style, g, label, label.findColour (getHeaderColourId (git, rowType, isRight)));
+        }
+    }
+}
+
+void TITStyle::registerStyle (jam::StyleSheet& style)
+{
+    style.registerPainter (Id::label, [] (const jam::Identifier&, const jam::StyleSheet& target, jam::Graphics& g, const jam::Label& label) { drawLabel (target, g, label); });
+}
+
+void TITStyle::drawBracketedShortcut (const jam::StyleSheet& style,
+                                      jam::Graphics& g,
+                                      juce::Rectangle<int> area,
+                                      std::string_view text,
+                                      juce::Colour bracketColour,
+                                      juce::Colour textColour)
+{
+    const auto colon { text.find (static_cast<char> (Chars::colon)) };
+    const auto closeBracket { text.find (static_cast<char> (Chars::closeBracket)) };
+    const auto keyEnd { colon != std::string_view::npos and colon > 1 ? colon : closeBracket };
+
+    if (keyEnd != std::string_view::npos and keyEnd > 1 and text.front() == static_cast<char> (Chars::openBracket))
+    {
+        const auto cellWidth { style.getMonoMetrics().cellWidth };
+        const auto openWidth { jam::Math::min (area.getWidth(), jam::toInt (cellWidth)) };
+        const auto key { text.substr (1, keyEnd - 1) };
+        const auto keyWidth { jam::Math::min (area.getWidth() - openWidth, jam::toInt (static_cast<float> (jam::AttributedChar::getWidth (key)) * cellWidth)) };
+
+        g.setFont (style.getMonoFont());
         g.setColour (bracketColour);
-        g.drawText (text.substring (0, 1), area.removeFromLeft (openWidth), juce::Justification::centredLeft, false);
+        g.drawText (text.substr (0, 1), area.removeFromLeft (openWidth), juce::Justification::centredLeft);
 
-        g.setFont (juce::Font { getMonoBoldFont() });
-        g.setColour (findColour (map::ColourId::popupMenuShortcutTextColourId));
-        g.drawText (key, area.removeFromLeft (keyWidth), juce::Justification::centredLeft, false);
+        g.setFont (style.getMonoBoldFont());
+        g.setColour (style.findColour (map::ColourId::popupMenuShortcutTextColourId));
+        g.drawText (key, area.removeFromLeft (keyWidth), juce::Justification::centredLeft);
 
-        g.setFont (juce::Font { getMonoFont() });
+        g.setFont (style.getMonoFont());
         g.setColour (textColour);
-        g.drawText (suffix, area, juce::Justification::centredLeft, true);
+        g.drawText (text.substr (keyEnd), area.toFloat(), juce::Justification::centredLeft, true);
     }
     else
     {
-        g.setFont (juce::Font { getMonoFont() });
+        g.setFont (style.getMonoFont());
         g.setColour (textColour);
-        g.drawText (text, area, juce::Justification::centredLeft, true);
+        g.drawText (text, area.toFloat(), juce::Justification::centredLeft, true);
     }
 }
 
-void TITStyle::drawListRow (juce::Graphics& g,
+void TITStyle::drawListRow (const jam::StyleSheet& style,
+                            jam::Graphics& g,
                             juce::Rectangle<int> area,
-                            const juce::String& text,
-                            const juce::String& rightText,
+                            std::string_view text,
+                            std::string_view rightText,
                             int rightColourId,
                             bool isSelected,
-                            bool isBold) const
+                            bool isBold)
 {
-    static constexpr int rightMargin { 2 };
-    static constexpr int rightPadding { 1 };
+    const auto rightMargin { style.getMetric<int> (Id::listRowMarginRight) };
+    const auto rightPadding { style.getMetric<int> (Id::listRowPaddingRight) };
+    const auto rightWidth { jam::AttributedChar::getWidth (rightText) };
 
     if (isSelected)
     {
-        g.setColour (findColour (map::ColourId::popupMenuHighlightedBackgroundColourId));
+        g.setColour (style.findColour (map::ColourId::popupMenuHighlightedBackgroundColourId));
         g.fillRect (area);
     }
 
-    if (rightText.isNotEmpty() and area.getWidth() > rightText.length() + rightMargin)
+    if (not rightText.empty() and area.getWidth() > rightWidth + rightMargin)
     {
-        const auto rightArea { area.removeFromRight (rightText.length() + rightPadding) };
-
-        g.setFont (juce::Font { getMonoFont() });
-        g.setColour (findColour (isSelected ? map::ColourId::popupMenuHighlightedTextColourId : rightColourId));
-        g.drawText (rightText, rightArea, juce::Justification::centredRight, false);
+        g.setFont (style.getMonoFont());
+        g.setColour (style.findColour (isSelected ? static_cast<int> (map::ColourId::popupMenuHighlightedTextColourId) : rightColourId));
+        g.drawText (rightText, area.removeFromRight (rightWidth + rightPadding), juce::Justification::centredRight);
     }
 
-    g.setFont (juce::Font { isBold ? getMonoBoldFont() : getMonoFont() });
-    g.setColour (findColour (isSelected ? map::ColourId::popupMenuHighlightedTextColourId
-                                        : map::ColourId::popupMenuTextColourId));
-    g.drawText (text, area, juce::Justification::centredLeft, true);
+    g.setFont (isBold ? style.getMonoBoldFont() : style.getMonoFont());
+    g.setColour (style.findColour (isSelected ? map::ColourId::popupMenuHighlightedTextColourId
+                                              : map::ColourId::popupMenuTextColourId));
+    g.drawText (text, area.toFloat(), juce::Justification::centredLeft, true);
 }
 
-void TITStyle::drawCommitRow (juce::Graphics& g,
+void TITStyle::drawCommitRow (const jam::StyleSheet& style,
+                              jam::Graphics& g,
                               juce::Rectangle<int> area,
-                              const juce::String& prefix,
+                              std::string_view prefix,
                               int prefixWidth,
                               int prefixColourId,
-                              const juce::String& sha,
+                              std::string_view sha,
                               int shaWidth,
-                              const juce::String& subject,
-                              const juce::String& rightText,
-                              bool isSelected) const
+                              std::string_view subject,
+                              std::string_view rightText,
+                              bool isSelected)
 {
-    static constexpr int rightMargin { 4 };
-    static constexpr int rightPadding { 1 };
+    const auto rightMargin { style.getMetric<int> (Id::commitRowMarginRight) };
+    const auto rightPadding { style.getMetric<int> (Id::listRowPaddingRight) };
+    const auto rightWidth { jam::AttributedChar::getWidth (rightText) };
 
     if (isSelected)
     {
-        g.setColour (findColour (map::ColourId::popupMenuHighlightedBackgroundColourId));
+        g.setColour (style.findColour (map::ColourId::popupMenuHighlightedBackgroundColourId));
         g.fillRect (area);
     }
 
     if (prefixWidth > 0)
     {
-        const auto prefixArea { area.removeFromLeft (juce::jmin (prefixWidth, area.getWidth())) };
-
-        g.setFont (juce::Font { getMonoBoldFont() });
-        g.setColour (findColour (isSelected ? map::ColourId::popupMenuHighlightedTextColourId : prefixColourId));
-        g.drawText (prefix, prefixArea, juce::Justification::centredLeft, false);
+        g.setFont (style.getMonoBoldFont());
+        g.setColour (style.findColour (isSelected ? static_cast<int> (map::ColourId::popupMenuHighlightedTextColourId) : prefixColourId));
+        g.drawText (prefix, area.removeFromLeft (jam::Math::min (prefixWidth, area.getWidth())), juce::Justification::centredLeft);
     }
 
-    const auto shaArea { area.removeFromLeft (juce::jmin (shaWidth, area.getWidth())) };
+    g.setFont (style.getMonoBoldFont());
+    g.setColour (style.findColour (isSelected ? static_cast<int> (map::ColourId::popupMenuHighlightedTextColourId)
+                                              : static_cast<int> (map::TerminalColourId::consoleHashColourId)));
+    g.drawText (sha, area.removeFromLeft (jam::Math::min (shaWidth, area.getWidth())), juce::Justification::centredLeft);
 
-    g.setFont (juce::Font { getMonoBoldFont() });
-    g.setColour (findColour (isSelected ? map::ColourId::popupMenuHighlightedTextColourId
-                                        : map::TerminalColourId::consoleHashColourId));
-    g.drawText (sha, shaArea, juce::Justification::centredLeft, false);
+    g.setFont (style.getMonoFont());
 
-    g.setFont (juce::Font { getMonoFont() });
-
-    if (rightText.isNotEmpty() and area.getWidth() > rightText.length() + rightMargin)
+    if (not rightText.empty() and area.getWidth() > rightWidth + rightMargin)
     {
-        const auto rightArea { area.removeFromRight (rightText.length() + rightPadding) };
-
-        g.setColour (findColour (isSelected ? map::ColourId::popupMenuHighlightedTextColourId
-                                            : map::ColourId::paneComponentOutlineColourId));
-        g.drawText (rightText, rightArea, juce::Justification::centredRight, false);
+        g.setColour (style.findColour (isSelected ? map::ColourId::popupMenuHighlightedTextColourId
+                                                  : map::ColourId::paneComponentOutlineColourId));
+        g.drawText (rightText, area.removeFromRight (rightWidth + rightPadding), juce::Justification::centredRight);
     }
 
-    g.setColour (findColour (isSelected ? map::ColourId::popupMenuHighlightedTextColourId
-                                        : map::ColourId::popupMenuTextColourId));
-    g.drawText (subject, area, juce::Justification::centredLeft, true);
+    g.setColour (style.findColour (isSelected ? map::ColourId::popupMenuHighlightedTextColourId
+                                              : map::ColourId::popupMenuTextColourId));
+    g.drawText (subject, area.toFloat(), juce::Justification::centredLeft, true);
 }
 
-void TITStyle::drawTextLines (juce::Graphics& g,
+void TITStyle::drawTextLines (const jam::StyleSheet& style,
+                              jam::Graphics& g,
                               juce::Rectangle<int> area,
-                              const jam::Strings& lines) const
+                              const jam::Strings& lines)
 {
-    const auto rowHeight { getMetric<int> (Id::listRowHeight) };
+    const auto rowHeight { style.getMetric<int> (Id::listBoxRowHeight) };
 
     for (int index { 0 }; index < lines.size() and area.getHeight() >= rowHeight; ++index)
     {
-        const auto row { area.removeFromTop (rowHeight) };
         const bool isTitle { index == 0 };
 
-        g.setFont (juce::Font { isTitle ? getMonoBoldFont() : getMonoFont() });
-        g.setColour (findColour (isTitle ? map::ColourId::markdownTableHeaderColourId
-                                         : map::ColourId::popupMenuTextColourId));
-        g.drawText (lines.at (index).toJuceString(), row, juce::Justification::centredLeft, true);
+        g.setFont (isTitle ? style.getMonoBoldFont() : style.getMonoFont());
+        g.setColour (style.findColour (isTitle ? map::ColourId::markdownTableHeaderColourId
+                                               : map::ColourId::popupMenuTextColourId));
+        g.drawText (lines.getView (index), area.removeFromTop (rowHeight).toFloat(), juce::Justification::centredLeft, true);
     }
 }
 
-void TITStyle::drawCommitHeader (juce::Graphics& g,
+void TITStyle::drawCommitHeader (const jam::StyleSheet& style,
+                                 jam::Graphics& g,
                                  juce::Rectangle<int> area,
-                                 const juce::String& sha,
-                                 const juce::String& text) const
+                                 std::string_view sha,
+                                 std::string_view text)
 {
-    if (sha.isNotEmpty())
+    if (not sha.empty())
     {
-        const auto shaArea { area.removeFromLeft (juce::jmin (sha.length() + 1, area.getWidth())) };
-
-        g.setFont (juce::Font { getMonoBoldFont() });
-        g.setColour (findColour (map::TerminalColourId::consoleHashColourId));
-        g.drawText (sha, shaArea, juce::Justification::centredLeft, false);
+        g.setFont (style.getMonoBoldFont());
+        g.setColour (style.findColour (map::TerminalColourId::consoleHashColourId));
+        g.drawText (sha, area.removeFromLeft (jam::Math::min (jam::AttributedChar::getWidth (sha) + 1, area.getWidth())), juce::Justification::centredLeft);
     }
 
-    g.setFont (juce::Font { getMonoFont() });
-    g.setColour (findColour (map::ColourId::popupMenuTextColourId));
-    g.drawText (text, area, juce::Justification::centredLeft, true);
+    g.setFont (style.getMonoFont());
+    g.setColour (style.findColour (map::ColourId::popupMenuTextColourId));
+    g.drawText (text, area.toFloat(), juce::Justification::centredLeft, true);
 }
 
-void TITStyle::drawLabel (juce::Graphics& g, juce::Label& label)
+void TITStyle::drawModal (const jam::StyleSheet& style, jam::Graphics& g, juce::Rectangle<int> bounds, std::string_view title)
 {
-    const auto* row { label.getParentComponent() };
-    const auto rowType { row != nullptr ? jam::Identifier { jam::String { row->getComponentID() } } : jam::Identifier {} };
-    const auto isFooter { rowType == jam::Identifier::toType (Id::footer) };
-    const auto backgroundId { isFooter ? static_cast<int> (map::ColourId::footerViewBackgroundColourId)
-                                       : static_cast<int> (juce::Label::backgroundColourId) };
+    const auto box { getModalBounds (style, bounds) };
+    const auto paddingHorizontal { style.getMetric<int> (Id::modalPaddingHorizontal) };
 
-    g.fillAll (label.findColour (backgroundId));
+    g.setColour (style.findColour (map::ColourId::alertWindowBackgroundColourId));
+    g.fillRect (box);
+    g.setColour (style.findColour (map::ColourId::paneComponentFocusedOutlineColourId));
+    g.drawRect (box);
 
-    if (not label.isBeingEdited())
-    {
-        if (isFooter and label.getText().contains (juce::String::fromUTF8 (Chars::boxVertical)))
-        {
-            drawShortcutFooter (g, label);
-        }
-        else
-        {
-            const auto git { state.getChildWithName (jam::Identifier::toType (Id::git).toJuceIdentifier()) };
-            const auto colourId { row != nullptr ? getHeaderColourId (git, rowType, jam::Identifier { jam::String { label.getComponentID() } } == Id::right)
-                                                 : static_cast<int> (juce::Label::textColourId) };
+    const auto titleArea { juce::Rectangle<int> { box.getX() + paddingHorizontal, box.getY(), jam::Math::max (0, box.getWidth() - 2 * paddingHorizontal), 1 } };
 
-            g.setColour (label.findColour (colourId));
-            g.setFont (getLabelFont (label));
-            g.drawText (label.getText(), label.getLocalBounds(), label.getJustificationType(), true);
-        }
-    }
+    g.drawText (title, titleArea.toFloat(), juce::Justification::centred, true);
+}
+
+juce::Rectangle<int> TITStyle::getModalBounds (const jam::StyleSheet& style, juce::Rectangle<int> area)
+{
+    const auto margin { style.getMetric<int> (Id::modalMargin) };
+    const auto width { jam::Math::min (style.getMetric<int> (Id::modalMaxWidth), jam::Math::max (1, area.getWidth() - 2 * margin)) };
+    const auto height { jam::Math::min (style.getMetric<int> (Id::modalMaxHeight), jam::Math::max (1, area.getHeight() - 2 * margin)) };
+
+    return area.withSizeKeepingCentre (width, height);
 }

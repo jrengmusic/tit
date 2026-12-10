@@ -104,7 +104,6 @@ extern const jam::Identifier bannerSmallRasterSize;
 extern const jam::Identifier bannerLargeRasterSize;
 extern const jam::Identifier minRows;
 extern const jam::Identifier publicKey;
-extern const jam::Identifier listRowHeight;
 extern const jam::Identifier branchListWidthRatio;
 extern const jam::Identifier conflictListWidthRatio;
 extern const jam::Identifier rebaseActionWidth;
@@ -170,6 +169,15 @@ extern const jam::Identifier clipboardText;
 extern const jam::Identifier modalMaxWidth;
 extern const jam::Identifier modalMaxHeight;
 extern const jam::Identifier modalMargin;
+extern const jam::Identifier modalPaddingHorizontal;
+extern const jam::Identifier modalPaddingVertical;
+extern const jam::Identifier listRowPaddingRight;
+extern const jam::Identifier listRowMarginRight;
+extern const jam::Identifier commitRowMarginRight;
+extern const jam::Identifier metadataCardPaddingHorizontal;
+extern const jam::Identifier metadataCardPaddingVertical;
+extern const jam::Identifier inputGapRows;
+extern const jam::Identifier setupContentPaddingVertical;
 extern const jam::Identifier treeIndent;
 extern const jam::Identifier searchRows;
 extern const jam::Identifier singleLineInputRows;
@@ -523,6 +531,7 @@ struct CommandId : public jam::Bimap<int, jam::Identifier>
             { historyBottom,           jam::Identifier { "historyBottom" } },
             { historyHalfPageDown,     jam::Identifier { "historyHalfPageDown" } },
             { historyHalfPageUp,       jam::Identifier { "historyHalfPageUp" } },
+            { historyWindow,           jam::Identifier { "historyWindow" } },
     } } {}
 
     enum value : int
@@ -624,6 +633,7 @@ struct CommandId : public jam::Bimap<int, jam::Identifier>
         historyBottom           = 0x4a00069,
         historyHalfPageDown     = 0x4a0006a,
         historyHalfPageUp       = 0x4a0006b,
+        historyWindow           = 0x4a0006c,
     };
 
     static CommandId* getInstance() noexcept

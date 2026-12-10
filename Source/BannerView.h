@@ -18,7 +18,7 @@
  * and caches the rasterized SVG at quantized pixel buckets to avoid per-frame
  * re-rasterization.
  */
-class BannerView : public juce::Component
+class BannerView : public jam::Component
 {
 public:
     /** @brief Constructs a non-opaque, mouse-transparent banner view. */
@@ -35,7 +35,7 @@ public:
      *
      * @param g  Graphics context supplied by the component paint pass.
      */
-    void paint (juce::Graphics& g) override;
+    void paint (jam::Graphics& g) override;
 
 private:
     static jam::Size<float> getCellSize();

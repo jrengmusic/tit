@@ -6,10 +6,9 @@ TimelinePane::TimelinePane (jam::Model& modelToUse, juce::ValueTree parentState,
     : jam::PaneComponent (modelToUse, parentState, jam::Identifier::toType (Id::history), uuid)
 {
     setWantsKeyboardFocus (true);
-    list.setRowHeight (jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::listRowHeight));
     list.setWantsKeyboardFocus (false);
-    list.getViewport()->setScrollBarsShown (true, false);
-    list.setColour (juce::ListBox::backgroundColourId, juce::Colours::transparentBlack);
+    list.getViewport().setScrollBarsShown (true, false);
+    list.setColour (map::ColourId::listBoxBackgroundColourId, juce::Colours::transparentBlack);
     addAndMakeVisible (list);
     registerEvents();
     model.state.addListener (this);
@@ -21,7 +20,7 @@ TimelinePane::~TimelinePane()
     model.state.removeListener (this);
 }
 
-void TimelinePane::paint (juce::Graphics& g)
+void TimelinePane::paint (jam::Graphics& g)
 {
     jam::PaneComponent::paint (g);
 
@@ -31,20 +30,19 @@ void TimelinePane::paint (juce::Graphics& g)
     if (fileHistoryPath.isNotEmpty() and inner.getHeight() > 1)
     {
         const auto banner { inner.removeFromTop (1) };
-        const auto text { jam::String { text::Reading::fileHistoryBanner }.replace (text::Reading::hashPlaceholder, jam::String { fileHistoryPath }).toJuceString() };
+        const auto text { jam::String { text::Reading::fileHistoryBanner }.replace (text::Reading::hashPlaceholder, jam::String { fileHistoryPath }) };
 
         g.setColour (findColour (map::ColourId::paneComponentFocusedOutlineColourId));
-        g.drawText (text, banner, juce::Justification::centredLeft, true);
+        g.drawText (text, banner.toFloat(), juce::Justification::centredLeft, true);
     }
 
     if (filteredIndices.empty() and inner.getHeight() > 0)
     {
         const auto query { model.state.getProperty (Id::filterText.toJuceIdentifier()).toString() };
-        const auto emptyText { query.isEmpty() ? juce::String { text::Reading::noCommitsYet }
-                                               : juce::String { text::Reading::noCommitMatches } };
+        const std::string_view emptyText { query.isEmpty() ? text::Reading::noCommitsYet : text::Reading::noCommitMatches };
 
         g.setColour (findColour (map::ColourId::paneComponentOutlineColourId));
-        g.drawText (emptyText, inner, juce::Justification::centred, true);
+        g.drawText (emptyText, inner.toFloat(), juce::Justification::centred, true);
     }
 }
 
@@ -60,7 +58,7 @@ void TimelinePane::resized()
     list.setBounds (inner);
 }
 
-void TimelinePane::focusGained (juce::Component::FocusChangeType cause)
+void TimelinePane::focusGained (jam::Component::FocusChangeType cause)
 {
     jam::PaneComponent::focusGained (cause);
     if (static_cast<int> (model.state.getProperty (Id::focusedPane.toJuceIdentifier())) != map::Pane::records)
@@ -68,13 +66,13 @@ void TimelinePane::focusGained (juce::Component::FocusChangeType cause)
     list.repaint();
 }
 
-void TimelinePane::focusLost (juce::Component::FocusChangeType cause)
+void TimelinePane::focusLost (jam::Component::FocusChangeType cause)
 {
     jam::PaneComponent::focusLost (cause);
     list.repaint();
 }
 
-bool TimelinePane::keyPressed (const juce::KeyPress& key)
+bool TimelinePane::keyPressed (const jam::KeyPress& key)
 {
     if (const auto delta { ListNavigation::getRowDelta (key) }; delta != 0)
     {
@@ -82,7 +80,7 @@ bool TimelinePane::keyPressed (const juce::KeyPress& key)
         return true;
     }
 
-    if (not key.getModifiers().isAnyModifierKeyDown() and key.getKeyCode() == juce::KeyPress::returnKey)
+    if (not key.getModifiers().isAnyModifierKeyDown() and key.getKeyCode() == jam::KeyPress::returnKey)
     {
         model.state.setProperty (Id::focusedPane.toJuceIdentifier(), static_cast<int> (map::Pane::files), nullptr);
         return true;
@@ -96,29 +94,30 @@ int TimelinePane::getNumRows()
     return static_cast<int> (filteredIndices.size());
 }
 
-void TimelinePane::paintListBoxItem (int rowNumber, juce::Graphics& g, int width, int height, bool rowIsSelected)
+void TimelinePane::paintListBoxItem (int rowNumber, jam::Graphics& g, int width, int height, bool rowIsSelected)
 {
     if (rowNumber >= 0 and rowNumber < static_cast<int> (filteredIndices.size()))
     {
-        const auto& style { static_cast<const TITStyle&> (getLookAndFeel()) };
+        const auto& style { getStyle() };
         const auto source { model.state.getChildWithName (juce::Identifier { model.state.getProperty (Id::source.toJuceIdentifier()).toString() }) };
         const auto commit { source.getChild (filteredIndices.at (static_cast<size_t> (rowNumber))) };
         const auto isUnsaved { static_cast<int> (commit.getProperty (Id::isUnsaved.toJuceIdentifier(), 0)) != 0 };
         const auto headHash { model.state.getChildWithName (jam::Identifier::toType (Id::git).toJuceIdentifier()).getProperty (Id::headHash.toJuceIdentifier()).toString() };
         const auto isHead { not isUnsaved and headHash.isNotEmpty() and commit.getProperty (Id::id.toJuceIdentifier()).toString().compare (headHash) == 0 };
-        const auto sha { commit.getProperty (Id::shortHash.toJuceIdentifier()).toString() };
-        const auto subject { commit.getProperty (Id::subject.toJuceIdentifier()).toString() };
-        const auto relDate { commit.getProperty (Id::relativeDate.toJuceIdentifier()).toString() };
-        const auto rightTag { relDate.isNotEmpty() ? juce::String::charToString (Chars::openParen) + relDate + juce::String::charToString (Chars::closeParen) : juce::String {} };
-        const auto gap { list.getViewport()->isVerticalScrollBarShown() ? style.getScrollBarContentGap() : 0 };
-        const auto shaWidth { juce::jmax (style.getMetric<int> (Id::timelineShaWidth), sha.length()) + style.getMetric<int> (Id::timelineShaGap) };
-        const auto displaySubject { isHead ? subject + juce::String::charToString (Chars::space) + juce::String::charToString (Chars::openBracket) + text::Reading::currentBadge + juce::String::charToString (Chars::closeBracket) : subject };
+        const jam::String sha { commit.getProperty (Id::shortHash.toJuceIdentifier()).toString() };
+        const jam::String subject { commit.getProperty (Id::subject.toJuceIdentifier()).toString() };
+        const jam::String relDate { commit.getProperty (Id::relativeDate.toJuceIdentifier()).toString() };
+        const auto rightTag { relDate.isNotEmpty() ? jam::String::charToString (Chars::openParen) + relDate + static_cast<char> (Chars::closeParen) : jam::String {} };
+        const auto gap { list.getViewport().isVerticalScrollBarShown() ? style.getScrollBarContentGap() : 0 };
+        const auto shaWidth { jam::Math::max (style.getMetric<int> (Id::timelineShaWidth), jam::AttributedChar::getWidth (sha)) + style.getMetric<int> (Id::timelineShaGap) };
+        const auto displaySubject { isHead ? subject + static_cast<char> (Chars::space) + static_cast<char> (Chars::openBracket) + text::Reading::currentBadge + static_cast<char> (Chars::closeBracket) : jam::String { subject } };
 
-        style.drawCommitRow (g, { 0, 0, juce::jmax (0, width - gap), height },
+        TITStyle::drawCommitRow (style, g, { 0, 0, jam::Math::max (0, width - gap), height },
                              {}, 0, 0, sha, shaWidth, displaySubject, rightTag,
                              rowIsSelected and hasKeyboardFocus (true));
     }
 }
+
 void TimelinePane::selectedRowsChanged (int lastRowSelected)
 {
     if (lastRowSelected >= 0 and lastRowSelected < static_cast<int> (filteredIndices.size()))
@@ -129,7 +128,7 @@ void TimelinePane::selectedRowsChanged (int lastRowSelected)
     }
 }
 
-void TimelinePane::listBoxItemClicked (int row, const juce::MouseEvent& event)
+void TimelinePane::listBoxItemClicked (int row, const jam::MouseEvent& event)
 {
     list.selectRow (row);
 
@@ -146,8 +145,8 @@ void TimelinePane::registerEvents()
 {
     navigation.add (map::CommandId::historyTop, [this] (int) { if (not filteredIndices.empty()) list.selectRow (0); });
     navigation.add (map::CommandId::historyBottom, [this] (int) { if (not filteredIndices.empty()) list.selectRow (static_cast<int> (filteredIndices.size()) - 1); });
-    navigation.add (map::CommandId::historyHalfPageDown, [this] (int) { moveSelection (juce::jmax (1, list.getHeight() / 2)); });
-    navigation.add (map::CommandId::historyHalfPageUp, [this] (int) { moveSelection (-juce::jmax (1, list.getHeight() / 2)); });
+    navigation.add (map::CommandId::historyHalfPageDown, [this] (int) { moveSelection (jam::Math::max (1, list.getHeight() / 2)); });
+    navigation.add (map::CommandId::historyHalfPageUp, [this] (int) { moveSelection (-jam::Math::max (1, list.getHeight() / 2)); });
 
     events.add (Id::filterText, [this] (const jam::Identifier&, juce::ValueTree&)
     {
@@ -199,7 +198,7 @@ void TimelinePane::setContent()
     list.updateContent();
 
     if (not filteredIndices.empty())
-        list.selectRow (juce::jlimit (0, static_cast<int> (filteredIndices.size()) - 1, list.getSelectedRow()));
+        list.selectRow (jam::Math::clip (list.getSelectedRow(), 0, static_cast<int> (filteredIndices.size()) - 1));
 
     resized();
     repaint();
@@ -265,7 +264,7 @@ std::vector<int> TimelinePane::getFilteredIndices (const juce::ValueTree& source
 void TimelinePane::moveSelection (int delta)
 {
     if (not filteredIndices.empty())
-        list.selectRow (juce::jlimit (0, static_cast<int> (filteredIndices.size()) - 1, list.getSelectedRow() + delta));
+        list.selectRow (jam::Math::clip (list.getSelectedRow() + delta, 0, static_cast<int> (filteredIndices.size()) - 1));
 }
 
 bool TimelinePane::isHexPrefixQuery (std::string_view query) noexcept

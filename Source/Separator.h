@@ -11,7 +11,7 @@
  * @class Separator
  * @brief Stateless horizontal divider drawn with `text::Header::separator`.
  */
-class Separator : public juce::Component
+class Separator : public jam::Component
 {
 public:
     /** @brief Constructs the horizontal separator component. */
@@ -24,7 +24,7 @@ public:
      * @brief Paints a full-width horizontal divider line.
      * @param g  Target graphics context.
      */
-    void paint (juce::Graphics& g) override;
+    void paint (jam::Graphics& g) override;
 
 private:
     //==============================================================================

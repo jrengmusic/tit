@@ -43,20 +43,20 @@ static void writeHelp()
     assert (binary.exists());
     jam::TerminalPage page { { BinaryData::fetcher }, jam::Strings { files::styleSheet } };
     const auto columnWidth { page.getWidth() };
-    const auto bannerRows { jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::bannerRows) };
+    const auto bannerRows { page.getStyle().getMetric<int> (Id::bannerRows) };
 
     juce::MemoryOutputStream frame;
     jam::TerminalBuffer buffer;
 
     {
         buffer.prepare (columnWidth, bannerRows, bannerRows);
-        jam::TerminalGraphicsContext context { buffer, *jam::Colours::getInstance() };
-        juce::Graphics g { context };
+        jam::TerminalGraphicsContext context { buffer, page.getStyle().getAppearanceColours() };
+        jam::Graphics g { context };
         jam::Svg::drawBraille (g, { 0, 0, columnWidth, bannerRows }, getLogo());
     }
 
     buffer.process();
-    buffer.writeToStream (frame, page.getLookAndFeel());
+    buffer.writeToStream (frame, page.getStyle().getAppearanceColours());
     frame << static_cast<char> (Chars::newline);
     frame.write (binary.data, static_cast<size_t> (binary.size));
 

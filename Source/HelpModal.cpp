@@ -1,4 +1,5 @@
 #include "HelpModal.h"
+#include "TITStyle.h"
 
 HelpModal::HelpModal (juce::ValueTree stateToUse)
     : jam::Model::Component<HelpModal> (stateToUse)
@@ -14,10 +15,10 @@ HelpModal::HelpModal (juce::ValueTree stateToUse)
         "  h / Esc                 Collapse folder / unwind state stack\n\n"
         "PANES & ZOOM\n"
         "  Tab / Ctrl-w w          Cycle focus between visible panes\n"
-        "  Ctrl-w h / l            Focus left / right pane\n"
+        "  Ctrl-h / Ctrl-l         Focus left / right pane\n"
         "  Ctrl-w < / >            Resize divider left / right (4 cols)\n"
         "  Ctrl-w =                Reset divider to 50/50\n"
-        "  z / Ctrl-w z            Toggle 100% pane zoom\n\n"
+        "  z                       Toggle 100% pane zoom\n\n"
         "FILES, DIFF & HISTORY\n"
         "  t                       Toggle Changed Files / All Files\n"
         "  v                       Toggle Diff / Full File in Viewer\n"
@@ -29,7 +30,7 @@ HelpModal::HelpModal (juce::ValueTree stateToUse)
         "YANK & MODALS\n"
         "  y                       Copy Short SHA (Timeline) or Path (Files/Viewer)\n"
         "  Y                       Copy Full SHA (Timeline) or sha:path (Files/Viewer)\n"
-        "  yc                      Copy Commit Message\n"
+        "  C                       Copy Commit Message\n"
         "  K / Right-Click         Open Commit Details Modal\n"
         "  ?                       Toggle this Help Modal\n"
     };
@@ -45,52 +46,36 @@ HelpModal::HelpModal (juce::ValueTree stateToUse)
     addAndMakeVisible (reader);
 }
 
-void HelpModal::paint (juce::Graphics& g)
+void HelpModal::paint (jam::Graphics& g)
 {
     g.fillAll (findColour (map::ColourId::headerViewBackgroundColourId));
 
-    const auto box { getModalBounds() };
-
-    g.setColour (findColour (map::ColourId::alertWindowBackgroundColourId));
-    g.fillRect (box);
-    g.setColour (findColour (map::ColourId::paneComponentFocusedOutlineColourId));
-    g.drawRect (box, 1);
-
-    const auto titleArea { juce::Rectangle<int> { box.getX() + 2, box.getY(), juce::jmax (0, box.getWidth() - 4), 1 } };
-
-    g.drawText (text::Reading::helpModalTitle, titleArea, juce::Justification::centred, true);
+    TITStyle::drawModal (getStyle(), g, getLocalBounds(), text::Reading::helpModalTitle);
 }
 
 void HelpModal::resized()
 {
-    reader.setBounds (getModalBounds().reduced (2, 1));
+    const auto& style { getStyle() };
+
+    reader.setBounds (TITStyle::getModalBounds (style, getLocalBounds())
+                          .reduced (style.getMetric<int> (Id::modalPaddingHorizontal), style.getMetric<int> (Id::modalPaddingVertical)));
 }
 
-void HelpModal::focusGained (juce::Component::FocusChangeType)
+void HelpModal::focusGained (jam::Component::FocusChangeType)
 {
     reader.grabKeyboardFocus();
 }
 
-bool HelpModal::keyPressed (const juce::KeyPress& key)
+bool HelpModal::keyPressed (const jam::KeyPress& key)
 {
     const auto ch { key.getTextCharacter() };
     const auto code { key.getKeyCode() };
 
-    if (code == juce::KeyPress::escapeKey or ch == Chars::lowerQ or ch == Chars::question)
+    if (code == jam::KeyPress::escapeKey or ch == Chars::lowerQ or ch == Chars::question)
     {
         state.setProperty (Id::activeModal.toJuceIdentifier(), static_cast<int> (map::HistoryModal::none), nullptr);
         return true;
     }
 
     return false;
-}
-
-juce::Rectangle<int> HelpModal::getModalBounds() const
-{
-    const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
-    const auto margin { style.getMetric<int> (Id::modalMargin) };
-    const auto width { juce::jmin (style.getMetric<int> (Id::modalMaxWidth), juce::jmax (1, getWidth() - 2 * margin)) };
-    const auto height { juce::jmin (style.getMetric<int> (Id::modalMaxHeight), juce::jmax (1, getHeight() - 2 * margin)) };
-
-    return getLocalBounds().withSizeKeepingCentre (width, height);
 }

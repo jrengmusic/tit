@@ -3,7 +3,7 @@
 #include "TITStyle.h"
 
 class BranchView::ListPane : public jam::PaneComponent,
-                             private juce::ListBoxModel,
+                             private jam::ListBoxModel,
                              private juce::ValueTree::Listener
 {
 public:
@@ -12,10 +12,9 @@ public:
     {
         setName (text::Branch::heading);
         setWantsKeyboardFocus (true);
-        list.setRowHeight (jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::listRowHeight));
         list.setWantsKeyboardFocus (false);
-        list.getViewport()->setScrollBarsShown (true, false);
-        list.setColour (juce::ListBox::backgroundColourId, juce::Colours::transparentBlack);
+        list.getViewport().setScrollBarsShown (true, false);
+        list.setColour (map::ColourId::listBoxBackgroundColourId, juce::Colours::transparentBlack);
         addAndMakeVisible (list);
         model.state.addListener (this);
         setContent();
@@ -32,7 +31,7 @@ public:
         list.setBounds (getContentBounds());
     }
 
-    void focusGained (juce::Component::FocusChangeType cause) override
+    void focusGained (jam::Component::FocusChangeType cause) override
     {
         jam::PaneComponent::focusGained (cause);
 
@@ -42,13 +41,13 @@ public:
         list.repaint();
     }
 
-    void focusLost (juce::Component::FocusChangeType cause) override
+    void focusLost (jam::Component::FocusChangeType cause) override
     {
         jam::PaneComponent::focusLost (cause);
         list.repaint();
     }
 
-    bool keyPressed (const juce::KeyPress& key) override
+    bool keyPressed (const jam::KeyPress& key) override
     {
         if (const auto delta { ListNavigation::getRowDelta (key) }; delta != 0)
         {
@@ -65,19 +64,19 @@ private:
         return model.state.getChildWithName (jam::Identifier::toType (Id::branches).toJuceIdentifier()).getNumChildren();
     }
 
-    void paintListBoxItem (int rowNumber, juce::Graphics& g, int width, int height, bool rowIsSelected) override
+    void paintListBoxItem (int rowNumber, jam::Graphics& g, int width, int height, bool rowIsSelected) override
     {
         const auto branches { model.state.getChildWithName (jam::Identifier::toType (Id::branches).toJuceIdentifier()) };
 
         if (const auto branch { branches.getChild (rowNumber) }; branch.isValid())
         {
-            const auto& style { static_cast<const TITStyle&> (getLookAndFeel()) };
-            const auto gap { list.getViewport()->isVerticalScrollBarShown() ? style.getScrollBarContentGap() : 0 };
-            const auto attr { branch.getProperty (Id::attribute.toJuceIdentifier()).toString() };
-            const auto name { branch.getProperty (Id::value.toJuceIdentifier()).toString() };
+            const auto& style { getStyle() };
+            const auto gap { list.getViewport().isVerticalScrollBarShown() ? style.getScrollBarContentGap() : 0 };
+            const jam::String attr { branch.getProperty (Id::attribute.toJuceIdentifier()).toString() };
+            const jam::String name { branch.getProperty (Id::value.toJuceIdentifier()).toString() };
             const bool isCurrent { static_cast<int> (branch.getProperty (Id::isCurrent.toJuceIdentifier(), 0)) != 0 };
 
-            style.drawListRow (g, { 0, 0, juce::jmax (0, width - gap), height }, name, attr,
+            TITStyle::drawListRow (style, g, { 0, 0, jam::Math::max (0, width - gap), height }, name, attr,
                                isCurrent ? map::TerminalColourId::consoleSuccessColourId : map::ColourId::paneComponentOutlineColourId,
                                rowIsSelected and hasKeyboardFocus (true), isCurrent);
         }
@@ -117,7 +116,7 @@ private:
         list.updateContent();
 
         if (count > 0)
-            list.selectRow (juce::jlimit (0, count - 1, static_cast<int> (branches.getProperty (Id::selectedIndex.toJuceIdentifier(), 0))), false, true);
+            list.selectRow (jam::Math::clip (static_cast<int> (branches.getProperty (Id::selectedIndex.toJuceIdentifier(), 0)), 0, count - 1), false, true);
 
         list.repaint();
     }
@@ -130,11 +129,11 @@ private:
         if (count > 0)
         {
             const auto current { static_cast<int> (branches.getProperty (Id::selectedIndex.toJuceIdentifier(), 0)) };
-            branches.setProperty (Id::selectedIndex.toJuceIdentifier(), juce::jlimit (0, count - 1, current + delta), nullptr);
+            branches.setProperty (Id::selectedIndex.toJuceIdentifier(), jam::Math::clip (current + delta, 0, count - 1), nullptr);
         }
     }
 
-    juce::ListBox list { {}, this };
+    jam::ListBox list { {}, this };
 };
 class BranchView::DetailsPane : public jam::PaneComponent,
                                 private juce::ValueTree::Listener
@@ -163,7 +162,7 @@ public:
         details.setBounds (getContentBounds());
     }
 
-    void focusGained (juce::Component::FocusChangeType cause) override
+    void focusGained (jam::Component::FocusChangeType cause) override
     {
         jam::PaneComponent::focusGained (cause);
 
@@ -214,7 +213,7 @@ BranchView::BranchView (TITModel& modelToUse)
 
     MatrixComponent::add (listUuid, std::make_unique<ListPane> (model, state, listUuid));
     setFocusedChild (listUuid);
-    detailsUuid = split (Id::right, jam::StyleManager::getInstance()->getMetrics<float> (jam::CssDocument::getSheetType (files::styleSheet), Id::branchListWidthRatio));
+    detailsUuid = split (Id::right, getStyle().getMetric<float> (Id::branchListWidthRatio));
     setFocusedChild (listUuid);
 
     model.state.addListener (this);
@@ -241,7 +240,7 @@ void BranchView::visibilityChanged()
         setFocus();
 }
 
-void BranchView::focusGained (juce::Component::FocusChangeType)
+void BranchView::focusGained (jam::Component::FocusChangeType)
 {
     setFocus();
 }

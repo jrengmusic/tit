@@ -35,8 +35,8 @@ public:
     /** @brief Lays out the active two-pane split (or zoomed pane), `searchBar`, and active modal overlay. */
     void resized() override;
 
-    /** @brief Relays out panes and overlays when LookAndFeel metrics or border insets change. */
-    void lookAndFeelChanged() override;
+    /** @brief Relays out panes and overlays when StyleSheet metrics or border insets change. */
+    void styleSheetChanged() override;
 
     /** @brief Transfers keyboard focus to the active pane as soon as `HistoryView` becomes visible. */
     void visibilityChanged() override;
@@ -45,7 +45,7 @@ public:
      * @brief Routes keyboard focus to the active modal, `searchBar`, or focused pane.
      * @param cause  Reason for the focus change.
      */
-    void focusGained (juce::Component::FocusChangeType cause) override;
+    void focusGained (jam::Component::FocusChangeType cause) override;
 
 private:
     /**

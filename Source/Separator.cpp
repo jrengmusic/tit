@@ -6,12 +6,15 @@ Separator::Separator()
     setInterceptsMouseClicks (false, false);
 }
 
-void Separator::paint (juce::Graphics& g)
+void Separator::paint (jam::Graphics& g)
 {
-    const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
+    const auto& style { getStyle() };
+    jam::String separator;
+
+    for (int column { 0 }; column < getWidth(); ++column)
+        separator += text::Header::separator;
 
     g.setColour (findColour (map::ColourId::headerViewSeparatorColourId));
-    g.setFont (juce::Font { style.getMonoFont() });
-    g.drawText (juce::String::repeatedString (juce::String::fromUTF8 (text::Header::separator), getWidth()),
-                getLocalBounds(), juce::Justification::centredLeft, false);
+    g.setFont (style.getMonoFont());
+    g.drawText (separator, getLocalBounds(), juce::Justification::centredLeft);
 }

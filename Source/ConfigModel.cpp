@@ -48,37 +48,16 @@ std::pair<juce::ValueTree, jam::String> ConfigModel::getOrCreateConfigTree (cons
     return { defaultTree, jam::String { result.getErrorMessage() } };
 }
 
-static bool hasOverlappingMode (const juce::ValueTree& keys, const juce::ValueTree& candidate)
-{
-    const auto candidateType { jam::Identifier::toType (jam::Identifier { candidate.getType() }).toJuceIdentifier() };
-    const auto candidateModes (jam::Strings::fromTokens (jam::String { candidate.getProperty (Id::mode.toJuceIdentifier()).toString() }, false));
-
-    for (const auto& existing : keys)
-    {
-        if (existing.hasType (candidateType))
-        {
-            const auto existingModes (jam::Strings::fromTokens (jam::String { existing.getProperty (Id::mode.toJuceIdentifier()).toString() }, false));
-
-            if (existingModes.isEmpty() or candidateModes.isEmpty()) return true;
-
-            for (const auto& mode : candidateModes)
-                if (existingModes.contains (mode)) return true;
-        }
-    }
-
-    return false;
-}
-
 juce::ValueTree ConfigModel::getUserTree (const jam::ConfigDocument& document)
 {
     static constexpr const char* globalQuitKey { "ctrl+c" };
-    auto tree { document.getValueTree (jam::Identifier::toType (Id::config)) };
+    auto tree { jam::ConfigDocument::getOrCreate (files::titSettings)->getValueTree (jam::Identifier::toType (Id::config)).createCopy() };
+    const auto disk { document.getValueTree (jam::Identifier::toType (Id::config)) };
+
+    jam::Model::setValuesFrom (tree, disk);
+    jam::Model::addChildrenFrom (tree, disk);
+
     auto keys { tree.getChildWithName (jam::Identifier::toType (Id::keys).toJuceIdentifier()) };
-
-    for (const auto& child : jam::TextEditor::getDefaultKeys())
-        if (not hasOverlappingMode (keys, child))
-            keys.appendChild (child.createCopy(), nullptr);
-
     keys.appendChild (juce::ValueTree { jam::Identifier::toType (Id::quit).toJuceIdentifier(), { { Id::value.toJuceIdentifier(), globalQuitKey } } }, nullptr);
     return tree;
 }
@@ -124,7 +103,7 @@ void ConfigModel::loadFromPath()
 
     const auto themeFile { getConfigFile (files::theme.toString()) };
     auto [theme, themeError] { getOrCreateConfigTree (themeFile, themeDocument, getOrCreateDefaultThemeText, getStyleTree, getDefaultStyleTree()) };
-    jam::StyleManager::setFlex (theme, themeFile.getParentDirectory());
+    jam::StyleSheet::setFlex (theme, themeFile.getParentDirectory());
 
     appModel.setChild (theme);
 

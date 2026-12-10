@@ -13,12 +13,12 @@ InputView::InputView (TITModel& modelToUse, jam::Identifier textPropertyId)
 void InputView::registerPromptMode (jam::TextEditor& targetEditor)
 {
     targetEditor.registerMode (map::EditorMode::prompt,
-                               [] (jam::TextEditor& target, const juce::KeyPress& key)
+                               [] (jam::TextEditor& target, const jam::KeyPress& key)
                                {
                                    const auto code { key.getKeyCode() };
-                                   const bool isNavKey { code == juce::KeyPress::tabKey
-                                                         or code == juce::KeyPress::upKey
-                                                         or code == juce::KeyPress::downKey };
+                                   const bool isNavKey { code == jam::KeyPress::tabKey
+                                                         or code == jam::KeyPress::upKey
+                                                         or code == jam::KeyPress::downKey };
                                    return isNavKey ? false : target.setInsertKey (key);
                                },
                                [] (const jam::TextEditor& target) { return target.getBarCaret(); },
@@ -36,7 +36,7 @@ void InputView::resized()
     editor.setBounds (getContentBounds());
 }
 
-void InputView::focusGained (juce::Component::FocusChangeType cause)
+void InputView::focusGained (jam::Component::FocusChangeType cause)
 {
     jam::PaneComponent::focusGained (cause);
     editor.grabKeyboardFocus();

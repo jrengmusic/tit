@@ -50,7 +50,6 @@ TITModel::TITModel()
 
     for (const auto& [chainKey, chainId] : chains->get())
     {
-        juce::ignoreUnused (chainKey);
         auto chainRow { getOrCreateChildWithName (jam::Identifier::toType (chainId)) };
         addParameters (*this, chainRow, document, Id::chain);
     }

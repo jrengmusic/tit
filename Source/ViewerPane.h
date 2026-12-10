@@ -34,7 +34,7 @@ public:
      * @brief Paints the `jam::PaneComponent` border, rename banner, and centered metadata stub card.
      * @param g  Target graphics context.
      */
-    void paint (juce::Graphics& g) override;
+    void paint (jam::Graphics& g) override;
 
     /** @brief Lays out `consoleView` and `splitEditor` inside `getContentBounds()` and publishes `Id::viewerWidth`. */
     void resized() override;
@@ -43,13 +43,13 @@ public:
      * @brief Repaints the focused border and forwards keyboard focus to the active editor child.
      * @param cause  Reason for the focus change.
      */
-    void focusGained (juce::Component::FocusChangeType cause) override;
+    void focusGained (jam::Component::FocusChangeType cause) override;
 
     /**
      * @brief Copies the active short commit hash when left-clicking the top border bar.
      * @param event  Mouse event details.
      */
-    void mouseDown (const juce::MouseEvent& event) override;
+    void mouseDown (const jam::MouseEvent& event) override;
 
 private:
     /**

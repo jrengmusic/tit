@@ -4,7 +4,7 @@ HistoryView::HistoryView (TITModel& modelToUse,
                           jam::TerminalProcessor::Getters& patchGetters,
                           jam::Registry::Events& patchEvents)
     : jam::MatrixComponent (modelToUse, modelToUse.state.getOrCreateChildWithName (jam::Identifier::toType (Id::historyMatrix).toJuceIdentifier(), nullptr))
-    , searchBar (modelToUse.state.getPropertyAsValue (Id::filterText.toJuceIdentifier(), nullptr), getLookAndFeel())
+    , searchBar (modelToUse.state.getPropertyAsValue (Id::filterText.toJuceIdentifier(), nullptr))
     , commitModal (modelToUse.state)
     , helpModal (modelToUse.state)
 {
@@ -79,12 +79,12 @@ void HistoryView::resized()
 
         if (isSearch)
         {
-            const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
+            const auto& style { getStyle() };
             const auto rows { style.getMetric<int> (Id::searchRows) };
             auto& activePane { isLeftFocused ? leftPane : rightPane };
             const auto target { getLocalArea (&activePane, activePane.getContentBounds()) };
 
-            searchBar.setBounds (target.withTop (juce::jmax (target.getY(), target.getBottom() - rows)));
+            searchBar.setBounds (target.withTop (jam::Math::max (target.getY(), target.getBottom() - rows)));
             searchBar.toFront (false);
         }
 
@@ -107,7 +107,7 @@ void HistoryView::resized()
     }
 }
 
-void HistoryView::lookAndFeelChanged()
+void HistoryView::styleSheetChanged()
 {
     resized();
 }
@@ -118,7 +118,7 @@ void HistoryView::visibilityChanged()
         setFocus();
 }
 
-void HistoryView::focusGained (juce::Component::FocusChangeType)
+void HistoryView::focusGained (jam::Component::FocusChangeType)
 {
     setFocus();
 }
@@ -127,14 +127,14 @@ void HistoryView::registerEvents()
 {
     navigation.add (map::CommandId::historyShrinkLeft, [this] (int)
     {
-        const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
-        setSplitProportion (-static_cast<float> (style.getMetric<int> (Id::splitStep)) / static_cast<float> (juce::jmax (1, getWidth())));
+        const auto& style { getStyle() };
+        setSplitProportion (-static_cast<float> (style.getMetric<int> (Id::splitStep)) / static_cast<float> (jam::Math::max (1, getWidth())));
     });
 
     navigation.add (map::CommandId::historyGrowLeft, [this] (int)
     {
-        const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
-        setSplitProportion (static_cast<float> (style.getMetric<int> (Id::splitStep)) / static_cast<float> (juce::jmax (1, getWidth())));
+        const auto& style { getStyle() };
+        setSplitProportion (static_cast<float> (style.getMetric<int> (Id::splitStep)) / static_cast<float> (jam::Math::max (1, getWidth())));
     });
 
     navigation.add (map::CommandId::historyResetSplit, [this] (int) { resetSplitProportion(); });
@@ -226,31 +226,31 @@ void HistoryView::setPaneTitles()
 {
     const auto isInspect { static_cast<int> (model.state.getProperty (Id::historyState.toJuceIdentifier(), static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect };
     const auto commit { TITModel::getActiveCommit (model.state) };
-    const auto sha { commit.isValid() ? commit.getProperty (Id::shortHash.toJuceIdentifier()).toString() : juce::String {} };
+    const jam::String sha { commit.isValid() ? commit.getProperty (Id::shortHash.toJuceIdentifier()).toString() : juce::String {} };
     auto& leftPane { MatrixComponent::get (isInspect ? filesUuid : timelineUuid) };
     auto& rightPane { MatrixComponent::get (isInspect ? viewerUuid : filesUuid) };
 
     if (isInspect)
     {
         const auto file { TITModel::getActiveFile (model.state) };
-        const auto path { file.isValid() ? file.getProperty (Id::id.toJuceIdentifier()).toString() : juce::String {} };
+        const jam::String path { file.isValid() ? file.getProperty (Id::id.toJuceIdentifier()).toString() : juce::String {} };
         const auto isFull { static_cast<bool> (model.state.getProperty (Id::isFullFileMode.toJuceIdentifier(), false)) };
         const auto hasSplit { model.state.getProperty (Id::splitPreviewText.toJuceIdentifier()).toString().isNotEmpty() };
-        const auto badge { isFull ? juce::String { text::Reading::fullFileBadge }
-                                  : hasSplit ? juce::String { text::Reading::splitDiffBadge }
-                                             : juce::String { text::Reading::inlineDiffBadge } };
+        const std::string_view badge { isFull ? text::Reading::fullFileBadge
+                                  : hasSplit ? text::Reading::splitDiffBadge
+                                             : text::Reading::inlineDiffBadge };
 
-        leftPane.setName (sha.isNotEmpty() ? juce::String { text::Reading::filesInspectTitle } + " (" + sha + ")"
-                                           : juce::String { text::Reading::filesInspectTitle });
-        rightPane.setName (juce::String { text::Reading::viewerTitle }
-                           + (sha.isNotEmpty() and path.isNotEmpty() ? ": " + sha + ":" + path : juce::String {})
+        leftPane.setName (sha.isNotEmpty() ? jam::String { text::Reading::filesInspectTitle } + " (" + sha + ")"
+                                           : jam::String { text::Reading::filesInspectTitle });
+        rightPane.setName (jam::String { text::Reading::viewerTitle }
+                           + (sha.isNotEmpty() and path.isNotEmpty() ? ": " + sha + ":" + path : jam::String {})
                            + " " + badge);
     }
     else
     {
         leftPane.setName (text::Reading::timelineTitle);
-        rightPane.setName (sha.isNotEmpty() ? juce::String { text::Reading::filesTitle } + " (" + sha + ")"
-                                            : juce::String { text::Reading::filesTitle });
+        rightPane.setName (sha.isNotEmpty() ? jam::String { text::Reading::filesTitle } + " (" + sha + ")"
+                                            : jam::String { text::Reading::filesTitle });
     }
 
     leftPane.repaint();
@@ -263,9 +263,9 @@ void HistoryView::setFocus()
     {
         const auto modal { static_cast<int> (model.state.getProperty (Id::activeModal.toJuceIdentifier(), static_cast<int> (map::HistoryModal::none))) };
         const auto isSearch { static_cast<int> (model.state.getProperty (Id::mode.toJuceIdentifier())) == map::EditorMode::search };
-        auto* overlay { modal == map::HistoryModal::commitInspect ? static_cast<juce::Component*> (&commitModal)
-                      : modal == map::HistoryModal::help          ? static_cast<juce::Component*> (&helpModal)
-                      : isSearch                                  ? static_cast<juce::Component*> (&searchBar)
+        auto* overlay { modal == map::HistoryModal::commitInspect ? static_cast<jam::Component*> (&commitModal)
+                      : modal == map::HistoryModal::help          ? static_cast<jam::Component*> (&helpModal)
+                      : isSearch                                  ? static_cast<jam::Component*> (&searchBar)
                                                                   : nullptr };
 
         if (overlay != nullptr)
@@ -297,12 +297,12 @@ void HistoryView::setSplitProportion (float delta)
 {
     if (auto edge { state.getChild (0) }; edge.isValid() and edge.hasProperty (Id::proportions.toJuceIdentifier()))
     {
-        const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
-        const auto totalWidth { static_cast<float> (juce::jmax (1, getWidth())) };
+        const auto& style { getStyle() };
+        const auto totalWidth { static_cast<float> (jam::Math::max (1, getWidth())) };
         const auto minRatio { static_cast<float> (style.getMetric<int> (Id::minLeftWidth)) / totalWidth };
-        const auto maxRatio { juce::jmax (minRatio, 1.0f - static_cast<float> (style.getMetric<int> (Id::minRightWidth)) / totalWidth) };
+        const auto maxRatio { jam::Math::max (minRatio, 1.0f - static_cast<float> (style.getMetric<int> (Id::minRightWidth)) / totalWidth) };
         const auto current { static_cast<float> (edge.getProperty (Id::proportions.toJuceIdentifier())) };
-        const auto next { juce::jlimit (minRatio, maxRatio, current + delta) };
+        const auto next { jam::Math::clip (current + delta, minRatio, maxRatio) };
 
         edge.setProperty (Id::proportions.toJuceIdentifier(), next, nullptr);
     }

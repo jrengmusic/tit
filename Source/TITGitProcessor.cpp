@@ -4,7 +4,7 @@
 
 static constexpr int nullTerminatorBytes { 1 };
 
-static jam::String formatText (std::string_view pattern, std::initializer_list<std::string_view> args)
+jam::String TITGitProcessor::formatText (std::string_view pattern, std::initializer_list<std::string_view> args)
 {
     static constexpr std::string_view placeholder { "%s" };
     jam::String result;
@@ -345,10 +345,7 @@ void TITGitProcessor::setRecords()
         {
             const char* const terminator { std::find (cursor, end, static_cast<char> (Chars::nullCharacter)) };
 
-            jassert (terminator != end);
-
-            if (terminator == end)
-                break;
+            assert (terminator != end and "TITGitProcessor::setRecords: every record ends with a null terminator");
 
             const jam::String name { cursor, static_cast<size_t> (terminator - cursor) };
             const auto isRowName { names.size() >= firstRowName and (names.size() - firstRowName) % namesPerRow == 0 };
@@ -517,7 +514,7 @@ void TITGitProcessor::addRecord (int level, const jam::Identifier& type, const j
     for (const auto& row : rows)
         numBytes += static_cast<int> (row.name.toString().getNumBytesAsUTF8() + row.value.toString().getNumBytesAsUTF8()) + namesPerRow * nullTerminatorBytes;
 
-    jassert (numBytes <= records.getFreeSpace());
+    assert (numBytes <= records.getFreeSpace() and "TITGitProcessor::addRecord: the record fits the free space of the records buffer");
 
     if (numBytes <= records.getFreeSpace())
     {
@@ -856,7 +853,7 @@ void TITGitProcessor::readFilePreview (int minSplitDiffWidth)
         {
             if (previewRequestId.load() == myId)
             {
-                juce::int64 fileBytes { 0 };
+                int64_t fileBytes { 0 };
 
                 if (isUnsaved or isUntracked)
                     fileBytes = directory.getChildFile (path.toJuceString()).getSize();
@@ -865,9 +862,8 @@ void TITGitProcessor::readFilePreview (int minSplitDiffWidth)
 
                 const auto isLarge { fileBytes > maxPreviewBytes };
 
-                if (isBinary or isLarge)
+                const auto addMetadataStub { [this, &path, fileBytes] (const char* badge)
                 {
-                    const auto badge { isBinary ? text::Reading::binaryFileBadge : text::Reading::largeFileBadge };
                     const jam::String ext { juce::File { path.toJuceString() }.getFileExtension().toUpperCase() };
 
                     addRecord (recordLevel, jam::Identifier::toType (Id::metadataStub),
@@ -875,6 +871,11 @@ void TITGitProcessor::readFilePreview (int minSplitDiffWidth)
                                  { Id::path.toJuceIdentifier(), path.toJuceString() },
                                  { Id::fileType.toJuceIdentifier(), ext.isEmpty() ? juce::String { "FILE" } : ext.toJuceString() },
                                  { Id::sizeInfo.toJuceIdentifier(), getSizeText (fileBytes).toJuceString() } });
+                } };
+
+                if (isBinary or isLarge)
+                {
+                    addMetadataStub (isBinary ? text::Reading::binaryFileBadge : text::Reading::largeFileBadge);
                 }
                 else if (isFullFile and (isUnsaved or isUntracked))
                 {
@@ -883,13 +884,7 @@ void TITGitProcessor::readFilePreview (int minSplitDiffWidth)
 
                     if (lineCount > maxPreviewLines)
                     {
-                        const jam::String ext { juce::File { path.toJuceString() }.getFileExtension().toUpperCase() };
-
-                        addRecord (recordLevel, jam::Identifier::toType (Id::metadataStub),
-                                   { { Id::badge.toJuceIdentifier(), text::Reading::largeFileBadge },
-                                     { Id::path.toJuceIdentifier(), path.toJuceString() },
-                                     { Id::fileType.toJuceIdentifier(), ext.isEmpty() ? juce::String { "FILE" } : ext.toJuceString() },
-                                     { Id::sizeInfo.toJuceIdentifier(), getSizeText (fileBytes).toJuceString() } });
+                        addMetadataStub (text::Reading::largeFileBadge);
                     }
                     else
                     {
@@ -904,13 +899,7 @@ void TITGitProcessor::readFilePreview (int minSplitDiffWidth)
 
                     if (lineCount > maxPreviewLines)
                     {
-                        const jam::String ext { juce::File { path.toJuceString() }.getFileExtension().toUpperCase() };
-
-                        addRecord (recordLevel, jam::Identifier::toType (Id::metadataStub),
-                                   { { Id::badge.toJuceIdentifier(), text::Reading::largeFileBadge },
-                                     { Id::path.toJuceIdentifier(), path.toJuceString() },
-                                     { Id::fileType.toJuceIdentifier(), ext.isEmpty() ? juce::String { "FILE" } : ext.toJuceString() },
-                                     { Id::sizeInfo.toJuceIdentifier(), getSizeText (fileBytes).toJuceString() } });
+                        addMetadataStub (text::Reading::largeFileBadge);
                     }
                     else
                     {
@@ -961,10 +950,10 @@ jam::String TITGitProcessor::getPreviewLine (const juce::File& directory, std::s
     return jam::String { text::Git::showPatch } + ws + space + hashString + space + text::Git::pathOption + space + pathString.quoted();
 }
 
-jam::String TITGitProcessor::getSizeText (juce::int64 bytes)
+jam::String TITGitProcessor::getSizeText (int64_t bytes)
 {
-    static constexpr juce::int64 kibibyte { 1024 };
-    static constexpr juce::int64 mebibyte { kibibyte * kibibyte };
+    static constexpr int64_t kibibyte { 1024 };
+    static constexpr int64_t mebibyte { kibibyte * kibibyte };
 
     if (bytes >= mebibyte)
         return jam::String { static_cast<double> (bytes) / static_cast<double> (mebibyte), 2 } + " MB";
@@ -980,7 +969,7 @@ jam::String TITGitProcessor::getSplitDiff (std::string_view unifiedDiff, int tot
     static constexpr int minSplitColumnWidth { 20 };
     static constexpr int splitSeparatorWidth { 3 };
 
-    const int colWidth { juce::jmax (minSplitColumnWidth, (totalWidth - splitSeparatorWidth) / 2) };
+    const int colWidth { jam::Math::max (minSplitColumnWidth, (totalWidth - splitSeparatorWidth) / 2) };
     const jam::String csi { Chars::csiIntroducer };
     const auto resetSeq { csi + "0m" };
     const auto redSeq { csi + "31m" };
@@ -1009,8 +998,6 @@ jam::String TITGitProcessor::getSplitDiff (std::string_view unifiedDiff, int tot
             {
                 index += 2;
 
-                while (index < line.size() and line.at (index) != static_cast<char> (Chars::lowerM))
-                    ++index;
                 while (index < line.size() and line.at (index) != static_cast<char> (Chars::lowerM))
                     ++index;
             }
@@ -1178,7 +1165,7 @@ juce::File TITGitProcessor::getRepositoryDirectory (const juce::File& directory)
 
 void TITGitProcessor::setGit (const juce::File& directory) const
 {
-    const auto gitEnvironment { getGitEnvironment (directory) };
+    const auto gitEnvironment { getGitEnvironment() };
     const auto isRepository { gitEnvironment == map::GitEnvironment::ready and directory.getChildFile (files::gitDirectory.toString().toJuceString()).exists() };
 
     storeValue (Id::gitEnvironment, gitEnvironment);
@@ -1193,7 +1180,7 @@ void TITGitProcessor::setGit (const juce::File& directory) const
     }
 }
 
-int TITGitProcessor::getGitEnvironment (const juce::File& directory)
+int TITGitProcessor::getGitEnvironment()
 {
     static const std::pair<bool, bool> binaries ([]
     {
@@ -1206,12 +1193,12 @@ int TITGitProcessor::getGitEnvironment (const juce::File& directory)
 
         return std::pair<bool, bool> { hasGit, sshFuture.get() };
     }());
-    juce::ignoreUnused (directory);
+    const auto [hasGit, hasSsh] { binaries };
     const auto isTestSetup { juce::SystemStats::getEnvironmentVariable (text::Git::testSetupVariable, {}).compare (text::Git::testSetupValue) == 0 };
     const std::array<std::pair<bool, int>, 4> gitEnvironments { {
         { isTestSetup, map::GitEnvironment::needsSetup },
-        { not binaries.first, map::GitEnvironment::missingGit },
-        { not binaries.second, map::GitEnvironment::missingSsh },
+        { not hasGit, map::GitEnvironment::missingGit },
+        { not hasSsh, map::GitEnvironment::missingSsh },
         { not hasSshKey(), map::GitEnvironment::needsSetup },
     } };
 
@@ -1512,9 +1499,9 @@ std::vector<std::string_view> TITGitProcessor::getRecords (std::string_view outp
     const auto recordSeparator { getSeparator (text::Git::recordSeparator) };
     std::vector<std::string_view> result;
 
-    for (auto rest { output.substr (juce::jmin (output.find (recordSeparator), output.size())) }; not rest.empty();)
+    for (auto rest { output.substr (jam::Math::min (output.find (recordSeparator), output.size())) }; not rest.empty();)
     {
-        const auto end { juce::jmin (rest.find (recordSeparator, sizeof (char)), rest.size()) };
+        const auto end { jam::Math::min (rest.find (recordSeparator, sizeof (char)), rest.size()) };
 
         result.push_back (rest.substr (sizeof (char), end - sizeof (char)));
         rest.remove_prefix (end);
@@ -1525,7 +1512,7 @@ std::vector<std::string_view> TITGitProcessor::getRecords (std::string_view outp
 
 jam::Strings TITGitProcessor::getFields (std::string_view record)
 {
-    const auto headEnd { juce::jmin (record.find (getSeparator (text::Git::headSeparator)), record.size()) };
+    const auto headEnd { jam::Math::min (record.find (getSeparator (text::Git::headSeparator)), record.size()) };
 
     return jam::Strings::fromTokens (record.substr (0, headEnd),
                                      jam::String::charToString (static_cast<juce::juce_wchar> (getSeparator (text::Git::fieldSeparator))),
@@ -1534,9 +1521,9 @@ jam::Strings TITGitProcessor::getFields (std::string_view record)
 
 std::string_view TITGitProcessor::getBody (std::string_view record)
 {
-    const auto headEnd { juce::jmin (record.find (getSeparator (text::Git::headSeparator)), record.size()) };
+    const auto headEnd { jam::Math::min (record.find (getSeparator (text::Git::headSeparator)), record.size()) };
 
-    return record.substr (juce::jmin (headEnd + sizeof (char), record.size()));
+    return record.substr (jam::Math::min (headEnd + sizeof (char), record.size()));
 }
 
 juce::ValueTree TITGitProcessor::getRecord (const jam::Strings& names)
@@ -1742,7 +1729,7 @@ void TITGitProcessor::moveRebaseCommit (int delta)
 {
     auto rebase { model.state.getChildWithName (jam::Identifier::toType (Id::rebase).toJuceIdentifier()) };
     const auto index { static_cast<int> (rebase.getProperty (Id::selectedIndex.toJuceIdentifier())) };
-    const auto target { juce::jlimit (0, juce::jmax (0, rebase.getNumChildren() - 1), index + delta) };
+    const auto target { jam::Math::clip (index + delta, 0, jam::Math::max (0, rebase.getNumChildren() - 1)) };
 
     if (rebase.getNumChildren() > 0)
     {
@@ -1776,18 +1763,6 @@ void TITGitProcessor::setRebaseFiles()
     }
 
     folder.getChildFile (files::rebaseTodo.toString().toJuceString()).replaceWithText ((todo.joinIntoString (newline) + newline).toJuceString(), false, false, lineEnding);
-}
-
-bool TITGitProcessor::isEmptyDirectory() const
-{
-    const auto entries (juce::File { model.state[Id::directory.toJuceIdentifier()].toString() }.findChildFiles (juce::File::findFilesAndDirectories, false));
-
-    return std::all_of (entries.begin(), entries.end(), [] (const juce::File& entry)
-    {
-        const jam::String name { entry.getFileName() };
-
-        return name.compare (files::dsStore) == 0 or name.compare (files::appleDouble) == 0;
-    });
 }
 
 bool TITGitProcessor::isValidUrl (std::string_view url)
@@ -1922,26 +1897,6 @@ jam::Strings TITGitProcessor::getRemoteLines (const juce::ValueTree& git, std::s
     }
 
     return lines;
-}
-
-void TITGitProcessor::setLfsFilters()
-{
-    const auto git { model.state.getChildWithName (gitTag.toJuceIdentifier()) };
-    const auto isMissing { static_cast<bool> (git.getProperty (Id::isUsingLfs.toJuceIdentifier())) and not static_cast<bool> (git.getProperty (Id::isLfsReady.toJuceIdentifier())) };
-
-    if (isMissing and static_cast<bool> (git.getProperty (Id::isLfsBinaryAvailable.toJuceIdentifier())))
-    {
-        const std::string_view msg { text::Footer::lfsInstalled };
-
-        run ({ text::Git::lfsInstall }, {});
-        model.storeValue (titTag, Id::message, msg.data(), static_cast<int> (msg.size()));
-    }
-    else if (isMissing)
-    {
-        const std::string_view msg { text::Footer::lfsMissing };
-
-        model.storeValue (titTag, Id::message, msg.data(), static_cast<int> (msg.size()));
-    }
 }
 
 jam::Strings TITGitProcessor::getResetLines (const juce::ValueTree& git, std::string_view resetLine)

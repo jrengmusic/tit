@@ -2,7 +2,7 @@
 #include "ConfigModel.h"
 
 TITView::TITView (TITProcessor& processorToUse)
-    : jam::TerminalView (processorToUse, std::make_unique<TITStyle> (processorToUse.getModel().state))
+    : jam::TerminalView (processorToUse)
     , consolePane (*TITModel::getInstance(), state.getChildWithName (jam::Identifier::toType (Id::console).toJuceIdentifier()))
     , consoleView (state.getChildWithName (jam::Identifier::toType (Id::console).toJuceIdentifier()),
                    processorToUse.getConsoleGetters(),
@@ -17,10 +17,12 @@ TITView::TITView (TITProcessor& processorToUse)
     , rebaseView (*TITModel::getInstance())
     , setupWizardView (*TITModel::getInstance())
 {
+    TITStyle::registerStyle (getStyle());
+
     jam::Registry::Registration registration;
     registration.components = [] (jam::Registry& registry)
     {
-        registry.registerComponent<juce::Label> (jam::Strings::getView (Id::label));
+        registry.registerComponent<jam::Label> (jam::Strings::getView (Id::label));
         registry.registerComponent<Spinner> (jam::Strings::getView (Id::spinner));
         registry.registerComponent<Separator> (jam::Strings::getView (Id::separator));
         registry.registerComponent<MenuView> (jam::Strings::getView (Id::menu));
@@ -60,20 +62,20 @@ TITView::TITView (TITProcessor& processorToUse)
     setHeaderRowsVisible (static_cast<int> (git.getProperty (Id::operation.toJuceIdentifier())) != map::Operation::notRepo);
 }
 
-void TITView::paint (juce::Graphics& g)
+void TITView::paint (jam::Graphics& g)
 {
     g.fillAll (findColour (map::ColourId::headerViewBackgroundColourId));
 
     if (not isSpaceAvailable())
     {
         g.setColour (findColour (map::ColourId::headerViewTextColourId));
-        g.drawText (juce::String::fromUTF8 (text::Footer::tooSmall), getLocalBounds(), juce::Justification::centred);
+        g.drawText (text::Footer::tooSmall, getLocalBounds(), juce::Justification::centred);
     }
 }
 
 void TITView::resized()
 {
-    const auto editorVerticalPadding { jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::editorVerticalPadding) };
+    const auto editorVerticalPadding { getStyle().getMetric<int> (Id::editorVerticalPadding) };
     auto area { getLocalBounds() };
     const auto visible { isSpaceAvailable() };
 
@@ -84,10 +86,10 @@ void TITView::resized()
 
         if (visible)
         {
-            if (auto* header { panel->findChildWithID (jam::Identifier::toType (Id::header).toString().toJuceString()) })
+            if (auto* header { panel->findChildWithID (jam::Identifier::toType (Id::header).toString()) })
                 area.removeFromTop (header->getHeight());
 
-            if (auto* footer { panel->findChildWithID (jam::Identifier::toType (Id::footer).toString().toJuceString()) })
+            if (auto* footer { panel->findChildWithID (jam::Identifier::toType (Id::footer).toString()) })
                 area.removeFromBottom (footer->getHeight());
         }
     }
@@ -97,14 +99,14 @@ void TITView::resized()
     if (editor != nullptr)
         editor->setBounds (contentBounds);
 
-    const auto singleLineInputRows { lookAndFeel->getMetric<int> (Id::singleLineInputRows) };
+    const auto singleLineInputRows { getStyle().getMetric<int> (Id::singleLineInputRows) };
     const auto mode { static_cast<int> (state.getProperty (Id::mode.toJuceIdentifier())) };
     consolePane.setBounds (contentBounds);
     consoleView.setBounds (consolePane.getContentBounds());
     if (mode == map::EditorMode::initialBranchName)
     {
         static constexpr int numInitInputs { 2 };
-        static constexpr int fieldGapRows { 1 };
+        const auto fieldGapRows { getStyle().getMetric<int> (Id::inputGapRows) };
         auto stacked { contentBounds.withSizeKeepingCentre (contentBounds.getWidth(), singleLineInputRows * numInitInputs + fieldGapRows) };
 
         inputView.setBounds (stacked.removeFromTop (singleLineInputRows));
@@ -124,12 +126,12 @@ void TITView::resized()
     repaint();
 }
 
-void TITView::lookAndFeelChanged()
+void TITView::styleSheetChanged()
 {
     resized();
 }
 
-void TITView::focusGained (juce::Component::FocusChangeType)
+void TITView::focusGained (jam::Component::FocusChangeType)
 {
     focusDefaultChild();
 }
@@ -142,7 +144,7 @@ void TITView::focusDefaultChild()
             target->grabKeyboardFocus();
     }
 }
-bool TITView::keyPressed (const juce::KeyPress& key)
+bool TITView::keyPressed (const jam::KeyPress& key)
 {
     state.setProperty (Id::lastActivity.toJuceIdentifier(), juce::Time::currentTimeMillis(), nullptr);
 
@@ -150,19 +152,19 @@ bool TITView::keyPressed (const juce::KeyPress& key)
     {
         const auto code { key.getKeyCode() };
 
-        if (code == juce::KeyPress::tabKey)
+        if (code == jam::KeyPress::tabKey)
         {
             (inputView.hasKeyboardFocus (true) ? remoteInputView : inputView).grabKeyboardFocus();
             return true;
         }
 
-        if (code == juce::KeyPress::downKey)
+        if (code == jam::KeyPress::downKey)
         {
             remoteInputView.grabKeyboardFocus();
             return true;
         }
 
-        if (code == juce::KeyPress::upKey)
+        if (code == jam::KeyPress::upKey)
         {
             inputView.grabKeyboardFocus();
             return true;
@@ -183,7 +185,7 @@ void TITView::fileChanged (const juce::File& file, jam::File::Watcher::Event eve
 
 juce::ApplicationCommandTarget* TITView::getNextCommandTarget()
 {
-    return findFirstTargetParentComponent();
+    return findParentComponentOfClass<juce::ApplicationCommandTarget>();
 }
 
 void TITView::getAllCommands (juce::Array<juce::CommandID>& commands)
@@ -238,7 +240,7 @@ void TITView::showMessageBox()
                                                                     yes,
                                                                     no,
                                                                     cancel,
-                                                                    this,
+                                                                    *this,
                                                                     std::move (onFinished));
         }
         else if (confirmation.hasProperty (Id::no.toJuceIdentifier()))
@@ -247,7 +249,7 @@ void TITView::showMessageBox()
                                                               description,
                                                               yes,
                                                               no,
-                                                              this,
+                                                              *this,
                                                               std::move (onFinished));
         }
         else
@@ -255,7 +257,7 @@ void TITView::showMessageBox()
             messageBox = jam::MessageBox::showScopedAlert (title,
                                                            description,
                                                            yes,
-                                                           this,
+                                                           *this,
                                                            std::move (onFinished));
         }
     }
@@ -263,8 +265,8 @@ void TITView::showMessageBox()
 
 bool TITView::isSpaceAvailable() const
 {
-    return getLocalBounds().contains (juce::Rectangle<int> { lookAndFeel->getMetric<int> (Id::minColumns),
-                                                             lookAndFeel->getMetric<int> (Id::minRows) });
+    return getLocalBounds().contains (juce::Rectangle<int> { getStyle().getMetric<int> (Id::minColumns),
+                                                             getStyle().getMetric<int> (Id::minRows) });
 }
 
 void TITView::registerEvents()
@@ -329,11 +331,11 @@ void TITView::registerEvents()
 
 void TITView::setHeaderRowsVisible (bool shouldBeVisible)
 {
-    if (auto* header { panel != nullptr ? panel->findChildWithID (jam::Identifier::toType (Id::header).toString().toJuceString()) : nullptr })
+    if (auto* header { panel != nullptr ? panel->findChildWithID (jam::Identifier::toType (Id::header).toString()) : nullptr })
     {
         for (const auto& rowId : { Id::workingTreeDescription, Id::timeline, Id::timelineDescription })
         {
-            if (auto* row { header->findChildWithID (jam::Identifier::toType (rowId).toString().toJuceString()) })
+            if (auto* row { header->findChildWithID (jam::Identifier::toType (rowId).toString()) })
                 row->setVisible (shouldBeVisible);
         }
     }
@@ -367,7 +369,7 @@ void TITView::setActiveView()
 
     if (isShowing())
     {
-        const std::array<std::pair<bool, juce::Component*>, 7> focusTargets { {
+        const std::array<std::pair<bool, jam::Component*>, 7> focusTargets { {
             { showConsole, &consoleView },
             { showInput, &inputView },
             { showHistory, &historyView },

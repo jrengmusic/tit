@@ -38,7 +38,7 @@ public:
      * @brief Paints the `jam::PaneComponent` border and browse-mode commit summary header.
      * @param g  Target graphics context.
      */
-    void paint (juce::Graphics& g) override;
+    void paint (jam::Graphics& g) override;
 
     /** @brief Lays out the `jam::PaneComponent` chrome and places `fileTree` inside `getContentBounds()`. */
     void resized() override;
@@ -47,20 +47,20 @@ public:
      * @brief Repaints the border and active selection highlight when this pane gains keyboard focus.
      * @param cause  Reason for the focus change.
      */
-    void focusGained (juce::Component::FocusChangeType cause) override;
+    void focusGained (jam::Component::FocusChangeType cause) override;
 
     /**
      * @brief Repaints the border and clears the active selection highlight when this pane loses keyboard focus.
      * @param cause  Reason for the focus change.
      */
-    void focusLost (juce::Component::FocusChangeType cause) override;
+    void focusLost (jam::Component::FocusChangeType cause) override;
 
     /**
      * @brief Handles `h`/`j`/`k`, arrow keys, and `Return` for folder folding and row navigation.
      * @param key  Pressed key event.
      * @return True when consumed.
      */
-    bool keyPressed (const juce::KeyPress& key) override;
+    bool keyPressed (const jam::KeyPress& key) override;
 
 private:
     /** @brief Configures `fileTree`, registers event listeners, and populates the initial file tree. */

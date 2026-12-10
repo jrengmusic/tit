@@ -43,26 +43,26 @@ public:
      * @brief Paints the terminal background and the minimum-size warning when too small.
      * @param g  Target graphics context.
      */
-    void paint (juce::Graphics& g) override;
+    void paint (jam::Graphics& g) override;
 
     /** @brief Lays out the chrome `panel` and central `editor` panels within the terminal bounds. */
     void resized() override;
 
-    /** @brief Relays out child views and `consoleView` content bounds when LookAndFeel border insets change. */
-    void lookAndFeelChanged() override;
+    /** @brief Relays out child views and `consoleView` content bounds when StyleSheet border insets change. */
+    void styleSheetChanged() override;
 
     /**
      * @brief Forwards keyboard focus to the default focusable child component.
      * @param cause  Reason for the focus change.
      */
-    void focusGained (juce::Component::FocusChangeType cause) override;
+    void focusGained (jam::Component::FocusChangeType cause) override;
 
     /**
      * @brief Records the activity timestamp and delegates key handling to `jam::TerminalView`.
      * @param key  The key press event.
      * @return True when the key press was consumed.
      */
-    bool keyPressed (const juce::KeyPress& key) override;
+    bool keyPressed (const jam::KeyPress& key) override;
 
     /**
      * @brief Reloads `~/.config/tit/` files on `.md` edits and refreshes theme and key bindings.
@@ -140,7 +140,7 @@ private:
     ConflictView conflictView;
     RebaseView rebaseView;
     SetupWizardView setupWizardView;
-    juce::ScopedMessageBox messageBox;
+    std::unique_ptr<jam::AlertWindow> messageBox;
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TITView)
 };

@@ -29,7 +29,7 @@ public:
      * @brief Paints the pane frame and delegates step lines to `TITStyle::drawTextLines()`.
      * @param g  Target graphics context.
      */
-    void paint (juce::Graphics& g) override;
+    void paint (jam::Graphics& g) override;
 
 private:
     /**

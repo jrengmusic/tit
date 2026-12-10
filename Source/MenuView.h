@@ -10,16 +10,16 @@
 
 /**
  * @class MenuView
- * @brief Displays and navigates the active `Id::menu` tree via `juce::ListBox`.
+ * @brief Displays and navigates the active `Id::menu` tree via `jam::ListBox`.
  *
- * Paints each row through `LookAndFeel::drawPopupMenuItem()`, skips separator
+ * Paints each row with the `Id::popupMenuItem` painter of the StyleSheet, skips separator
  * rows during keyboard navigation (`j`/`k`/arrows), and invokes the selected
  * command through `jam::CommandManager` on Return or Space.
  */
 class MenuView
-    : public juce::Component
+    : public jam::Component
     , public jam::Model::Component<MenuView>
-    , private juce::ListBoxModel
+    , private jam::ListBoxModel
     , private juce::ValueTree::Listener
 {
 public:
@@ -37,21 +37,21 @@ public:
      * @param key  The key press to handle.
      * @return True when the key matched a registered menu action.
      */
-    bool keyPressed (const juce::KeyPress& key) override;
+    bool keyPressed (const jam::KeyPress& key) override;
 
 private:
     /** @brief Returns the number of rows in the active `Id::menu` subtree. */
     int getNumRows() override;
 
     /**
-     * @brief Paints a single menu row or separator via `LookAndFeel::drawPopupMenuItem()`.
+     * @brief Paints a single menu row or separator with the `Id::popupMenuItem` painter.
      * @param rowNumber      Zero-based row index.
      * @param g              Target graphics context.
      * @param width          Row width in terminal cells.
      * @param height         Row height in terminal cells.
      * @param rowIsSelected  True when the row is currently highlighted.
      */
-    void paintListBoxItem (int rowNumber, juce::Graphics& g, int width, int height, bool rowIsSelected) override;
+    void paintListBoxItem (int rowNumber, jam::Graphics& g, int width, int height, bool rowIsSelected) override;
 
     /**
      * @brief Invokes the `Id::command` of the selected enabled menu item.
@@ -81,7 +81,7 @@ private:
     void updateContent();
 
     jam::Function::Map<int, jam::Function::pointerCapacity, void ()> keys;
-    juce::ListBox list { {}, this };
+    jam::ListBox list { {}, this };
     /** @brief Spinner painted in the History row while `isCacheReady` is 0. Each frame repaints the list. */
     jam::Spinner spinner;
 

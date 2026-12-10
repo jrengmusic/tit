@@ -1,4 +1,5 @@
 #include "CommitInspectModal.h"
+#include "TITStyle.h"
 
 CommitInspectModal::CommitInspectModal (juce::ValueTree stateToUse)
     : jam::Model::Component<CommitInspectModal> (stateToUse)
@@ -15,38 +16,32 @@ CommitInspectModal::~CommitInspectModal()
     state.removeListener (this);
 }
 
-void CommitInspectModal::paint (juce::Graphics& g)
+void CommitInspectModal::paint (jam::Graphics& g)
 {
     g.fillAll (findColour (map::ColourId::headerViewBackgroundColourId));
 
-    const auto box { getModalBounds() };
-
-    g.setColour (findColour (map::ColourId::alertWindowBackgroundColourId));
-    g.fillRect (box);
-    g.setColour (findColour (map::ColourId::paneComponentFocusedOutlineColourId));
-    g.drawRect (box, 1);
-
-    const auto titleArea { juce::Rectangle<int> { box.getX() + 2, box.getY(), juce::jmax (0, box.getWidth() - 4), 1 } };
-
-    g.drawText (text::Reading::commitDetailsTitle, titleArea, juce::Justification::centred, true);
+    TITStyle::drawModal (getStyle(), g, getLocalBounds(), text::Reading::commitDetailsTitle);
 }
 
 void CommitInspectModal::resized()
 {
-    reader.setBounds (getModalBounds().reduced (2, 1));
+    const auto& style { getStyle() };
+
+    reader.setBounds (TITStyle::getModalBounds (style, getLocalBounds())
+                          .reduced (style.getMetric<int> (Id::modalPaddingHorizontal), style.getMetric<int> (Id::modalPaddingVertical)));
 }
 
-void CommitInspectModal::focusGained (juce::Component::FocusChangeType)
+void CommitInspectModal::focusGained (jam::Component::FocusChangeType)
 {
     reader.grabKeyboardFocus();
 }
 
-bool CommitInspectModal::keyPressed (const juce::KeyPress& key)
+bool CommitInspectModal::keyPressed (const jam::KeyPress& key)
 {
     const auto ch { key.getTextCharacter() };
     const auto code { key.getKeyCode() };
 
-    if (code == juce::KeyPress::escapeKey or ch == Chars::lowerQ or ch == Chars::upperK)
+    if (code == jam::KeyPress::escapeKey or ch == Chars::lowerQ or ch == Chars::upperK)
     {
         state.setProperty (Id::activeModal.toJuceIdentifier(), static_cast<int> (map::HistoryModal::none), nullptr);
         return true;
@@ -98,7 +93,7 @@ void CommitInspectModal::setContent()
     if (author.isNotEmpty())  lines.add (jam::String { "Author:  " } + author + (email.isNotEmpty() ? jam::String { " <" } + email + ">" : jam::String {}));
     if (isoDate.isNotEmpty()) lines.add (jam::String { "Date:    " } + isoDate + (relDate.isNotEmpty() ? jam::String { " (" } + relDate + ")" : jam::String {}));
     if (refs.isNotEmpty())    lines.add (jam::String { "Refs:    " } + refs);
-    const auto separatorLength { jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::modalSeparatorLength) };
+    const auto separatorLength { getStyle().getMetric<int> (Id::modalSeparatorLength) };
 
     jam::String separatorLine;
 
@@ -127,13 +122,4 @@ void CommitInspectModal::setContent()
     reader.setDefaultMode (map::EditorMode::reader);
     reader.setMode (map::EditorMode::reader);
     repaint();
-}
-juce::Rectangle<int> CommitInspectModal::getModalBounds() const
-{
-    const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
-    const auto margin { style.getMetric<int> (Id::modalMargin) };
-    const auto width { juce::jmin (style.getMetric<int> (Id::modalMaxWidth), juce::jmax (1, getWidth() - 2 * margin)) };
-    const auto height { juce::jmin (style.getMetric<int> (Id::modalMaxHeight), juce::jmax (1, getHeight() - 2 * margin)) };
-
-    return getLocalBounds().withSizeKeepingCentre (width, height);
 }

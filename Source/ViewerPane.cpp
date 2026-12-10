@@ -20,44 +20,46 @@ ViewerPane::~ViewerPane()
     model.state.removeListener (this);
 }
 
-void ViewerPane::paint (juce::Graphics& g)
+void ViewerPane::paint (jam::Graphics& g)
 {
     jam::PaneComponent::paint (g);
 
     auto inner { getContentBounds() };
     const auto file { TITModel::getActiveFile (model.state) };
-    const auto oldPath { file.isValid() ? file.getProperty (Id::oldPath.toJuceIdentifier()).toString() : juce::String {} };
+    const jam::String oldPath { file.isValid() ? file.getProperty (Id::oldPath.toJuceIdentifier()).toString() : juce::String {} };
 
     if (oldPath.isNotEmpty() and inner.getHeight() > 1)
     {
         const auto renameBanner { inner.removeFromTop (1) };
 
         g.setColour (findColour (map::ColourId::paneComponentFocusedOutlineColourId));
-        g.drawText (oldPath + text::Reading::renamedArrow + file.getProperty (Id::id.toJuceIdentifier()).toString(),
-                    renameBanner, juce::Justification::centredLeft, true);
+        g.drawText (oldPath + text::Reading::renamedArrow + jam::String { file.getProperty (Id::id.toJuceIdentifier()).toString() },
+                    renameBanner.toFloat(), juce::Justification::centredLeft, true);
     }
 
     const auto stub { model.state.getChildWithName (jam::Identifier::toType (Id::metadataStub).toJuceIdentifier()) };
-    const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
+    const auto& style { getStyle() };
     const auto cardHeight { style.getMetric<int> (Id::metadataCardHeight) };
 
     if (static_cast<bool> (stub.getProperty (Id::isActive.toJuceIdentifier(), false)) and inner.getHeight() >= cardHeight)
     {
-        const auto cardWidth { juce::jmin (inner.getWidth(), style.getMetric<int> (Id::menuWidth)) };
+        const auto cardWidth { jam::Math::min (inner.getWidth(), style.getMetric<int> (Id::menuWidth)) };
         const auto card { inner.withSizeKeepingCentre (cardWidth, cardHeight) };
+
+        g.setColour (findColour (map::ColourId::alertWindowBackgroundColourId));
         g.fillRect (card);
         g.setColour (findColour (map::ColourId::paneComponentFocusedOutlineColourId));
-        g.drawRect (card, 1);
+        g.drawRect (card);
 
-        auto textArea { card.reduced (2, 1) };
+        auto textArea { card.reduced (style.getMetric<int> (Id::metadataCardPaddingHorizontal), style.getMetric<int> (Id::metadataCardPaddingVertical)) };
 
         g.setColour (findColour (map::ColourId::markdownTableHeaderColourId));
-        g.drawText (stub.getProperty (Id::badge.toJuceIdentifier()).toString(), textArea.removeFromTop (1), juce::Justification::centred, true);
+        g.drawText (jam::String { stub.getProperty (Id::badge.toJuceIdentifier()).toString() }, textArea.removeFromTop (1).toFloat(), juce::Justification::centred, true);
         g.setColour (findColour (map::ColourId::popupMenuTextColourId));
-        g.drawText (stub.getProperty (Id::path.toJuceIdentifier()).toString(), textArea.removeFromTop (1), juce::Justification::centred, true);
+        g.drawText (jam::String { stub.getProperty (Id::path.toJuceIdentifier()).toString() }, textArea.removeFromTop (1).toFloat(), juce::Justification::centred, true);
         g.setColour (findColour (map::ColourId::paneComponentOutlineColourId));
-        g.drawText (stub.getProperty (Id::fileType.toJuceIdentifier()).toString() + "  " + stub.getProperty (Id::sizeInfo.toJuceIdentifier()).toString(),
-                    textArea.removeFromTop (1), juce::Justification::centred, true);
+        g.drawText (jam::String { stub.getProperty (Id::fileType.toJuceIdentifier()).toString() } + "  " + jam::String { stub.getProperty (Id::sizeInfo.toJuceIdentifier()).toString() },
+                    textArea.removeFromTop (1).toFloat(), juce::Justification::centred, true);
     }
 }
 
@@ -78,7 +80,7 @@ void ViewerPane::resized()
         model.state.setProperty (Id::viewerWidth.toJuceIdentifier(), inner.getWidth(), nullptr);
 }
 
-void ViewerPane::focusGained (juce::Component::FocusChangeType cause)
+void ViewerPane::focusGained (jam::Component::FocusChangeType cause)
 {
     jam::PaneComponent::focusGained (cause);
 
@@ -88,7 +90,7 @@ void ViewerPane::focusGained (juce::Component::FocusChangeType cause)
         consoleView.grabKeyboardFocus();
 }
 
-void ViewerPane::mouseDown (const juce::MouseEvent& event)
+void ViewerPane::mouseDown (const jam::MouseEvent& event)
 {
     jam::PaneComponent::mouseDown (event);
 
@@ -174,7 +176,7 @@ void ViewerPane::jumpToPattern (std::string_view needle, int direction)
                 if (lines.at (candidate).containsIgnoreCase (needle))
                 {
                     if (auto* viewed { splitEditor.getViewedComponent() }; viewed != nullptr)
-                        if (auto* viewport { viewed->findParentComponentOfClass<juce::Viewport>() }; viewport != nullptr)
+                        if (auto* viewport { viewed->findParentComponentOfClass<jam::Viewport>() }; viewport != nullptr)
                             viewport->setViewPosition (viewport->getViewPositionX(), candidate);
                     break;
                 }

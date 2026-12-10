@@ -8,9 +8,8 @@ MenuView::MenuView()
     setInterceptsMouseClicks (false, false);
     setWantsKeyboardFocus (true);
 
-    list.setRowHeight (jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::listRowHeight));
     list.setWantsKeyboardFocus (false);
-    list.setColour (juce::ListBox::backgroundColourId, juce::Colours::transparentBlack);
+    list.setColour (map::ColourId::listBoxBackgroundColourId, juce::Colours::transparentBlack);
     addAndMakeVisible (list);
 
     registerKeys();
@@ -29,13 +28,13 @@ MenuView::~MenuView()
 void MenuView::resized()
 {
     const auto area { getLocalBounds() };
-    const auto& style { static_cast<const jam::StyleCustom&> (getLookAndFeel()) };
-    const auto width { juce::jmin (area.getWidth(), style.getMetric<int> (Id::menuWidth)) };
-    const auto height { juce::jmin (area.getHeight(), getNumRows() * list.getRowHeight()) };
+    const auto& style { getStyle() };
+    const auto width { jam::Math::min (area.getWidth(), style.getMetric<int> (Id::menuWidth)) };
+    const auto height { jam::Math::min (area.getHeight(), getNumRows() * list.getRowHeight()) };
     list.setBounds (area.withSizeKeepingCentre (width, height));
 }
 
-bool MenuView::keyPressed (const juce::KeyPress& key)
+bool MenuView::keyPressed (const jam::KeyPress& key)
 {
     if (not key.getModifiers().isAnyModifierKeyDown())
     {
@@ -56,7 +55,7 @@ int MenuView::getNumRows()
     return state.getChildWithName (jam::Identifier::toType (Id::menu).toJuceIdentifier()).getNumChildren();
 }
 
-void MenuView::paintListBoxItem (int rowNumber, juce::Graphics& g, int width, int height, bool rowIsSelected)
+void MenuView::paintListBoxItem (int rowNumber, jam::Graphics& g, int width, int height, bool rowIsSelected)
 {
     const auto menuTree { state.getChildWithName (jam::Identifier::toType (Id::menu).toJuceIdentifier()) };
 
@@ -64,14 +63,16 @@ void MenuView::paintListBoxItem (int rowNumber, juce::Graphics& g, int width, in
     {
         const auto isSeparator { itemTree.hasType (jam::Identifier::toType (Id::separator).toJuceIdentifier()) };
         const auto isActive { static_cast<bool> (itemTree.getProperty (Id::isEnabled.toJuceIdentifier(), true)) };
-        const auto text { itemTree.getProperty (Id::text.toJuceIdentifier()).toString() };
-        const auto shortcut { itemTree.getProperty (Id::shortcut.toJuceIdentifier()).toString() };
+        const juce::Rectangle<int> area { 0, 0, width, height };
+        const auto& style { getStyle() };
+        juce::PopupMenu::Item item { itemTree.getProperty (Id::text.toJuceIdentifier()).toString() };
 
-        getLookAndFeel().drawPopupMenuItem (g, { 0, 0, width, height }, isSeparator, isActive, rowIsSelected,
-                                            false, false, text, shortcut, nullptr, nullptr);
+        item.isEnabled = isActive;
+        item.shortcutKeyDescription = itemTree.getProperty (Id::shortcut.toJuceIdentifier()).toString();
+        style.draw (isSeparator ? Id::popupMenuSeparator : Id::popupMenuItem, g, area, rowIsSelected, item);
 
         if (static_cast<int> (itemTree.getProperty (Id::command.toJuceIdentifier())) == map::CommandId::history and not isActive)
-            spinner.draw (g, static_cast<const jam::StyleCustom&> (getLookAndFeel()), juce::Rectangle<int> { 0, 0, width, height }.reduced (jam::StyleTerminal::popupMenuItemInsetCells, 0));
+            spinner.draw (g, style, area.reduced (style.getMetric<int> (Id::popupMenuItemInset), 0));
     }
 }
 
@@ -96,12 +97,12 @@ void MenuView::registerKeys()
     auto selectPrevious = [this] (int) { selectNextRow (previousRowDelta); };
     auto invokeCurrent = [this] (int) { returnKeyPressed (list.getSelectedRow()); };
 
-    keys.add (juce::KeyPress::downKey, selectNext);
+    keys.add (jam::KeyPress::downKey, selectNext);
     keys.add (static_cast<int> (Chars::lowerJ), selectNext);
-    keys.add (juce::KeyPress::upKey, selectPrevious);
+    keys.add (jam::KeyPress::upKey, selectPrevious);
     keys.add (static_cast<int> (Chars::lowerK), selectPrevious);
-    keys.add (juce::KeyPress::returnKey, invokeCurrent);
-    keys.add (juce::KeyPress::spaceKey, invokeCurrent);
+    keys.add (jam::KeyPress::returnKey, invokeCurrent);
+    keys.add (jam::KeyPress::spaceKey, invokeCurrent);
 }
 
 void MenuView::selectNextRow (int delta)

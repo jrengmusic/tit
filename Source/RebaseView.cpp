@@ -6,10 +6,9 @@ RebaseView::RebaseView (TITModel& modelToUse)
     : jam::PaneComponent (modelToUse, modelToUse.state.getChildWithName (jam::Identifier::toType (Id::rebase).toJuceIdentifier()))
 {
     setWantsKeyboardFocus (true);
-    list.setRowHeight (jam::StyleManager::getInstance()->getMetrics<int> (jam::CssDocument::getSheetType (files::styleSheet), Id::listRowHeight));
     list.setWantsKeyboardFocus (false);
-    list.getViewport()->setScrollBarsShown (true, false);
-    list.setColour (juce::ListBox::backgroundColourId, juce::Colours::transparentBlack);
+    list.getViewport().setScrollBarsShown (true, false);
+    list.setColour (map::ColourId::listBoxBackgroundColourId, juce::Colours::transparentBlack);
     addAndMakeVisible (list);
 
     model.state.addListener (this);
@@ -27,19 +26,19 @@ void RebaseView::resized()
     list.setBounds (getContentBounds());
 }
 
-void RebaseView::focusGained (juce::Component::FocusChangeType cause)
+void RebaseView::focusGained (jam::Component::FocusChangeType cause)
 {
     jam::PaneComponent::focusGained (cause);
     list.repaint();
 }
 
-void RebaseView::focusLost (juce::Component::FocusChangeType cause)
+void RebaseView::focusLost (jam::Component::FocusChangeType cause)
 {
     jam::PaneComponent::focusLost (cause);
     list.repaint();
 }
 
-bool RebaseView::keyPressed (const juce::KeyPress& key)
+bool RebaseView::keyPressed (const jam::KeyPress& key)
 {
     if (const auto delta { ListNavigation::getRowDelta (key) }; delta != 0)
     {
@@ -55,20 +54,20 @@ int RebaseView::getNumRows()
     return model.state.getChildWithName (jam::Identifier::toType (Id::rebase).toJuceIdentifier()).getNumChildren();
 }
 
-void RebaseView::paintListBoxItem (int rowNumber, juce::Graphics& g, int width, int height, bool rowIsSelected)
+void RebaseView::paintListBoxItem (int rowNumber, jam::Graphics& g, int width, int height, bool rowIsSelected)
 {
     const auto rebase { model.state.getChildWithName (jam::Identifier::toType (Id::rebase).toJuceIdentifier()) };
 
     if (const auto commit { rebase.getChild (rowNumber) }; commit.isValid())
     {
-        const auto& style { static_cast<const TITStyle&> (getLookAndFeel()) };
-        const auto gap { list.getViewport()->isVerticalScrollBarShown() ? style.getScrollBarContentGap() : 0 };
+        const auto& style { getStyle() };
+        const auto gap { list.getViewport().isVerticalScrollBarShown() ? style.getScrollBarContentGap() : 0 };
         const jam::String action { commit.getProperty (Id::attribute.toJuceIdentifier()).toString() };
-        const auto sha { commit.getProperty (Id::shortHash.toJuceIdentifier()).toString() };
-        const auto subject { commit.getProperty (Id::value.toJuceIdentifier()).toString() };
+        const jam::String sha { commit.getProperty (Id::shortHash.toJuceIdentifier()).toString() };
+        const jam::String subject { commit.getProperty (Id::value.toJuceIdentifier()).toString() };
 
-        style.drawCommitRow (g, { 0, 0, juce::jmax (0, width - gap), height },
-                             action.toJuceString(), style.getMetric<int> (Id::rebaseActionWidth), getActionColourId (action),
+        TITStyle::drawCommitRow (style, g, { 0, 0, jam::Math::max (0, width - gap), height },
+                             action, style.getMetric<int> (Id::rebaseActionWidth), getActionColourId (action),
                              sha, style.getMetric<int> (Id::rebaseShaWidth),
                              subject, {}, rowIsSelected and hasKeyboardFocus (true));
     }
@@ -117,7 +116,7 @@ void RebaseView::setContent()
 
     if (count > 0)
     {
-        const auto selected { juce::jlimit (0, count - 1, static_cast<int> (rebase.getProperty (Id::selectedIndex.toJuceIdentifier(), 0))) };
+        const auto selected { jam::Math::clip (static_cast<int> (rebase.getProperty (Id::selectedIndex.toJuceIdentifier(), 0)), 0, count - 1) };
         list.selectRow (selected, false, true);
     }
 
@@ -132,9 +131,10 @@ void RebaseView::moveSelection (int delta)
     if (count > 0)
     {
         const auto current { static_cast<int> (rebase.getProperty (Id::selectedIndex.toJuceIdentifier(), 0)) };
-        rebase.setProperty (Id::selectedIndex.toJuceIdentifier(), juce::jlimit (0, count - 1, current + delta), nullptr);
+        rebase.setProperty (Id::selectedIndex.toJuceIdentifier(), jam::Math::clip (current + delta, 0, count - 1), nullptr);
     }
 }
+
 int RebaseView::getActionColourId (const jam::String& action)
 {
     static const jam::HashMap<jam::String, int> actionColours {

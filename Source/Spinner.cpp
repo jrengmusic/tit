@@ -30,9 +30,9 @@ void Spinner::stop()
     setVisible (false);
 }
 
-void Spinner::paint (juce::Graphics& g)
+void Spinner::paint (jam::Graphics& g)
 {
-    spinner.draw (g, static_cast<const jam::StyleCustom&> (getLookAndFeel()), getLocalBounds());
+    spinner.draw (g, getStyle(), getLocalBounds());
 }
 
 void Spinner::valueChanged (juce::Value& source)

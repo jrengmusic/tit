@@ -13,15 +13,15 @@ SetupWizardView::~SetupWizardView()
     model.state.removeListener (this);
 }
 
-void SetupWizardView::paint (juce::Graphics& g)
+void SetupWizardView::paint (jam::Graphics& g)
 {
     jam::PaneComponent::paint (g);
 
-    const auto& style { static_cast<const TITStyle&> (getLookAndFeel()) };
+    const auto& style { getStyle() };
     const auto step { static_cast<int> (model.state.getProperty (Id::setupStep.toJuceIdentifier(), static_cast<int> (map::SetupStep::welcome))) };
     const auto padding { style.getMetric<int> (Id::setupContentPadding) };
 
-    style.drawTextLines (g, getContentBounds().reduced (padding, 1), getStepLines (step));
+    TITStyle::drawTextLines (style, g, getContentBounds().reduced (padding, style.getMetric<int> (Id::setupContentPaddingVertical)), getStepLines (step));
 }
 
 void SetupWizardView::valueTreePropertyChanged (juce::ValueTree&, const juce::Identifier& property)
