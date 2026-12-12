@@ -120,9 +120,9 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 | root         | name                  | description                                                                                      |
 +==============+=======================+==================================================================================================+
 | @user-module | jam_core              | JAM Core                                                                                         |
+| @user-module | jam_events            | Clean-room MessageManager, Timer, MessageUpdater, ChangeBroadcaster, and IPC                     |
 | @user-module | jam_document          | Universal line break and reflow (UAX #14)                                                        |
 | @user-module | jam_markdown          | Clean-room native CommonMark + GFM markdown parsing and rendering                                |
-| @user-module | jam_freetype          | Vendored FreeType font rasterization library                                                     |
 | @user-module | jam_graphics          | Graphics utilities, blur, shadows, colours, fonts, mesh                                          |
 | @user-module | jam_data_structures   | ValueTree management and data model utilities — model, parameters                                |
 | @user-module | jam_web               | HTML authored-subset and CSS Syntax Level 3 subset tokenizers and parsers                        |
@@ -153,8 +153,8 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 | jamCore             | jam_core              |
 | jamDocument         | jam_document          |
 | jamMarkdown         | jam_markdown          |
-| jamFreetype         | jam_freetype          |
 | jamGraphics         | jam_graphics          |
+| jamEvents           | jam_events            |
 | jamDataStructures   | jam_data_structures   |
 | jamWeb              | jam_web               |
 | jamStyle            | jam_style             |
@@ -214,8 +214,6 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 +============+==========================================================+===========================================+
 | userModule | @user-module                                             | User module root, for #include resolution |
 | generated  | @generated                                               | Generated headers                         |
-| freetype   | `${CAST_USER_MODULE_PATH}/jam_freetype/freetype/include` |                                           |
-| harfbuzz   | `${CAST_JUCE_PATH}/modules/juce_graphics/fonts/harfbuzz` |                                           |
 +------------+----------------------------------------------------------+-------------------------------------------+
 
 ## help
