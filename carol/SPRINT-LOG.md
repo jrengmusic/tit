@@ -111,6 +111,39 @@
 
 ## SPRINT HISTORY
 
+## Sprint 40: Force-With-Lease Auto-Push on Edit Commit Message ✅
+
+**Date:** 2026-12-14
+**Duration:** Not measured.
+
+### Agents Participated
+- CONDUCTOR: Gemini — Scoped force-with-lease auto-push on `editCommitMessage`, applied `@Engineer` patch, ran independent `@Auditor` pass, fixed the missing `Id::hasUpstream` gate, and logged the sprint.
+- ENGINEER: Cloud `@Engineer` — Authored the 5-file `saw patch` adding `text::Git::forceWithLease`, `TITGitProcessor::getForceWithLeasePushLine()`, and `editCommitMessage` push chaining.
+- AUDITOR: Independent Post-Code `@Auditor` — Audited all 5 changed files; caught the missing `Id::hasUpstream` guard that would have published local-only branches on commit-message edit.
+
+### Files Modified (5 total)
+- `cast/git.md:50` — Added `forceWithLease` (`--force-with-lease`) push option to the git text table.
+- `Source/generated/Text.h:331` — Added `text::Git::forceWithLease` constant matching `cast/git.md`.
+- `Source/TITGitProcessor.h:208-213` — Declared `TITGitProcessor::getForceWithLeasePushLine()` with Doxygen.
+- `Source/TITGitProcessor.cpp:1549-1552` — Implemented `TITGitProcessor::getForceWithLeasePushLine()` composing `getPushLine()` and `text::Git::forceWithLease`.
+- `Source/TITProcessor.cpp:1548-1557` — Updated `editCommitMessage` in `inputSubmit` to append `getForceWithLeasePushLine()` when both `Id::remote == map::Remote::hasRemote` and `Id::hasUpstream` are true; left `amend` local-only.
+
+### Alignment Check
+- [x] BLESSED principles followed
+- [x] NAMES.md adhered
+- [x] MANIFESTO.md principles applied
+
+### Problems Solved
+- Automatically force-with-lease pushes amended HEAD commit messages when a tracked remote upstream exists, while preventing unintended publication of local-only branches when `Id::hasUpstream` is false.
+
+### State for Continuation
+- All 5 files audited and Doxygen-verified; uncommitted in working tree and ready for ARCHITECT commit.
+
+### Debts Paid
+- None
+
+### Debts Deferred
+- None
 ## Sprint 39: History Source Cleanup, Amend Changes, and Edit Commit Message ✅
 
 **Date:** 2026-12-14

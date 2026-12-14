@@ -1546,6 +1546,11 @@ jam::String TITGitProcessor::getForcePushLine (const jam::Properties& git)
     return getPushLine (git) + jam::String::charToString (Chars::space) + text::Git::force;
 }
 
+jam::String TITGitProcessor::getForceWithLeasePushLine (const jam::Properties& git)
+{
+    return getPushLine (git) + jam::String::charToString (Chars::space) + text::Git::forceWithLease;
+}
+
 jam::Strings TITGitProcessor::getReplaceLocalLines (const jam::Properties& git)
 {
     jam::Strings lines { text::Git::fetchOrigin };

@@ -1546,7 +1546,15 @@ void TITProcessor::registerHistoryCommands()
         if (pendingCommand == map::CommandId::amend)
             runGit ({ text::Git::addAll, text::Git::amendCommitFile });
         else if (pendingCommand == map::CommandId::editCommitMessage)
-            runGit ({ text::Git::amendCommitFile });
+        {
+            jam::Strings lines { text::Git::amendCommitFile };
+            const auto gitTree { getGitTree() };
+
+            if (jam::PropertyConvert::toInt (gitTree.getProperty (Id::remote)) == map::Remote::hasRemote and jam::PropertyConvert::toBool (gitTree.getProperty (Id::hasUpstream)))
+                lines.add (TITGitProcessor::getForceWithLeasePushLine (gitTree));
+
+            runGit (lines);
+        }
         else if (pendingCommand == map::CommandId::commitPush)
             runGit ({ text::Git::addAll, text::Git::commitFile, TITGitProcessor::getPushLine (getGitTree()) });
         else

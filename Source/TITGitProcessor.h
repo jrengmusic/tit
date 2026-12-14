@@ -206,6 +206,13 @@ public:
     static jam::String getForcePushLine (const jam::Properties& git);
 
     /**
+     * @brief Builds the `git push --force-with-lease` command line for @p git.
+     * @param git  The `Id::git` state subtree.
+     * @return Full force-with-lease push command line.
+     */
+    static jam::String getForceWithLeasePushLine (const jam::Properties& git);
+
+    /**
      * @brief Builds the reset-hard-to-origin command sequence for @p git.
      * @param git  The `Id::git` state subtree.
      * @return Command lines to replace local history with remote.
