@@ -449,7 +449,6 @@ struct CommandId : public jam::Bimap<int, jam::Identifier>
             { cancel,                  jam::Identifier { "cancel" } },
             { inputSubmit,             jam::Identifier { "inputSubmit" } },
             { history,                 jam::Identifier { "history" } },
-            { viewChanges,             jam::Identifier { "viewChanges" } },
             { incomingOutgoing,        jam::Identifier { "incomingOutgoing" } },
             { historyTab,              jam::Identifier { "historyTab" } },
             { functionHistory,         jam::Identifier { "functionHistory" } },
@@ -532,6 +531,8 @@ struct CommandId : public jam::Bimap<int, jam::Identifier>
             { historyHalfPageDown,     jam::Identifier { "historyHalfPageDown" } },
             { historyHalfPageUp,       jam::Identifier { "historyHalfPageUp" } },
             { historyWindow,           jam::Identifier { "historyWindow" } },
+            { amend,                   jam::Identifier { "amend" } },
+            { editCommitMessage,       jam::Identifier { "editCommitMessage" } },
     } } {}
 
     enum value : int
@@ -551,7 +552,6 @@ struct CommandId : public jam::Bimap<int, jam::Identifier>
         cancel                  = 0x4a00013,
         inputSubmit             = 0x4a00014,
         history                 = 0x4a00015,
-        viewChanges             = 0x4a00017,
         incomingOutgoing        = 0x4a00018,
         historyTab              = 0x4a0001b,
         functionHistory         = 0x4a0001c,
@@ -634,6 +634,8 @@ struct CommandId : public jam::Bimap<int, jam::Identifier>
         historyHalfPageDown     = 0x4a0006a,
         historyHalfPageUp       = 0x4a0006b,
         historyWindow           = 0x4a0006c,
+        amend                   = 0x4a0006d,
+        editCommitMessage       = 0x4a0006e,
     };
 
     static CommandId* getInstance() noexcept

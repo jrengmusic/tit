@@ -23,22 +23,22 @@ public:
     static TITModel* getInstance() noexcept;
     /**
      * @brief Static accessor to retrieve the active commit from state
-     * @param state The current state ValueTree
-     * @return juce::ValueTree containing the active commit
+     * @param state The current root `jam::Properties`
+     * @return jam::Properties containing the active commit
      */
-    static juce::ValueTree getActiveCommit (const juce::ValueTree& state);
+    static jam::Properties getActiveCommit (const jam::Properties& state);
     /**
      * @brief Static accessor to retrieve the active file from state
-     * @param state The current state ValueTree
-     * @return juce::ValueTree containing the active file
+     * @param state The current root `jam::Properties`
+     * @return jam::Properties containing the active file
      */
-    static juce::ValueTree getActiveFile (const juce::ValueTree& state);
+    static jam::Properties getActiveFile (const jam::Properties& state);
 
     /**
      * @brief Replaces any existing child of `state` matching @p child's type and appends @p child.
-     * @param child Child `juce::ValueTree` to store under `state`.
+     * @param child Child `jam::Properties` to store under `state`.
      */
-    void setChild (juce::ValueTree child);
+    void setChild (jam::Properties child);
     /** @brief Resets all `Id::git` parameters except `Id::gitEnvironment` to their `Source/parameters.md` defaults. */
     void resetGit();
 

@@ -6,27 +6,26 @@
 #pragma once
 #include <JuceHeader.h>
 #include "generated/Generated.h"
-#include "TITModel.h"
 
 /**
  * @class InputView
  * @brief Bordered pane leaf that hosts a `jam::TextEditor` for multi-line commit/reword input and single-line prompts.
  *
  * Delegates border outline, background fill, and inner padding to `jam::PaneComponent` via `getContentBounds()`,
- * and mirrors `editor.state[Id::text.toJuceIdentifier()]` onto `model.state[Id::text.toJuceIdentifier()]` so URL validation and empty-commit guards stay live.
+ * and mirrors `editor.getProperties()` (`Id::text`) onto `getProperties()` (`Id::text`) so URL validation and empty-commit guards stay live.
  */
 class InputView : public jam::PaneComponent,
-                  private juce::ValueTree::Listener
+                  private jam::Properties::Listener
 {
 public:
     /**
-     * @brief Constructs the input pane and binds its `jam::TextEditor` to @p modelToUse.
-     * @param modelToUse      Shared application model owning `Id::terminalInput`.
-     * @param textPropertyId  Property identifier on `model.state` mirrored from the editor text.
+     * @brief Constructs the input pane and binds its `jam::TextEditor` to @p properties.
+     * @param properties      Shared application properties owning `Id::terminalInput`.
+     * @param textPropertyId  Property identifier on root properties mirrored from the editor text.
      */
-    explicit InputView (TITModel& modelToUse, jam::Identifier textPropertyId = Id::text);
+    explicit InputView (jam::Properties properties, jam::Identifier textPropertyId = Id::text);
 
-    /** @brief Detaches the `ValueTree` listener from `editor.state`. */
+    /** @brief Detaches the `jam::Properties` listener from `editor.getProperties()`. */
     ~InputView() override;
 
     /** @brief Lays out the pane chrome and places the `jam::TextEditor` inside `getContentBounds()`. */
@@ -39,7 +38,7 @@ public:
     void focusGained (jam::Component::FocusChangeType cause) override;
 
     /**
-     * @brief Replaces the editor document text and activates @p editorMode.
+     * @brief Replaces the editor document text, activates @p editorMode, and places the cursor at the end when @p initialText is non-empty.
      * @param initialText  Initial text to load into the editor.
      * @param editorMode   Initial `map::EditorMode` (`insert` for multi-line, `prompt` for single-line).
      */
@@ -59,11 +58,11 @@ public:
 
 private:
     /**
-     * @brief Mirrors `editor.state[Id::text.toJuceIdentifier()]` edits onto `model.state[Id::text.toJuceIdentifier()]`.
-     * @param tree      Changed `ValueTree`.
+     * @brief Mirrors `editor.getProperties()` (`Id::text`) edits onto `getProperties()` (`Id::text`).
+     * @param tree      Changed `jam::Properties`.
      * @param property  Changed property identifier.
      */
-    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+    void propertyChanged (jam::Properties& tree, const jam::Identifier& property) override;
     jam::Identifier propertyId;
 
     jam::TextEditor editor;

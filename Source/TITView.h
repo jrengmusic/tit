@@ -101,7 +101,7 @@ private:
     /** @brief Returns true when the terminal meets `Id::minColumns` by `Id::minRows`. */
     bool isSpaceAvailable() const;
 
-    /** @brief Registers `ValueTree` property listeners for `Id::operation` and `Id::mode`. */
+    /** @brief Registers `jam::Properties` property listeners for `Id::operation` and `Id::mode`. */
     void registerEvents();
 
     /** @brief Shows or hides the header rows based on whether a repository is open. */
@@ -115,9 +115,9 @@ private:
 
     /** @brief Opens a scoped `jam::MessageBox` from the `Id::confirmation` subtree. */
     void showMessageBox();
-    /** @brief Dispatches `ValueTree` property changes through the `events` LUT. */
-    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
 
+    /** @brief Dispatches `jam::Properties` property changes through the `events` LUT. */
+    void propertyChanged (jam::Properties& tree, const jam::Identifier& property) override;
     /** @brief Returns true when @p mode is a text-input `map::EditorMode`. */
     static bool isInputMode (int mode) noexcept;
 
@@ -127,7 +127,7 @@ private:
     /** @brief Returns true when @p commandId submits `InputView` text. */
     static bool isSubmitCommand (juce::CommandID commandId) noexcept;
 
-    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
+    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (jam::Properties&)> events;
     jam::SharedInstance<map::CommandId> commandIds { std::in_place };
     std::unique_ptr<jam::ViewPanel> panel;
     std::unique_ptr<jam::ViewPanel> editor;

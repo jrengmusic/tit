@@ -15,14 +15,13 @@
  * @brief Owns `TITModel` and `TITGitProcessor`, projecting git state into header, footer, menu, and confirmation subtrees.
  *
  * Dispatches all `map::CommandId` commands via `jam::Function::Map`, manages the
- * two-press quit confirmation timeout via `juce::Timer`, and drives modal confirmation
+ * two-press quit confirmation timeout via `jam::Timer`, and drives modal confirmation
  * flows through `Id::confirmation` without coupling to view widgets.
  */
 class TITProcessor
     : public jam::TerminalAppProcessor
-    , private juce::ValueTree::Listener
-    , private juce::MultiTimer
-    , private juce::AsyncUpdater
+    , private jam::Properties::Listener
+    , private jam::AsyncUpdater
 {
 public:
     /** @brief Constructs the processor, registers events and commands, and attaches to `TITModel`. */
@@ -79,7 +78,7 @@ public:
      */
     jam::Registry::Events& getVersionEvents (int index) noexcept;
 
-    /** @brief Requests an async file preview derived from `TITModel::state`. */
+    /** @brief Requests an async file preview derived from `TITModel::getProperties()`. */
     void requestFilePreview();
 
     /**
@@ -128,8 +127,8 @@ public:
 private:
     /** @brief Switches to `map::EditorMode::console` and executes @p commandLines via `TITGitProcessor::run()`. */
     void runGit (const jam::Strings& commandLines, const jam::Strings& fallbackCommandLines = {});
-    /** @brief Returns the `Id::git` child tree from `TITModel::state`. */
-    juce::ValueTree getGitTree() const;
+    /** @brief Returns the `Id::git` child tree from `TITModel::getProperties()`. */
+    jam::Properties getGitTree() const;
 
     /**
      * @brief Resolves overloaded shortcuts (such as `p` and `r`) to the concrete command for the current git state.
@@ -138,7 +137,7 @@ private:
      */
     juce::CommandID getCommandId (juce::CommandID commandId) const;
 
-    /** @brief Registers `ValueTree` property listeners on `TITModel::state`. */
+    /** @brief Registers `jam::Properties` property listeners on `TITModel::getProperties()`. */
     void registerEvents();
 
     /** @brief Registers all mode, confirmation, and confirmed command handlers. */
@@ -156,7 +155,7 @@ private:
     /** @brief Stops the quit/clear confirmation timer and clears active confirmation flags. */
     void resetConfirmations();
 
-    /** @brief Projects current `Id::git` state into the `#HEADER` subtree rows. */
+    /** @brief Projects current `Id::git` state into the root header rows on `TITModel::getProperties()`. */
     void setHeader();
 
     /** @brief Projects priority-ordered footer text into `Id::footer`. */
@@ -224,35 +223,41 @@ private:
 
     /**
      * @brief Returns the currently selected branch child from `Id::branches`.
-     * @return Selected branch `juce::ValueTree`, or invalid when empty.
+     * @return Selected branch `jam::Properties`, or invalid when empty.
      */
-    juce::ValueTree getSelectedBranch() const;
-
-    /**
-     * @brief Dispatches confirmation timeout and periodic auto-update timer ticks.
-     * @param timerID  Identifier of the firing timer (`confirmTimerId` or `autoUpdateTimerId`).
-     */
-    void timerCallback (int timerID) override;
+    jam::Properties getSelectedBranch() const;
 
     /** @brief Refreshes header, footer, and menu projections after git state updates. */
     void handleAsyncUpdate() override;
 
     /**
-     * @brief Dispatches `TITModel::state` property changes through the `events` LUT.
-     * @param tree      Modified `juce::ValueTree`.
+     * @brief Dispatches `TITModel::getProperties()` property changes through the `events` LUT.
+     * @param tree      Modified `jam::Properties`.
      * @param property  Identifier of the changed property.
      */
-    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+    void propertyChanged (jam::Properties& tree, const jam::Identifier& property) override;
 
     /**
      * @brief Reacts to new header rows and populated conflict file lists.
-     * @param parent  Parent `juce::ValueTree`.
-     * @param child   Added child `juce::ValueTree`.
+     * @param parent  Parent `jam::Properties`.
+     * @param child   Added child `jam::Properties`.
      */
-    void valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree& child) override;
+    void childAdded (jam::Properties& parent, jam::Properties& child) override;
 
-    static constexpr int confirmTimerId { 1 };
-    static constexpr int autoUpdateTimerId { 2 };
+    /** @brief Single-callback `jam::Timer` wrapper for processor timeouts and periodic polling. */
+    class CallbackTimer final : public jam::Timer
+    {
+    public:
+        explicit CallbackTimer (jam::FixedSizeFunction<jam::Function::pointerCapacity, void ()> callback);
+        ~CallbackTimer() override;
+
+    private:
+        void timerCallback() override;
+
+        jam::FixedSizeFunction<jam::Function::pointerCapacity, void ()> onTick;
+
+        JAM_DECLARE_NON_COPYABLE (CallbackTimer)
+    };
     static constexpr int confirmTimeoutMs { 2000 };
     static constexpr int pollIntervalMs { 10000 };
     static constexpr int idleThresholdMs { 30000 };
@@ -263,11 +268,13 @@ private:
     jam::SharedInstance<TITModel> model { std::in_place };
     jam::SharedInstance<ConfigModel> config { std::in_place, *model };
     TITGitProcessor git;
-    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
+    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (jam::Properties&)> events;
     jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void ()> commands;
     jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void (std::string_view)> inputCommands;
     jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void ()> confirmations;
     jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void (int)> confirmedCommands;
+    CallbackTimer confirmTimer { [this] { resetConfirmations(); } };
+    CallbackTimer autoUpdateTimer { [this] { pollRemoteUpdate(); } };
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TITProcessor)
 };

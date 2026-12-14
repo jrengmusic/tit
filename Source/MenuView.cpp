@@ -1,9 +1,9 @@
 #include "MenuView.h"
 
 MenuView::MenuView()
-    : jam::Model::Component<MenuView> (TITModel::getInstance()->state)
-    , spinner ([this] { list.repaint(); })
+    : spinner ([this] { list.repaint(); })
 {
+    setProperties (TITModel::getInstance()->getProperties());
     setOpaque (false);
     setInterceptsMouseClicks (false, false);
     setWantsKeyboardFocus (true);
@@ -13,24 +13,23 @@ MenuView::MenuView()
     addAndMakeVisible (list);
 
     registerKeys();
-    state.addListener (this);
-
-    valueTreePropertyChanged (state, Id::isCacheReady.toJuceIdentifier());
+    auto props { getProperties() };
+    props.addListener (this);
 
     updateContent();
 }
 
 MenuView::~MenuView()
 {
-    state.removeListener (this);
+    getProperties().removeListener (this);
 }
 
 void MenuView::resized()
 {
     const auto area { getLocalBounds() };
     const auto& style { getStyle() };
-    const auto width { jam::Math::min (area.getWidth(), style.getMetric<int> (Id::menuWidth)) };
-    const auto height { jam::Math::min (area.getHeight(), getNumRows() * list.getRowHeight()) };
+    const auto width { std::min (area.getWidth(), style.getMetric<int> (Id::menuWidth)) };
+    const auto height { std::min (area.getHeight(), getNumRows() * list.getRowHeight()) };
     list.setBounds (area.withSizeKeepingCentre (width, height));
 }
 
@@ -52,38 +51,42 @@ bool MenuView::keyPressed (const jam::KeyPress& key)
 
 int MenuView::getNumRows()
 {
-    return state.getChildWithName (jam::Identifier::toType (Id::menu).toJuceIdentifier()).getNumChildren();
+    return getProperties().getChildWithName (jam::Identifier::toType (Id::menu)).getNumChildren();
 }
 
 void MenuView::paintListBoxItem (int rowNumber, jam::Graphics& g, int width, int height, bool rowIsSelected)
 {
-    const auto menuTree { state.getChildWithName (jam::Identifier::toType (Id::menu).toJuceIdentifier()) };
+    const auto menuTree { getProperties().getChildWithName (jam::Identifier::toType (Id::menu)) };
 
     if (const auto itemTree { menuTree.getChild (rowNumber) }; itemTree.isValid())
     {
-        const auto isSeparator { itemTree.hasType (jam::Identifier::toType (Id::separator).toJuceIdentifier()) };
-        const auto isActive { static_cast<bool> (itemTree.getProperty (Id::isEnabled.toJuceIdentifier(), true)) };
+        const auto isSeparator { itemTree.hasType (jam::Identifier::toType (Id::separator)) };
+        const auto isActive { jam::PropertyConvert::toBool (itemTree.getProperty (Id::isEnabled, true)) };
         const juce::Rectangle<int> area { 0, 0, width, height };
         const auto& style { getStyle() };
-        juce::PopupMenu::Item item { itemTree.getProperty (Id::text.toJuceIdentifier()).toString() };
+        juce::PopupMenu::Item item { jam::PropertyConvert::toString (itemTree.getProperty (Id::text)).toJuceString() };
 
         item.isEnabled = isActive;
-        item.shortcutKeyDescription = itemTree.getProperty (Id::shortcut.toJuceIdentifier()).toString();
+        item.shortcutKeyDescription = jam::PropertyConvert::toString (itemTree.getProperty (Id::shortcut)).toJuceString();
         style.draw (isSeparator ? Id::popupMenuSeparator : Id::popupMenuItem, g, area, rowIsSelected, item);
 
-        if (static_cast<int> (itemTree.getProperty (Id::command.toJuceIdentifier())) == map::CommandId::history and not isActive)
+        if (jam::PropertyConvert::toInt (itemTree.getProperty (Id::command)) == map::CommandId::history
+            and not isActive
+            and not jam::PropertyConvert::toBool (getProperties().getProperty (Id::isCacheReady)))
+        {
             spinner.draw (g, style, area.reduced (style.getMetric<int> (Id::popupMenuItemInset), 0));
+        }
     }
 }
 
 void MenuView::returnKeyPressed (int lastRowSelected)
 {
-    const auto menuTree { state.getChildWithName (jam::Identifier::toType (Id::menu).toJuceIdentifier()) };
+    const auto menuTree { getProperties().getChildWithName (jam::Identifier::toType (Id::menu)) };
 
     if (const auto itemTree { menuTree.getChild (lastRowSelected) };
-        itemTree.isValid() and not itemTree.hasType (jam::Identifier::toType (Id::separator).toJuceIdentifier()) and static_cast<bool> (itemTree.getProperty (Id::isEnabled.toJuceIdentifier(), true)))
+        itemTree.isValid() and not itemTree.hasType (jam::Identifier::toType (Id::separator)) and jam::PropertyConvert::toBool (itemTree.getProperty (Id::isEnabled, true)))
     {
-        if (const auto commandId { static_cast<int> (itemTree.getProperty (Id::command.toJuceIdentifier(), 0)) }; commandId != 0)
+        if (const auto commandId { jam::PropertyConvert::toInt (itemTree.getProperty (Id::command, 0)) }; commandId != 0)
             jam::SharedInstance<jam::CommandManager>::getInstance()->invokeDirectly (commandId, false);
     }
 }
@@ -107,20 +110,20 @@ void MenuView::registerKeys()
 
 void MenuView::selectNextRow (int delta)
 {
-    auto menuTree { state.getChildWithName (jam::Identifier::toType (Id::menu).toJuceIdentifier()) };
+    auto menuTree { getProperties().getChildWithName (jam::Identifier::toType (Id::menu)) };
     const auto count { menuTree.getNumChildren() };
 
     if (count > 0)
     {
-        auto index { static_cast<int> (menuTree.getProperty (Id::selectedIndex.toJuceIdentifier(), 0)) };
+        auto index { jam::PropertyConvert::toInt (menuTree.getProperty (Id::selectedIndex, 0)) };
 
         for (int step { 0 }; step < count; ++step)
         {
             index = (index + delta + count) % count;
 
-            if (not menuTree.getChild (index).hasType (jam::Identifier::toType (Id::separator).toJuceIdentifier()))
+            if (not menuTree.getChild (index).hasType (jam::Identifier::toType (Id::separator)))
             {
-                menuTree.setProperty (Id::selectedIndex.toJuceIdentifier(), index, nullptr);
+                menuTree.setProperty (Id::selectedIndex, index);
                 return;
             }
         }
@@ -129,39 +132,60 @@ void MenuView::selectNextRow (int delta)
 
 void MenuView::updateContent()
 {
-    const auto menuTree { state.getChildWithName (jam::Identifier::toType (Id::menu).toJuceIdentifier()) };
-    const auto selected { static_cast<int> (menuTree.getProperty (Id::selectedIndex.toJuceIdentifier(), 0)) };
+    const auto menuTree { getProperties().getChildWithName (jam::Identifier::toType (Id::menu)) };
+    const auto selected { jam::PropertyConvert::toInt (menuTree.getProperty (Id::selectedIndex, 0)) };
 
     list.updateContent();
     resized();
     list.selectRow (selected, false, true);
     list.repaint();
+    setSpinner();
 }
 
-void MenuView::valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property)
+void MenuView::setSpinner()
 {
-    if (tree.hasType (jam::Identifier::toType (Id::menu).toJuceIdentifier()) and jam::Identifier { property } == Id::selectedIndex)
+    if (not jam::PropertyConvert::toBool (getProperties().getProperty (Id::isCacheReady)))
+    {
+        const auto menuTree { getProperties().getChildWithName (jam::Identifier::toType (Id::menu)) };
+
+        for (int index { 0 }; index < menuTree.getNumChildren(); ++index)
+        {
+            const auto item { menuTree.getChild (index) };
+
+            if (jam::PropertyConvert::toInt (item.getProperty (Id::command)) == map::CommandId::history
+                and not jam::PropertyConvert::toBool (item.getProperty (Id::isEnabled, true)))
+            {
+                spinner.start();
+                return;
+            }
+        }
+    }
+
+    spinner.stop();
+}
+
+void MenuView::propertyChanged (jam::Properties& tree, const jam::Identifier& property)
+{
+    if (tree.hasType (jam::Identifier::toType (Id::menu)) and property == Id::selectedIndex)
         updateContent();
 
-    if (tree == state and jam::Identifier { property } == Id::isCacheReady)
+    if (tree == getProperties() and property == Id::isCacheReady)
     {
-        if (static_cast<bool> (state.getProperty (Id::isCacheReady.toJuceIdentifier())))
-            spinner.stop();
-        else
-            spinner.start();
+        setSpinner();
+        list.repaint();
     }
 }
 
-void MenuView::valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree& child)
+void MenuView::childAdded (jam::Properties& parent, jam::Properties& child)
 {
-    const auto menuType { jam::Identifier::toType (Id::menu).toJuceIdentifier() };
+    const auto menuType { jam::Identifier::toType (Id::menu) };
 
-    if (parent.hasType (menuType) or (parent == state and child.hasType (menuType)))
+    if (parent.hasType (menuType) or (parent == getProperties() and child.hasType (menuType)))
         updateContent();
 }
 
-void MenuView::valueTreeChildRemoved (juce::ValueTree& parent, juce::ValueTree&, int)
+void MenuView::childRemoved (jam::Properties& parent, jam::Properties& child, int)
 {
-    if (parent.hasType (jam::Identifier::toType (Id::menu).toJuceIdentifier()))
+    if (parent.hasType (jam::Identifier::toType (Id::menu)) or child.hasType (jam::Identifier::toType (Id::menu)))
         updateContent();
 }

@@ -1,9 +1,9 @@
 #include "HelpModal.h"
 #include "TITStyle.h"
 
-HelpModal::HelpModal (juce::ValueTree stateToUse)
-    : jam::Model::Component<HelpModal> (stateToUse)
+HelpModal::HelpModal (jam::Properties propertiesToUse)
 {
+    setProperties (propertiesToUse);
     setWantsKeyboardFocus (true);
 
     static constexpr std::string_view helpText {
@@ -73,7 +73,7 @@ bool HelpModal::keyPressed (const jam::KeyPress& key)
 
     if (code == jam::KeyPress::escapeKey or ch == Chars::lowerQ or ch == Chars::question)
     {
-        state.setProperty (Id::activeModal.toJuceIdentifier(), static_cast<int> (map::HistoryModal::none), nullptr);
+        getProperties().setProperty (Id::activeModal, static_cast<int> (map::HistoryModal::none));
         return true;
     }
 

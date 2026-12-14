@@ -116,9 +116,8 @@ public:
         : jam::TerminalApp (BinaryData::fetcher)
     {
     }
-
-    const juce::String getApplicationName() override { return ProjectInfo::projectName; }
-    const juce::String getApplicationVersion() override { return ProjectInfo::versionString; }
+    const jam::String getApplicationName() override { return ProjectInfo::projectName; }
+    const jam::String getApplicationVersion() override { return ProjectInfo::versionString; }
 
 protected:
     std::unique_ptr<jam::TerminalAppProcessor> createProcessor() override
@@ -156,4 +155,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Application)
 };
 
-START_JUCE_APPLICATION (Application)
+START_JAM_APPLICATION (Application)

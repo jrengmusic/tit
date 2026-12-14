@@ -13,18 +13,17 @@
  */
 class TimelinePane : public jam::PaneComponent,
                      private jam::ListBoxModel,
-                     private juce::ValueTree::Listener
+                     private jam::Properties::Listener
 {
 public:
     /**
      * @brief Constructs the timeline pane under @p parentState with identity @p uuid.
-     * @param modelToUse   Owning `jam::Model` whose `state` holds commit sources and filter text.
      * @param parentState  `MatrixComponent` state tree owning this pane row.
      * @param uuid         Unique pane identifier within `HistoryView`.
      */
-    TimelinePane (jam::Model& modelToUse, juce::ValueTree parentState, jam::UUID uuid);
+    TimelinePane (jam::Properties parentState, jam::UUID uuid);
 
-    /** @brief Detaches the `ValueTree` listener from `model.state`. */
+    /** @brief Detaches the `jam::Properties` listener from `getProperties().getRoot()`. */
     ~TimelinePane() override;
 
     /**
@@ -72,7 +71,7 @@ private:
     void paintListBoxItem (int rowNumber, jam::Graphics& g, int width, int height, bool rowIsSelected) override;
 
     /**
-     * @brief Publishes the selected commit index onto the active commit source `ValueTree`.
+     * @brief Publishes the selected commit index onto the active commit source `jam::Properties`.
      * @param lastRowSelected  Newly selected visible row index.
      */
     void selectedRowsChanged (int lastRowSelected) override;
@@ -91,11 +90,11 @@ private:
     void returnKeyPressed (int lastRowSelected) override;
 
     /**
-     * @brief Dispatches `model.state` property changes through `events`.
-     * @param tree      Changed `ValueTree`.
+     * @brief Dispatches `getProperties().getRoot()` property changes through `events`.
+     * @param tree      Changed `jam::Properties`.
      * @param property  Changed property identifier.
      */
-    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+    void propertyChanged (jam::Properties& tree, const jam::Identifier& property) override;
 
     /** @brief Populates the `navigation` and `events` dispatch maps. */
     void registerEvents();
@@ -111,12 +110,12 @@ private:
 
     /**
      * @brief Computes visible commit indices matching @p query by hex SHA prefix or `jam::Fuzzy` score.
-     * @param source  Commit table `ValueTree` (`HISTORY`, `READING`, etc.).
+     * @param source  Commit table `jam::Properties` (`HISTORY`, `READING`, etc.).
      * @param query   Trimmed filter query string.
      * @param slab    Reusable fuzzy-matcher scratch slab.
      * @return Ordered vector of source child indices.
      */
-    static std::vector<int> getFilteredIndices (const juce::ValueTree& source, std::string_view query, jam::Fuzzy::Slab& slab);
+    static std::vector<int> getFilteredIndices (const jam::Properties& source, std::string_view query, jam::Fuzzy::Slab& slab);
 
     /**
      * @brief Returns true when @p query is a 4-to-40 character hexadecimal SHA prefix.
@@ -132,7 +131,7 @@ private:
     jam::ListBox list { {}, this };
     std::vector<int> filteredIndices;
     jam::Fuzzy::Slab fuzzySlab;
-    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
+    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (jam::Properties&)> events;
     jam::Function::Map<int, jam::Function::pointerCapacity, void ()> navigation;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TimelinePane)

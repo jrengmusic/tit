@@ -1,7 +1,7 @@
 #include "TITStyle.h"
 #include "TITModel.h"
 
-static int getOperationColourId (const juce::ValueTree& git)
+static int getOperationColourId (const jam::Properties& git)
 {
     static constexpr std::array colourIds {
         map::ColourId::headerViewNotRepoColourId, map::ColourId::headerViewReadyColourId, map::ColourId::headerViewMergingColourId,
@@ -9,50 +9,50 @@ static int getOperationColourId (const juce::ValueTree& git)
         map::ColourId::headerViewDirtyOperationColourId, map::ColourId::headerViewReadyColourId, map::ColourId::headerViewTimeTravelColourId
     };
 
-    return colourIds.at (static_cast<size_t> (static_cast<int> (git.getProperty (Id::operation.toJuceIdentifier()))));
+    return colourIds.at (static_cast<size_t> (jam::PropertyConvert::toInt (git.getProperty (Id::operation))));
 }
 
-static int getTimelineColourId (const juce::ValueTree& git)
+static int getTimelineColourId (const jam::Properties& git)
 {
     static constexpr std::array colourIds {
         map::ColourId::headerViewDimmedColourId, map::ColourId::headerViewInSyncColourId, map::ColourId::headerViewAheadColourId,
         map::ColourId::headerViewBehindColourId, map::ColourId::headerViewBehindColourId
     };
 
-    if (static_cast<int> (git.getProperty (Id::operation.toJuceIdentifier())) == map::Operation::timeTraveling)
+    if (jam::PropertyConvert::toInt (git.getProperty (Id::operation)) == map::Operation::timeTraveling)
         return map::ColourId::headerViewWarningColourId;
 
-    return colourIds.at (static_cast<size_t> (static_cast<int> (git.getProperty (Id::timeline.toJuceIdentifier()))));
+    return colourIds.at (static_cast<size_t> (jam::PropertyConvert::toInt (git.getProperty (Id::timeline))));
 }
 
-static int getHeaderColourId (const juce::ValueTree& git, const jam::Identifier& rowType, bool isRight)
+static int getHeaderColourId (const jam::Properties& git, const jam::Identifier& rowType, bool isRight)
 {
     static const auto headerColours ([]
     {
-        jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, int (const juce::ValueTree&, bool)> map;
+        jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, int (const jam::Properties&, bool)> map;
 
-        map.add (jam::Identifier::toType (Id::directory), [] (const jam::Identifier&, const juce::ValueTree& g, bool right)
+        map.add (jam::Identifier::toType (Id::directory), [] (const jam::Identifier&, const jam::Properties& g, bool right)
         {
             return right ? getOperationColourId (g) : static_cast<int> (map::ColourId::headerViewLabelColourId);
         });
 
-        map.add (jam::Identifier::toType (Id::remote), [] (const jam::Identifier&, const juce::ValueTree& g, bool right)
+        map.add (jam::Identifier::toType (Id::remote), [] (const jam::Identifier&, const jam::Properties& g, bool right)
         {
             if (right)
-                return static_cast<int> (static_cast<bool> (g.getProperty (Id::isTitTimeTravel.toJuceIdentifier()))
+                return static_cast<int> (jam::PropertyConvert::toBool (g.getProperty (Id::isTitTimeTravel))
                                              ? map::ColourId::headerViewWarningColourId
                                              : map::ColourId::headerViewAccentColourId);
 
-            return static_cast<int> (g.getProperty (Id::remoteUrl.toJuceIdentifier()).toString().isNotEmpty()
+            return static_cast<int> (jam::PropertyConvert::toString (g.getProperty (Id::remoteUrl)).isNotEmpty()
                                          ? map::ColourId::headerViewAccentColourId
                                          : map::ColourId::headerViewDimmedColourId);
         });
 
-        map.add (jam::Identifier::toType (Id::workingTree), [] (const jam::Identifier&, const juce::ValueTree& g, bool right)
+        map.add (jam::Identifier::toType (Id::workingTree), [] (const jam::Identifier&, const jam::Properties& g, bool right)
         {
-            const auto isRepo { static_cast<int> (g.getProperty (Id::operation.toJuceIdentifier())) != map::Operation::notRepo };
-            const auto isDirty { static_cast<int> (g.getProperty (Id::workingTree.toJuceIdentifier())) == map::WorkingTree::dirty };
-            const auto isLfsWarning { static_cast<bool> (g.getProperty (Id::isUsingLfs.toJuceIdentifier())) and not static_cast<bool> (g.getProperty (Id::isLfsReady.toJuceIdentifier())) };
+            const auto isRepo { jam::PropertyConvert::toInt (g.getProperty (Id::operation)) != map::Operation::notRepo };
+            const auto isDirty { jam::PropertyConvert::toInt (g.getProperty (Id::workingTree)) == map::WorkingTree::dirty };
+            const auto isLfsWarning { jam::PropertyConvert::toBool (g.getProperty (Id::isUsingLfs)) and not jam::PropertyConvert::toBool (g.getProperty (Id::isLfsReady)) };
 
             if (right)
                 return static_cast<int> (isRepo and isLfsWarning ? map::ColourId::headerViewWarningColourId
@@ -62,12 +62,12 @@ static int getHeaderColourId (const juce::ValueTree& git, const jam::Identifier&
                                                 : (isDirty ? map::ColourId::headerViewDirtyColourId : map::ColourId::headerViewCleanColourId));
         });
 
-        map.add (jam::Identifier::toType (Id::timeline), [] (const jam::Identifier&, const juce::ValueTree& g, bool right)
+        map.add (jam::Identifier::toType (Id::timeline), [] (const jam::Identifier&, const jam::Properties& g, bool right)
         {
             return right ? static_cast<int> (map::ColourId::headerViewDimmedColourId) : getTimelineColourId (g);
         });
 
-        auto description = [] (const jam::Identifier&, const juce::ValueTree&, bool right)
+        auto description = [] (const jam::Identifier&, const jam::Properties&, bool right)
         {
             return static_cast<int> (right ? map::ColourId::headerViewDimmedColourId : map::ColourId::headerViewTextColourId);
         };
@@ -75,7 +75,7 @@ static int getHeaderColourId (const juce::ValueTree& git, const jam::Identifier&
         map.add (jam::Identifier::toType (Id::workingTreeDescription), description);
         map.add (jam::Identifier::toType (Id::timelineDescription), description);
 
-        map.add (jam::Identifier::toType (Id::footer), [] (const jam::Identifier&, const juce::ValueTree&, bool)
+        map.add (jam::Identifier::toType (Id::footer), [] (const jam::Identifier&, const jam::Properties&, bool)
         {
             return static_cast<int> (map::ColourId::footerViewTextColourId);
         });
@@ -102,7 +102,7 @@ static void drawLabel (const jam::StyleSheet& style, jam::Graphics& g, const jam
         }
         else
         {
-            const auto git { TITModel::getInstance()->state.getChildWithName (jam::Identifier::toType (Id::git).toJuceIdentifier()) };
+            const auto git { TITModel::getInstance()->getProperties().getChildWithName (jam::Identifier::toType (Id::git)) };
             const bool isRight { jam::Identifier { label.getComponentID() } == Id::right };
 
             jam::StyleTerminal::drawLabelText (style, g, label, label.findColour (getHeaderColourId (git, rowType, isRight)));
@@ -129,9 +129,9 @@ void TITStyle::drawBracketedShortcut (const jam::StyleSheet& style,
     if (keyEnd != std::string_view::npos and keyEnd > 1 and text.front() == static_cast<char> (Chars::openBracket))
     {
         const auto cellWidth { style.getMonoMetrics().cellWidth };
-        const auto openWidth { jam::Math::min (area.getWidth(), jam::toInt (cellWidth)) };
+        const auto openWidth { std::min (area.getWidth(), jam::toInt (cellWidth)) };
         const auto key { text.substr (1, keyEnd - 1) };
-        const auto keyWidth { jam::Math::min (area.getWidth() - openWidth, jam::toInt (static_cast<float> (jam::AttributedChar::getWidth (key)) * cellWidth)) };
+        const auto keyWidth { std::min (area.getWidth() - openWidth, jam::toInt (static_cast<float> (jam::AttributedChar::getWidth (key)) * cellWidth)) };
 
         g.setFont (style.getMonoFont());
         g.setColour (bracketColour);
@@ -211,13 +211,13 @@ void TITStyle::drawCommitRow (const jam::StyleSheet& style,
     {
         g.setFont (style.getMonoBoldFont());
         g.setColour (style.findColour (isSelected ? static_cast<int> (map::ColourId::popupMenuHighlightedTextColourId) : prefixColourId));
-        g.drawText (prefix, area.removeFromLeft (jam::Math::min (prefixWidth, area.getWidth())), juce::Justification::centredLeft);
+        g.drawText (prefix, area.removeFromLeft (std::min (prefixWidth, area.getWidth())), juce::Justification::centredLeft);
     }
 
     g.setFont (style.getMonoBoldFont());
     g.setColour (style.findColour (isSelected ? static_cast<int> (map::ColourId::popupMenuHighlightedTextColourId)
                                               : static_cast<int> (map::TerminalColourId::consoleHashColourId)));
-    g.drawText (sha, area.removeFromLeft (jam::Math::min (shaWidth, area.getWidth())), juce::Justification::centredLeft);
+    g.drawText (sha, area.removeFromLeft (std::min (shaWidth, area.getWidth())), juce::Justification::centredLeft);
 
     g.setFont (style.getMonoFont());
 
@@ -261,7 +261,7 @@ void TITStyle::drawCommitHeader (const jam::StyleSheet& style,
     {
         g.setFont (style.getMonoBoldFont());
         g.setColour (style.findColour (map::TerminalColourId::consoleHashColourId));
-        g.drawText (sha, area.removeFromLeft (jam::Math::min (jam::AttributedChar::getWidth (sha) + 1, area.getWidth())), juce::Justification::centredLeft);
+        g.drawText (sha, area.removeFromLeft (std::min (jam::AttributedChar::getWidth (sha) + 1, area.getWidth())), juce::Justification::centredLeft);
     }
 
     g.setFont (style.getMonoFont());
@@ -279,7 +279,7 @@ void TITStyle::drawModal (const jam::StyleSheet& style, jam::Graphics& g, juce::
     g.setColour (style.findColour (map::ColourId::paneComponentFocusedOutlineColourId));
     g.drawRect (box);
 
-    const auto titleArea { juce::Rectangle<int> { box.getX() + paddingHorizontal, box.getY(), jam::Math::max (0, box.getWidth() - 2 * paddingHorizontal), 1 } };
+    const auto titleArea { juce::Rectangle<int> { box.getX() + paddingHorizontal, box.getY(), std::max (0, box.getWidth() - 2 * paddingHorizontal), 1 } };
 
     g.drawText (title, titleArea.toFloat(), juce::Justification::centred, true);
 }
@@ -287,8 +287,8 @@ void TITStyle::drawModal (const jam::StyleSheet& style, jam::Graphics& g, juce::
 juce::Rectangle<int> TITStyle::getModalBounds (const jam::StyleSheet& style, juce::Rectangle<int> area)
 {
     const auto margin { style.getMetric<int> (Id::modalMargin) };
-    const auto width { jam::Math::min (style.getMetric<int> (Id::modalMaxWidth), jam::Math::max (1, area.getWidth() - 2 * margin)) };
-    const auto height { jam::Math::min (style.getMetric<int> (Id::modalMaxHeight), jam::Math::max (1, area.getHeight() - 2 * margin)) };
+    const auto width { std::min (style.getMetric<int> (Id::modalMaxWidth), std::max (1, area.getWidth() - 2 * margin)) };
+    const auto height { std::min (style.getMetric<int> (Id::modalMaxHeight), std::max (1, area.getHeight() - 2 * margin)) };
 
     return area.withSizeKeepingCentre (width, height);
 }

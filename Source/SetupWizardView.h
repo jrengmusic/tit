@@ -6,21 +6,20 @@
 #pragma once
 #include <JuceHeader.h>
 #include "generated/Generated.h"
-#include "TITModel.h"
 
 /**
  * @class SetupWizardView
  * @brief Renders the active `map::SetupStep` instructions inside a `jam::PaneComponent`.
  */
 class SetupWizardView : public jam::PaneComponent,
-                        private juce::ValueTree::Listener
+                        private jam::Properties::Listener
 {
 public:
     /**
-     * @brief Constructs the setup wizard bound to `TITModel::state`.
-     * @param modelToUse  Application model holding `Id::setupStep`, `Id::gitEnvironment`, and `Id::publicKey`.
+     * @brief Constructs the setup wizard bound to `TITModel::getProperties()`.
+     * @param properties  Application properties holding `Id::setupStep`, `Id::gitEnvironment`, and `Id::publicKey`.
      */
-    explicit SetupWizardView (TITModel& modelToUse);
+    explicit SetupWizardView (jam::Properties properties);
 
     /** @brief Detaches the root state listener on destruction. */
     ~SetupWizardView() override;
@@ -34,11 +33,10 @@ public:
 private:
     /**
      * @brief Repaints when setup step, environment, mode, error message, or public key changes.
-     * @param tree      Modified `juce::ValueTree`.
+     * @param tree      Modified `jam::Properties`.
      * @param property  Identifier of the changed property.
      */
-    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
-
+    void propertyChanged (jam::Properties& tree, const jam::Identifier& property) override;
     /**
      * @brief Builds the display lines for the requested `map::SetupStep`.
      * @param step  Active `map::SetupStep` ordinal.

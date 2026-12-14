@@ -6,32 +6,29 @@
 #pragma once
 #include <JuceHeader.h>
 #include "generated/Generated.h"
-#include "TITModel.h"
 
 /**
  * @class FilesPane
  * @brief `jam::PaneComponent` leaf that projects commit changed files or repository files into `Id::fileTree` for `jam::FileTreeComponent`.
  */
 class FilesPane : public jam::PaneComponent,
-                  private juce::ValueTree::Listener
+                  private jam::Properties::Listener
 {
 public:
     /**
      * @brief Build-or-adopt constructor used when `HistoryView::createChild (UUID)` splits the matrix.
-     * @param modelToUse   Owning `jam::Model` whose `state` holds commits, file lists, and filter state.
      * @param parentState  `MatrixComponent` state tree owning this pane row.
      * @param uuid         Unique pane identifier within `HistoryView`.
      */
-    FilesPane (jam::Model& modelToUse, juce::ValueTree parentState, jam::UUID uuid);
+    FilesPane (jam::Properties parentState, jam::UUID uuid);
 
     /**
-     * @brief Adopt constructor used when `HistoryView::createChild (const ValueTree&)` restores a row.
-     * @param modelToUse     Owning `jam::Model`.
-     * @param existingState  Existing pane row `ValueTree` to adopt.
+     * @brief Adopt constructor used when `HistoryView::createChild (const Properties&)` restores a row.
+     * @param existingState  Existing pane row `Properties` to adopt.
      */
-    FilesPane (jam::Model& modelToUse, juce::ValueTree existingState);
+    explicit FilesPane (jam::Properties existingState);
 
-    /** @brief Detaches the `ValueTree` listener from `model.state`. */
+    /** @brief Detaches the `jam::Properties` listener from `getProperties().getRoot()`. */
     ~FilesPane() override;
 
     /**
@@ -67,11 +64,11 @@ private:
     void initialise();
 
     /**
-     * @brief Dispatches `model.state` property changes through `events`.
-     * @param tree      Changed `ValueTree`.
+     * @brief Dispatches `getProperties().getRoot()` property changes through `events`.
+     * @param tree      Changed `jam::Properties`.
      * @param property  Changed property identifier.
      */
-    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+    void propertyChanged (jam::Properties& tree, const jam::Identifier& property) override;
 
     /** @brief Populates the `navigation` and `events` dispatch maps. */
     void registerEvents();
@@ -81,9 +78,9 @@ private:
 
     /**
      * @brief Collapses single-child directory chains in @p directoryTree in place.
-     * @param directoryTree  Directory `ValueTree` whose single-child chains are compacted.
+     * @param directoryTree  Directory `jam::Properties` whose single-child chains are compacted.
      */
-    static void compactSingleChildDirectories (juce::ValueTree& directoryTree);
+    static void compactSingleChildDirectories (jam::Properties& directoryTree);
 
     /**
      * @brief Returns the number of browse-mode commit summary rows drawn above `fileTree`.
@@ -100,7 +97,7 @@ private:
 
     jam::FileTreeComponent fileTree;
     jam::Fuzzy::Slab fuzzySlab;
-    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
+    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (jam::Properties&)> events;
     jam::Function::Map<int, jam::Function::pointerCapacity, void ()> navigation;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (FilesPane)

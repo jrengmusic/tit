@@ -1,14 +1,13 @@
 #include "ConfigModel.h"
 
 ConfigModel::ConfigModel (TITModel& modelToUse)
-    : jam::Model (jam::Identifier::toType (Id::config))
+    : jam::Properties (jam::Identifier::toType (Id::config))
     , appModel (modelToUse)
 {
-    state.appendChild (jam::ConfigDocument::getOrCreate (files::titSettings)
-                           ->getValueTree (jam::Identifier::toType (Id::config))
-                           .getChildWithName (jam::Identifier::toType (Id::preferences).toJuceIdentifier())
-                           .createCopy(),
-                       nullptr);
+    appendChild (jam::ConfigDocument::getOrCreate (files::titSettings)
+                     ->getProperties (jam::Identifier::toType (Id::config))
+                     .getChildWithName (jam::Identifier::toType (Id::preferences))
+                     .createCopy());
 }
 
 ConfigModel* ConfigModel::getInstance() noexcept
@@ -16,24 +15,24 @@ ConfigModel* ConfigModel::getInstance() noexcept
     return jam::SharedInstance<ConfigModel>::getInstance();
 }
 
-juce::File ConfigModel::getConfigFile (const jam::String& fileName)
+jam::File ConfigModel::getConfigFile (const jam::String& fileName)
 {
-    return juce::File::getSpecialLocation (juce::File::userHomeDirectory)
-        .getChildFile (files::configDirectory.toString().toJuceString())
-        .getChildFile (fileName.toJuceString());
+    return jam::File { jam::String { juce::File::getSpecialLocation (juce::File::userHomeDirectory).getFullPathName() } }
+        .getChildFile (files::configDirectory.toString())
+        .getChildFile (fileName);
 }
 
-juce::var ConfigModel::getPreference (const jam::Identifier& key) const
+jam::PropertyValue ConfigModel::getPreference (const jam::Identifier& key) const
 {
-    return state.getChildWithName (jam::Identifier::toType (Id::preferences).toJuceIdentifier())
-        .getProperty (jam::Identifier::toType (key).toJuceIdentifier());
+    return getChildWithName (jam::Identifier::toType (Id::preferences))
+        .getProperty (jam::Identifier::toType (key));
 }
 
-std::pair<juce::ValueTree, jam::String> ConfigModel::getOrCreateConfigTree (const juce::File& file,
-                                                                             const jam::ConfigDocument& defaultDocument,
-                                                                             const std::function<jam::String()>& getDefaultText,
-                                                                             const std::function<juce::ValueTree (const jam::ConfigDocument&)>& getTree,
-                                                                             juce::ValueTree defaultTree)
+std::pair<jam::Properties, jam::String> ConfigModel::getOrCreateConfigTree (const jam::File& file,
+                                                                            const jam::ConfigDocument& defaultDocument,
+                                                                            const std::function<jam::String()>& getDefaultText,
+                                                                            const std::function<jam::Properties (const jam::ConfigDocument&)>& getTree,
+                                                                            jam::Properties defaultTree)
 {
     const auto fileDocument { jam::ConfigDocument::getOrCreateFileDocument (file, defaultDocument, getDefaultText) };
     jam::Document::Validator::Rules rules {};
@@ -42,41 +41,41 @@ std::pair<juce::ValueTree, jam::String> ConfigModel::getOrCreateConfigTree (cons
     jam::ConfigValidator::addTableRules (rules, defaultDocument);
 
     const auto result { fileDocument != nullptr ? jam::Document::Validator::isValid (rules, *fileDocument)
-                                                : jam::ConfigDocument::isValid (jam::String { file.loadFileAsString() }, jam::String { file.getFullPathName() }) };
+                                                : jam::ConfigDocument::isValid (file.loadFileAsString(), file.getFullPathName()) };
 
     if (result.wasOk()) return { getTree (*fileDocument), {} };
     return { defaultTree, jam::String { result.getErrorMessage() } };
 }
 
-juce::ValueTree ConfigModel::getUserTree (const jam::ConfigDocument& document)
+jam::Properties ConfigModel::getUserTree (const jam::ConfigDocument& document)
 {
     static constexpr const char* globalQuitKey { "ctrl+c" };
-    auto tree { jam::ConfigDocument::getOrCreate (files::titSettings)->getValueTree (jam::Identifier::toType (Id::config)).createCopy() };
-    const auto disk { document.getValueTree (jam::Identifier::toType (Id::config)) };
+    auto tree { jam::ConfigDocument::getOrCreate (files::titSettings)->getProperties (jam::Identifier::toType (Id::config)).createCopy() };
+    const auto disk { document.getProperties (jam::Identifier::toType (Id::config)) };
 
-    jam::Model::setValuesFrom (tree, disk);
-    jam::Model::addChildrenFrom (tree, disk);
+    jam::Properties::setValuesFrom (tree, disk);
+    jam::Properties::addChildrenFrom (tree, disk);
 
-    auto keys { tree.getChildWithName (jam::Identifier::toType (Id::keys).toJuceIdentifier()) };
-    keys.appendChild (juce::ValueTree { jam::Identifier::toType (Id::quit).toJuceIdentifier(), { { Id::value.toJuceIdentifier(), globalQuitKey } } }, nullptr);
+    auto keys { tree.getChildWithName (jam::Identifier::toType (Id::keys)) };
+    keys.appendChild (jam::Properties { jam::Identifier::toType (Id::quit), { { Id::value, jam::String { globalQuitKey } } } });
     return tree;
 }
 
-juce::ValueTree ConfigModel::getStyleTree (const jam::ConfigDocument& document)
+jam::Properties ConfigModel::getStyleTree (const jam::ConfigDocument& document)
 {
     auto merged { getDefaultStyleTree() };
     const auto disk { jam::CssDocument::parse (jam::CssWriter {}.getText (document))
-                          ->getValueTree (jam::Identifier::toType (Id::config), jam::CssDocument::getSheetType (files::styleSheet)) };
+                          ->getProperties (jam::Identifier::toType (Id::config), jam::CssDocument::getSheetType (files::styleSheet)) };
 
-    jam::Model::setValuesFrom (merged, disk);
-    jam::Model::addChildrenFrom (merged, disk);
+    jam::Properties::setValuesFrom (merged, disk);
+    jam::Properties::addChildrenFrom (merged, disk);
     return merged;
 }
 
-juce::ValueTree ConfigModel::getDefaultStyleTree()
+jam::Properties ConfigModel::getDefaultStyleTree()
 {
     return jam::CssDocument::getOrCreate (files::styleSheet)
-        ->getValueTree (jam::Identifier::toType (Id::config), jam::CssDocument::getSheetType (files::styleSheet));
+        ->getProperties (jam::Identifier::toType (Id::config), jam::CssDocument::getSheetType (files::styleSheet));
 }
 
 const jam::String& ConfigModel::getOrCreateDefaultThemeText()
@@ -94,35 +93,35 @@ void ConfigModel::loadFromPath()
     auto [userTree, userError] { getOrCreateConfigTree (getConfigFile (files::titSettings.toString()), userDocument,
                                                         [] { return BinaryData::getString (files::titSettings); },
                                                         getUserTree, getUserTree (userDocument)) };
-    auto keys { userTree.getChildWithName (jam::Identifier::toType (Id::keys).toJuceIdentifier()) };
+    auto keys { userTree.getChildWithName (jam::Identifier::toType (Id::keys)) };
 
-    userTree.removeChild (keys, nullptr);
+    userTree.removeChild (keys);
     setValuesFrom (userTree);
-    appModel.setChild (state.getChildWithName (jam::Identifier::toType (Id::preferences).toJuceIdentifier()).createCopy());
+    appModel.setChild (getChildWithName (jam::Identifier::toType (Id::preferences)).createCopy());
     appModel.setChild (keys);
 
     const auto themeFile { getConfigFile (files::theme.toString()) };
     auto [theme, themeError] { getOrCreateConfigTree (themeFile, themeDocument, getOrCreateDefaultThemeText, getStyleTree, getDefaultStyleTree()) };
-    jam::StyleSheet::setFlex (theme, themeFile.getParentDirectory());
+    jam::StyleSheet::setFlex (theme, juce::File { themeFile.getParentDirectory().getFullPathName().toJuceString() });
 
     appModel.setChild (theme);
 
     jam::Strings errors { userError, themeError };
 
     errors.removeEmptyStrings();
-    appModel.state.setProperty (Id::message.toJuceIdentifier(), errors.joinIntoString (jam::String::charToString (Chars::newline)).toJuceString(), nullptr);
+    appModel.getProperties().setProperty (Id::message, errors.joinIntoString (jam::String::charToString (Chars::newline)));
 }
 
 void ConfigModel::setPreference (const jam::Identifier& key, const jam::String& text)
 {
     const auto file { getConfigFile (files::titSettings.toString()) };
-    const auto document { jam::ConfigDocument::parse (jam::String { file.loadFileAsString() }, jam::String { file.getFullPathName() }) };
+    const auto document { jam::ConfigDocument::parse (file.loadFileAsString(), file.getFullPathName()) };
 
     if (document != nullptr)
     {
         if (const auto* row { document->getConfigRow (Id::preferences, key) }; row != nullptr)
         {
-            file.replaceWithText (jam::MarkdownWriter { jam::MarkdownWriter::defaultLineWrap, {}, { { row->getChildByID (Id::value), text } } }.getText (*document).toJuceString());
+            file.replaceWithText (jam::MarkdownWriter { jam::MarkdownWriter::defaultLineWrap, {}, { { row->getChildByID (Id::value), text } } }.getText (*document));
             loadFromPath();
         }
     }

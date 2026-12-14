@@ -9,6 +9,8 @@ version: 0.0.1
 +===========================+========+=======================+=======+
 | commit                    | string | Commit changes        | 📝    |
 | commit push               | string | Commit and push       | 🚀    |
+| amend                     | string | Amend changes         | ✏️    |
+| edit commit message       | string | Edit commit message   | ✏️    |
 | reset discard changes     | string | Discard all changes   | 💥    |
 | push                      | string | Push to remote        | 📤    |
 | push auto sync            | string | Push (auto sync)      | 📤    |
@@ -20,7 +22,6 @@ version: 0.0.1
 | abort merge               | string | Abort merge           | ↩️    |
 | rebase continue           | string | Continue rebase       | ▶️    |
 | rebase abort              | string | Abort rebase          | ↩️    |
-| view changes              | string | View changes          | 🔍    |
 | incoming outgoing         | string | Incoming / outgoing   | 🔀    |
 | history                   | string | History               | 📜    |
 | history loading           | string | History...            |       |

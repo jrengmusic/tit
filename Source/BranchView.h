@@ -6,7 +6,6 @@
 #pragma once
 #include <JuceHeader.h>
 #include "generated/Generated.h"
-#include "TITModel.h"
 #include "TextView.h"
 
 /**
@@ -18,9 +17,9 @@ class BranchView : public jam::MatrixComponent
 public:
     /**
      * @brief Constructs the branch picker bound to the shared `TITModel`.
-     * @param modelToUse  Application model holding `Id::branches` and `Id::branchMatrix`.
+     * @param properties  Application properties holding `Id::branches` and `Id::branchMatrix`.
      */
-    explicit BranchView (TITModel& modelToUse);
+    explicit BranchView (jam::Properties properties);
 
     /** @brief Detaches the root state listener on destruction. */
     ~BranchView() override;
@@ -36,9 +35,9 @@ public:
 
     /**
      * @brief Returns the currently selected branch child from `Id::branches`.
-     * @return Selected branch `juce::ValueTree`, or invalid when empty.
+     * @return Selected branch `jam::Properties`, or invalid when empty.
      */
-    juce::ValueTree getBranch() const;
+    jam::Properties getBranch() const;
 
     static constexpr int numPanes { 2 }; ///< Number of panes in the branch picker layout.
 
@@ -55,17 +54,17 @@ private:
 
     /**
      * @brief Reconstructs the details pane from an existing matrix row.
-     * @param row  Persisted matrix child `juce::ValueTree`.
+     * @param row  Persisted matrix child `jam::Properties`.
      * @return Reconstructed details pane.
      */
-    std::unique_ptr<jam::OwnedComponent> createChild (const juce::ValueTree& row) override;
+    std::unique_ptr<jam::OwnedComponent> createChild (const jam::Properties& row) override;
 
     /**
-     * @brief Bridges `Id::focusedPane` updates between `Id::branchMatrix` and `TITModel::state`.
-     * @param tree      Modified `juce::ValueTree`.
+     * @brief Bridges `Id::focusedPane` updates between `Id::branchMatrix` and `TITModel::getProperties()`.
+     * @param tree      Modified `jam::Properties`.
      * @param property  Identifier of the changed property.
      */
-    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+    void propertyChanged (jam::Properties& tree, const jam::Identifier& property) override;
 
     /** @brief Applies keyboard focus to the child pane matching `Id::focusedPane`. */
     void setFocus();

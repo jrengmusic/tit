@@ -6,7 +6,6 @@
 #pragma once
 #include <JuceHeader.h>
 #include "generated/Generated.h"
-#include "TITModel.h"
 
 /**
  * @class ConflictView
@@ -23,11 +22,11 @@ public:
 
     /**
      * @brief Constructs the conflict resolver view bound to the model and version PTY channels.
-     * @param modelToUse    Application model holding `Id::conflict` and `Id::conflictMatrix`.
+     * @param properties    Application properties holding `Id::conflict` and `Id::conflictMatrix`.
      * @param gettersToUse  Getter registries for Base, Ours, and Theirs console views.
      * @param eventsToUse   Event registries for Base, Ours, and Theirs console views.
      */
-    ConflictView (TITModel& modelToUse, VersionGetters gettersToUse, VersionEvents eventsToUse);
+    ConflictView (jam::Properties properties, VersionGetters gettersToUse, VersionEvents eventsToUse);
 
     /** @brief Detaches the root state listener on destruction. */
     ~ConflictView() override;
@@ -43,9 +42,9 @@ public:
 
     /**
      * @brief Returns the currently selected conflicted file entry.
-     * @return Selected file `juce::ValueTree`, or invalid when empty.
+     * @return Selected file `jam::Properties`, or invalid when empty.
      */
-    juce::ValueTree getFile() const;
+    jam::Properties getFile() const;
 
 private:
     class FilesPane;
@@ -60,17 +59,17 @@ private:
 
     /**
      * @brief Reconstructs a version pane from an existing matrix row.
-     * @param row  Persisted matrix child `juce::ValueTree`.
+     * @param row  Persisted matrix child `jam::Properties`.
      * @return Reconstructed version pane.
      */
-    std::unique_ptr<jam::OwnedComponent> createChild (const juce::ValueTree& row) override;
+    std::unique_ptr<jam::OwnedComponent> createChild (const jam::Properties& row) override;
 
     /**
-     * @brief Bridges `Id::focusedPane` updates between `Id::conflictMatrix` and `TITModel::state`.
-     * @param tree      Modified `juce::ValueTree`.
+     * @brief Bridges `Id::focusedPane` updates between `Id::conflictMatrix` and `TITModel::getProperties()`.
+     * @param tree      Modified `jam::Properties`.
      * @param property  Identifier of the changed property.
      */
-    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+    void propertyChanged (jam::Properties& tree, const jam::Identifier& property) override;
 
     /** @brief Applies keyboard focus to the child pane matching `Id::focusedPane`. */
     void setFocus();

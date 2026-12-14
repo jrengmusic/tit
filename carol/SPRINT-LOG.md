@@ -111,6 +111,119 @@
 
 ## SPRINT HISTORY
 
+## Sprint 39: History Source Cleanup, Amend Changes, and Edit Commit Message ✅
+
+**Date:** 2026-12-14
+**Duration:** Not measured.
+
+### Agents Participated
+- CONDUCTOR: Gemini — Audited `viewChanges`/`readChanges` redundancy, diagnosed `incomingOutgoing` `Id::source` binding, specified `amend` and `editCommitMessage` workflows with end-of-text caret positioning, coordinated `@Engineer` patches and independent `@Auditor` pass, verified Doxygen, and logged the sprint.
+- ENGINEER: Cloud `@Engineer` — Authored exact `saw patch` edits for `viewChanges`/`readChanges` removal, `incomingOutgoing` `Id::source` wiring, `amend`/`editCommitMessage` commands, `TITGitProcessor::getHeadCommitMessage()`, and `InputView::setDocument()` end-of-text cursor placement.
+- AUDITOR: Independent Post-Code `@Auditor` — Audited Sprint 39 changes across `InputView`, `TITGitProcessor`, `TITProcessor`, config tables, and generated headers (PASS, 0 violations, 0 bugs).
+
+### Files Modified (10 total)
+- `Source/TITProcessor.cpp:376,764,848,884,1541` — Removed redundant `viewChanges` menu/command; wired `Id::source` to `Id::reading` on `incomingOutgoing` and reset to `Id::history` on History entry/exit; added `amend` (dirty + `hasHead`) and `editCommitMessage` (clean + `hasHead`) with `HEAD` message pre-fill and `inputSubmit` dispatch.
+- `Source/TITGitProcessor.{h,cpp}:55,181` — Removed dead `readChanges()` and added `getHeadCommitMessage()` reading `git log -1 --format=%B` with trailing whitespace trimmed.
+- `Source/InputView.{h,cpp}:41,50` — Placed cursor at `(lastLine, editor.getCells (lastLine).size())` in `setDocument()` when `initialText` is non-empty and updated Doxygen.
+- `Source/menu.md:12`, `Source/settings.md:44` — Removed `view changes`; added `amend` (`a`) and `edit commit message` (`e`) in `menuNormal`.
+- `cast/identifiers.md:434`, `Source/generated/Identifiers.h:534,637` — Removed `viewChanges`; added `CommandId::amend` (`0x4a0006d`) and `CommandId::editCommitMessage` (`0x4a0006e`).
+- `cast/git.md:136`, `Source/generated/Text.h:417` — Added `amendCommitFile` (`git commit --amend -F .git/COMMIT_EDITMSG`) and `headCommitMessage` (`git log -1 --format=%B`).
+
+### Alignment Check
+- [x] BLESSED principles followed
+- [x] NAMES.md adhered
+- [x] MANIFESTO.md principles applied
+
+### Problems Solved
+- Removed redundant `View changes` menu item and dead `TITGitProcessor::readChanges()` now that History Explorer covers working-tree changes.
+- Fixed `Incoming / outgoing` sharing `HistoryView` without switching `Id::source` to `Id::reading` (and resetting back to `Id::history` on exit or normal History entry).
+- Added `Amend changes` (`a`, dirty tree + `hasHead`) and `Edit commit message` (`e`, clean tree + `hasHead`) independent of remote state, with `HEAD`'s full commit message pre-filled and caret positioned at the end in insert mode.
+
+### State for Continuation
+- Sprint 37, Sprint 38, and Sprint 39 changes are uncommitted in working tree; ready for ARCHITECT commit.
+- Untracked completed plan files (`PLAN-tit-jam-properties-migration.md`, `PLAN-tit-runtime-regression-fixes.md`) remain at repo root.
+
+### Debts Paid
+- None
+
+### Debts Deferred
+- None
+## Sprint 38: Runtime Regression Fixes for `jam` Message Loop, Flat Header Rows, `Spinner`, and `MenuView` ✅
+
+**Date:** 2026-12-14
+**Duration:** Not measured.
+
+### Agents Participated
+- CONDUCTOR: Gemini — Investigated runtime regressions against `jam` and `cast`, authored `PLAN-tit-runtime-regression-fixes.md`, coordinated pre-plan Goldfish `@Auditor`, `@Engineer` patch implementation, Verification Build #1 and #2 (`ninja -C Builds/Release`), dual-slice post-code `@Auditor` review, DCF validation, post-audit Doxygen pass, and sprint logging.
+- AUDITOR: Goldfish Pre-plan Auditor + Post-Code Auditors (Slice 1: processor/git; Slice 2: `Spinner`/`MenuView`) — Caught `jam::ThreadPool` constructor signature, stale non-repo header rows, `CallbackTimer` destructor safety, function-local static `jam::Identifier` teardown, `MenuView` paint/timer `isCacheReady` parity, early-exit in `setSpinner()`, and `childRemoved()` symmetry.
+- ENGINEER: Runtime Regression Engineer — Authored exact `saw patch` edits for Steps 1–4 and all 6 validated post-code audit fixes.
+
+### Files Modified (7 total)
+- `Source/TITProcessor.h:24` — Replaced `juce::MultiTimer` and `juce::AsyncUpdater` with `jam::AsyncUpdater` and nested `CallbackTimer final : public jam::Timer` (`confirmTimer`, `autoUpdateTimer`).
+- `Source/TITProcessor.cpp:178` — Defined `CallbackTimer` ctor/dtor/`timerCallback()`, migrated all timer call sites, wrote header rows flat onto `model->getProperties()` in `setHeader()` (clearing stale rows when `not isRepo`), and matched root header row additions in `childAdded()`.
+- `Source/TITGitProcessor.h:18` — Replaced `juce::AsyncUpdater` with `jam::AsyncUpdater` and `juce::ThreadPool` (`pool`, `fetchPool`) with `jam::ThreadPool { threadCount }`.
+- `Source/Spinner.h:18` — Removed custom `jam::Value value` member and `getValueObject()` override to use `jam::Component`'s `Id::value` property.
+- `Source/Spinner.cpp:8` — Initialized `Id::value` to `false`, attached/detached `jam::Value::Listener` on `getProperties().getValue (Id::value)`, and hid spinner by default (`setVisible (false)`).
+- `Source/MenuView.h:80` — Added `setSpinner()` declaration with Doxygen.
+- `Source/MenuView.cpp:73` — Gated `MenuView::spinner` timer and History row draw on `not isCacheReady` and a disabled `map::CommandId::history` item, added `list.repaint()` on `Id::isCacheReady` change, and mirrored `childAdded()` in `childRemoved()`.
+
+### Alignment Check
+- [x] BLESSED principles followed
+- [x] NAMES.md adhered
+- [x] MANIFESTO.md principles applied
+
+### Problems Solved
+- Background git queries and periodic timers never fired under `START_JAM_APPLICATION` because `TITProcessor` and `TITGitProcessor` still inherited `juce::AsyncUpdater` / `juce::MultiTimer` / `juce::ThreadPool` instead of `jam::AsyncUpdater` / `jam::Timer` / `jam::ThreadPool`.
+- Header remained permanently blank because `TITProcessor::setHeader()` and `childAdded()` looked for a removed `Id::header` intermediate node instead of flat root properties bound by `jam_ViewPanel`.
+- Header Braille spinners stayed stuck visible at top-left because `Spinner` held an invalid default-constructed `jam::Value` skipped by `ViewPanel` parameter binding and never called `setVisible (false)`.
+- Menu banner flickered continuously and churned PNG placements every 80 ms in `notRepo` because `MenuView::spinner` ran whenever `isCacheReady` was `false` regardless of whether a disabled History row existed.
+
+### State for Continuation
+- Release binary rebuilt cleanly (`ninja -C Builds/Release`, exit 0, zero warnings/errors). Ready for ARCHITECT runtime verification and commit (Sprint 37 + Sprint 38 remain uncommitted in working tree).
+
+### Debts Paid
+- None
+
+### Debts Deferred
+- None
+
+## Sprint 37: Unified `jam::Properties`, `jam::Model`, and `jam::File` Migration ✅
+
+**Date:** 2026-12-14
+**Duration:** Not measured.
+
+### Agents Participated
+- CONDUCTOR: Gemini — Investigated `jam` commit `3b6f4a39f` breaking changes, authored `PLAN-tit-jam-properties-migration.md`, executed Steps 1–5 across 41 files, ran Verification Build #1 and #2 (`ninja -C Builds/Release`), ran DCF validation on all `@Auditor` slice findings, applied confirmed fixes, and completed the post-audit Doxygen pass.
+- @Auditor: 6 narrow slices (`c_c09cd330698fd009`, `c_8688cdf5cdbfceed`, `c_f3560836e3f72679`, `c_536bfe41bcc83d91`, `c_1fb7973e6bbff2ec`, `c_b7fc2d0de0a695a0`) — Audited all migrated view, modal, pane, model, and config files against `MANIFESTO.md`, `CODING.md`, `NAMES.md`, and the locked PLAN.
+
+### Files Modified (41 total)
+- `CMakeLists.txt`, `project-info.md` — Removed retired `jam_juce_wrapper` module reference and updated build configuration.
+- `Source/Main.cpp` — Migrated application entry macro to `START_JAM_APPLICATION`.
+- `Source/TITModel.{h,cpp}`, `Source/ConfigModel.{h,cpp}` — Migrated from `juce::ValueTree` / `jam::Model::state` / `jam::Parameter<T>` to `jam::Properties`, `jam::Model::getProperties()`, `jam::Parameters`, `jam::PropertyValue`, and `jam::File`; fixed `const char*` -> `bool` `std::variant` trap on `globalQuitKey` (`ConfigModel.cpp:60`) and removed `.toStdString()` string-boundary violation (`ConfigModel.cpp:20`).
+- `Source/TITGitProcessor.{h,cpp}`, `Source/TITProcessor.{h,cpp}` — Migrated all tree reads/writes, `jam::Properties::Listener` overrides (`propertyChanged`, `childAdded`), `jam::PropertyConvert` accessors, `jam::Parameters::load<T>`, and `model.storeValue`.
+- `Source/BranchView.{h,cpp}`, `Source/CommitInspectModal.{h,cpp}`, `Source/ConflictView.{h,cpp}`, `Source/FilesPane.{h,cpp}`, `Source/HelpModal.{h,cpp}`, `Source/HistoryView.{h,cpp}`, `Source/InputView.{h,cpp}`, `Source/MenuView.{h,cpp}`, `Source/RebaseView.{h,cpp}`, `Source/SetupWizardView.{h,cpp}`, `Source/Spinner.{h,cpp}`, `Source/TITView.{h,cpp}`, `Source/TimelinePane.{h,cpp}`, `Source/ViewerPane.{h,cpp}`, `Source/BannerView.cpp`, `Source/TITStyle.cpp` — Migrated views, panes, and modals to `jam::Properties` / `jam::Properties::Listener`, `jam::Value`, `std::min`/`std::max`/`jam::clip`, explicit `double` casts for `Id::proportions`, removed unused header includes (`TITModel.h`, `Generated.h`), and updated stale Doxygen comments.
+
+### Alignment Check
+- [x] BLESSED principles followed
+- [x] NAMES.md adhered
+- [x] MANIFESTO.md principles applied
+
+### Problems Solved
+- Resolved full build break against `jam` commit `3b6f4a39f` after retirement of `juce::ValueTree`, `jam::Model::state`, `jam::Parameter<T>`, `jam::Model::Object`, and `jam::Math::{min,max,clip}`.
+- Caught and fixed critical C++17 `std::variant` implicit `const char*` -> `bool` bug on `globalQuitKey` in `Source/ConfigModel.cpp:60` by wrapping as `jam::String { globalQuitKey }`.
+- Removed `.toStdString()` boundary violation in `Source/ConfigModel.cpp:20`, explicitized `double` casts in `Source/HistoryView.cpp:312,319`, renamed loop counter `count` to `index` in `Source/CommitInspectModal.cpp:102`, and pruned 10 unused header includes.
+
+### State for Continuation
+- Verification Build #2 (`ninja -C Builds/Release`) passed with exitCode 0, 0 warnings, signed, notarized (`22e2dbbf-886c-46af-99c5-ee378adcc8af`, Accepted), and stapled to `../Release/tit v0.0.1 macOS.pkg`.
+- Deprecated-token sweep (`ValueTree|toJuceIdentifier|jam::Math|ParameterText|getValueTree|juce::var|Model::Object|TITModel::state|juce::Value`) across `Source/` returned 0 hits.
+- Note: `doxygen Doxyfile` aborts on pre-existing undocumented `Source/TITStyle.h:5` (`WARN_AS_ERROR`); not in scope for this sprint.
+
+### Debts Paid
+None
+
+### Debts Deferred
+None
+
 ## Sprint 36: History Cache Ready Fix, One `jam::Spinner`, and Config getOrCreate Contract ✅
 
 **Date:** 2026-12-08

@@ -349,7 +349,6 @@
 | cancel                  | 0x4a00013 | `cancel`                  |
 | inputSubmit             | 0x4a00014 | `inputSubmit`             |
 | history                 | 0x4a00015 | `history`                 |
-| viewChanges             | 0x4a00017 | `viewChanges`             |
 | incomingOutgoing        | 0x4a00018 | `incomingOutgoing`        |
 | historyTab              | 0x4a0001b | `historyTab`              |
 | functionHistory         | 0x4a0001c | `functionHistory`         |
@@ -432,6 +431,8 @@
 | historyHalfPageDown     | 0x4a0006a | `historyHalfPageDown`     |
 | historyHalfPageUp       | 0x4a0006b | `historyHalfPageUp`       |
 | historyWindow           | 0x4a0006c | `historyWindow`           |
+| amend                   | 0x4a0006d | `amend`                   |
+| editCommitMessage       | 0x4a0006e | `editCommitMessage`       |
 +-------------------------+-----------+---------------------------+
 
 ## Confirmation

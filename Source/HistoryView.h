@@ -6,7 +6,6 @@
 #pragma once
 #include <JuceHeader.h>
 #include "generated/Generated.h"
-#include "TITModel.h"
 #include "TimelinePane.h"
 #include "FilesPane.h"
 #include "ViewerPane.h"
@@ -22,14 +21,14 @@ class HistoryView : public jam::MatrixComponent
 {
 public:
     /**
-     * @brief Constructs the two-pane history matrix and binds its panes and modals to @p modelToUse.
-     * @param modelToUse    Shared application model owning `Id::historyMatrix` and history state properties.
+     * @brief Constructs the two-pane history matrix and binds its panes and modals to @p properties.
+     * @param properties    Shared application properties owning `Id::historyMatrix` and history state properties.
      * @param patchGetters  Lock-free PTY getters forwarded to `ViewerPane`.
      * @param patchEvents   PTY event map forwarded to `ViewerPane`.
      */
-    HistoryView (TITModel& modelToUse, jam::TerminalProcessor::Getters& patchGetters, jam::Registry::Events& patchEvents);
+    HistoryView (jam::Properties properties, jam::TerminalProcessor::Getters& patchGetters, jam::Registry::Events& patchEvents);
 
-    /** @brief Detaches the `ValueTree` listener from `model.state`. */
+    /** @brief Detaches the `jam::Properties` listener from `getProperties().getRoot()`. */
     ~HistoryView() override;
 
     /** @brief Lays out the active two-pane split (or zoomed pane), `searchBar`, and active modal overlay. */
@@ -57,17 +56,17 @@ private:
 
     /**
      * @brief Adopts an existing `FilesPane` row from state.
-     * @param row  Existing pane row `ValueTree`.
+     * @param row  Existing pane row `jam::Properties`.
      * @return Newly constructed `FilesPane`.
      */
-    std::unique_ptr<jam::OwnedComponent> createChild (const juce::ValueTree& row) override;
+    std::unique_ptr<jam::OwnedComponent> createChild (const jam::Properties& row) override;
 
     /**
-     * @brief Syncs `MatrixComponent` focused-child changes with `model.state[Id::focusedPane.toJuceIdentifier()]` and dispatches `events`.
-     * @param tree      Changed `ValueTree`.
+     * @brief Syncs `MatrixComponent` focused-child changes with `getProperties().getRoot()` (`Id::focusedPane`) and dispatches `events`.
+     * @param tree      Changed `jam::Properties`.
      * @param property  Changed property identifier.
      */
-    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+    void propertyChanged (jam::Properties& tree, const jam::Identifier& property) override;
 
     /** @brief Populates the `navigation` and `events` dispatch maps. */
     void registerEvents();
@@ -96,7 +95,7 @@ private:
      */
     bool isLeftPaneFocused() const noexcept;
 
-    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
+    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (jam::Properties&)> events;
     jam::Function::Map<int, jam::Function::pointerCapacity, void ()> navigation;
     jam::UUID timelineUuid;
     jam::UUID filesUuid { jam::UUID::none() };

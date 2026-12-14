@@ -6,28 +6,26 @@
 #pragma once
 #include <JuceHeader.h>
 #include "generated/Generated.h"
-#include "TITModel.h"
 
 /**
  * @class ViewerPane
  * @brief `jam::PaneComponent` leaf that hosts `jam::ConsoleView` (inline diff / full file), `splitEditor` (side-by-side diff), and binary/LFS metadata stubs.
  */
 class ViewerPane : public jam::PaneComponent,
-                   private juce::ValueTree::Listener
+                   private jam::Properties::Listener
 {
 public:
     /**
      * @brief Constructs the viewer pane under @p parentState with identity @p uuid.
-     * @param modelToUse    Owning `jam::Model` whose `state` holds `patch`, `metadataStub`, and `splitPreviewText`.
      * @param parentState   `MatrixComponent` state tree owning this pane row.
      * @param uuid          Unique pane identifier within `HistoryView`.
      * @param patchGetters  Lock-free PTY getters for the `patch` `jam::ConsoleView`.
      * @param patchEvents   PTY event map for the `patch` `jam::ConsoleView`.
      */
-    ViewerPane (jam::Model& modelToUse, juce::ValueTree parentState, jam::UUID uuid,
+    ViewerPane (jam::Properties parentState, jam::UUID uuid,
                 jam::TerminalProcessor::Getters& patchGetters, jam::Registry::Events& patchEvents);
 
-    /** @brief Detaches the `ValueTree` listener from `model.state`. */
+    /** @brief Detaches the `jam::Properties` listener from `getProperties().getRoot()`. */
     ~ViewerPane() override;
 
     /**
@@ -53,16 +51,16 @@ public:
 
 private:
     /**
-     * @brief Dispatches `model.state` property changes through `events`.
-     * @param tree      Changed `ValueTree`.
+     * @brief Dispatches `getProperties().getRoot()` property changes through `events`.
+     * @param tree      Changed `jam::Properties`.
      * @param property  Changed property identifier.
      */
-    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+    void propertyChanged (jam::Properties& tree, const jam::Identifier& property) override;
 
     /** @brief Populates the `navigation` and `events` dispatch maps. */
     void registerEvents();
 
-    /** @brief Toggles `consoleView` and `splitEditor` visibility from `metadataStub[Id::isActive.toJuceIdentifier()]` and `Id::splitPreviewText`. */
+    /** @brief Toggles `consoleView` and `splitEditor` visibility from `Id::metadataStub` (`Id::isActive`) and `Id::splitPreviewText`. */
     void setEditors();
 
     /**
@@ -74,7 +72,7 @@ private:
 
     jam::ConsoleView consoleView;
     jam::TextEditor splitEditor;
-    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (juce::ValueTree&)> events;
+    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (jam::Properties&)> events;
     jam::Function::Map<int, jam::Function::pointerCapacity, void ()> navigation;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ViewerPane)

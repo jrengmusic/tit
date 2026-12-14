@@ -1,35 +1,46 @@
 #include "TITModel.h"
 
-static void addParameters (jam::Model& model, juce::ValueTree& target, const jam::MarkdownDocument& document, const jam::Identifier& tableId)
+static void addParameters (jam::Model& model, const jam::Identifier& group, const jam::MarkdownDocument& document, const jam::Identifier& tableId)
 {
     static const auto parameterConstruction ([]
     {
-        jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (jam::Model&, juce::ValueTree&, const jam::MarkdownDocument&, const jam::Document::Element&)> map;
+        jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (jam::Model&, const jam::Identifier&, const jam::MarkdownDocument&, const jam::Document::Element&)> map;
 
-        auto addInt = [] (const jam::Identifier&, jam::Model& owner, juce::ValueTree& rowTarget, const jam::MarkdownDocument& doc, const jam::Document::Element& row)
+        map.add (Id::boolean, [] (const jam::Identifier&, jam::Model& owner, const jam::Identifier& rowGroup, const jam::MarkdownDocument& doc, const jam::Document::Element& row)
         {
-            owner.createAndAddParameter<jam::Parameter<int>> (rowTarget, jam::Identifier { doc.getTableValue (row, Id::id) }, doc.getTableValue (row, Id::defaultValue).getIntValue());
+            owner.addBool (rowGroup,
+                           jam::Identifier { doc.getTableValue (row, Id::id) },
+                           jam::PropertyConvert::toBool (jam::PropertyValue { doc.getTableValue (row, Id::defaultValue) }));
+        });
+
+        auto addInt = [] (const jam::Identifier&, jam::Model& owner, const jam::Identifier& rowGroup, const jam::MarkdownDocument& doc, const jam::Document::Element& row)
+        {
+            owner.addInt (rowGroup, jam::Identifier { doc.getTableValue (row, Id::id) }, doc.getTableValue (row, Id::defaultValue).getIntValue());
         };
 
-        map.add (Id::boolean, addInt);
         map.add (Id::choice, addInt);
         map.add (Id::integer, addInt);
 
-        map.add (Id::string, [] (const jam::Identifier&, jam::Model& owner, juce::ValueTree& rowTarget, const jam::MarkdownDocument& doc, const jam::Document::Element& row)
+        map.add (Id::string, [] (const jam::Identifier&, jam::Model& owner, const jam::Identifier& rowGroup, const jam::MarkdownDocument& doc, const jam::Document::Element& row)
         {
-            owner.createAndAddParameter<jam::ParameterText> (rowTarget, jam::Identifier { doc.getTableValue (row, Id::id) }, doc.getTableValue (row, Id::defaultValue), doc.getTableValue (row, Id::max).getIntValue());
+            const int maxLength { doc.getTableValue (row, Id::max).getIntValue() };
+            const auto defaultValue { doc.getTableValue (row, Id::defaultValue) };
+            owner.addText (rowGroup,
+                           jam::Identifier { doc.getTableValue (row, Id::id) },
+                           jam::Strings::getView (defaultValue),
+                           maxLength > 0 ? maxLength : jam::Parameters::maxTextLength);
         });
 
-        map.add (Id::int64, [] (const jam::Identifier&, jam::Model& owner, juce::ValueTree& rowTarget, const jam::MarkdownDocument& doc, const jam::Document::Element& row)
+        map.add (Id::int64, [] (const jam::Identifier&, jam::Model& owner, const jam::Identifier& rowGroup, const jam::MarkdownDocument& doc, const jam::Document::Element& row)
         {
-            owner.createAndAddParameter<jam::Parameter<int64_t>> (rowTarget, jam::Identifier { doc.getTableValue (row, Id::id) }, doc.getTableValue (row, Id::defaultValue).getLargeIntValue());
+            owner.addInt64 (rowGroup, jam::Identifier { doc.getTableValue (row, Id::id) }, doc.getTableValue (row, Id::defaultValue).getLargeIntValue());
         });
 
         return map;
     }());
 
     for (auto* row : document.getTableRows (tableId))
-        parameterConstruction.get (jam::Identifier { document.getTableValue (*row, Id::type) }, model, target, document, *row);
+        parameterConstruction.get (jam::Identifier { document.getTableValue (*row, Id::type) }, model, group, document, *row);
 }
 
 TITModel* TITModel::getInstance() noexcept
@@ -43,27 +54,23 @@ TITModel::TITModel()
     const auto& document { *jam::MarkdownDocument::getOrCreate (files::parameters) };
     jam::ModelLayout::addParameters (*this, document);
 
-    auto gitRow { getOrCreateChildWithName (jam::Identifier::toType (Id::git)) };
-    addParameters (*this, gitRow, document, Id::git);
+    addParameters (*this, jam::Identifier::toType (Id::git), document, Id::git);
 
     static const jam::SharedInstance<map::Chain> chains { std::in_place };
 
     for (const auto& [chainKey, chainId] : chains->get())
-    {
-        auto chainRow { getOrCreateChildWithName (jam::Identifier::toType (chainId)) };
-        addParameters (*this, chainRow, document, Id::chain);
-    }
+        addParameters (*this, jam::Identifier::toType (chainId), document, Id::chain);
 
-    auto historyRow { getOrCreateChildWithName (jam::Identifier::toType (Id::history)) };
-    historyRow.setProperty (Id::selectedIndex.toJuceIdentifier(), 0, nullptr);
-    createAndAddParameter<jam::Parameter<int>> (historyRow, Id::numCommits, 0);
+    const auto historyType { jam::Identifier::toType (Id::history) };
+    getProperties().getOrCreateChildWithName (historyType).setProperty (Id::selectedIndex, 0);
+    addInt (historyType, Id::numCommits, 0);
 
-    state.appendChild (juce::ValueTree { jam::Identifier::toType (Id::reading).toJuceIdentifier(), { { Id::selectedIndex.toJuceIdentifier(), 0 }, { Id::commandLines.toJuceIdentifier(), {} }, { Id::argumentPrefix.toJuceIdentifier(), {} }, { Id::argumentSuffix.toJuceIdentifier(), {} }, { Id::path.toJuceIdentifier(), {} } } }, nullptr);
-    state.appendChild (juce::ValueTree { jam::Identifier::toType (Id::conflict).toJuceIdentifier(), { { Id::selectedIndex.toJuceIdentifier(), 0 } } }, nullptr);
-    state.appendChild (juce::ValueTree { jam::Identifier::toType (Id::branches).toJuceIdentifier(), { { Id::selectedIndex.toJuceIdentifier(), 0 } } }, nullptr);
-    state.appendChild (juce::ValueTree { jam::Identifier::toType (Id::rebase).toJuceIdentifier(), { { Id::selectedIndex.toJuceIdentifier(), 0 } } }, nullptr);
-    state.appendChild (juce::ValueTree { jam::Identifier::toType (Id::allFiles).toJuceIdentifier(), { { Id::selectedIndex.toJuceIdentifier(), 0 } } }, nullptr);
-    state.appendChild (juce::ValueTree { jam::Identifier::toType (Id::metadataStub).toJuceIdentifier(), { { Id::isActive.toJuceIdentifier(), false }, { Id::badge.toJuceIdentifier(), {} }, { Id::path.toJuceIdentifier(), {} }, { Id::fileType.toJuceIdentifier(), {} }, { Id::sizeInfo.toJuceIdentifier(), {} } } }, nullptr);
+    getProperties().appendChild (jam::Properties { jam::Identifier::toType (Id::reading), { { Id::selectedIndex, 0 }, { Id::commandLines, {} }, { Id::argumentPrefix, {} }, { Id::argumentSuffix, {} }, { Id::path, {} } } });
+    getProperties().appendChild (jam::Properties { jam::Identifier::toType (Id::conflict), { { Id::selectedIndex, 0 } } });
+    getProperties().appendChild (jam::Properties { jam::Identifier::toType (Id::branches), { { Id::selectedIndex, 0 } } });
+    getProperties().appendChild (jam::Properties { jam::Identifier::toType (Id::rebase), { { Id::selectedIndex, 0 } } });
+    getProperties().appendChild (jam::Properties { jam::Identifier::toType (Id::allFiles), { { Id::selectedIndex, 0 } } });
+    getProperties().appendChild (jam::Properties { jam::Identifier::toType (Id::metadataStub), { { Id::isActive, false }, { Id::badge, {} }, { Id::path, {} }, { Id::fileType, {} }, { Id::sizeInfo, {} } } });
 }
 
 void TITModel::resetGit()
@@ -88,24 +95,24 @@ void TITModel::resetGit()
     }
 }
 
-juce::ValueTree TITModel::getActiveCommit (const juce::ValueTree& stateTree)
+jam::Properties TITModel::getActiveCommit (const jam::Properties& stateTree)
 {
-    const auto source { stateTree.getChildWithName (juce::Identifier { stateTree.getProperty (Id::source.toJuceIdentifier()).toString() }) };
+    const auto source { stateTree.getChildWithName (jam::Identifier { jam::PropertyConvert::toString (stateTree.getProperty (Id::source)) }) };
 
-    return source.getChild (static_cast<int> (source.getProperty (Id::selectedIndex.toJuceIdentifier(), 0)));
+    return source.getChild (jam::PropertyConvert::toInt (source.getProperty (Id::selectedIndex, 0)));
 }
 
-juce::ValueTree TITModel::getActiveFile (const juce::ValueTree& stateTree)
+jam::Properties TITModel::getActiveFile (const jam::Properties& stateTree)
 {
-    const auto isAll { static_cast<bool> (stateTree.getProperty (Id::isAllFilesMode.toJuceIdentifier(), false)) };
-    const auto parent { isAll ? stateTree.getChildWithName (jam::Identifier::toType (Id::allFiles).toJuceIdentifier())
+    const auto isAll { jam::PropertyConvert::toBool (stateTree.getProperty (Id::isAllFilesMode, false)) };
+    const auto parent { isAll ? stateTree.getChildWithName (jam::Identifier::toType (Id::allFiles))
                               : getActiveCommit (stateTree) };
 
-    return parent.getChild (static_cast<int> (parent.getProperty (Id::selectedIndex.toJuceIdentifier(), 0)));
+    return parent.getChild (jam::PropertyConvert::toInt (parent.getProperty (Id::selectedIndex, 0)));
 }
 
-void TITModel::setChild (juce::ValueTree child)
+void TITModel::setChild (jam::Properties child)
 {
-    state.removeChild (state.getChildWithName (child.getType()), nullptr);
-    state.appendChild (child, nullptr);
+    getProperties().removeChild (getProperties().getChildWithName (child.getType()));
+    getProperties().appendChild (child);
 }

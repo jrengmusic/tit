@@ -1,13 +1,13 @@
 #include "InputView.h"
 
-InputView::InputView (TITModel& modelToUse, jam::Identifier textPropertyId)
-    : jam::PaneComponent (modelToUse, modelToUse.state, jam::Identifier::toType (Id::terminalInput), jam::UUID {})
+InputView::InputView (jam::Properties properties, jam::Identifier textPropertyId)
+    : jam::PaneComponent (properties, jam::Identifier::toType (Id::terminalInput), jam::UUID {})
     , propertyId (textPropertyId)
 {
     setWantsKeyboardFocus (true);
     addAndMakeVisible (editor);
     registerPromptMode (editor);
-    editor.state.addListener (this);
+    editor.getProperties().addListener (this);
 }
 
 void InputView::registerPromptMode (jam::TextEditor& targetEditor)
@@ -25,9 +25,10 @@ void InputView::registerPromptMode (jam::TextEditor& targetEditor)
                                false,
                                true);
 }
+
 InputView::~InputView()
 {
-    editor.state.removeListener (this);
+    editor.getProperties().removeListener (this);
 }
 
 void InputView::resized()
@@ -46,8 +47,16 @@ void InputView::setDocument (std::string_view initialText, int editorMode)
 {
     editor.setText (initialText, editorMode, editorMode == map::EditorMode::prompt ? map::EditorMode::prompt : map::EditorMode::normal);
 
-    if (jam::String { model.state.getProperty (propertyId.toJuceIdentifier()).toString() }.compare (initialText) != 0)
-        model.state.setProperty (propertyId.toJuceIdentifier(), jam::String { initialText }.toJuceString(), nullptr);
+    if (not initialText.empty())
+    {
+        const auto lastLine { jam::findMaximum (0, editor.getNumLines() - 1) };
+        editor.setCursor (lastLine, editor.getCells (lastLine).size());
+    }
+
+    auto root { getProperties().getRoot() };
+
+    if (jam::PropertyConvert::toString (root.getProperty (propertyId)).compare (initialText) != 0)
+        root.setProperty (propertyId, jam::String { initialText });
 }
 
 jam::String InputView::getText() const
@@ -55,13 +64,14 @@ jam::String InputView::getText() const
     return jam::String { editor.getTextInRange ({ 0, editor.getTotalNumChars() }).trim() };
 }
 
-void InputView::valueTreePropertyChanged (juce::ValueTree&, const juce::Identifier& property)
+void InputView::propertyChanged (jam::Properties&, const jam::Identifier& property)
 {
-    if (jam::Identifier { property } == Id::text)
+    if (property == Id::text)
     {
-        const auto next { editor.state.getProperty (Id::text.toJuceIdentifier()).toString() };
+        const auto next { jam::PropertyConvert::toString (editor.getProperties().getProperty (Id::text)) };
+        auto root { getProperties().getRoot() };
 
-        if (model.state.getProperty (propertyId.toJuceIdentifier()).toString().compare (next) != 0)
-            model.state.setProperty (propertyId.toJuceIdentifier(), next, nullptr);
+        if (jam::PropertyConvert::toString (root.getProperty (propertyId)).compare (next) != 0)
+            root.setProperty (propertyId, next);
     }
 }

@@ -5,16 +5,14 @@
 
 #pragma once
 #include <JuceHeader.h>
-#include "generated/Generated.h"
 
 /**
  * @class Spinner
- * @brief `jam::Model::Object` animated spinner driven by a boolean `juce::Value`.
+ * @brief `jam::Component` animated spinner driven by a boolean `jam::Value`.
  */
 class Spinner
     : public jam::Component
-    , public jam::Model::Object
-    , private juce::Value::Listener
+    , private jam::Value::Listener
 {
 public:
     /** @brief Constructs the spinner and registers its activity value listener. */
@@ -22,12 +20,6 @@ public:
 
     /** @brief Detaches the value listener. */
     ~Spinner() override;
-
-    /**
-     * @brief Returns the `juce::Value` controlling spinner active state.
-     * @return Reference to the boolean activity value.
-     */
-    juce::Value& getValueObject() noexcept override;
 
     /**
      * @brief Paints the current Braille spinner frame. The spinner is visible only while active.
@@ -42,10 +34,8 @@ private:
     /** @brief Stops the animation and hides the spinner. */
     void stop();
 
-    void valueChanged (juce::Value& source) override;
+    void valueChanged (jam::Value& source) override;
 
-    juce::Value value;
-    /** @brief Animation of this component. Each frame repaints it. */
     jam::Spinner spinner;
 
     //==============================================================================

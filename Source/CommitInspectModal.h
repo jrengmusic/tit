@@ -6,24 +6,22 @@
 #pragma once
 #include <JuceHeader.h>
 #include "generated/Generated.h"
-#include "TITModel.h"
 
 /**
  * @class CommitInspectModal
- * @brief Reactive overlay presenting scrollable commit details from `TITModel::state`.
+ * @brief Reactive overlay presenting scrollable commit details from `TITModel::getProperties()`.
  */
 class CommitInspectModal : public jam::Component,
-                           public jam::Model::Component<CommitInspectModal>,
-                           private juce::ValueTree::Listener
+                           private jam::Properties::Listener
 {
 public:
     /**
-     * @brief Constructs the commit inspect modal bound to @p stateToUse.
-     * @param stateToUse  Root `TITModel::state` tree.
+     * @brief Constructs the commit inspect modal bound to @p propertiesToUse.
+     * @param propertiesToUse  Root `TITModel` properties tree.
      */
-    explicit CommitInspectModal (juce::ValueTree stateToUse);
+    explicit CommitInspectModal (jam::Properties propertiesToUse);
 
-    /** @brief Destructor detaching the `ValueTree` listener. */
+    /** @brief Destructor detaching the `jam::Properties` listener. */
     ~CommitInspectModal() override;
 
     /**
@@ -48,9 +46,8 @@ public:
      */
     bool keyPressed (const jam::KeyPress& key) override;
 private:
-    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+    void propertyChanged (jam::Properties& tree, const jam::Identifier& property) override;
     void setContent();
     jam::TextEditor reader;
-
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (CommitInspectModal)
 };

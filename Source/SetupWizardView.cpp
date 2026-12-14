@@ -1,16 +1,16 @@
 #include "SetupWizardView.h"
 #include "TITStyle.h"
 
-SetupWizardView::SetupWizardView (TITModel& modelToUse)
-    : jam::PaneComponent (modelToUse, modelToUse.state)
+SetupWizardView::SetupWizardView (jam::Properties properties)
+    : jam::PaneComponent (properties)
 {
     setWantsKeyboardFocus (true);
-    model.state.addListener (this);
+    getProperties().addListener (this);
 }
 
 SetupWizardView::~SetupWizardView()
 {
-    model.state.removeListener (this);
+    getProperties().removeListener (this);
 }
 
 void SetupWizardView::paint (jam::Graphics& g)
@@ -18,29 +18,29 @@ void SetupWizardView::paint (jam::Graphics& g)
     jam::PaneComponent::paint (g);
 
     const auto& style { getStyle() };
-    const auto step { static_cast<int> (model.state.getProperty (Id::setupStep.toJuceIdentifier(), static_cast<int> (map::SetupStep::welcome))) };
+    const auto step { jam::PropertyConvert::toInt (getProperties().getProperty (Id::setupStep, static_cast<int> (map::SetupStep::welcome))) };
     const auto padding { style.getMetric<int> (Id::setupContentPadding) };
 
     TITStyle::drawTextLines (style, g, getContentBounds().reduced (padding, style.getMetric<int> (Id::setupContentPaddingVertical)), getStepLines (step));
 }
 
-void SetupWizardView::valueTreePropertyChanged (juce::ValueTree&, const juce::Identifier& property)
+void SetupWizardView::propertyChanged (jam::Properties&, const jam::Identifier& property)
 {
-    if (jam::Identifier { property } == Id::setupStep or jam::Identifier { property } == Id::gitEnvironment or jam::Identifier { property } == Id::mode
-        or jam::Identifier { property } == Id::message or jam::Identifier { property } == Id::publicKey)
+    if (property == Id::setupStep or property == Id::gitEnvironment or property == Id::mode
+        or property == Id::message or property == Id::publicKey)
         repaint();
 }
 
 jam::Strings SetupWizardView::getStepLines (int step) const
 {
-    const auto gitTree { model.state.getChildWithName (jam::Identifier::toType (Id::git).toJuceIdentifier()) };
-    const auto gitEnv { static_cast<int> (gitTree.getProperty (Id::gitEnvironment.toJuceIdentifier(), static_cast<int> (map::GitEnvironment::ready))) };
+    const auto gitTree { getProperties().getChildWithName (jam::Identifier::toType (Id::git)) };
+    const auto gitEnv { jam::PropertyConvert::toInt (gitTree.getProperty (Id::gitEnvironment, static_cast<int> (map::GitEnvironment::ready))) };
 
     static const auto stepBuilders ([]
     {
-        jam::Function::Map<int, jam::Function::pointerCapacity, jam::Strings (int, const juce::ValueTree&)> map;
+        jam::Function::Map<int, jam::Function::pointerCapacity, jam::Strings (int, const jam::Properties&)> map;
 
-        map.add (map::SetupStep::welcome, [] (int, int, const juce::ValueTree&)
+        map.add (map::SetupStep::welcome, [] (int, int, const jam::Properties&)
         {
             jam::Strings out;
             out.add (text::Setup::welcomeTitle);
@@ -51,7 +51,7 @@ jam::Strings SetupWizardView::getStepLines (int step) const
             return out;
         });
 
-        map.add (map::SetupStep::prerequisites, [] (int, int env, const juce::ValueTree&)
+        map.add (map::SetupStep::prerequisites, [] (int, int env, const jam::Properties&)
         {
             const bool hasGit { env != map::GitEnvironment::missingGit };
             const bool hasSsh { env != map::GitEnvironment::missingSsh };
@@ -76,19 +76,19 @@ jam::Strings SetupWizardView::getStepLines (int step) const
             return out;
         });
 
-        map.add (map::SetupStep::generate, [] (int, int, const juce::ValueTree&)
+        map.add (map::SetupStep::generate, [] (int, int, const jam::Properties&)
         {
             return jam::Strings { std::string_view { text::Setup::generateTitle } };
         });
 
-        map.add (map::SetupStep::displayKey, [] (int, int, const juce::ValueTree& stateTree)
+        map.add (map::SetupStep::displayKey, [] (int, int, const jam::Properties& stateTree)
         {
             jam::Strings out;
             out.add (text::Setup::keyTitle);
             out.add (std::string_view {});
             out.add (text::Setup::keyCopied);
             out.add (std::string_view {});
-            out.add (jam::String { stateTree.getProperty (Id::publicKey.toJuceIdentifier()).toString() });
+            out.add (jam::PropertyConvert::toString (stateTree.getProperty (Id::publicKey)));
             out.add (std::string_view {});
             out.addArray (jam::Strings::fromLines (text::Setup::providers));
             out.add (std::string_view {});
@@ -96,7 +96,7 @@ jam::Strings SetupWizardView::getStepLines (int step) const
             return out;
         });
 
-        map.add (map::SetupStep::complete, [] (int, int, const juce::ValueTree&)
+        map.add (map::SetupStep::complete, [] (int, int, const jam::Properties&)
         {
             jam::Strings out;
             out.add (text::Setup::completeTitle);
@@ -107,13 +107,13 @@ jam::Strings SetupWizardView::getStepLines (int step) const
             return out;
         });
 
-        map.add (map::SetupStep::error, [] (int, int, const juce::ValueTree& stateTree)
+        map.add (map::SetupStep::error, [] (int, int, const jam::Properties& stateTree)
         {
             jam::Strings out;
             out.add (text::Setup::errorTitle);
             out.add (std::string_view {});
 
-            if (const jam::String msg { stateTree.getProperty (Id::message.toJuceIdentifier()).toString() }; msg.isNotEmpty())
+            if (const auto msg { jam::PropertyConvert::toString (stateTree.getProperty (Id::message)) }; msg.isNotEmpty())
                 out.add (msg);
 
             out.add (std::string_view {});
@@ -125,5 +125,5 @@ jam::Strings SetupWizardView::getStepLines (int step) const
         return map;
     }());
 
-    return stepBuilders.contains (step) ? stepBuilders.get (step, gitEnv, model.state) : jam::Strings {};
+    return stepBuilders.contains (step) ? stepBuilders.get (step, gitEnv, getProperties()) : jam::Strings {};
 }

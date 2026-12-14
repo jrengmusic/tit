@@ -1,17 +1,18 @@
 #include "FilesPane.h"
+#include "TITModel.h"
 #include "ListNavigation.h"
 #include "TITStyle.h"
 
-FilesPane::FilesPane (jam::Model& modelToUse, juce::ValueTree parentState, jam::UUID uuid)
-    : jam::PaneComponent (modelToUse, parentState, jam::Identifier::toType (Id::history), uuid)
-    , fileTree (modelToUse.state.getOrCreateChildWithName (jam::Identifier::toType (Id::fileTree).toJuceIdentifier(), nullptr))
+FilesPane::FilesPane (jam::Properties parentState, jam::UUID uuid)
+    : jam::PaneComponent (parentState, jam::Identifier::toType (Id::history), uuid)
+    , fileTree (parentState.getRoot().getOrCreateChildWithName (jam::Identifier::toType (Id::fileTree)))
 {
     initialise();
 }
 
-FilesPane::FilesPane (jam::Model& modelToUse, juce::ValueTree existingState)
-    : jam::PaneComponent (modelToUse, existingState)
-    , fileTree (modelToUse.state.getOrCreateChildWithName (jam::Identifier::toType (Id::fileTree).toJuceIdentifier(), nullptr))
+FilesPane::FilesPane (jam::Properties existingState)
+    : jam::PaneComponent (existingState)
+    , fileTree (existingState.getRoot().getOrCreateChildWithName (jam::Identifier::toType (Id::fileTree)))
 {
     initialise();
 }
@@ -20,39 +21,41 @@ void FilesPane::initialise()
 {
     setWantsKeyboardFocus (true);
 
-    auto selectSourceRow = [this] (const juce::ValueTree& itemState)
+    auto selectSourceRow = [this] (const jam::Properties& itemState)
     {
-        const auto path { itemState.getProperty (Id::id.toJuceIdentifier()).toString() };
-        const auto isAll { static_cast<bool> (model.state.getProperty (Id::isAllFilesMode.toJuceIdentifier(), false)) };
-        auto source { isAll ? model.state.getChildWithName (jam::Identifier::toType (Id::allFiles).toJuceIdentifier())
-                            : TITModel::getActiveCommit (model.state) };
+        const auto root { getProperties().getRoot() };
+        const auto path { jam::PropertyConvert::toString (itemState.getProperty (Id::id)) };
+        const auto isAll { jam::PropertyConvert::toBool (root.getProperty (Id::isAllFilesMode, false)) };
+        auto source { isAll ? root.getChildWithName (jam::Identifier::toType (Id::allFiles))
+                            : TITModel::getActiveCommit (root) };
 
         if (source.isValid() and path.isNotEmpty())
         {
-            const auto row { source.getChildWithProperty (Id::id.toJuceIdentifier(), path) };
+            const auto row { source.getChildWithProperty (Id::id, path) };
 
             if (row.isValid())
-                source.setProperty (Id::selectedIndex.toJuceIdentifier(), source.indexOf (row), nullptr);
+                source.setProperty (Id::selectedIndex, source.indexOf (row));
         }
     };
 
     fileTree.onItemSelected = selectSourceRow;
-    fileTree.onItemActivated = [this, selectSourceRow] (const juce::ValueTree& itemState)
+    fileTree.onItemActivated = [this, selectSourceRow] (const jam::Properties& itemState)
     {
         selectSourceRow (itemState);
-        model.state.setProperty (Id::historyState.toJuceIdentifier(), static_cast<int> (map::HistoryState::inspect), nullptr);
-        model.state.setProperty (Id::focusedPane.toJuceIdentifier(), static_cast<int> (map::Pane::text), nullptr);
+        auto root { getProperties().getRoot() };
+        root.setProperty (Id::historyState, static_cast<int> (map::HistoryState::inspect));
+        root.setProperty (Id::focusedPane, static_cast<int> (map::Pane::text));
     };
 
     addAndMakeVisible (fileTree);
     registerEvents();
-    model.state.addListener (this);
+    getProperties().getRoot().addListener (this);
     setTree();
 }
 
 FilesPane::~FilesPane()
 {
-    model.state.removeListener (this);
+    getProperties().getRoot().removeListener (this);
 }
 
 void FilesPane::paint (jam::Graphics& g)
@@ -62,14 +65,14 @@ void FilesPane::paint (jam::Graphics& g)
     const auto& style { getStyle() };
     auto inner { getContentBounds() };
     const auto headerRows { getHeaderRows() };
-    const auto commit { TITModel::getActiveCommit (model.state) };
+    const auto commit { TITModel::getActiveCommit (getProperties().getRoot()) };
 
     if (headerRows > 0 and commit.isValid() and inner.getHeight() > headerRows)
     {
-        const jam::String sha { commit.getProperty (Id::shortHash.toJuceIdentifier()).toString() };
-        const jam::String subject { commit.getProperty (Id::subject.toJuceIdentifier()).toString() };
-        const jam::String author { commit.getProperty (Id::author.toJuceIdentifier()).toString() };
-        const jam::String relDate { commit.getProperty (Id::relativeDate.toJuceIdentifier()).toString() };
+        const auto sha { jam::PropertyConvert::toString (commit.getProperty (Id::shortHash)) };
+        const auto subject { jam::PropertyConvert::toString (commit.getProperty (Id::subject)) };
+        const auto author { jam::PropertyConvert::toString (commit.getProperty (Id::author)) };
+        const auto relDate { jam::PropertyConvert::toString (commit.getProperty (Id::relativeDate)) };
         const jam::String meta { author.isNotEmpty() ? jam::String { " (" } + author + ", " + relDate + ")" : jam::String {} };
 
         TITStyle::drawCommitHeader (style, g, inner.removeFromTop (1), sha, subject + meta);
@@ -102,8 +105,10 @@ void FilesPane::focusGained (jam::Component::FocusChangeType cause)
 {
     jam::PaneComponent::focusGained (cause);
 
-    if (static_cast<int> (model.state.getProperty (Id::focusedPane.toJuceIdentifier())) != map::Pane::files)
-        model.state.setProperty (Id::focusedPane.toJuceIdentifier(), static_cast<int> (map::Pane::files), nullptr);
+    auto root { getProperties().getRoot() };
+
+    if (jam::PropertyConvert::toInt (root.getProperty (Id::focusedPane)) != map::Pane::files)
+        root.setProperty (Id::focusedPane, static_cast<int> (map::Pane::files));
 
     fileTree.repaint();
 }
@@ -141,24 +146,26 @@ void FilesPane::registerEvents()
     navigation.add (map::CommandId::historyHalfPageDown, [this] (int) { fileTree.moveHalfPage (1); });
     navigation.add (map::CommandId::historyHalfPageUp, [this] (int) { fileTree.moveHalfPage (-1); });
 
-    auto onRebuild = [this] (const jam::Identifier&, juce::ValueTree&) { setTree(); };
+    auto onRebuild = [this] (const jam::Identifier&, jam::Properties&) { setTree(); };
 
     for (const auto& property : { Id::isAllFilesMode, Id::isLoaded, Id::filterText, Id::historyState, Id::source, Id::mode })
         events.add (property, onRebuild);
 
-    events.add (Id::selectedIndex, [this] (const jam::Identifier&, juce::ValueTree& changedTree)
+    events.add (Id::selectedIndex, [this] (const jam::Identifier&, jam::Properties& changedTree)
     {
-        const auto activeSource { model.state.getProperty (Id::source.toJuceIdentifier()).toString() };
+        const auto activeSource { jam::Identifier { jam::PropertyConvert::toString (getProperties().getRoot().getProperty (Id::source)) } };
 
         if (changedTree.hasType (activeSource))
             setTree();
     });
 
-    events.add (Id::navigationSeq, [this] (const jam::Identifier&, juce::ValueTree&)
+    events.add (Id::navigationSeq, [this] (const jam::Identifier&, jam::Properties&)
     {
-        if (static_cast<int> (model.state.getProperty (Id::focusedPane.toJuceIdentifier(), 0)) == map::Pane::files)
+        const auto root { getProperties().getRoot() };
+
+        if (jam::PropertyConvert::toInt (root.getProperty (Id::focusedPane, 0)) == map::Pane::files)
         {
-            const auto cmd { static_cast<int> (model.state.getProperty (Id::navigationCommand.toJuceIdentifier(), 0)) };
+            const auto cmd { jam::PropertyConvert::toInt (root.getProperty (Id::navigationCommand, 0)) };
 
             if (navigation.contains (cmd))
                 navigation.get (cmd);
@@ -166,121 +173,122 @@ void FilesPane::registerEvents()
     });
 }
 
-void FilesPane::valueTreePropertyChanged (juce::ValueTree& changedTree, const juce::Identifier& property)
+void FilesPane::propertyChanged (jam::Properties& changedTree, const jam::Identifier& property)
 {
-    if (const jam::Identifier changedProperty { property }; events.contains (changedProperty))
-        events.get (changedProperty, changedTree);
+    if (events.contains (property))
+        events.get (property, changedTree);
 }
 
 void FilesPane::setTree()
 {
-    const auto commit { TITModel::getActiveCommit (model.state) };
-    const auto isAll { static_cast<bool> (model.state.getProperty (Id::isAllFilesMode.toJuceIdentifier(), false)) };
-    const auto source { isAll ? model.state.getChildWithName (jam::Identifier::toType (Id::allFiles).toJuceIdentifier()) : commit };
-    const auto query { jam::String { model.state.getProperty (Id::filterText.toJuceIdentifier()).toString() }.trim() };
+    auto root { getProperties().getRoot() };
+    const auto commit { TITModel::getActiveCommit (root) };
+    const auto isAll { jam::PropertyConvert::toBool (root.getProperty (Id::isAllFilesMode, false)) };
+    const auto source { isAll ? root.getChildWithName (jam::Identifier::toType (Id::allFiles)) : commit };
+    const auto query { jam::PropertyConvert::toString (root.getProperty (Id::filterText)).trim() };
     const auto pattern { query.isEmpty() ? jam::Fuzzy::Pattern {}
                                          : jam::Fuzzy::Pattern::parse (query, jam::Fuzzy::CaseMode::smart, true, jam::Fuzzy::Scheme::path) };
     const auto slash { jam::String::charToString (Chars::slash) };
-    const auto dirType { jam::Identifier::toType (Id::directory).toJuceIdentifier() };
-    const auto fileType { jam::Identifier::toType (Id::file).toJuceIdentifier() };
+    const auto dirType { jam::Identifier::toType (Id::directory) };
+    const auto fileType { jam::Identifier::toType (Id::file) };
 
     setBottomLeftLabel (isAll ? text::Reading::changedFilesToggle : text::Reading::allFilesToggle);
 
-    jam::HashMap<jam::String, juce::ValueTree> changedByPath;
+    jam::HashMap<jam::String, jam::Properties> changedByPath;
 
     if (isAll and commit.isValid())
     {
         for (int index { 0 }; index < commit.getNumChildren(); ++index)
         {
             const auto child { commit.getChild (index) };
-            changedByPath.set (jam::String { child.getProperty (Id::id.toJuceIdentifier()).toString() }, child);
+            changedByPath.set (jam::PropertyConvert::toString (child.getProperty (Id::id)), child);
         }
     }
 
-    juce::ValueTree builtRoot { jam::Identifier::toType (Id::fileTree).toJuceIdentifier() };
+    jam::Properties builtRoot { jam::Identifier::toType (Id::fileTree) };
 
     for (int index { 0 }; index < source.getNumChildren(); ++index)
     {
         auto file { source.getChild (index) };
-        const jam::String fullPath { file.getProperty (Id::id.toJuceIdentifier()).toString() };
+        const auto fullPath { jam::PropertyConvert::toString (file.getProperty (Id::id)) };
 
         if (isAll and changedByPath.contains (fullPath))
             file = changedByPath.at (fullPath);
 
         if (query.isEmpty() or pattern.match (fullPath, fuzzySlab).isMatch())
         {
-            const auto [statusIconId, statusColourId] { getStatusPresentation (jam::String { file.getProperty (Id::status.toJuceIdentifier()).toString() }) };
-            const jam::String oldPath { file.getProperty (Id::oldPath.toJuceIdentifier()).toString() };
-            const auto isBinary { static_cast<int> (file.getProperty (Id::isBinary.toJuceIdentifier(), 0)) != 0 };
+            const auto [statusIconId, statusColourId] { getStatusPresentation (jam::PropertyConvert::toString (file.getProperty (Id::status))) };
+            const auto oldPath { jam::PropertyConvert::toString (file.getProperty (Id::oldPath)) };
+            const auto isBinary { jam::PropertyConvert::toInt (file.getProperty (Id::isBinary, 0)) != 0 };
             const auto parts (jam::Strings::fromTokens (fullPath, slash, {}));
             auto cursor { builtRoot };
 
             for (int partIndex { 0 }; partIndex < parts.size() - 1; ++partIndex)
             {
                 const auto part { parts.at (partIndex) };
-                auto dir { cursor.getChildWithProperty (Id::name.toJuceIdentifier(), part.toJuceString()) };
+                auto dir { cursor.getChildWithProperty (Id::name, part) };
 
                 if (not dir.isValid() or not dir.hasType (dirType))
                 {
-                    dir = juce::ValueTree { dirType };
-                    dir.setProperty (Id::name.toJuceIdentifier(), part.toJuceString(), nullptr);
-                    cursor.addChild (dir, -1, nullptr);
+                    dir = jam::Properties { dirType };
+                    dir.setProperty (Id::name, part);
+                    cursor.appendChild (dir);
                 }
                 if (statusIconId == map::IconId::gitAdded or statusIconId == map::IconId::gitUntracked)
-                    dir.setProperty (Id::added.toJuceIdentifier(), static_cast<int> (dir.getProperty (Id::added.toJuceIdentifier(), 0)) + 1, nullptr);
+                    dir.setProperty (Id::added, jam::PropertyConvert::toInt (dir.getProperty (Id::added, 0)) + 1);
                 else if (statusIconId == map::IconId::gitDeleted)
-                    dir.setProperty (Id::deleted.toJuceIdentifier(), static_cast<int> (dir.getProperty (Id::deleted.toJuceIdentifier(), 0)) + 1, nullptr);
+                    dir.setProperty (Id::deleted, jam::PropertyConvert::toInt (dir.getProperty (Id::deleted, 0)) + 1);
                 else if (statusIconId != map::IconId::noneIconId)
-                    dir.setProperty (Id::modifiedCount.toJuceIdentifier(), static_cast<int> (dir.getProperty (Id::modifiedCount.toJuceIdentifier(), 0)) + 1, nullptr);
+                    dir.setProperty (Id::modifiedCount, jam::PropertyConvert::toInt (dir.getProperty (Id::modifiedCount, 0)) + 1);
 
                 cursor = dir;
             }
 
             const auto leafName { fullPath.contains (slash) ? fullPath.fromLast (slash, false) : fullPath };
-            juce::ValueTree fileRow { fileType };
-            fileRow.setProperty (Id::id.toJuceIdentifier(), fullPath.toJuceString(), nullptr);
-            fileRow.setProperty (Id::name.toJuceIdentifier(), leafName.toJuceString(), nullptr);
-            fileRow.setProperty (Id::displayPrefix.toJuceIdentifier(), oldPath.isNotEmpty() ? (oldPath + text::Reading::renamedArrow).toJuceString() : juce::String {}, nullptr);
-            fileRow.setProperty (Id::statusIcon.toJuceIdentifier(), statusIconId, nullptr);
-            fileRow.setProperty (Id::colour.toJuceIdentifier(), statusColourId, nullptr);
-            fileRow.setProperty (Id::added.toJuceIdentifier(), jam::String { file.getProperty (Id::added.toJuceIdentifier()).toString() }.getIntValue(), nullptr);
-            fileRow.setProperty (Id::deleted.toJuceIdentifier(), jam::String { file.getProperty (Id::deleted.toJuceIdentifier()).toString() }.getIntValue(), nullptr);
-            fileRow.setProperty (Id::isBinary.toJuceIdentifier(), isBinary, nullptr);
-            fileRow.setProperty (Id::badge.toJuceIdentifier(), isBinary ? juce::String { text::Reading::binaryFileBadge } : juce::String {}, nullptr);
-            cursor.addChild (fileRow, -1, nullptr);
+            jam::Properties fileRow { fileType };
+            fileRow.setProperty (Id::id, fullPath);
+            fileRow.setProperty (Id::name, leafName);
+            fileRow.setProperty (Id::displayPrefix, oldPath.isNotEmpty() ? oldPath + text::Reading::renamedArrow : jam::String {});
+            fileRow.setProperty (Id::statusIcon, statusIconId);
+            fileRow.setProperty (Id::colour, statusColourId);
+            fileRow.setProperty (Id::added, jam::PropertyConvert::toString (file.getProperty (Id::added)).getIntValue());
+            fileRow.setProperty (Id::deleted, jam::PropertyConvert::toString (file.getProperty (Id::deleted)).getIntValue());
+            fileRow.setProperty (Id::isBinary, isBinary);
+            fileRow.setProperty (Id::badge, isBinary ? jam::String { text::Reading::binaryFileBadge } : jam::String {});
+            cursor.appendChild (fileRow);
         }
     }
 
     compactSingleChildDirectories (builtRoot);
 
-    auto target { model.state.getOrCreateChildWithName (jam::Identifier::toType (Id::fileTree).toJuceIdentifier(), nullptr) };
-    target.copyPropertiesAndChildrenFrom (builtRoot, nullptr);
+    auto target { root.getOrCreateChildWithName (jam::Identifier::toType (Id::fileTree)) };
+    target.copyPropertiesAndChildrenFrom (builtRoot);
     resized();
     repaint();
 }
 
-void FilesPane::compactSingleChildDirectories (juce::ValueTree& directoryTree)
+void FilesPane::compactSingleChildDirectories (jam::Properties& directoryTree)
 {
-    const auto slash { juce::String::charToString (Chars::slash) };
+    const auto slash { jam::String::charToString (Chars::slash) };
     const auto dirType { jam::Identifier::toType (Id::directory) };
 
     for (int index { 0 }; index < directoryTree.getNumChildren(); ++index)
     {
         auto child { directoryTree.getChild (index) };
 
-        if (child.hasType (dirType.toJuceIdentifier()))
+        if (child.hasType (dirType))
         {
-            while (child.getNumChildren() == 1 and child.getChild (0).hasType (dirType.toJuceIdentifier()))
+            while (child.getNumChildren() == 1 and child.getChild (0).hasType (dirType))
             {
                 auto nested { child.getChild (0) };
-                child.setProperty (Id::name.toJuceIdentifier(), child.getProperty (Id::name.toJuceIdentifier()).toString() + slash + nested.getProperty (Id::name.toJuceIdentifier()).toString(), nullptr);
-                child.removeChild (nested, nullptr);
+                child.setProperty (Id::name, jam::PropertyConvert::toString (child.getProperty (Id::name)) + slash + jam::PropertyConvert::toString (nested.getProperty (Id::name)));
+                child.removeChild (nested);
 
                 while (nested.getNumChildren() > 0)
                 {
                     auto grandChild { nested.getChild (0) };
-                    nested.removeChild (0, nullptr);
-                    child.addChild (grandChild, -1, nullptr);
+                    nested.removeChild (0);
+                    child.appendChild (grandChild);
                 }
             }
 
@@ -291,15 +299,17 @@ void FilesPane::compactSingleChildDirectories (juce::ValueTree& directoryTree)
 
 int FilesPane::getHeaderRows() const noexcept
 {
-    if (static_cast<int> (model.state.getProperty (Id::historyState.toJuceIdentifier(), static_cast<int> (map::HistoryState::browse))) != map::HistoryState::browse)
+    const auto root { getProperties().getRoot() };
+
+    if (jam::PropertyConvert::toInt (root.getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) != map::HistoryState::browse)
         return 0;
 
-    const auto commit { TITModel::getActiveCommit (model.state) };
+    const auto commit { TITModel::getActiveCommit (root) };
 
     if (not commit.isValid())
         return 0;
 
-    return static_cast<int> (commit.getProperty (Id::hasBody.toJuceIdentifier(), 0)) != 0 ? 2 : 1;
+    return jam::PropertyConvert::toInt (commit.getProperty (Id::hasBody, 0)) != 0 ? 2 : 1;
 }
 
 std::pair<int, int> FilesPane::getStatusPresentation (std::string_view status) noexcept

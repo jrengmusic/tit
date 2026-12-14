@@ -6,7 +6,6 @@
 #pragma once
 #include <JuceHeader.h>
 #include "generated/Generated.h"
-#include "TITModel.h"
 
 /**
  * @class RebaseView
@@ -14,14 +13,14 @@
  */
 class RebaseView : public jam::PaneComponent,
                    private jam::ListBoxModel,
-                   private juce::ValueTree::Listener
+                   private jam::Properties::Listener
 {
 public:
     /**
      * @brief Constructs the interactive rebase list bound to `Id::rebase`.
-     * @param modelToUse  Application model owning the `Id::rebase` subtree.
+     * @param properties  Application properties owning the `Id::rebase` subtree.
      */
-    explicit RebaseView (TITModel& modelToUse);
+    explicit RebaseView (jam::Properties properties);
 
     /** @brief Detaches the root state listener on destruction. */
     ~RebaseView() override;
@@ -70,33 +69,33 @@ private:
 
     /**
      * @brief Refreshes list content when rebase selection, action, message, or mode changes.
-     * @param tree      Modified `juce::ValueTree`.
+     * @param tree      Modified `jam::Properties`.
      * @param property  Identifier of the changed property.
      */
-    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+    void propertyChanged (jam::Properties& tree, const jam::Identifier& property) override;
 
     /**
      * @brief Refreshes list content when commits are appended to `Id::rebase`.
-     * @param parent  Parent `juce::ValueTree`.
-     * @param child   Added child `juce::ValueTree`.
+     * @param parent  Parent `jam::Properties`.
+     * @param child   Added child `jam::Properties`.
      */
-    void valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree& child) override;
+    void childAdded (jam::Properties& parent, jam::Properties& child) override;
 
     /**
      * @brief Refreshes list content when commits are removed from `Id::rebase`.
-     * @param parent  Parent `juce::ValueTree`.
-     * @param child   Removed child `juce::ValueTree`.
+     * @param parent  Parent `jam::Properties`.
+     * @param child   Removed child `jam::Properties`.
      * @param index   Former index of @p child.
      */
-    void valueTreeChildRemoved (juce::ValueTree& parent, juce::ValueTree& child, int index) override;
+    void childRemoved (jam::Properties& parent, jam::Properties& child, int index) override;
 
     /**
      * @brief Refreshes list content when commits are reordered in `Id::rebase`.
-     * @param parent    Parent `juce::ValueTree`.
+     * @param parent    Parent `jam::Properties`.
      * @param oldIndex  Previous index of the moved child.
      * @param newIndex  New index of the moved child.
      */
-    void valueTreeChildOrderChanged (juce::ValueTree& parent, int oldIndex, int newIndex) override;
+    void childOrderChanged (jam::Properties& parent, int oldIndex, int newIndex) override;
 
     /** @brief Synchronizes `juce::ListBox` rows and selection with `Id::rebase`. */
     void setContent();

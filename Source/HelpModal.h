@@ -11,17 +11,14 @@
  * @class HelpModal
  * @brief Dimmed overlay displaying the scrollable History Explorer keyboard reference.
  */
-class HelpModal : public jam::Component,
-                  public jam::Model::Component<HelpModal>
+class HelpModal : public jam::Component
 {
 public:
     /**
-     * @brief Constructs the help modal bound to @p stateToUse.
-     * @param stateToUse  Root `TITModel::state` tree.
+     * @brief Constructs the help modal bound to @p propertiesToUse.
+     * @param propertiesToUse  Root `TITModel` properties tree.
      */
-    explicit HelpModal (juce::ValueTree stateToUse);
-
-    /** @brief Default destructor. */
+    explicit HelpModal (jam::Properties propertiesToUse);
     ~HelpModal() override = default;
 
     /**

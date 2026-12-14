@@ -11,8 +11,8 @@ jam::Size<float> BannerView::getCellSize()
     static constexpr float defaultCellWidth { 1.0f };
     static constexpr float defaultCellHeight { 2.0f };
 
-    const auto terminal { TITModel::getInstance()->state.getChildWithName (jam::Identifier::toType (Id::terminal).toJuceIdentifier()) };
-    const auto winsize { jam::TerminalWinsize::unpack (static_cast<int64_t> (terminal.getProperty (Id::winsize.toJuceIdentifier()))) };
+    const auto terminal { TITModel::getInstance()->getProperties().getChildWithName (jam::Identifier::toType (Id::terminal)) };
+    const auto winsize { jam::TerminalWinsize::unpack (jam::PropertyConvert::toInt64 (terminal.getProperty (Id::winsize))) };
     const auto hasPixels { winsize.cols > 0 and winsize.rows > 0 and winsize.pixelWidth > 0 and winsize.pixelHeight > 0 };
 
     return { hasPixels ? static_cast<float> (winsize.pixelWidth) / static_cast<float> (winsize.cols) : defaultCellWidth,
@@ -28,10 +28,10 @@ juce::Rectangle<int> BannerView::getImageBounds (jam::Size<float> cellSize) cons
     if (not target.isEmpty())
     {
         const auto [cellWidth, cellHeight] { cellSize };
-        const auto sidePixels { jam::Math::min (static_cast<float> (target.getWidth()) * cellWidth,
+        const auto sidePixels { std::min (static_cast<float> (target.getWidth()) * cellWidth,
                                             static_cast<float> (target.getHeight()) * cellHeight) };
-        const auto destCols { jam::Math::clip (jam::toInt (sidePixels / cellWidth), 1, target.getWidth()) };
-        const auto destRows { jam::Math::clip (jam::toInt (sidePixels / cellHeight), 1, target.getHeight()) };
+        const auto destCols { jam::clip (jam::toInt (sidePixels / cellWidth), 1, target.getWidth()) };
+        const auto destRows { jam::clip (jam::toInt (sidePixels / cellHeight), 1, target.getHeight()) };
 
         return target.withSizeKeepingCentre (destCols, destRows);
     }

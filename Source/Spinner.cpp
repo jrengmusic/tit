@@ -5,17 +5,14 @@ Spinner::Spinner()
 {
     setOpaque (false);
     setInterceptsMouseClicks (false, false);
-    value.addListener (this);
+    setProperty (Id::value, jam::PropertyValue { false });
+    getProperties().getValue (Id::value).addListener (this);
+    setVisible (false);
 }
 
 Spinner::~Spinner()
 {
-    value.removeListener (this);
-}
-
-juce::Value& Spinner::getValueObject() noexcept
-{
-    return value;
+    getProperties().getValue (Id::value).removeListener (this);
 }
 
 void Spinner::start()
@@ -35,9 +32,9 @@ void Spinner::paint (jam::Graphics& g)
     spinner.draw (g, getStyle(), getLocalBounds());
 }
 
-void Spinner::valueChanged (juce::Value& source)
+void Spinner::valueChanged (jam::Value& source)
 {
-    if (static_cast<bool> (source.getValue()))
+    if (jam::PropertyConvert::toBool (source.getValue()))
         start();
     else
         stop();

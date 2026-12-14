@@ -1,47 +1,48 @@
 #include "HistoryView.h"
+#include "TITModel.h"
 
-HistoryView::HistoryView (TITModel& modelToUse,
+HistoryView::HistoryView (jam::Properties properties,
                           jam::TerminalProcessor::Getters& patchGetters,
                           jam::Registry::Events& patchEvents)
-    : jam::MatrixComponent (modelToUse, modelToUse.state.getOrCreateChildWithName (jam::Identifier::toType (Id::historyMatrix).toJuceIdentifier(), nullptr))
-    , searchBar (modelToUse.state.getPropertyAsValue (Id::filterText.toJuceIdentifier(), nullptr))
-    , commitModal (modelToUse.state)
-    , helpModal (modelToUse.state)
+    : jam::MatrixComponent (properties.getOrCreateChildWithName (jam::Identifier::toType (Id::historyMatrix)))
+    , searchBar (properties.getPropertyAsValue (Id::filterText))
+    , commitModal (properties)
+    , helpModal (properties)
 {
     setOpaque (false);
     setWantsKeyboardFocus (true);
 
-    MatrixComponent::add (timelineUuid, std::make_unique<TimelinePane> (model, state, timelineUuid));
+    MatrixComponent::add (timelineUuid, std::make_unique<TimelinePane> (getProperties(), timelineUuid));
     setFocusedChild (timelineUuid);
     filesUuid = split (Id::right);
     setFocusedChild (timelineUuid);
-    model.state.setProperty (Id::focusedPane.toJuceIdentifier(), static_cast<int> (map::Pane::records), nullptr);
+    getProperties().getRoot().setProperty (Id::focusedPane, static_cast<int> (map::Pane::records));
 
-    MatrixComponent::add (viewerUuid, std::make_unique<ViewerPane> (model, state, viewerUuid, patchGetters, patchEvents));
-    state.removeChild (MatrixComponent::get (viewerUuid).getValueTree(), nullptr);
+    MatrixComponent::add (viewerUuid, std::make_unique<ViewerPane> (getProperties(), viewerUuid, patchGetters, patchEvents));
+    getProperties().removeChild (MatrixComponent::get (viewerUuid).getProperties());
 
     addChildComponent (searchBar);
     addChildComponent (commitModal);
     addChildComponent (helpModal);
 
     registerEvents();
-    model.state.addListener (this);
+    getProperties().getRoot().addListener (this);
     setPaneAssignments();
 }
 
 HistoryView::~HistoryView()
 {
-    model.state.removeListener (this);
+    getProperties().getRoot().removeListener (this);
 }
 
 std::unique_ptr<jam::OwnedComponent> HistoryView::createChild (jam::UUID uuid)
 {
-    return std::make_unique<FilesPane> (model, state, uuid);
+    return std::make_unique<FilesPane> (getProperties(), uuid);
 }
 
-std::unique_ptr<jam::OwnedComponent> HistoryView::createChild (const juce::ValueTree& row)
+std::unique_ptr<jam::OwnedComponent> HistoryView::createChild (const jam::Properties& row)
 {
-    return std::make_unique<FilesPane> (model, row);
+    return std::make_unique<FilesPane> (row);
 }
 
 void HistoryView::resized()
@@ -50,9 +51,10 @@ void HistoryView::resized()
 
     if (timelineUuid != jam::UUID::none() and filesUuid != jam::UUID::none() and viewerUuid != jam::UUID::none())
     {
+        const auto root { getProperties().getRoot() };
         const auto area { getLocalBounds() };
-        const auto isInspect { static_cast<int> (model.state.getProperty (Id::historyState.toJuceIdentifier(), static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect };
-        const auto isZoomed { static_cast<bool> (model.state.getProperty (Id::isZoomed.toJuceIdentifier(), false)) };
+        const auto isInspect { jam::PropertyConvert::toInt (root.getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect };
+        const auto isZoomed { jam::PropertyConvert::toBool (root.getProperty (Id::isZoomed, false)) };
         const auto isLeftFocused { isLeftPaneFocused() };
 
         auto& leftPane { static_cast<jam::PaneComponent&> (MatrixComponent::get (isInspect ? filesUuid : timelineUuid)) };
@@ -73,7 +75,7 @@ void HistoryView::resized()
             rightPane.setVisible (true);
         }
 
-        const auto isSearch { static_cast<int> (model.state.getProperty (Id::mode.toJuceIdentifier())) == map::EditorMode::search };
+        const auto isSearch { jam::PropertyConvert::toInt (root.getProperty (Id::mode)) == map::EditorMode::search };
 
         searchBar.setVisible (isSearch);
 
@@ -84,11 +86,11 @@ void HistoryView::resized()
             auto& activePane { isLeftFocused ? leftPane : rightPane };
             const auto target { getLocalArea (&activePane, activePane.getContentBounds()) };
 
-            searchBar.setBounds (target.withTop (jam::Math::max (target.getY(), target.getBottom() - rows)));
+            searchBar.setBounds (target.withTop (std::max (target.getY(), target.getBottom() - rows)));
             searchBar.toFront (false);
         }
 
-        const auto modal { static_cast<int> (model.state.getProperty (Id::activeModal.toJuceIdentifier(), static_cast<int> (map::HistoryModal::none))) };
+        const auto modal { jam::PropertyConvert::toInt (root.getProperty (Id::activeModal, static_cast<int> (map::HistoryModal::none))) };
 
         commitModal.setVisible (modal == map::HistoryModal::commitInspect);
         helpModal.setVisible (modal == map::HistoryModal::help);
@@ -128,95 +130,96 @@ void HistoryView::registerEvents()
     navigation.add (map::CommandId::historyShrinkLeft, [this] (int)
     {
         const auto& style { getStyle() };
-        setSplitProportion (-static_cast<float> (style.getMetric<int> (Id::splitStep)) / static_cast<float> (jam::Math::max (1, getWidth())));
+        setSplitProportion (-static_cast<float> (style.getMetric<int> (Id::splitStep)) / static_cast<float> (std::max (1, getWidth())));
     });
 
     navigation.add (map::CommandId::historyGrowLeft, [this] (int)
     {
         const auto& style { getStyle() };
-        setSplitProportion (static_cast<float> (style.getMetric<int> (Id::splitStep)) / static_cast<float> (jam::Math::max (1, getWidth())));
+        setSplitProportion (static_cast<float> (style.getMetric<int> (Id::splitStep)) / static_cast<float> (std::max (1, getWidth())));
     });
 
     navigation.add (map::CommandId::historyResetSplit, [this] (int) { resetSplitProportion(); });
 
-    events.add (Id::mode, [this] (const jam::Identifier&, juce::ValueTree&)
+    events.add (Id::mode, [this] (const jam::Identifier&, jam::Properties&)
     {
         resized();
         setFocus();
     });
 
-    events.add (Id::historyState, [this] (const jam::Identifier&, juce::ValueTree&)
+    events.add (Id::historyState, [this] (const jam::Identifier&, jam::Properties&)
     {
         setPaneAssignments();
         resized();
         setFocus();
     });
 
-    events.add (Id::isZoomed, [this] (const jam::Identifier&, juce::ValueTree&) { resized(); });
+    events.add (Id::isZoomed, [this] (const jam::Identifier&, jam::Properties&) { resized(); });
 
-    events.add (Id::activeModal, [this] (const jam::Identifier&, juce::ValueTree&)
+    events.add (Id::activeModal, [this] (const jam::Identifier&, jam::Properties&)
     {
         resized();
         setFocus();
     });
 
-    events.add (Id::focusedPane, [this] (const jam::Identifier&, juce::ValueTree&)
+    events.add (Id::focusedPane, [this] (const jam::Identifier&, jam::Properties&)
     {
         resized();
         setFocus();
     });
 
-    events.add (Id::selectedIndex, [this] (const jam::Identifier&, juce::ValueTree&) { setPaneTitles(); });
-    events.add (Id::isFullFileMode, [this] (const jam::Identifier&, juce::ValueTree&) { setPaneTitles(); });
-    events.add (Id::isSplitDiff, [this] (const jam::Identifier&, juce::ValueTree&) { setPaneTitles(); });
-    events.add (Id::isCompareMode, [this] (const jam::Identifier&, juce::ValueTree&) { setPaneTitles(); });
+    events.add (Id::selectedIndex, [this] (const jam::Identifier&, jam::Properties&) { setPaneTitles(); });
+    events.add (Id::isFullFileMode, [this] (const jam::Identifier&, jam::Properties&) { setPaneTitles(); });
+    events.add (Id::isSplitDiff, [this] (const jam::Identifier&, jam::Properties&) { setPaneTitles(); });
+    events.add (Id::isCompareMode, [this] (const jam::Identifier&, jam::Properties&) { setPaneTitles(); });
 
-    events.add (Id::navigationSeq, [this] (const jam::Identifier&, juce::ValueTree&)
+    events.add (Id::navigationSeq, [this] (const jam::Identifier&, jam::Properties&)
     {
-        const auto cmd { static_cast<int> (model.state.getProperty (Id::navigationCommand.toJuceIdentifier(), 0)) };
+        const auto cmd { jam::PropertyConvert::toInt (getProperties().getRoot().getProperty (Id::navigationCommand, 0)) };
 
         if (navigation.contains (cmd))
             navigation.get (cmd);
     });
 }
 
-void HistoryView::valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property)
+void HistoryView::propertyChanged (jam::Properties& tree, const jam::Identifier& property)
 {
-    jam::MatrixComponent::valueTreePropertyChanged (tree, property);
+    jam::MatrixComponent::propertyChanged (tree, property);
 
-    if (tree == state)
+    if (tree == getProperties())
     {
-        if (jam::Identifier { property } == Id::focusedPane)
+        if (property == Id::focusedPane)
         {
             const auto focusedUuid { getFocusedChild() };
             const auto nextPane { focusedUuid == timelineUuid ? static_cast<int> (map::Pane::records)
                                 : focusedUuid == filesUuid    ? static_cast<int> (map::Pane::files)
                                                               : static_cast<int> (map::Pane::text) };
+            auto root { getProperties().getRoot() };
 
             if (focusedUuid != jam::UUID::none()
-                and static_cast<int> (model.state.getProperty (Id::focusedPane.toJuceIdentifier(), static_cast<int> (map::Pane::records))) != nextPane)
-                model.state.setProperty (Id::focusedPane.toJuceIdentifier(), nextPane, nullptr);
+                and jam::PropertyConvert::toInt (root.getProperty (Id::focusedPane, static_cast<int> (map::Pane::records))) != nextPane)
+                root.setProperty (Id::focusedPane, nextPane);
         }
     }
-    else if (const jam::Identifier changedProperty { property }; events.contains (changedProperty))
+    else if (events.contains (property))
     {
-        events.get (changedProperty, tree);
+        events.get (property, tree);
     }
 }
 
 void HistoryView::setPaneAssignments()
 {
-    const auto isInspect { static_cast<int> (model.state.getProperty (Id::historyState.toJuceIdentifier(), static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect };
-    auto edge { state.getChild (0) };
+    const auto isInspect { jam::PropertyConvert::toInt (getProperties().getRoot().getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect };
+    auto edge { getProperties().getChild (0) };
 
-    if (edge.isValid() and edge.hasType (jam::Identifier::toType (Id::edge).toJuceIdentifier()))
+    if (edge.isValid() and edge.hasType (jam::Identifier::toType (Id::edge)))
     {
-        auto leftRow { MatrixComponent::get (isInspect ? filesUuid : timelineUuid).getValueTree() };
-        auto rightRow { MatrixComponent::get (isInspect ? viewerUuid : filesUuid).getValueTree() };
+        auto leftRow { MatrixComponent::get (isInspect ? filesUuid : timelineUuid).getProperties() };
+        auto rightRow { MatrixComponent::get (isInspect ? viewerUuid : filesUuid).getProperties() };
 
-        edge.removeAllChildren (nullptr);
-        edge.addChild (leftRow, jam::PaneEdge::headIndex, nullptr);
-        edge.addChild (rightRow, jam::PaneEdge::tailIndex, nullptr);
+        edge.removeAllChildren();
+        edge.addChild (leftRow, jam::PaneEdge::headIndex);
+        edge.addChild (rightRow, jam::PaneEdge::tailIndex);
     }
 
     setPaneTitles();
@@ -224,18 +227,19 @@ void HistoryView::setPaneAssignments()
 
 void HistoryView::setPaneTitles()
 {
-    const auto isInspect { static_cast<int> (model.state.getProperty (Id::historyState.toJuceIdentifier(), static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect };
-    const auto commit { TITModel::getActiveCommit (model.state) };
-    const jam::String sha { commit.isValid() ? commit.getProperty (Id::shortHash.toJuceIdentifier()).toString() : juce::String {} };
+    const auto root { getProperties().getRoot() };
+    const auto isInspect { jam::PropertyConvert::toInt (root.getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect };
+    const auto commit { TITModel::getActiveCommit (root) };
+    const auto sha { commit.isValid() ? jam::PropertyConvert::toString (commit.getProperty (Id::shortHash)) : jam::String {} };
     auto& leftPane { MatrixComponent::get (isInspect ? filesUuid : timelineUuid) };
     auto& rightPane { MatrixComponent::get (isInspect ? viewerUuid : filesUuid) };
 
     if (isInspect)
     {
-        const auto file { TITModel::getActiveFile (model.state) };
-        const jam::String path { file.isValid() ? file.getProperty (Id::id.toJuceIdentifier()).toString() : juce::String {} };
-        const auto isFull { static_cast<bool> (model.state.getProperty (Id::isFullFileMode.toJuceIdentifier(), false)) };
-        const auto hasSplit { model.state.getProperty (Id::splitPreviewText.toJuceIdentifier()).toString().isNotEmpty() };
+        const auto file { TITModel::getActiveFile (root) };
+        const auto path { file.isValid() ? jam::PropertyConvert::toString (file.getProperty (Id::id)) : jam::String {} };
+        const auto isFull { jam::PropertyConvert::toBool (root.getProperty (Id::isFullFileMode, false)) };
+        const auto hasSplit { jam::PropertyConvert::toString (root.getProperty (Id::splitPreviewText)).isNotEmpty() };
         const std::string_view badge { isFull ? text::Reading::fullFileBadge
                                   : hasSplit ? text::Reading::splitDiffBadge
                                              : text::Reading::inlineDiffBadge };
@@ -261,8 +265,9 @@ void HistoryView::setFocus()
 {
     if (isShowing())
     {
-        const auto modal { static_cast<int> (model.state.getProperty (Id::activeModal.toJuceIdentifier(), static_cast<int> (map::HistoryModal::none))) };
-        const auto isSearch { static_cast<int> (model.state.getProperty (Id::mode.toJuceIdentifier())) == map::EditorMode::search };
+        const auto root { getProperties().getRoot() };
+        const auto modal { jam::PropertyConvert::toInt (root.getProperty (Id::activeModal, static_cast<int> (map::HistoryModal::none))) };
+        const auto isSearch { jam::PropertyConvert::toInt (root.getProperty (Id::mode)) == map::EditorMode::search };
         auto* overlay { modal == map::HistoryModal::commitInspect ? static_cast<jam::Component*> (&commitModal)
                       : modal == map::HistoryModal::help          ? static_cast<jam::Component*> (&helpModal)
                       : isSearch                                  ? static_cast<jam::Component*> (&searchBar)
@@ -274,7 +279,7 @@ void HistoryView::setFocus()
         }
         else if (timelineUuid != jam::UUID::none() and filesUuid != jam::UUID::none() and viewerUuid != jam::UUID::none())
         {
-            const auto focused { static_cast<int> (model.state.getProperty (Id::focusedPane.toJuceIdentifier(), static_cast<int> (map::Pane::records))) };
+            const auto focused { jam::PropertyConvert::toInt (root.getProperty (Id::focusedPane, static_cast<int> (map::Pane::records))) };
             const auto targetUuid { focused == map::Pane::records ? timelineUuid
                                   : focused == map::Pane::files   ? filesUuid
                                                                   : viewerUuid };
@@ -287,29 +292,30 @@ void HistoryView::setFocus()
 
 bool HistoryView::isLeftPaneFocused() const noexcept
 {
-    const auto isInspect { static_cast<int> (model.state.getProperty (Id::historyState.toJuceIdentifier(), static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect };
-    const auto focused { static_cast<int> (model.state.getProperty (Id::focusedPane.toJuceIdentifier(), static_cast<int> (map::Pane::records))) };
+    const auto root { getProperties().getRoot() };
+    const auto isInspect { jam::PropertyConvert::toInt (root.getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect };
+    const auto focused { jam::PropertyConvert::toInt (root.getProperty (Id::focusedPane, static_cast<int> (map::Pane::records))) };
 
     return (isInspect and focused == map::Pane::files) or (not isInspect and focused == map::Pane::records);
 }
 
 void HistoryView::setSplitProportion (float delta)
 {
-    if (auto edge { state.getChild (0) }; edge.isValid() and edge.hasProperty (Id::proportions.toJuceIdentifier()))
+    if (auto edge { getProperties().getChild (0) }; edge.isValid() and edge.hasProperty (Id::proportions))
     {
         const auto& style { getStyle() };
-        const auto totalWidth { static_cast<float> (jam::Math::max (1, getWidth())) };
+        const auto totalWidth { static_cast<float> (std::max (1, getWidth())) };
         const auto minRatio { static_cast<float> (style.getMetric<int> (Id::minLeftWidth)) / totalWidth };
-        const auto maxRatio { jam::Math::max (minRatio, 1.0f - static_cast<float> (style.getMetric<int> (Id::minRightWidth)) / totalWidth) };
-        const auto current { static_cast<float> (edge.getProperty (Id::proportions.toJuceIdentifier())) };
-        const auto next { jam::Math::clip (current + delta, minRatio, maxRatio) };
+        const auto maxRatio { std::max (minRatio, 1.0f - static_cast<float> (style.getMetric<int> (Id::minRightWidth)) / totalWidth) };
+        const auto current { jam::PropertyConvert::toFloat (edge.getProperty (Id::proportions)) };
+        const auto next { jam::clip (current + delta, minRatio, maxRatio) };
 
-        edge.setProperty (Id::proportions.toJuceIdentifier(), next, nullptr);
+        edge.setProperty (Id::proportions, static_cast<double> (next));
     }
 }
 
 void HistoryView::resetSplitProportion()
 {
-    if (auto edge { state.getChild (0) }; edge.isValid() and edge.hasProperty (Id::proportions.toJuceIdentifier()))
-        edge.setProperty (Id::proportions.toJuceIdentifier(), defaultProportion, nullptr);
+    if (auto edge { getProperties().getChild (0) }; edge.isValid() and edge.hasProperty (Id::proportions))
+        edge.setProperty (Id::proportions, static_cast<double> (defaultProportion));
 }

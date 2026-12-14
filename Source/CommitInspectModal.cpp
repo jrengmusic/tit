@@ -1,19 +1,20 @@
 #include "CommitInspectModal.h"
+#include "TITModel.h"
 #include "TITStyle.h"
 
-CommitInspectModal::CommitInspectModal (juce::ValueTree stateToUse)
-    : jam::Model::Component<CommitInspectModal> (stateToUse)
+CommitInspectModal::CommitInspectModal (jam::Properties propertiesToUse)
 {
+    setProperties (propertiesToUse);
     setWantsKeyboardFocus (true);
     reader.setDefaultMode (map::EditorMode::reader);
     reader.setMode (map::EditorMode::reader);
     addAndMakeVisible (reader);
-    state.addListener (this);
+    getProperties().addListener (this);
 }
 
 CommitInspectModal::~CommitInspectModal()
 {
-    state.removeListener (this);
+    getProperties().removeListener (this);
 }
 
 void CommitInspectModal::paint (jam::Graphics& g)
@@ -40,52 +41,54 @@ bool CommitInspectModal::keyPressed (const jam::KeyPress& key)
 {
     const auto ch { key.getTextCharacter() };
     const auto code { key.getKeyCode() };
+    auto root { getProperties() };
 
     if (code == jam::KeyPress::escapeKey or ch == Chars::lowerQ or ch == Chars::upperK)
     {
-        state.setProperty (Id::activeModal.toJuceIdentifier(), static_cast<int> (map::HistoryModal::none), nullptr);
+        root.setProperty (Id::activeModal, static_cast<int> (map::HistoryModal::none));
         return true;
     }
 
-    if (const auto commit { TITModel::getActiveCommit (state) }; commit.isValid())
+    if (const auto commit { TITModel::getActiveCommit (root) }; commit.isValid())
     {
         if (ch == Chars::lowerY)
         {
-            state.setProperty (Id::clipboardText.toJuceIdentifier(), commit.getProperty (Id::shortHash.toJuceIdentifier()).toString(), nullptr);
+            root.setProperty (Id::clipboardText, jam::PropertyConvert::toString (commit.getProperty (Id::shortHash)));
             return true;
         }
 
         if (ch == Chars::upperY)
         {
-            state.setProperty (Id::clipboardText.toJuceIdentifier(), commit.getProperty (Id::id.toJuceIdentifier()).toString(), nullptr);
+            root.setProperty (Id::clipboardText, jam::PropertyConvert::toString (commit.getProperty (Id::id)));
             return true;
         }
     }
 
     return false;
 }
-void CommitInspectModal::valueTreePropertyChanged (juce::ValueTree&, const juce::Identifier& property)
+
+void CommitInspectModal::propertyChanged (jam::Properties&, const jam::Identifier& property)
 {
-    if (jam::Identifier { property } == Id::activeModal and static_cast<int> (state.getProperty (Id::activeModal.toJuceIdentifier(), 0)) == map::HistoryModal::commitInspect)
+    if (property == Id::activeModal and jam::PropertyConvert::toInt (getProperties().getProperty (Id::activeModal, 0)) == map::HistoryModal::commitInspect)
         setContent();
 }
 
 void CommitInspectModal::setContent()
 {
-    const auto commit { TITModel::getActiveCommit (state) };
+    const auto commit { TITModel::getActiveCommit (getProperties()) };
     jam::Strings lines;
-    const jam::String hash { commit.getProperty (Id::id.toJuceIdentifier()).toString() };
-    const jam::String parents { commit.getProperty (Id::parents.toJuceIdentifier()).toString() };
-    const jam::String author { commit.getProperty (Id::author.toJuceIdentifier()).toString() };
-    const jam::String email { commit.getProperty (Id::email.toJuceIdentifier()).toString() };
-    const jam::String isoDate { commit.getProperty (Id::isoDate.toJuceIdentifier()).toString() };
-    const jam::String relDate { commit.getProperty (Id::relativeDate.toJuceIdentifier()).toString() };
-    const jam::String refs { commit.getProperty (Id::refs.toJuceIdentifier()).toString() };
-    const jam::String subject { commit.getProperty (Id::subject.toJuceIdentifier()).toString() };
-    const jam::String body { commit.getProperty (Id::body.toJuceIdentifier()).toString() };
-    const auto filesChanged { static_cast<int> (commit.getProperty (Id::filesChanged.toJuceIdentifier(), 0)) };
-    const auto insertions { static_cast<int> (commit.getProperty (Id::insertions.toJuceIdentifier(), 0)) };
-    const auto deletions { static_cast<int> (commit.getProperty (Id::deletions.toJuceIdentifier(), 0)) };
+    const auto hash { jam::PropertyConvert::toString (commit.getProperty (Id::id)) };
+    const auto parents { jam::PropertyConvert::toString (commit.getProperty (Id::parents)) };
+    const auto author { jam::PropertyConvert::toString (commit.getProperty (Id::author)) };
+    const auto email { jam::PropertyConvert::toString (commit.getProperty (Id::email)) };
+    const auto isoDate { jam::PropertyConvert::toString (commit.getProperty (Id::isoDate)) };
+    const auto relDate { jam::PropertyConvert::toString (commit.getProperty (Id::relativeDate)) };
+    const auto refs { jam::PropertyConvert::toString (commit.getProperty (Id::refs)) };
+    const auto subject { jam::PropertyConvert::toString (commit.getProperty (Id::subject)) };
+    const auto body { jam::PropertyConvert::toString (commit.getProperty (Id::body)) };
+    const auto filesChanged { jam::PropertyConvert::toInt (commit.getProperty (Id::filesChanged, 0)) };
+    const auto insertions { jam::PropertyConvert::toInt (commit.getProperty (Id::insertions, 0)) };
+    const auto deletions { jam::PropertyConvert::toInt (commit.getProperty (Id::deletions, 0)) };
 
     lines.add (jam::String { "Commit:  " } + (hash.isNotEmpty() ? hash + "  [y: Copy]" : jam::String { text::Reading::unsavedBadge }));
 
@@ -97,7 +100,7 @@ void CommitInspectModal::setContent()
 
     jam::String separatorLine;
 
-    for (int count { 0 }; count < separatorLength; ++count)
+    for (int index { 0 }; index < separatorLength; ++index)
         separatorLine += text::Header::separator;
 
     lines.add (separatorLine);

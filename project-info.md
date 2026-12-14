@@ -209,12 +209,12 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 
 ## include
 
-+------------+----------------------------------------------------------+-------------------------------------------+
-| name       | value                                                    | description                               |
-+============+==========================================================+===========================================+
-| userModule | @user-module                                             | User module root, for #include resolution |
-| generated  | @generated                                               | Generated headers                         |
-+------------+----------------------------------------------------------+-------------------------------------------+
++------------+--------------+-------------------------------------------+
+| name       | value        | description                               |
++============+==============+===========================================+
+| userModule | @user-module | User module root, for #include resolution |
+| generated  | @generated   | Generated headers                         |
++------------+--------------+-------------------------------------------+
 
 ## help
 

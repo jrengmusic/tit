@@ -1,9 +1,10 @@
 #include "ViewerPane.h"
+#include "TITModel.h"
 
-ViewerPane::ViewerPane (jam::Model& modelToUse, juce::ValueTree parentState, jam::UUID uuid,
+ViewerPane::ViewerPane (jam::Properties parentState, jam::UUID uuid,
                         jam::TerminalProcessor::Getters& patchGetters, jam::Registry::Events& patchEvents)
-    : jam::PaneComponent (modelToUse, parentState, jam::Identifier::toType (Id::history), uuid)
-    , consoleView (modelToUse.state.getChildWithName (jam::Identifier::toType (Id::patch).toJuceIdentifier()), patchGetters, patchEvents)
+    : jam::PaneComponent (parentState, jam::Identifier::toType (Id::history), uuid)
+    , consoleView (parentState.getRoot().getChildWithName (jam::Identifier::toType (Id::patch)), patchGetters, patchEvents)
 {
     setWantsKeyboardFocus (true);
     consoleView.setMode (map::EditorMode::reader);
@@ -12,38 +13,39 @@ ViewerPane::ViewerPane (jam::Model& modelToUse, juce::ValueTree parentState, jam
     addAndMakeVisible (consoleView);
     addChildComponent (splitEditor);
     registerEvents();
-    model.state.addListener (this);
+    getProperties().getRoot().addListener (this);
 }
 
 ViewerPane::~ViewerPane()
 {
-    model.state.removeListener (this);
+    getProperties().getRoot().removeListener (this);
 }
 
 void ViewerPane::paint (jam::Graphics& g)
 {
     jam::PaneComponent::paint (g);
 
+    const auto root { getProperties().getRoot() };
     auto inner { getContentBounds() };
-    const auto file { TITModel::getActiveFile (model.state) };
-    const jam::String oldPath { file.isValid() ? file.getProperty (Id::oldPath.toJuceIdentifier()).toString() : juce::String {} };
+    const auto file { TITModel::getActiveFile (root) };
+    const auto oldPath { file.isValid() ? jam::PropertyConvert::toString (file.getProperty (Id::oldPath)) : jam::String {} };
 
     if (oldPath.isNotEmpty() and inner.getHeight() > 1)
     {
         const auto renameBanner { inner.removeFromTop (1) };
 
         g.setColour (findColour (map::ColourId::paneComponentFocusedOutlineColourId));
-        g.drawText (oldPath + text::Reading::renamedArrow + jam::String { file.getProperty (Id::id.toJuceIdentifier()).toString() },
+        g.drawText (oldPath + text::Reading::renamedArrow + jam::PropertyConvert::toString (file.getProperty (Id::id)),
                     renameBanner.toFloat(), juce::Justification::centredLeft, true);
     }
 
-    const auto stub { model.state.getChildWithName (jam::Identifier::toType (Id::metadataStub).toJuceIdentifier()) };
+    const auto stub { root.getChildWithName (jam::Identifier::toType (Id::metadataStub)) };
     const auto& style { getStyle() };
     const auto cardHeight { style.getMetric<int> (Id::metadataCardHeight) };
 
-    if (static_cast<bool> (stub.getProperty (Id::isActive.toJuceIdentifier(), false)) and inner.getHeight() >= cardHeight)
+    if (jam::PropertyConvert::toBool (stub.getProperty (Id::isActive, false)) and inner.getHeight() >= cardHeight)
     {
-        const auto cardWidth { jam::Math::min (inner.getWidth(), style.getMetric<int> (Id::menuWidth)) };
+        const auto cardWidth { std::min (inner.getWidth(), style.getMetric<int> (Id::menuWidth)) };
         const auto card { inner.withSizeKeepingCentre (cardWidth, cardHeight) };
 
         g.setColour (findColour (map::ColourId::alertWindowBackgroundColourId));
@@ -54,11 +56,11 @@ void ViewerPane::paint (jam::Graphics& g)
         auto textArea { card.reduced (style.getMetric<int> (Id::metadataCardPaddingHorizontal), style.getMetric<int> (Id::metadataCardPaddingVertical)) };
 
         g.setColour (findColour (map::ColourId::markdownTableHeaderColourId));
-        g.drawText (jam::String { stub.getProperty (Id::badge.toJuceIdentifier()).toString() }, textArea.removeFromTop (1).toFloat(), juce::Justification::centred, true);
+        g.drawText (jam::PropertyConvert::toString (stub.getProperty (Id::badge)), textArea.removeFromTop (1).toFloat(), juce::Justification::centred, true);
         g.setColour (findColour (map::ColourId::popupMenuTextColourId));
-        g.drawText (jam::String { stub.getProperty (Id::path.toJuceIdentifier()).toString() }, textArea.removeFromTop (1).toFloat(), juce::Justification::centred, true);
+        g.drawText (jam::PropertyConvert::toString (stub.getProperty (Id::path)), textArea.removeFromTop (1).toFloat(), juce::Justification::centred, true);
         g.setColour (findColour (map::ColourId::paneComponentOutlineColourId));
-        g.drawText (jam::String { stub.getProperty (Id::fileType.toJuceIdentifier()).toString() } + "  " + jam::String { stub.getProperty (Id::sizeInfo.toJuceIdentifier()).toString() },
+        g.drawText (jam::PropertyConvert::toString (stub.getProperty (Id::fileType)) + "  " + jam::PropertyConvert::toString (stub.getProperty (Id::sizeInfo)),
                     textArea.removeFromTop (1).toFloat(), juce::Justification::centred, true);
     }
 }
@@ -67,17 +69,18 @@ void ViewerPane::resized()
 {
     jam::PaneComponent::resized();
 
+    auto root { getProperties().getRoot() };
     auto inner { getContentBounds() };
-    const auto file { TITModel::getActiveFile (model.state) };
+    const auto file { TITModel::getActiveFile (root) };
 
-    if (file.isValid() and file.getProperty (Id::oldPath.toJuceIdentifier()).toString().isNotEmpty() and inner.getHeight() > 1)
+    if (file.isValid() and jam::PropertyConvert::toString (file.getProperty (Id::oldPath)).isNotEmpty() and inner.getHeight() > 1)
         inner.removeFromTop (1);
 
     consoleView.setBounds (inner);
     splitEditor.setBounds (inner);
 
-    if (static_cast<int> (model.state.getProperty (Id::viewerWidth.toJuceIdentifier(), 0)) != inner.getWidth())
-        model.state.setProperty (Id::viewerWidth.toJuceIdentifier(), inner.getWidth(), nullptr);
+    if (jam::PropertyConvert::toInt (root.getProperty (Id::viewerWidth, 0)) != inner.getWidth())
+        root.setProperty (Id::viewerWidth, inner.getWidth());
 }
 
 void ViewerPane::focusGained (jam::Component::FocusChangeType cause)
@@ -96,10 +99,11 @@ void ViewerPane::mouseDown (const jam::MouseEvent& event)
 
     if (event.y < getContentBounds().getY() and event.mods.isLeftButtonDown())
     {
-        const auto commit { TITModel::getActiveCommit (model.state) };
+        auto root { getProperties().getRoot() };
+        const auto commit { TITModel::getActiveCommit (root) };
 
         if (commit.isValid())
-            model.state.setProperty (Id::clipboardText.toJuceIdentifier(), commit.getProperty (Id::shortHash.toJuceIdentifier()).toString(), nullptr);
+            root.setProperty (Id::clipboardText, jam::PropertyConvert::toString (commit.getProperty (Id::shortHash)));
     }
 }
 
@@ -107,14 +111,14 @@ void ViewerPane::registerEvents()
 {
     navigation.add (map::CommandId::historyNextHunk, [this] (int) { jumpToPattern ("@@", 1); });
     navigation.add (map::CommandId::historyPrevHunk, [this] (int) { jumpToPattern ("@@", -1); });
-    navigation.add (map::CommandId::historyNextMatch, [this] (int) { jumpToPattern (jam::String { model.state.getProperty (Id::filterText.toJuceIdentifier()).toString() }, 1); });
-    navigation.add (map::CommandId::historyPrevMatch, [this] (int) { jumpToPattern (jam::String { model.state.getProperty (Id::filterText.toJuceIdentifier()).toString() }, -1); });
+    navigation.add (map::CommandId::historyNextMatch, [this] (int) { jumpToPattern (jam::PropertyConvert::toString (getProperties().getRoot().getProperty (Id::filterText)), 1); });
+    navigation.add (map::CommandId::historyPrevMatch, [this] (int) { jumpToPattern (jam::PropertyConvert::toString (getProperties().getRoot().getProperty (Id::filterText)), -1); });
 
-    events.add (Id::isActive, [this] (const jam::Identifier&, juce::ValueTree&) { setEditors(); });
+    events.add (Id::isActive, [this] (const jam::Identifier&, jam::Properties&) { setEditors(); });
 
-    events.add (Id::splitPreviewText, [this] (const jam::Identifier&, juce::ValueTree&)
+    events.add (Id::splitPreviewText, [this] (const jam::Identifier&, jam::Properties&)
     {
-        const jam::String text { model.state.getProperty (Id::splitPreviewText.toJuceIdentifier()).toString() };
+        const auto text { jam::PropertyConvert::toString (getProperties().getRoot().getProperty (Id::splitPreviewText)) };
 
         if (text.isNotEmpty())
         {
@@ -130,11 +134,13 @@ void ViewerPane::registerEvents()
         setEditors();
     });
 
-    events.add (Id::navigationSeq, [this] (const jam::Identifier&, juce::ValueTree&)
+    events.add (Id::navigationSeq, [this] (const jam::Identifier&, jam::Properties&)
     {
-        if (static_cast<int> (model.state.getProperty (Id::focusedPane.toJuceIdentifier())) == map::Pane::text)
+        const auto root { getProperties().getRoot() };
+
+        if (jam::PropertyConvert::toInt (root.getProperty (Id::focusedPane)) == map::Pane::text)
         {
-            const auto cmd { static_cast<int> (model.state.getProperty (Id::navigationCommand.toJuceIdentifier(), 0)) };
+            const auto cmd { jam::PropertyConvert::toInt (root.getProperty (Id::navigationCommand, 0)) };
 
             if (navigation.contains (cmd))
                 navigation.get (cmd);
@@ -142,16 +148,17 @@ void ViewerPane::registerEvents()
     });
 }
 
-void ViewerPane::valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property)
+void ViewerPane::propertyChanged (jam::Properties& tree, const jam::Identifier& property)
 {
-    if (const jam::Identifier changedProperty { property }; events.contains (changedProperty))
-        events.get (changedProperty, tree);
+    if (events.contains (property))
+        events.get (property, tree);
 }
 
 void ViewerPane::setEditors()
 {
-    const auto isStub { static_cast<bool> (model.state.getChildWithName (jam::Identifier::toType (Id::metadataStub).toJuceIdentifier()).getProperty (Id::isActive.toJuceIdentifier(), false)) };
-    const auto hasSplit { model.state.getProperty (Id::splitPreviewText.toJuceIdentifier()).toString().isNotEmpty() };
+    const auto root { getProperties().getRoot() };
+    const auto isStub { jam::PropertyConvert::toBool (root.getChildWithName (jam::Identifier::toType (Id::metadataStub)).getProperty (Id::isActive, false)) };
+    const auto hasSplit { jam::PropertyConvert::toString (root.getProperty (Id::splitPreviewText)).isNotEmpty() };
 
     consoleView.setVisible (not isStub and not hasSplit);
     splitEditor.setVisible (not isStub and hasSplit);
@@ -162,7 +169,7 @@ void ViewerPane::jumpToPattern (std::string_view needle, int direction)
 {
     if (not needle.empty())
     {
-        const auto lines { jam::Strings::fromLines (jam::String { model.state.getProperty (Id::splitPreviewText.toJuceIdentifier()).toString() }) };
+        const auto lines { jam::Strings::fromLines (jam::PropertyConvert::toString (getProperties().getRoot().getProperty (Id::splitPreviewText))) };
 
         if (lines.size() > 0)
         {

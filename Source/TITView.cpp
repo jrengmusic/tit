@@ -3,19 +3,19 @@
 
 TITView::TITView (TITProcessor& processorToUse)
     : jam::TerminalView (processorToUse)
-    , consolePane (*TITModel::getInstance(), state.getChildWithName (jam::Identifier::toType (Id::console).toJuceIdentifier()))
-    , consoleView (state.getChildWithName (jam::Identifier::toType (Id::console).toJuceIdentifier()),
+    , consolePane (getProperties().getChildWithName (jam::Identifier::toType (Id::console)))
+    , consoleView (getProperties().getChildWithName (jam::Identifier::toType (Id::console)),
                    processorToUse.getConsoleGetters(),
                    processorToUse.getConsoleEvents())
-    , inputView (*TITModel::getInstance())
-    , remoteInputView (*TITModel::getInstance(), Id::remoteUrl)
-    , historyView (*TITModel::getInstance(), processorToUse.getPatchGetters(), processorToUse.getPatchEvents())
-    , branchView (*TITModel::getInstance())
-    , conflictView (*TITModel::getInstance(),
+    , inputView (getProperties())
+    , remoteInputView (getProperties(), Id::remoteUrl)
+    , historyView (getProperties(), processorToUse.getPatchGetters(), processorToUse.getPatchEvents())
+    , branchView (getProperties())
+    , conflictView (getProperties(),
                     { processorToUse.getVersionGetters (0), processorToUse.getVersionGetters (1), processorToUse.getVersionGetters (2) },
                     { processorToUse.getVersionEvents (0), processorToUse.getVersionEvents (1), processorToUse.getVersionEvents (2) })
-    , rebaseView (*TITModel::getInstance())
-    , setupWizardView (*TITModel::getInstance())
+    , rebaseView (getProperties())
+    , setupWizardView (getProperties())
 {
     TITStyle::registerStyle (getStyle());
 
@@ -33,17 +33,17 @@ TITView::TITView (TITProcessor& processorToUse)
     registerEvents();
     commandManager->registerAllCommandsForTarget (this);
     setKeys();
-    watchDirectory (ConfigModel::getConfigFile ({}));
+    watchDirectory (juce::File { ConfigModel::getConfigFile ({}).getFullPathName().toJuceString() });
 
     if (const auto layout { jam::HtmlDocument::getOrCreate (files::panelLayout) }; layout != nullptr)
     {
-        panel = jam::ViewPanel::create (state, *layout);
+        panel = jam::ViewPanel::create (getProperties(), *layout);
         addAndMakeVisible (*panel);
     }
 
     if (const auto layout { jam::HtmlDocument::getOrCreate (files::viewLayout) }; layout != nullptr)
     {
-        editor = jam::ViewPanel::create (state, *layout);
+        editor = jam::ViewPanel::create (getProperties(), *layout);
         addAndMakeVisible (*editor);
     }
 
@@ -58,8 +58,8 @@ TITView::TITView (TITProcessor& processorToUse)
     addChildComponent (rebaseView);
     addChildComponent (setupWizardView);
 
-    const auto git { state.getChildWithName (jam::Identifier::toType (Id::git).toJuceIdentifier()) };
-    setHeaderRowsVisible (static_cast<int> (git.getProperty (Id::operation.toJuceIdentifier())) != map::Operation::notRepo);
+    const auto git { getProperties().getChildWithName (jam::Identifier::toType (Id::git)) };
+    setHeaderRowsVisible (jam::PropertyConvert::toInt (git.getProperty (Id::operation)) != map::Operation::notRepo);
 }
 
 void TITView::paint (jam::Graphics& g)
@@ -100,7 +100,7 @@ void TITView::resized()
         editor->setBounds (contentBounds);
 
     const auto singleLineInputRows { getStyle().getMetric<int> (Id::singleLineInputRows) };
-    const auto mode { static_cast<int> (state.getProperty (Id::mode.toJuceIdentifier())) };
+    const auto mode { jam::PropertyConvert::toInt (getProperties().getProperty (Id::mode)) };
     consolePane.setBounds (contentBounds);
     consoleView.setBounds (consolePane.getContentBounds());
     if (mode == map::EditorMode::initialBranchName)
@@ -144,11 +144,13 @@ void TITView::focusDefaultChild()
             target->grabKeyboardFocus();
     }
 }
+
 bool TITView::keyPressed (const jam::KeyPress& key)
 {
-    state.setProperty (Id::lastActivity.toJuceIdentifier(), juce::Time::currentTimeMillis(), nullptr);
+    auto root { getProperties() };
+    root.setProperty (Id::lastActivity, static_cast<int64_t> (juce::Time::currentTimeMillis()));
 
-    if (static_cast<int> (state.getProperty (Id::mode.toJuceIdentifier())) == map::EditorMode::initialBranchName)
+    if (jam::PropertyConvert::toInt (root.getProperty (Id::mode)) == map::EditorMode::initialBranchName)
     {
         const auto code { key.getKeyCode() };
 
@@ -195,7 +197,7 @@ void TITView::getAllCommands (juce::Array<juce::CommandID>& commands)
 
 void TITView::getCommandInfo (juce::CommandID commandID, juce::ApplicationCommandInfo& result)
 {
-    jam::CommandManager::setInfo (result, jam::String { commandIds->get (commandID).toString() });
+    jam::CommandManager::setInfo (result, commandIds->get (commandID).toString());
     result.setActive (static_cast<TITProcessor&> (processor).isCommandActive (commandID));
 }
 
@@ -218,23 +220,23 @@ bool TITView::perform (const InvocationInfo& info)
 
 void TITView::showMessageBox()
 {
-    const auto confirmation { state.getChildWithName (jam::Identifier::toType (Id::confirmation).toJuceIdentifier()) };
+    const auto confirmation { getProperties().getChildWithName (jam::Identifier::toType (Id::confirmation)) };
 
     if (confirmation.isValid())
     {
-        const jam::String title { confirmation.getProperty (Id::title.toJuceIdentifier()).toString() };
-        const jam::String description { confirmation.getProperty (Id::description.toJuceIdentifier()).toString() };
-        const jam::String yes { confirmation.getProperty (Id::yes.toJuceIdentifier()).toString() };
-        const jam::String no { confirmation.getProperty (Id::no.toJuceIdentifier()).toString() };
+        const auto title { jam::PropertyConvert::toString (confirmation.getProperty (Id::title)) };
+        const auto description { jam::PropertyConvert::toString (confirmation.getProperty (Id::description)) };
+        const auto yes { jam::PropertyConvert::toString (confirmation.getProperty (Id::yes)) };
+        const auto no { jam::PropertyConvert::toString (confirmation.getProperty (Id::no)) };
         auto onFinished = [this] (int result)
         {
             static_cast<TITProcessor&> (processor).modalStateFinished (result);
             grabKeyboardFocus();
         };
 
-        if (confirmation.hasProperty (Id::cancel.toJuceIdentifier()))
+        if (confirmation.hasProperty (Id::cancel))
         {
-            const jam::String cancel { confirmation.getProperty (Id::cancel.toJuceIdentifier()).toString() };
+            const auto cancel { jam::PropertyConvert::toString (confirmation.getProperty (Id::cancel)) };
             messageBox = jam::MessageBox::showScopedYesNoCancelBox (title,
                                                                     description,
                                                                     yes,
@@ -243,7 +245,7 @@ void TITView::showMessageBox()
                                                                     *this,
                                                                     std::move (onFinished));
         }
-        else if (confirmation.hasProperty (Id::no.toJuceIdentifier()))
+        else if (confirmation.hasProperty (Id::no))
         {
             messageBox = jam::MessageBox::showScopedYesNoBox (title,
                                                               description,
@@ -271,18 +273,19 @@ bool TITView::isSpaceAvailable() const
 
 void TITView::registerEvents()
 {
-    events.add (Id::operation, [this] (const jam::Identifier&, juce::ValueTree& tree)
+    events.add (Id::operation, [this] (const jam::Identifier&, jam::Properties& tree)
     {
-        if (tree.hasType (jam::Identifier::toType (Id::git).toJuceIdentifier()))
+        if (tree.hasType (jam::Identifier::toType (Id::git)))
         {
-            setHeaderRowsVisible (static_cast<int> (tree.getProperty (Id::operation.toJuceIdentifier())) != map::Operation::notRepo);
+            setHeaderRowsVisible (jam::PropertyConvert::toInt (tree.getProperty (Id::operation)) != map::Operation::notRepo);
             resized();
         }
     });
 
-    events.add (Id::mode, [this] (const jam::Identifier&, juce::ValueTree&)
+    events.add (Id::mode, [this] (const jam::Identifier&, jam::Properties&)
     {
-        const auto mode { static_cast<int> (state.getProperty (Id::mode.toJuceIdentifier())) };
+        auto root { getProperties() };
+        const auto mode { jam::PropertyConvert::toInt (root.getProperty (Id::mode)) };
 
         if (mode == map::EditorMode::confirmation)
         {
@@ -300,19 +303,19 @@ void TITView::registerEvents()
                 { map::EditorMode::repositoryUrl, text::Repository::repositoryUrl },
                 { map::EditorMode::remoteUrl, text::Repository::remoteUrl },
             };
-            const auto command { static_cast<juce::CommandID> (static_cast<int> (state.getProperty (Id::command.toJuceIdentifier()))) };
+            const auto command { static_cast<juce::CommandID> (jam::PropertyConvert::toInt (root.getProperty (Id::command))) };
             const auto label { mode == map::EditorMode::remoteUrl and command == map::CommandId::switchRemote
                                    ? text::Repository::newRemoteUrl
                                    : inputLabels.at (mode) };
 
             inputView.setTopLeftLabel (label);
-            inputView.setDocument (jam::String { state.getProperty (Id::text.toJuceIdentifier()).toString() },
+            inputView.setDocument (jam::PropertyConvert::toString (root.getProperty (Id::text)),
                                    isSingleLineInputMode (mode) ? map::EditorMode::prompt : map::EditorMode::insert);
 
             if (mode == map::EditorMode::initialBranchName)
             {
                 remoteInputView.setTopLeftLabel (text::Repository::remoteUrlOptional);
-                remoteInputView.setDocument (jam::String { state.getProperty (Id::remoteUrl.toJuceIdentifier()).toString() }, map::EditorMode::prompt);
+                remoteInputView.setDocument (jam::PropertyConvert::toString (root.getProperty (Id::remoteUrl)), map::EditorMode::prompt);
             }
 
             resized();
@@ -320,9 +323,9 @@ void TITView::registerEvents()
         else
         {
             if (mode == map::EditorMode::history or mode == map::EditorMode::branchPicker)
-                state.setProperty (Id::focusedPane.toJuceIdentifier(), static_cast<int> (map::Pane::records), nullptr);
+                root.setProperty (Id::focusedPane, static_cast<int> (map::Pane::records));
             else if (mode == map::EditorMode::conflictResolve)
-                state.setProperty (Id::focusedPane.toJuceIdentifier(), static_cast<int> (map::ConflictPane::files), nullptr);
+                root.setProperty (Id::focusedPane, static_cast<int> (map::ConflictPane::files));
 
             setActiveView();
         }
@@ -344,7 +347,7 @@ void TITView::setHeaderRowsVisible (bool shouldBeVisible)
 void TITView::setActiveView()
 {
     const auto visible { isSpaceAvailable() };
-    const auto mode { static_cast<int> (state.getProperty (Id::mode.toJuceIdentifier())) };
+    const auto mode { jam::PropertyConvert::toInt (getProperties().getProperty (Id::mode)) };
     const auto showConsole { visible and mode == map::EditorMode::console };
     const auto showInput { visible and isInputMode (mode) };
     const auto showHistory { visible and (mode == map::EditorMode::history or mode == map::EditorMode::search) };
@@ -428,8 +431,8 @@ bool TITView::isSubmitCommand (juce::CommandID commandId) noexcept
     return submitCommands.contains (commandId);
 }
 
-void TITView::valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property)
+void TITView::propertyChanged (jam::Properties& tree, const jam::Identifier& property)
 {
-    if (const jam::Identifier changedProperty { property }; events.contains (changedProperty))
-        events.get (changedProperty, tree);
+    if (events.contains (property))
+        events.get (property, tree);
 }

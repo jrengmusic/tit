@@ -8,7 +8,7 @@
 #include "TITModel.h"
 
 /** @brief Loads and validates `~/.config/tit/settings.md` and `~/.config/tit/theme.md`, overlaying disk values onto embedded defaults and syncing them onto `TITModel`. */
-class ConfigModel : public jam::Model
+class ConfigModel : public jam::Properties
 {
 public:
     /**
@@ -17,7 +17,7 @@ public:
      */
     explicit ConfigModel (TITModel& modelToUse);
     /** @brief Destroys the configuration model instance. */
-    ~ConfigModel() override = default;
+    ~ConfigModel() = default;
 
     /**
      * @brief Returns the active `ConfigModel` shared instance, or `nullptr` if none exists.
@@ -29,14 +29,14 @@ public:
      * @param fileName Name of the configuration file to resolve
      * @return Full path to the configuration file
      */
-    static juce::File getConfigFile (const jam::String& fileName);
+    static jam::File getConfigFile (const jam::String& fileName);
 
     /**
      * @brief Retrieves a stored preference value by identifier.
      * @param key Identifier of the preference to retrieve
-     * @return The value of the preference as a JUCE var object
+     * @return The value of the preference as a `jam::PropertyValue`
      */
-    juce::var getPreference (const jam::Identifier& key) const;
+    jam::PropertyValue getPreference (const jam::Identifier& key) const;
 
     /**
      * @brief Writes one preference value to the settings file on disk.
@@ -48,14 +48,14 @@ public:
     void loadFromPath();
 
 private:
-    static std::pair<juce::ValueTree, jam::String> getOrCreateConfigTree (const juce::File& file,
+    static std::pair<jam::Properties, jam::String> getOrCreateConfigTree (const jam::File& file,
                                                                           const jam::ConfigDocument& defaultDocument,
                                                                           const std::function<jam::String()>& getDefaultText,
-                                                                          const std::function<juce::ValueTree (const jam::ConfigDocument&)>& getTree,
-                                                                          juce::ValueTree defaultTree);
-    static juce::ValueTree getUserTree (const jam::ConfigDocument& document);
-    static juce::ValueTree getStyleTree (const jam::ConfigDocument& document);
-    static juce::ValueTree getDefaultStyleTree();
+                                                                          const std::function<jam::Properties (const jam::ConfigDocument&)>& getTree,
+                                                                          jam::Properties defaultTree);
+    static jam::Properties getUserTree (const jam::ConfigDocument& document);
+    static jam::Properties getStyleTree (const jam::ConfigDocument& document);
+    static jam::Properties getDefaultStyleTree();
     static const jam::String& getOrCreateDefaultThemeText();
 
     TITModel& appModel;

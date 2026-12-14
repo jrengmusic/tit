@@ -18,15 +18,14 @@
  */
 class MenuView
     : public jam::Component
-    , public jam::Model::Component<MenuView>
     , private jam::ListBoxModel
-    , private juce::ValueTree::Listener
+    , private jam::Properties::Listener
 {
 public:
-    /** @brief Constructs the menu view and binds it to `TITModel::state`. */
+    /** @brief Constructs the menu view and binds it to `TITModel::getProperties()`. */
     MenuView();
 
-    /** @brief Detaches the `ValueTree` listener from `TITModel::state`. */
+    /** @brief Detaches the `jam::Properties` listener from `TITModel::getProperties()`. */
     ~MenuView() override;
 
     /** @brief Centres the internal `juce::ListBox` to `Id::menuWidth` and the current row count. */
@@ -60,13 +59,13 @@ private:
     void returnKeyPressed (int lastRowSelected) override;
 
     /** @brief Refreshes selection when `Id::selectedIndex` changes on `Id::menu`. */
-    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+    void propertyChanged (jam::Properties& tree, const jam::Identifier& property) override;
 
     /** @brief Refreshes the list when `Id::menu` or one of its rows is added. */
-    void valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree& child) override;
+    void childAdded (jam::Properties& parent, jam::Properties& child) override;
 
     /** @brief Refreshes the list when a row is removed from `Id::menu`. */
-    void valueTreeChildRemoved (juce::ValueTree& parent, juce::ValueTree& child, int index) override;
+    void childRemoved (jam::Properties& parent, jam::Properties& child, int index) override;
 
     /** @brief Populates the O(1) key dispatch LUT (`down`/`j`, `up`/`k`, `return`/`space`). */
     void registerKeys();
@@ -76,9 +75,10 @@ private:
      * @param delta  Step direction (`+1` for next row, `-1` for previous row).
      */
     void selectNextRow (int delta);
-
     /** @brief Synchronizes `juce::ListBox` row count, bounds, selection, and paint state with `Id::menu`. */
     void updateContent();
+    /** @brief Starts or stops `spinner` based on `Id::isCacheReady` and whether `map::CommandId::history` is pending. */
+    void setSpinner();
 
     jam::Function::Map<int, jam::Function::pointerCapacity, void ()> keys;
     jam::ListBox list { {}, this };

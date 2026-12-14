@@ -414,6 +414,8 @@ struct Git
     static constexpr const char* const statusModified         { "M"                                                                                                                                                                                                                 };///< Git file status for a modified file.
     static constexpr const char* const statusDeleted          { "D"                                                                                                                                                                                                                 };///< Git file status for a deleted file.
     static constexpr const char* const statusRenamed          { "R"                                                                                                                                                                                                                 };///< Git file status for a renamed file.
+    static constexpr const char* const amendCommitFile        { "git commit --amend -F .git/COMMIT_EDITMSG"                                                                                                                                                                         };///< Amends the HEAD commit with the message written to the file.
+    static constexpr const char* const headCommitMessage      { "git log -1 --format=%B"                                                                                                                                                                                            };///< Prints the full commit message of HEAD.
 };
 
 /**______________________________END OF NAMESPACE______________________________*/
