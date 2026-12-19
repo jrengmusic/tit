@@ -66,9 +66,8 @@ void TITGitProcessor::run (const jam::Strings& commandLines, const jam::Strings&
     pendingFallbackCommandLines = fallbackCommandLines;
     activeCommandLine = jam::ConsoleView::noCommandLine;
     console.clearHistory();
-    model.storeValue (titTag, Id::exitCode, 0);
-    model.storeValue (titTag, Id::isRunning, 1);
-    model.flush();
+    model.setValue (titTag, Id::exitCode, 0);
+    model.setValue (titTag, Id::isRunning, 1);
     runNextCommandLine();
 }
 
@@ -76,8 +75,7 @@ void TITGitProcessor::update()
 {
     const auto generation { directoryGeneration.load (std::memory_order_acquire) };
 
-    model.storeValue (titTag, Id::isUpdating, 1);
-    model.flush();
+    model.setValue (titTag, Id::isUpdating, 1);
     fetchPool.addJob ([this, generation, directory = juce::File { jam::PropertyConvert::toString (model.getProperties().getProperty (Id::directory)).toJuceString() }]
     {
         const auto hasRemote { getOutput (directory, jam::ChildProcess::getArguments (text::Git::remote)).value_or (jam::String {}).isNotEmpty() };
@@ -168,9 +166,8 @@ void TITGitProcessor::cancel()
     const std::string_view abortedText { text::Footer::aborted };
 
     console.addOutput (abortLine);
-    model.storeValue (titTag, Id::isRunning, 0);
-    model.storeValue (titTag, Id::message, abortedText.data(), static_cast<int> (abortedText.size()));
-    model.flush();
+    model.setValue (titTag, Id::isRunning, 0);
+    model.setValue (titTag, Id::message, jam::String { abortedText });
 }
 
 void TITGitProcessor::setCommitMessage (std::string_view message)
@@ -405,8 +402,7 @@ void TITGitProcessor::registerFeedCompletion()
     feedCompletion.add (jam::Identifier::toType (Id::history), [this] (const jam::Identifier& id)
     {
         setChildren (model.getProperties().getChildWithName (id), pendingRecords);
-        model.storeValue (titTag, Id::isCacheReady, 1);
-        model.flush();
+        model.setValue (titTag, Id::isCacheReady, 1);
     });
 
     feedCompletion.add (jam::Identifier::toType (Id::metadataStub), [this] (const jam::Identifier&)
@@ -1844,9 +1840,7 @@ void TITGitProcessor::setDirectory (const juce::File& folder)
 {
     const jam::String path { folder.getFullPathName() };
 
-    model.storeValue (titTag, Id::directory, path.c_str(), path.length());
-    model.flush();
-    addJob();
+    model.setValue (titTag, Id::directory, path);
 }
 
 void TITGitProcessor::setGitIgnore() const
