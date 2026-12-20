@@ -51,7 +51,8 @@
 | @user-module | jam_mermaid_diagram   | jam_core jam_document jam_web                                                                                               | Clean-room native mermaid diagram parsing over jam::Document producing the semantic Element tree |
 | @user-module | jam_markdown_graphics | jam_core jam_document jam_graphics jam_gui_basics jam_markdown jam_mermaid_diagram jam_style jam_terminal                   | Markdown and mermaid materialisation, layout and view component                                  |
 | @user-module | jam_terminal          | jam_core jam_events jam_data_structures                                                                                     | Terminal emulator core, PTY, reflow buffer                                                       |
-| @user-module | jam_audio_devices     | jam_core                                                                                                                    | VirtualDevice clock for RunProcessor                                                             |
+| @user-module | jam_audio_basics      | jam_core                                                                                                                    | Clean-room audio buffers, MIDI, decibels, and load measurement                                   |
+| @user-module | jam_audio_devices     | jam_core jam_events jam_data_structures jam_audio_basics                                                                    | VirtualDevice clock for RunProcessor                                                             |
 | @user-module | jam_tui               | jam_core jam_events jam_graphics jam_style jam_markdown jam_markdown_graphics jam_gui_basics jam_terminal jam_audio_devices | Terminal user interface components and RunProcessor                                              |
 
 ## source glob
