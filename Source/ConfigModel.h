@@ -4,7 +4,7 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "TITModel.h"
 
 /** @brief Loads and validates `~/.config/tit/settings.md` and `~/.config/tit/theme.md`, overlaying disk values onto embedded defaults and syncing them onto `TITModel`. */
@@ -50,8 +50,8 @@ public:
 private:
     static std::pair<jam::Properties, jam::String> getOrCreateConfigTree (const jam::File& file,
                                                                           const jam::ConfigDocument& defaultDocument,
-                                                                          const std::function<jam::String()>& getDefaultText,
-                                                                          const std::function<jam::Properties (const jam::ConfigDocument&)>& getTree,
+                                                                          const jam::FixedSizeFunction<jam::Function::pointerCapacity, jam::String()>& getDefaultText,
+                                                                          const jam::FixedSizeFunction<jam::Function::pointerCapacity, jam::Properties (const jam::ConfigDocument&)>& getTree,
                                                                           jam::Properties defaultTree);
     static jam::Properties getUserTree (const jam::ConfigDocument& document);
     static jam::Properties getStyleTree (const jam::ConfigDocument& document);
@@ -61,5 +61,5 @@ private:
     TITModel& appModel;
 
     //==============================================================================
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ConfigModel)
+    JAM_DECLARE_NON_COPYABLE (ConfigModel)
 };

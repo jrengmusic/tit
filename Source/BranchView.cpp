@@ -14,7 +14,7 @@ public:
         setWantsKeyboardFocus (true);
         list.setWantsKeyboardFocus (false);
         list.getViewport().setScrollBarsShown (true, false);
-        list.setColour (map::ColourId::listBoxBackgroundColourId, juce::Colours::transparentBlack);
+        list.setColour (map::ColourId::listBoxBackgroundColourId, jam::Colour {});
         addAndMakeVisible (list);
         getProperties().getRoot().addListener (this);
         setContent();

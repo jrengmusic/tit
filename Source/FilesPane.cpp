@@ -159,13 +159,11 @@ void FilesPane::registerEvents()
             setTree();
     });
 
-    events.add (Id::navigationSeq, [this] (const jam::Identifier&, jam::Properties&)
+    events.add (Id::navigationSeq, [this] (const jam::Identifier&, jam::Properties& tree)
     {
-        const auto root { getProperties().getRoot() };
-
-        if (jam::PropertyConvert::toInt (root.getProperty (Id::focusedPane, 0)) == map::Pane::files)
+        if (jam::PropertyConvert::toInt (tree.getProperty (Id::focusedPane, 0)) == map::Pane::files)
         {
-            const auto cmd { jam::PropertyConvert::toInt (root.getProperty (Id::navigationCommand, 0)) };
+            const auto cmd { jam::PropertyConvert::toInt (tree.getProperty (Id::navigationCommand, 0)) };
 
             if (navigation.contains (cmd))
                 navigation.get (cmd);
@@ -251,8 +249,8 @@ void FilesPane::setTree()
             fileRow.setProperty (Id::displayPrefix, oldPath.isNotEmpty() ? oldPath + text::Reading::renamedArrow : jam::String {});
             fileRow.setProperty (Id::statusIcon, statusIconId);
             fileRow.setProperty (Id::colour, statusColourId);
-            fileRow.setProperty (Id::added, jam::PropertyConvert::toString (file.getProperty (Id::added)).getIntValue());
-            fileRow.setProperty (Id::deleted, jam::PropertyConvert::toString (file.getProperty (Id::deleted)).getIntValue());
+            fileRow.setProperty (Id::added, jam::PropertyConvert::toInt (file.getProperty (Id::added)));
+            fileRow.setProperty (Id::deleted, jam::PropertyConvert::toInt (file.getProperty (Id::deleted)));
             fileRow.setProperty (Id::isBinary, isBinary);
             fileRow.setProperty (Id::badge, isBinary ? jam::String { text::Reading::binaryFileBadge } : jam::String {});
             cursor.appendChild (fileRow);

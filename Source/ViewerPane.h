@@ -4,7 +4,7 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 
 /**
@@ -69,11 +69,12 @@ private:
      * @param direction  Positive for forward, negative for backward.
      */
     void jumpToPattern (std::string_view needle, int direction);
+    void paintMetadataStub (jam::Graphics& g, const jam::Properties& root, jam::Rectangle<int> inner) const;
 
     jam::ConsoleView consoleView;
     jam::TextEditor splitEditor;
     jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (jam::Properties&)> events;
     jam::Function::Map<int, jam::Function::pointerCapacity, void ()> navigation;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ViewerPane)
+    JAM_DECLARE_NON_COPYABLE (ViewerPane)
 };

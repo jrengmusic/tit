@@ -1,6 +1,11 @@
 #include "SetupWizardView.h"
 #include "TITStyle.h"
 
+static jam::String getBracketedLabel (std::string_view label)
+{
+    return jam::String::charToString (Chars::openBracket) + label + static_cast<char> (Chars::closeBracket);
+}
+
 SetupWizardView::SetupWizardView (jam::Properties properties)
     : jam::PaneComponent (properties)
 {
@@ -47,7 +52,7 @@ jam::Strings SetupWizardView::getStepLines (int step) const
             out.add (std::string_view {});
             out.addArray (jam::Strings::fromLines (text::Setup::welcomeBody));
             out.add (std::string_view {});
-            out.add (jam::String::charToString (Chars::openBracket) + text::Setup::continueButton + static_cast<char> (Chars::closeBracket));
+            out.add (getBracketedLabel (text::Setup::continueButton));
             return out;
         });
 
@@ -66,11 +71,11 @@ jam::Strings SetupWizardView::getStepLines (int step) const
             {
                 out.addArray (jam::Strings::fromLines (text::Setup::installTools));
                 out.add (std::string_view {});
-                out.add (jam::String::charToString (Chars::openBracket) + text::Setup::recheck + static_cast<char> (Chars::closeBracket));
+                out.add (getBracketedLabel (text::Setup::recheck));
             }
             else
             {
-                out.add (jam::String::charToString (Chars::openBracket) + text::Setup::continueButton + static_cast<char> (Chars::closeBracket));
+                out.add (getBracketedLabel (text::Setup::continueButton));
             }
 
             return out;
@@ -92,7 +97,7 @@ jam::Strings SetupWizardView::getStepLines (int step) const
             out.add (std::string_view {});
             out.addArray (jam::Strings::fromLines (text::Setup::providers));
             out.add (std::string_view {});
-            out.add (jam::String::charToString (Chars::openBracket) + text::Setup::continueButton + static_cast<char> (Chars::closeBracket));
+            out.add (getBracketedLabel (text::Setup::continueButton));
             return out;
         });
 
@@ -103,7 +108,7 @@ jam::Strings SetupWizardView::getStepLines (int step) const
             out.add (std::string_view {});
             out.add (text::Setup::completeBody);
             out.add (std::string_view {});
-            out.add (jam::String::charToString (Chars::openBracket) + text::Setup::continueButton + static_cast<char> (Chars::closeBracket));
+            out.add (getBracketedLabel (text::Setup::continueButton));
             return out;
         });
 
@@ -118,7 +123,7 @@ jam::Strings SetupWizardView::getStepLines (int step) const
 
             out.add (std::string_view {});
             out.add (text::Setup::errorHint);
-            out.add (jam::String::charToString (Chars::openBracket) + text::Setup::goBack + static_cast<char> (Chars::closeBracket));
+            out.add (getBracketedLabel (text::Setup::goBack));
             return out;
         });
 

@@ -4,7 +4,7 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 
 /**
@@ -28,5 +28,5 @@ public:
 
 private:
     //==============================================================================
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Separator)
+    JAM_DECLARE_NON_COPYABLE (Separator)
 };

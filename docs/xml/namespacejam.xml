@@ -2,7 +2,8 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="namespacejam" kind="namespace" language="C++">
     <compoundname>jam</compoundname>
-    <innernamespace refid="namespacejam_1_1_model">jam::Model</innernamespace>
+    <innernamespace refid="namespacejam_1_1_properties">jam::Properties</innernamespace>
+    <innernamespace refid="namespacejam_1_1_value">jam::Value</innernamespace>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

@@ -4,7 +4,7 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 
 /** @brief Runtime `jam::Model` (`TIT`) populated from `Source/parameters.md` and `map::Chain`. */
@@ -44,5 +44,5 @@ public:
 
 private:
     //==============================================================================
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TITModel)
+    JAM_DECLARE_NON_COPYABLE (TITModel)
 };

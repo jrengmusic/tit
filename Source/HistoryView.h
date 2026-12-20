@@ -4,7 +4,7 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 #include "TimelinePane.h"
 #include "FilesPane.h"
@@ -104,5 +104,5 @@ private:
     CommitInspectModal commitModal;
     HelpModal helpModal;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (HistoryView)
+    JAM_DECLARE_NON_COPYABLE (HistoryView)
 };

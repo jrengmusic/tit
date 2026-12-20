@@ -4,7 +4,7 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 
 /**
  * @class Spinner
@@ -39,5 +39,5 @@ private:
     jam::Spinner spinner;
 
     //==============================================================================
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Spinner)
+    JAM_DECLARE_NON_COPYABLE (Spinner)
 };

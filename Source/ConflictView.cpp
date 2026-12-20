@@ -7,17 +7,18 @@ class ConflictView::FilesPane : public jam::PaneComponent,
                                 private jam::Properties::Listener
 {
 public:
-    FilesPane (jam::Properties parentState, jam::UUID uuid)
+    FilesPane (jam::Properties parentState, jam::UUID uuid, int versionIndexToUse)
         : jam::PaneComponent (parentState, jam::Identifier::toType (Id::conflict), uuid)
+        , versionIndex (versionIndexToUse)
     {
-        setName (text::Reading::filesInspectTitle);
-        setWantsKeyboardFocus (true);
-        list.setWantsKeyboardFocus (false);
-        list.getViewport().setScrollBarsShown (true, false);
-        list.setColour (map::ColourId::listBoxBackgroundColourId, juce::Colours::transparentBlack);
-        addAndMakeVisible (list);
-        getProperties().getRoot().addListener (this);
-        setContent();
+        initialise();
+    }
+
+    FilesPane (jam::Properties existingState, int versionIndexToUse)
+        : jam::PaneComponent (existingState)
+        , versionIndex (versionIndexToUse)
+    {
+        initialise();
     }
 
     ~FilesPane() override
@@ -35,10 +36,11 @@ public:
     {
         jam::PaneComponent::focusGained (cause);
 
+        const auto targetPane { map::ConflictPane::oursFiles + versionIndex };
         auto root { getProperties().getRoot() };
 
-        if (jam::PropertyConvert::toInt (root.getProperty (Id::focusedPane)) != map::ConflictPane::files)
-            root.setProperty (Id::focusedPane, static_cast<int> (map::ConflictPane::files));
+        if (jam::PropertyConvert::toInt (root.getProperty (Id::focusedPane)) != targetPane)
+            root.setProperty (Id::focusedPane, targetPane);
 
         list.repaint();
     }
@@ -61,6 +63,19 @@ public:
     }
 
 private:
+    static constexpr int noVersion { -1 };
+
+    void initialise()
+    {
+        setWantsKeyboardFocus (true);
+        list.setWantsKeyboardFocus (false);
+        list.getViewport().setScrollBarsShown (true, false);
+        list.setColour (map::ColourId::listBoxBackgroundColourId, jam::Colour {});
+        addAndMakeVisible (list);
+        getProperties().getRoot().addListener (this);
+        setContent();
+    }
+
     int getNumRows() override
     {
         return getProperties().getRoot().getChildWithName (jam::Identifier::toType (Id::conflict)).getNumChildren();
@@ -74,13 +89,14 @@ private:
         {
             const auto& style { getStyle() };
             const auto gap { list.getViewport().isVerticalScrollBarShown() ? style.getScrollBarContentGap() : 0 };
-            const auto mark { jam::PropertyConvert::toString (file.getProperty (Id::attribute)) };
             const auto path { jam::PropertyConvert::toString (file.getProperty (Id::value)) };
-            const bool isMarked { jam::PropertyConvert::toInt (file.getProperty (Id::selectedIndex, -1)) >= 0 };
+            const auto selected { jam::PropertyConvert::toInt (file.getProperty (Id::selectedIndex, noVersion)) };
+            const bool isMarked { selected >= 0 and selected == versionIndex };
+            const auto mark { isMarked ? text::Conflict::marked : text::Conflict::unmarked };
 
             TITStyle::drawListRow (style, g, { 0, 0, std::max (0, width - gap), height }, path, mark,
-                               isMarked ? map::TerminalColourId::consoleSuccessColourId : map::ColourId::paneComponentOutlineColourId,
-                               rowIsSelected and hasKeyboardFocus (true), false);
+                                   isMarked ? map::TerminalColourId::consoleSuccessColourId : map::ColourId::paneComponentOutlineColourId,
+                                   rowIsSelected and hasKeyboardFocus (true), false);
         }
     }
 
@@ -95,7 +111,7 @@ private:
     void propertyChanged (jam::Properties& tree, const jam::Identifier& property) override
     {
         if ((tree.hasType (jam::Identifier::toType (Id::conflict)) and property == Id::selectedIndex)
-            or (tree.hasType (jam::Identifier::toType (Id::file)) and (property == Id::attribute or property == Id::selectedIndex))
+            or (tree.hasType (jam::Identifier::toType (Id::file)) and property == Id::selectedIndex)
             or property == Id::mode)
             setContent();
     }
@@ -116,13 +132,21 @@ private:
     {
         const auto conflict { getProperties().getRoot().getChildWithName (jam::Identifier::toType (Id::conflict)) };
         const auto count { conflict.getNumChildren() };
+        if (count > 0)
+        {
+            const auto firstFile { conflict.getChild (0) };
+            EXPECT (versionIndex < firstFile.getNumChildren());
 
+            if (const auto version { firstFile.getChild (versionIndex) }; version.isValid())
+                setName (jam::PropertyConvert::toString (version.getProperty (Id::title)));
+        }
         list.updateContent();
 
         if (count > 0)
             list.selectRow (jam::clip (jam::PropertyConvert::toInt (conflict.getProperty (Id::selectedIndex, 0)), 0, count - 1), false, true);
 
         list.repaint();
+        repaint();
     }
 
     void moveSelection (int delta)
@@ -137,6 +161,7 @@ private:
         }
     }
 
+    int versionIndex { 0 };
     jam::ListBox list { {}, this };
 };
 
@@ -179,7 +204,7 @@ public:
     {
         jam::PaneComponent::focusGained (cause);
 
-        const auto targetPane { map::ConflictPane::base + versionIndex };
+        const auto targetPane { map::ConflictPane::oursPreview + versionIndex };
         auto root { getProperties().getRoot() };
 
         if (jam::PropertyConvert::toInt (root.getProperty (Id::focusedPane)) != targetPane)
@@ -191,7 +216,7 @@ public:
 private:
     static const jam::Identifier& getStageId (int index) noexcept
     {
-        static const std::array<jam::Identifier, numVersions> stageIds { Id::base, Id::ours, Id::theirs };
+        static const std::array<jam::Identifier, numVersions> stageIds { Id::ours, Id::theirs };
         return stageIds.at (static_cast<size_t> (jam::clip (index, 0, numVersions - 1)));
     }
 
@@ -221,7 +246,7 @@ private:
         const auto conflict { getProperties().getRoot().getChildWithName (jam::Identifier::toType (Id::conflict)) };
         const auto file { conflict.getChild (jam::PropertyConvert::toInt (conflict.getProperty (Id::selectedIndex, 0))) };
 
-        setName (jam::PropertyConvert::toString (file.getChild (versionIndex).getProperty (Id::value)).upTo (jam::String::charToString (Chars::newline), false));
+        setName (jam::PropertyConvert::toString (file.getProperty (Id::value)));
         repaint();
     }
 
@@ -234,26 +259,24 @@ ConflictView::ConflictView (jam::Properties properties, VersionGetters gettersTo
     , versionGetters (gettersToUse)
     , versionEvents (eventsToUse)
 {
-    static constexpr float versionSplitRatio { 1.0f / static_cast<float> (numVersions) };
-    const auto listRatio { getStyle().getMetric<float> (Id::conflictListWidthRatio) };
+    const auto listHeightRatio { getStyle().getMetric<float> (Id::conflictListHeightRatio) };
 
     setOpaque (false);
     setWantsKeyboardFocus (true);
 
-    MatrixComponent::add (filesUuid, std::make_unique<FilesPane> (getProperties(), filesUuid));
-    setFocusedChild (filesUuid);
+    paneUuids.at (map::ConflictPane::oursFiles) = jam::UUID {};
+    MatrixComponent::add (paneUuids.at (map::ConflictPane::oursFiles), std::make_unique<FilesPane> (getProperties(), paneUuids.at (map::ConflictPane::oursFiles), 0));
+    setFocusedChild (paneUuids.at (map::ConflictPane::oursFiles));
 
-    nextVersionIndex = 0;
-    versionUuids.at (0) = split (Id::right, listRatio);
-    setFocusedChild (versionUuids.at (0));
+    paneUuids.at (map::ConflictPane::theirsFiles) = split (Id::right, defaultProportion);
 
-    nextVersionIndex = 1;
-    versionUuids.at (1) = split (Id::right, versionSplitRatio);
-    setFocusedChild (versionUuids.at (1));
+    setFocusedChild (paneUuids.at (map::ConflictPane::oursFiles));
+    paneUuids.at (map::ConflictPane::oursPreview) = split (Id::bottom, listHeightRatio);
 
-    nextVersionIndex = 2;
-    versionUuids.at (2) = split (Id::right, defaultProportion);
-    setFocusedChild (filesUuid);
+    setFocusedChild (paneUuids.at (map::ConflictPane::theirsFiles));
+    paneUuids.at (map::ConflictPane::theirsPreview) = split (Id::bottom, listHeightRatio);
+
+    setFocusedChild (paneUuids.at (map::ConflictPane::oursFiles));
 
     getProperties().getRoot().addListener (this);
 }
@@ -263,20 +286,35 @@ ConflictView::~ConflictView()
     getProperties().getRoot().removeListener (this);
 }
 
+int ConflictView::getNextPaneIndex() const noexcept
+{
+    return static_cast<int> (std::count_if (paneUuids.begin(), paneUuids.end(), [] (jam::UUID id) { return id != jam::UUID::none(); }));
+}
+
 std::unique_ptr<jam::OwnedComponent> ConflictView::createChild (jam::UUID uuid)
 {
-    const auto index { jam::clip (nextVersionIndex, 0, numVersions - 1) };
-    const auto slot { static_cast<size_t> (index) };
+    const int paneIndex { getNextPaneIndex() };
 
-    return std::make_unique<VersionPane> (getProperties(), uuid, index, versionGetters.at (slot).get(), versionEvents.at (slot).get());
+    if (paneIndex == map::ConflictPane::oursFiles or paneIndex == map::ConflictPane::theirsFiles)
+        return std::make_unique<FilesPane> (getProperties(), uuid, paneIndex - map::ConflictPane::oursFiles);
+
+    const auto versionIndex { jam::clip (paneIndex - map::ConflictPane::oursPreview, 0, numVersions - 1) };
+    const auto slot { static_cast<size_t> (versionIndex) };
+
+    return std::make_unique<VersionPane> (getProperties(), uuid, versionIndex, versionGetters.at (slot).get(), versionEvents.at (slot).get());
 }
 
 std::unique_ptr<jam::OwnedComponent> ConflictView::createChild (const jam::Properties& row)
 {
-    const auto index { jam::clip (nextVersionIndex, 0, numVersions - 1) };
-    const auto slot { static_cast<size_t> (index) };
+    const int paneIndex { getNextPaneIndex() };
 
-    return std::make_unique<VersionPane> (row, index, versionGetters.at (slot).get(), versionEvents.at (slot).get());
+    if (paneIndex == map::ConflictPane::oursFiles or paneIndex == map::ConflictPane::theirsFiles)
+        return std::make_unique<FilesPane> (row, paneIndex - map::ConflictPane::oursFiles);
+
+    const auto versionIndex { jam::clip (paneIndex - map::ConflictPane::oursPreview, 0, numVersions - 1) };
+    const auto slot { static_cast<size_t> (versionIndex) };
+
+    return std::make_unique<VersionPane> (row, versionIndex, versionGetters.at (slot).get(), versionEvents.at (slot).get());
 }
 
 void ConflictView::visibilityChanged()
@@ -309,12 +347,13 @@ void ConflictView::propertyChanged (jam::Properties& tree, const jam::Identifier
 
         if (focusedUuid != jam::UUID::none())
         {
-            const auto nextPane { focusedUuid == filesUuid          ? static_cast<int> (map::ConflictPane::files)
-                                : focusedUuid == versionUuids.at (0) ? static_cast<int> (map::ConflictPane::base)
-                                : focusedUuid == versionUuids.at (1) ? static_cast<int> (map::ConflictPane::ours)
-                                                                     : static_cast<int> (map::ConflictPane::theirs) };
+            int nextPane { map::ConflictPane::oursFiles };
 
-            if (jam::PropertyConvert::toInt (root.getProperty (Id::focusedPane, static_cast<int> (map::ConflictPane::files))) != nextPane)
+            for (int index { 0 }; index < numPanes; ++index)
+                if (paneUuids.at (static_cast<size_t> (index)) == focusedUuid)
+                    nextPane = index;
+
+            if (jam::PropertyConvert::toInt (root.getProperty (Id::focusedPane, static_cast<int> (map::ConflictPane::oursFiles))) != nextPane)
                 root.setProperty (Id::focusedPane, nextPane);
         }
     }
@@ -326,12 +365,10 @@ void ConflictView::propertyChanged (jam::Properties& tree, const jam::Identifier
 
 void ConflictView::setFocus()
 {
-    if (isShowing() and filesUuid != jam::UUID::none() and versionUuids.at (0) != jam::UUID::none())
+    if (isShowing() and paneUuids.at (0) != jam::UUID::none())
     {
-        const auto pane { jam::PropertyConvert::toInt (getProperties().getRoot().getProperty (Id::focusedPane, static_cast<int> (map::ConflictPane::files))) };
-        const auto targetUuid { pane == map::ConflictPane::files
-                                    ? filesUuid
-                                    : versionUuids.at (static_cast<size_t> (jam::clip (pane - map::ConflictPane::base, 0, numVersions - 1))) };
+        const auto pane { jam::PropertyConvert::toInt (getProperties().getRoot().getProperty (Id::focusedPane, static_cast<int> (map::ConflictPane::oursFiles))) };
+        const auto targetUuid { paneUuids.at (static_cast<size_t> (jam::clip (pane, 0, numPanes - 1))) };
 
         setFocusedChild (targetUuid);
         MatrixComponent::get (targetUuid).grabKeyboardFocus();

@@ -1,6 +1,9 @@
 #include "TITProcessor.h"
 #include "TITView.h"
 
+static constexpr int primaryResult { 1 };
+static constexpr int secondaryResult { 2 };
+
 static jam::String getOperationText (const jam::Properties& git)
 {
     static constexpr std::array texts {
@@ -85,7 +88,7 @@ static jam::String getTimelineDescription (const jam::Properties& git)
     {
         if (jam::PropertyConvert::toBool (git.getProperty (Id::isTitTimeTravel)))
             return jam::String { text::Header::viewingCommit } + space
-                   + jam::String { juce::Time::fromISO8601 (jam::PropertyConvert::toString (git.getProperty (Id::commitDate)).toJuceString()).formatted (text::Header::commitDateFormat) };
+                   + jam::String { jam::Time::fromISO8601 (jam::PropertyConvert::toString (git.getProperty (Id::commitDate))).formatted (text::Header::commitDateFormat, true) };
 
         return jam::String { text::Header::notOnBranch };
     }
@@ -137,16 +140,20 @@ static std::string_view getFooterHint (const jam::Properties& state)
         jam::Function::Map<int, jam::Function::pointerCapacity, bool (const jam::Properties&)> map;
         map.add (map::EditorMode::console, [] (int, const jam::Properties& s) { return not jam::PropertyConvert::toBool (s.getProperty (Id::isRunning)); });
         map.add (map::EditorMode::history, [] (int, const jam::Properties& s) { return jam::PropertyConvert::toInt (s.getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect; });
-        map.add (map::EditorMode::conflictResolve, [] (int, const jam::Properties& s) { return jam::PropertyConvert::toInt (s.getProperty (Id::focusedPane)) != map::ConflictPane::files; });
+        map.add (map::EditorMode::conflictResolve, [] (int, const jam::Properties& s)
+        {
+            const auto pane { jam::PropertyConvert::toInt (s.getProperty (Id::focusedPane)) };
+            return pane != map::ConflictPane::oursFiles and pane != map::ConflictPane::theirsFiles;
+        });
         map.add (map::EditorMode::branchPicker, [] (int, const jam::Properties& s)
         {
             const auto branches { s.getChildWithName (jam::Identifier::toType (Id::branches)) };
             return jam::PropertyConvert::toBool (branches.getChild (jam::PropertyConvert::toInt (branches.getProperty (Id::selectedIndex))).getProperty (Id::isCurrent));
         });
-        auto isInvalidUrl = [] (int, const jam::Properties& s)
+        const auto isInvalidUrl { [] (int, const jam::Properties& s)
         {
             return not TITGitProcessor::isValidUrl (jam::Strings::getView (jam::PropertyConvert::toString (s.getProperty (Id::text))));
-        };
+        } };
         map.add (map::EditorMode::repositoryUrl, isInvalidUrl);
         map.add (map::EditorMode::remoteUrl, isInvalidUrl);
         map.add (map::EditorMode::initialBranchName, [] (int, const jam::Properties& s)
@@ -205,14 +212,14 @@ TITProcessor::~TITProcessor()
 
 void TITProcessor::prepare()
 {
-    const auto directory { TITGitProcessor::getRepositoryDirectory (juce::File::getCurrentWorkingDirectory()) };
+    const auto directory { TITGitProcessor::getRepositoryDirectory (jam::File::getCurrentWorkingDirectory()) };
 
-    directory.getChildFile (files::gitDirectory.toString().toJuceString()).getChildFile (files::indexLock.toString().toJuceString()).deleteFile();
+    directory.getChildFile (files::gitDirectory.toStringView()).getChildFile (files::indexLock.toStringView()).deleteFile();
     config->loadFromPath();
     jam::TerminalAppProcessor::prepare();
     git.prepare();
-    model->getProperties().setProperty (Id::directory, jam::String { directory.getFullPathName() }, nullptr);
-    lastAutoUpdateMs = juce::Time::currentTimeMillis();
+    model->getProperties().setProperty (Id::directory, directory.getFullPathName(), nullptr);
+    lastAutoUpdateMs = jam::Time::currentTimeMillis();
     autoUpdateTimer.startTimer (pollIntervalMs);
     git.update();
 }
@@ -252,9 +259,9 @@ void TITProcessor::runGit (const jam::Strings& commandLines, const jam::Strings&
     git.run (commandLines, fallbackCommandLines);
 }
 
-static std::string_view getInputError (juce::CommandID commandId, std::string_view value)
+static std::string_view getInputError (jam::CommandID commandId, std::string_view value)
 {
-    static const jam::HashMap<juce::CommandID, const char*> emptyErrors {
+    static const jam::HashMap<jam::CommandID, const char*> emptyErrors {
         { map::CommandId::inputSubmit, text::Footer::commitMessageEmpty },
         { map::CommandId::rewordSubmit, text::Footer::commitMessageEmpty },
         { map::CommandId::newBranchNameSubmit, text::Footer::branchNameEmpty },
@@ -269,14 +276,14 @@ static std::string_view getInputError (juce::CommandID commandId, std::string_vi
 
     static const auto formatErrors ([]
     {
-        jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, std::string_view (std::string_view)> map;
-        auto urlError = [] (juce::CommandID, std::string_view s) -> std::string_view { return TITGitProcessor::isValidUrl (s) ? std::string_view {} : text::Repository::urlInvalid; };
-        auto branchError = [] (juce::CommandID, std::string_view s) -> std::string_view { return TITGitProcessor::isValidBranchName (s) ? std::string_view {} : text::Repository::branchNameInvalid; };
+        jam::Function::Map<jam::CommandID, jam::Function::pointerCapacity, std::string_view (std::string_view)> map;
+        const auto urlError { [] (jam::CommandID, std::string_view s) -> std::string_view { return TITGitProcessor::isValidUrl (s) ? std::string_view {} : text::Repository::urlInvalid; } };
+        const auto branchError { [] (jam::CommandID, std::string_view s) -> std::string_view { return TITGitProcessor::isValidBranchName (s) ? std::string_view {} : text::Repository::branchNameInvalid; } };
         map.add (map::CommandId::remoteUrlSubmit, urlError);
         map.add (map::CommandId::repositoryUrlSubmit, urlError);
         map.add (map::CommandId::initialBranchNameSubmit, branchError);
         map.add (map::CommandId::newBranchNameSubmit, branchError);
-        map.add (map::CommandId::emailSubmit, [] (juce::CommandID, std::string_view s) -> std::string_view { return s.find (text::Setup::emailMark) != std::string_view::npos and s.find (text::Setup::domainMark) != std::string_view::npos ? std::string_view {} : text::Setup::emailInvalid; });
+        map.add (map::CommandId::emailSubmit, [] (jam::CommandID, std::string_view s) -> std::string_view { return s.find (text::Setup::emailMark) != std::string_view::npos and s.find (text::Setup::domainMark) != std::string_view::npos ? std::string_view {} : text::Setup::emailInvalid; });
         return map;
     }());
 
@@ -284,7 +291,7 @@ static std::string_view getInputError (juce::CommandID commandId, std::string_vi
     return {};
 }
 
-void TITProcessor::performInput (juce::CommandID commandId, std::string_view text)
+void TITProcessor::performInput (jam::CommandID commandId, std::string_view text)
 {
     if (inputCommands.contains (commandId))
     {
@@ -328,7 +335,7 @@ static void addMenuItem (jam::Properties& menuTree, const jam::ConfigDocument& m
     static constexpr std::string_view emptyEmojiPadding { "  " };
     const auto& rows { menuDoc.getConfigRows (jam::String::toScreamingSnakeCase (key)) };
 
-    if (const auto* row { rows.isEmpty() ? nullptr : rows[0] }; row != nullptr)
+    if (const auto* row { rows.isEmpty() ? nullptr : rows.at (0) }; row != nullptr)
     {
         const auto emoji { menuDoc.getTableValueView (*row, Id::emoji) };
         const auto baseLabel { not labelOverride.empty() ? labelOverride : menuDoc.getTableValueView (*row, Id::value) };
@@ -461,9 +468,9 @@ std::unique_ptr<jam::Component> TITProcessor::createView()
     return view;
 }
 
-bool TITProcessor::isCommandActive (juce::CommandID commandId) const
+bool TITProcessor::isCommandActive (jam::CommandID commandId) const
 {
-    static const jam::HashMap<juce::CommandID, bool> alwaysActive {
+    static const jam::HashMap<jam::CommandID, bool> alwaysActive {
         { map::CommandId::config, true },
         { map::CommandId::cancel, true },
         { map::CommandId::preferencesIncrement, true },
@@ -486,7 +493,7 @@ bool TITProcessor::isCommandActive (juce::CommandID commandId) const
 
     if (mode == map::EditorMode::history or mode == map::EditorMode::search)
     {
-        static const jam::HashMap<juce::CommandID, bool> historyCommands {
+        static const jam::HashMap<jam::CommandID, bool> historyCommands {
             { map::CommandId::historyTab, true },
             { map::CommandId::historyFocusNext, true },
             { map::CommandId::historyShrinkLeft, true },
@@ -547,7 +554,7 @@ bool TITProcessor::isCommandActive (juce::CommandID commandId) const
 
     if (mode == map::EditorMode::rebaseList)
     {
-        static const jam::HashMap<juce::CommandID, bool> rebaseCommands {
+        static const jam::HashMap<jam::CommandID, bool> rebaseCommands {
             { map::CommandId::rebaseSquash, true },
             { map::CommandId::rebaseFixup, true },
             { map::CommandId::rebaseReword, true },
@@ -574,7 +581,7 @@ bool TITProcessor::isCommandActive (juce::CommandID commandId) const
     });
 }
 
-juce::CommandID TITProcessor::getCommandId (juce::CommandID commandId) const
+jam::CommandID TITProcessor::getCommandId (jam::CommandID commandId) const
 {
     const auto gitTree { model->getProperties().getChildWithName (jam::Identifier::toType (Id::git)) };
     const auto mode { jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::mode)) };
@@ -591,7 +598,7 @@ juce::CommandID TITProcessor::getCommandId (juce::CommandID commandId) const
     return commandId;
 }
 
-void TITProcessor::setConfirmation (juce::CommandID commandId, int dialog,
+void TITProcessor::setConfirmation (jam::CommandID commandId, int dialog,
                                     std::initializer_list<std::string_view> titleArgs,
                                     std::initializer_list<std::string_view> explanationArgs,
                                     bool hasCancel)
@@ -629,7 +636,7 @@ void TITProcessor::setAlert (std::string_view title, std::string_view descriptio
     model->getProperties().setProperty (Id::mode, static_cast<int> (map::EditorMode::confirmation), nullptr);
 }
 
-void TITProcessor::perform (juce::CommandID commandId)
+void TITProcessor::perform (jam::CommandID commandId)
 {
     resetConfirmations();
 
@@ -647,7 +654,7 @@ void TITProcessor::modalStateFinished (int returnValue)
 
     if (confirmation.isValid())
     {
-        const auto commandId { static_cast<juce::CommandID> (jam::PropertyConvert::toInt (confirmation.getProperty (Id::command))) };
+        const auto commandId { static_cast<jam::CommandID> (jam::PropertyConvert::toInt (confirmation.getProperty (Id::command))) };
         const auto previousMode { jam::PropertyConvert::toInt (confirmation.getProperty (Id::mode)) };
 
         model->getProperties().removeChild (confirmation, nullptr);
@@ -721,7 +728,7 @@ void TITProcessor::cancelMode()
 
         auto cancelHistory = [] (int activeMode, TITProcessor& self)
         {
-            const std::array<std::pair<bool, std::function<void()>>, 6> steps { {
+            const std::array<std::pair<bool, jam::FixedSizeFunction<jam::Function::pointerCapacity, void()>>, 6> steps { {
                 { jam::PropertyConvert::toInt (self.model->getProperties().getProperty (Id::activeModal, static_cast<int> (map::HistoryModal::none))) != map::HistoryModal::none,
                   [&self] { self.model->getProperties().setProperty (Id::activeModal, static_cast<int> (map::HistoryModal::none), nullptr); } },
                 { activeMode == map::EditorMode::search,
@@ -838,7 +845,7 @@ void TITProcessor::registerModeCommands()
 {
     static constexpr int intervalStep { 1 };
     static constexpr int intervalLargeStep { 10 };
-    static const jam::HashMap<juce::CommandID, int> modeCommands {
+    static const jam::HashMap<jam::CommandID, int> modeCommands {
         { map::CommandId::config, map::EditorMode::menuConfig },
         { map::CommandId::preferences, map::EditorMode::menuPreferences },
         { map::CommandId::init, map::EditorMode::menuInitializeLocation },
@@ -856,7 +863,7 @@ void TITProcessor::registerModeCommands()
         { map::CommandId::cloneSubdir, map::EditorMode::repositoryName },
     };
 
-    auto onMode = [this] (juce::CommandID id)
+    auto onMode = [this] (jam::CommandID id)
     {
         const auto targetMode { modeCommands.at (id) };
         const auto initialText { (id == map::CommandId::amend or id == map::CommandId::editCommitMessage)
@@ -874,14 +881,14 @@ void TITProcessor::registerModeCommands()
     for (const auto& [id, targetMode] : modeCommands)
         commands.add (id, onMode);
 
-    commands.add (map::CommandId::cancel, [this] (juce::CommandID) { cancelMode(); });
-    commands.add (map::CommandId::preferencesAutoUpdate, [this] (juce::CommandID) { setPreferenceAutoUpdate(); });
-    commands.add (map::CommandId::preferencesIncrement, [this] (juce::CommandID) { setInterval (intervalStep); });
-    commands.add (map::CommandId::preferencesDecrement, [this] (juce::CommandID) { setInterval (-intervalStep); });
-    commands.add (map::CommandId::preferencesIncrementTen, [this] (juce::CommandID) { setInterval (intervalLargeStep); });
-    commands.add (map::CommandId::preferencesDecrementTen, [this] (juce::CommandID) { setInterval (-intervalLargeStep); });
+    commands.add (map::CommandId::cancel, [this] (jam::CommandID) { cancelMode(); });
+    commands.add (map::CommandId::preferencesAutoUpdate, [this] (jam::CommandID) { setPreferenceAutoUpdate(); });
+    commands.add (map::CommandId::preferencesIncrement, [this] (jam::CommandID) { setInterval (intervalStep); });
+    commands.add (map::CommandId::preferencesDecrement, [this] (jam::CommandID) { setInterval (-intervalStep); });
+    commands.add (map::CommandId::preferencesIncrementTen, [this] (jam::CommandID) { setInterval (intervalLargeStep); });
+    commands.add (map::CommandId::preferencesDecrementTen, [this] (jam::CommandID) { setInterval (-intervalLargeStep); });
 
-    commands.add (map::CommandId::incomingOutgoing, [this] (juce::CommandID)
+    commands.add (map::CommandId::incomingOutgoing, [this] (jam::CommandID)
     {
         model->getProperties().getChildWithName (jam::Identifier::toType (Id::reading)).removeAllChildren (nullptr);
         model->getProperties().setProperty (Id::source, jam::Identifier::toType (Id::reading).toString(), nullptr);
@@ -889,44 +896,44 @@ void TITProcessor::registerModeCommands()
         model->getProperties().setProperty (Id::mode, static_cast<int> (map::EditorMode::history), nullptr);
     });
 
-    commands.add (map::CommandId::branchPicker, [this] (juce::CommandID)
+    commands.add (map::CommandId::branchPicker, [this] (jam::CommandID)
     {
         git.readBranches();
         model->getProperties().setProperty (Id::mode, static_cast<int> (map::EditorMode::branchPicker), nullptr);
     });
-    commands.add (map::CommandId::push, [this] (juce::CommandID) { runGit (jam::Strings { TITGitProcessor::getPushLine (getGitTree()) }, {}); });
-    commands.add (map::CommandId::pushAutoSync, [this] (juce::CommandID) { runGit ({ text::Git::pullMerge, TITGitProcessor::getPushLine (getGitTree()) }, {}); });
-    commands.add (map::CommandId::finalizeMerge, [this] (juce::CommandID) { runGit ({ text::Git::commitNoEdit }, {}); });
-    commands.add (map::CommandId::abortMerge, [this] (juce::CommandID) { runGit (TITGitProcessor::getMergeAbortLines (getGitTree()), {}); });
-    commands.add (map::CommandId::rebaseContinue, [this] (juce::CommandID) { runGit ({ text::Git::rebaseContinue }, {}); });
-    commands.add (map::CommandId::rebaseAbort, [this] (juce::CommandID) { runGit ({ text::Git::rebaseAbort }, {}); });
-    commands.add (map::CommandId::dirtyContinue, [this] (juce::CommandID) { runGit (TITGitProcessor::getStashLines (getGitTree()), {}); });
-    commands.add (map::CommandId::dirtyAbort, [this] (juce::CommandID) { runGit (TITGitProcessor::getDirtyAbortLines (getGitTree()), {}); });
+    commands.add (map::CommandId::push, [this] (jam::CommandID) { runGit (jam::Strings { TITGitProcessor::getPushLine (getGitTree()) }, {}); });
+    commands.add (map::CommandId::pushAutoSync, [this] (jam::CommandID) { runGit ({ text::Git::pullMerge, TITGitProcessor::getPushLine (getGitTree()) }, {}); });
+    commands.add (map::CommandId::finalizeMerge, [this] (jam::CommandID) { runGit ({ text::Git::commitNoEdit }, {}); });
+    commands.add (map::CommandId::abortMerge, [this] (jam::CommandID) { runGit (TITGitProcessor::getMergeAbortLines (getGitTree()), {}); });
+    commands.add (map::CommandId::rebaseContinue, [this] (jam::CommandID) { runGit ({ text::Git::rebaseContinue }, {}); });
+    commands.add (map::CommandId::rebaseAbort, [this] (jam::CommandID) { runGit ({ text::Git::rebaseAbort }, {}); });
+    commands.add (map::CommandId::dirtyContinue, [this] (jam::CommandID) { runGit (TITGitProcessor::getStashLines (getGitTree()), {}); });
+    commands.add (map::CommandId::dirtyAbort, [this] (jam::CommandID) { runGit (TITGitProcessor::getDirtyAbortLines (getGitTree()), {}); });
 
-    commands.add (map::CommandId::historyZoom, [this] (juce::CommandID)
+    commands.add (map::CommandId::historyZoom, [this] (jam::CommandID)
     {
         model->getProperties().setProperty (Id::isZoomed, not jam::PropertyConvert::toBool (model->getProperties().getProperty (Id::isZoomed, false)), nullptr);
     });
-    commands.add (map::CommandId::historyToggleFullFile, [this] (juce::CommandID)
+    commands.add (map::CommandId::historyToggleFullFile, [this] (jam::CommandID)
     {
         model->getProperties().setProperty (Id::isFullFileMode, not jam::PropertyConvert::toBool (model->getProperties().getProperty (Id::isFullFileMode, false)), nullptr);
     });
-    commands.add (map::CommandId::historyToggleSplitDiff, [this] (juce::CommandID)
+    commands.add (map::CommandId::historyToggleSplitDiff, [this] (jam::CommandID)
     {
         model->getProperties().setProperty (Id::isSplitDiff, not jam::PropertyConvert::toBool (model->getProperties().getProperty (Id::isSplitDiff)), nullptr);
     });
-    commands.add (map::CommandId::historyToggleWhitespace, [this] (juce::CommandID)
+    commands.add (map::CommandId::historyToggleWhitespace, [this] (jam::CommandID)
     {
         model->getProperties().setProperty (Id::isIgnoreWhitespace, not jam::PropertyConvert::toBool (model->getProperties().getProperty (Id::isIgnoreWhitespace, false)), nullptr);
     });
-    commands.add (map::CommandId::historyCommitDetails, [this] (juce::CommandID)
+    commands.add (map::CommandId::historyCommitDetails, [this] (jam::CommandID)
     {
         const auto current { jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::activeModal, static_cast<int> (map::HistoryModal::none))) };
         const auto next { current == map::HistoryModal::commitInspect ? map::HistoryModal::none : map::HistoryModal::commitInspect };
 
         model->getProperties().setProperty (Id::activeModal, static_cast<int> (next), nullptr);
     });
-    commands.add (map::CommandId::historyHelp, [this] (juce::CommandID)
+    commands.add (map::CommandId::historyHelp, [this] (jam::CommandID)
     {
         const auto current { jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::activeModal, static_cast<int> (map::HistoryModal::none))) };
         const auto next { current == map::HistoryModal::help ? map::HistoryModal::none : map::HistoryModal::help };
@@ -937,30 +944,30 @@ void TITProcessor::registerModeCommands()
 
 void TITProcessor::registerConfirmations()
 {
-    static const jam::HashMap<juce::CommandID, int> staticConfirmations {
+    static const jam::HashMap<jam::CommandID, int> staticConfirmations {
         { map::CommandId::forcePush, map::Confirmation::forcePush },
         { map::CommandId::replaceLocal, map::Confirmation::hardReset },
         { map::CommandId::pullRebase, map::Confirmation::pullRebase },
         { map::CommandId::removeRemote, map::Confirmation::removeRemote },
     };
 
-    auto onStaticConfirmation = [this] (juce::CommandID id) { setConfirmation (id, staticConfirmations.at (id)); };
+    auto onStaticConfirmation = [this] (jam::CommandID id) { setConfirmation (id, staticConfirmations.at (id)); };
 
     for (const auto& [id, dialog] : staticConfirmations)
         confirmations.add (id, onStaticConfirmation);
 
-    confirmations.add (map::CommandId::dirtyPullMerge, [this] (juce::CommandID id)
+    confirmations.add (map::CommandId::dirtyPullMerge, [this] (jam::CommandID id)
     {
         setConfirmation (id, map::Confirmation::dirtyPull, {}, {}, true);
     });
 
-    confirmations.add (map::CommandId::pullMerge, [this] (juce::CommandID id)
+    confirmations.add (map::CommandId::pullMerge, [this] (jam::CommandID id)
     {
         const auto isDiverged { jam::PropertyConvert::toInt (getGitTree().getProperty (Id::timeline)) == map::Timeline::diverged };
         setConfirmation (id, isDiverged ? map::Confirmation::pullMergeDiverged : map::Confirmation::pullMerge);
     });
 
-    confirmations.add (map::CommandId::resetDiscardChanges, [this] (juce::CommandID id)
+    confirmations.add (map::CommandId::resetDiscardChanges, [this] (jam::CommandID id)
     {
         const auto gitTree { getGitTree() };
         const auto hasRemoteChoice { jam::PropertyConvert::toInt (gitTree.getProperty (Id::operation)) == map::Operation::normal
@@ -970,7 +977,7 @@ void TITProcessor::registerConfirmations()
                          {}, {}, hasRemoteChoice);
     });
 
-    confirmations.add (map::CommandId::timeTravelReturn, [this] (juce::CommandID id)
+    confirmations.add (map::CommandId::timeTravelReturn, [this] (jam::CommandID id)
     {
         const auto gitTree { getGitTree() };
         const jam::String branch { jam::PropertyConvert::toString (gitTree.getProperty (Id::originalBranch)) };
@@ -982,7 +989,7 @@ void TITProcessor::registerConfirmations()
         setConfirmation (id, dialog, { branch }, {}, isDirty);
     });
 
-    confirmations.add (map::CommandId::unpin, [this] (juce::CommandID id)
+    confirmations.add (map::CommandId::unpin, [this] (jam::CommandID id)
     {
         const auto gitTree { getGitTree() };
         const auto isDirty { jam::PropertyConvert::toInt (gitTree.getProperty (Id::workingTree)) == map::WorkingTree::dirty };
@@ -1003,34 +1010,31 @@ void TITProcessor::registerConfirmations()
 
 void TITProcessor::registerConfirmedCommands()
 {
-    static constexpr int primaryResult { 1 };
-    static constexpr int secondaryResult { 2 };
-
-    confirmedCommands.add (map::CommandId::forcePush, [this] (juce::CommandID, int result)
+    confirmedCommands.add (map::CommandId::forcePush, [this] (jam::CommandID, int result)
     {
         if (result == primaryResult)
             runGit (jam::Strings { TITGitProcessor::getForcePushLine (getGitTree()) }, {});
     });
 
-    confirmedCommands.add (map::CommandId::replaceLocal, [this] (juce::CommandID, int result)
+    confirmedCommands.add (map::CommandId::replaceLocal, [this] (jam::CommandID, int result)
     {
         if (result == primaryResult)
             runGit (TITGitProcessor::getReplaceLocalLines (getGitTree()), {});
     });
 
-    confirmedCommands.add (map::CommandId::pullMerge, [this] (juce::CommandID, int result)
+    confirmedCommands.add (map::CommandId::pullMerge, [this] (jam::CommandID, int result)
     {
         if (result == primaryResult)
             runGit ({ text::Git::pullMerge }, {});
     });
 
-    confirmedCommands.add (map::CommandId::pullRebase, [this] (juce::CommandID, int result)
+    confirmedCommands.add (map::CommandId::pullRebase, [this] (jam::CommandID, int result)
     {
         if (result == primaryResult)
             runGit ({ text::Git::pullRebase }, {});
     });
 
-    confirmedCommands.add (map::CommandId::dirtyPullMerge, [this] (juce::CommandID, int result)
+    confirmedCommands.add (map::CommandId::dirtyPullMerge, [this] (jam::CommandID, int result)
     {
         const auto gitTree { getGitTree() };
 
@@ -1046,7 +1050,7 @@ void TITProcessor::registerConfirmedCommands()
         }
     });
 
-    confirmedCommands.add (map::CommandId::resetDiscardChanges, [this] (juce::CommandID, int result)
+    confirmedCommands.add (map::CommandId::resetDiscardChanges, [this] (jam::CommandID, int result)
     {
         const auto gitTree { getGitTree() };
 
@@ -1056,13 +1060,13 @@ void TITProcessor::registerConfirmedCommands()
             runGit (TITGitProcessor::getReplaceLocalLines (gitTree), {});
     });
 
-    confirmedCommands.add (map::CommandId::removeRemote, [this] (juce::CommandID, int result)
+    confirmedCommands.add (map::CommandId::removeRemote, [this] (jam::CommandID, int result)
     {
         if (result == primaryResult)
             runGit ({ text::Git::removeOrigin }, {});
     });
 
-    confirmedCommands.add (map::CommandId::timeTravelReturn, [this] (juce::CommandID, int result)
+    confirmedCommands.add (map::CommandId::timeTravelReturn, [this] (jam::CommandID, int result)
     {
         const auto gitTree { getGitTree() };
         const jam::String branch { jam::PropertyConvert::toString (gitTree.getProperty (Id::originalBranch)) };
@@ -1083,7 +1087,7 @@ void TITProcessor::registerConfirmedCommands()
         }
     });
 
-    confirmedCommands.add (map::CommandId::unpin, [this] (juce::CommandID, int result)
+    confirmedCommands.add (map::CommandId::unpin, [this] (jam::CommandID, int result)
     {
         const auto gitTree { getGitTree() };
         const auto resetLines { TITGitProcessor::getResetLines (gitTree, TITGitProcessor::getLine ({ text::Git::resetHard, jam::String { jam::PropertyConvert::toString (gitTree.getProperty (Id::pinOriginalHead)) } })) };
@@ -1110,21 +1114,22 @@ void TITProcessor::registerEvents()
     events.add (Id::isUpdating, [this] (const jam::Identifier&, jam::Properties&) { setHeader(); });
     events.add (Id::isCacheReady, [this] (const jam::Identifier&, jam::Properties&) { setMenu(); });
 
-    auto onPreview = [this] (const jam::Identifier&, jam::Properties&)
+    const auto onPreview { [this] (const jam::Identifier&, jam::Properties& tree)
     {
-        const auto mode { jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::mode)) };
+        const auto mode { jam::PropertyConvert::toInt (tree.getProperty (Id::mode)) };
 
         if ((mode == map::EditorMode::history or mode == map::EditorMode::search)
-            and jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect)
+            and jam::PropertyConvert::toInt (tree.getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect)
             requestFilePreview();
-    };
+    } };
 
     for (const auto& property : { Id::viewerWidth, Id::isFullFileMode, Id::isSplitDiff, Id::isIgnoreWhitespace, Id::isCompareMode })
         events.add (property, onPreview);
 
     events.add (Id::selectedIndex, [this] (const jam::Identifier&, jam::Properties& tree)
     {
-        const auto mode { jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::mode)) };
+        const auto root { tree.getRoot() };
+        const auto mode { jam::PropertyConvert::toInt (root.getProperty (Id::mode)) };
 
         if (mode == map::EditorMode::branchPicker)
             setFooter();
@@ -1140,26 +1145,26 @@ void TITProcessor::registerEvents()
             if (tree.hasType (jam::Identifier::toType (Id::history)) or tree.hasType (jam::Identifier::toType (Id::reading)))
                 readSelectedCommitFiles();
 
-            if (jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect
+            if (jam::PropertyConvert::toInt (root.getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect
                 and (tree.hasType (jam::Identifier::toType (Id::commit)) or tree.hasType (jam::Identifier::toType (Id::allFiles))))
                 requestFilePreview();
         }
     });
 
-    events.add (Id::clipboardText, [this] (const jam::Identifier&, jam::Properties&)
+    events.add (Id::clipboardText, [this] (const jam::Identifier&, jam::Properties& tree)
     {
-        const jam::String text { jam::PropertyConvert::toString (model->getProperties().getProperty (Id::clipboardText)) };
+        const jam::String text { jam::PropertyConvert::toString (tree.getProperty (Id::clipboardText)) };
 
         if (text.isNotEmpty())
         {
-            model->getProperties().setProperty (Id::clipboardText, jam::String {}, nullptr);
+            tree.setProperty (Id::clipboardText, jam::String {}, nullptr);
             copyToClipboardWithToast (text);
         }
     });
 
-    events.add (Id::mode, [this] (const jam::Identifier&, jam::Properties&)
+    events.add (Id::mode, [this] (const jam::Identifier&, jam::Properties& tree)
     {
-        const auto mode { jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::mode)) };
+        const auto mode { jam::PropertyConvert::toInt (tree.getProperty (Id::mode)) };
 
         if (mode == map::EditorMode::startup)
             setModeFromOperation();
@@ -1174,41 +1179,41 @@ void TITProcessor::registerEvents()
         setMenu();
     });
 
-    events.add (Id::isRunning, [this] (const jam::Identifier&, jam::Properties&)
+    events.add (Id::isRunning, [this] (const jam::Identifier&, jam::Properties& tree)
     {
-        const auto isRunning { jam::PropertyConvert::toBool (model->getProperties().getProperty (Id::isRunning)) };
-        const auto mode { jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::mode)) };
-        const auto step { jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::setupStep, static_cast<int> (map::SetupStep::welcome))) };
+        const auto isRunning { jam::PropertyConvert::toBool (tree.getProperty (Id::isRunning)) };
+        const auto mode { jam::PropertyConvert::toInt (tree.getProperty (Id::mode)) };
+        const auto step { jam::PropertyConvert::toInt (tree.getProperty (Id::setupStep, static_cast<int> (map::SetupStep::welcome))) };
 
         if (not isRunning and mode == map::EditorMode::setupWizard and step == map::SetupStep::generate)
         {
-            if (jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::exitCode, 0)) == 0)
+            if (jam::PropertyConvert::toInt (tree.getProperty (Id::exitCode, 0)) == 0)
             {
                 TITGitProcessor::addSshConfig();
                 const auto publicKey { TITGitProcessor::getPublicKey() };
-                model->getProperties().setProperty (Id::publicKey, publicKey, nullptr);
-                juce::SystemClipboard::copyTextToClipboard (publicKey.toJuceString());
-                model->getProperties().setProperty (Id::setupStep, static_cast<int> (map::SetupStep::displayKey), nullptr);
+                tree.setProperty (Id::publicKey, publicKey, nullptr);
+                jam::SystemClipboard::copyTextToClipboard (publicKey);
+                tree.setProperty (Id::setupStep, static_cast<int> (map::SetupStep::displayKey), nullptr);
             }
             else
             {
-                model->getProperties().setProperty (Id::setupStep, static_cast<int> (map::SetupStep::error), nullptr);
+                tree.setProperty (Id::setupStep, static_cast<int> (map::SetupStep::error), nullptr);
             }
         }
 
         setFooter();
     });
 
-    auto onFooter = [this] (const jam::Identifier&, jam::Properties&) { setFooter(); };
+    const auto onFooter { [this] (const jam::Identifier&, jam::Properties&) { setFooter(); } };
 
     for (const auto& property : { Id::isQuitConfirmActive, Id::isClearConfirmActive, Id::message, Id::toastMessage,
                                   Id::focusedPane, Id::isRemoteReachable, Id::text, Id::remoteUrl })
         events.add (property, onFooter);
-    events.add (Id::historyState, [this] (const jam::Identifier&, jam::Properties&)
+    events.add (Id::historyState, [this] (const jam::Identifier&, jam::Properties& tree)
     {
         setFooter();
 
-        if (jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect)
+        if (jam::PropertyConvert::toInt (tree.getProperty (Id::historyState, static_cast<int> (map::HistoryState::browse))) == map::HistoryState::inspect)
             requestFilePreview();
     });
 }
@@ -1527,9 +1532,10 @@ void TITProcessor::requestFilePreview()
 void TITProcessor::copyToClipboardWithToast (std::string_view value)
 {
     const jam::String valueString { value };
-    juce::SystemClipboard::copyTextToClipboard (valueString.toJuceString());
+    jam::SystemClipboard::copyTextToClipboard (value);
 
-    const auto preview { valueString.length() > toastPreviewLength ? valueString.substring (0, static_cast<size_t> (toastPreviewLength)) + "..." : valueString };
+    static constexpr std::string_view ellipsis { "..." };
+    const auto preview { valueString.length() > toastPreviewLength ? valueString.substring (0, static_cast<size_t> (toastPreviewLength)) + ellipsis : valueString };
     const auto toast { TITGitProcessor::formatText (text::Reading::copiedToast, { preview }) };
 
     model->getProperties().setProperty (Id::toastMessage, toast, nullptr);
@@ -1538,19 +1544,23 @@ void TITProcessor::copyToClipboardWithToast (std::string_view value)
 
 void TITProcessor::registerHistoryCommands()
 {
-    inputCommands.add (map::CommandId::inputSubmit, [this] (juce::CommandID, std::string_view value)
+    inputCommands.add (map::CommandId::inputSubmit, [this] (jam::CommandID, std::string_view value)
     {
         git.setCommitMessage (value);
-        const auto pendingCommand { static_cast<juce::CommandID> (jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::command))) };
+        const auto pendingCommand { static_cast<jam::CommandID> (jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::command))) };
 
-        if (pendingCommand == map::CommandId::amend)
-            runGit ({ text::Git::addAll, text::Git::amendCommitFile });
-        else if (pendingCommand == map::CommandId::editCommitMessage)
+        if (pendingCommand == map::CommandId::amend or pendingCommand == map::CommandId::editCommitMessage)
         {
-            jam::Strings lines { text::Git::amendCommitFile };
+            jam::Strings lines;
+
+            if (pendingCommand == map::CommandId::amend)
+                lines.add (text::Git::addAll);
+
+            lines.add (text::Git::amendCommitFile);
+
             const auto gitTree { getGitTree() };
 
-            if (jam::PropertyConvert::toInt (gitTree.getProperty (Id::remote)) == map::Remote::hasRemote and jam::PropertyConvert::toBool (gitTree.getProperty (Id::hasUpstream)))
+            if (jam::PropertyConvert::toInt (gitTree.getProperty (Id::remote)) == map::Remote::hasRemote)
                 lines.add (TITGitProcessor::getForceWithLeasePushLine (gitTree));
 
             runGit (lines);
@@ -1561,10 +1571,10 @@ void TITProcessor::registerHistoryCommands()
             runGit ({ text::Git::addAll, text::Git::commitFile });
     });
 
-    inputCommands.add (map::CommandId::remoteUrlSubmit, [this] (juce::CommandID, std::string_view value)
+    inputCommands.add (map::CommandId::remoteUrlSubmit, [this] (jam::CommandID, std::string_view value)
     {
         const auto gitTree { getGitTree() };
-        const auto pending { static_cast<juce::CommandID> (jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::command))) };
+        const auto pending { static_cast<jam::CommandID> (jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::command))) };
         const auto remoteLine { pending == map::CommandId::switchRemote ? text::Git::remoteSetUrl : text::Git::remoteAdd };
         const auto hasHead { jam::PropertyConvert::toString (gitTree.getProperty (Id::headHash)).isNotEmpty() };
 
@@ -1572,7 +1582,7 @@ void TITProcessor::registerHistoryCommands()
                 hasHead ? jam::Strings { TITGitProcessor::getPushLine (gitTree) } : jam::Strings {});
     });
 
-    inputCommands.add (map::CommandId::initialBranchNameSubmit, [this] (juce::CommandID, std::string_view value)
+    inputCommands.add (map::CommandId::initialBranchNameSubmit, [this] (jam::CommandID, std::string_view value)
     {
         const auto remoteUrl { jam::String { jam::PropertyConvert::toString (model->getProperties().getProperty (Id::remoteUrl)) }.trim() };
 
@@ -1580,9 +1590,9 @@ void TITProcessor::registerHistoryCommands()
         runGit (TITGitProcessor::getInitLines (value, remoteUrl));
     });
 
-    inputCommands.add (map::CommandId::repositoryNameSubmit, [this] (juce::CommandID, std::string_view value)
+    inputCommands.add (map::CommandId::repositoryNameSubmit, [this] (jam::CommandID, std::string_view value)
     {
-        const auto pending { static_cast<juce::CommandID> (jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::command))) };
+        const auto pending { static_cast<jam::CommandID> (jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::command))) };
         const auto nextMode { pending == map::CommandId::cloneSubdir ? map::EditorMode::repositoryUrl : map::EditorMode::initialBranchName };
 
         git.setRepositoryDirectory (value);
@@ -1593,13 +1603,13 @@ void TITProcessor::registerHistoryCommands()
         model->getProperties().setProperty (Id::mode, static_cast<int> (nextMode), nullptr);
     });
 
-    inputCommands.add (map::CommandId::repositoryUrlSubmit, [this] (juce::CommandID, std::string_view value)
+    inputCommands.add (map::CommandId::repositoryUrlSubmit, [this] (jam::CommandID, std::string_view value)
     {
         git.setCloneDirectory (value);
         runGit (TITGitProcessor::getCloneLines (value));
     });
 
-    auto onFocusNext = [this] (juce::CommandID)
+    const auto onFocusNext { [this] (jam::CommandID)
     {
         const auto mode { jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::mode)) };
         const auto focused { jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::focusedPane, static_cast<int> (map::Pane::records))) };
@@ -1610,7 +1620,7 @@ void TITProcessor::registerHistoryCommands()
         }
         else if (mode == map::EditorMode::conflictResolve)
         {
-            static constexpr int numPanes { static_cast<int> (map::ConflictPane::theirs) + 1 };
+            static constexpr int numPanes { static_cast<int> (map::ConflictPane::theirsPreview) + 1 };
             model->getProperties().setProperty (Id::focusedPane, (focused + 1) % numPanes, nullptr);
         }
         else
@@ -1622,23 +1632,23 @@ void TITProcessor::registerHistoryCommands()
             else
                 model->getProperties().setProperty (Id::focusedPane, static_cast<int> (focused == map::Pane::records ? map::Pane::files : map::Pane::records), nullptr);
         }
-    };
+    } };
 
     commands.add (map::CommandId::historyFocusNext, onFocusNext);
     commands.add (map::CommandId::historyTab, onFocusNext);
-    commands.add (map::CommandId::searchHistory, [this] (juce::CommandID)
+    commands.add (map::CommandId::searchHistory, [this] (jam::CommandID)
     {
         model->getProperties().setProperty (Id::mode, static_cast<int> (map::EditorMode::search), nullptr);
     });
 
-    commands.add (map::CommandId::searchSubmit, [this] (juce::CommandID)
+    commands.add (map::CommandId::searchSubmit, [this] (jam::CommandID)
     {
         const auto filterText { jam::PropertyConvert::toString (model->getProperties().getProperty (Id::filterText)) };
 
         model->getProperties().setProperty (Id::isFilterLocked, filterText.isNotEmpty(), nullptr);
         model->getProperties().setProperty (Id::mode, static_cast<int> (map::EditorMode::history), nullptr);
     });
-    commands.add (map::CommandId::historyToggleAllFiles, [this] (juce::CommandID)
+    commands.add (map::CommandId::historyToggleAllFiles, [this] (jam::CommandID)
     {
         const auto next { not jam::PropertyConvert::toBool (model->getProperties().getProperty (Id::isAllFilesMode, false)) };
 
@@ -1652,7 +1662,7 @@ void TITProcessor::registerHistoryCommands()
         }
     });
 
-    commands.add (map::CommandId::historyToggleCompare, [this] (juce::CommandID)
+    commands.add (map::CommandId::historyToggleCompare, [this] (jam::CommandID)
     {
         const auto isCompare { jam::PropertyConvert::toBool (model->getProperties().getProperty (Id::isCompareMode, false)) };
         const auto commit { TITModel::getActiveCommit (model->getProperties()) };
@@ -1675,7 +1685,7 @@ void TITProcessor::registerHistoryCommands()
         }
     });
 
-    commands.add (map::CommandId::historyFileHistory, [this] (juce::CommandID)
+    commands.add (map::CommandId::historyFileHistory, [this] (jam::CommandID)
     {
         const auto currentPath { jam::PropertyConvert::toString (model->getProperties().getProperty (Id::fileHistoryPath)) };
         const auto file { TITModel::getActiveFile (model->getProperties()) };
@@ -1695,7 +1705,7 @@ void TITProcessor::registerHistoryCommands()
         }
     });
 
-    commands.add (map::CommandId::copyHash, [this] (juce::CommandID)
+    commands.add (map::CommandId::copyHash, [this] (jam::CommandID)
     {
         const auto focused { jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::focusedPane)) };
         const jam::String value { focused == map::Pane::records ? jam::PropertyConvert::toString (TITModel::getActiveCommit (model->getProperties()).getProperty (Id::shortHash))
@@ -1705,22 +1715,22 @@ void TITProcessor::registerHistoryCommands()
             copyToClipboardWithToast (value);
     });
 
-    commands.add (map::CommandId::copyFullHash, [this] (juce::CommandID)
+    commands.add (map::CommandId::copyFullHash, [this] (jam::CommandID)
     {
         const auto focused { jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::focusedPane)) };
         const auto commit { TITModel::getActiveCommit (model->getProperties()) };
         const auto value { focused == map::Pane::records ? jam::String { jam::PropertyConvert::toString (commit.getProperty (Id::id)) }
-                                                         : jam::String { jam::PropertyConvert::toString (commit.getProperty (Id::shortHash)) } + ":" + jam::String { jam::PropertyConvert::toString (TITModel::getActiveFile (model->getProperties()).getProperty (Id::id)) } };
+                                                         : jam::String { jam::PropertyConvert::toString (commit.getProperty (Id::shortHash)) } + static_cast<char> (Chars::colon) + jam::String { jam::PropertyConvert::toString (TITModel::getActiveFile (model->getProperties()).getProperty (Id::id)) } };
 
         if (value.isNotEmpty())
             copyToClipboardWithToast (value);
     });
 
-    auto onNavigation = [this] (juce::CommandID id)
+    const auto onNavigation { [this] (jam::CommandID id)
     {
         model->getProperties().setProperty (Id::navigationCommand, static_cast<int> (id), nullptr);
         model->getProperties().setProperty (Id::navigationSeq, jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::navigationSeq, 0)) + 1, nullptr);
-    };
+    } };
 
     for (const auto id : { map::CommandId::historyShrinkLeft, map::CommandId::historyGrowLeft, map::CommandId::historyResetSplit,
                            map::CommandId::historyTop, map::CommandId::historyBottom,
@@ -1729,12 +1739,13 @@ void TITProcessor::registerHistoryCommands()
                            map::CommandId::historyNextMatch, map::CommandId::historyPrevMatch })
         commands.add (id, onNavigation);
 
-    commands.add (map::CommandId::historyCopyCommit, [this] (juce::CommandID)
+    commands.add (map::CommandId::historyCopyCommit, [this] (jam::CommandID)
     {
+        static constexpr std::string_view paragraphSeparator { "\n\n" };
         const auto commit { TITModel::getActiveCommit (model->getProperties()) };
         const jam::String subject { jam::PropertyConvert::toString (commit.getProperty (Id::subject)) };
         const jam::String body { jam::PropertyConvert::toString (commit.getProperty (Id::body)) };
-        const auto fullMsg { body.isNotEmpty() ? subject + "\n\n" + body : subject };
+        const auto fullMsg { body.isNotEmpty() ? subject + paragraphSeparator + body : subject };
 
         if (fullMsg.isNotEmpty())
             copyToClipboardWithToast (fullMsg);
@@ -1767,17 +1778,15 @@ jam::Strings TITProcessor::getConflictLabels() const
     const auto hasStash { jam::PropertyConvert::toString (gitTree.getProperty (Id::titStash)).isNotEmpty() };
 
     if (isRebasing)
-        return { text::Conflict::base, text::Conflict::ours, text::Conflict::theirs };
+        return { text::Conflict::ours, text::Conflict::theirs };
 
     if (hasStash)
-        return { text::Conflict::base,
-                 TITGitProcessor::formatText (text::Conflict::merged, { branch }),
+        return { TITGitProcessor::formatText (text::Conflict::merged, { branch }),
                  text::Conflict::stashed };
 
     const auto& incoming { isMerging and mergeName.isNotEmpty() ? mergeName : branch };
 
-    return { text::Conflict::base,
-             TITGitProcessor::formatText (text::Conflict::current, { branch }),
+    return { TITGitProcessor::formatText (text::Conflict::current, { branch }),
              TITGitProcessor::formatText (text::Conflict::incoming, { incoming }) };
 }
 
@@ -1789,26 +1798,29 @@ void TITProcessor::readSelectedConflictVersions()
     if (file.isValid())
     {
         jam::Strings patchLines;
+        jam::Strings fallbackTexts;
 
         for (int index { 0 }; index < TITGitProcessor::numVersions; ++index)
-            patchLines.add (jam::String { jam::PropertyConvert::toString (file.getChild (index).getProperty (Id::patch)) });
+        {
+            const auto version { file.getChild (index) };
 
-        git.readVersions (patchLines);
+            patchLines.add (jam::String { jam::PropertyConvert::toString (version.getProperty (Id::patch)) });
+            fallbackTexts.add (jam::String { jam::PropertyConvert::toString (version.getProperty (Id::text)) });
+        }
+
+        git.readVersions (patchLines, fallbackTexts);
     }
 }
 
 void TITProcessor::registerBranchCommands()
 {
-    static constexpr int primaryResult { 1 };
-    static constexpr int secondaryResult { 2 };
-
-    commands.add (map::CommandId::branchPickerAdd, [this] (juce::CommandID)
+    commands.add (map::CommandId::branchPickerAdd, [this] (jam::CommandID)
     {
         model->getProperties().setProperty (Id::text, jam::String {}, nullptr);
         model->getProperties().setProperty (Id::mode, static_cast<int> (map::EditorMode::branchName), nullptr);
     });
 
-    inputCommands.add (map::CommandId::newBranchNameSubmit, [this] (juce::CommandID, std::string_view value)
+    inputCommands.add (map::CommandId::newBranchNameSubmit, [this] (jam::CommandID, std::string_view value)
     {
         const auto quotedValue { jam::String { value }.quoted() };
         const auto checkLine { TITGitProcessor::getLine ({ text::Git::checkBranchName, quotedValue }) };
@@ -1817,7 +1829,7 @@ void TITProcessor::registerBranchCommands()
         runGit ({ checkLine, createLine });
     });
 
-    commands.add (map::CommandId::branchPickerEnter, [this] (juce::CommandID)
+    commands.add (map::CommandId::branchPickerEnter, [this] (jam::CommandID)
     {
         const auto branch { getSelectedBranch() };
 
@@ -1846,7 +1858,7 @@ void TITProcessor::registerBranchCommands()
         }
     });
 
-    confirmedCommands.add (map::CommandId::branchPickerEnter, [this] (juce::CommandID, int result)
+    confirmedCommands.add (map::CommandId::branchPickerEnter, [this] (jam::CommandID, int result)
     {
         const auto branch { getSelectedBranch() };
 
@@ -1863,7 +1875,7 @@ void TITProcessor::registerBranchCommands()
         }
     });
 
-    commands.add (map::CommandId::branchPickerMerge, [this] (juce::CommandID)
+    commands.add (map::CommandId::branchPickerMerge, [this] (jam::CommandID)
     {
         const auto branch { getSelectedBranch() };
 
@@ -1882,7 +1894,7 @@ void TITProcessor::registerBranchCommands()
         }
     });
 
-    confirmedCommands.add (map::CommandId::branchPickerMerge, [this] (juce::CommandID, int result)
+    confirmedCommands.add (map::CommandId::branchPickerMerge, [this] (jam::CommandID, int result)
     {
         const auto branch { getSelectedBranch() };
 
@@ -1901,7 +1913,7 @@ void TITProcessor::registerBranchCommands()
         }
     });
 
-    commands.add (map::CommandId::branchPickerRebase, [this] (juce::CommandID)
+    commands.add (map::CommandId::branchPickerRebase, [this] (jam::CommandID)
     {
         const auto branch { getSelectedBranch() };
 
@@ -1927,7 +1939,7 @@ void TITProcessor::registerBranchCommands()
         }
     });
 
-    confirmedCommands.add (map::CommandId::branchPickerRebase, [this] (juce::CommandID, int result)
+    confirmedCommands.add (map::CommandId::branchPickerRebase, [this] (jam::CommandID, int result)
     {
         const auto branch { getSelectedBranch() };
 
@@ -1946,7 +1958,7 @@ void TITProcessor::registerBranchCommands()
         }
     });
 
-    commands.add (map::CommandId::branchPickerDelete, [this] (juce::CommandID)
+    commands.add (map::CommandId::branchPickerDelete, [this] (jam::CommandID)
     {
         const auto branch { getSelectedBranch() };
 
@@ -1958,7 +1970,7 @@ void TITProcessor::registerBranchCommands()
         }
     });
 
-    confirmedCommands.add (map::CommandId::branchPickerDelete, [this] (juce::CommandID, int result)
+    confirmedCommands.add (map::CommandId::branchPickerDelete, [this] (jam::CommandID, int result)
     {
         const auto branch { getSelectedBranch() };
 
@@ -1972,31 +1984,39 @@ void TITProcessor::registerBranchCommands()
 
 void TITProcessor::registerConflictCommands()
 {
-    commands.add (map::CommandId::conflictSpace, [this] (juce::CommandID)
+    commands.add (map::CommandId::conflictSpace, [this] (jam::CommandID)
     {
         const auto pane { jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::focusedPane)) };
 
-        if (pane != map::ConflictPane::files)
+        if (pane == map::ConflictPane::oursFiles or pane == map::ConflictPane::theirsFiles)
         {
             const auto conflict { model->getProperties().getChildWithName (jam::Identifier::toType (Id::conflict)) };
             auto file { conflict.getChild (jam::PropertyConvert::toInt (conflict.getProperty (Id::selectedIndex, 0))) };
-            const auto versionIndex { jam::clip (pane - map::ConflictPane::base, 0, TITGitProcessor::numVersions - 1) };
+            static constexpr int oursVersionIndex { 0 };
+            static constexpr int theirsVersionIndex { 1 };
+            const auto versionIndex { pane == map::ConflictPane::oursFiles ? oursVersionIndex : theirsVersionIndex };
 
             if (file.isValid())
             {
-                const auto label { jam::String { jam::PropertyConvert::toString (file.getChild (versionIndex).getProperty (Id::value)) }.upTo (jam::String::charToString (Chars::newline), false) };
-                const jam::String filePath { jam::PropertyConvert::toString (file.getProperty (Id::value)) };
-                const auto toast { TITGitProcessor::formatText (text::Footer::marked, { filePath, label }) };
+                const auto currentChoice { jam::PropertyConvert::toInt (file.getProperty (Id::selectedIndex, TITGitProcessor::noVersion)) };
+                const auto nextChoice { currentChoice == versionIndex ? TITGitProcessor::noVersion : versionIndex };
 
-                file.setProperty (Id::selectedIndex, versionIndex, nullptr);
-                file.setProperty (Id::attribute, label, nullptr);
-                model->getProperties().setProperty (Id::toastMessage, toast, nullptr);
-                confirmTimer.startTimer (confirmTimeoutMs);
+                file.setProperty (Id::selectedIndex, nextChoice, nullptr);
+
+                if (nextChoice != TITGitProcessor::noVersion)
+                {
+                    const jam::String label { jam::PropertyConvert::toString (file.getChild (versionIndex).getProperty (Id::title)) };
+                    const jam::String filePath { jam::PropertyConvert::toString (file.getProperty (Id::value)) };
+                    const auto toast { TITGitProcessor::formatText (text::Footer::marked, { filePath, label }) };
+
+                    model->getProperties().setProperty (Id::toastMessage, toast, nullptr);
+                    confirmTimer.startTimer (confirmTimeoutMs);
+                }
             }
         }
     });
 
-    commands.add (map::CommandId::conflictEnter, [this] (juce::CommandID)
+    commands.add (map::CommandId::conflictEnter, [this] (jam::CommandID)
     {
         const auto conflict { model->getProperties().getChildWithName (jam::Identifier::toType (Id::conflict)) };
         const auto allMarked { conflict.getNumChildren() > 0
@@ -2014,9 +2034,10 @@ void TITProcessor::registerConflictCommands()
 
 void TITProcessor::registerRebaseCommands()
 {
-    static constexpr int primaryResult { 1 };
+    static constexpr int moveDownDelta { 1 };
+    static constexpr int moveUpDelta { -1 };
 
-    commands.add (map::CommandId::rebaseInteractive, [this] (juce::CommandID)
+    commands.add (map::CommandId::rebaseInteractive, [this] (jam::CommandID)
     {
         const auto gitTree { getGitTree() };
         const auto isPinned { jam::PropertyConvert::toInt (gitTree.getProperty (Id::operation)) == map::Operation::pinned };
@@ -2042,13 +2063,12 @@ void TITProcessor::registerRebaseCommands()
         }
     });
 
-    commands.add (map::CommandId::rebaseSquash, [this] (juce::CommandID) { git.setRebaseAction (text::Rebase::squash); });
-    commands.add (map::CommandId::rebaseFixup, [this] (juce::CommandID) { git.setRebaseAction (text::Rebase::fixup); });
-    commands.add (map::CommandId::rebaseDrop, [this] (juce::CommandID) { git.setRebaseAction (text::Rebase::drop); });
-    commands.add (map::CommandId::rebaseMoveDown, [this] (juce::CommandID) { git.moveRebaseCommit (1); });
-    commands.add (map::CommandId::rebaseMoveUp, [this] (juce::CommandID) { git.moveRebaseCommit (-1); });
-
-    commands.add (map::CommandId::rebaseReword, [this] (juce::CommandID)
+    commands.add (map::CommandId::rebaseSquash, [this] (jam::CommandID) { git.setRebaseAction (text::Rebase::squash); });
+    commands.add (map::CommandId::rebaseFixup, [this] (jam::CommandID) { git.setRebaseAction (text::Rebase::fixup); });
+    commands.add (map::CommandId::rebaseDrop, [this] (jam::CommandID) { git.setRebaseAction (text::Rebase::drop); });
+    commands.add (map::CommandId::rebaseMoveDown, [this] (jam::CommandID) { git.moveRebaseCommit (moveDownDelta); });
+    commands.add (map::CommandId::rebaseMoveUp, [this] (jam::CommandID) { git.moveRebaseCommit (moveUpDelta); });
+    commands.add (map::CommandId::rebaseReword, [this] (jam::CommandID)
     {
         const auto rebase { model->getProperties().getChildWithName (jam::Identifier::toType (Id::rebase)) };
 
@@ -2060,13 +2080,13 @@ void TITProcessor::registerRebaseCommands()
         }
     });
 
-    inputCommands.add (map::CommandId::rewordSubmit, [this] (juce::CommandID, std::string_view value)
+    inputCommands.add (map::CommandId::rewordSubmit, [this] (jam::CommandID, std::string_view value)
     {
         git.setRebaseMessage (value);
         model->getProperties().setProperty (Id::mode, static_cast<int> (map::EditorMode::rebaseList), nullptr);
     });
 
-    commands.add (map::CommandId::rebaseApply, [this] (juce::CommandID)
+    commands.add (map::CommandId::rebaseApply, [this] (jam::CommandID)
     {
         const auto count { model->getProperties().getChildWithName (jam::Identifier::toType (Id::rebase)).getNumChildren() };
 
@@ -2078,7 +2098,7 @@ void TITProcessor::registerRebaseCommands()
         }
     });
 
-    confirmedCommands.add (map::CommandId::rebaseApply, [this] (juce::CommandID, int result)
+    confirmedCommands.add (map::CommandId::rebaseApply, [this] (jam::CommandID, int result)
     {
         if (result == primaryResult)
         {
@@ -2090,7 +2110,7 @@ void TITProcessor::registerRebaseCommands()
 
 void TITProcessor::registerSetupCommands()
 {
-    commands.add (map::CommandId::setupWizardEnter, [this] (juce::CommandID)
+    commands.add (map::CommandId::setupWizardEnter, [this] (jam::CommandID)
     {
         const auto step { jam::PropertyConvert::toInt (model->getProperties().getProperty (Id::setupStep, static_cast<int> (map::SetupStep::welcome))) };
         const auto env { jam::PropertyConvert::toInt (getGitTree().getProperty (Id::gitEnvironment, static_cast<int> (map::GitEnvironment::ready))) };
@@ -2151,7 +2171,7 @@ void TITProcessor::registerSetupCommands()
             stepActions.get (step, *this, env);
     });
 
-    inputCommands.add (map::CommandId::emailSubmit, [this] (juce::CommandID, std::string_view value)
+    inputCommands.add (map::CommandId::emailSubmit, [this] (jam::CommandID, std::string_view value)
     {
         model->getProperties().setProperty (Id::message, jam::String {}, nullptr);
         model->getProperties().setProperty (Id::setupStep, static_cast<int> (map::SetupStep::generate), nullptr);
@@ -2179,7 +2199,7 @@ void TITProcessor::pollRemoteUpdate()
 
     if (isEnabled and not isBusy and hasRemote and autoUpdateModes.contains (mode))
     {
-        const auto now { juce::Time::currentTimeMillis() };
+        const auto now { jam::Time::currentTimeMillis() };
         const auto lastActivity { jam::PropertyConvert::toInt64 (model->getProperties().getProperty (Id::lastActivity, int64_t { 0 })) };
         const auto intervalMinutes { std::max (minUpdateInterval, jam::PropertyConvert::toInt (config->getPreference (Id::updateInterval))) };
 

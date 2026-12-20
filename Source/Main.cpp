@@ -1,4 +1,4 @@
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 #include "Logo.h"
 #include "TITProcessor.h"
@@ -40,12 +40,12 @@ static void writeVersion()
 static void writeHelp()
 {
     const BinaryData::Raw binary { files::titHelp };
-    assert (binary.exists());
+    EXPECT (binary.exists());
     jam::TerminalPage page { { BinaryData::fetcher }, jam::Strings { files::styleSheet } };
     const auto columnWidth { page.getWidth() };
     const auto bannerRows { page.getStyle().getMetric<int> (Id::bannerRows) };
 
-    juce::MemoryOutputStream frame;
+    jam::MemoryOutputStream frame;
     jam::TerminalBuffer buffer;
 
     {
@@ -132,7 +132,7 @@ protected:
 
     void prepareEnvironment() override
     {
-#if JUCE_WINDOWS
+#if JAM_WINDOWS
         _putenv_s (text::Git::terminalPromptVariable, text::Git::terminalPromptValue);
         _putenv_s (text::Git::editorVariable, text::Git::editorValue);
 #else
@@ -144,7 +144,7 @@ protected:
     void clearScreenOnTerminal() override
     {
         const BinaryData::Raw erase { files::screenErase };
-        assert (erase.exists());
+        EXPECT (erase.exists());
         fwrite (erase.data, sizeof (char), static_cast<size_t> (erase.size), stdout);
         fflush (stdout);
     }
@@ -152,7 +152,7 @@ protected:
 private:
     static constexpr int shouldOverwrite { 1 };
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Application)
+    JAM_DECLARE_NON_COPYABLE (Application)
 };
 
 START_JAM_APPLICATION (Application)

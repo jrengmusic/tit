@@ -1,0 +1,7 @@
+# branch.oid <HASH40>
+# branch.head main
+# branch.upstream origin/main
+# branch.ab +2 -2
+1 .M N... 100644 100644 100644 462d56f7748141a7a589676caea25484fd7fd521 462d56f7748141a7a589676caea25484fd7fd521 src/math.cpp
+1 A. N... 000000 100644 100644 0000000000000000000000000000000000000000 07d44e579bbd9318d1fd6c91d387248d8ab8b120 src/staged.txt
+? untracked.tmp

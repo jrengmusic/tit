@@ -80,7 +80,6 @@ extern const jam::Identifier isCurrent;
 extern const jam::Identifier pushedCount;
 extern const jam::Identifier rebase;
 extern const jam::Identifier hasOriginalStash;
-extern const jam::Identifier base;
 extern const jam::Identifier ours;
 extern const jam::Identifier theirs;
 extern const jam::Identifier timeTravelHistory;
@@ -105,7 +104,7 @@ extern const jam::Identifier bannerLargeRasterSize;
 extern const jam::Identifier minRows;
 extern const jam::Identifier publicKey;
 extern const jam::Identifier branchListWidthRatio;
-extern const jam::Identifier conflictListWidthRatio;
+extern const jam::Identifier conflictListHeightRatio;
 extern const jam::Identifier rebaseActionWidth;
 extern const jam::Identifier rebaseShaWidth;
 extern const jam::Identifier setupContentPadding;
@@ -382,18 +381,18 @@ struct HistoryState : public jam::Bimap<int>
 struct ConflictPane : public jam::Bimap<int>
 {
     ConflictPane() : jam::Bimap<int> { {
-            { files,  jam::String { "files" } },
-            { base,   jam::String { "base" } },
-            { ours,   jam::String { "ours" } },
-            { theirs, jam::String { "theirs" } },
+            { oursFiles,     jam::String { "oursFiles" } },
+            { theirsFiles,   jam::String { "theirsFiles" } },
+            { oursPreview,   jam::String { "oursPreview" } },
+            { theirsPreview, jam::String { "theirsPreview" } },
     } } {}
 
     enum value : int
     {
-        files  = 0,
-        base   = 1,
-        ours   = 2,
-        theirs = 3,
+        oursFiles     = 0,
+        theirsFiles   = 1,
+        oursPreview   = 2,
+        theirsPreview = 3,
     };
 
     static ConflictPane* getInstance() noexcept
@@ -718,7 +717,6 @@ struct Chain : public jam::Bimap<int, jam::Identifier>
     Chain() : jam::Bimap<int, jam::Identifier> { {
             { console, jam::Identifier { "console" } },
             { patch,   jam::Identifier { "patch" } },
-            { base,    jam::Identifier { "base" } },
             { ours,    jam::Identifier { "ours" } },
             { theirs,  jam::Identifier { "theirs" } },
     } } {}
@@ -727,9 +725,8 @@ struct Chain : public jam::Bimap<int, jam::Identifier>
     {
         console = 0,
         patch   = 1,
-        base    = 2,
-        ours    = 3,
-        theirs  = 4,
+        ours    = 2,
+        theirs  = 3,
     };
 
     static Chain* getInstance() noexcept

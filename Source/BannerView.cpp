@@ -6,7 +6,7 @@ BannerView::BannerView()
     setInterceptsMouseClicks (false, false);
 }
 
-jam::Size<float> BannerView::getCellSize()
+jam::Point<float> BannerView::getCellSize()
 {
     static constexpr float defaultCellWidth { 1.0f };
     static constexpr float defaultCellHeight { 2.0f };
@@ -19,7 +19,7 @@ jam::Size<float> BannerView::getCellSize()
              hasPixels ? static_cast<float> (winsize.pixelHeight) / static_cast<float> (winsize.rows) : defaultCellHeight };
 }
 
-juce::Rectangle<int> BannerView::getImageBounds (jam::Size<float> cellSize) const
+jam::Rectangle<int> BannerView::getImageBounds (jam::Point<float> cellSize) const
 {
     const auto& style { getStyle() };
     const auto padding { style.getMetric<int> (Id::bannerPadding) };

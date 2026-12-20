@@ -1,0 +1,31 @@
+📁 /private/var/folders/k6/ms2vt1_n6dq7_rf7jlmhc6_00000gn/T…                                                 🔄 REBASING
+🔗 /private/var/folders/k6/ms2vt1_n6dq7_rf7jlmhc6_00000gn/T…                                                     <HASH7>
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+📝 Dirty ● 2                                                                                                       0.0.1
+   Local changes present
+🔌 N/A
+   Remote configured. No commits yet.
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+          ▶️ Continue rebase                     c                                                                
+          ↩️ Abort rebase                        a                                                                
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  

@@ -1,0 +1,38 @@
+📁 /private/var/folders/k6/ms2vt1_n6dq7_rf7jlmhc6_00000gn/T…                                               ⚡ CONFLICTED
+🔗 /private/var/folders/k6/ms2vt1_n6dq7_rf7jlmhc6_00000gn/T…                                                     🌿 main
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✅ Clean                                                                                                           0.0.1
+   No local changes
+🔌 N/A
+   Remote configured. No commits yet.
+╭─┐main (current)┌─────────────────────────────────────────╮╭─┐remotes/origin/HEAD (incoming)┌─────────────────────────╮
+│src/config.txt                                        [ ] ││src/config.txt                                        [ ] │
+│src/shared.txt                                        [ ] ││src/shared.txt                                        [ ] │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+╭─┐src/config.txt┌─────────────────────────────────────────╮╭─┐src/config.txt┌─────────────────────────────────────────╮
+│mode=local                                                ││mode=remote                                               │
+│retries=5                                                 ││retries=5                                                 │
+│timeout=30                                                ││timeout=30                                                │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+                    ↑↓ navigate │ Space choose │ Tab / Ctrl+h/j/k/l pane │ Enter resolve │ Esc abort

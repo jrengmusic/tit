@@ -4,7 +4,7 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 
 /**
@@ -18,4 +18,4 @@
  * @param height  Target raster height in pixels, or 0 for intrinsic SVG height.
  * @return Software ARGB image containing the centred logo.
  */
-juce::Image getLogo (int width = 0, int height = 0);
+jam::Image getLogo (int width = 0, int height = 0);

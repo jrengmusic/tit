@@ -103,6 +103,7 @@
     --ProgressBar--backgroundColourId: var(--corbeau);
     --AlertWindow--backgroundColourId: var(--trappedDarkness);
     --AlertWindow--textColourId: var(--dolphin);
+    --ResizableWindow--backgroundColourId: var(--blank);
     --TextButton--buttonOnColourId: var(--deepSea);
     --TextButton--buttonColourId: var(--littleMermaid);
     --TextButton--textColourOffId: var(--paradiso);
@@ -143,9 +144,6 @@
     --Markdown--heading5FontId: var(--textSemibold);
     --Markdown--heading6FontId: var(--textSemibold);
     --Markdown--tableHeaderFontId: var(--textSemibold);
-}
-
-.appearance.DARK {
 }
 
 .metrics {
@@ -230,7 +228,7 @@
     bannerPadding: 6;
     --ListBox--rowHeight: 1;
     branchListWidthRatio: 0.4;
-    conflictListWidthRatio: 0.28;
+    conflictListHeightRatio: 0.35;
     rebaseActionWidth: 8;
     rebaseShaWidth: 8;
     setupContentPadding: 2;
@@ -373,7 +371,6 @@
     --Console--statusCells: 2;
     --Window--titleBarHeight: 26;
     --Window--buttonInset: 2;
-    --PaneComponent--padding: 0;
     --PaneComponent--cornerSize: 0;
     --PaneComponent--lineThickness: 0;
     --AlertWindow--paddingHorizontal: 2;
@@ -426,7 +423,7 @@
 
 @font-face {
     font-family: "--mono";
-    --typefaceName: system-ui;
+    --typefaceName: "<Monospaced>";
     --typefaceStyle: Regular;
     --height: 16;
     --kerning: 0;

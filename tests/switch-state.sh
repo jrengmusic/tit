@@ -16,9 +16,13 @@ cleanup() {
     rm -rf "${REPO_DIR}" "${REMOTE_DIR}" "${TMP_CLONE}"
 }
 
-ensure_clean_sandbox() {
+reset_sandbox() {
     cleanup
     mkdir -p "${REPO_DIR}"
+}
+
+replace_in_file() {
+    sed "$1" "$2" > "$2.tmp" && mv "$2.tmp" "$2"
 }
 
 write_sample_files() {
@@ -55,23 +59,25 @@ EOF
 }
 
 init_base_repo() {
-    ensure_clean_sandbox
+    local author_date="${GIT_AUTHOR_DATE:-2026-01-01T12:00:00Z}"
+    local committer_date="${GIT_COMMITTER_DATE:-2026-01-01T12:00:00Z}"
+    reset_sandbox
     git -C "${REPO_DIR}" init -b main >/dev/null 2>&1
     write_sample_files
     git -C "${REPO_DIR}" add -A
-    git -C "${REPO_DIR}" commit -m "chore: initial sandbox commit" >/dev/null 2>&1
+    GIT_AUTHOR_DATE="${author_date}" GIT_COMMITTER_DATE="${committer_date}" git -C "${REPO_DIR}" commit -m "chore: initial sandbox commit" >/dev/null 2>&1
 
     printf "\nint subtract (int a, int b)\n{\n    return a - b;\n}\n" >> "${REPO_DIR}/src/math.cpp"
     git -C "${REPO_DIR}" add -A
-    git -C "${REPO_DIR}" commit -m "feat: add subtract helper" >/dev/null 2>&1
+    GIT_AUTHOR_DATE="${author_date}" GIT_COMMITTER_DATE="${committer_date}" git -C "${REPO_DIR}" commit -m "feat: add subtract helper" >/dev/null 2>&1
 
-    sed -i '' 's/retries=3/retries=5/' "${REPO_DIR}/src/config.txt"
+    replace_in_file 's/retries=3/retries=5/' "${REPO_DIR}/src/config.txt"
     git -C "${REPO_DIR}" add -A
-    git -C "${REPO_DIR}" commit -m "fix: bump default retries to 5" >/dev/null 2>&1
+    GIT_AUTHOR_DATE="${author_date}" GIT_COMMITTER_DATE="${committer_date}" git -C "${REPO_DIR}" commit -m "fix: bump default retries to 5" >/dev/null 2>&1
 }
 
 attach_bare_remote() {
-    git init --bare "${REMOTE_DIR}" >/dev/null 2>&1
+    git init --bare -b main "${REMOTE_DIR}" >/dev/null 2>&1
     git -C "${REPO_DIR}" remote add origin "${REMOTE_DIR}"
     git -C "${REPO_DIR}" push -u origin main >/dev/null 2>&1
 }
@@ -98,8 +104,8 @@ add_remote_commits() {
     git clone "${REMOTE_DIR}" "${TMP_CLONE}" >/dev/null 2>&1
     for i in $(seq 1 "${count}"); do
         if [[ "${conflict_mode}" == "yes" && "${i}" == "1" ]]; then
-            sed -i '' 's/line 2: beta/line 2: REMOTE_BETA/' "${TMP_CLONE}/src/shared.txt"
-            sed -i '' 's/mode=default/mode=remote/' "${TMP_CLONE}/src/config.txt"
+            replace_in_file 's/line 2: beta/line 2: REMOTE_BETA/' "${TMP_CLONE}/src/shared.txt"
+            replace_in_file 's/mode=default/mode=remote/' "${TMP_CLONE}/src/config.txt"
         else
             printf "remote update %s\n" "${i}" >> "${TMP_CLONE}/src/remote-notes.txt"
         fi
@@ -112,8 +118,8 @@ add_remote_commits() {
 }
 
 add_conflicting_local_commit() {
-    sed -i '' 's/line 2: beta/line 2: LOCAL_BETA/' "${REPO_DIR}/src/shared.txt"
-    sed -i '' 's/mode=default/mode=local/' "${REPO_DIR}/src/config.txt"
+    replace_in_file 's/line 2: beta/line 2: LOCAL_BETA/' "${REPO_DIR}/src/shared.txt"
+    replace_in_file 's/mode=default/mode=local/' "${REPO_DIR}/src/config.txt"
     git -C "${REPO_DIR}" add -A
     git -C "${REPO_DIR}" commit -m "feat: local conflicting edits" >/dev/null 2>&1
 }
@@ -155,6 +161,7 @@ Available states for tests/repo/:
   stale-index-lock           in-sync-clean + stale .git/index.lock
   stale-markers              in-sync-clean + stale .git/TIT_TIME_TRAVEL on branch
   lfs-tracked                Repo with .gitattributes LFS filter rules
+  unicode-names              ASCII, composed, decomposed, and fullwidth files and commits
 EOF
 }
 
@@ -166,18 +173,18 @@ fi
 
 case "${STATE}" in
     not-repo)
-        ensure_clean_sandbox
+        reset_sandbox
         ;;
     not-repo-files)
-        ensure_clean_sandbox
+        reset_sandbox
         write_sample_files
         ;;
     unborn-clean)
-        ensure_clean_sandbox
+        reset_sandbox
         git -C "${REPO_DIR}" init -b main >/dev/null 2>&1
         ;;
     unborn-dirty)
-        ensure_clean_sandbox
+        reset_sandbox
         git -C "${REPO_DIR}" init -b main >/dev/null 2>&1
         write_sample_files
         ;;
@@ -355,7 +362,7 @@ case "${STATE}" in
         for i in $(seq 1 32); do
             printf "entry %s\n" "${i}" >> "${REPO_DIR}/src/notes.md"
             if (( i % 5 == 0 )); then
-                sed -i '' "s/return a + b;/return a + b; \/\/ rev ${i}/" "${REPO_DIR}/src/math.cpp"
+                replace_in_file "s/return a + b;/return a + b; \/\/ rev ${i}/" "${REPO_DIR}/src/math.cpp"
             fi
             git -C "${REPO_DIR}" add -A
             git -C "${REPO_DIR}" commit -m "chore: history commit ${i}" >/dev/null 2>&1
@@ -378,6 +385,29 @@ case "${STATE}" in
         printf "*.bin filter=lfs diff=lfs merge=lfs -text\n" > "${REPO_DIR}/.gitattributes"
         git -C "${REPO_DIR}" add .gitattributes
         git -C "${REPO_DIR}" commit -m "chore: track .bin with git lfs" >/dev/null 2>&1
+        git -C "${REPO_DIR}" push origin main >/dev/null 2>&1
+        ;;
+    unicode-names)
+        GIT_AUTHOR_DATE="2026-01-01T12:00:00Z" GIT_COMMITTER_DATE="2026-01-01T12:00:00Z" init_base_repo
+        attach_bare_remote
+        printf "ascii alpha\n" > "${REPO_DIR}/src/ascii-alpha.txt"
+        git -C "${REPO_DIR}" add -A
+        GIT_AUTHOR_DATE="2026-01-01T12:00:01Z" GIT_COMMITTER_DATE="2026-01-01T12:00:01Z" git -C "${REPO_DIR}" commit -m "feat: add ascii alpha notes" >/dev/null 2>&1
+        nfc_file="$(printf 'src/caf\xc3\xa9-menu.txt')"
+        nfc_msg="$(printf 'feat: add caf\xc3\xa9 r\xc3\xa9sum\xc3\xa9 entry')"
+        printf "composed utf8\n" > "${REPO_DIR}/${nfc_file}"
+        git -C "${REPO_DIR}" add -A
+        GIT_AUTHOR_DATE="2026-01-01T12:00:02Z" GIT_COMMITTER_DATE="2026-01-01T12:00:02Z" git -C "${REPO_DIR}" commit -m "${nfc_msg}" >/dev/null 2>&1
+        nfd_file="$(printf 'src/re\xcc\x81sume\xcc\x81-nfd.txt')"
+        nfd_msg="$(printf 'feat: add re\xcc\x81sume\xcc\x81 decomposed')"
+        printf "decomposed utf8\n" > "${REPO_DIR}/${nfd_file}"
+        git -C "${REPO_DIR}" add -A
+        GIT_AUTHOR_DATE="2026-01-01T12:00:03Z" GIT_COMMITTER_DATE="2026-01-01T12:00:03Z" git -C "${REPO_DIR}" commit -m "${nfd_msg}" >/dev/null 2>&1
+        fw_file="$(printf 'src/\xef\xbc\xa1\xef\xbc\xa2\xef\xbc\xa3-fullwidth.txt')"
+        fw_msg="$(printf 'feat: add \xef\xbc\xa1\xef\xbc\xa2\xef\xbc\xa3 fullwidth item')"
+        printf "fullwidth utf8\n" > "${REPO_DIR}/${fw_file}"
+        git -C "${REPO_DIR}" add -A
+        GIT_AUTHOR_DATE="2026-01-01T12:00:04Z" GIT_COMMITTER_DATE="2026-01-01T12:00:04Z" git -C "${REPO_DIR}" commit -m "${fw_msg}" >/dev/null 2>&1
         git -C "${REPO_DIR}" push origin main >/dev/null 2>&1
         ;;
     *)

@@ -2,13 +2,23 @@
 #include "ListNavigation.h"
 #include "TITStyle.h"
 
+static jam::Identifier getActiveSourceType (const jam::Properties& root)
+{
+    return jam::Identifier { jam::PropertyConvert::toString (root.getProperty (Id::source)) };
+}
+
+static jam::Properties getActiveSource (const jam::Properties& root)
+{
+    return root.getChildWithName (getActiveSourceType (root));
+}
+
 TimelinePane::TimelinePane (jam::Properties parentState, jam::UUID uuid)
     : jam::PaneComponent (parentState, jam::Identifier::toType (Id::history), uuid)
 {
     setWantsKeyboardFocus (true);
     list.setWantsKeyboardFocus (false);
     list.getViewport().setScrollBarsShown (true, false);
-    list.setColour (map::ColourId::listBoxBackgroundColourId, juce::Colours::transparentBlack);
+    list.setColour (map::ColourId::listBoxBackgroundColourId, jam::Colour {});
     addAndMakeVisible (list);
     registerEvents();
     getProperties().getRoot().addListener (this);
@@ -34,16 +44,16 @@ void TimelinePane::paint (jam::Graphics& g)
         const auto text { jam::String { text::Reading::fileHistoryBanner }.replace (text::Reading::hashPlaceholder, fileHistoryPath) };
 
         g.setColour (findColour (map::ColourId::paneComponentFocusedOutlineColourId));
-        g.drawText (text, banner.toFloat(), juce::Justification::centredLeft, true);
+        g.drawText (text, banner.toFloat(), jam::Justification::centredLeft, true);
     }
 
-    if (filteredIndices.empty() and inner.getHeight() > 0)
+    if (filteredIndices.isEmpty() and inner.getHeight() > 0)
     {
         const auto query { jam::PropertyConvert::toString (root.getProperty (Id::filterText)) };
         const std::string_view emptyText { query.isEmpty() ? text::Reading::noCommitsYet : text::Reading::noCommitMatches };
 
         g.setColour (findColour (map::ColourId::paneComponentOutlineColourId));
-        g.drawText (emptyText, inner.toFloat(), juce::Justification::centred, true);
+        g.drawText (emptyText, inner.toFloat(), jam::Justification::centred, true);
     }
 }
 
@@ -96,17 +106,17 @@ bool TimelinePane::keyPressed (const jam::KeyPress& key)
 
 int TimelinePane::getNumRows()
 {
-    return static_cast<int> (filteredIndices.size());
+    return filteredIndices.size();
 }
 
 void TimelinePane::paintListBoxItem (int rowNumber, jam::Graphics& g, int width, int height, bool rowIsSelected)
 {
-    if (rowNumber >= 0 and rowNumber < static_cast<int> (filteredIndices.size()))
+    if (rowNumber >= 0 and rowNumber < filteredIndices.size())
     {
         const auto& style { getStyle() };
         const auto root { getProperties().getRoot() };
-        const auto source { root.getChildWithName (jam::Identifier { jam::PropertyConvert::toString (root.getProperty (Id::source)) }) };
-        const auto commit { source.getChild (filteredIndices.at (static_cast<size_t> (rowNumber))) };
+        const auto source { getActiveSource (root) };
+        const auto commit { source.getChild (filteredIndices.at (rowNumber)) };
         const auto isUnsaved { jam::PropertyConvert::toInt (commit.getProperty (Id::isUnsaved, 0)) != 0 };
         const auto headHash { jam::PropertyConvert::toString (root.getChildWithName (jam::Identifier::toType (Id::git)).getProperty (Id::headHash)) };
         const auto isHead { not isUnsaved and headHash.isNotEmpty() and jam::PropertyConvert::toString (commit.getProperty (Id::id)).compare (headHash) == 0 };
@@ -126,12 +136,12 @@ void TimelinePane::paintListBoxItem (int rowNumber, jam::Graphics& g, int width,
 
 void TimelinePane::selectedRowsChanged (int lastRowSelected)
 {
-    if (lastRowSelected >= 0 and lastRowSelected < static_cast<int> (filteredIndices.size()))
+    if (lastRowSelected >= 0 and lastRowSelected < filteredIndices.size())
     {
         const auto root { getProperties().getRoot() };
-        auto source { root.getChildWithName (jam::Identifier { jam::PropertyConvert::toString (root.getProperty (Id::source)) }) };
+        auto source { getActiveSource (root) };
 
-        source.setProperty (Id::selectedIndex, filteredIndices.at (static_cast<size_t> (lastRowSelected)));
+        source.setProperty (Id::selectedIndex, filteredIndices.at (lastRowSelected));
     }
 }
 
@@ -150,14 +160,14 @@ void TimelinePane::returnKeyPressed (int)
 
 void TimelinePane::registerEvents()
 {
-    navigation.add (map::CommandId::historyTop, [this] (int) { if (not filteredIndices.empty()) list.selectRow (0); });
-    navigation.add (map::CommandId::historyBottom, [this] (int) { if (not filteredIndices.empty()) list.selectRow (static_cast<int> (filteredIndices.size()) - 1); });
+    navigation.add (map::CommandId::historyTop, [this] (int) { if (not filteredIndices.isEmpty()) list.selectRow (0); });
+    navigation.add (map::CommandId::historyBottom, [this] (int) { if (not filteredIndices.isEmpty()) list.selectRow (filteredIndices.size() - 1); });
     navigation.add (map::CommandId::historyHalfPageDown, [this] (int) { moveSelection (std::max (1, list.getHeight() / 2)); });
     navigation.add (map::CommandId::historyHalfPageUp, [this] (int) { moveSelection (-std::max (1, list.getHeight() / 2)); });
 
-    events.add (Id::filterText, [this] (const jam::Identifier&, jam::Properties&)
+    events.add (Id::filterText, [this] (const jam::Identifier&, jam::Properties& tree)
     {
-        if (jam::PropertyConvert::toInt (getProperties().getRoot().getProperty (Id::focusedPane)) == map::Pane::records)
+        if (jam::PropertyConvert::toInt (tree.getProperty (Id::focusedPane)) == map::Pane::records)
             setContent();
     });
 
@@ -168,13 +178,11 @@ void TimelinePane::registerEvents()
         repaint();
     });
 
-    events.add (Id::navigationSeq, [this] (const jam::Identifier&, jam::Properties&)
+    events.add (Id::navigationSeq, [this] (const jam::Identifier&, jam::Properties& tree)
     {
-        const auto root { getProperties().getRoot() };
-
-        if (jam::PropertyConvert::toInt (root.getProperty (Id::focusedPane)) == map::Pane::records)
+        if (jam::PropertyConvert::toInt (tree.getProperty (Id::focusedPane)) == map::Pane::records)
         {
-            const auto cmd { jam::PropertyConvert::toInt (root.getProperty (Id::navigationCommand, 0)) };
+            const auto cmd { jam::PropertyConvert::toInt (tree.getProperty (Id::navigationCommand, 0)) };
 
             if (navigation.contains (cmd))
                 navigation.get (cmd);
@@ -185,9 +193,9 @@ void TimelinePane::registerEvents()
     {
         const auto root { getProperties().getRoot() };
 
-        if (tree.getType() == jam::Identifier { jam::PropertyConvert::toString (root.getProperty (Id::source)) })
+        if (tree.getType() == getActiveSourceType (root))
         {
-            if (filteredIndices.size() != static_cast<size_t> (tree.getNumChildren())
+            if (filteredIndices.size() != tree.getNumChildren()
                 and jam::PropertyConvert::toString (root.getProperty (Id::filterText)).isEmpty())
                 setContent();
         }
@@ -203,31 +211,31 @@ void TimelinePane::propertyChanged (jam::Properties& tree, const jam::Identifier
 void TimelinePane::setContent()
 {
     const auto root { getProperties().getRoot() };
-    const auto source { root.getChildWithName (jam::Identifier { jam::PropertyConvert::toString (root.getProperty (Id::source)) }) };
+    const auto source { getActiveSource (root) };
     const auto query { jam::PropertyConvert::toString (root.getProperty (Id::filterText)).trim() };
 
     filteredIndices = getFilteredIndices (source, query, fuzzySlab);
     list.updateContent();
 
-    if (not filteredIndices.empty())
-        list.selectRow (jam::clip (list.getSelectedRow(), 0, static_cast<int> (filteredIndices.size()) - 1));
+    if (not filteredIndices.isEmpty())
+        list.selectRow (jam::clip (list.getSelectedRow(), 0, filteredIndices.size() - 1));
 
     resized();
     repaint();
 }
 
-std::vector<int> TimelinePane::getFilteredIndices (const jam::Properties& source, std::string_view query, jam::Fuzzy::Slab& slab)
+jam::Array<int> TimelinePane::getFilteredIndices (const jam::Properties& source, std::string_view query, jam::Fuzzy::Slab& slab)
 {
     const auto numCommits { source.getNumChildren() };
     const auto trimmedQuery { jam::String::trim (query) };
-    std::vector<int> indices;
+    jam::Array<int> indices;
 
     if (trimmedQuery.empty())
     {
-        indices.reserve (static_cast<size_t> (numCommits));
+        indices.ensureStorageAllocated (numCommits);
 
         for (int i { 0 }; i < numCommits; ++i)
-            indices.push_back (i);
+            indices.add (i);
 
         return indices;
     }
@@ -235,7 +243,7 @@ std::vector<int> TimelinePane::getFilteredIndices (const jam::Properties& source
     const auto isHex { isHexPrefixQuery (trimmedQuery) };
     const auto queryLower { jam::String { trimmedQuery }.toLowerCase() };
     const auto pattern { jam::Fuzzy::Pattern::parse (trimmedQuery, jam::Fuzzy::CaseMode::smart, true, jam::Fuzzy::Scheme::history) };
-    std::vector<std::pair<int, int>> scored;
+    jam::Array<std::pair<int, int>> scored;
 
     for (int i { 0 }; i < numCommits; ++i)
     {
@@ -244,7 +252,7 @@ std::vector<int> TimelinePane::getFilteredIndices (const jam::Properties& source
 
         if (isHex and hash.startsWith (queryLower))
         {
-            scored.push_back ({ shaBoost - i, i });
+            scored.add ({ shaBoost - i, i });
         }
         else
         {
@@ -255,7 +263,7 @@ std::vector<int> TimelinePane::getFilteredIndices (const jam::Properties& source
             const auto match { pattern.match (haystack, slab) };
 
             if (match.isMatch())
-                scored.push_back ({ match.score, i });
+                scored.add ({ match.score, i });
         }
     }
 
@@ -265,18 +273,18 @@ std::vector<int> TimelinePane::getFilteredIndices (const jam::Properties& source
         const auto& [rightScore, rightIndex] { rightEntry };
         return leftScore > rightScore;
     });
-    indices.reserve (scored.size());
+    indices.ensureStorageAllocated (scored.size());
 
     for (const auto& [score, index] : scored)
-        indices.push_back (index);
+        indices.add (index);
 
     return indices;
 }
 
 void TimelinePane::moveSelection (int delta)
 {
-    if (not filteredIndices.empty())
-        list.selectRow (jam::clip (list.getSelectedRow() + delta, 0, static_cast<int> (filteredIndices.size()) - 1));
+    if (not filteredIndices.isEmpty())
+        list.selectRow (jam::clip (list.getSelectedRow() + delta, 0, filteredIndices.size() - 1));
 }
 
 bool TimelinePane::isHexPrefixQuery (std::string_view query) noexcept
@@ -286,5 +294,5 @@ bool TimelinePane::isHexPrefixQuery (std::string_view query) noexcept
     if (len < minHexPrefix or len > maxHexPrefix)
         return false;
 
-    return std::all_of (query.begin(), query.end(), [] (unsigned char ch) { return std::isxdigit (ch) != 0; });
+    return jam::Codec::Hex::isValid (query);
 }

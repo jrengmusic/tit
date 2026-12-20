@@ -4,7 +4,7 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 
 /**
@@ -25,7 +25,7 @@ public:
     /** @brief Detaches the root state listener on destruction. */
     ~RebaseView() override;
 
-    /** @brief Lays out the internal `juce::ListBox` inside `getContentBounds()`. */
+    /** @brief Lays out the internal `jam::ListBox` inside `getContentBounds()`. */
     void resized() override;
 
     /**
@@ -97,7 +97,7 @@ private:
      */
     void childOrderChanged (jam::Properties& parent, int oldIndex, int newIndex) override;
 
-    /** @brief Synchronizes `juce::ListBox` rows and selection with `Id::rebase`. */
+    /** @brief Synchronizes `jam::ListBox` rows and selection with `Id::rebase`. */
     void setContent();
 
     /**
@@ -115,5 +115,5 @@ private:
 
     jam::ListBox list { {}, this };
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (RebaseView)
+    JAM_DECLARE_NON_COPYABLE (RebaseView)
 };

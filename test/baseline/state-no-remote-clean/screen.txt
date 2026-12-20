@@ -1,0 +1,31 @@
+📁 /private/var/folders/k6/ms2vt1_n6dq7_rf7jlmhc6_00000gn/T…                                                    🟢 READY
+🔌 NO REMOTE                                                                                                     🌿 main
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✅ Clean                                                                                                           0.0.1
+   No local changes
+🔌 N/A
+   No remote configured.
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+          ✏️ Edit commit message                 e                                                                
+         ──────────────────────────────────────────                                                               
+          📜 History                             h                                                                
+         ──────────────────────────────────────────                                                               
+          🔗 Add remote                          r                                                                
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  

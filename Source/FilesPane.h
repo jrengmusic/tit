@@ -4,7 +4,7 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 
 /**
@@ -100,5 +100,5 @@ private:
     jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (jam::Properties&)> events;
     jam::Function::Map<int, jam::Function::pointerCapacity, void ()> navigation;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (FilesPane)
+    JAM_DECLARE_NON_COPYABLE (FilesPane)
 };

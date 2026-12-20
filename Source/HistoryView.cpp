@@ -173,9 +173,9 @@ void HistoryView::registerEvents()
     events.add (Id::isSplitDiff, [this] (const jam::Identifier&, jam::Properties&) { setPaneTitles(); });
     events.add (Id::isCompareMode, [this] (const jam::Identifier&, jam::Properties&) { setPaneTitles(); });
 
-    events.add (Id::navigationSeq, [this] (const jam::Identifier&, jam::Properties&)
+    events.add (Id::navigationSeq, [this] (const jam::Identifier&, jam::Properties& tree)
     {
-        const auto cmd { jam::PropertyConvert::toInt (getProperties().getRoot().getProperty (Id::navigationCommand, 0)) };
+        const auto cmd { jam::PropertyConvert::toInt (tree.getProperty (Id::navigationCommand, 0)) };
 
         if (navigation.contains (cmd))
             navigation.get (cmd);

@@ -4,7 +4,7 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 #include "TITModel.h"
 #include "ConfigModel.h"
@@ -66,14 +66,14 @@ public:
     jam::Registry::Events& getPatchEvents() noexcept;
     /**
      * @brief Returns the getter registry for conflict version pane @p index.
-     * @param index  Zero-based conflict version index (`0` = base, `1` = ours, `2` = theirs).
+     * @param index  Zero-based conflict version index (`0` = ours, `1` = theirs).
      * @return Reference to the version PTY chain's getter registry.
      */
     jam::TerminalProcessor::Getters& getVersionGetters (int index) noexcept;
 
     /**
      * @brief Returns the event bus for conflict version pane @p index.
-     * @param index  Zero-based conflict version index (`0` = base, `1` = ours, `2` = theirs).
+     * @param index  Zero-based conflict version index (`0` = ours, `1` = theirs).
      * @return Reference to the version PTY chain's event registry.
      */
     jam::Registry::Events& getVersionEvents (int index) noexcept;
@@ -100,20 +100,20 @@ public:
      * @param commandId  The `map::CommandId` to query.
      * @return True when the command is active.
      */
-    bool isCommandActive (juce::CommandID commandId) const;
+    bool isCommandActive (jam::CommandID commandId) const;
 
     /**
      * @brief Executes or opens a confirmation dialog for @p commandId.
      * @param commandId  The `map::CommandId` to perform.
      */
-    void perform (juce::CommandID commandId);
+    void perform (jam::CommandID commandId);
 
     /**
      * @brief Executes an input submission command with the text entered in `InputView`.
      * @param commandId  The submit `map::CommandId`.
      * @param text       Trimmed UTF-8 input text from `InputView`.
      */
-    void performInput (juce::CommandID commandId, std::string_view text);
+    void performInput (jam::CommandID commandId, std::string_view text);
 
     /**
      * @brief Completes the active confirmation dialog and dispatches its confirmed command.
@@ -135,7 +135,7 @@ private:
      * @param commandId  The raw `map::CommandId` invoked by the key sheet.
      * @return The resolved `map::CommandId`.
      */
-    juce::CommandID getCommandId (juce::CommandID commandId) const;
+    jam::CommandID getCommandId (jam::CommandID commandId) const;
 
     /** @brief Registers `jam::Properties` property listeners on `TITModel::getProperties()`. */
     void registerEvents();
@@ -175,7 +175,7 @@ private:
      * @param explanationArgs  Optional `%s` substitutions for the explanation template.
      * @param hasCancel        True for dual-action dialogs that require a third Cancel button.
      */
-    void setConfirmation (juce::CommandID commandId, int dialog,
+    void setConfirmation (jam::CommandID commandId, int dialog,
                           std::initializer_list<std::string_view> titleArgs = {},
                           std::initializer_list<std::string_view> explanationArgs = {},
                           bool hasCancel = false);
@@ -197,7 +197,7 @@ private:
 
     /** @brief Loads the active commit's file list on demand when not yet cached. */
     void readSelectedCommitFiles();
-    /** @brief Loads Base, Ours, and Theirs previews for the selected conflict file. */
+    /** @brief Loads Ours and Theirs previews for the selected conflict file. */
     void readSelectedConflictVersions();
 
     /** @brief Registers branch picker commands (switch, create, merge, rebase, delete). */
@@ -216,8 +216,8 @@ private:
     void pollRemoteUpdate();
 
     /**
-     * @brief Returns the three stage labels (`Base`, `Ours`, `Theirs`) for conflict version panes.
-     * @return Three-element label array in stage order.
+     * @brief Returns the two side labels (`Ours`, `Theirs`) for conflict version panes.
+     * @return Two-element label array in side order.
      */
     jam::Strings getConflictLabels() const;
 
@@ -269,12 +269,12 @@ private:
     jam::SharedInstance<ConfigModel> config { std::in_place, *model };
     TITGitProcessor git;
     jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (jam::Properties&)> events;
-    jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void ()> commands;
-    jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void (std::string_view)> inputCommands;
-    jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void ()> confirmations;
-    jam::Function::Map<juce::CommandID, jam::Function::pointerCapacity, void (int)> confirmedCommands;
+    jam::Function::Map<jam::CommandID, jam::Function::pointerCapacity, void ()> commands;
+    jam::Function::Map<jam::CommandID, jam::Function::pointerCapacity, void (std::string_view)> inputCommands;
+    jam::Function::Map<jam::CommandID, jam::Function::pointerCapacity, void ()> confirmations;
+    jam::Function::Map<jam::CommandID, jam::Function::pointerCapacity, void (int)> confirmedCommands;
     CallbackTimer confirmTimer { [this] { resetConfirmations(); } };
     CallbackTimer autoUpdateTimer { [this] { pollRemoteUpdate(); } };
     //==============================================================================
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TITProcessor)
+    JAM_DECLARE_NON_COPYABLE (TITProcessor)
 };

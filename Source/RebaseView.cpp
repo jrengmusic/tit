@@ -8,7 +8,7 @@ RebaseView::RebaseView (jam::Properties properties)
     setWantsKeyboardFocus (true);
     list.setWantsKeyboardFocus (false);
     list.getViewport().setScrollBarsShown (true, false);
-    list.setColour (map::ColourId::listBoxBackgroundColourId, juce::Colours::transparentBlack);
+    list.setColour (map::ColourId::listBoxBackgroundColourId, jam::Colour {});
     addAndMakeVisible (list);
 
     getProperties().getRoot().addListener (this);
@@ -62,7 +62,7 @@ void RebaseView::paintListBoxItem (int rowNumber, jam::Graphics& g, int width, i
         const auto gap { list.getViewport().isVerticalScrollBarShown() ? style.getScrollBarContentGap() : 0 };
         const auto action { jam::PropertyConvert::toString (commit.getProperty (Id::attribute)) };
         const auto sha { jam::PropertyConvert::toString (commit.getProperty (Id::shortHash)) };
-        const auto subject { jam::PropertyConvert::toString (commit.getProperty (Id::value)) };
+        const auto subject { jam::PropertyConvert::toString (commit.getProperty (Id::text)).upTo (jam::String::charToString (Chars::newline), false) };
 
         TITStyle::drawCommitRow (style, g, { 0, 0, std::max (0, width - gap), height },
                              action, style.getMetric<int> (Id::rebaseActionWidth), getActionColourId (action),

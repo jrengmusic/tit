@@ -6,7 +6,7 @@
 | @code             | ../../jam/cast/code.cast               |
 | @project-info     | ../project-info.md                     |
 | @modules          | ../../jam/modules.md                   |
-| @juce             | ../../jam/cast/juce.cast               |
+| @jam              | ../../jam/cast/jam.cast                |
 | @signing          | signing.md                             |
 | @ProjectInfo      | ../Source/generated/ProjectInfo.h      |
 | @cmake            | cmake.cast                             |
@@ -74,34 +74,31 @@
 | - [list]: @project-info:cmake                 | - [list]: @semicolon      | @cmake:cmake                                                   | @CMakeLists      |
 | - [list]: @project-info:project info          |                           |                                                                |                  |
 | - [list]: @signing:signing                    |                           |                                                                |                  |
+| - [list]: @modules:framework                  |                           |                                                                |                  |
 | - [list]: @project-info:release:stage=        | - [list]: @semicolon      | - [list]: @cmake:mac                                           |                  |
 | - [list]: @project-info:release:stage=linker  | - [list]: @semicolon      | - [list]: @cmake:mac                                           |                  |
 | - [list]: @project-info:debug:stage=          | - [list]: @semicolon      | - [list]: @cmake:mac                                           |                  |
 | - [list]: @project-info:release:stage=        | - [list]: @semicolon      | - [list]: @cmake:win                                           |                  |
 | - [list]: @project-info:release:stage=linker  | - [list]: @semicolon      | - [list]: @cmake:win                                           |                  |
 | - [list]: @project-info:debug:stage=          | - [list]: @semicolon      | - [list]: @cmake:win                                           |                  |
-| - [list]: @project-info:release:stage=        | - [list]: @semicolon      | - [list]: @cmake:mac                                           |                  |
+| - [list]: @project-info:release:stage=        | - [list]: @semicolon      | - [list]: @cmake:clangCl                                       |                  |
 | - [list]: @project-info:release:stage=linker  | - [list]: @semicolon      | - [list]: @cmake:win                                           |                  |
-| - [list]: @project-info:debug:stage=          | - [list]: @semicolon      | - [list]: @cmake:mac                                           |                  |
-| - [list]: @project-info:user module           |                           | - [list]: @cmake:module                                        |                  |
-| - [list]: @project-info:program user module   |                           | - [list]: @cmake:module                                        |                  |
+| - [list]: @project-info:debug:stage=          | - [list]: @semicolon      | - [list]: @cmake:clangCl                                       |                  |
+| - [list]: @project-info:modules               |                           | - [list]: @jam:module                                          |                  |
+| - [list]: @project-info:modules               |                           | - [list]: @jam:module-link                                     |                  |
 | - [list]: @project-info:source glob           |                           | - [list]: @cmake:glob-pattern                                  |                  |
 | - [list]: @project-info:macro                 |                           | - [list]: @cmake:value                                         |                  |
 | - [list]: @project-info:include               |                           | - [list]: @cmake:value                                         |                  |
-| - [list]: @project-info:juce module           |                           | - [list]: @cmake:value                                         |                  |
-| - [list]: @project-info:user module           |                           | - [list]: @cmake:link                                          |                  |
-| - [list]: @project-info:library               |                           | - [list]: @cmake:value                                         |                  |
-| - [list]: @project-info:program module        |                           | - [list]: @cmake:value                                         |                  |
-| - [list]: @project-info:library               |                           | - [list]: @cmake:value                                         |                  |
+| - [list]: @project-info:modules               |                           | - [list]: @cmake:link                                          |                  |
+| - [list]: @project-info:modules               |                           | - [list]: @cmake:link                                          |                  |
+| - [list]: @modules:source flag                |                           | - [list]: @jam:source-flag                                     |                  |
 | - [list]: @project-info:help                  |                           | - [list]: @cmake:value                                         |                  |
 | - [list]: @project-info:binary                |                           | - [list]: @cmake:value                                         |                  |
 | - [list]: @project-info:pack                  |                           | - [list]: @cmake:pack-value                                    |                  |
 |                                               |                           | - strip: @cmake:strip                                          |                  |
 |                                               |                           | - codesign: @cmake:codesign                                    |                  |
 |                                               |                           | - notarize: @cmake:notarize                                    |                  |
-|                                               |                           | - install-directory: @cmake:install-directory                  |                  |
-|                                               |                           | - install-copy: @cmake:install-copy                            |                  |
-|                                               |                           | - install-rename: @cmake:install-rename                        |                  |
+|                                               |                           | - install: @jam:install                                        |                  |
 |                                               |                           | - postinstall: @cmake:postinstall                              |                  |
 |                                               |                           | - xattr: @cmake:xattr                                          |                  |
 |                                               |                           | - verify: @cmake:verify                                        |                  |
@@ -111,8 +108,29 @@
 |                                               |                           | - staple: @cmake:staple                                        |                  |
 |                                               |                           | - productbuild: @cmake:productbuild                            |                  |
 |                                               |                           | - makensis: @cmake:makensis                                    |                  |
-|                                               |                           | - patched-juce: @juce:patched-juce                             |                  |
-| - [list]: @modules:patch                      |                           | - [list]: @juce:patch                                          |                  |
+|                                               |                           | - module-libraries: @jam:module-libraries                      |                  |
+| - [list]: @modules:library                    |                           | - [list]: @jam:module-library                                  |                  |
+|                                               |                           | - console-app: @jam:console-app                                |                  |
+|                                               |                           | - app-header: @jam:framework-header                            |                  |
+|                                               |                           | - target: ${PROJECT_NAME}                                      |                  |
+| - [list]: @project-info:modules               |                           | - [list]: @cmake:link                                          |                  |
+|                                               |                           | - help-frames: @jam:help-frames                                |                  |
+|                                               |                           | - help-header: @jam:framework-header                           |                  |
+|                                               |                           | - target: ${PROJECT_NAME}_HelpFrames                           |                  |
+| - [list]: @project-info:modules               |                           | - [list]: @cmake:link                                          |                  |
+|                                               |                           | - help-binary: @jam:binary-data                                |                  |
+|                                               |                           | - target: ${PROJECT_NAME}_HelpDocuments                        |                  |
+|                                               |                           | - namespace: BinaryData                                        |                  |
+|                                               |                           | - header: BinaryData.h                                         |                  |
+| > - [list]: @project-info:help binary         |                           | > - [list]: @cmake:value                                       |                  |
+| > - [list]: @project-info:help binary         |                           | > - [list]: @cmake:value                                       |                  |
+|                                               |                           |                                                                |                  |
+|                                               |                           | - app-binary: @jam:binary-data                                 |                  |
+|                                               |                           | - target: ${PROJECT_NAME}_BinaryData                           |                  |
+|                                               |                           | - namespace: BinaryData                                        |                  |
+|                                               |                           | - header: BinaryData.h                                         |                  |
+| > - [list]: @project-info:app binary          |                           | > - [list]: @cmake:value                                       |                  |
+| > - [list]: @project-info:app binary          |                           | > - [list]: @cmake:value                                       |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
 | - [list]: @project-info:cmake                 |                           | @installer:distribution                                        | @Distribution    |
 | - [list]: @project-info:project info          |                           |                                                                |                  |
@@ -304,8 +322,8 @@
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+
 | > - [list]: @identifiers:identifiers          |                           | @source:source                                                 | @GeneratedSource |
 |                                               |                           | - file: Generated.h                                            |                  |
-|                                               |                           |                                                                |                  |
-|                                               |                           | @code:namespace                                                |                  |
+| - [list]: @modules:framework                  |                           |                                                                |                  |
+| - [list]:                                     |                           | @code:namespace                                                |                  |
 |                                               |                           | - name: Id                                                     |                  |
 |                                               |                           | > - [list]: @code:identifier-definition                        |                  |
 +-----------------------------------------------+---------------------------+----------------------------------------------------------------+------------------+

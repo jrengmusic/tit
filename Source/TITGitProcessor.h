@@ -4,7 +4,7 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 #include "TITModel.h"
 
@@ -18,7 +18,7 @@
 class TITGitProcessor : private jam::AsyncUpdater
 {
 public:
-    static constexpr int numVersions { 3 }; ///< Number of merge conflict stages (base, ours, theirs).
+    static constexpr int numVersions { 2 }; ///< Number of merge conflict sides (ours, theirs).
     static constexpr int noVersion { -1 };  ///< Sentinel indicating no conflict version selected.
 
     /** @brief Constructs the git processor and binds PTY run chains and feed-completion handlers. */
@@ -73,8 +73,8 @@ public:
     void readIncomingOutgoing (std::string_view upstream);
 
     /**
-     * @brief Loads unmerged conflict files and their three stage commands into `Id::conflict`.
-     * @param labels  Display labels for the base, ours, and theirs conflict stages.
+     * @brief Loads unmerged conflict files and their two side commands into `Id::conflict`.
+     * @param labels  Display labels for the ours and theirs conflict sides.
      */
     void readConflicts (const jam::Strings& labels);
 
@@ -88,11 +88,11 @@ public:
     void readRebase (std::string_view range);
 
     /**
-     * @brief Launches the three conflict-stage preview commands in `versions`.
-     * @param patchLines  Three command lines corresponding to base, ours, and theirs.
+     * @brief Launches the two conflict-side preview commands in `versions`.
+     * @param patchLines     Two command lines corresponding to ours and theirs.
+     * @param fallbackTexts  Fallback text per side when the stage object is absent.
      */
-    void readVersions (const jam::Strings& patchLines);
-
+    void readVersions (const jam::Strings& patchLines, const jam::Strings& fallbackTexts);
     /**
      * @brief Loads file statuses and diff stats for commit @p hash on demand and caches them in `TITModel::getProperties()`.
      * @param hash  Full commit SHA to inspect.
@@ -189,7 +189,7 @@ public:
      * @param directory  Starting working directory.
      * @return Repository root directory, or @p directory when not inside a git repository.
      */
-    static juce::File getRepositoryDirectory (const juce::File& directory);
+    static jam::File getRepositoryDirectory (const jam::File& directory);
 
     /**
      * @brief Builds the `git push` command line for the current branch state in @p git.
@@ -414,7 +414,7 @@ public:
      * @brief Returns the active user SSH private key file under `~/.ssh/`.
      * @return Existing SSH private key file, or default `id_ed25519` path.
      */
-    static juce::File getSshKey();
+    static jam::File getSshKey();
 
     /**
      * @brief Reads the public key text corresponding to `getSshKey()`.
@@ -435,24 +435,29 @@ public:
      */
     static jam::String getShortHash (std::string_view hash);
 
+    /**
+     * @brief Replaces each `%s` placeholder in @p pattern with the corresponding entry in @p args.
+     * @param pattern  Template text containing `%s` placeholders.
+     * @param args     Ordered replacement strings.
+     * @return Formatted string.
+     */
     static jam::String formatText (std::string_view pattern, std::initializer_list<std::string_view> args);
 
     jam::RunProcessor console;                           ///< Foreground git command PTY chain.
     jam::RunProcessor patch;                             ///< History file diff/content PTY chain.
-    std::array<jam::RunProcessor, numVersions> versions; ///< Three-way conflict preview PTY chains.
-
+    std::array<jam::RunProcessor, numVersions> versions; ///< Two-way conflict preview PTY chains.
 private:
     void handleAsyncUpdate() override;
     void addJob();
     void runNextCommandLine();
-    void setDirectory (const juce::File& folder);
+    void setDirectory (const jam::File& folder);
     void registerFeedCompletion();
-    void setGit (const juce::File& directory) const;
-    void setRepositoryGit (const juce::File& directory) const;
-    void setBranchRows (const juce::File& directory, const std::optional<jam::String>& branch, bool hasRemote, bool hasUpstreamBranch, std::string_view remoteUrl, std::string_view remoteHead) const;
-    void setCommitRows (const juce::File& directory, const std::optional<jam::String>& head, bool isDetached) const;
-    void setLfsRows (const juce::File& directory) const;
-    void setProtocolRows (const juce::File& directory, std::string_view titStash) const;
+    void setGit (const jam::File& directory) const;
+    void setRepositoryGit (const jam::File& directory) const;
+    void setBranchRows (const jam::File& directory, const std::optional<jam::String>& branch, bool hasRemote, bool hasUpstreamBranch, std::string_view remoteUrl, std::string_view remoteHead) const;
+    void setCommitRows (const jam::File& directory, const std::optional<jam::String>& head, bool isDetached) const;
+    void setLfsRows (const jam::File& directory) const;
+    void setProtocolRows (const jam::File& directory, std::string_view titStash) const;
     void setTimeline (int commitsAhead, int commitsBehind, bool hasTimeline) const;
     void storeValue (const jam::Identifier& id, int value) const;
     void storeValue (const jam::Identifier& id, std::string_view text) const;
@@ -461,22 +466,22 @@ private:
     void addCommits (std::string_view output, std::string_view attributePrefix, std::string_view patchLine, std::string_view path);
     void addFiles (std::string_view counts, std::string_view patchLine);
     void addConflictFile (std::string_view record, const jam::Strings& labels);
-    void addBranch (const juce::File& directory, std::string_view record, std::string_view base);
-    jam::String getHistoryText (const juce::File& directory, std::string_view count);
+    void addBranch (const jam::File& directory, std::string_view record, std::string_view base);
+    jam::String getHistoryText (const jam::File& directory, std::string_view count);
 
     static int getGitEnvironment();
-    static int getOperation (const juce::File& gitDirectory, const jam::Strings& records, bool isOnBranch, bool hasTitStash);
-    static jam::String getCurrentBranch (const juce::File& gitDirectory, const std::optional<jam::String>& branch);
-    static void removeStaleMarkers (const juce::File& gitDirectory, const std::optional<jam::String>& branch, const std::optional<jam::String>& head, bool hasTitStash);
-    static std::pair<int, int> getCommitCounts (const juce::File& directory, std::string_view branch);
-    static std::pair<int, int> getLeftRightCounts (const juce::File& directory, std::string_view range);
+    static int getOperation (const jam::File& gitDirectory, const jam::Strings& records, bool isOnBranch, bool hasTitStash);
+    static jam::String getCurrentBranch (const jam::File& gitDirectory, const std::optional<jam::String>& branch);
+    static void removeStaleMarkers (const jam::File& gitDirectory, const std::optional<jam::String>& branch, const std::optional<jam::String>& head, bool hasTitStash);
+    static std::pair<int, int> getCommitCounts (const jam::File& directory, std::string_view branch);
+    static std::pair<int, int> getLeftRightCounts (const jam::File& directory, std::string_view range);
     static bool hasSshKey();
-    static std::pair<int, jam::String> getResult (const juce::File& directory, const jam::Strings& arguments, const std::function<void (std::string_view)>& onChunk = {});
-    static std::optional<jam::String> getOutput (const juce::File& directory, const jam::Strings& arguments);
-    static jam::String getOutputText (const juce::File& directory, const jam::Strings& arguments);
+    static std::pair<int, jam::String> getResult (const jam::File& directory, const jam::Strings& arguments, const jam::FixedSizeFunction<4 * jam::Function::pointerCapacity, void (std::string_view)>& onChunk = {});
+    static std::optional<jam::String> getOutput (const jam::File& directory, const jam::Strings& arguments);
+    static jam::String getOutputText (const jam::File& directory, const jam::Strings& arguments);
     static jam::Strings getArguments (std::string_view commandLine, std::string_view argument);
     static char getSeparator (const char* hexadecimal);
-    static std::vector<std::string_view> getRecords (std::string_view output);
+    static jam::Array<std::string_view> getRecords (std::string_view output);
     static jam::Strings getFields (std::string_view record);
     static std::string_view getBody (std::string_view record);
     static jam::Properties getRecord (const jam::Strings& names);
@@ -502,15 +507,16 @@ private:
         bool isBinary { false };
     };
 
-    void addUnsavedChanges (const juce::File& directory);
-    void addFileEntries (const std::vector<FileEntry>& entries, std::string_view patchLine);
-    static std::pair<int, int> getDiffTotals (const std::vector<FileEntry>& entries);
-    static std::vector<FileEntry> getFileEntries (std::string_view body);
-    static jam::String getPreviewLine (const juce::File& directory, std::string_view hash, std::string_view path,
+    void addUnsavedChanges (const jam::File& directory);
+    void addFileEntries (const jam::Array<FileEntry>& entries, std::string_view patchLine);
+    static std::pair<int, int> getDiffTotals (const jam::Array<FileEntry>& entries);
+    static jam::Array<FileEntry> getFileEntries (std::string_view body);
+    static jam::String getPreviewLine (const jam::File& directory, std::string_view hash, std::string_view path,
                                        bool isUnsaved, bool isUntracked, bool isCompare, bool isDirty,
                                        bool isFullFile, bool isIgnoreWhitespace);
     static jam::String getSizeText (int64_t bytes);
     static constexpr int threadCount { 1 };
+    static constexpr int queryThreadCount { 3 };
     static constexpr int branchLine { 0 };
     static constexpr int originalHeadLine { 1 };
     static constexpr int stashLine { 1 };
@@ -540,8 +546,8 @@ private:
     static constexpr int deletedField { 1 };
     static constexpr int pathField { 2 };
     static constexpr int numCountFields { 3 };
-    static constexpr int firstStage { 1 };
-    static constexpr int firstStageHashField { 7 };
+    static constexpr int firstStage { 2 };
+    static constexpr int firstStageHashField { 8 };
     static constexpr int unmergedPathField { 10 };
     static constexpr int messageField { 3 };
     static constexpr int nameField { 0 };
@@ -559,6 +565,7 @@ private:
     static constexpr int maxRecordsPerTick { 64 };
     static constexpr int shutdownTimeoutMs { 5000 };
     std::atomic<uint64_t> directoryGeneration { 0 };
+    mutable jam::ThreadPool queryPool { queryThreadCount };
     jam::ThreadPool pool { threadCount };
     jam::ThreadPool fetchPool { threadCount };
     std::optional<jam::Parameters::Attachment> directoryAttachment;
@@ -570,5 +577,5 @@ private:
     jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void ()> feedCompletion;
     std::atomic<uint64_t> previewRequestId { 0 };
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TITGitProcessor)
+    JAM_DECLARE_NON_COPYABLE (TITGitProcessor)
 };

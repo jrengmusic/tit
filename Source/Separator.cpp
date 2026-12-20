@@ -16,5 +16,5 @@ void Separator::paint (jam::Graphics& g)
 
     g.setColour (findColour (map::ColourId::headerViewSeparatorColourId));
     g.setFont (style.getMonoFont());
-    g.drawText (separator, getLocalBounds(), juce::Justification::centredLeft);
+    g.drawText (separator, getLocalBounds(), jam::Justification::centredLeft);
 }

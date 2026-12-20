@@ -60,7 +60,6 @@
 | pushedCount                   | `pushedCount`                   |             |
 | rebase                        | `rebase`                        |             |
 | hasOriginalStash              | `hasOriginalStash`              |             |
-| base                          | `base`                          |             |
 | ours                          | `ours`                          |             |
 | theirs                        | `theirs`                        |             |
 | timeTravelHistory             | `timeTravelHistory`             |             |
@@ -85,7 +84,7 @@
 | minRows                       | `minRows`                       |             |
 | publicKey                     | `publicKey`                     |             |
 | branchListWidthRatio          | `branchListWidthRatio`          |             |
-| conflictListWidthRatio        | `conflictListWidthRatio`        |             |
+| conflictListHeightRatio       | `conflictListHeightRatio`       |             |
 | rebaseActionWidth             | `rebaseActionWidth`             |             |
 | rebaseShaWidth                | `rebaseShaWidth`                |             |
 | setupContentPadding           | `setupContentPadding`           |             |
@@ -274,7 +273,6 @@
 | name    | key |
 +=========+=====+
 | browse  | 0   |
-+---------+-----+
 | inspect | 1   |
 +---------+-----+
 
@@ -298,14 +296,14 @@
 @brief The panes of the conflict resolver.
 ```
 
-+--------+-----+
-| name   | key |
-+========+=====+
-| files  | 0   |
-| base   | 1   |
-| ours   | 2   |
-| theirs | 3   |
-+--------+-----+
++---------------+-----+
+| name          | key |
++===============+=====+
+| oursFiles     | 0   |
+| theirsFiles   | 1   |
+| oursPreview   | 2   |
+| theirsPreview | 3   |
++---------------+-----+
 
 ## SetupStep
 
@@ -484,7 +482,6 @@
 +=========+=====+===========+
 | console | 0   | `console` |
 | patch   | 1   | `patch`   |
-| base    | 2   | `base`    |
-| ours    | 3   | `ours`    |
-| theirs  | 4   | `theirs`  |
+| ours    | 2   | `ours`    |
+| theirs  | 3   | `theirs`  |
 +---------+-----+-----------+

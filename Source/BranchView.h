@@ -4,7 +4,7 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 #include "TextView.h"
 
@@ -72,5 +72,5 @@ private:
     jam::UUID listUuid;
     jam::UUID detailsUuid { jam::UUID::none() };
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (BranchView)
+    JAM_DECLARE_NON_COPYABLE (BranchView)
 };

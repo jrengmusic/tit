@@ -36,9 +36,14 @@ void ViewerPane::paint (jam::Graphics& g)
 
         g.setColour (findColour (map::ColourId::paneComponentFocusedOutlineColourId));
         g.drawText (oldPath + text::Reading::renamedArrow + jam::PropertyConvert::toString (file.getProperty (Id::id)),
-                    renameBanner.toFloat(), juce::Justification::centredLeft, true);
+                    renameBanner.toFloat(), jam::Justification::centredLeft, true);
     }
 
+    paintMetadataStub (g, root, inner);
+}
+
+void ViewerPane::paintMetadataStub (jam::Graphics& g, const jam::Properties& root, jam::Rectangle<int> inner) const
+{
     const auto stub { root.getChildWithName (jam::Identifier::toType (Id::metadataStub)) };
     const auto& style { getStyle() };
     const auto cardHeight { style.getMetric<int> (Id::metadataCardHeight) };
@@ -56,12 +61,12 @@ void ViewerPane::paint (jam::Graphics& g)
         auto textArea { card.reduced (style.getMetric<int> (Id::metadataCardPaddingHorizontal), style.getMetric<int> (Id::metadataCardPaddingVertical)) };
 
         g.setColour (findColour (map::ColourId::markdownTableHeaderColourId));
-        g.drawText (jam::PropertyConvert::toString (stub.getProperty (Id::badge)), textArea.removeFromTop (1).toFloat(), juce::Justification::centred, true);
+        g.drawText (jam::PropertyConvert::toString (stub.getProperty (Id::badge)), textArea.removeFromTop (1).toFloat(), jam::Justification::centred, true);
         g.setColour (findColour (map::ColourId::popupMenuTextColourId));
-        g.drawText (jam::PropertyConvert::toString (stub.getProperty (Id::path)), textArea.removeFromTop (1).toFloat(), juce::Justification::centred, true);
+        g.drawText (jam::PropertyConvert::toString (stub.getProperty (Id::path)), textArea.removeFromTop (1).toFloat(), jam::Justification::centred, true);
         g.setColour (findColour (map::ColourId::paneComponentOutlineColourId));
-        g.drawText (jam::PropertyConvert::toString (stub.getProperty (Id::fileType)) + "  " + jam::PropertyConvert::toString (stub.getProperty (Id::sizeInfo)),
-                    textArea.removeFromTop (1).toFloat(), juce::Justification::centred, true);
+        g.drawText (jam::PropertyConvert::toString (stub.getProperty (Id::fileType)) + text::Reading::metadataSeparator + jam::PropertyConvert::toString (stub.getProperty (Id::sizeInfo)),
+                    textArea.removeFromTop (1).toFloat(), jam::Justification::centred, true);
     }
 }
 
@@ -109,16 +114,19 @@ void ViewerPane::mouseDown (const jam::MouseEvent& event)
 
 void ViewerPane::registerEvents()
 {
-    navigation.add (map::CommandId::historyNextHunk, [this] (int) { jumpToPattern ("@@", 1); });
-    navigation.add (map::CommandId::historyPrevHunk, [this] (int) { jumpToPattern ("@@", -1); });
-    navigation.add (map::CommandId::historyNextMatch, [this] (int) { jumpToPattern (jam::PropertyConvert::toString (getProperties().getRoot().getProperty (Id::filterText)), 1); });
-    navigation.add (map::CommandId::historyPrevMatch, [this] (int) { jumpToPattern (jam::PropertyConvert::toString (getProperties().getRoot().getProperty (Id::filterText)), -1); });
+    static constexpr int forwardDirection { 1 };
+    static constexpr int backwardDirection { -1 };
+
+    navigation.add (map::CommandId::historyNextHunk, [this] (int) { jumpToPattern (text::Reading::diffHunkMarker, forwardDirection); });
+    navigation.add (map::CommandId::historyPrevHunk, [this] (int) { jumpToPattern (text::Reading::diffHunkMarker, backwardDirection); });
+    navigation.add (map::CommandId::historyNextMatch, [this] (int) { jumpToPattern (jam::PropertyConvert::toString (getProperties().getRoot().getProperty (Id::filterText)), forwardDirection); });
+    navigation.add (map::CommandId::historyPrevMatch, [this] (int) { jumpToPattern (jam::PropertyConvert::toString (getProperties().getRoot().getProperty (Id::filterText)), backwardDirection); });
 
     events.add (Id::isActive, [this] (const jam::Identifier&, jam::Properties&) { setEditors(); });
 
-    events.add (Id::splitPreviewText, [this] (const jam::Identifier&, jam::Properties&)
+    events.add (Id::splitPreviewText, [this] (const jam::Identifier&, jam::Properties& tree)
     {
-        const auto text { jam::PropertyConvert::toString (getProperties().getRoot().getProperty (Id::splitPreviewText)) };
+        const auto text { jam::PropertyConvert::toString (tree.getProperty (Id::splitPreviewText)) };
 
         if (text.isNotEmpty())
         {
@@ -134,13 +142,11 @@ void ViewerPane::registerEvents()
         setEditors();
     });
 
-    events.add (Id::navigationSeq, [this] (const jam::Identifier&, jam::Properties&)
+    events.add (Id::navigationSeq, [this] (const jam::Identifier&, jam::Properties& tree)
     {
-        const auto root { getProperties().getRoot() };
-
-        if (jam::PropertyConvert::toInt (root.getProperty (Id::focusedPane)) == map::Pane::text)
+        if (jam::PropertyConvert::toInt (tree.getProperty (Id::focusedPane)) == map::Pane::text)
         {
-            const auto cmd { jam::PropertyConvert::toInt (root.getProperty (Id::navigationCommand, 0)) };
+            const auto cmd { jam::PropertyConvert::toInt (tree.getProperty (Id::navigationCommand, 0)) };
 
             if (navigation.contains (cmd))
                 navigation.get (cmd);
@@ -173,18 +179,20 @@ void ViewerPane::jumpToPattern (std::string_view needle, int direction)
 
         if (lines.size() > 0)
         {
+            auto* viewed { splitEditor.getViewedComponent() };
+            auto* viewport { viewed != nullptr ? viewed->findParentComponentOfClass<jam::Viewport>() : nullptr };
+            const int currentRow { viewport != nullptr ? viewport->getViewPositionY() : 0 };
             const auto step { direction > 0 ? 1 : -1 };
             const auto total { lines.size() };
 
             for (int offset { 1 }; offset <= total; ++offset)
             {
-                const auto candidate { (offset * step + total) % total };
+                const auto candidate { ((currentRow + offset * step) % total + total) % total };
 
                 if (lines.at (candidate).containsIgnoreCase (needle))
                 {
-                    if (auto* viewed { splitEditor.getViewedComponent() }; viewed != nullptr)
-                        if (auto* viewport { viewed->findParentComponentOfClass<jam::Viewport>() }; viewport != nullptr)
-                            viewport->setViewPosition (viewport->getViewPositionX(), candidate);
+                    if (viewport != nullptr)
+                        viewport->setViewPosition (viewport->getViewPositionX(), candidate);
                     break;
                 }
             }

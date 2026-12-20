@@ -1,60 +1,38 @@
 # TIT - Architecture
 
-**Purpose:** Single source of truth for project structure, patterns, and contracts.
-
-**Status:** EVOLVING (Stages 0–4b built & audited: Core Engine, Header/Footer, Menu/Banner, Commands/Confirmations/Preferences, ConsoleView/InputView, Two-Pane History Explorer, Branch Picker, Conflict Resolver, Interactive Rebase, Setup Wizard, Auto-Update Timer, btop-style PaneComponent borders, native JUCE arrow scrollbars, and ValueTree-backed FileTreeComponent)
-
-**Last Updated:** 2026-12-02
-
+**Status:** STABLE
+**Last Updated:** 2026-12-20
 **Version:** 0.0.1
 
 ---
 
 ## Document Scope
 
-**What this document contains:**
-- Proven patterns currently in use in the codebase
-- Module boundaries and responsibilities
-- Interface contracts and call sites
-- Dependency rules and direction
-- Data flow and state management
-- Key design decisions and rationale
+This document maps the implemented `tit` codebase.
 
-**What this document does NOT contain:**
-- Implementation details (see inline docs)
-- API reference (see generated headers and JAM doxygen)
-- Build instructions (see README.md)
-- Coding standards (see Architectural Manifesto / CODING.md)
-
-**SSOT Priority:** Codebase > ARCHITECTURE.md > SPEC.md
-
-If this document conflicts with codebase, codebase is correct. Update this document.
+- **SSOT Priority:** Codebase > `ARCHITECTURE.md` > `SPEC.md`.
+- When this document and the code differ, the code is right. Update this document to match the code.
+- Never change code to match this document.
 
 ---
 
 ## Project Overview
 
 ### Purpose
-TIT (`tit`) is a terminal interface for Git built on C++17, JUCE 8, and JAM. It detects repository state across five orthogonal axes (`GitEnvironment`, `WorkingTree`, `Timeline`, `Operation`, `Remote`) and renders its interface directly to a terminal through `jam_tui`, `jam_gui`, `jam::TerminalWindow`, and `jam::TerminalGraphicsContext`.
+TIT (`tit`) is a terminal interface for Git built on C++17 and the clean-room JAM framework (`../jam`, zero JUCE dependencies). It detects repository state across five orthogonal axes (`GitEnvironment`, `WorkingTree`, `Timeline`, `Operation`, `Remote`) and renders directly to a terminal through `jam_tui`, `jam_gui_basics`, `jam::TerminalWindow`, and `jam::TerminalGraphicsContext`.
 
-### Architecture Philosophy
-- **Three-module UI topology (`jam_gui`, `jam_plugin_bootstrap`, `jam_tui`):**
-  - `jam_gui`: Universal GUI/TUI engine (`Registry`, `ViewManager`, `ViewPanel`, `FlexBox`, `CommandManager`, `Window`, `PaneComponent`). `ViewManager` and `ViewPanel` (HTML + FlexBox over `juce::ValueTree&`, `emUnit = 1.0f` default) are self-guarded with `#if JUCE_MODULE_AVAILABLE_jam_web && ! JUCE_MODULE_AVAILABLE_jam_plugin_bootstrap` so DAW plugins (`jam_plugin_bootstrap` / KANJUT) keep their exact `AudioModel&` / APVTS surface with zero callee changes.
-  - `jam_tui`: Terminal application shell (`TerminalPage`, `TerminalReader`, `ConsoleView`, `Spinner`, plus `TerminalApp`, `TerminalAppProcessor`, `TerminalView` guarded `#if JUCE_MODULE_AVAILABLE_jam_audio_devices`). Zero `jam_tui_bootstrap` module proliferation and zero audio-plugin/Vulkan dependencies.
-  - `Main.cpp` (`Application : public jam::TerminalApp`) hosts the window and never includes `TITView.h`.
-  - `TITProcessor : public jam::TerminalAppProcessor` owns the clock (`jam::VirtualDevice`), lock-free input `jam::ByteFIFO`, `jam::SharedInstance<TITModel>`, `jam::SharedInstance<ConfigModel>`, `TITGitProcessor`, and `createView()`.
-  - `TITView : public jam::TerminalView` registers its painters with `TITStyle::registerStyle (getStyle())`, watches `~/.config/tit/`, binds keys and theme, and composes declarative `jam::ViewPanel` layouts (`PanelLayout.html` and `ViewLayout.html`).
-- **Declarative HTML + FlexBox layouts:** All structural chrome and split layouts live in W3C-compliant HTML files (`Source/layout/PanelLayout.html` for `#HEADER` + `#FOOTER`, `Source/layout/ViewLayout.html` for 50-50 `#menu` + `#banner`). `ViewManager::setFlexLayout()` automatically hides children with `min-width` (such as `#banner`) on narrow terminals.
-- **StyleSheet-owned styling and metrics:** the label painter of `TITStyle` (static functions, no base) owns 100% of header and footer `ColourId` resolution (`jam::Function::Map` on row type -> `label.findColour()`). The menu painter of `jam::StyleTerminal` paints menu rows and bold shortcut text (`map::ColourId::popupMenuShortcutTextColourId`). Views read layout metrics (`minColumns`, `minRows`, `menuWidth`, `bannerPadding`) through `StyleSheet::getMetric()`, never via `StyleSheet::getConfig()` or hardcoded fallbacks.
-- **Data-driven model parameters:** `Source/parameters.md` (`## model`) declares model parameters loaded via `jam::ModelLayout::addParameters()` (promoted into `jam_data_structures`, KANJUT-safe).
-- **Direct lookup dispatch:** `ValueTree::Listener` handlers dispatch through `jam::Function::Map` (O(1) lookup, zero `if/else if` chains, zero `TimedCallback`).
-- **No poking across layers:** Views never run `git`, never own timers for domain logic, and never hold duplicate state machines. Processors never touch `jam::Component`, `jam::StyleSheet`, or `ColourId`.
-- **CSS & Markdown config SSOT with overlay merge:** Colours, fonts, and layout metrics come from `Source/style.css` (virgin-written to `~/.config/tit/theme.md`). `ConfigModel::getStyleTree()` seeds from `Source/style.css` and overlays disk `theme.md` via `jam::Model::setValuesFrom` and `jam::Model::addChildrenFrom` so disk always wins for keys it defines while missing or newly added keys fall back cleanly to `style.css`. All user preferences and key bindings live in `Source/settings.md` (with the `mode` column on `## keys`, written to `~/.config/tit/settings.md`).
+### Architecture Stance
+- **Universal UI engine + TUI shell (`jam_gui_basics`, `jam_tui`):** `jam_gui_basics` supplies `Component`, `Registry`, `ViewManager`, `ViewPanel`, `FlexBox`, `CommandManager`, `MatrixComponent`, `PaneComponent`, `ListBox`, `TreeView`, `TextEditor`, and `MessageBox`. `jam_tui` supplies `TerminalApp`, `TerminalAppProcessor`, `TerminalView`, `TerminalPage`, `TerminalReader`, `ConsoleView`, `RunProcessor`, and `Spinner`.
+- **Declarative HTML + FlexBox layouts:** Structural chrome (`Source/layout/PanelLayout.html` for `#HEADER` + `#FOOTER`) and split menu layout (`Source/layout/ViewLayout.html` for 50-50 `#menu` + `#banner`) load through `jam::HtmlDocument::getOrCreate` and `jam::ViewPanel::create` (`Source/TITView.cpp:38-52`).
+- **StyleSheet-owned styling and metrics:** `TITStyle` (`Source/TITStyle.cpp`) registers static painters on `jam::StyleSheet`. Views read colours through `findColour()` and metrics through `StyleSheet::getMetric()`.
+- **Data-driven model parameters:** `Source/parameters.md` (`## model`, `## git`, `## chain`) defines runtime state loaded into `TITModel` (`Source/TITModel.cpp:3-45`).
+- **Direct lookup dispatch:** Property listeners and command handlers route through `jam::Function::Map` and `jam::HashMap` rather than imperative branch chains (`Source/TITProcessor.cpp`, `Source/TITView.cpp`, `Source/TITStyle.cpp`, `Source/TimelinePane.cpp`, `Source/FilesPane.cpp`, `Source/ViewerPane.cpp`).
+- **CSS and Markdown config SSOT with overlay merge:** `ConfigModel` (`Source/ConfigModel.cpp:50-113`) seeds defaults from `Source/settings.md` and `Source/style.css` and overlays `~/.config/tit/settings.md` and `~/.config/tit/theme.md` via `jam::Properties::setValuesFrom` and `jam::Properties::addChildrenFrom`.
 
 ### Technology Stack
 - **Language:** C++17
-- **Framework:** JUCE 8.0.17 + JAM (`../jam`, using `jam_gui`, `jam_tui`, `jam_syntax_tree`, `jam_fuzzy`)
-- **Build System:** CMake + Ninja, driven by `cast` (`cast/spell.md`, `project-info.md`)
+- **Framework:** JAM clean room (`../jam`: `jam_core`, `jam_events`, `jam_document`, `jam_web`, `jam_markdown`, `jam_style`, `jam_data_structures`, `jam_graphics`, `jam_gui_basics`, `jam_mermaid_diagram`, `jam_terminal`, `jam_markdown_graphics`, `jam_audio_devices`, `jam_tui`, `jam_fuzzy`, `jam_syntax_tree`)
+- **Build System:** `cast` (`cast/spell.md`, `project-info.md`) generating `CMakeLists.txt` and `Source/generated/*`, built with CMake and Ninja.
 
 ---
 
@@ -63,161 +41,162 @@ TIT (`tit`) is a terminal interface for Git built on C++17, JUCE 8, and JAM. It 
 ### Module Map
 
 ```
-Main.cpp (Application : public jam::TerminalApp — CLI dispatch + TerminalWindow host)
-  └── TITProcessor : public jam::TerminalAppProcessor (owns VirtualDevice clock + ByteFIFO + createView())
-        ├── TITModel (runtime ValueTree SSOT + Source/parameters.md ## model/## git/## chain via jam::ModelLayout + map::Chain)
-        ├── ConfigModel (~/.config/tit/settings.md and ~/.config/tit/theme.md overlay loader)
-        ├── TITGitProcessor (5-axis git detection + ThreadPool + jam::RunProcessor)
-        └── createView() ──▶ TITView : public jam::TerminalView (takes only TITProcessor&, owns File::Watcher)
-                               ├── TITStyle (static painters on the StyleSheet: header/footer/menu ColourId)
-                               ├── panel : jam::ViewPanel (Source/layout/PanelLayout.html: #HEADER + #FOOTER, Label/Spinner/Separator)
-                               └── editor : jam::ViewPanel (Source/layout/ViewLayout.html: 50-50 #menu MenuView + #banner BannerView)
+Source/Main.cpp (Application : public jam::TerminalApp — CLI dispatch + TerminalWindow host)
+  └── Source/TITProcessor.{h,cpp} (TITProcessor : public jam::TerminalAppProcessor)
+        ├── Source/TITModel.{h,cpp} (jam::SharedInstance<TITModel> — jam::Properties + atomic Parameters SSOT)
+        ├── Source/ConfigModel.{h,cpp} (jam::SharedInstance<ConfigModel> — settings.md / theme.md overlay loader)
+        ├── Source/TITGitProcessor.{h,cpp} (5-axis git detection + pool/fetchPool/queryPool + jam::RunProcessor)
+        └── createView() ──▶ Source/TITView.{h,cpp} (TITView : public jam::TerminalView)
+                               ├── Source/TITStyle.{h,cpp} (static painters on jam::StyleSheet)
+                               ├── panel : jam::ViewPanel (Source/layout/PanelLayout.html)
+                               ├── editor : jam::ViewPanel (Source/layout/ViewLayout.html: MenuView + BannerView)
+                               ├── consolePane : jam::PaneComponent hosting jam::ConsoleView
+                               ├── inputView : Source/InputView.{h,cpp}
+                               ├── historyView : Source/HistoryView.{h,cpp} (TimelinePane, FilesPane, ViewerPane, SearchBar, CommitInspectModal, HelpModal)
+                               ├── branchView : Source/BranchView.{h,cpp}
+                               ├── conflictView : Source/ConflictView.{h,cpp} (2×2 Ours/Theirs MatrixComponent)
+                               ├── rebaseView : Source/RebaseView.{h,cpp}
+                               └── setupWizardView : Source/SetupWizardView.{h,cpp}
 ```
 
 ### Module Inventory
 
 | Module | Location | Responsibility | Dependencies |
-|--------|----------|----------------|--------------|
-| Universal UI Engine | `../jam/jam_gui/` | GUI/TUI-agnostic `Registry`, `ViewManager` (`getContentExtent`, `setLabelStyle`, responsive `min-width` hiding), `ViewPanel` (`ComponentListener` relayout, `ValueTree` + `data-parameter` binding), `FlexBox`, `CommandManager`, `Window`, `PaneComponent`. | `jam_core`, `jam_graphics`, `jam_style`, optional `jam_web` |
-| TUI Shell | `../jam/jam_tui/` | Terminal app shell: `TerminalPage`, `TerminalReader`, `ConsoleView`, `Spinner`, plus `TerminalApp`, `TerminalAppProcessor` (clock `VirtualDevice` + `ByteFIFO` + `TerminalDisplay`), `TerminalView` (`jam::Component` + `File::Watcher::Listener` + theme/keys, guarded `#if JUCE_MODULE_AVAILABLE_jam_audio_devices`). | `jam_data_structures`, `jam_style`, `jam_gui`, `jam_terminal`, optional `jam_audio_devices` |
-| Style | `Source/TITStyle.h/.cpp`, `../jam/jam_terminal/document/jam_ConsoleDocument.h/.cpp`, `Source/style.css` | `TITStyle`: static painters; resolves header, footer, `TextEditorStatusBar`, and `--Console--*ColourId` tokens; console line colouring and attributes run once at document creation via `jam::ConsoleDocument::setDocumentAttributes()` and materialise through `StyleSheet::getLineGraphics()`; inherits CSS-driven `StyleSheet::getMonoMetrics()` (`fontSize: 1em` -> 1x1 cell, pixel CSS -> font metrics), `StyleSheet::getPaneBorderSize()` (`--PaneComponent--paddingTop/Right/Bottom/Left`), and `StyleSheet::getMetric()` (`singleLineInputRows`, etc.). | `TITModel` (`ValueTree`), `jam_terminal`, `jam_syntax_tree`, `jam_style` |
-| Declarative Layouts | `Source/layout/PanelLayout.html`, `Source/layout/ViewLayout.html` | W3C HTML + FlexBox layouts for `#HEADER`/`#FOOTER` chrome and 50-50 `#menu`/`#banner` view split. | `Source/style.css`, `jam_gui` |
-| Menu & Banner Views | `Source/MenuView.h/.cpp`, `Source/BannerView.h/.cpp` | `MenuView`: `jam::ListBox` + `jam::ListBoxModel` painting via `StyleSheet::draw (Id::popupMenuItem, …)`, centered to `menuWidth` and row count, `Up`/`Down`/`j`/`k` navigation skipping separators. `BannerView`: pure `g.drawImage()` rendering quantized `{ 256, 512 }` SVG from `getLogo()` centered by `TerminalWinsize` cell aspect; `TerminalGraphicsContext::drawImage()` routes to OSC 1337 inline images (`TerminalComponentPeer::shouldUseInlineImages()`) or `jam::Svg::drawBraille()`. | `TITModel`, `Logo`, `jam_style`, `jam_terminal` |
-| Console & Input Views | `jam::ConsoleView`, `Source/InputView.h/.cpp` | Borderless lock-free PTY output console (`TITGitProcessor::console`) hosted inside `TITView::consolePane` (`jam::PaneComponent`, `getContentBounds()`) and `InputView : public jam::PaneComponent` backed by `jam::TextEditor` (`DECSCUSR`/`CUP`/`DECTCEM` hardware cursor via `TerminalComponentPeer`). Single-line prompts (`branchName`, `email`, `initialBranchName`, `repositoryName`, `repositoryUrl`, `remoteUrl`) run in centered 3-row `map::EditorMode::prompt` (hidden `statusBar`, live `Id::text` sync, `TITGitProcessor::isValidUrl()` SSOT validation and Enter lock for URLs); multi-line inputs (`input`, `rebaseReword`) keep full Vim core parity. Dispatches via `TITProcessor::inputCommands`. | `TITModel`, `jam_gui`, `jam_terminal` |
-| History Explorer | `Source/HistoryView.h/.cpp`, `Source/TimelinePane.h/.cpp`, `Source/FilesPane.h/.cpp`, `Source/ViewerPane.h/.cpp`, `Source/CommitInspectModal.h/.cpp`, `Source/HelpModal.h/.cpp` | Stateless two-pane `jam::MatrixComponent` hosting `TimelinePane`, `FilesPane` (backed by `jam::Model::Component<FileTreeComponent>` over `Id::fileTree` `ValueTree` with native `jam::TreeView` disclosure via `map::IconId` and `StyleSheet::draw (Id::fileTreeItem, …)`), and `ViewerPane` as `jam::PaneComponent` leaves (`getContentBounds()`, btop-style edge labels, `map::HistoryState::browse` / `inspect`). | `TITModel`, `jam::ConsoleView`, `jam_fuzzy`, `jam_gui`, `jam_style`, `jam_terminal`, `jam_tui` |
-| Stage 4b Views & Navigation | `Source/BranchView.h/.cpp`, `Source/ConflictView.h/.cpp`, `Source/RebaseView.h/.cpp`, `Source/SetupWizardView.h/.cpp`, `Source/ListNavigation.h/.cpp` | `BranchView` (2-pane `jam::MatrixComponent`), `ConflictView` (4-pane `jam::MatrixComponent` receiving only `jam::Registry::Getters` + `Events` per version), `RebaseView` (`jam::PaneComponent` + `jam::ListBox` over `Id::rebase`), `SetupWizardView` (`jam::PaneComponent` rendering `map::SetupStep` via `TITStyle::drawTextLines()`), and `namespace ListNavigation` centralizing `Chars::lowerJ`/`Chars::lowerK`/arrow row stepping. | `TITModel`, `TITStyle`, `jam_gui`, `jam_style`, `jam_terminal`, `jam_tui` |
-| Chrome Widgets | `Source/Separator.h/.cpp`, `Source/Spinner.h/.cpp` | Leaf components registered into `jam::Registry` for `PanelLayout.html` (`Separator` line, `Spinner` bound to `isUpdating`). The `jam::Spinner` class (`jam_tui`) is the one spinner: it owns the frame, the 80 ms timer, and the drawing (`jam::Spinner::draw()`). `jam::ConsoleView` command marks, the header `Spinner`, and the `MenuView` History row (while `isCacheReady` is 0) each own one instance. | `jam_style`, `jam_tui` |
-| Generated Vocabulary | `Source/generated/`, `cast/*.md` | Cast-generated `Id::*`, `files::*`, `text::*`, `map::*`, `ProjectInfo`, `HELP.md`, `CMakeLists.txt`. | `cast` |
+|---|---|---|---|
+| Application Host | `Source/Main.cpp` | CLI dispatch (`--version`, `--help`, unknown flag diagnostics), environment setup (`GIT_TERMINAL_PROMPT=0`, `GIT_EDITOR=true`), and `jam::TerminalApp` lifecycle. | `TITProcessor`, `Logo`, `jam_tui` |
+| State & Config Models | `Source/TITModel.{h,cpp}`, `Source/ConfigModel.{h,cpp}` | Owns runtime `jam::Properties` tree, atomic parameter slots (`Source/parameters.md`), and `~/.config/tit/{settings,theme}.md` overlay validation. | `jam_data_structures`, `jam_markdown`, `jam_web`, `jam_style` |
+| Processors | `Source/TITProcessor.{h,cpp}`, `Source/TITGitProcessor.{h,cpp}` | Orchestrates commands, confirmations, modes, header/footer state, 5-axis git queries, lock-free `ByteFIFO` record feeds, and `jam::RunProcessor` PTY chains (`console`, `patch`, `ours`, `theirs`). | `TITModel`, `ConfigModel`, `jam_tui`, `jam_terminal`, `jam_core` |
+| Shell & Chrome Views | `Source/TITView.{h,cpp}`, `Source/TITStyle.{h,cpp}`, `Source/MenuView.{h,cpp}`, `Source/BannerView.{h,cpp}`, `Source/Logo.{h,cpp}`, `Source/Separator.{h,cpp}`, `Source/Spinner.{h,cpp}` | Root terminal view, `File::Watcher` live reload, `StyleSheet` painters, menu list, SVG/braille banner, header separator and spinner. | `TITProcessor`, `TITModel`, `ConfigModel`, `jam_tui`, `jam_gui_basics`, `jam_graphics` |
+| Interactive Views | `Source/InputView.{h,cpp}`, `Source/HistoryView.{h,cpp}`, `Source/TimelinePane.{h,cpp}`, `Source/FilesPane.{h,cpp}`, `Source/ViewerPane.{h,cpp}`, `Source/SearchBar.{h,cpp}`, `Source/CommitInspectModal.{h,cpp}`, `Source/HelpModal.{h,cpp}`, `Source/BranchView.{h,cpp}`, `Source/ConflictView.{h,cpp}`, `Source/RebaseView.{h,cpp}`, `Source/SetupWizardView.{h,cpp}`, `Source/ListNavigation.{h,cpp}` | Vim-core input/prompt view, 2-pane history browser with fuzzy filter (`jam_fuzzy`), 2-pane branch picker, 2×2 Ours/Theirs conflict resolver, interactive rebase list, SSH setup wizard, and shared row-navigation delta helper. | `TITModel`, `TITStyle`, `jam_tui`, `jam_gui_basics`, `jam_fuzzy`, `jam_terminal` |
+| Generated Vocabulary | `Source/generated/`, `cast/*.md`, `project-info.md` | Cast-generated `Id::*`, `files::*`, `text::*`, `map::*`, `ProjectInfo`, `HELP.md` frames, and `CMakeLists.txt`. | `cast`, `../jam/cast/` |
+| Conformance Suite | `test/Source/{Main,Harness,FixtureStage,BaselineStore,TextNormalizer}.{h,cpp}`, `test/cases.md`, `tests/switch-state.sh` | Automated C++ PTY + CLI conformance harness running 53 cases across 35 deterministic repository fixtures. | `jam_tui`, `jam_terminal`, `jam_markdown`, `jam_core` |
 
 ---
 
 ## Layer Separation Rules
 
-**TIT follows strict layer separation. NO POKING.**
-
-### Layer Hierarchy
-
 ```
-Layer 1: Generated Vocabulary & Manifests (cast/, Source/parameters.md, Source/style.css, Source/settings.md, Source/menu.md, Source/layout/*.html)
-Layer 2: Model (TITModel — jam::SharedInstance<TITModel>)
-Layer 3: Processors (jam::TerminalAppProcessor → TITProcessor, TITGitProcessor, jam::RunProcessor)
-Layer 4: Views & Style (jam::TerminalView → TITView, TITStyle, ViewPanel, MenuView, BannerView, Separator, Spinner, and subsequent staged views)
-Layer 5: Application Host (jam::TerminalApp → Main.cpp)
+Layer 1: Generated Vocabulary & Manifests (cast/, project-info.md, Source/parameters.md, Source/style.css, Source/settings.md, Source/menu.md, Source/layout/*.html)
+Layer 2: Model (TITModel, ConfigModel)
+Layer 3: Processors (TITProcessor, TITGitProcessor, jam::RunProcessor)
+Layer 4: Views & Style (TITView, TITStyle, and child views/panes)
+Layer 5: Application Host (Source/Main.cpp)
 ```
 
-### Communication Contracts
-
-**Host (`TerminalApp`) → Processor:**
-- **Allowed:** `createProcessor()`, `prepare()`, `createView()`, `applyKeyPresses()`, `chainEvents[Id::terminal]`.
-- **Forbidden:** Including `TITView.h`, owning `StyleSheet` or `TITModel`, or calling `applyTheme()`.
-
-**Processor → Model:**
-- **Allowed:** Write atomic parameters (`storeValue`), flush to `ValueTree` on the message thread, drain lock-free `ByteFIFO` into `ValueTree`, dispatch state reactions via `jam::Function::Map`.
-- **Forbidden:** Calling any `jam::Component` or `jam::StyleSheet` method (outside `createView()`), or storing `ColourId` / visual attributes on `ValueTree`.
-
-**View → Model / Processor / Style:**
-- **Allowed:** Listen to `TITModel::getInstance()->state` via `juce::ValueTree::Listener`; read `ValueTree` properties; read colours via `findColour()` and metrics via `StyleSheet::getMetric()`; dispatch user commands through `CommandManager` / `TITProcessor`.
-- **Forbidden:** Spawning subprocesses, running `git`, owning domain timers, storing duplicate git state, calling `StyleSheet::getConfig()` or hardcoded metric fallbacks, poking grandchildren, or passing `TITModel&` / `StyleSheet&` into `TITView`.
-
-### Violation Detection
-
-**Red flags indicating layer violations:**
-- `Main.cpp` including `TITView.h` or owning `StyleSheet` / `TITModel`
-- `TITView` constructor taking more than `TITProcessor&`
-- `TITProcessor` referencing `map::ColourId::*` or using `juce::TimedCallback` / `if/else if` chains on `ValueTree` property identifiers
-- Inline CSS colours in `PanelLayout.html` / `ViewLayout.html` shadowing `TITStyle` on `theme.md` reload
-- `jam_markdown` depending on `jam_data_structures` (direction is strictly `jam_data_structures` → `jam_markdown` via forward declaration in `jam_ModelLayout.h`)
-- Non-ASCII UTF-8 `const char*` literals passed to `juce::String` without `juce::String::fromUTF8 (...)`
+- **Host → Processor:** Allowed: `createProcessor()`, `prepare()`, `createView()`, `applyKeyPresses()`, `chainEvents` (`Source/Main.cpp:133-155`). Forbidden: including `TITView.h` or owning `StyleSheet`/`TITModel`.
+- **Processor → Model:** Allowed: `storeValue` on worker threads, `setValue` / `Properties::setProperty` on message thread, `jam::Properties::Listener` dispatch (`Source/TITProcessor.cpp:1104-1218`). Forbidden: calling `jam::Component` or `jam::StyleSheet` outside `createView()` and metric queries.
+- **View → Model / Processor / Style:** Allowed: listen to `jam::Properties`, read colours via `findColour()` and metrics via `StyleSheet::getMetric()`, invoke commands through `jam::CommandManager` (`Source/TITView.cpp:201-231`). Forbidden: spawning `git`, owning domain timers, or duplicating repository state.
 
 ---
 
 ## Design Patterns in Use
 
-### Pattern: Universal UI Engine (`jam_gui`) + TUI Shell (`jam_tui`)
+- **`jam::Function::Map` Dispatch:** Used for O(1) command, event, and painter routing with zero imperative switch/branch chains. Call sites: `Source/TITProcessor.cpp:138,277,1104`, `Source/TITView.cpp:119`, `Source/TITStyle.cpp:32`, `Source/TimelinePane.cpp:161`, `Source/FilesPane.cpp:162`, `Source/ViewerPane.cpp:115`, `Source/SetupWizardView.cpp:43`. Why: MANIFESTO **L** (3-branch max) and **S** (SSOT).
+- **`jam::SharedInstance` Ownership:** Used to hold process-scoped `TITModel` and `ConfigModel` instances without threading raw references through every constructor. Call sites: `Source/TITProcessor.h:229-230`, `Source/TITModel.h:11`, `Source/ConfigModel.h:23`. Why: MANIFESTO **E** (Encapsulation) and CODING.md (no non-owning raw pointer members).
+- **`jam::MatrixComponent` + `jam::PaneComponent` Multi-Pane Views:** Used for resizable, keyboard-navigable multi-pane views (`HistoryView`, `BranchView`, `ConflictView`). Call sites: `Source/HistoryView.cpp:15`, `Source/BranchView.cpp:15`, `Source/ConflictView.cpp:257`. Why: Reuses `jam_gui_basics` layout and focus engine (`Ctrl+h/j/k/l` owned by `jam::map::MatrixCommandId`).
+- **Lock-Free `jam::ByteFIFO` Record Streaming:** Used for background git query feeds into the message thread without blocking UI paint. Call sites: `Source/TITGitProcessor.h:524`, `Source/TITGitProcessor.cpp:205,1470`, `Source/TITProcessor.cpp:1112`. Why: MANIFESTO **B** (Bounded) and `PLAN-jam-clean-room-juce.md` Table D.
 
-**Used for:** Sharing one HTML + FlexBox UI engine (`jam::ViewManager`, `jam::ViewPanel`, `jam::Registry`) across GUI and TUI targets while keeping `jam_plugin_bootstrap` (DAW plugins / KANJUT) and `jam_tui` (terminal apps) cleanly separated with zero module proliferation.
+---
 
-**Implementation location:** `../jam/jam_gui/view/`, `../jam/jam_tui/`
+## Interface Contracts
 
-**Structure:**
-- `jam_gui`: `jam::ViewManager` + `jam::ViewPanel` parse HTML layouts and style flex containers over `juce::ValueTree&` + `jam::Registry` (`emUnit = 1.0f` default for TUI cell geometry). Self-guarded `#if JUCE_MODULE_AVAILABLE_jam_web && ! JUCE_MODULE_AVAILABLE_jam_plugin_bootstrap`.
-- `jam::TerminalApp` (`jam_tui`): owns the default `jam::StyleSheet`, `CommandManager`, `processor`, and `TerminalWindow`; registers `Application` commands before `processor->createView()` and grabs initial keyboard focus on the view.
-- `jam::TerminalAppProcessor` (`jam_tui`): owns `TerminalDisplay`, `VirtualDevice` (clock), `ByteFIFO` (key input), `KeySequenceParser`, and `createView()`.
-- `jam::TerminalView` (`jam_tui`): registers `jam::StyleTerminal` on its `StyleSheet`, inherits `jam::File::Watcher::Listener`, and binds `Id::keys` and `Id::config` (theme) from `Model::state`.
+- **`TITProcessor` ↔ `TITView`:** `TITProcessor::createView()` (`Source/TITProcessor.cpp`) constructs `TITView (*this)`. `TITView` routes `jam::CommandTarget::perform` (`Source/TITView.cpp:216-231`) to `TITProcessor::perform` / `performInput` and modal results to `modalStateFinished`. Message thread only.
+- **`TITGitProcessor` ↔ `TITModel`:** Worker threads write atomic slots via `TITModel::storeValue` and stream structured records through `jam::ByteFIFO records`, signalling `Id::numRecords`. Message thread drains records in `TITGitProcessor::setRecords()` (`Source/TITProcessor.cpp:1112`) and updates `jam::Properties`.
+- **`ConflictView` ↔ `TITProcessor`:** `ConflictView` receives `std::array<std::reference_wrapper<jam::TerminalProcessor::Getters>, 2>` and `Events` for Ours (0) and Theirs (1) (`Source/ConflictView.h:20-21`, `Source/TITView.cpp:74-75`). `Space` triggers `map::CommandId::conflictSpace` only when `focusedPane` is `oursFiles` or `theirsFiles` (`Source/TITProcessor.cpp:1986-2016`).
 
-### Pattern: Declarative Panel + Editor Sandwich (`PanelLayout.html` + `ViewLayout.html`)
+---
 
-**Used for:** Separating persistent status chrome (`#HEADER` top + `#FOOTER` bottom) from the active center view (`editor`, starting with 50-50 `#menu` + `#banner`).
+## Data Flow
 
-**Implementation location:** `Source/layout/PanelLayout.html`, `Source/layout/ViewLayout.html`, `Source/TITView.cpp:19-74`
-
-**Key insight:** `TITView::resized()` hides both `panel` and `editor` when `! isSpaceAvailable()` (`minColumns` × `minRows` from `StyleSheet::getMetric()`). `ViewManager::getContentExtent()` collapses hidden `#HEADER` repo rows automatically, and `ViewManager::setFlexLayout()` hides `#banner` (`min-width: 24em`) on narrow overflow so `#menu` expands cleanly.
-
-### Pattern: StyleSheet-Owned Styling (`TITStyle` + `StyleTerminal`)
-
-**Used for:** Centralizing all colour and font decisions in `jam::StyleSheet` rather than in views or processors.
-
-**Implementation location:** `Source/TITStyle.h/.cpp`, `../jam/jam_terminal/style/jam_StyleTerminal.cpp:43-122`, `Source/style.css`
-
-**Key insight:** The `Id::label` painter of `TITStyle.cpp` maps parent row `componentID` (`DIRECTORY`, `REMOTE`, `WORKING_TREE`, `TIMELINE`, `FOOTER`, etc.) via `jam::Function::Map` to `map::ColourId::*`. The menu painter of `jam_StyleTerminal.cpp` styles menu rows and bold shortcut keys via `map::ColourId::popupMenuShortcutTextColourId` (`--PopupMenu--shortcutTextColourId: var(--poseidonJr)`).
-
-### Pattern: Manifest-Driven Model Parameters (`jam::ModelLayout`)
-
-**Used for:** Declaring `Model` parameters in `Source/parameters.md` (`## model`, `## git`, `## chain`) instead of hand-coded `createAndAddParameter` loops.
-
-**Implementation location:** `../jam/jam_data_structures/model/jam_ModelLayout.h/.cpp`, `Source/TITModel.cpp:44`
-
-**Key insight:** Promoted from `jam_plugin_bootstrap` into `jam_data_structures` (guarded by `#if JUCE_MODULE_AVAILABLE_jam_markdown` + `#define JAM_MODEL_LAYOUT_DEFINED 1`) while keeping `jam_plugin_bootstrap/parameter/jam_ModelLayout.h/.cpp` guarded with `#ifndef JAM_MODEL_LAYOUT_DEFINED` for KANJUT sync compatibility.
-
-### Pattern: `jam::Function::Map` Dispatch
-
-**Used for:** O(1) event routing in `TerminalApp`, `TITProcessor`, `TITView`, and `TITStyle` with zero `if/else if` chains.
-
-**Implementation location:** `Source/TITProcessor.cpp`, `Source/TITView.cpp:119`, `Source/TITStyle.cpp:32`, `../jam/jam_tui/app/jam_TerminalApp.cpp:87`
-
-### Pattern: SharedInstance Model Ownership
-
-**Used for:** Eliminating manual `TITModel&` constructor threading across processors and views.
-
-**Implementation location:** `Source/TITProcessor.h:9`, `Source/TITModel.h:11`
+- **Repository state update:** Trigger: startup `prepare()`, git command exit (`Id::numShellExits`), or `autoUpdateTimer` tick (`Source/TITProcessor.cpp:223`). Path: `TITGitProcessor::update()` submits jobs to `pool` (local status + `queryPool` parallel sub-queries) and `fetchPool` (remote fetch) → writes atomic parameters + `ByteFIFO records` → `Model` flushes dirty parameters on message thread → `TITProcessor::propertyChanged` updates header, footer, and menu (`Source/TITProcessor.cpp:1104-1218`) → views repaint. Failure mode: unreachable remote sets `Id::isRemoteReachable = false` and shows cached state (`text::Footer::remoteUnreachable`).
+- **Command execution:** Trigger: keypress in `TerminalAppProcessor` `ByteFIFO` → `CommandManager` → `TITView::perform` → `TITProcessor::perform` / `performInput` → `TITProcessor::runGit` switches mode to `console` and runs commands in `TITGitProcessor::console` (`jam::RunProcessor`) → exit increments `Id::numShellExits` → `git.setShellExit()` triggers refresh. Failure mode: non-zero exit keeps console open with `text::Footer::consoleFailed`.
 
 ---
 
 ## State Management
 
-- User-configurable state persists in two Markdown files under `~/.config/tit/` (watched by `TITView` via `jam::TerminalView::watchDirectory()`):
-  - `settings.md` (`## preferences` and `## keys` with `mode` column, merged with non-overlapping `jam::TextEditor::getDefaultKeys()` in `ConfigModel::getUserTree()`).
-  - `theme.md` (single theme file stored under `Id::config` child tree; `ConfigModel::getStyleTree()` starts from `Source/style.css` defaults and overlays disk `theme.md` via `jam::Model::setValuesFrom` + `jam::Model::addChildrenFrom` so missing or newly added keys fall back to the defaults of `Source/style.css`; multi-theme directory switching dropped).
-- **Single Hierarchical History Browser (Ruling 40):** One `History` (`h`) entry opens a single hierarchical browser (`commit` → `file diff` via the `patch` `jam::RunProcessor` chain) serving commits, local changes (`v`), incoming/outgoing (`o`), search (`/`), and function history (`F`) through one record shape. Separate `File(s) history` menu entries are removed; final Stage 4 UI layout to be designed next sprint.
-
-### Concurrency Rules
-- **Worker pool (`TITGitProcessor::pool`, 1 thread):** Sole producer for local git queries (`git status --porcelain=v2 --branch`, parallel `remote`/`stash`/`historyLog` reads), atomic `TITModel::storeValue` parameter writes, and lock-free SPSC `jam::ByteFIFO records`. Never mutates `ValueTree` directly.
-- **Remote fetch pool (`TITGitProcessor::fetchPool`, 1 thread):** Runs network I/O (`git remote` + `git fetch --quiet`) concurrently from startup without blocking local queries; hands off post-fetch repository refresh onto `pool` under a monotonic `directoryGeneration` ABA guard.
-- **Virtual device thread (`jam::TerminalAppProcessor`):** Runs `jam::VirtualDevice` clock, reads terminal bytes into lock-free `jam::ByteFIFO keyPresses`, and stores `winsize` / `numKeyPresses` atomically.
-- **Message thread (`TerminalApp`, `TITProcessor`, `TITView`, `ViewPanel`, `MenuView`, `BannerView`):** Drains `keyPresses` and chunked `records` (`maxRecordsPerTick = 64` + `juce::AsyncUpdater`), flushes atomic parameters into `ValueTree`, coalesces `Id::git` flushes via `TITProcessor::handleAsyncUpdate()`, and paints with balanced DEC 2026 synchronized output (`\x1b[?2026h` / `\x1b[?2026l`).
----
-
-## Testing Strategy
-
-| Category | Location | Purpose |
-|----------|----------|---------|
-| State Switcher | `tests/switch-state.sh` | Switches untracked `tests/repo/` (+ `tests/remote/`) across 34 git states covering all 5 axes, divergence, conflicts, rebases, dirty ops, markers, branches, and LFS. |
-| QC Coverage Matrix | `tests/QC-coverage-matrix.md` | Pandoc grid checklist (94 cases) verified with `cast --tables`; updated incrementally as each UI stage passes runtime QC. |
-| Sandbox Repo | `tests/repo/`, `tests/remote/` (gitignored) | Isolated local repository and bare remote for runtime verification of `tit`. |
+- **Owner:** `TITModel` (`Source/TITModel.{h,cpp}`) owns all runtime state in its `jam::Properties` tree and atomic `Parameters`. `ConfigModel` (`Source/ConfigModel.{h,cpp}`) owns persistent config overlay state.
+- **Persistence:** `~/.config/tit/settings.md` and `~/.config/tit/theme.md`, watched live by `TITView::fileChanged` (`Source/TITView.cpp:183-194`).
+- **Propagation:** Unidirectional `Model` → `jam::Properties::Listener` → Views. Views never hold authoritative git state.
 
 ---
 
-## Revision History
+## Threading Model
 
-| Version | Date | Author | Changes |
-|---------|------|--------|---------|
-| 0.0.1 | 2026-11-29 | TELECASTER | Updated ARCHITECTURE.md for `jam_tui_bootstrap`, `jam::ModelLayout` promotion to `jam_data_structures`, `Source/parameters.md`, `Function::Map` dispatch, and removal of `TITTerminalProcessor`. |
-| 0.0.1 | 2026-11-29 | TELECASTER | Folded `jam_tui_bootstrap` into `jam_tui` and promoted universal `jam::ViewManager`/`jam::ViewPanel` into `jam_gui` (KANJUT-safe). |
-| 0.0.1 | 2026-11-29 | TELECASTER | Synced Stage 1/2 architecture: deleted `HeaderView`/`FooterView`, added `TITStyle`, `PanelLayout.html`, `ViewLayout.html`, `MenuView`, `BannerView`, `Separator`, `Spinner`, `File::Watcher` in `TITView`, `TITModel::getStyleTree()` per-property overlay, and `tests/remote/`. |
-| 0.0.1 | 2026-11-29 | TELECASTER | Synced Sprint 25 seam: deleted `BrailleComponent`, added `jam::Svg::drawBraille()`, routed `TerminalGraphicsContext::drawImage()` via `TerminalBuffer::isUsingInlineImages()` / `TerminalComponentPeer::shouldUseInlineImages()`, unified `TerminalApp` onto `jam::CpuGraphicsEngine::getOrCreate()`, updated `BannerView` to quantized pure `g.drawImage()`, and added `carol/TRACKER.md`. |
-| 0.0.1 | 2026-11-30 | TELECASTER | Synced Sprint 26 (Stage 3): `MenuView` LUT + `ListBoxModel::returnKeyPressed`, `TITView` `ApplicationCommandTarget` + scoped `jam::MessageBox`, `TITProcessor` `Function::Map` command/confirmation/quit dispatch (`systemRequestedQuit`), `cast` confirmation LUTs, single `~/.config/tit/theme.md`, single hierarchical `History` browser decision (Ruling 40), and `Chars::boxHorizontal` menu/header separators. |
-| 0.0.1 | 2026-11-30 | TELECASTER | Synced Sprint 29: `ConsoleDocument` + zero-copy `TITStyle::getLineGraphics()` highlighting, 1-cell rounded `consolePane`, `map::EditorMode::prompt` single-line `InputView` + `SearchBar` SSOT (`jam::TextEditor::setText`), `TITGitProcessor::isValidUrl()` SSOT URL validator with Enter lock, `Doxyfile` + full `tit` header Doxygen, and provisional History UX noted for next-sprint review. |
-| 0.0.1 | 2026-12-01 | TELECASTER | Synced Sprint 31: native JUCE ellipsis truncation (`juce-attributed-text-hook.patch` + `TerminalGraphicsContext::setTruncatedCells`), DEC 2026 `syncOutput` close in `TerminalComponentPeer`, split bracketed-paste framing in `TerminalAppProcessor`, `TimelinePane` dynamic SHA gap, vivid `--sage` (`#2EE86C`) green tokens, `git status --porcelain=v2 --branch` + parallel git queries, dedicated `fetchPool` → single-writer `pool` handoff with `directoryGeneration`, coalesced `Id::git` flush, and chunked `setRecords()`. |
-*This document reflects the codebase as implemented. If code diverges, update this document.*
+- **`TITGitProcessor::pool` (1 thread, `Source/TITGitProcessor.h:562`):** Sole producer for local git queries (`git status --porcelain=v2 --branch`) and lock-free SPSC `jam::ByteFIFO records`. Never mutates `jam::Properties` directly.
+- **`TITGitProcessor::queryPool` (3 threads, `Source/TITGitProcessor.h:514,563`):** Executes bounded parallel read sub-queries (`getHistoryText`, `remote`, `stash`) joined via `queryPool.waitForAllJobs()` before `pool` finishes a query.
+- **`TITGitProcessor::fetchPool` (1 thread, `Source/TITGitProcessor.h:564`):** Runs network `git fetch --quiet` without blocking local queries; hands off post-fetch refresh under monotonic `directoryGeneration` ABA guard.
+- **Virtual device thread (`jam::TerminalAppProcessor`):** Drives `jam::VirtualDevice` clock, reads terminal bytes into lock-free `ByteFIFO keyPresses`, and stores `winsize` / `numKeyPresses` atomically.
+- **Message thread (`jam::TerminalApp`, `TITProcessor`, `TITView`):** Drains `keyPresses` and chunked `records`, flushes dirty atomic parameters into `jam::Properties`, and paints with balanced DEC 2026 synchronized output (`\x1b[?2026h` / `\x1b[?2026l`).
 
-**JRENG!**
+---
+
+## Dependency Graph
+
+```
+Main.cpp ──▶ TITProcessor ──▶ TITGitProcessor ──▶ TITModel, jam_tui, jam_terminal, jam_core
+                 │
+                 ├──▶ ConfigModel ──▶ jam_data_structures, jam_markdown, jam_web, jam_style
+                 └──▶ TITView ──▶ TITStyle, child views ──▶ jam_tui, jam_gui_basics, jam_fuzzy, jam_graphics
+```
+
+- **Allowed:** Higher layers depend on lower layers; all `Source/` depends on `../jam` modules and `Source/generated/`.
+- **Forbidden:** Zero `juce::`, `JUCE_`, or `JuceHeader` tokens; `Main.cpp` never includes `TITView.h`; `TITProcessor` never includes UI views other than `TITView.h` for `createView()`.
+- **Violation detection:** `carol_ling` `workspaceSymbol` / `saw find` for `juce::` or `JUCE_` returns 0 matches across `Source/`, `cast/`, `test/`, and `CMakeLists.txt`.
+
+---
+
+## File Structure
+
+- `Source/` — application C++ headers and `.cpp` files (one object, one header + one `.cpp`), manifests (`parameters.md`, `settings.md`, `menu.md`, `style.css`, `theme.md`, `HELP.md`, `layout/*.html`), and `Source/generated/`.
+- `cast/` — CAST input tables (`identifiers.md`, `text.md`, `files.md`, `git.md`, `spell.md`, `cmake.cast`, `source.cast`, `installer.cast`).
+- `help/` — `HelpFrames.cpp` build-time tool generating terminal help frames into `BinaryData`.
+- `test/` — C++ conformance test harness (`test/Source/`, `test/cases.md`, `test/baseline/`, `test/cast/`).
+- `tests/` — `switch-state.sh` (35 deterministic git fixtures) and `QC-coverage-matrix.md`.
+
+---
+
+## Key Design Decisions
+
+- **2026-12-19 — Pure JAM clean-room migration (Stage 4):** Replaced all JUCE 8 dependencies in `tit` and its transitive JAM modules (`jam_fuzzy`, `jam_profiler`, `jam_animation`, `jam_finder`) with JAM clean-room implementations and replaced shell/Lua tests with `tit/test/` C++ conformance suite. Rationale: `jam/PLAN-jam-clean-room-juce.md` Stage 4.
+- **2026-12-20 — Amend immediately force-pushes with lease:** `amend` and `editCommitMessage` always append `git push --progress --force-with-lease` when `Id::remote == map::Remote::hasRemote` (`Source/TITProcessor.cpp:1551-1566`). Rationale: ARCHITECT directive ("amend is amend, always replace HEAD").
+- **2026-12-20 — 2×2 Ours/Theirs Conflict Resolver:** Dropped `BASE` stage; layout is 2 rows × 2 columns (`oursFiles` | `theirsFiles` over `oursPreview` | `theirsPreview`) and `Space` toggles resolution only in file list panes (`Source/ConflictView.cpp:257-305`, `Source/TITProcessor.cpp:1986-2016`). Rationale: ARCHITECT directive.
+
+---
+
+## Anti-Patterns Avoided
+
+- **Public `Model::flush()`:** Forbidden by ARCHITECT ruling (2026-12-18). `Model::setValue()` flushes internally on the message thread.
+- **Shadow state / machinery flags in views:** `ConflictView` derives next pane index from `paneUuids` (`Source/ConflictView.cpp:289-292`) instead of storing mutable call-order counters.
+- **Out-parameters and raw STL containers:** `CommandTarget` returns values; `jam::Array`, `jam::HashMap`, `jam::FixedSizeFunction`, and `jam::ThreadPool` replace `std::vector`, `std::function`, and `std::async`.
+
+---
+
+## Extension Points
+
+- **Adding a git command:** Add `CommandId` in `cast/identifiers.md`, menu/key rows in `Source/menu.md` and `Source/settings.md`, git command string in `cast/git.md`, regenerate via `cast cast/spell.md`, then register the handler in `TITProcessor::registerCommands()` (`Source/TITProcessor.cpp`).
+- **Adding a conformance test case:** Add a fixture state in `tests/switch-state.sh` (if needed), add one row to `test/cases.md`, record baseline with `tit_test <binary> --record`, and verify deterministic replay.
+
+---
+
+## Known Limitations
+
+- Windows build of the pure-JAM `tit` cutover is open (macOS verified).
+- `cli-02` / `cli-03` braille logo renders 3 antialiased dot differences vs JUCE `SoftwareImageType` due to `jam::CpuGraphicsEngine` coverage antialiasing.
+
+---
+
+## Glossary
+
+| Term | Definition |
+|---|---|
+| 5-Axis State | Orthogonal git state tuple: `GitEnvironment`, `WorkingTree`, `Timeline`, `Operation`, `Remote`. |
+| Clean-Room JAM | Native C++17 framework (`../jam`) implementing core, events, data structures, graphics, GUI, terminal, TUI, and fuzzy matching with zero JUCE dependency. |
+| CAST | Table-driven code and build generator (`../cast`) consuming `project-info.md` and `cast/*.md`. |
+| Conformance Suite | `tit_test` binary in `test/` that replays 53 CLI and PTY scenarios against recorded baselines. |
+
+---
+
+## Open Questions
+
+None.

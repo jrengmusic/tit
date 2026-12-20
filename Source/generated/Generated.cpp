@@ -14,7 +14,7 @@
                          FOR YOUR EYES ONLY, DO NOT EDIT
 ********************************************************************************/
 
-#include <JuceHeader.h>
+#include <jam.h>
 #include "Generated.h"
 
 namespace Id
@@ -76,7 +76,6 @@ namespace Id
     const jam::Identifier pushedCount                   { "pushedCount" };
     const jam::Identifier rebase                        { "rebase" };
     const jam::Identifier hasOriginalStash              { "hasOriginalStash" };
-    const jam::Identifier base                          { "base" };
     const jam::Identifier ours                          { "ours" };
     const jam::Identifier theirs                        { "theirs" };
     const jam::Identifier timeTravelHistory             { "timeTravelHistory" };
@@ -101,7 +100,7 @@ namespace Id
     const jam::Identifier minRows                       { "minRows" };
     const jam::Identifier publicKey                     { "publicKey" };
     const jam::Identifier branchListWidthRatio          { "branchListWidthRatio" };
-    const jam::Identifier conflictListWidthRatio        { "conflictListWidthRatio" };
+    const jam::Identifier conflictListHeightRatio       { "conflictListHeightRatio" };
     const jam::Identifier rebaseActionWidth             { "rebaseActionWidth" };
     const jam::Identifier rebaseShaWidth                { "rebaseShaWidth" };
     const jam::Identifier setupContentPadding           { "setupContentPadding" };
@@ -216,7 +215,6 @@ const jam::Identifier rebaseTodo           { "todo" };
 const jam::Identifier configDirectory      { ".config/tit" };
 const jam::Identifier titSettings          { "settings.md" };
 const jam::Identifier parameters           { "parameters.md" };
-const jam::Identifier panelLayout          { "PanelLayout.html" };
 const jam::Identifier viewLayout           { "ViewLayout.html" };
 const jam::Identifier sshKey               { "TIT_id_rsa" };
 const jam::Identifier sshConfig            { "config" };

@@ -4,7 +4,7 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 #include "TITModel.h"
 #include "Logo.h"
@@ -38,10 +38,10 @@ public:
     void paint (jam::Graphics& g) override;
 
 private:
-    static jam::Size<float> getCellSize();
-    juce::Rectangle<int> getImageBounds (jam::Size<float> cellSize) const;
+    static jam::Point<float> getCellSize();
+    jam::Rectangle<int> getImageBounds (jam::Point<float> cellSize) const;
 
-    juce::Image logo;
+    jam::Image logo;
     //==============================================================================
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (BannerView)
+    JAM_DECLARE_NON_COPYABLE (BannerView)
 };

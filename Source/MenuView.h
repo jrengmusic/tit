@@ -4,7 +4,7 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 #include "TITModel.h"
 
@@ -28,7 +28,7 @@ public:
     /** @brief Detaches the `jam::Properties` listener from `TITModel::getProperties()`. */
     ~MenuView() override;
 
-    /** @brief Centres the internal `juce::ListBox` to `Id::menuWidth` and the current row count. */
+    /** @brief Centres the internal `jam::ListBox` to `Id::menuWidth` and the current row count. */
     void resized() override;
 
     /**
@@ -75,7 +75,7 @@ private:
      * @param delta  Step direction (`+1` for next row, `-1` for previous row).
      */
     void selectNextRow (int delta);
-    /** @brief Synchronizes `juce::ListBox` row count, bounds, selection, and paint state with `Id::menu`. */
+    /** @brief Synchronizes `jam::ListBox` row count, bounds, selection, and paint state with `Id::menu`. */
     void updateContent();
     /** @brief Starts or stops `spinner` based on `Id::isCacheReady` and whether `map::CommandId::history` is pending. */
     void setSpinner();
@@ -86,5 +86,5 @@ private:
     jam::Spinner spinner;
 
     //==============================================================================
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MenuView)
+    JAM_DECLARE_NON_COPYABLE (MenuView)
 };

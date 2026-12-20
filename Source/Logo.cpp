@@ -1,16 +1,19 @@
 #include "Logo.h"
 
-juce::Image getLogo (int width, int height)
+jam::Image getLogo (int width, int height)
 {
-    const auto drawable { jam::Svg::getDrawable (BinaryData::getString (files::titLogo).c_str()) };
-    assert (drawable != nullptr and "getLogo: the logo SVG parses into a drawable");
-    const auto bounds { drawable->getDrawableBounds().getSmallestIntegerContainer() };
+    const auto graphics { jam::Svg::getAttributedGraphics (BinaryData::getString (files::titLogo)) };
+    EXPECT (not graphics.bounds.isEmpty());
+    const auto bounds { graphics.bounds.getSmallestIntegerContainer() };
     const auto targetWidth { width > 0 ? width : bounds.getWidth() };
     const auto targetHeight { height > 0 ? height : bounds.getHeight() };
-    juce::Image logo { juce::Image::ARGB, targetWidth, targetHeight, true, juce::SoftwareImageType() };
+    jam::Image logo { jam::Image::ARGB, targetWidth, targetHeight, true, jam::SoftwareImageType {} };
 
-    juce::Graphics g { logo };
-    drawable->drawWithin (g, logo.getBounds().toFloat(), juce::RectanglePlacement::centred, 1.0f);
+    const auto context { jam::CpuGraphicsEngine::createContext (logo) };
+    EXPECT (context != nullptr);
+    jam::Graphics g { *context };
+    const auto transform { jam::RectanglePlacement { jam::RectanglePlacement::centred }.getTransformToFit (graphics.bounds, logo.getBounds().toFloat()) };
+    graphics.paint (g, {}, transform);
 
     return logo;
 }

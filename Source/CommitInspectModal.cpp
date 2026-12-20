@@ -67,9 +67,9 @@ bool CommitInspectModal::keyPressed (const jam::KeyPress& key)
     return false;
 }
 
-void CommitInspectModal::propertyChanged (jam::Properties&, const jam::Identifier& property)
+void CommitInspectModal::propertyChanged (jam::Properties& tree, const jam::Identifier& property)
 {
-    if (property == Id::activeModal and jam::PropertyConvert::toInt (getProperties().getProperty (Id::activeModal, 0)) == map::HistoryModal::commitInspect)
+    if (property == Id::activeModal and jam::PropertyConvert::toInt (tree.getProperty (Id::activeModal, 0)) == map::HistoryModal::commitInspect)
         setContent();
 }
 
@@ -90,12 +90,12 @@ void CommitInspectModal::setContent()
     const auto insertions { jam::PropertyConvert::toInt (commit.getProperty (Id::insertions, 0)) };
     const auto deletions { jam::PropertyConvert::toInt (commit.getProperty (Id::deletions, 0)) };
 
-    lines.add (jam::String { "Commit:  " } + (hash.isNotEmpty() ? hash + "  [y: Copy]" : jam::String { text::Reading::unsavedBadge }));
+    lines.add (jam::String { text::Reading::commitFieldPrefix } + (hash.isNotEmpty() ? hash + text::Reading::copyHintSuffix : jam::String { text::Reading::unsavedBadge }));
 
-    if (parents.isNotEmpty()) lines.add (jam::String { "Parent:  " } + parents);
-    if (author.isNotEmpty())  lines.add (jam::String { "Author:  " } + author + (email.isNotEmpty() ? jam::String { " <" } + email + ">" : jam::String {}));
-    if (isoDate.isNotEmpty()) lines.add (jam::String { "Date:    " } + isoDate + (relDate.isNotEmpty() ? jam::String { " (" } + relDate + ")" : jam::String {}));
-    if (refs.isNotEmpty())    lines.add (jam::String { "Refs:    " } + refs);
+    if (parents.isNotEmpty()) lines.add (jam::String { text::Reading::parentFieldPrefix } + parents);
+    if (author.isNotEmpty())  lines.add (jam::String { text::Reading::authorFieldPrefix } + author + (email.isNotEmpty() ? jam::String::charToString (Chars::space) + static_cast<char> (Chars::lessThan) + email + static_cast<char> (Chars::greaterThan) : jam::String {}));
+    if (isoDate.isNotEmpty()) lines.add (jam::String { text::Reading::dateFieldPrefix } + isoDate + (relDate.isNotEmpty() ? jam::String::charToString (Chars::space) + static_cast<char> (Chars::openParen) + relDate + static_cast<char> (Chars::closeParen) : jam::String {}));
+    if (refs.isNotEmpty())    lines.add (jam::String { text::Reading::refsFieldPrefix } + refs);
     const auto separatorLength { getStyle().getMetric<int> (Id::modalSeparatorLength) };
 
     jam::String separatorLine;
@@ -113,8 +113,7 @@ void CommitInspectModal::setContent()
     }
 
     lines.add (separatorLine);
-    lines.add (jam::String { filesChanged } + " files changed, +" + jam::String { insertions } + " -" + jam::String { deletions });
-
+    lines.add (jam::String { filesChanged } + text::Reading::filesChangedPrefix + jam::String { insertions } + text::Reading::deletionsSeparator + jam::String { deletions });
     const auto text { lines.joinIntoString (jam::String::charToString (Chars::newline)) + static_cast<char> (Chars::newline) };
     auto document { std::make_unique<jam::AnsiDocument>() };
 

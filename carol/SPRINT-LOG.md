@@ -111,6 +111,48 @@
 
 ## SPRINT HISTORY
 
+## Sprint 41: Clean-Room JUCE Removal (Stage 4), Amend Force-With-Lease, 2×2 Conflict Resolver, and Adversary Audit ✅
+
+**Date:** 2026-12-20
+**Duration:** Multi-session
+
+### Agents Participated
+- **CONDUCTOR (main session, agy):** Authored and executed `PLAN-tit-juce-free.md` Parts A–E, diagnosed and fixed Debug `--ResizableWindow--backgroundColourId` (`C1`), validated all 150 adversary findings (`F1`–`F150`) under the Design by Contract Filter, verified all 53 conformance cases on Debug and Release, ran the Doxygen hygiene pass, updated grand-scheme trackers, and logged the sprint.
+- **ORACLE (adversary session, gemini-web / Gemini):** Audited 103 hand-authored files in 18 slices across `tit` and `jam` and emitted `F1`–`F150` in `ADVERSARY-tit-juce-free.md`.
+- **Engineer (`5971c39a`, `3b273820`, `942f2639`):** Built the zero-JUCE C++ conformance suite (`test/`), migrated all `tit` sources, tables, and help generator to `<jam.h>` and `jam/cast/jam.cast`, implemented amend force-with-lease and the 2×2 Ours/Theirs conflict resolver, detached pulled-in JAM modules, and implemented all 132 accepted audit resolutions.
+- **Housekeeper (`caroline --mcp`):** Executed `git-status` evidence checks, post-audit Doxygen generation, and git `commit-push`.
+- **Instrumentalist (`caroline --mcp`):** Executed all `cast` Debug and unsigned Release verification builds (0 errors, 0 warnings).
+
+### Files Modified (122 modified, 1 deleted, plus `test/` suite and regenerated `docs/xml/*`)
+- `project-info.md`, `cast/{spell.md,cmake.cast,source.cast,files.md}`, `CMakeLists.txt`, `RELEASE.md` — removed all JUCE dependencies, switched to `<jam.h>` and `jam/cast/jam.cast`, wired `## modules`, `## help binary`, and `## app binary`.
+- `Source/*.{h,cpp}`, `help/HelpFrames.cpp`, `Source/generated/*` — migrated all 24 `tit` headers and sources to clean-room `jam::*`, `jam::CommandTarget`, `jam::ThreadPool`, `jam::FixedSizeFunction`, `jam::Array`, `jam::Svg::getAttributedGraphics` + `jam::CpuGraphicsEngine`, `EXPECT`, and `JAM_DECLARE_NON_COPYABLE` (zero `juce::`, `JUCE_`, or `JuceHeader`).
+- `SPEC.md`, `cast/{identifiers.md,text.md}`, `Source/{style.css,settings.md,TITProcessor.cpp,TITGitProcessor.{h,cpp},TITView.cpp,ConflictView.{h,cpp}}` — unified `amend` with `editCommitMessage` to always force-with-lease push when a remote exists; rebuilt `ConflictView` as a 2-row × 2-column Ours/Theirs layout (top file lists, bottom previews, `Space` selection in file lists, `BASE` removed); added `--ResizableWindow--backgroundColourId: var(--blank);` (`C1`).
+- `test/{project-info.md,cases.md,cast/*,Source/{Main,Harness,ScreenNormalizer,CaseRunner,BaselineStore}.{h,cpp},baseline/*}`, `tests/switch-state.sh` — added zero-JUCE C++ PTY conformance harness covering 53 cases (35 git states, 10 CLI cases, 8 fuzzy/fullwidth/Unicode cases).
+- `ARCHITECTURE.md`, `README.md`, `Doxyfile`, `carol/TRACKER.md`, `docs/{tagfile.xml,xml/*}` — updated docs for JAM clean room and regenerated Doxygen XML with `WARN_AS_ERROR = YES` (0 warnings).
+- Deleted completed ephemeral files: `carol/PLAN-stage-4.md`, `PLAN-tit-juce-free.md`, `ADVERSARY-tit-juce-free.md`.
+
+### Alignment Check
+- [x] BLESSED principles followed
+- [x] NAMES.md adhered
+- [x] MANIFESTO.md principles applied
+- [ ] Windows build and signed macOS Release cutover (`G7–G8`) remain open.
+
+### Problems Solved
+- **100% JUCE-free `tit` (Stage 4 Parts A–E):** Removed every JUCE module, header, macro, and build block from `tit`, `help/`, `cast/`, and `test/`.
+- **Amend force-with-lease and 2×2 Conflict Resolver (ARCHITECT 2026-12-20 directive):** `amend` immediately force-with-lease pushes to any remote instead of creating divergence; `ConflictView` renders 2 rows × 2 columns (Ours | Theirs file lists over previews) with `Space` selection on file lists and `BASE` removed.
+- **Adversary Audit (`F1`–`F150`, plus `C1`–`C2`):** Resolved all 132 validated findings plus `C1` (`Source/style.css:106` `--ResizableWindow--backgroundColourId`) and `C2` (`jam_FuzzyFinder.h:69` `JAM_DECLARE_NON_COPYABLE`); rejected 18 findings with file:line citations (`F2`, `F6`, `F11`, `F14`, `F23`, `F25`, `F30`, `F31`, `F32`, `F34`, `F51`, `F54`, `F57`, `F76`, `F83`, `F85`, `F134`, `F138`).
+- **Verification and Conformance:** Debug (`cast cast/spell.md --debug`) and unsigned Release (`cast cast/spell.md --no-sign`) build with 0 errors and 0 warnings; `tit_test` passes **53 of 53** on both unsigned Release (zero stripping) and Debug (`--debug-banner`) with 0 assertions and 0 `LeakDetector` leaks (`/tmp/jam-leaks.log` absent); `doxygen Doxyfile` (`WARN_AS_ERROR = YES`) exits 0 with 0 warnings across all 24 headers.
+
+### State for Continuation
+- Signed macOS Release cutover (`G7–G8`: `cast cast/spell.md`) awaits ARCHITECT's explicit cutover instruction; `~/.local/bin/tit` remains untouched until cutover.
+- Windows compilation of `tit` and `tit_test` remains open for the Windows pass.
+
+### Debts Paid
+- None
+
+### Debts Deferred
+- None
+
 ## Sprint 40: Force-With-Lease Auto-Push on Edit Commit Message ✅
 
 **Date:** 2026-12-14

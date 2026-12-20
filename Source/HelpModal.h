@@ -4,7 +4,7 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 
 /**
@@ -19,6 +19,7 @@ public:
      * @param propertiesToUse  Root `TITModel` properties tree.
      */
     explicit HelpModal (jam::Properties propertiesToUse);
+    /** @brief Default destructor. */
     ~HelpModal() override = default;
 
     /**
@@ -45,5 +46,5 @@ public:
 private:
     jam::TextEditor reader;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (HelpModal)
+    JAM_DECLARE_NON_COPYABLE (HelpModal)
 };

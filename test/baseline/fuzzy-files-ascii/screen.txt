@@ -1,0 +1,38 @@
+📁 /private/var/folders/k6/ms2vt1_n6dq7_rf7jlmhc6_00000gn/T…                                                    🟢 READY
+🔗 /private/var/folders/k6/ms2vt1_n6dq7_rf7jlmhc6_00000gn/T…                                                     🌿 main
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✅ Clean                                                                                                           0.0.1
+   No local changes
+🔗 In sync
+   In sync with remote
+╭─┐[1] TIMELINE┌───────────────────────────────────────────╮╭─┐[2] FILES (<HASH7>)┌────────────────────────────────────╮
+│<HASH7> feat: add ascii alpha notes       (<DATE>) ││<HASH7> feat: add ＡＢＣ fullwidth item (TIT Tester, 12 m…│
+│                                                          ││▾  src                                                   │
+│                                                          ││     ascii-alpha.txt                                     │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰─┘[t] Changed Files└──────────────────────────────────────╯
+         j/k Move │ l/Enter Inspect │ y Copy SHA │ Y Full SHA │ / Filter │ K Message │ H File History │ ? Help

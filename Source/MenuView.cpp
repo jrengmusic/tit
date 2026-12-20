@@ -9,7 +9,7 @@ MenuView::MenuView()
     setWantsKeyboardFocus (true);
 
     list.setWantsKeyboardFocus (false);
-    list.setColour (map::ColourId::listBoxBackgroundColourId, juce::Colours::transparentBlack);
+    list.setColour (map::ColourId::listBoxBackgroundColourId, jam::Colour {});
     addAndMakeVisible (list);
 
     registerKeys();
@@ -62,12 +62,12 @@ void MenuView::paintListBoxItem (int rowNumber, jam::Graphics& g, int width, int
     {
         const auto isSeparator { itemTree.hasType (jam::Identifier::toType (Id::separator)) };
         const auto isActive { jam::PropertyConvert::toBool (itemTree.getProperty (Id::isEnabled, true)) };
-        const juce::Rectangle<int> area { 0, 0, width, height };
+        const jam::Rectangle<int> area { 0, 0, width, height };
         const auto& style { getStyle() };
-        juce::PopupMenu::Item item { jam::PropertyConvert::toString (itemTree.getProperty (Id::text)).toJuceString() };
+        jam::PopupMenu::Item item { jam::PropertyConvert::toString (itemTree.getProperty (Id::text)) };
 
         item.isEnabled = isActive;
-        item.shortcutKeyDescription = jam::PropertyConvert::toString (itemTree.getProperty (Id::shortcut)).toJuceString();
+        item.shortcutKeyDescription = jam::PropertyConvert::toString (itemTree.getProperty (Id::shortcut));
         style.draw (isSeparator ? Id::popupMenuSeparator : Id::popupMenuItem, g, area, rowIsSelected, item);
 
         if (jam::PropertyConvert::toInt (itemTree.getProperty (Id::command)) == map::CommandId::history
@@ -96,9 +96,9 @@ void MenuView::registerKeys()
     static constexpr int nextRowDelta { 1 };
     static constexpr int previousRowDelta { -1 };
 
-    auto selectNext = [this] (int) { selectNextRow (nextRowDelta); };
-    auto selectPrevious = [this] (int) { selectNextRow (previousRowDelta); };
-    auto invokeCurrent = [this] (int) { returnKeyPressed (list.getSelectedRow()); };
+    const auto selectNext { [this] (int) { selectNextRow (nextRowDelta); } };
+    const auto selectPrevious { [this] (int) { selectNextRow (previousRowDelta); } };
+    const auto invokeCurrent { [this] (int) { returnKeyPressed (list.getSelectedRow()); } };
 
     keys.add (jam::KeyPress::downKey, selectNext);
     keys.add (static_cast<int> (Chars::lowerJ), selectNext);

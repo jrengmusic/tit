@@ -13,10 +13,10 @@ static void addParameters (jam::Model& model, const jam::Identifier& group, cons
                            jam::PropertyConvert::toBool (jam::PropertyValue { doc.getTableValue (row, Id::defaultValue) }));
         });
 
-        auto addInt = [] (const jam::Identifier&, jam::Model& owner, const jam::Identifier& rowGroup, const jam::MarkdownDocument& doc, const jam::Document::Element& row)
+        const auto addInt { [] (const jam::Identifier&, jam::Model& owner, const jam::Identifier& rowGroup, const jam::MarkdownDocument& doc, const jam::Document::Element& row)
         {
             owner.addInt (rowGroup, jam::Identifier { doc.getTableValue (row, Id::id) }, doc.getTableValue (row, Id::defaultValue).getIntValue());
-        };
+        } };
 
         map.add (Id::choice, addInt);
         map.add (Id::integer, addInt);

@@ -4,7 +4,7 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 
 /**
@@ -67,5 +67,5 @@ private:
 
     jam::TextEditor editor;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (InputView)
+    JAM_DECLARE_NON_COPYABLE (InputView)
 };

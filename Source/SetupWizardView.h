@@ -4,7 +4,7 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 
 /**
@@ -44,5 +44,5 @@ private:
      */
     jam::Strings getStepLines (int step) const;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (SetupWizardView)
+    JAM_DECLARE_NON_COPYABLE (SetupWizardView)
 };

@@ -1,10 +1,10 @@
 /**
  * @file TITView.h
- * @brief Root terminal view and `juce::ApplicationCommandTarget` for TIT.
+ * @brief Root terminal view and `jam::CommandTarget` for TIT.
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 #include "TITProcessor.h"
 #include "TITStyle.h"
@@ -27,7 +27,7 @@
  */
 class TITView
     : public jam::TerminalView
-    , public juce::ApplicationCommandTarget
+    , public jam::CommandTarget
 {
 public:
     /**
@@ -69,26 +69,26 @@ public:
      * @param file   The modified file.
      * @param event  The file watcher event type.
      */
-    void fileChanged (const juce::File& file, jam::File::Watcher::Event event) override;
+    void fileChanged (const jam::File& file, jam::File::Watcher::Event event) override;
 
     /**
      * @brief Returns the next command target in the component hierarchy.
-     * @return Next `juce::ApplicationCommandTarget`, or `nullptr`.
+     * @return Next `jam::CommandTarget`, or `nullptr`.
      */
-    juce::ApplicationCommandTarget* getNextCommandTarget() override;
+    jam::CommandTarget* getNextCommandTarget() override;
 
     /**
-     * @brief Registers all `map::CommandId` entries with `juce::ApplicationCommandManager`.
-     * @param commands  Array receiving the command IDs.
+     * @brief Returns all `map::CommandId` entries registered with `jam::CommandManager`.
+     * @return Array of command IDs.
      */
-    void getAllCommands (juce::Array<juce::CommandID>& commands) override;
+    jam::Array<jam::CommandID> getAllCommands() const override;
 
     /**
-     * @brief Populates name and active state for @p commandID from `TITProcessor::isCommandActive()`.
+     * @brief Builds name and active state for @p commandID from `TITProcessor::isCommandActive()`.
      * @param commandID  The command to describe.
-     * @param result     Command info structure to populate.
+     * @return Populated `jam::CommandInfo`.
      */
-    void getCommandInfo (juce::CommandID commandID, juce::ApplicationCommandInfo& result) override;
+    jam::CommandInfo getCommandInfo (jam::CommandID commandID) const override;
 
     /**
      * @brief Delegates command execution to `TITProcessor::perform()`.
@@ -125,7 +125,7 @@ private:
     static bool isSingleLineInputMode (int mode) noexcept;
 
     /** @brief Returns true when @p commandId submits `InputView` text. */
-    static bool isSubmitCommand (juce::CommandID commandId) noexcept;
+    static bool isSubmitCommand (jam::CommandID commandId) noexcept;
 
     jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (jam::Properties&)> events;
     jam::SharedInstance<map::CommandId> commandIds { std::in_place };
@@ -142,5 +142,5 @@ private:
     SetupWizardView setupWizardView;
     std::unique_ptr<jam::AlertWindow> messageBox;
     //==============================================================================
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TITView)
+    JAM_DECLARE_NON_COPYABLE (TITView)
 };

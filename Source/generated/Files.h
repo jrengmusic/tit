@@ -47,7 +47,6 @@ extern const jam::Identifier rebaseTodo;          ///< The list file of an inter
 extern const jam::Identifier configDirectory;     ///< The folder of the user files, in the home folder.
 extern const jam::Identifier titSettings;         ///< User preferences and key bindings.
 extern const jam::Identifier parameters;          ///< Model parameters.
-extern const jam::Identifier panelLayout;         ///< Panel layout.
 extern const jam::Identifier viewLayout;          ///< View layout.
 extern const jam::Identifier sshKey;              ///< The SSH key that the setup wizard makes, in the SSH folder.
 extern const jam::Identifier sshConfig;           ///< The SSH configuration file, in the SSH folder.

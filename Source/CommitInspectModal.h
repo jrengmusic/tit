@@ -4,7 +4,7 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 
 /**
@@ -49,5 +49,5 @@ private:
     void propertyChanged (jam::Properties& tree, const jam::Identifier& property) override;
     void setContent();
     jam::TextEditor reader;
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (CommitInspectModal)
+    JAM_DECLARE_NON_COPYABLE (CommitInspectModal)
 };

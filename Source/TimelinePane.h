@@ -4,12 +4,12 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 
 /**
  * @class TimelinePane
- * @brief `jam::PaneComponent` leaf that renders commit records in a `juce::ListBox` with hex-prefix and fuzzy filtering.
+ * @brief `jam::PaneComponent` leaf that renders commit records in a `jam::ListBox` with hex-prefix and fuzzy filtering.
  */
 class TimelinePane : public jam::PaneComponent,
                      private jam::ListBoxModel,
@@ -32,7 +32,7 @@ public:
      */
     void paint (jam::Graphics& g) override;
 
-    /** @brief Lays out the `jam::PaneComponent` chrome and sizes the `juce::ListBox` inside `getContentBounds()`. */
+    /** @brief Lays out the `jam::PaneComponent` chrome and sizes the `jam::ListBox` inside `getContentBounds()`. */
     void resized() override;
 
     /**
@@ -113,9 +113,9 @@ private:
      * @param source  Commit table `jam::Properties` (`HISTORY`, `READING`, etc.).
      * @param query   Trimmed filter query string.
      * @param slab    Reusable fuzzy-matcher scratch slab.
-     * @return Ordered vector of source child indices.
+     * @return Ordered array of source child indices.
      */
-    static std::vector<int> getFilteredIndices (const jam::Properties& source, std::string_view query, jam::Fuzzy::Slab& slab);
+    static jam::Array<int> getFilteredIndices (const jam::Properties& source, std::string_view query, jam::Fuzzy::Slab& slab);
 
     /**
      * @brief Returns true when @p query is a 4-to-40 character hexadecimal SHA prefix.
@@ -129,10 +129,10 @@ private:
     static constexpr int shaBoost { 100000 };
 
     jam::ListBox list { {}, this };
-    std::vector<int> filteredIndices;
+    jam::Array<int> filteredIndices;
     jam::Fuzzy::Slab fuzzySlab;
     jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (jam::Properties&)> events;
     jam::Function::Map<int, jam::Function::pointerCapacity, void ()> navigation;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TimelinePane)
+    JAM_DECLARE_NON_COPYABLE (TimelinePane)
 };

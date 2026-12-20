@@ -1,0 +1,31 @@
+📁 /private/var/folders/k6/ms2vt1_n6dq7_rf7jlmhc6_00000gn/T…                                                    🟢 READY
+🔗 /private/var/folders/k6/ms2vt1_n6dq7_rf7jlmhc6_00000gn/T…                                      🌿 feature/no-upstream
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✅ Clean                                                                                                           0.0.1
+   No local changes
+🌍 Local ahead ⬆4
+   4 commit(s) ahead
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+          ✏️ Edit commit message                 e                                                                
+          📤 Push to remote                      p                                                                
+          💥 Force push                          f                                                                
+          🔀 Incoming / outgoing                 o                                                                
+         ──────────────────────────────────────────                                                               
+          📜 History                             h                                                                
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  
+                                                                                                                  

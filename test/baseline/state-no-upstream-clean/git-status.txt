@@ -1,0 +1,2 @@
+# branch.oid <HASH40>
+# branch.head feature/no-upstream

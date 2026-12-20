@@ -24,7 +24,7 @@ It states each view by the question that the view answers and the data that the 
 ## 2. Technology Stack
 
 - **Language:** C++17.
-- **Frameworks:** JUCE 8 and JAM.
+- **Frameworks:** JAM.
 - **Build:** cast.
 - **Platforms:** macOS (arm64 and x86_64) and Windows.
 - **Git interface:** git runs as a child process only. TIT links no git library.
@@ -293,8 +293,8 @@ Menu order: **Working Tree → Timeline → separator → History → separator 
 
 | State | Menu items |
 |-------|------------|
-| `Clean` | *(none: TIT hides the section)* |
-| `Dirty` | Commit changes<br>Commit and push *(only if HasRemote)*<br>View changes<br>Discard all changes (`x`) |
+| `Clean` | Edit commit message *(only when HEAD exists)* |
+| `Dirty` | Commit changes<br>Commit and push *(only if HasRemote)*<br>Amend changes *(only when HEAD exists)*<br>View changes<br>Discard all changes (`x`) |
 
 **Timeline actions**
 
@@ -417,6 +417,8 @@ Each item of every menu. Text is exact. `—` marks an empty cell.
 | `clone` | 📥 | Clone repository | `c` | Clone an existing repository from remote URL |
 | `commit` | 📝 | Commit changes | `c` | Create a new commit with staged changes |
 | `commit_push` | 🚀 | Commit and push | `p` | Stage, commit, and push changes in one action |
+| `amend` | ✏️ | Amend changes | `a` | Stage all changes, amend HEAD, and force push with lease when a remote exists |
+| `edit_commit_message` | ✏️ | Edit commit message | `e` | Amend HEAD commit message and force push with lease when a remote exists |
 | `view_changes` | 🔍 | View changes | `v` | View uncommitted changes file by file |
 | `reset_discard_changes` | 💥 | Discard all changes | `x` | 💥 DESTRUCTIVE: Discard uncommitted changes, reset to remote state |
 | `push` | 📤 | Push to remote | `]` | Send local commits to remote branch |
@@ -1111,18 +1113,18 @@ The hash commands do nothing on the record of the working tree changes, because 
 
 **Data:**
 
-- The unmerged files. Each file shows its chosen version. A file with no chosen version shows `[ ]`.
-- Three versions of the selected file: the base, the current side, and the incoming side.
+- The unmerged files, shown in two synchronized side-by-side file lists (Ours and Theirs) across the top row. The chosen side shows `[✓]`. The other side and an unchosen file show `[ ]`.
+- Two previews of the selected file across the bottom row: the current side (Ours) and the incoming side (Theirs).
 
-**The labels of the three versions:**
+**The labels of the two versions:**
 
-| Operation | Base | Current | Incoming |
-|---|---|---|---|
-| Merge, pull, merge from a branch | `BASE` | `{branch} (current)` | `{name} (incoming)` |
-| Rebase | `BASE` | `OURS (rebased)` | `THEIRS (incoming)` |
-| Branch switch | `BASE` | `{branch} (current)` | `{branch} (incoming)` |
-| Dirty merge, the reapply of the snapshot | `BASE` | `{branch} (merged)` | `stashed changes` |
-| Dirty switch | `BASE` | `{target} (current)` | `{original} (stashed)` |
+| Operation | Current | Incoming |
+|---|---|---|
+| Merge, pull, merge from a branch | `{branch} (current)` | `{name} (incoming)` |
+| Rebase | `OURS (rebased)` | `THEIRS (incoming)` |
+| Branch switch | `{branch} (current)` | `{branch} (incoming)` |
+| Dirty merge, the reapply of the snapshot | `{branch} (merged)` | `stashed changes` |
+| Dirty switch | `{target} (current)` | `{original} (stashed)` |
 
 `{name}` of a merge is the name that the tool gives to `MERGE_HEAD` (`git name-rev --name-only MERGE_HEAD`).
 
@@ -1139,8 +1141,11 @@ The conflict occurred because the other side modified it.
 
 | Key | Action |
 |---|---|
-| `Tab` | Moves the focus through the files and the three versions. |
-| `Space` on a version | Chooses that version for the selected file. The footer shows `Marked: {file} → {version}`. |
+| `Tab` | Moves the focus through the four panes (Ours files, Theirs files, Ours preview, Theirs preview). |
+| `Ctrl+h` / `Ctrl+l` | Moves the focus left or right between the Ours and Theirs columns. |
+| `Ctrl+j` / `Ctrl+k` | Moves the focus down or up between the file lists and the previews. |
+| `Space` on a file list | Chooses that side for the selected file. The footer shows `Marked: {file} → {version}`. |
+| `Space` in a preview | Does nothing. |
 | `Enter` | Resolves with the chosen versions. When a file has no chosen version, the footer shows `Mark all files with SPACE before continuing`. |
 | `Esc` | Aborts the operation, for every type of conflict. |
 
@@ -1156,8 +1161,8 @@ The conflict occurred because the other side modified it.
 
 **Footer:**
 
-- The files have the focus: `↑↓ navigate  │  Tab versions  │  Enter resolve  │  Esc abort`
-- A version has the focus: `↑↓ scroll  │  Space choose  │  Tab next  │  Enter resolve  │  Esc abort`
+- The files have the focus: `↑↓ navigate  │  Space choose  │  Tab next  │  Enter resolve  │  Esc abort`
+- A version has the focus: `↑↓ scroll  │  Tab next  │  Enter resolve  │  Esc abort`
 
 ### 5.13 Pin
 
@@ -1410,6 +1415,8 @@ A key row names its command in words. The words map to the command names of Sect
 | `clone_subdir` | clone location menu | always | Clone into a new folder. |
 | `commit` | Normal menu | `Normal`, `Dirty` | Commit all changes with a typed message. |
 | `commit_push` | Normal menu | `Normal`, `Dirty`, `HasRemote` | Commit all changes, then push. |
+| `amend` | Normal menu | `Normal`, `Dirty`, HEAD exists | `git add -A`, `git commit --amend -F .git/COMMIT_EDITMSG`, and `git push --progress --force-with-lease` when `HasRemote`. Always replaces HEAD with no merge commit. |
+| `edit_commit_message` | Normal menu | `Normal`, `Clean`, HEAD exists | `git commit --amend -F .git/COMMIT_EDITMSG`, and `git push --progress --force-with-lease` when `HasRemote`. |
 | `view_changes` | Normal menu | `Normal`, `Dirty` | Open the browser with the working tree changes. |
 | `reset_discard_changes` | Normal menu, Pinned menu | (`Normal` or `Pinned`), `Dirty` | Discard all changes. Dialog `confirm_discard_changes_remote_choice` with `HasRemote` in `Normal`; dialog `confirm_discard_changes_local` otherwise. |
 | `push` | Normal menu | `Normal`, `Ahead`, `Clean` | `git push --progress`. Its key `]` runs `push_auto_sync` with `Diverged`. |
@@ -1467,7 +1474,7 @@ A key row names its command in words. The words map to the command names of Sect
 | `branch_picker_rebase` | Branch Picker | another branch is selected | Rebase the current branch onto the branch. |
 | `branch_picker_delete` | Branch Picker | another branch is selected | Delete the branch. |
 | `new_branch_name_submit` | new branch prompt | always | Create the branch. |
-| `conflict_space` | conflict resolver | a version has the focus | Choose the version for the file. |
+| `conflict_space` | conflict resolver | a file list has the focus | Choose that side for the selected file. |
 | `conflict_enter` | conflict resolver | always | Resolve with the chosen versions. |
 | `rebase_squash` | rebase list | always | Squash. |
 | `rebase_fixup` | rebase list | always | Fixup. |
@@ -1503,6 +1510,8 @@ The columns are `key`, `type`, `value`, `mode`, `description`. `value` holds one
 | `clone subdir` | `string` | `2` | `menuCloneLocation` | Create subdirectory. |
 | `commit` | `string` | `c` | `menuNormal` | Commit changes. |
 | `commit push` | `string` | `p` | `menuNormal` | Commit and push. |
+| `amend` | `string` | `a` | `menuNormal` | Amend changes. |
+| `edit commit message` | `string` | `e` | `menuNormal` | Edit commit message. |
 | `view changes` | `string` | `v` | `menuNormal` | View changes. |
 | `reset discard changes` | `string` | `x` | `menuNormal menuPinned` | Discard all changes. |
 | `push` | `string` | `]` | `menuNormal` | Push to remote. With `Diverged`, push (auto sync). |
@@ -1667,8 +1676,8 @@ Each dialog has a title, an explanation, and two buttons. `<br>` is a line break
 |---|---|
 | History, the records | `↑↓ navigate  │  Enter time travel  │  y copy hash  │  Tab details  │  Esc back` |
 | History, the text | `↑↓ scroll  │  v visual  │  Tab commits  │  Esc back` |
-| Conflict resolver, the files | `↑↓ navigate  │  Tab versions  │  Enter resolve  │  Esc abort` |
-| Conflict resolver, a version | `↑↓ scroll  │  Space choose  │  Tab next  │  Enter resolve  │  Esc abort` |
+| Conflict resolver, the files | `↑↓ navigate  │  Space choose  │  Tab next  │  Enter resolve  │  Esc abort` |
+| Conflict resolver, a version | `↑↓ scroll  │  Tab next  │  Enter resolve  │  Esc abort` |
 | Console, running | `↑↓ scroll  │  Esc abort` |
 | Console, ended | `↑↓ scroll  │  Esc back` |
 | Input | `Enter submit  │  Esc back` |

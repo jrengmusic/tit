@@ -4,27 +4,37 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 
 /**
  * @class ConflictView
- * @brief Displays conflicted files alongside Base, Ours, and Theirs read-only version panes.
+ * @brief Displays Ours and Theirs conflict file lists above their read-only version preview panes.
  */
 class ConflictView : public jam::MatrixComponent
 {
 public:
-    static constexpr int numPanes { static_cast<int> (map::ConflictPane::theirs) + 1 }; ///< Total panes (files + 3 versions).
-    static constexpr int numVersions { static_cast<int> (map::ConflictPane::theirs) - static_cast<int> (map::ConflictPane::base) + 1 }; ///< Number of conflict version panes.
+    /** @brief Constant defining the total number of panes in the conflict view. */
+    static constexpr int numPanes { static_cast<int> (map::ConflictPane::theirsPreview) + 1 };
+    /** @brief Constant defining the number of conflict sides (Ours and Theirs) available for comparison. */
+    static constexpr int numVersions { static_cast<int> (map::ConflictPane::theirsFiles) - static_cast<int> (map::ConflictPane::oursFiles) + 1 };
 
+    /**
+     * @brief Type alias representing an array of reference wrappers to version getter registries.
+     * Used to manage PTY getters for each version pane.
+     */
     using VersionGetters = std::array<std::reference_wrapper<jam::TerminalProcessor::Getters>, numVersions>; ///< Per-version PTY getter registries.
+    /**
+     * @brief Type alias representing an array of reference wrappers to version event registries.
+     * Used to manage PTY events for each version pane.
+     */
     using VersionEvents = std::array<std::reference_wrapper<jam::Registry::Events>, numVersions>;   ///< Per-version PTY event registries.
 
     /**
      * @brief Constructs the conflict resolver view bound to the model and version PTY channels.
      * @param properties    Application properties holding `Id::conflict` and `Id::conflictMatrix`.
-     * @param gettersToUse  Getter registries for Base, Ours, and Theirs console views.
-     * @param eventsToUse   Event registries for Base, Ours, and Theirs console views.
+     * @param gettersToUse  Getter registries for Ours and Theirs console views.
+     * @param eventsToUse   Event registries for Ours and Theirs console views.
      */
     ConflictView (jam::Properties properties, VersionGetters gettersToUse, VersionEvents eventsToUse);
 
@@ -74,11 +84,13 @@ private:
     /** @brief Applies keyboard focus to the child pane matching `Id::focusedPane`. */
     void setFocus();
 
-    VersionGetters versionGetters;
-    VersionEvents versionEvents;
-    int nextVersionIndex { 0 };
-    jam::UUID filesUuid;
-    std::array<jam::UUID, numVersions> versionUuids { jam::UUID::none(), jam::UUID::none(), jam::UUID::none() };
+    int getNextPaneIndex() const noexcept;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ConflictView)
+    /** @brief Member variable storing the getter registries for all versions. */
+    VersionGetters versionGetters;
+    /** @brief Member variable storing the event registries for all versions. */
+    VersionEvents versionEvents;
+    /** @brief Member array storing unique identifiers for each pane. */
+    std::array<jam::UUID, numPanes> paneUuids { jam::UUID::none(), jam::UUID::none(), jam::UUID::none(), jam::UUID::none() };
+    JAM_DECLARE_NON_COPYABLE (ConflictView)
 };
