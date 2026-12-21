@@ -180,7 +180,7 @@ bool TITView::keyPressed (const jam::KeyPress& key)
     return jam::TerminalView::keyPressed (key);
 }
 
-void TITView::fileChanged (const jam::File& file, jam::File::Watcher::Event event)
+void TITView::fileChanged (const jam::File& file, jam::FileWatcher::Event event)
 {
     if (file.hasFileExtension (Extensions::md))
     {

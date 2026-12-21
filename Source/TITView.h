@@ -21,9 +21,9 @@
 /**
  * @class TITView
  * @brief Stateless root terminal view that hosts declarative `ViewPanel` layouts, central views
- *        (`jam::ConsoleView`, `InputView`, `HistoryView`, `BranchView`, `ConflictView`, `RebaseView`, `SetupWizardView`), and routes commands.
- * config/theme reloads, enforces the minimum terminal size gate, and opens scoped
- * `jam::MessageBox` dialogs reactively when `Id::mode` enters `map::EditorMode::confirmation`.
+ *        (`jam::ConsoleView`, `InputView`, `HistoryView`, `BranchView`, `ConflictView`, `RebaseView`, `SetupWizardView`), routes commands,
+ *        handles config/theme reloads, enforces the minimum terminal size gate, and opens scoped
+ *        `jam::MessageBox` dialogs reactively when `Id::mode` enters `map::EditorMode::confirmation`.
  */
 class TITView
     : public jam::TerminalView
@@ -69,7 +69,7 @@ public:
      * @param file   The modified file.
      * @param event  The file watcher event type.
      */
-    void fileChanged (const jam::File& file, jam::File::Watcher::Event event) override;
+    void fileChanged (const jam::File& file, jam::FileWatcher::Event event) override;
 
     /**
      * @brief Returns the next command target in the component hierarchy.
