@@ -133,7 +133,7 @@ void TITGitProcessor::runNextCommandLine()
         const auto finishLine { jam::String { consoleLineBreak } + finishText + consoleLineBreak };
 
         console.addOutput (finishLine);
-        model.storeValue (titTag, Id::message, "", 0);
+        model.storeValue (titTag, Id::message, std::string_view {});
         model.storeValue (titTag, Id::isRunning, 0);
         addJob();
     }
@@ -145,7 +145,7 @@ void TITGitProcessor::runNextCommandLine()
         pendingCommandLines.remove (0);
         activeCommandLine = console.addOutput (echoLine);
         console.setCommandStatus (activeCommandLine, static_cast<int> (jam::ConsoleView::CommandStatus::running));
-        model.storeValue (titTag, Id::message, commandLine.c_str(), commandLine.length());
+        model.storeValue (titTag, Id::message, commandLine.view());
         console.run (commandLine, jam::PropertyConvert::toString (model.getProperties().getProperty (Id::directory)));
     }
 }
@@ -1161,7 +1161,7 @@ void TITGitProcessor::storeValue (const jam::Identifier& id, int value) const
 
 void TITGitProcessor::storeValue (const jam::Identifier& id, std::string_view text) const
 {
-    model.storeValue (gitTag, id, text.data(), static_cast<int> (text.size()));
+    model.storeValue (gitTag, id, text);
 }
 
 jam::File TITGitProcessor::getRepositoryDirectory (const jam::File& directory)

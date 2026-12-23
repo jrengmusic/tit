@@ -87,7 +87,7 @@ void TITModel::resetGit()
             if (jam::Identifier { document.getTableValue (*row, Id::type) } == Id::string)
             {
                 const auto text { document.getTableValue (*row, Id::defaultValue) };
-                storeValue (gitType, id, text.data(), static_cast<int> (text.size()));
+                storeValue (gitType, id, text.view());
             }
             else
                 storeValue (gitType, id, document.getTableValue (*row, Id::defaultValue).getIntValue());
