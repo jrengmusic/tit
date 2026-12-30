@@ -20,7 +20,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="21" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="21" bodyend="21"/>
+        <location file="Source/TITGitProcessor.h" line="33" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="33" bodyend="33"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_git_processor_1a2635d74e0664f10504f52d612bb89a14" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
@@ -36,7 +36,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="22" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="22" bodyend="22"/>
+        <location file="Source/TITGitProcessor.h" line="34" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="34" bodyend="34"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -53,7 +53,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="446" column="23" bodyfile="Source/TITGitProcessor.h" bodystart="446" bodyend="-1"/>
+        <location file="Source/TITGitProcessor.h" line="458" column="23" bodyfile="Source/TITGitProcessor.h" bodystart="458" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_git_processor_1a2e87526833d2adb3ae4b8cfb817b9bd7" prot="public" static="no" mutable="no">
         <type>jam::RunProcessor</type>
@@ -68,7 +68,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="447" column="23" bodyfile="Source/TITGitProcessor.h" bodystart="447" bodyend="-1"/>
+        <location file="Source/TITGitProcessor.h" line="459" column="23" bodyfile="Source/TITGitProcessor.h" bodystart="459" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_git_processor_1abd04df39a9e386d3cb73cf9a81b6d8b2" prot="public" static="no" mutable="no">
         <type>std::array&lt; jam::RunProcessor, <ref refid="class_t_i_t_git_processor_1a3f25c1b2806d21893e236b7c6bbf120d" kindref="member">numVersions</ref> &gt;</type>
@@ -83,7 +83,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="448" column="16" bodyfile="Source/TITGitProcessor.h" bodystart="448" bodyend="-1"/>
+        <location file="Source/TITGitProcessor.h" line="460" column="16" bodyfile="Source/TITGitProcessor.h" bodystart="460" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-attrib">
@@ -95,12 +95,13 @@
         <qualifiedname>TITGitProcessor::threadCount</qualifiedname>
         <initializer>{ 1 }</initializer>
         <briefdescription>
+<para>Worker count (<computeroutput>1</computeroutput>) for serialized state-refresh (<computeroutput>pool</computeroutput>) and remote-fetch (<computeroutput>fetchPool</computeroutput>) pools. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="518" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="518" bodyend="518"/>
+        <location file="Source/TITGitProcessor.h" line="592" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="592" bodyend="592"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_git_processor_1ac5e95adb7a2925cfabc901a64c5155da" prot="private" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
@@ -110,672 +111,13 @@
         <qualifiedname>TITGitProcessor::queryThreadCount</qualifiedname>
         <initializer>{ 3 }</initializer>
         <briefdescription>
+<para>Worker count (<computeroutput>3</computeroutput>) for concurrent read-only commit, branch, and preview queries (<computeroutput>queryPool</computeroutput>). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="519" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="519" bodyend="519"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a2ac3055a3e03afc992b16fab63c58877" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::branchLine</definition>
-        <argsstring></argsstring>
-        <name>branchLine</name>
-        <qualifiedname>TITGitProcessor::branchLine</qualifiedname>
-        <initializer>{ 0 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="520" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="520" bodyend="520"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a02c956fc06a9b8e25d7c0b9eeff49893" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::originalHeadLine</definition>
-        <argsstring></argsstring>
-        <name>originalHeadLine</name>
-        <qualifiedname>TITGitProcessor::originalHeadLine</qualifiedname>
-        <initializer>{ 1 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="521" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="521" bodyend="521"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1aae6ffe079e82c3aca1069328ffcd819c" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::stashLine</definition>
-        <argsstring></argsstring>
-        <name>stashLine</name>
-        <qualifiedname>TITGitProcessor::stashLine</qualifiedname>
-        <initializer>{ 1 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="522" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="522" bodyend="522"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a3ac30ae27cadcf36f0826b372b34de12" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::pinnedHashLine</definition>
-        <argsstring></argsstring>
-        <name>pinnedHashLine</name>
-        <qualifiedname>TITGitProcessor::pinnedHashLine</qualifiedname>
-        <initializer>{ 2 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="523" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="523" bodyend="523"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a6881df1a36415797821147e3b91f5def" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::recordsCapacity</definition>
-        <argsstring></argsstring>
-        <name>recordsCapacity</name>
-        <qualifiedname>TITGitProcessor::recordsCapacity</qualifiedname>
-        <initializer>{ 4 * 1024 * 1024 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="524" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="524" bodyend="524"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a958a5628f1aa5b60702a1cf0624b0e3e" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int64_t</type>
-        <definition>int64_t TITGitProcessor::maxPreviewBytes</definition>
-        <argsstring></argsstring>
-        <name>maxPreviewBytes</name>
-        <qualifiedname>TITGitProcessor::maxPreviewBytes</qualifiedname>
-        <initializer>{ 1024 * 1024 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="525" column="30" bodyfile="Source/TITGitProcessor.h" bodystart="525" bodyend="525"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a8a580e6b81b6b25f9cf82c590045e720" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::maxPreviewLines</definition>
-        <argsstring></argsstring>
-        <name>maxPreviewLines</name>
-        <qualifiedname>TITGitProcessor::maxPreviewLines</qualifiedname>
-        <initializer>{ 20000 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="526" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="526" bodyend="526"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a6e150cc97d3a2caf49b3cf6ec82898ea" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::recordLevel</definition>
-        <argsstring></argsstring>
-        <name>recordLevel</name>
-        <qualifiedname>TITGitProcessor::recordLevel</qualifiedname>
-        <initializer>{ 0 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="527" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="527" bodyend="527"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a7dce928addfadb5dc6a5b5481871bb69" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::childLevel</definition>
-        <argsstring></argsstring>
-        <name>childLevel</name>
-        <qualifiedname>TITGitProcessor::childLevel</qualifiedname>
-        <initializer>{ 1 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="528" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="528" bodyend="528"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a541495752d5a13e2683c056972c91fd0" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::levelName</definition>
-        <argsstring></argsstring>
-        <name>levelName</name>
-        <qualifiedname>TITGitProcessor::levelName</qualifiedname>
-        <initializer>{ 0 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="529" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="529" bodyend="529"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a034058679fe1434ed43a227bc4dd5991" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::typeName</definition>
-        <argsstring></argsstring>
-        <name>typeName</name>
-        <qualifiedname>TITGitProcessor::typeName</qualifiedname>
-        <initializer>{ 1 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="530" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="530" bodyend="530"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1ae02071755ddd4bc7895bb75980c18b60" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::firstRowName</definition>
-        <argsstring></argsstring>
-        <name>firstRowName</name>
-        <qualifiedname>TITGitProcessor::firstRowName</qualifiedname>
-        <initializer>{ 2 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="531" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="531" bodyend="531"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1afcdf13657ed50c571a4dd9901c276cb3" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::namesPerRow</definition>
-        <argsstring></argsstring>
-        <name>namesPerRow</name>
-        <qualifiedname>TITGitProcessor::namesPerRow</qualifiedname>
-        <initializer>{ 2 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="532" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="532" bodyend="532"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a54766fca9b48be8255b7f2d4e277cc17" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::hashField</definition>
-        <argsstring></argsstring>
-        <name>hashField</name>
-        <qualifiedname>TITGitProcessor::hashField</qualifiedname>
-        <initializer>{ 0 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="533" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="533" bodyend="533"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a5d3708c6c9b0b7e1b1ed0a39633caf66" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::shortHashLogField</definition>
-        <argsstring></argsstring>
-        <name>shortHashLogField</name>
-        <qualifiedname>TITGitProcessor::shortHashLogField</qualifiedname>
-        <initializer>{ 1 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="534" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="534" bodyend="534"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a0d1222de2bb1edf15e84e14857683dff" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::parentsField</definition>
-        <argsstring></argsstring>
-        <name>parentsField</name>
-        <qualifiedname>TITGitProcessor::parentsField</qualifiedname>
-        <initializer>{ 2 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="535" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="535" bodyend="535"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a7245679c285e270627962dc5406e3e5f" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::authorLogField</definition>
-        <argsstring></argsstring>
-        <name>authorLogField</name>
-        <qualifiedname>TITGitProcessor::authorLogField</qualifiedname>
-        <initializer>{ 3 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="536" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="536" bodyend="536"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a60639ec696d650b664fa1391a1be3e57" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::emailField</definition>
-        <argsstring></argsstring>
-        <name>emailField</name>
-        <qualifiedname>TITGitProcessor::emailField</qualifiedname>
-        <initializer>{ 4 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="537" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="537" bodyend="537"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a8d5312a72ba4f94b7032287147e535d1" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::dateField</definition>
-        <argsstring></argsstring>
-        <name>dateField</name>
-        <qualifiedname>TITGitProcessor::dateField</qualifiedname>
-        <initializer>{ 5 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="538" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="538" bodyend="538"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a7e58e1405075535cb21935822df597a7" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::relativeDateField</definition>
-        <argsstring></argsstring>
-        <name>relativeDateField</name>
-        <qualifiedname>TITGitProcessor::relativeDateField</qualifiedname>
-        <initializer>{ 6 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="539" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="539" bodyend="539"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a197b2c7557c5db98ae5f7e0131aac24d" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::refsField</definition>
-        <argsstring></argsstring>
-        <name>refsField</name>
-        <qualifiedname>TITGitProcessor::refsField</qualifiedname>
-        <initializer>{ 7 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="540" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="540" bodyend="540"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1ac836029bad17b3ee07ff040ad35fedca" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::subjectLogField</definition>
-        <argsstring></argsstring>
-        <name>subjectLogField</name>
-        <qualifiedname>TITGitProcessor::subjectLogField</qualifiedname>
-        <initializer>{ 8 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="541" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="541" bodyend="541"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a2eab6a743b13a07c72172471b8b1d7bd" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::bodyField</definition>
-        <argsstring></argsstring>
-        <name>bodyField</name>
-        <qualifiedname>TITGitProcessor::bodyField</qualifiedname>
-        <initializer>{ 9 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="542" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="542" bodyend="542"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a623cd5d830045cec773963032a07cb29" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::numCommitFields</definition>
-        <argsstring></argsstring>
-        <name>numCommitFields</name>
-        <qualifiedname>TITGitProcessor::numCommitFields</qualifiedname>
-        <initializer>{ 10 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="543" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="543" bodyend="543"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a1afa2d7e1795e68fe2aa0bced1407020" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::valueField</definition>
-        <argsstring></argsstring>
-        <name>valueField</name>
-        <qualifiedname>TITGitProcessor::valueField</qualifiedname>
-        <initializer>{ 2 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="544" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="544" bodyend="544"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a8270dbbbeba5c9ce39da00d9fb3293d1" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::addedField</definition>
-        <argsstring></argsstring>
-        <name>addedField</name>
-        <qualifiedname>TITGitProcessor::addedField</qualifiedname>
-        <initializer>{ 0 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="545" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="545" bodyend="545"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1ab08ba62e927dfb40f5ba1125ad7b3a1f" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::deletedField</definition>
-        <argsstring></argsstring>
-        <name>deletedField</name>
-        <qualifiedname>TITGitProcessor::deletedField</qualifiedname>
-        <initializer>{ 1 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="546" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="546" bodyend="546"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1af0520421a3c49fc0b10f2d048e48f636" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::pathField</definition>
-        <argsstring></argsstring>
-        <name>pathField</name>
-        <qualifiedname>TITGitProcessor::pathField</qualifiedname>
-        <initializer>{ 2 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="547" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="547" bodyend="547"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a5d878b7eafec227e6f2241b563b2b2eb" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::numCountFields</definition>
-        <argsstring></argsstring>
-        <name>numCountFields</name>
-        <qualifiedname>TITGitProcessor::numCountFields</qualifiedname>
-        <initializer>{ 3 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="548" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="548" bodyend="548"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1adf38fc8d37ffa9acc14718856ed8b3d1" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::firstStage</definition>
-        <argsstring></argsstring>
-        <name>firstStage</name>
-        <qualifiedname>TITGitProcessor::firstStage</qualifiedname>
-        <initializer>{ 2 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="549" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="549" bodyend="549"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a3ac648ff201dfd8dc8e46d2699a02cdb" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::firstStageHashField</definition>
-        <argsstring></argsstring>
-        <name>firstStageHashField</name>
-        <qualifiedname>TITGitProcessor::firstStageHashField</qualifiedname>
-        <initializer>{ 8 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="550" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="550" bodyend="550"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1af9d977f3dbb325fc580bdef36957cc66" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::unmergedPathField</definition>
-        <argsstring></argsstring>
-        <name>unmergedPathField</name>
-        <qualifiedname>TITGitProcessor::unmergedPathField</qualifiedname>
-        <initializer>{ 10 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="551" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="551" bodyend="551"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a81c9fb966976d07419754fcb02f1a8ed" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::messageField</definition>
-        <argsstring></argsstring>
-        <name>messageField</name>
-        <qualifiedname>TITGitProcessor::messageField</qualifiedname>
-        <initializer>{ 3 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="552" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="552" bodyend="552"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1ab8657dd6892bf5b99219abfef1a2d1c7" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::nameField</definition>
-        <argsstring></argsstring>
-        <name>nameField</name>
-        <qualifiedname>TITGitProcessor::nameField</qualifiedname>
-        <initializer>{ 0 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="553" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="553" bodyend="553"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a79ea003f72e656b70d85d1959d0a2ea7" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::currentField</definition>
-        <argsstring></argsstring>
-        <name>currentField</name>
-        <qualifiedname>TITGitProcessor::currentField</qualifiedname>
-        <initializer>{ 1 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="554" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="554" bodyend="554"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1aee81cc110a846c4d06ebdd1e6e88bda0" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::shortHashField</definition>
-        <argsstring></argsstring>
-        <name>shortHashField</name>
-        <qualifiedname>TITGitProcessor::shortHashField</qualifiedname>
-        <initializer>{ 2 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="555" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="555" bodyend="555"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a8fbbed24065d04cfa136806f4fdbcc68" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::subjectField</definition>
-        <argsstring></argsstring>
-        <name>subjectField</name>
-        <qualifiedname>TITGitProcessor::subjectField</qualifiedname>
-        <initializer>{ 3 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="556" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="556" bodyend="556"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a8d50c2a160195b6ad1ec59a9ea171a6e" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::authorField</definition>
-        <argsstring></argsstring>
-        <name>authorField</name>
-        <qualifiedname>TITGitProcessor::authorField</qualifiedname>
-        <initializer>{ 4 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="557" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="557" bodyend="557"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a7552e3d936738a6cbe185e1ef3c89c15" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::commitDateField</definition>
-        <argsstring></argsstring>
-        <name>commitDateField</name>
-        <qualifiedname>TITGitProcessor::commitDateField</qualifiedname>
-        <initializer>{ 5 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="558" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="558" bodyend="558"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a032179cb96c647cf8a85dfec6d843c33" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::upstreamField</definition>
-        <argsstring></argsstring>
-        <name>upstreamField</name>
-        <qualifiedname>TITGitProcessor::upstreamField</qualifiedname>
-        <initializer>{ 6 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="559" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="559" bodyend="559"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a77937bbb57d3277dab4a8a033167eb55" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::trackField</definition>
-        <argsstring></argsstring>
-        <name>trackField</name>
-        <qualifiedname>TITGitProcessor::trackField</qualifiedname>
-        <initializer>{ 7 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="560" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="560" bodyend="560"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a928851f794e7551d309b01d0998c6ee3" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>const char *</type>
-        <definition>const char* TITGitProcessor::lineEnding</definition>
-        <argsstring></argsstring>
-        <name>lineEnding</name>
-        <qualifiedname>TITGitProcessor::lineEnding</qualifiedname>
-        <initializer>{ &quot;\n&quot; }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="561" column="33" bodyfile="Source/TITGitProcessor.h" bodystart="561" bodyend="561"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1ab4bc33603f5f81d2f484e6d9d69aac59" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::maxRecordsPerTick</definition>
-        <argsstring></argsstring>
-        <name>maxRecordsPerTick</name>
-        <qualifiedname>TITGitProcessor::maxRecordsPerTick</qualifiedname>
-        <initializer>{ 64 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="565" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="565" bodyend="565"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_t_i_t_git_processor_1a44037d223ce4d62d87c50b0bb108deef" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>int</type>
-        <definition>int TITGitProcessor::shutdownTimeoutMs</definition>
-        <argsstring></argsstring>
-        <name>shutdownTimeoutMs</name>
-        <qualifiedname>TITGitProcessor::shutdownTimeoutMs</qualifiedname>
-        <initializer>{ 5000 }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="566" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="566" bodyend="566"/>
+        <location file="Source/TITGitProcessor.h" line="594" column="26" bodyfile="Source/TITGitProcessor.h" bodystart="594" bodyend="594"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -787,12 +129,13 @@
         <qualifiedname>TITGitProcessor::titTag</qualifiedname>
         <initializer>{ jam::Identifier::toType (Id::tit) }</initializer>
         <briefdescription>
+<para>Cached <computeroutput>Id::tit</computeroutput> model subtree type identifier. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="562" column="27" bodyfile="Source/TITGitProcessor.h" bodystart="562" bodyend="562"/>
+        <location file="Source/TITGitProcessor.h" line="596" column="27" bodyfile="Source/TITGitProcessor.h" bodystart="596" bodyend="596"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_git_processor_1ab73f0d39d8e8b02cd5189149690d0267" prot="private" static="no" mutable="no">
         <type>const jam::Identifier</type>
@@ -802,12 +145,13 @@
         <qualifiedname>TITGitProcessor::gitTag</qualifiedname>
         <initializer>{ jam::Identifier::toType (Id::git) }</initializer>
         <briefdescription>
+<para>Cached <computeroutput>Id::git</computeroutput> model subtree type identifier. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="563" column="27" bodyfile="Source/TITGitProcessor.h" bodystart="563" bodyend="563"/>
+        <location file="Source/TITGitProcessor.h" line="598" column="27" bodyfile="Source/TITGitProcessor.h" bodystart="598" bodyend="598"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_git_processor_1a098b3688a930ac2c7fc028880c1fa3fe" prot="private" static="no" mutable="no">
         <type><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref> &amp;</type>
@@ -816,12 +160,13 @@
         <name>model</name>
         <qualifiedname>TITGitProcessor::model</qualifiedname>
         <briefdescription>
+<para>Singleton <computeroutput><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref></computeroutput> receiving status parameters and drained property trees. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="564" column="14" bodyfile="Source/TITGitProcessor.h" bodystart="564" bodyend="-1"/>
+        <location file="Source/TITGitProcessor.h" line="600" column="14" bodyfile="Source/TITGitProcessor.h" bodystart="600" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_git_processor_1aaf5fc76ada5dcc4ed3da12aa0cd468b6" prot="private" static="no" mutable="no">
         <type>std::atomic&lt; uint64_t &gt;</type>
@@ -831,12 +176,13 @@
         <qualifiedname>TITGitProcessor::directoryGeneration</qualifiedname>
         <initializer>{ 0 }</initializer>
         <briefdescription>
+<para>Monotonic counter incremented on directory switches to discard stale worker results. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="567" column="17" bodyfile="Source/TITGitProcessor.h" bodystart="567" bodyend="567"/>
+        <location file="Source/TITGitProcessor.h" line="602" column="17" bodyfile="Source/TITGitProcessor.h" bodystart="602" bodyend="602"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_git_processor_1a3f541afd661dfcb1711092eace61934d" prot="private" static="no" mutable="yes">
         <type>jam::ThreadPool</type>
@@ -846,12 +192,13 @@
         <qualifiedname>TITGitProcessor::queryPool</qualifiedname>
         <initializer>{ queryThreadCount }</initializer>
         <briefdescription>
+<para>Concurrent worker pool executing on-demand history, file-list, and diff queries. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="568" column="29" bodyfile="Source/TITGitProcessor.h" bodystart="568" bodyend="568"/>
+        <location file="Source/TITGitProcessor.h" line="604" column="29" bodyfile="Source/TITGitProcessor.h" bodystart="604" bodyend="604"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_git_processor_1abbdc6b41605daa3eef0f61a38bd6ac48" prot="private" static="no" mutable="no">
         <type>jam::ThreadPool</type>
@@ -861,12 +208,13 @@
         <qualifiedname>TITGitProcessor::pool</qualifiedname>
         <initializer>{ threadCount }</initializer>
         <briefdescription>
+<para>Single-worker pool serializing working-tree status refreshes. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="569" column="21" bodyfile="Source/TITGitProcessor.h" bodystart="569" bodyend="569"/>
+        <location file="Source/TITGitProcessor.h" line="606" column="21" bodyfile="Source/TITGitProcessor.h" bodystart="606" bodyend="606"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_git_processor_1ac5d405ffb30064ff06c3b94e5afa6a0c" prot="private" static="no" mutable="no">
         <type>jam::ThreadPool</type>
@@ -876,12 +224,13 @@
         <qualifiedname>TITGitProcessor::fetchPool</qualifiedname>
         <initializer>{ threadCount }</initializer>
         <briefdescription>
+<para>Single-worker pool running <computeroutput>git fetch</computeroutput> without blocking local status refreshes. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="570" column="21" bodyfile="Source/TITGitProcessor.h" bodystart="570" bodyend="570"/>
+        <location file="Source/TITGitProcessor.h" line="608" column="21" bodyfile="Source/TITGitProcessor.h" bodystart="608" bodyend="608"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_git_processor_1a8061eb76e70ff7280886639ae41215b3" prot="private" static="no" mutable="no">
         <type>std::optional&lt; jam::Parameters::Attachment &gt;</type>
@@ -890,12 +239,13 @@
         <name>directoryAttachment</name>
         <qualifiedname>TITGitProcessor::directoryAttachment</qualifiedname>
         <briefdescription>
+<para>Parameter attachment invoking <computeroutput>setDirectory()</computeroutput> whenever <computeroutput>Id::directory</computeroutput> changes. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="571" column="19" bodyfile="Source/TITGitProcessor.h" bodystart="571" bodyend="-1"/>
+        <location file="Source/TITGitProcessor.h" line="610" column="19" bodyfile="Source/TITGitProcessor.h" bodystart="610" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_git_processor_1aead82c98e226d46098bc536816171f00" prot="private" static="no" mutable="no">
         <type>jam::Strings</type>
@@ -904,12 +254,13 @@
         <name>pendingCommandLines</name>
         <qualifiedname>TITGitProcessor::pendingCommandLines</qualifiedname>
         <briefdescription>
+<para>Remaining primary shell commands queued for sequential execution in <computeroutput><ref refid="class_t_i_t_git_processor_1a04baf41fa78a7dca68edeed143bcb22f" kindref="member">console</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="572" column="18" bodyfile="Source/TITGitProcessor.h" bodystart="572" bodyend="-1"/>
+        <location file="Source/TITGitProcessor.h" line="612" column="18" bodyfile="Source/TITGitProcessor.h" bodystart="612" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_git_processor_1a71521faa19b18b519c54bef4cf47ec4b" prot="private" static="no" mutable="no">
         <type>jam::Strings</type>
@@ -918,12 +269,13 @@
         <name>pendingFallbackCommandLines</name>
         <qualifiedname>TITGitProcessor::pendingFallbackCommandLines</qualifiedname>
         <briefdescription>
+<para>Fallback shell commands executed when a primary command in <computeroutput><ref refid="class_t_i_t_git_processor_1a04baf41fa78a7dca68edeed143bcb22f" kindref="member">console</ref></computeroutput> exits non-zero. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="573" column="18" bodyfile="Source/TITGitProcessor.h" bodystart="573" bodyend="-1"/>
+        <location file="Source/TITGitProcessor.h" line="614" column="18" bodyfile="Source/TITGitProcessor.h" bodystart="614" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_git_processor_1ac8628108655aa76be55039dbbfe13ca0" prot="private" static="no" mutable="no">
         <type>int</type>
@@ -933,12 +285,13 @@
         <qualifiedname>TITGitProcessor::activeCommandLine</qualifiedname>
         <initializer>{ jam::ConsoleView::noCommandLine }</initializer>
         <briefdescription>
+<para>Console line index marked as currently running in <computeroutput>ConsoleView</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="574" column="9" bodyfile="Source/TITGitProcessor.h" bodystart="574" bodyend="574"/>
+        <location file="Source/TITGitProcessor.h" line="616" column="9" bodyfile="Source/TITGitProcessor.h" bodystart="616" bodyend="616"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_git_processor_1a1efb6f873f740f603cfce8ebc9efc7d6" prot="private" static="no" mutable="no">
         <type>jam::ByteFIFO</type>
@@ -947,12 +300,13 @@
         <name>records</name>
         <qualifiedname>TITGitProcessor::records</qualifiedname>
         <briefdescription>
+<para>Lock-free byte ring carrying serialized <computeroutput>Properties</computeroutput> records from background workers to <computeroutput><ref refid="class_t_i_t_git_processor_1a4989aca78ecf569e49e06d680d21a6fd" kindref="member">setRecords()</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="575" column="19" bodyfile="Source/TITGitProcessor.h" bodystart="575" bodyend="-1"/>
+        <location file="Source/TITGitProcessor.h" line="618" column="19" bodyfile="Source/TITGitProcessor.h" bodystart="618" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_git_processor_1afe6af3ac4e6cb11fa562e6987d60efa6" prot="private" static="no" mutable="no">
         <type>jam::Properties</type>
@@ -962,12 +316,13 @@
         <qualifiedname>TITGitProcessor::pendingRecords</qualifiedname>
         <initializer>{ jam::Identifier::toType (Id::reading) }</initializer>
         <briefdescription>
+<para>Staging tree accumulating deserialized rows on the message thread until an end-of-feed marker arrives. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="576" column="21" bodyfile="Source/TITGitProcessor.h" bodystart="576" bodyend="576"/>
+        <location file="Source/TITGitProcessor.h" line="620" column="21" bodyfile="Source/TITGitProcessor.h" bodystart="620" bodyend="620"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_git_processor_1aa969c427ca2365e199ba0c15f39c5d59" prot="private" static="no" mutable="no">
         <type>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void()&gt;</type>
@@ -976,12 +331,13 @@
         <name>feedCompletion</name>
         <qualifiedname>TITGitProcessor::feedCompletion</qualifiedname>
         <briefdescription>
+<para>Completion handlers keyed by feed target identifier (<computeroutput>Id::reading</computeroutput>, <computeroutput>Id::branches</computeroutput>, <computeroutput>Id::conflict</computeroutput>, <computeroutput>Id::commitFiles</computeroutput>). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="577" column="24" bodyfile="Source/TITGitProcessor.h" bodystart="577" bodyend="-1"/>
+        <location file="Source/TITGitProcessor.h" line="622" column="24" bodyfile="Source/TITGitProcessor.h" bodystart="622" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_t_i_t_git_processor_1a2ee9bf68aa3700ae9e430dba123f71b4" prot="private" static="no" mutable="no">
         <type>std::atomic&lt; uint64_t &gt;</type>
@@ -991,12 +347,13 @@
         <qualifiedname>TITGitProcessor::previewRequestId</qualifiedname>
         <initializer>{ 0 }</initializer>
         <briefdescription>
+<para>Monotonic ticket suppressing out-of-order <computeroutput><ref refid="class_t_i_t_git_processor_1a008bca74187510d00a1a99ee117775dc" kindref="member">readFilePreview()</ref></computeroutput> completions. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="578" column="17" bodyfile="Source/TITGitProcessor.h" bodystart="578" bodyend="578"/>
+        <location file="Source/TITGitProcessor.h" line="624" column="17" bodyfile="Source/TITGitProcessor.h" bodystart="624" bodyend="624"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -1013,7 +370,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="25" column="5"/>
+        <location file="Source/TITGitProcessor.h" line="37" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1afcf17eec582e626053bb2b86997ca46d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -1028,7 +385,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="28" column="5"/>
+        <location file="Source/TITGitProcessor.h" line="40" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a740d9ea67547565915ba6686ef190106" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1043,7 +400,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="31" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="43" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a88baf1fa84b0bed5457d6237204e92bc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1084,7 +441,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="38" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="50" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aee53867a7dbe69d3d55ae79e87df0d21" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1099,7 +456,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="41" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="53" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a60f20bc9a0a2c27cb32e2ccf6b599e51" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1114,7 +471,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="44" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="56" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aeb51a19cf33f8dce0209415558b934de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1129,7 +486,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="47" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="59" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aa5d98ad8fe51d895917057869328ca62" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1158,7 +515,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="53" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="65" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a20861ccb74fbc00760d095442afdc406" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>jam::String</type>
@@ -1176,7 +533,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="59" column="17"/>
+        <location file="Source/TITGitProcessor.h" line="71" column="17"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1abaa016581997a856004be925af4abf29" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1229,7 +586,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="67" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="79" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aff9cdcf196828d1aa803912d1fb4c27b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1258,7 +615,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="73" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="85" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aab3cd1de36372eb0b39382ef620f0e1e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1287,7 +644,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="79" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="91" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a204e555e5861abe45441289fa4646043" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1302,7 +659,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="82" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="94" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a45a70860f5a5344a44e0409e04896be2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1331,7 +688,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="88" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="100" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a54d72f250c525bc639345781ef1b4199" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1372,7 +729,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="95" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="107" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1adccc8c951661268122d29befb7699516" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1401,7 +758,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="100" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="112" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a0ffa584d052cad4c4aeb13ee1d332011" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1430,7 +787,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="106" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="118" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a8235492ca742c5cf524f6b9901c8a265" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1459,7 +816,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="112" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="124" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a17eaf831d0483ba6341ceeddc9668144" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1500,7 +857,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="119" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="131" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a008bca74187510d00a1a99ee117775dc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1529,7 +886,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="125" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="137" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a4989aca78ecf569e49e06d680d21a6fd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1544,7 +901,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="136" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="148" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1ae9388cf8d5e8a5d34d4507691f09f182" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1561,7 +918,7 @@
           <declname>text</declname>
         </param>
         <briefdescription>
-<para>Writes a TIT state marker file inside <computeroutput>.git/</computeroutput> (or deletes it when <computeroutput>text</computeroutput> is empty). </para>
+<para>Writes a TIT state marker file inside <computeroutput>.git/</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -1585,16 +942,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="143" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="155" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_git_processor_1abc95a9635d301072e5eea63cfac3d4b7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_t_i_t_git_processor_1ae1d8225c7adf76dfc25f59e921b7d42c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void TITGitProcessor::setRebaseAction</definition>
-        <argsstring>(const char *action)</argsstring>
+        <argsstring>(std::string_view action)</argsstring>
         <name>setRebaseAction</name>
         <qualifiedname>TITGitProcessor::setRebaseAction</qualifiedname>
         <param>
-          <type>const char *</type>
+          <type>std::string_view</type>
           <declname>action</declname>
         </param>
         <briefdescription>
@@ -1614,7 +971,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="149" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="161" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a7489d0bcb48b01e9c024944a618974cc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1643,7 +1000,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="155" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="167" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a9633712d7bcc8011ed1d1cab2b81df0b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1658,7 +1015,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="158" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="170" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1ac447b10e772eb698f979ebc3064a2513" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1687,7 +1044,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="164" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="176" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a5efbce611cfad5dd2c2290cfb5d055f4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1716,7 +1073,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="170" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="182" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a4256c05e2efca0fb0e032e006190ec3e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1731,7 +1088,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="173" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="185" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a27492464495bdef98780a711c09409e4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1760,7 +1117,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="179" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="191" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1ac0883a7de47d38256eb7c9ca5e3b659b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1789,7 +1146,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="185" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="197" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -1834,7 +1191,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="133" column="24"/>
+        <location file="Source/TITGitProcessor.h" line="145" column="24"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1af7071eb591cfc504004ac92e040985ba" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::File</type>
@@ -1865,7 +1222,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="192" column="22"/>
+        <location file="Source/TITGitProcessor.h" line="204" column="22"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a579751c6c2133a9730a3c61c62d4c0cc" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::String</type>
@@ -1896,7 +1253,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="199" column="24"/>
+        <location file="Source/TITGitProcessor.h" line="211" column="24"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1abf880b13cc391fbb6f434982bf036998" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::String</type>
@@ -1927,7 +1284,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="206" column="24"/>
+        <location file="Source/TITGitProcessor.h" line="218" column="24"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a3d073e2bc789e74d1f7be882ec14621a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::String</type>
@@ -1958,7 +1315,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="213" column="24"/>
+        <location file="Source/TITGitProcessor.h" line="225" column="24"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a3fd54e56bac8f2f735bcf1fe3ef1f0ad" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -1989,7 +1346,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="220" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="232" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1ae830ff3314664654692978e0769db1e7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::String</type>
@@ -2020,7 +1377,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="227" column="24"/>
+        <location file="Source/TITGitProcessor.h" line="239" column="24"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a40926767eeba9aaa9e89a3f0838b446a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -2063,7 +1420,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="235" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="247" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1ab1b099ee86382260a88e5ceb7e6e19e2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::String</type>
@@ -2094,7 +1451,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="242" column="24"/>
+        <location file="Source/TITGitProcessor.h" line="254" column="24"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1adb7096ac17502743c00adc1ec009b3de" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -2125,7 +1482,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="249" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="261" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a2f4d2ae2a16d8df28d57ecf87b1d163b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -2156,7 +1513,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="256" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="268" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1af05c2daafbadacad7c6d0d9344e27f8e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -2199,7 +1556,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="264" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="276" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aa5c09c1346d76318501dbe7b12173dba" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -2242,7 +1599,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="272" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="284" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1ae41a7d4a21a2af90e4b07347a5b76402" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -2285,7 +1642,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="280" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="292" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a016c210febd226b0c3ec0810979b0ae7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -2316,7 +1673,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="287" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="299" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aaef59411f3bb8c9e8d726f77763f8106" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -2359,7 +1716,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="295" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="307" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a3b73adfd28ac97a1a4aaf784e8a55d89" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -2402,7 +1759,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="303" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="315" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a5877509c70a37c3db944bdcde620840a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -2433,7 +1790,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="310" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="322" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a0b3b86b9121d28e5bb1c2d062343cad9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::String</type>
@@ -2464,7 +1821,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="317" column="24"/>
+        <location file="Source/TITGitProcessor.h" line="329" column="24"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a274e40f91726df14a9022a068b93ce65" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::String</type>
@@ -2495,7 +1852,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="324" column="24"/>
+        <location file="Source/TITGitProcessor.h" line="336" column="24"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a69b106017ef993e806ae47f7122a0041" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -2526,7 +1883,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="331" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="343" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a3906c65eb225fcae20bc5b90c8445b88" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -2557,7 +1914,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="338" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="350" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1ad8e5e69f5fd7e81f2b63092de3356815" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -2600,7 +1957,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="346" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="358" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a4ea28c4b2177e8ec455cdf289766f831" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -2655,7 +2012,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="355" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="367" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a207a8252b58970709493e5fe4ffee457" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -2699,7 +2056,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="363" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="375" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a92afb6a114572441de6d79eb47f55398" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -2730,7 +2087,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="370" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="382" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1ab2136a36f653b6aa3870173d37ddeb52" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -2773,7 +2130,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="378" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="390" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aad494a03cb8c37925544acd4c9ffdceb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -2804,7 +2161,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="385" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="397" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1adb2b0fdd35c026a439e6d5ba11bc9822" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::String</type>
@@ -2835,7 +2192,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="392" column="24"/>
+        <location file="Source/TITGitProcessor.h" line="404" column="24"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a16a3bae2277fb6c5790743f1874256c7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -2867,7 +2224,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="404" column="17"/>
+        <location file="Source/TITGitProcessor.h" line="416" column="17"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1ac2896913e04b733f7afbcb1eb2637fef" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -2898,7 +2255,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="411" column="17"/>
+        <location file="Source/TITGitProcessor.h" line="423" column="17"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a05a9e13d454e130e3c11a855d4ee85eb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::File</type>
@@ -2916,7 +2273,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="417" column="22"/>
+        <location file="Source/TITGitProcessor.h" line="429" column="22"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a416b49852f91cb121c201e7fe3346cf3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::String</type>
@@ -2934,7 +2291,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="423" column="24"/>
+        <location file="Source/TITGitProcessor.h" line="435" column="24"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a4325e051b8cf5adfa7fdb5548fd98cea" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -2952,7 +2309,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="429" column="17"/>
+        <location file="Source/TITGitProcessor.h" line="441" column="17"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a77995fe82d3b57881d478ac0a5f3695e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::String</type>
@@ -2983,7 +2340,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="436" column="24"/>
+        <location file="Source/TITGitProcessor.h" line="448" column="24"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a78e1271381a415da0e075b143d622080" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::String</type>
@@ -3026,7 +2383,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="444" column="24"/>
+        <location file="Source/TITGitProcessor.h" line="456" column="24"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -3037,12 +2394,13 @@
         <name>handleAsyncUpdate</name>
         <qualifiedname>TITGitProcessor::handleAsyncUpdate</qualifiedname>
         <briefdescription>
+<para>Drains queued worker records onto <computeroutput><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref></computeroutput> on the message thread and fires matching <computeroutput>feedCompletion</computeroutput> handlers. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="450" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="463" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a2dd9d02ab8fa32c56c12890ac9db1568" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3051,12 +2409,13 @@
         <name>addJob</name>
         <qualifiedname>TITGitProcessor::addJob</qualifiedname>
         <briefdescription>
+<para>Schedules a background repository-status refresh job on <computeroutput>pool</computeroutput> for the current <computeroutput>Id::directory</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="451" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="465" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1abcd257d67e1492a205606161d1f40ba0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3065,12 +2424,13 @@
         <name>runNextCommandLine</name>
         <qualifiedname>TITGitProcessor::runNextCommandLine</qualifiedname>
         <briefdescription>
+<para>Launches the next command in <computeroutput>pendingCommandLines</computeroutput>, or closes the sequence when none remain. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="452" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="467" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aaeaf8af8ac8aa504b0f809631cec84e0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3083,12 +2443,23 @@
           <declname>folder</declname>
         </param>
         <briefdescription>
+<para>Switches the active working directory to <computeroutput>folder</computeroutput>, bumps <computeroutput>directoryGeneration</computeroutput>, and triggers a state refresh. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>folder</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target directory. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="453" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="469" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a8732557e345541da03c9be7cddd21041" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3097,12 +2468,13 @@
         <name>registerFeedCompletion</name>
         <qualifiedname>TITGitProcessor::registerFeedCompletion</qualifiedname>
         <briefdescription>
+<para>Populates <computeroutput>feedCompletion</computeroutput> callbacks invoked when streamed commit, branch, conflict, or preview feeds finish draining. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="454" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="471" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1ab0f60641125fe914daa575ce1c70fd57" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3115,12 +2487,23 @@
           <declname>directory</declname>
         </param>
         <briefdescription>
+<para>Queries whether <computeroutput>directory</computeroutput> lies inside a Git worktree and populates <computeroutput>Id::git</computeroutput> state accordingly. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>directory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Candidate folder. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="455" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="473" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a3c69c185e7e2e73714491b3a877465f8" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3133,12 +2516,23 @@
           <declname>directory</declname>
         </param>
         <briefdescription>
+<para>Reads branch, HEAD, upstream, LFS, conflict, and TIT protocol markers for a verified Git <computeroutput>directory</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>directory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Repository root. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="456" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="475" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1afd868296f95a5c5fa533391e129a46b0" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3171,12 +2565,63 @@
           <declname>remoteHead</declname>
         </param>
         <briefdescription>
+<para>Publishes current branch, remote, and upstream tracking properties into <computeroutput>records</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>directory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Repo root.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>branch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Active branch name if on a branch.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>hasRemote</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><computeroutput>true</computeroutput> if a remote exists.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>hasUpstreamBranch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><computeroutput>true</computeroutput> if upstream tracking is configured.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>remoteUrl</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Origin URL.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>remoteHead</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Remote default branch ref. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="457" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="477" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a24122a247a10eac92f987928afb03fc4" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3197,12 +2642,39 @@
           <declname>isDetached</declname>
         </param>
         <briefdescription>
+<para>Publishes <computeroutput>HEAD</computeroutput> hash, detached-HEAD flag, and working-tree cleanliness properties. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>directory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Repo root.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>head</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Resolved HEAD SHA if any.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isDetached</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><computeroutput>true</computeroutput> when HEAD is detached. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="458" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="479" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1ae1e829c06aa55476206025bcf3fffc44" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3215,12 +2687,23 @@
           <declname>directory</declname>
         </param>
         <briefdescription>
+<para>Detects Git LFS configuration and tracked pointer state under <computeroutput>directory</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>directory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Repository root. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="459" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="481" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a61aa582231b373f3b5c452c0a85f2253" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3237,12 +2720,31 @@
           <declname>titStash</declname>
         </param>
         <briefdescription>
+<para>Resolves active TIT time-travel, dirty-operation stash, merge, or rebase state rows. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>directory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Repo root.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>titStash</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Matching TIT snapshot stash ref if present. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="460" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="483" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aa6abfda6743cdff821769c7606645612" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3263,12 +2765,39 @@
           <declname>hasTimeline</declname>
         </param>
         <briefdescription>
+<para>Publishes ahead/behind commit counts and timeline availability to model parameters. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>commitsAhead</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unpushed commit count.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>commitsBehind</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Incoming commit count.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>hasTimeline</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><computeroutput>true</computeroutput> when upstream comparison succeeded. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="461" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="485" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1ae52a050ef225945992ad5fcb11c7471e" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3285,12 +2814,31 @@
           <declname>value</declname>
         </param>
         <briefdescription>
+<para>Stores an integer parameter <computeroutput>value</computeroutput> under <computeroutput>id</computeroutput> on <computeroutput>model</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameter identifier.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Integer value. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="462" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="487" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a3955cc8cd7c107ac50924198e3690cb3" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3307,12 +2855,31 @@
           <declname>text</declname>
         </param>
         <briefdescription>
+<para>Stores a text parameter <computeroutput>text</computeroutput> under <computeroutput>id</computeroutput> on <computeroutput>model</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameter identifier.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-8 string value. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="463" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="489" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aac2b23104f77fba83390df0ae75613f6" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3333,12 +2900,39 @@
           <declname>rows</declname>
         </param>
         <briefdescription>
+<para>Serializes one structured property record at nesting <computeroutput>level</computeroutput> and <computeroutput>type</computeroutput> into <computeroutput>records</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>level</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Tree depth level.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Row type identifier.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rows</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Key-value property pairs. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="464" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="491" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1adbbbaccdbe62409b149cbe9da2e9560d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3347,12 +2941,13 @@
         <name>flushRecords</name>
         <qualifiedname>TITGitProcessor::flushRecords</qualifiedname>
         <briefdescription>
+<para>Commits pending bytes in <computeroutput>records</computeroutput> and triggers <computeroutput>AsyncUpdater</computeroutput> draining on the message thread. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="465" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="493" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aeb911e104f97e39bccafb0ad5f8bcd8e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3377,12 +2972,47 @@
           <declname>path</declname>
         </param>
         <briefdescription>
+<para>Parses delimited <computeroutput>git log</computeroutput> <computeroutput>output</computeroutput> and streams commit rows into <computeroutput>records</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>output</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Raw git log output.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>attributePrefix</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Prefix tag (<computeroutput>incoming</computeroutput>/<computeroutput>outgoing</computeroutput>).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>patchLine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Diff command template.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional file filter path. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="466" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="495" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a93664923abe33d72b0b270b72e676b5d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3399,12 +3029,31 @@
           <declname>patchLine</declname>
         </param>
         <briefdescription>
+<para>Parses numstat/status <computeroutput>counts</computeroutput> output and emits changed-file rows. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>counts</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Raw diff stat output.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>patchLine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Diff command template. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="467" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="497" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a49b7f02a99fc5c1cee3cf964e6cb0571" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3421,12 +3070,31 @@
           <declname>labels</declname>
         </param>
         <briefdescription>
+<para>Parses one unmerged index <computeroutput>record</computeroutput> and emits a conflict file row with <computeroutput>labels</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>record</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unmerged status record.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>labels</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Side display labels. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="468" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="499" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a60ff1378aaa401930d618c77748de675" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3447,12 +3115,39 @@
           <declname>base</declname>
         </param>
         <briefdescription>
+<para>Parses one <computeroutput>for-each-ref</computeroutput> <computeroutput>record</computeroutput> relative to <computeroutput>base</computeroutput> and emits a branch row. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>directory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Repo root.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>record</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Formatted branch ref line.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>base</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Current branch/HEAD ref for ahead-behind counts. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="469" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="501" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a3705725df4cd5f9643e684be856eb61f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::String</type>
@@ -3469,12 +3164,33 @@
           <declname>count</declname>
         </param>
         <briefdescription>
+<para>Runs the commit-log query capped at <computeroutput>count</computeroutput> entries inside <computeroutput>directory</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>directory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Repo root.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Maximum commit count string. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Raw formatted log output. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="470" column="17"/>
+        <location file="Source/TITGitProcessor.h" line="503" column="17"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a0402ecff702adbe77a88cfe5d404e816" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3487,12 +3203,23 @@
           <declname>directory</declname>
         </param>
         <briefdescription>
+<para>Collects staged, unstaged, and untracked working-tree changes in <computeroutput>directory</computeroutput> and emits synthetic unsaved commit rows. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>directory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Repository root. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="510" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="576" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aca7a8023d286e7be285ef9c4b291b777" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3509,12 +3236,46 @@
           <declname>patchLine</declname>
         </param>
         <briefdescription>
+<para>Emits serialized file rows into <computeroutput>records</computeroutput> for each item in <computeroutput>entries</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entries</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parsed file deltas.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>patchLine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Diff command template. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TITGitProcessor.h" line="578" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_t_i_t_git_processor_1a8658eae14f91bafc29666f696fab576b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void TITGitProcessor::setLoadedCommitFiles</definition>
+        <argsstring>()</argsstring>
+        <name>setLoadedCommitFiles</name>
+        <qualifiedname>TITGitProcessor::setLoadedCommitFiles</qualifiedname>
+        <briefdescription>
+<para>Caches newly drained commit file rows onto the matching commit node in <computeroutput><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref></computeroutput> and refreshes the file preview. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="511" column="10"/>
+        <location file="Source/TITGitProcessor.h" line="590" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -3525,12 +3286,16 @@
         <name>getGitEnvironment</name>
         <qualifiedname>TITGitProcessor::getGitEnvironment</qualifiedname>
         <briefdescription>
+<para>Installs process-wide non-interactive Git environment variables (<computeroutput>GIT_TERMINAL_PROMPT=0</computeroutput>, UTF-8 quoting) once. </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>Dummy static-init token. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="472" column="16"/>
+        <location file="Source/TITGitProcessor.h" line="506" column="16"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a3a41e66f91d2fa9a9622bb3a47eade5a" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -3555,12 +3320,49 @@
           <declname>hasTitStash</declname>
         </param>
         <briefdescription>
+<para>Classifies the active Git/TIT operation state (normal, merging, rebasing, time-travel, dirty-op). </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>gitDirectory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><computeroutput>.git</computeroutput> folder.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>records</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Status lines.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isOnBranch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><computeroutput>true</computeroutput> if HEAD is symbolic.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>hasTitStash</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><computeroutput>true</computeroutput> if a TIT snapshot stash exists. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><computeroutput>map::GitOperation</computeroutput> value. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="473" column="16"/>
+        <location file="Source/TITGitProcessor.h" line="508" column="16"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a8f5a7c43a0078d7de03e311297d0d0ba" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::String</type>
@@ -3577,12 +3379,33 @@
           <declname>branch</declname>
         </param>
         <briefdescription>
+<para>Resolves the display/logical branch name across normal, rebase, bisect, and time-travel states. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>gitDirectory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><computeroutput>.git</computeroutput> folder.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>branch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Symbolic branch if attached. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Resolved branch name. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="474" column="24"/>
+        <location file="Source/TITGitProcessor.h" line="510" column="24"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a5699fe0468a1754962a2467f08da947e" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3607,12 +3430,47 @@
           <declname>hasTitStash</declname>
         </param>
         <briefdescription>
+<para>Cleans up leftover <computeroutput>.git/TIT_*</computeroutput> marker files whose associated operation is no longer active. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>gitDirectory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><computeroutput>.git</computeroutput> folder.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>branch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Symbolic branch if attached.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>head</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Current HEAD SHA.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>hasTitStash</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><computeroutput>true</computeroutput> if TIT stash exists. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="475" column="17"/>
+        <location file="Source/TITGitProcessor.h" line="512" column="17"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1af2e697568afa35eca2c50661c2f67184" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::pair&lt; int, int &gt;</type>
@@ -3629,12 +3487,33 @@
           <declname>branch</declname>
         </param>
         <briefdescription>
+<para>Computes <computeroutput>(ahead, behind)</computeroutput> commit counts for <computeroutput>branch</computeroutput> against its upstream. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>directory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Repo root.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>branch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Local branch name. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Pair of <computeroutput>(ahead, behind)</computeroutput> counts. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="476" column="22"/>
+        <location file="Source/TITGitProcessor.h" line="514" column="22"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a37226f0b7c731c49bcf0d5fc750c46ea" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::pair&lt; int, int &gt;</type>
@@ -3651,12 +3530,33 @@
           <declname>range</declname>
         </param>
         <briefdescription>
+<para>Runs <computeroutput>git rev-list --left-right --count</computeroutput> on <computeroutput>range</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>directory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Repo root.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Symmetric revision range (<computeroutput>A...B</computeroutput>). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Pair of <computeroutput>(leftCount, rightCount)</computeroutput>. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="477" column="22"/>
+        <location file="Source/TITGitProcessor.h" line="516" column="22"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a4b63c50d570628c62e09d44a4979480b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -3665,12 +3565,16 @@
         <name>hasSshKey</name>
         <qualifiedname>TITGitProcessor::hasSshKey</qualifiedname>
         <briefdescription>
+<para>Checks whether a usable SSH private key exists under <computeroutput>~/.ssh/</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if found. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="478" column="17"/>
+        <location file="Source/TITGitProcessor.h" line="518" column="17"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a2d05b35381b33709ce9f0f609bf90127" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::pair&lt; int, jam::String &gt;</type>
@@ -3692,12 +3596,41 @@
           <defval>{}</defval>
         </param>
         <briefdescription>
+<para>Spawns <computeroutput>git</computeroutput> with <computeroutput>arguments</computeroutput> in <computeroutput>directory</computeroutput>, optionally streaming stdout chunks to <computeroutput>onChunk</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>directory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Working directory.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>arguments</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Git CLI vector.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>onChunk</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional streaming chunk visitor. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><computeroutput>(exitCode, fullOutput)</computeroutput> pair. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="479" column="22"/>
+        <location file="Source/TITGitProcessor.h" line="520" column="22"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a4a6467ab1cbf45b8107e06080a44543f" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; jam::String &gt;</type>
@@ -3714,12 +3647,33 @@
           <declname>arguments</declname>
         </param>
         <briefdescription>
+<para>Runs <computeroutput>git</computeroutput> with <computeroutput>arguments</computeroutput> and returns trimmed stdout only when exit code is <computeroutput>0</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>directory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Working directory.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>arguments</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Git CLI vector. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Trimmed stdout on success, or <computeroutput>std::nullopt</computeroutput> on non-zero exit. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="480" column="26"/>
+        <location file="Source/TITGitProcessor.h" line="522" column="26"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1ad3c5c55e57612179d561b78b9772cde6" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::String</type>
@@ -3736,12 +3690,33 @@
           <declname>arguments</declname>
         </param>
         <briefdescription>
+<para>Runs <computeroutput>git</computeroutput> with <computeroutput>arguments</computeroutput> and returns raw stdout on exit <computeroutput>0</computeroutput> or empty string on failure. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>directory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Working directory.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>arguments</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Git CLI vector. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Raw stdout text. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="481" column="24"/>
+        <location file="Source/TITGitProcessor.h" line="524" column="24"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a2332891597eb1e5aef20912f05ceccd3" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -3758,30 +3733,64 @@
           <declname>argument</declname>
         </param>
         <briefdescription>
+<para>Tokenizes <computeroutput>commandLine</computeroutput> and appends <computeroutput>argument</computeroutput> when non-empty into a <computeroutput>ChildProcess</computeroutput> argv list. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>commandLine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Base git command string.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional trailing argument. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Argument vector. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="482" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="526" column="25"/>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_git_processor_1aedee3b6b4077027ec1ce36323f59489f" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_t_i_t_git_processor_1a18e4cdc52bc0a3270c0a92476148386f" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>char</type>
         <definition>static char TITGitProcessor::getSeparator</definition>
-        <argsstring>(const char *hexadecimal)</argsstring>
+        <argsstring>(std::string_view hexadecimal)</argsstring>
         <name>getSeparator</name>
         <qualifiedname>TITGitProcessor::getSeparator</qualifiedname>
         <param>
-          <type>const char *</type>
+          <type>std::string_view</type>
           <declname>hexadecimal</declname>
         </param>
         <briefdescription>
+<para>Decodes a two-digit hex escape (<computeroutput>"1f"</computeroutput>, <computeroutput>"1e"</computeroutput>) into its ASCII delimiter byte. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>hexadecimal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Two-character hex string. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Decoded delimiter byte. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="483" column="17"/>
+        <location file="Source/TITGitProcessor.h" line="528" column="17"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a16eaeb09a93f21f2c34d06bead5b9eae" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Array&lt; std::string_view &gt;</type>
@@ -3794,12 +3803,25 @@
           <declname>output</declname>
         </param>
         <briefdescription>
+<para>Splits <computeroutput>output</computeroutput> on the ASCII record separator (<computeroutput>0x1e</computeroutput>). </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>output</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Delimited git output. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Non-empty record views. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="484" column="23"/>
+        <location file="Source/TITGitProcessor.h" line="530" column="23"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a84accc1e99650e22a7930fcf11a8c667" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Strings</type>
@@ -3812,12 +3834,25 @@
           <declname>record</declname>
         </param>
         <briefdescription>
+<para>Splits one <computeroutput>record</computeroutput> header on the ASCII unit separator (<computeroutput>0x1f</computeroutput>). </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>record</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Single git record view. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Field strings. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="485" column="25"/>
+        <location file="Source/TITGitProcessor.h" line="532" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1aca82f8abf21936bad3405032bc24a345" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string_view</type>
@@ -3830,12 +3865,25 @@
           <declname>record</declname>
         </param>
         <briefdescription>
+<para>Extracts the trailing body section of <computeroutput>record</computeroutput> after its newline-terminated header fields. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>record</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Single git record view. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Body slice. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="486" column="29"/>
+        <location file="Source/TITGitProcessor.h" line="534" column="29"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a8917944d5781f279a3ff391aa589d229" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Properties</type>
@@ -3848,12 +3896,25 @@
           <declname>names</declname>
         </param>
         <briefdescription>
+<para>Deserializes one flat <computeroutput>names</computeroutput> token tuple from <computeroutput>records</computeroutput> back into a <computeroutput>jam::Properties</computeroutput> row. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>names</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Serialized record tokens. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reconstructed <computeroutput>Properties</computeroutput> node. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="487" column="28"/>
+        <location file="Source/TITGitProcessor.h" line="536" column="28"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a92092cc43744b0078f6210e13b2fb834" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3870,12 +3931,31 @@
           <declname>source</declname>
         </param>
         <briefdescription>
+<para>Replaces all children of <computeroutput>target</computeroutput> with the children of <computeroutput>source</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>target</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Destination tree.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>source</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Staged tree whose children move into <computeroutput>target</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="488" column="17"/>
+        <location file="Source/TITGitProcessor.h" line="538" column="17"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a6c4149742c78d62302b89e3cc26556cf" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::String</type>
@@ -3892,12 +3972,33 @@
           <declname>isCurrent</declname>
         </param>
         <briefdescription>
+<para>Formats human-readable tracking/ahead-behind summary text for a branch row. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fields</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parsed <computeroutput>for-each-ref</computeroutput> fields.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isCurrent</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><computeroutput>true</computeroutput> when this row is the checked-out branch. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Formatted detail label. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="489" column="24"/>
+        <location file="Source/TITGitProcessor.h" line="540" column="24"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1abe4dc438fce7f02caa96aa633d404377" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -3921,12 +4022,42 @@
           <declname>defaultValue</declname>
         </param>
         <briefdescription>
+<para>Evaluates ordered <computeroutput>(condition, value)</computeroutput> pairs and returns the value of the first matching condition. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>numEntries</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of candidate rules in <computeroutput>entries</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entries</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Ordered <computeroutput>(isMatch, value)</computeroutput> table. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>defaultValue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Fallback value returned when every condition is <computeroutput>false</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Matched integer value or <computeroutput>defaultValue</computeroutput>. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="492" column="16" bodyfile="Source/TITGitProcessor.h" bodystart="492" bodyend="498"/>
+        <location file="Source/TITGitProcessor.h" line="550" column="16" bodyfile="Source/TITGitProcessor.h" bodystart="550" bodyend="556"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a42c84d16740d873ac45ab48c87d914c5" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::pair&lt; int, int &gt;</type>
@@ -3939,12 +4070,25 @@
           <declname>entries</declname>
         </param>
         <briefdescription>
+<para>Sums integer added and deleted line counts across <computeroutput>entries</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entries</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parsed file deltas. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><computeroutput>(totalAdded, totalDeleted)</computeroutput> pair. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="512" column="22"/>
+        <location file="Source/TITGitProcessor.h" line="580" column="22"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a2512ed7e868b32f763e4945d5ffcde0b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::Array&lt; FileEntry &gt;</type>
@@ -3957,12 +4101,25 @@
           <declname>body</declname>
         </param>
         <briefdescription>
+<para>Parses combined <computeroutput>git diff --numstat</computeroutput> and <computeroutput>--raw</computeroutput>/<computeroutput>--name-status</computeroutput> <computeroutput>body</computeroutput> text into <computeroutput>FileEntry</computeroutput> records. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>body</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Raw git diff metadata block. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Array of parsed <computeroutput>FileEntry</computeroutput> structs. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="513" column="23"/>
+        <location file="Source/TITGitProcessor.h" line="582" column="23"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1a22f49ee59a1d0339402500dddec46e36" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::String</type>
@@ -4007,12 +4164,89 @@
           <declname>isIgnoreWhitespace</declname>
         </param>
         <briefdescription>
+<para>Builds the shell/git command line that renders the diff or full-file preview for <computeroutput>path</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>directory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Repo root.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>hash</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Commit SHA.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Repo-relative path.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isUnsaved</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Working-tree entry flag.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isUntracked</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Untracked file flag.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isCompare</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Compare-mode flag.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isDirty</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Compare-against-worktree flag.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isFullFile</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Full-file view flag.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isIgnoreWhitespace</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><computeroutput>-w</computeroutput> flag. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Preview shell command string. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="514" column="24"/>
+        <location file="Source/TITGitProcessor.h" line="584" column="24"/>
       </memberdef>
       <memberdef kind="function" id="class_t_i_t_git_processor_1afbee5babae530f7ca0c458fd21d0c913" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>jam::String</type>
@@ -4025,19 +4259,39 @@
           <declname>bytes</declname>
         </param>
         <briefdescription>
+<para>Formats a byte count into human-readable units (<computeroutput>B</computeroutput>, <computeroutput>KB</computeroutput>, <computeroutput>MB</computeroutput>). </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>bytes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>File size in bytes. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Formatted size label. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Source/TITGitProcessor.h" line="517" column="24"/>
+        <location file="Source/TITGitProcessor.h" line="588" column="24"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Executes git queries on a single-thread pool and streams foreground PTY commands into <computeroutput><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref></computeroutput>. </para>
+<para>Asynchronous Git query, diff-preview, and PTY command orchestrator streaming lock-free state records into <computeroutput><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref></computeroutput>. </para>
     </briefdescription>
     <detaileddescription>
-<para>Background jobs serialize commit, file, branch, conflict, rebase, and preview records through a lock-free <computeroutput>jam::ByteFIFO</computeroutput> (<computeroutput>records</computeroutput>) drained onto <computeroutput>TITModel::getProperties()</computeroutput> by <computeroutput><ref refid="class_t_i_t_git_processor_1a4989aca78ecf569e49e06d680d21a6fd" kindref="member">setRecords()</ref></computeroutput>. </para>
+<para>Running <computeroutput>git status</computeroutput>, <computeroutput>git log</computeroutput>, <computeroutput>git fetch</computeroutput>, and multi-step rebase or time-travel commands on the TUI thread freezes interactive navigation. <computeroutput><ref refid="class_t_i_t_git_processor" kindref="compound">TITGitProcessor</ref></computeroutput> splits repository work across dedicated background pools (<computeroutput>pool</computeroutput> for state refreshes, <computeroutput>fetchPool</computeroutput> for network fetches, and <computeroutput>queryPool</computeroutput> for commit/file/preview reads) while running user-visible mutations and ANSI diffs inside <computeroutput>RunProcessor</computeroutput> PTY chains (<computeroutput><ref refid="class_t_i_t_git_processor_1a04baf41fa78a7dca68edeed143bcb22f" kindref="member">console</ref></computeroutput>, <computeroutput><ref refid="class_t_i_t_git_processor_1a2e87526833d2adb3ae4b8cfb817b9bd7" kindref="member">patch</ref></computeroutput>, <computeroutput><ref refid="class_t_i_t_git_processor_1abd04df39a9e386d3cb73cf9a81b6d8b2" kindref="member">versions</ref></computeroutput>). Worker threads serialize results into the lock-free <computeroutput>records</computeroutput> <computeroutput>ByteFIFO</computeroutput>, and <computeroutput><ref refid="class_t_i_t_git_processor_1a4989aca78ecf569e49e06d680d21a6fd" kindref="member">setRecords()</ref></computeroutput> drains them atomically onto <computeroutput><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref></computeroutput> on the message thread.</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal"><ref refid="class_t_i_t_git_processor_1a2943f00a02e54a312afae0c00ae45082" kindref="member">TITGitProcessor</ref><sp/>gitProcessor;</highlight></codeline>
+<codeline><highlight class="normal">gitProcessor.<ref refid="class_t_i_t_git_processor_1a740d9ea67547565915ba6686ef190106" kindref="member">prepare</ref>();</highlight></codeline>
+<codeline><highlight class="normal">gitProcessor.<ref refid="class_t_i_t_git_processor_1aee53867a7dbe69d3d55ae79e87df0d21" kindref="member">update</ref>();</highlight></codeline>
+</programlisting></para>
+<para><simplesect kind="see"><para><ref refid="class_t_i_t_model" kindref="compound">TITModel</ref>, jam::RunProcessor </para>
+</simplesect>
+</para>
     </detaileddescription>
     <inheritancegraph>
       <node id="1">
@@ -4061,13 +4315,12 @@
         <label>jam::AsyncUpdater</label>
       </node>
     </collaborationgraph>
-    <location file="Source/TITGitProcessor.h" line="18" column="1" bodyfile="Source/TITGitProcessor.h" bodystart="19" bodyend="581"/>
+    <location file="Source/TITGitProcessor.h" line="30" column="1" bodyfile="Source/TITGitProcessor.h" bodystart="31" bodyend="627"/>
     <listofallmembers>
       <member refid="class_t_i_t_git_processor_1ac8628108655aa76be55039dbbfe13ca0" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>activeCommandLine</name></member>
       <member refid="class_t_i_t_git_processor_1a60ff1378aaa401930d618c77748de675" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>addBranch</name></member>
       <member refid="class_t_i_t_git_processor_1aeb911e104f97e39bccafb0ad5f8bcd8e" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>addCommits</name></member>
       <member refid="class_t_i_t_git_processor_1a49b7f02a99fc5c1cee3cf964e6cb0571" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>addConflictFile</name></member>
-      <member refid="class_t_i_t_git_processor_1a8270dbbbeba5c9ce39da00d9fb3293d1" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>addedField</name></member>
       <member refid="class_t_i_t_git_processor_1aca7a8023d286e7be285ef9c4b291b777" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>addFileEntries</name></member>
       <member refid="class_t_i_t_git_processor_1a93664923abe33d72b0b270b72e676b5d" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>addFiles</name></member>
       <member refid="class_t_i_t_git_processor_1a2dd9d02ab8fa32c56c12890ac9db1568" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>addJob</name></member>
@@ -4075,25 +4328,12 @@
       <member refid="class_t_i_t_git_processor_1a4325e051b8cf5adfa7fdb5548fd98cea" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>addSshConfig</name></member>
       <member refid="class_t_i_t_git_processor_1ac0883a7de47d38256eb7c9ca5e3b659b" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>addSshKey</name></member>
       <member refid="class_t_i_t_git_processor_1a0402ecff702adbe77a88cfe5d404e816" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>addUnsavedChanges</name></member>
-      <member refid="class_t_i_t_git_processor_1a8d50c2a160195b6ad1ec59a9ea171a6e" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>authorField</name></member>
-      <member refid="class_t_i_t_git_processor_1a7245679c285e270627962dc5406e3e5f" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>authorLogField</name></member>
-      <member refid="class_t_i_t_git_processor_1a2eab6a743b13a07c72172471b8b1d7bd" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>bodyField</name></member>
-      <member refid="class_t_i_t_git_processor_1a2ac3055a3e03afc992b16fab63c58877" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>branchLine</name></member>
       <member refid="class_t_i_t_git_processor_1a60f20bc9a0a2c27cb32e2ccf6b599e51" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>cancel</name></member>
-      <member refid="class_t_i_t_git_processor_1a7dce928addfadb5dc6a5b5481871bb69" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>childLevel</name></member>
-      <member refid="class_t_i_t_git_processor_1a7552e3d936738a6cbe185e1ef3c89c15" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>commitDateField</name></member>
       <member refid="class_t_i_t_git_processor_1a04baf41fa78a7dca68edeed143bcb22f" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>console</name></member>
-      <member refid="class_t_i_t_git_processor_1a79ea003f72e656b70d85d1959d0a2ea7" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>currentField</name></member>
-      <member refid="class_t_i_t_git_processor_1a8d5312a72ba4f94b7032287147e535d1" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>dateField</name></member>
-      <member refid="class_t_i_t_git_processor_1ab08ba62e927dfb40f5ba1125ad7b3a1f" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>deletedField</name></member>
       <member refid="class_t_i_t_git_processor_1a8061eb76e70ff7280886639ae41215b3" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>directoryAttachment</name></member>
       <member refid="class_t_i_t_git_processor_1aaf5fc76ada5dcc4ed3da12aa0cd468b6" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>directoryGeneration</name></member>
-      <member refid="class_t_i_t_git_processor_1a60639ec696d650b664fa1391a1be3e57" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>emailField</name></member>
       <member refid="class_t_i_t_git_processor_1aa969c427ca2365e199ba0c15f39c5d59" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>feedCompletion</name></member>
       <member refid="class_t_i_t_git_processor_1ac5d405ffb30064ff06c3b94e5afa6a0c" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>fetchPool</name></member>
-      <member refid="class_t_i_t_git_processor_1ae02071755ddd4bc7895bb75980c18b60" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>firstRowName</name></member>
-      <member refid="class_t_i_t_git_processor_1adf38fc8d37ffa9acc14718856ed8b3d1" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>firstStage</name></member>
-      <member refid="class_t_i_t_git_processor_1a3ac648ff201dfd8dc8e46d2699a02cdb" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>firstStageHashField</name></member>
       <member refid="class_t_i_t_git_processor_1adbbbaccdbe62409b149cbe9da2e9560d" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>flushRecords</name></member>
       <member refid="class_t_i_t_git_processor_1a78e1271381a415da0e075b143d622080" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>formatText</name></member>
       <member refid="class_t_i_t_git_processor_1a2332891597eb1e5aef20912f05ceccd3" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>getArguments</name></member>
@@ -4141,7 +4381,7 @@
       <member refid="class_t_i_t_git_processor_1aa5c09c1346d76318501dbe7b12173dba" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>getReturnLines</name></member>
       <member refid="class_t_i_t_git_processor_1ae41a7d4a21a2af90e4b07347a5b76402" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>getReturnMergeLines</name></member>
       <member refid="class_t_i_t_git_processor_1a40926767eeba9aaa9e89a3f0838b446a" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>getRewindLines</name></member>
-      <member refid="class_t_i_t_git_processor_1aedee3b6b4077027ec1ce36323f59489f" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>getSeparator</name></member>
+      <member refid="class_t_i_t_git_processor_1a18e4cdc52bc0a3270c0a92476148386f" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>getSeparator</name></member>
       <member refid="class_t_i_t_git_processor_1a77995fe82d3b57881d478ac0a5f3695e" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>getShortHash</name></member>
       <member refid="class_t_i_t_git_processor_1afbee5babae530f7ca0c458fd21d0c913" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>getSizeText</name></member>
       <member refid="class_t_i_t_git_processor_1a4c26bc6bbc7c43993ae44cfd99f04225" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>getSplitDiff</name></member>
@@ -4152,32 +4392,17 @@
       <member refid="class_t_i_t_git_processor_1ae830ff3314664654692978e0769db1e7" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>getUpstream</name></member>
       <member refid="class_t_i_t_git_processor_1ab73f0d39d8e8b02cd5189149690d0267" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>gitTag</name></member>
       <member refid="class_t_i_t_git_processor_1a6ae591e62a3041c36d16ab62980bb255" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>handleAsyncUpdate</name></member>
-      <member refid="class_t_i_t_git_processor_1a54766fca9b48be8255b7f2d4e277cc17" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>hashField</name></member>
       <member refid="class_t_i_t_git_processor_1a4b63c50d570628c62e09d44a4979480b" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>hasSshKey</name></member>
       <member refid="class_t_i_t_git_processor_1ac2896913e04b733f7afbcb1eb2637fef" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>isValidBranchName</name></member>
       <member refid="class_t_i_t_git_processor_1a16a3bae2277fb6c5790743f1874256c7" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>isValidUrl</name></member>
-      <member refid="class_t_i_t_git_processor_1a541495752d5a13e2683c056972c91fd0" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>levelName</name></member>
-      <member refid="class_t_i_t_git_processor_1a928851f794e7551d309b01d0998c6ee3" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>lineEnding</name></member>
-      <member refid="class_t_i_t_git_processor_1a958a5628f1aa5b60702a1cf0624b0e3e" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>maxPreviewBytes</name></member>
-      <member refid="class_t_i_t_git_processor_1a8a580e6b81b6b25f9cf82c590045e720" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>maxPreviewLines</name></member>
-      <member refid="class_t_i_t_git_processor_1ab4bc33603f5f81d2f484e6d9d69aac59" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>maxRecordsPerTick</name></member>
-      <member refid="class_t_i_t_git_processor_1a81c9fb966976d07419754fcb02f1a8ed" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>messageField</name></member>
       <member refid="class_t_i_t_git_processor_1a098b3688a930ac2c7fc028880c1fa3fe" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>model</name></member>
       <member refid="class_t_i_t_git_processor_1ac447b10e772eb698f979ebc3064a2513" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>moveRebaseCommit</name></member>
-      <member refid="class_t_i_t_git_processor_1ab8657dd6892bf5b99219abfef1a2d1c7" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>nameField</name></member>
-      <member refid="class_t_i_t_git_processor_1afcdf13657ed50c571a4dd9901c276cb3" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>namesPerRow</name></member>
       <member refid="class_t_i_t_git_processor_1a2635d74e0664f10504f52d612bb89a14" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>noVersion</name></member>
-      <member refid="class_t_i_t_git_processor_1a623cd5d830045cec773963032a07cb29" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>numCommitFields</name></member>
-      <member refid="class_t_i_t_git_processor_1a5d878b7eafec227e6f2241b563b2b2eb" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>numCountFields</name></member>
       <member refid="class_t_i_t_git_processor_1a3f25c1b2806d21893e236b7c6bbf120d" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>numVersions</name></member>
-      <member refid="class_t_i_t_git_processor_1a02c956fc06a9b8e25d7c0b9eeff49893" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>originalHeadLine</name></member>
-      <member refid="class_t_i_t_git_processor_1a0d1222de2bb1edf15e84e14857683dff" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>parentsField</name></member>
       <member refid="class_t_i_t_git_processor_1a2e87526833d2adb3ae4b8cfb817b9bd7" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>patch</name></member>
-      <member refid="class_t_i_t_git_processor_1af0520421a3c49fc0b10f2d048e48f636" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>pathField</name></member>
       <member refid="class_t_i_t_git_processor_1aead82c98e226d46098bc536816171f00" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>pendingCommandLines</name></member>
       <member refid="class_t_i_t_git_processor_1a71521faa19b18b519c54bef4cf47ec4b" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>pendingFallbackCommandLines</name></member>
       <member refid="class_t_i_t_git_processor_1afe6af3ac4e6cb11fa562e6987d60efa6" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>pendingRecords</name></member>
-      <member refid="class_t_i_t_git_processor_1a3ac30ae27cadcf36f0826b372b34de12" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>pinnedHashLine</name></member>
       <member refid="class_t_i_t_git_processor_1abbdc6b41605daa3eef0f61a38bd6ac48" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>pool</name></member>
       <member refid="class_t_i_t_git_processor_1a740d9ea67547565915ba6686ef190106" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>prepare</name></member>
       <member refid="class_t_i_t_git_processor_1a2ee9bf68aa3700ae9e430dba123f71b4" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>previewRequestId</name></member>
@@ -4194,12 +4419,8 @@
       <member refid="class_t_i_t_git_processor_1aff9cdcf196828d1aa803912d1fb4c27b" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>readIncomingOutgoing</name></member>
       <member refid="class_t_i_t_git_processor_1a45a70860f5a5344a44e0409e04896be2" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>readRebase</name></member>
       <member refid="class_t_i_t_git_processor_1a54d72f250c525bc639345781ef1b4199" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>readVersions</name></member>
-      <member refid="class_t_i_t_git_processor_1a6e150cc97d3a2caf49b3cf6ec82898ea" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>recordLevel</name></member>
       <member refid="class_t_i_t_git_processor_1a1efb6f873f740f603cfce8ebc9efc7d6" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>records</name></member>
-      <member refid="class_t_i_t_git_processor_1a6881df1a36415797821147e3b91f5def" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>recordsCapacity</name></member>
-      <member refid="class_t_i_t_git_processor_1a197b2c7557c5db98ae5f7e0131aac24d" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>refsField</name></member>
       <member refid="class_t_i_t_git_processor_1a8732557e345541da03c9be7cddd21041" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>registerFeedCompletion</name></member>
-      <member refid="class_t_i_t_git_processor_1a7e58e1405075535cb21935822df597a7" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>relativeDateField</name></member>
       <member refid="class_t_i_t_git_processor_1a5699fe0468a1754962a2467f08da947e" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>removeStaleMarkers</name></member>
       <member refid="class_t_i_t_git_processor_1a88baf1fa84b0bed5457d6237204e92bc" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>run</name></member>
       <member refid="class_t_i_t_git_processor_1abcd257d67e1492a205606161d1f40ba0" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>runNextCommandLine</name></member>
@@ -4212,9 +4433,10 @@
       <member refid="class_t_i_t_git_processor_1ab0f60641125fe914daa575ce1c70fd57" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>setGit</name></member>
       <member refid="class_t_i_t_git_processor_1a4256c05e2efca0fb0e032e006190ec3e" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>setGitIgnore</name></member>
       <member refid="class_t_i_t_git_processor_1ae1e829c06aa55476206025bcf3fffc44" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>setLfsRows</name></member>
+      <member refid="class_t_i_t_git_processor_1a8658eae14f91bafc29666f696fab576b" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>setLoadedCommitFiles</name></member>
       <member refid="class_t_i_t_git_processor_1ae9388cf8d5e8a5d34d4507691f09f182" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>setMarker</name></member>
       <member refid="class_t_i_t_git_processor_1a61aa582231b373f3b5c452c0a85f2253" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>setProtocolRows</name></member>
-      <member refid="class_t_i_t_git_processor_1abc95a9635d301072e5eea63cfac3d4b7" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>setRebaseAction</name></member>
+      <member refid="class_t_i_t_git_processor_1ae1d8225c7adf76dfc25f59e921b7d42c" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>setRebaseAction</name></member>
       <member refid="class_t_i_t_git_processor_1a9633712d7bcc8011ed1d1cab2b81df0b" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>setRebaseFiles</name></member>
       <member refid="class_t_i_t_git_processor_1a7489d0bcb48b01e9c024944a618974cc" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>setRebaseMessage</name></member>
       <member refid="class_t_i_t_git_processor_1a4989aca78ecf569e49e06d680d21a6fd" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>setRecords</name></member>
@@ -4222,23 +4444,12 @@
       <member refid="class_t_i_t_git_processor_1a3c69c185e7e2e73714491b3a877465f8" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>setRepositoryGit</name></member>
       <member refid="class_t_i_t_git_processor_1aeb51a19cf33f8dce0209415558b934de" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>setShellExit</name></member>
       <member refid="class_t_i_t_git_processor_1aa6abfda6743cdff821769c7606645612" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>setTimeline</name></member>
-      <member refid="class_t_i_t_git_processor_1aee81cc110a846c4d06ebdd1e6e88bda0" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>shortHashField</name></member>
-      <member refid="class_t_i_t_git_processor_1a5d3708c6c9b0b7e1b1ed0a39633caf66" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>shortHashLogField</name></member>
-      <member refid="class_t_i_t_git_processor_1a44037d223ce4d62d87c50b0bb108deef" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>shutdownTimeoutMs</name></member>
-      <member refid="class_t_i_t_git_processor_1aae6ffe079e82c3aca1069328ffcd819c" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>stashLine</name></member>
       <member refid="class_t_i_t_git_processor_1ae52a050ef225945992ad5fcb11c7471e" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>storeValue</name></member>
       <member refid="class_t_i_t_git_processor_1a3955cc8cd7c107ac50924198e3690cb3" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>storeValue</name></member>
-      <member refid="class_t_i_t_git_processor_1a8fbbed24065d04cfa136806f4fdbcc68" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>subjectField</name></member>
-      <member refid="class_t_i_t_git_processor_1ac836029bad17b3ee07ff040ad35fedca" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>subjectLogField</name></member>
       <member refid="class_t_i_t_git_processor_1a099317f2f20ae248c0ba371a85680a36" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>threadCount</name></member>
       <member refid="class_t_i_t_git_processor_1a2943f00a02e54a312afae0c00ae45082" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>TITGitProcessor</name></member>
       <member refid="class_t_i_t_git_processor_1a469fc7d0f43efe9f7ac06de314c5fc76" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>titTag</name></member>
-      <member refid="class_t_i_t_git_processor_1a77937bbb57d3277dab4a8a033167eb55" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>trackField</name></member>
-      <member refid="class_t_i_t_git_processor_1a034058679fe1434ed43a227bc4dd5991" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>typeName</name></member>
-      <member refid="class_t_i_t_git_processor_1af9d977f3dbb325fc580bdef36957cc66" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>unmergedPathField</name></member>
       <member refid="class_t_i_t_git_processor_1aee53867a7dbe69d3d55ae79e87df0d21" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>update</name></member>
-      <member refid="class_t_i_t_git_processor_1a032179cb96c647cf8a85dfec6d843c33" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>upstreamField</name></member>
-      <member refid="class_t_i_t_git_processor_1a1afa2d7e1795e68fe2aa0bced1407020" prot="private" virt="non-virtual"><scope>TITGitProcessor</scope><name>valueField</name></member>
       <member refid="class_t_i_t_git_processor_1abd04df39a9e386d3cb73cf9a81b6d8b2" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>versions</name></member>
       <member refid="class_t_i_t_git_processor_1afcf17eec582e626053bb2b86997ca46d" prot="public" virt="non-virtual"><scope>TITGitProcessor</scope><name>~TITGitProcessor</name></member>
     </listofallmembers>

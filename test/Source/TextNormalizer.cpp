@@ -1,6 +1,12 @@
 #include "TextNormalizer.h"
 #include "generated/ProjectInfo.h"
 
+#if JAM_WINDOWS
+#include <windows.h>
+#endif
+
+static constexpr std::string_view caseToken { "<CASE>" };
+
 static bool isBannerLine (std::string_view line) noexcept
 {
     static constexpr std::string_view bannerGlyphRun { "\xe2\x96\x91\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88\xe2\x96\x88" };
@@ -35,85 +41,96 @@ static jam::String getTrimmedLeadingBlankLines (std::string_view text)
     return {};
 }
 
-static size_t countDigits (std::string_view text, size_t pos, size_t maxCount) noexcept
+static constexpr size_t monthPrefixLength { 4 };
+static constexpr size_t yearDigits { 4 };
+
+static size_t countDigits (std::string_view text, size_t position, size_t maxCount) noexcept
 {
     size_t count { 0 };
 
-    while (pos + count < text.size() and count < maxCount and jam::Codec::Ascii::isDigit (text.at (pos + count)))
+    while (position + count < text.size() and count < maxCount and jam::Codec::Ascii::isDigit (text.at (position + count)))
         ++count;
 
     return count;
 }
 
-static bool matchesMonthPrefix (std::string_view text, size_t pos) noexcept
+static bool matchesMonthPrefix (std::string_view text, size_t position) noexcept
 {
     static constexpr std::array<std::string_view, 12> monthPrefixes {
         "Jan ", "Feb ", "Mar ", "Apr ", "May ", "Jun ",
         "Jul ", "Aug ", "Sep ", "Oct ", "Nov ", "Dec "
     };
-    static constexpr size_t prefixLength { 4 };
 
-    return std::any_of (monthPrefixes.begin(), monthPrefixes.end(), [text, pos] (std::string_view prefix)
+    return std::any_of (monthPrefixes.begin(), monthPrefixes.end(), [text, position] (std::string_view prefix)
     {
-        return text.substr (pos, prefixLength).compare (prefix) == 0;
+        return text.substr (position, monthPrefixLength).compare (prefix) == 0;
     });
 }
 
-static bool matchesYearDigits (std::string_view text, size_t pos) noexcept
+static bool matchesYearDigits (std::string_view text, size_t position) noexcept
 {
-    static constexpr size_t yearDigits { 4 };
-    return pos + yearDigits <= text.size() and countDigits (text, pos, yearDigits) == yearDigits;
+    return position + yearDigits <= text.size() and countDigits (text, position, yearDigits) == yearDigits;
 }
 
-static jam::String replaceVersionCommit (const jam::String& text)
+static jam::String replaceVersionCommit (std::string_view text)
 {
     static constexpr std::string_view productPrefix { "tit " };
     static constexpr std::string_view openParen { " (" };
     static constexpr std::string_view commitToken { "<commit>)" };
 
     const jam::String versionPrefix { jam::String { productPrefix } + ProjectInfo::versionString + openParen };
-    const std::string_view view { text };
-    const size_t start { view.find (versionPrefix) };
+    const size_t start { text.find (versionPrefix) };
 
-    if (start == std::string_view::npos)
-        return text;
+    if (start != std::string_view::npos)
+    {
+        const size_t valueStart { start + versionPrefix.size() };
+        const size_t closeParen { text.find (static_cast<char> (Chars::closeParen), valueStart) };
 
-    const size_t valueStart { start + versionPrefix.size() };
-    const size_t closeParen { view.find (static_cast<char> (Chars::closeParen), valueStart) };
+        if (closeParen != std::string_view::npos)
+        {
+            jam::String result {};
+            result += text.substr (0, valueStart);
+            result += commitToken;
+            result += text.substr (closeParen + 1);
+            return result;
+        }
+    }
 
-    if (closeParen == std::string_view::npos)
-        return text;
-
-    jam::String result;
-    result += view.substr (0, valueStart);
-    result += commitToken;
-    result += view.substr (closeParen + 1);
-    return result;
+    return jam::String { text };
 }
 
-static size_t getTimestampLength (std::string_view text, size_t pos) noexcept
+static size_t getTimestampLength (std::string_view text, size_t position) noexcept
 {
     static constexpr size_t timestampLength { 16 };
-    static constexpr size_t yearDigits { 4 };
     static constexpr size_t pairDigits { 2 };
+    static constexpr size_t firstDashOffset { 4 };
+    static constexpr size_t monthOffset { 5 };
+    static constexpr size_t secondDashOffset { 7 };
+    static constexpr size_t dayOffset { 8 };
+    static constexpr size_t spaceOffset { 10 };
+    static constexpr size_t hourOffset { 11 };
+    static constexpr size_t colonOffset { 13 };
+    static constexpr size_t minuteOffset { 14 };
+    static constexpr char dateSeparator { '-' };
+    static constexpr char timeSeparator { ':' };
 
-    if (pos + timestampLength > text.size())
+    if (position + timestampLength > text.size())
         return 0;
 
-    const bool shapeOk { countDigits (text, pos, yearDigits) == yearDigits
-                         and text.at (pos + 4) == '-'
-                         and countDigits (text, pos + 5, pairDigits) == pairDigits
-                         and text.at (pos + 7) == '-'
-                         and countDigits (text, pos + 8, pairDigits) == pairDigits
-                         and text.at (pos + 10) == ' '
-                         and countDigits (text, pos + 11, pairDigits) == pairDigits
-                         and text.at (pos + 13) == ':'
-                         and countDigits (text, pos + 14, pairDigits) == pairDigits };
+    const bool shapeOk { countDigits (text, position, yearDigits) == yearDigits
+                         and text.at (position + firstDashOffset) == dateSeparator
+                         and countDigits (text, position + monthOffset, pairDigits) == pairDigits
+                         and text.at (position + secondDashOffset) == dateSeparator
+                         and countDigits (text, position + dayOffset, pairDigits) == pairDigits
+                         and text.at (position + spaceOffset) == static_cast<char> (Chars::space)
+                         and countDigits (text, position + hourOffset, pairDigits) == pairDigits
+                         and text.at (position + colonOffset) == timeSeparator
+                         and countDigits (text, position + minuteOffset, pairDigits) == pairDigits };
 
     return shapeOk ? timestampLength : 0;
 }
 
-static size_t getRelativeAgeLength (std::string_view text, size_t pos) noexcept
+static size_t getRelativeAgeLength (std::string_view text, size_t position) noexcept
 {
     static constexpr std::string_view justNowToken { "just now" };
     static constexpr std::array<std::string_view, 14> ageSuffixes {
@@ -133,15 +150,15 @@ static size_t getRelativeAgeLength (std::string_view text, size_t pos) noexcept
         " year ago"
     };
 
-    if (text.substr (pos, justNowToken.size()).compare (justNowToken) == 0)
+    if (text.substr (position, justNowToken.size()).compare (justNowToken) == 0)
         return justNowToken.size();
 
-    const size_t digitCount { countDigits (text, pos, text.size() - pos) };
+    const size_t digitCount { countDigits (text, position, text.size() - position) };
 
     if (digitCount == 0)
         return 0;
 
-    const size_t digitsEnd { pos + digitCount };
+    const size_t digitsEnd { position + digitCount };
 
     for (const auto suffix : ageSuffixes)
     {
@@ -152,23 +169,21 @@ static size_t getRelativeAgeLength (std::string_view text, size_t pos) noexcept
     return 0;
 }
 
-static size_t getMonthDateLength (std::string_view text, size_t pos) noexcept
+static size_t getMonthDateLength (std::string_view text, size_t position) noexcept
 {
-    static constexpr size_t prefixLength { 4 };
     static constexpr size_t maxDayDigits { 2 };
     static constexpr std::string_view yearSeparator { ", " };
-    static constexpr size_t yearDigits { 4 };
 
-    if (not matchesMonthPrefix (text, pos))
+    if (not matchesMonthPrefix (text, position))
         return 0;
 
-    const size_t dayDigits { countDigits (text, pos + prefixLength, maxDayDigits) };
-    const size_t sepPos { pos + prefixLength + dayDigits };
+    const size_t dayDigits { countDigits (text, position + monthPrefixLength, maxDayDigits) };
+    const size_t separatorPosition { position + monthPrefixLength + dayDigits };
 
     if (dayDigits > 0
-        and text.substr (sepPos, yearSeparator.size()).compare (yearSeparator) == 0
-        and matchesYearDigits (text, sepPos + yearSeparator.size()))
-        return (sepPos + yearSeparator.size() + yearDigits) - pos;
+        and text.substr (separatorPosition, yearSeparator.size()).compare (yearSeparator) == 0
+        and matchesYearDigits (text, separatorPosition + yearSeparator.size()))
+        return (separatorPosition + yearSeparator.size() + yearDigits) - position;
 
     return 0;
 }
@@ -176,7 +191,7 @@ static size_t getMonthDateLength (std::string_view text, size_t pos) noexcept
 static jam::String replaceDates (std::string_view text)
 {
     static constexpr std::string_view dateToken { "<DATE>" };
-    jam::String result;
+    jam::String result {};
     size_t cursor { 0 };
 
     while (cursor < text.size())
@@ -200,37 +215,32 @@ static jam::String replaceDates (std::string_view text)
     return result;
 }
 
-static bool consumeBannerLine (std::string_view line, jam::String& result, jam::String& pendingBlank)
-{
-    if (isBannerLine (line))
-    {
-        pendingBlank.clear();
-        return true;
-    }
-
-    if (isBlankLine (line) and pendingBlank.isEmpty())
-        pendingBlank = line;
-    else
-    {
-        result += pendingBlank;
-        pendingBlank.clear();
-        result += line;
-    }
-
-    return false;
-}
-
 jam::String TextNormalizer::getWithoutBanners (std::string_view text)
 {
-    jam::String result;
-    jam::String pendingBlank;
+    jam::String result {};
+    jam::String pendingBlank {};
     bool removedAny { false };
     size_t lineStart { 0 };
 
     while (lineStart < text.size())
     {
         const size_t lineEnd { findNextLineEnd (text, lineStart) };
-        removedAny = consumeBannerLine (text.substr (lineStart, lineEnd - lineStart), result, pendingBlank) or removedAny;
+        const std::string_view line { text.substr (lineStart, lineEnd - lineStart) };
+
+        if (isBannerLine (line))
+        {
+            pendingBlank.clear();
+            removedAny = true;
+        }
+        else if (isBlankLine (line) and pendingBlank.isEmpty())
+            pendingBlank = line;
+        else
+        {
+            result += pendingBlank;
+            pendingBlank.clear();
+            result += line;
+        }
+
         lineStart = lineEnd;
     }
 
@@ -245,7 +255,6 @@ jam::String TextNormalizer::getNormalized (std::string_view text,
                                            const jam::Strings& shortHashes)
 {
     static constexpr std::string_view homeToken { "<HOME>" };
-    static constexpr std::string_view caseToken { "<CASE>" };
     static constexpr std::string_view longHashToken { "<HASH40>" };
     static constexpr std::string_view shortHashToken { "<HASH7>" };
 
@@ -264,11 +273,186 @@ jam::String TextNormalizer::getNormalized (std::string_view text,
     return normalized;
 }
 
+static std::string_view getIconPrefix (std::string_view content) noexcept
+{
+    static constexpr std::array<std::string_view, 2> iconPrefixes {
+        "\xf0\x9f\x93\x81 ",
+        "\xf0\x9f\x94\x97 "
+    };
+
+    for (const auto prefix : iconPrefixes)
+    {
+        if (content.size() >= prefix.size() and content.substr (0, prefix.size()).compare (prefix) == 0)
+            return prefix;
+    }
+
+    return {};
+}
+
+static size_t findHeaderBadgeStart (std::string_view content, size_t prefixSize) noexcept
+{
+    static constexpr std::string_view gapToken { "  " };
+    const size_t gapPos { content.find (gapToken, prefixSize) };
+
+    if (gapPos != std::string_view::npos)
+    {
+        const std::string_view leftSegment { content.substr (prefixSize, gapPos - prefixSize) };
+        const bool isPathSegment { leftSegment.find (static_cast<char> (Chars::slash)) != std::string_view::npos
+                                   or leftSegment.find (static_cast<char> (Chars::backslash)) != std::string_view::npos
+                                   or leftSegment.find (caseToken) != std::string_view::npos };
+
+        if (isPathSegment)
+        {
+            size_t badgeStart { gapPos };
+
+            while (badgeStart < content.size() and content.at (badgeStart) == static_cast<char> (Chars::space))
+                ++badgeStart;
+
+            return badgeStart;
+        }
+    }
+
+    return std::string_view::npos;
+}
+
+static bool isBrailleLine (std::string_view line) noexcept
+{
+    static constexpr uint8_t brailleLeadByte { 0xe2u };
+    static constexpr uint8_t brailleSecondMin { 0xa0u };
+    static constexpr uint8_t brailleSecondMax { 0xa3u };
+    static constexpr uint8_t brailleThirdMin { 0x80u };
+    static constexpr uint8_t brailleThirdMax { 0xbfu };
+    static constexpr size_t brailleSequenceLength { 3 };
+
+    for (size_t index { 0 }; index + brailleSequenceLength <= line.size(); ++index)
+    {
+        const uint8_t first { static_cast<uint8_t> (line.at (index)) };
+        const uint8_t second { static_cast<uint8_t> (line.at (index + 1)) };
+        const uint8_t third { static_cast<uint8_t> (line.at (index + 2)) };
+
+        if (first == brailleLeadByte
+            and second >= brailleSecondMin and second <= brailleSecondMax
+            and third >= brailleThirdMin and third <= brailleThirdMax)
+            return true;
+    }
+
+    return false;
+}
+
+static size_t findCsiSgrEnd (std::string_view text, size_t start) noexcept
+{
+    static constexpr size_t csiPrefixLength { 2 };
+    size_t end { start };
+
+    if (start + csiPrefixLength <= text.size()
+        and text.at (start) == static_cast<char> (Chars::escapeCharacter)
+        and text.at (start + 1) == static_cast<char> (Chars::openBracket))
+    {
+        size_t scan { start + csiPrefixLength };
+
+        while (scan < text.size()
+               and (jam::Codec::Ascii::isDigit (text.at (scan)) or text.at (scan) == static_cast<char> (Chars::semicolon)))
+            ++scan;
+
+        if (scan < text.size() and text.at (scan) == static_cast<char> (Chars::lowerM))
+            end = scan + 1;
+    }
+
+    return end;
+}
+
+static jam::String stripSgrSequences (std::string_view text)
+{
+    jam::String stripped {};
+    size_t cursor { 0 };
+
+    while (cursor < text.size())
+    {
+        const size_t sequenceEnd { findCsiSgrEnd (text, cursor) };
+
+        if (sequenceEnd > cursor)
+            cursor = sequenceEnd;
+        else
+        {
+            stripped.pushBack (text.at (cursor));
+            ++cursor;
+        }
+    }
+
+    return stripped;
+}
+
+static jam::String getPrecomposed (std::string_view text)
+{
+#if JAM_WINDOWS
+    const auto wide { jam::Codec::Utf16::toWideString (text) };
+
+    if (not wide.empty())
+    {
+        const int foldedSize { FoldStringW (MAP_PRECOMPOSED, wide.data(), static_cast<int> (wide.size()), nullptr, 0) };
+        EXPECT (foldedSize > 0);
+
+        if (foldedSize > 0)
+        {
+            jam::Array<wchar_t> folded {};
+            folded.resize (foldedSize);
+            const int written { FoldStringW (MAP_PRECOMPOSED, wide.data(), static_cast<int> (wide.size()), folded.data(), foldedSize) };
+            EXPECT (written > 0);
+
+            if (written > 0)
+                return jam::Codec::Utf16::fromWideString (std::wstring_view { folded.data(), static_cast<size_t> (written) });
+        }
+    }
+#endif
+
+    return jam::String { text };
+}
+
+static jam::String getNormalizedComparisonLine (std::string_view line)
+{
+    static constexpr std::string_view pathToken { "<PATH>" };
+    const bool hasNewline { not line.empty() and line.at (line.size() - 1) == static_cast<char> (Chars::newline) };
+    const std::string_view content { hasNewline ? line.substr (0, line.size() - 1) : line };
+    const std::string_view iconPrefix { getIconPrefix (content) };
+    const size_t badgeStart { iconPrefix.empty() ? std::string_view::npos : findHeaderBadgeStart (content, iconPrefix.size()) };
+
+    if (badgeStart != std::string_view::npos)
+    {
+        jam::String normalized {};
+        normalized += iconPrefix;
+        normalized += pathToken;
+        normalized.pushBack (static_cast<char> (Chars::space));
+        normalized += content.substr (badgeStart);
+
+        if (hasNewline)
+            normalized.pushBack (static_cast<char> (Chars::newline));
+
+        return normalized;
+    }
+
+    return isBrailleLine (line) ? stripSgrSequences (line) : jam::String { line };
+}
+
+jam::String TextNormalizer::getNormalizedForComparison (std::string_view text)
+{
+    jam::String result {};
+    size_t lineStart { 0 };
+
+    while (lineStart < text.size())
+    {
+        const size_t lineEnd { findNextLineEnd (text, lineStart) };
+        result += getNormalizedComparisonLine (text.substr (lineStart, lineEnd - lineStart));
+        lineStart = lineEnd;
+    }
+
+    return getPrecomposed (result);
+}
+
 int TextNormalizer::findFirstDifferingLine (std::string_view left, std::string_view right) noexcept
 {
     int lineNumber { 1 };
     size_t index { 0 };
-    const size_t minSize { left.size() < right.size() ? left.size() : right.size() };
+    const size_t minSize { jam::findMinimum (left.size(), right.size()) };
 
     while (index < minSize and left.at (index) == right.at (index))
     {

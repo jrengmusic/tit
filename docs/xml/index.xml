@@ -253,50 +253,6 @@
     <member refid="class_t_i_t_git_processor_1abd04df39a9e386d3cb73cf9a81b6d8b2" kind="variable"><name>versions</name></member>
     <member refid="class_t_i_t_git_processor_1a099317f2f20ae248c0ba371a85680a36" kind="variable"><name>threadCount</name></member>
     <member refid="class_t_i_t_git_processor_1ac5e95adb7a2925cfabc901a64c5155da" kind="variable"><name>queryThreadCount</name></member>
-    <member refid="class_t_i_t_git_processor_1a2ac3055a3e03afc992b16fab63c58877" kind="variable"><name>branchLine</name></member>
-    <member refid="class_t_i_t_git_processor_1a02c956fc06a9b8e25d7c0b9eeff49893" kind="variable"><name>originalHeadLine</name></member>
-    <member refid="class_t_i_t_git_processor_1aae6ffe079e82c3aca1069328ffcd819c" kind="variable"><name>stashLine</name></member>
-    <member refid="class_t_i_t_git_processor_1a3ac30ae27cadcf36f0826b372b34de12" kind="variable"><name>pinnedHashLine</name></member>
-    <member refid="class_t_i_t_git_processor_1a6881df1a36415797821147e3b91f5def" kind="variable"><name>recordsCapacity</name></member>
-    <member refid="class_t_i_t_git_processor_1a958a5628f1aa5b60702a1cf0624b0e3e" kind="variable"><name>maxPreviewBytes</name></member>
-    <member refid="class_t_i_t_git_processor_1a8a580e6b81b6b25f9cf82c590045e720" kind="variable"><name>maxPreviewLines</name></member>
-    <member refid="class_t_i_t_git_processor_1a6e150cc97d3a2caf49b3cf6ec82898ea" kind="variable"><name>recordLevel</name></member>
-    <member refid="class_t_i_t_git_processor_1a7dce928addfadb5dc6a5b5481871bb69" kind="variable"><name>childLevel</name></member>
-    <member refid="class_t_i_t_git_processor_1a541495752d5a13e2683c056972c91fd0" kind="variable"><name>levelName</name></member>
-    <member refid="class_t_i_t_git_processor_1a034058679fe1434ed43a227bc4dd5991" kind="variable"><name>typeName</name></member>
-    <member refid="class_t_i_t_git_processor_1ae02071755ddd4bc7895bb75980c18b60" kind="variable"><name>firstRowName</name></member>
-    <member refid="class_t_i_t_git_processor_1afcdf13657ed50c571a4dd9901c276cb3" kind="variable"><name>namesPerRow</name></member>
-    <member refid="class_t_i_t_git_processor_1a54766fca9b48be8255b7f2d4e277cc17" kind="variable"><name>hashField</name></member>
-    <member refid="class_t_i_t_git_processor_1a5d3708c6c9b0b7e1b1ed0a39633caf66" kind="variable"><name>shortHashLogField</name></member>
-    <member refid="class_t_i_t_git_processor_1a0d1222de2bb1edf15e84e14857683dff" kind="variable"><name>parentsField</name></member>
-    <member refid="class_t_i_t_git_processor_1a7245679c285e270627962dc5406e3e5f" kind="variable"><name>authorLogField</name></member>
-    <member refid="class_t_i_t_git_processor_1a60639ec696d650b664fa1391a1be3e57" kind="variable"><name>emailField</name></member>
-    <member refid="class_t_i_t_git_processor_1a8d5312a72ba4f94b7032287147e535d1" kind="variable"><name>dateField</name></member>
-    <member refid="class_t_i_t_git_processor_1a7e58e1405075535cb21935822df597a7" kind="variable"><name>relativeDateField</name></member>
-    <member refid="class_t_i_t_git_processor_1a197b2c7557c5db98ae5f7e0131aac24d" kind="variable"><name>refsField</name></member>
-    <member refid="class_t_i_t_git_processor_1ac836029bad17b3ee07ff040ad35fedca" kind="variable"><name>subjectLogField</name></member>
-    <member refid="class_t_i_t_git_processor_1a2eab6a743b13a07c72172471b8b1d7bd" kind="variable"><name>bodyField</name></member>
-    <member refid="class_t_i_t_git_processor_1a623cd5d830045cec773963032a07cb29" kind="variable"><name>numCommitFields</name></member>
-    <member refid="class_t_i_t_git_processor_1a1afa2d7e1795e68fe2aa0bced1407020" kind="variable"><name>valueField</name></member>
-    <member refid="class_t_i_t_git_processor_1a8270dbbbeba5c9ce39da00d9fb3293d1" kind="variable"><name>addedField</name></member>
-    <member refid="class_t_i_t_git_processor_1ab08ba62e927dfb40f5ba1125ad7b3a1f" kind="variable"><name>deletedField</name></member>
-    <member refid="class_t_i_t_git_processor_1af0520421a3c49fc0b10f2d048e48f636" kind="variable"><name>pathField</name></member>
-    <member refid="class_t_i_t_git_processor_1a5d878b7eafec227e6f2241b563b2b2eb" kind="variable"><name>numCountFields</name></member>
-    <member refid="class_t_i_t_git_processor_1adf38fc8d37ffa9acc14718856ed8b3d1" kind="variable"><name>firstStage</name></member>
-    <member refid="class_t_i_t_git_processor_1a3ac648ff201dfd8dc8e46d2699a02cdb" kind="variable"><name>firstStageHashField</name></member>
-    <member refid="class_t_i_t_git_processor_1af9d977f3dbb325fc580bdef36957cc66" kind="variable"><name>unmergedPathField</name></member>
-    <member refid="class_t_i_t_git_processor_1a81c9fb966976d07419754fcb02f1a8ed" kind="variable"><name>messageField</name></member>
-    <member refid="class_t_i_t_git_processor_1ab8657dd6892bf5b99219abfef1a2d1c7" kind="variable"><name>nameField</name></member>
-    <member refid="class_t_i_t_git_processor_1a79ea003f72e656b70d85d1959d0a2ea7" kind="variable"><name>currentField</name></member>
-    <member refid="class_t_i_t_git_processor_1aee81cc110a846c4d06ebdd1e6e88bda0" kind="variable"><name>shortHashField</name></member>
-    <member refid="class_t_i_t_git_processor_1a8fbbed24065d04cfa136806f4fdbcc68" kind="variable"><name>subjectField</name></member>
-    <member refid="class_t_i_t_git_processor_1a8d50c2a160195b6ad1ec59a9ea171a6e" kind="variable"><name>authorField</name></member>
-    <member refid="class_t_i_t_git_processor_1a7552e3d936738a6cbe185e1ef3c89c15" kind="variable"><name>commitDateField</name></member>
-    <member refid="class_t_i_t_git_processor_1a032179cb96c647cf8a85dfec6d843c33" kind="variable"><name>upstreamField</name></member>
-    <member refid="class_t_i_t_git_processor_1a77937bbb57d3277dab4a8a033167eb55" kind="variable"><name>trackField</name></member>
-    <member refid="class_t_i_t_git_processor_1a928851f794e7551d309b01d0998c6ee3" kind="variable"><name>lineEnding</name></member>
-    <member refid="class_t_i_t_git_processor_1ab4bc33603f5f81d2f484e6d9d69aac59" kind="variable"><name>maxRecordsPerTick</name></member>
-    <member refid="class_t_i_t_git_processor_1a44037d223ce4d62d87c50b0bb108deef" kind="variable"><name>shutdownTimeoutMs</name></member>
     <member refid="class_t_i_t_git_processor_1a469fc7d0f43efe9f7ac06de314c5fc76" kind="variable"><name>titTag</name></member>
     <member refid="class_t_i_t_git_processor_1ab73f0d39d8e8b02cd5189149690d0267" kind="variable"><name>gitTag</name></member>
     <member refid="class_t_i_t_git_processor_1a098b3688a930ac2c7fc028880c1fa3fe" kind="variable"><name>model</name></member>
@@ -334,7 +290,7 @@
     <member refid="class_t_i_t_git_processor_1a008bca74187510d00a1a99ee117775dc" kind="function"><name>readFilePreview</name></member>
     <member refid="class_t_i_t_git_processor_1a4989aca78ecf569e49e06d680d21a6fd" kind="function"><name>setRecords</name></member>
     <member refid="class_t_i_t_git_processor_1ae9388cf8d5e8a5d34d4507691f09f182" kind="function"><name>setMarker</name></member>
-    <member refid="class_t_i_t_git_processor_1abc95a9635d301072e5eea63cfac3d4b7" kind="function"><name>setRebaseAction</name></member>
+    <member refid="class_t_i_t_git_processor_1ae1d8225c7adf76dfc25f59e921b7d42c" kind="function"><name>setRebaseAction</name></member>
     <member refid="class_t_i_t_git_processor_1a7489d0bcb48b01e9c024944a618974cc" kind="function"><name>setRebaseMessage</name></member>
     <member refid="class_t_i_t_git_processor_1a9633712d7bcc8011ed1d1cab2b81df0b" kind="function"><name>setRebaseFiles</name></member>
     <member refid="class_t_i_t_git_processor_1ac447b10e772eb698f979ebc3064a2513" kind="function"><name>moveRebaseCommit</name></member>
@@ -401,6 +357,7 @@
     <member refid="class_t_i_t_git_processor_1a3705725df4cd5f9643e684be856eb61f" kind="function"><name>getHistoryText</name></member>
     <member refid="class_t_i_t_git_processor_1a0402ecff702adbe77a88cfe5d404e816" kind="function"><name>addUnsavedChanges</name></member>
     <member refid="class_t_i_t_git_processor_1aca7a8023d286e7be285ef9c4b291b777" kind="function"><name>addFileEntries</name></member>
+    <member refid="class_t_i_t_git_processor_1a8658eae14f91bafc29666f696fab576b" kind="function"><name>setLoadedCommitFiles</name></member>
     <member refid="class_t_i_t_git_processor_1a07d84b6942197d04b7f85919000fc4ab" kind="function"><name>getGitEnvironment</name></member>
     <member refid="class_t_i_t_git_processor_1a3a41e66f91d2fa9a9622bb3a47eade5a" kind="function"><name>getOperation</name></member>
     <member refid="class_t_i_t_git_processor_1a8f5a7c43a0078d7de03e311297d0d0ba" kind="function"><name>getCurrentBranch</name></member>
@@ -412,7 +369,7 @@
     <member refid="class_t_i_t_git_processor_1a4a6467ab1cbf45b8107e06080a44543f" kind="function"><name>getOutput</name></member>
     <member refid="class_t_i_t_git_processor_1ad3c5c55e57612179d561b78b9772cde6" kind="function"><name>getOutputText</name></member>
     <member refid="class_t_i_t_git_processor_1a2332891597eb1e5aef20912f05ceccd3" kind="function"><name>getArguments</name></member>
-    <member refid="class_t_i_t_git_processor_1aedee3b6b4077027ec1ce36323f59489f" kind="function"><name>getSeparator</name></member>
+    <member refid="class_t_i_t_git_processor_1a18e4cdc52bc0a3270c0a92476148386f" kind="function"><name>getSeparator</name></member>
     <member refid="class_t_i_t_git_processor_1a16eaeb09a93f21f2c34d06bead5b9eae" kind="function"><name>getRecords</name></member>
     <member refid="class_t_i_t_git_processor_1a84accc1e99650e22a7930fcf11a8c667" kind="function"><name>getFields</name></member>
     <member refid="class_t_i_t_git_processor_1aca82f8abf21936bad3405032bc24a345" kind="function"><name>getBody</name></member>
@@ -535,7 +492,7 @@
     <member refid="class_t_i_t_view_1a910258dc80bc418f57e9bcd40b87b7ca" kind="function"><name>styleSheetChanged</name></member>
     <member refid="class_t_i_t_view_1ab03444b8189789769b76fb907699dd5f" kind="function"><name>focusGained</name></member>
     <member refid="class_t_i_t_view_1afd3efd5b9031cf0fc07612fb055031cf" kind="function"><name>keyPressed</name></member>
-    <member refid="class_t_i_t_view_1a77e0ee05f64bad34c5c13a4838c2cc52" kind="function"><name>fileChanged</name></member>
+    <member refid="class_t_i_t_view_1ac1512068175d0ced6965b19234e68e99" kind="function"><name>fileChanged</name></member>
     <member refid="class_t_i_t_view_1ae2bf5503dc9eb1efc0a80a6a7c37c880" kind="function"><name>getNextCommandTarget</name></member>
     <member refid="class_t_i_t_view_1a693b21d3135f3ea196ad9850f80c5a6f" kind="function"><name>getAllCommands</name></member>
     <member refid="class_t_i_t_view_1a9d2ddb57346dc4e5586cc163d65cd3f6" kind="function"><name>getCommandInfo</name></member>

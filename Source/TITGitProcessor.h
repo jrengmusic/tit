@@ -10,10 +10,22 @@
 
 /**
  * @class TITGitProcessor
- * @brief Executes git queries on a single-thread pool and streams foreground PTY commands into `TITModel`.
+ * @brief Asynchronous Git query, diff-preview, and PTY command orchestrator streaming lock-free state records into `TITModel`.
  *
- * Background jobs serialize commit, file, branch, conflict, rebase, and preview records
- * through a lock-free `jam::ByteFIFO` (`records`) drained onto `TITModel::getProperties()` by `setRecords()`.
+ * Running `git status`, `git log`, `git fetch`, and multi-step rebase or time-travel commands on the TUI thread freezes
+ * interactive navigation. `TITGitProcessor` splits repository work across dedicated background pools (`pool` for state
+ * refreshes, `fetchPool` for network fetches, and `queryPool` for commit/file/preview reads) while running user-visible
+ * mutations and ANSI diffs inside `RunProcessor` PTY chains (`console`, `patch`, `versions`). Worker threads serialize
+ * results into the lock-free `records` `ByteFIFO`, and `setRecords()` drains them atomically onto `TITModel` on the
+ * message thread.
+ *
+ * @code{.cpp}
+ * TITGitProcessor gitProcessor;
+ * gitProcessor.prepare();
+ * gitProcessor.update();
+ * @endcode
+ *
+ * @see TITModel, jam::RunProcessor
  */
 class TITGitProcessor : private jam::AsyncUpdater
 {
@@ -136,7 +148,7 @@ public:
     void setRecords();
 
     /**
-     * @brief Writes a TIT state marker file inside `.git/` (or deletes it when @p text is empty).
+     * @brief Writes a TIT state marker file inside `.git/`.
      * @param fileName  Marker filename inside `.git/`.
      * @param text      Marker payload text.
      */
@@ -146,7 +158,7 @@ public:
      * @brief Sets the rebase action (`pick`, `squash`, `fixup`, `reword`) for the selected rebase commit.
      * @param action  Action keyword string.
      */
-    void setRebaseAction (const char* action);
+    void setRebaseAction (std::string_view action);
 
     /**
      * @brief Updates the commit message text for the selected rebase commit.
@@ -447,47 +459,93 @@ public:
     jam::RunProcessor patch;                             ///< History file diff/content PTY chain.
     std::array<jam::RunProcessor, numVersions> versions; ///< Two-way conflict preview PTY chains.
 private:
+    /** @brief Drains queued worker records onto `TITModel` on the message thread and fires matching `feedCompletion` handlers. */
     void handleAsyncUpdate() override;
+    /** @brief Schedules a background repository-status refresh job on `pool` for the current `Id::directory`. */
     void addJob();
+    /** @brief Launches the next command in `pendingCommandLines`, or closes the sequence when none remain. */
     void runNextCommandLine();
+    /** @brief Switches the active working directory to `folder`, bumps `directoryGeneration`, and triggers a state refresh. @param folder Target directory. */
     void setDirectory (const jam::File& folder);
+    /** @brief Populates `feedCompletion` callbacks invoked when streamed commit, branch, conflict, or preview feeds finish draining. */
     void registerFeedCompletion();
+    /** @brief Queries whether `directory` lies inside a Git worktree and populates `Id::git` state accordingly. @param directory Candidate folder. */
     void setGit (const jam::File& directory) const;
+    /** @brief Reads branch, HEAD, upstream, LFS, conflict, and TIT protocol markers for a verified Git `directory`. @param directory Repository root. */
     void setRepositoryGit (const jam::File& directory) const;
+    /** @brief Publishes current branch, remote, and upstream tracking properties into `records`. @param directory Repo root. @param branch Active branch name if on a branch. @param hasRemote `true` if a remote exists. @param hasUpstreamBranch `true` if upstream tracking is configured. @param remoteUrl Origin URL. @param remoteHead Remote default branch ref. */
     void setBranchRows (const jam::File& directory, const std::optional<jam::String>& branch, bool hasRemote, bool hasUpstreamBranch, std::string_view remoteUrl, std::string_view remoteHead) const;
+    /** @brief Publishes `HEAD` hash, detached-HEAD flag, and working-tree cleanliness properties. @param directory Repo root. @param head Resolved HEAD SHA if any. @param isDetached `true` when HEAD is detached. */
     void setCommitRows (const jam::File& directory, const std::optional<jam::String>& head, bool isDetached) const;
+    /** @brief Detects Git LFS configuration and tracked pointer state under `directory`. @param directory Repository root. */
     void setLfsRows (const jam::File& directory) const;
+    /** @brief Resolves active TIT time-travel, dirty-operation stash, merge, or rebase state rows. @param directory Repo root. @param titStash Matching TIT snapshot stash ref if present. */
     void setProtocolRows (const jam::File& directory, std::string_view titStash) const;
+    /** @brief Publishes ahead/behind commit counts and timeline availability to model parameters. @param commitsAhead Unpushed commit count. @param commitsBehind Incoming commit count. @param hasTimeline `true` when upstream comparison succeeded. */
     void setTimeline (int commitsAhead, int commitsBehind, bool hasTimeline) const;
+    /** @brief Stores an integer parameter `value` under `id` on `model`. @param id Parameter identifier. @param value Integer value. */
     void storeValue (const jam::Identifier& id, int value) const;
+    /** @brief Stores a text parameter `text` under `id` on `model`. @param id Parameter identifier. @param text UTF-8 string value. */
     void storeValue (const jam::Identifier& id, std::string_view text) const;
+    /** @brief Serializes one structured property record at nesting `level` and `type` into `records`. @param level Tree depth level. @param type Row type identifier. @param rows Key-value property pairs. */
     void addRecord (int level, const jam::Identifier& type, std::initializer_list<std::pair<jam::Identifier, jam::PropertyValue>> rows);
+    /** @brief Commits pending bytes in `records` and triggers `AsyncUpdater` draining on the message thread. */
     void flushRecords();
+    /** @brief Parses delimited `git log` `output` and streams commit rows into `records`. @param output Raw git log output. @param attributePrefix Prefix tag (`incoming`/`outgoing`). @param patchLine Diff command template. @param path Optional file filter path. */
     void addCommits (std::string_view output, std::string_view attributePrefix, std::string_view patchLine, std::string_view path);
+    /** @brief Parses numstat/status `counts` output and emits changed-file rows. @param counts Raw diff stat output. @param patchLine Diff command template. */
     void addFiles (std::string_view counts, std::string_view patchLine);
+    /** @brief Parses one unmerged index `record` and emits a conflict file row with `labels`. @param record Unmerged status record. @param labels Side display labels. */
     void addConflictFile (std::string_view record, const jam::Strings& labels);
+    /** @brief Parses one `for-each-ref` `record` relative to `base` and emits a branch row. @param directory Repo root. @param record Formatted branch ref line. @param base Current branch/HEAD ref for ahead-behind counts. */
     void addBranch (const jam::File& directory, std::string_view record, std::string_view base);
+    /** @brief Runs the commit-log query capped at `count` entries inside `directory`. @param directory Repo root. @param count Maximum commit count string. @return Raw formatted log output. */
     jam::String getHistoryText (const jam::File& directory, std::string_view count);
 
+    /** @brief Installs process-wide non-interactive Git environment variables (`GIT_TERMINAL_PROMPT=0`, UTF-8 quoting) once. @return Dummy static-init token. */
     static int getGitEnvironment();
+    /** @brief Classifies the active Git/TIT operation state (normal, merging, rebasing, time-travel, dirty-op). @param gitDirectory `.git` folder. @param records Status lines. @param isOnBranch `true` if HEAD is symbolic. @param hasTitStash `true` if a TIT snapshot stash exists. @return `map::GitOperation` value. */
     static int getOperation (const jam::File& gitDirectory, const jam::Strings& records, bool isOnBranch, bool hasTitStash);
+    /** @brief Resolves the display/logical branch name across normal, rebase, bisect, and time-travel states. @param gitDirectory `.git` folder. @param branch Symbolic branch if attached. @return Resolved branch name. */
     static jam::String getCurrentBranch (const jam::File& gitDirectory, const std::optional<jam::String>& branch);
+    /** @brief Cleans up leftover `.git/TIT_*` marker files whose associated operation is no longer active. @param gitDirectory `.git` folder. @param branch Symbolic branch if attached. @param head Current HEAD SHA. @param hasTitStash `true` if TIT stash exists. */
     static void removeStaleMarkers (const jam::File& gitDirectory, const std::optional<jam::String>& branch, const std::optional<jam::String>& head, bool hasTitStash);
+    /** @brief Computes `(ahead, behind)` commit counts for `branch` against its upstream. @param directory Repo root. @param branch Local branch name. @return Pair of `(ahead, behind)` counts. */
     static std::pair<int, int> getCommitCounts (const jam::File& directory, std::string_view branch);
+    /** @brief Runs `git rev-list --left-right --count` on `range`. @param directory Repo root. @param range Symmetric revision range (`A...B`). @return Pair of `(leftCount, rightCount)`. */
     static std::pair<int, int> getLeftRightCounts (const jam::File& directory, std::string_view range);
+    /** @brief Checks whether a usable SSH private key exists under `~/.ssh/`. @return `true` if found. */
     static bool hasSshKey();
+    /** @brief Spawns `git` with `arguments` in `directory`, optionally streaming stdout chunks to `onChunk`. @param directory Working directory. @param arguments Git CLI vector. @param onChunk Optional streaming chunk visitor. @return `(exitCode, fullOutput)` pair. */
     static std::pair<int, jam::String> getResult (const jam::File& directory, const jam::Strings& arguments, const jam::FixedSizeFunction<4 * jam::Function::pointerCapacity, void (std::string_view)>& onChunk = {});
+    /** @brief Runs `git` with `arguments` and returns trimmed stdout only when exit code is `0`. @param directory Working directory. @param arguments Git CLI vector. @return Trimmed stdout on success, or `std::nullopt` on non-zero exit. */
     static std::optional<jam::String> getOutput (const jam::File& directory, const jam::Strings& arguments);
+    /** @brief Runs `git` with `arguments` and returns raw stdout on exit `0` or empty string on failure. @param directory Working directory. @param arguments Git CLI vector. @return Raw stdout text. */
     static jam::String getOutputText (const jam::File& directory, const jam::Strings& arguments);
+    /** @brief Tokenizes `commandLine` and appends `argument` when non-empty into a `ChildProcess` argv list. @param commandLine Base git command string. @param argument Optional trailing argument. @return Argument vector. */
     static jam::Strings getArguments (std::string_view commandLine, std::string_view argument);
-    static char getSeparator (const char* hexadecimal);
+    /** @brief Decodes a two-digit hex escape (`"1f"`, `"1e"`) into its ASCII delimiter byte. @param hexadecimal Two-character hex string. @return Decoded delimiter byte. */
+    static char getSeparator (std::string_view hexadecimal);
+    /** @brief Splits `output` on the ASCII record separator (`0x1e`). @param output Delimited git output. @return Non-empty record views. */
     static jam::Array<std::string_view> getRecords (std::string_view output);
+    /** @brief Splits one `record` header on the ASCII unit separator (`0x1f`). @param record Single git record view. @return Field strings. */
     static jam::Strings getFields (std::string_view record);
+    /** @brief Extracts the trailing body section of `record` after its newline-terminated header fields. @param record Single git record view. @return Body slice. */
     static std::string_view getBody (std::string_view record);
+    /** @brief Deserializes one flat `names` token tuple from `records` back into a `jam::Properties` row. @param names Serialized record tokens. @return Reconstructed `Properties` node. */
     static jam::Properties getRecord (const jam::Strings& names);
+    /** @brief Replaces all children of `target` with the children of `source`. @param target Destination tree. @param source Staged tree whose children move into `target`. */
     static void setChildren (jam::Properties target, jam::Properties source);
+    /** @brief Formats human-readable tracking/ahead-behind summary text for a branch row. @param fields Parsed `for-each-ref` fields. @param isCurrent `true` when this row is the checked-out branch. @return Formatted detail label. */
     static jam::String getBranchDetails (const jam::Strings& fields, bool isCurrent);
 
+    /**
+     * @brief Evaluates ordered `(condition, value)` pairs and returns the value of the first matching condition.
+     * @tparam numEntries Number of candidate rules in `entries`.
+     * @param entries      Ordered `(isMatch, value)` table.
+     * @param defaultValue Fallback value returned when every condition is `false`.
+     * @return Matched integer value or `defaultValue`.
+     */
     template <size_t numEntries>
     static int getFirstMatch (const std::array<std::pair<bool, int>, numEntries>& entries, int defaultValue)
     {
@@ -497,84 +555,72 @@ private:
         return defaultValue;
     }
 
+    /** @brief Parsed file-change status and line-count delta for one modified, renamed, or untracked path. */
     struct FileEntry
     {
+        /** @brief Single-letter or porcelain status code (`M`, `A`, `D`, `R`, `?`). */
         jam::String status;
+        /** @brief Current repository-relative file path. */
         jam::String path;
+        /** @brief Previous repository-relative path for renames/copies, or empty otherwise. */
         jam::String oldPath;
+        /** @brief Added line count text (`"-"` for binary files). */
         jam::String added;
+        /** @brief Deleted line count text (`"-"` for binary files). */
         jam::String deleted;
+        /** @brief `true` when Git numstat reported binary diff markers (`-	-`). */
         bool isBinary { false };
     };
 
+    /** @brief Collects staged, unstaged, and untracked working-tree changes in `directory` and emits synthetic unsaved commit rows. @param directory Repository root. */
     void addUnsavedChanges (const jam::File& directory);
+    /** @brief Emits serialized file rows into `records` for each item in `entries`. @param entries Parsed file deltas. @param patchLine Diff command template. */
     void addFileEntries (const jam::Array<FileEntry>& entries, std::string_view patchLine);
+    /** @brief Sums integer added and deleted line counts across `entries`. @param entries Parsed file deltas. @return `(totalAdded, totalDeleted)` pair. */
     static std::pair<int, int> getDiffTotals (const jam::Array<FileEntry>& entries);
+    /** @brief Parses combined `git diff --numstat` and `--raw`/`--name-status` `body` text into `FileEntry` records. @param body Raw git diff metadata block. @return Array of parsed `FileEntry` structs. */
     static jam::Array<FileEntry> getFileEntries (std::string_view body);
+    /** @brief Builds the shell/git command line that renders the diff or full-file preview for `path`. @param directory Repo root. @param hash Commit SHA. @param path Repo-relative path. @param isUnsaved Working-tree entry flag. @param isUntracked Untracked file flag. @param isCompare Compare-mode flag. @param isDirty Compare-against-worktree flag. @param isFullFile Full-file view flag. @param isIgnoreWhitespace `-w` flag. @return Preview shell command string. */
     static jam::String getPreviewLine (const jam::File& directory, std::string_view hash, std::string_view path,
                                        bool isUnsaved, bool isUntracked, bool isCompare, bool isDirty,
                                        bool isFullFile, bool isIgnoreWhitespace);
+    /** @brief Formats a byte count into human-readable units (`B`, `KB`, `MB`). @param bytes File size in bytes. @return Formatted size label. */
     static jam::String getSizeText (int64_t bytes);
+    /** @brief Caches newly drained commit file rows onto the matching commit node in `TITModel` and refreshes the file preview. */
+    void setLoadedCommitFiles();
+    /** @brief Worker count (`1`) for serialized state-refresh (`pool`) and remote-fetch (`fetchPool`) pools. */
     static constexpr int threadCount { 1 };
+    /** @brief Worker count (`3`) for concurrent read-only commit, branch, and preview queries (`queryPool`). */
     static constexpr int queryThreadCount { 3 };
-    static constexpr int branchLine { 0 };
-    static constexpr int originalHeadLine { 1 };
-    static constexpr int stashLine { 1 };
-    static constexpr int pinnedHashLine { 2 };
-    static constexpr int recordsCapacity { 4 * 1024 * 1024 };
-    static constexpr int64_t maxPreviewBytes { 1024 * 1024 };
-    static constexpr int maxPreviewLines { 20000 };
-    static constexpr int recordLevel { 0 };
-    static constexpr int childLevel { 1 };
-    static constexpr int levelName { 0 };
-    static constexpr int typeName { 1 };
-    static constexpr int firstRowName { 2 };
-    static constexpr int namesPerRow { 2 };
-    static constexpr int hashField { 0 };
-    static constexpr int shortHashLogField { 1 };
-    static constexpr int parentsField { 2 };
-    static constexpr int authorLogField { 3 };
-    static constexpr int emailField { 4 };
-    static constexpr int dateField { 5 };
-    static constexpr int relativeDateField { 6 };
-    static constexpr int refsField { 7 };
-    static constexpr int subjectLogField { 8 };
-    static constexpr int bodyField { 9 };
-    static constexpr int numCommitFields { 10 };
-    static constexpr int valueField { 2 };
-    static constexpr int addedField { 0 };
-    static constexpr int deletedField { 1 };
-    static constexpr int pathField { 2 };
-    static constexpr int numCountFields { 3 };
-    static constexpr int firstStage { 2 };
-    static constexpr int firstStageHashField { 8 };
-    static constexpr int unmergedPathField { 10 };
-    static constexpr int messageField { 3 };
-    static constexpr int nameField { 0 };
-    static constexpr int currentField { 1 };
-    static constexpr int shortHashField { 2 };
-    static constexpr int subjectField { 3 };
-    static constexpr int authorField { 4 };
-    static constexpr int commitDateField { 5 };
-    static constexpr int upstreamField { 6 };
-    static constexpr int trackField { 7 };
-    static constexpr const char* lineEnding { "\n" };
+    /** @brief Cached `Id::tit` model subtree type identifier. */
     const jam::Identifier titTag { jam::Identifier::toType (Id::tit) };
+    /** @brief Cached `Id::git` model subtree type identifier. */
     const jam::Identifier gitTag { jam::Identifier::toType (Id::git) };
+    /** @brief Singleton `TITModel` receiving status parameters and drained property trees. */
     TITModel& model;
-    static constexpr int maxRecordsPerTick { 64 };
-    static constexpr int shutdownTimeoutMs { 5000 };
+    /** @brief Monotonic counter incremented on directory switches to discard stale worker results. */
     std::atomic<uint64_t> directoryGeneration { 0 };
+    /** @brief Concurrent worker pool executing on-demand history, file-list, and diff queries. */
     mutable jam::ThreadPool queryPool { queryThreadCount };
+    /** @brief Single-worker pool serializing working-tree status refreshes. */
     jam::ThreadPool pool { threadCount };
+    /** @brief Single-worker pool running `git fetch` without blocking local status refreshes. */
     jam::ThreadPool fetchPool { threadCount };
+    /** @brief Parameter attachment invoking `setDirectory()` whenever `Id::directory` changes. */
     std::optional<jam::Parameters::Attachment> directoryAttachment;
+    /** @brief Remaining primary shell commands queued for sequential execution in `console`. */
     jam::Strings pendingCommandLines;
+    /** @brief Fallback shell commands executed when a primary command in `console` exits non-zero. */
     jam::Strings pendingFallbackCommandLines;
+    /** @brief Console line index marked as currently running in `ConsoleView`. */
     int activeCommandLine { jam::ConsoleView::noCommandLine };
+    /** @brief Lock-free byte ring carrying serialized `Properties` records from background workers to `setRecords()`. */
     jam::ByteFIFO records;
+    /** @brief Staging tree accumulating deserialized rows on the message thread until an end-of-feed marker arrives. */
     jam::Properties pendingRecords { jam::Identifier::toType (Id::reading) };
+    /** @brief Completion handlers keyed by feed target identifier (`Id::reading`, `Id::branches`, `Id::conflict`, `Id::commitFiles`). */
     jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void ()> feedCompletion;
+    /** @brief Monotonic ticket suppressing out-of-order `readFilePreview()` completions. */
     std::atomic<uint64_t> previewRequestId { 0 };
 
     JAM_DECLARE_NON_COPYABLE (TITGitProcessor)

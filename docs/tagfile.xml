@@ -1024,8 +1024,8 @@
       <type>void</type>
       <name>setRebaseAction</name>
       <anchorfile>class_t_i_t_git_processor.html</anchorfile>
-      <anchor>abc95a9635d301072e5eea63cfac3d4b7</anchor>
-      <arglist>(const char *action)</arglist>
+      <anchor>ae1d8225c7adf76dfc25f59e921b7d42c</anchor>
+      <arglist>(std::string_view action)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -1677,8 +1677,8 @@
       <type>void</type>
       <name>fileChanged</name>
       <anchorfile>class_t_i_t_view.html</anchorfile>
-      <anchor>a77e0ee05f64bad34c5c13a4838c2cc52</anchor>
-      <arglist>(const jam::File &amp;file, jam::File::Watcher::Event event) override</arglist>
+      <anchor>ac1512068175d0ced6965b19234e68e99</anchor>
+      <arglist>(const jam::File &amp;file, jam::FileWatcher::Event event) override</arglist>
     </member>
     <member kind="function">
       <type>jam::CommandTarget *</type>

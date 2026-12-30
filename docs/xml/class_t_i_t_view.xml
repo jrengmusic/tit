@@ -368,10 +368,10 @@
         </inbodydescription>
         <location file="Source/TITView.h" line="65" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="class_t_i_t_view_1a77e0ee05f64bad34c5c13a4838c2cc52" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_t_i_t_view_1ac1512068175d0ced6965b19234e68e99" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void TITView::fileChanged</definition>
-        <argsstring>(const jam::File &amp;file, jam::File::Watcher::Event event) override</argsstring>
+        <argsstring>(const jam::File &amp;file, jam::FileWatcher::Event event) override</argsstring>
         <name>fileChanged</name>
         <qualifiedname>TITView::fileChanged</qualifiedname>
         <param>
@@ -379,7 +379,7 @@
           <declname>file</declname>
         </param>
         <param>
-          <type>jam::File::Watcher::Event</type>
+          <type>jam::FileWatcher::Event</type>
           <declname>event</declname>
         </param>
         <briefdescription>
@@ -687,7 +687,7 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Stateless root terminal view that hosts declarative <computeroutput>ViewPanel</computeroutput> layouts, central views (<computeroutput>jam::ConsoleView</computeroutput>, <computeroutput><ref refid="class_input_view" kindref="compound">InputView</ref></computeroutput>, <computeroutput><ref refid="class_history_view" kindref="compound">HistoryView</ref></computeroutput>, <computeroutput><ref refid="class_branch_view" kindref="compound">BranchView</ref></computeroutput>, <computeroutput><ref refid="class_conflict_view" kindref="compound">ConflictView</ref></computeroutput>, <computeroutput><ref refid="class_rebase_view" kindref="compound">RebaseView</ref></computeroutput>, <computeroutput><ref refid="class_setup_wizard_view" kindref="compound">SetupWizardView</ref></computeroutput>), and routes commands. config/theme reloads, enforces the minimum terminal size gate, and opens scoped <computeroutput>jam::MessageBox</computeroutput> dialogs reactively when <computeroutput>Id::mode</computeroutput> enters <computeroutput>map::EditorMode::confirmation</computeroutput>. </para>
+<para>Stateless root terminal view that hosts declarative <computeroutput>ViewPanel</computeroutput> layouts, central views (<computeroutput>jam::ConsoleView</computeroutput>, <computeroutput><ref refid="class_input_view" kindref="compound">InputView</ref></computeroutput>, <computeroutput><ref refid="class_history_view" kindref="compound">HistoryView</ref></computeroutput>, <computeroutput><ref refid="class_branch_view" kindref="compound">BranchView</ref></computeroutput>, <computeroutput><ref refid="class_conflict_view" kindref="compound">ConflictView</ref></computeroutput>, <computeroutput><ref refid="class_rebase_view" kindref="compound">RebaseView</ref></computeroutput>, <computeroutput><ref refid="class_setup_wizard_view" kindref="compound">SetupWizardView</ref></computeroutput>), routes commands, handles config/theme reloads, enforces the minimum terminal size gate, and opens scoped <computeroutput>jam::MessageBox</computeroutput> dialogs reactively when <computeroutput>Id::mode</computeroutput> enters <computeroutput>map::EditorMode::confirmation</computeroutput>. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
@@ -732,7 +732,7 @@
       <member refid="class_t_i_t_view_1a234b86db764a4a80bf5697a39af193e5" prot="private" virt="non-virtual"><scope>TITView</scope><name>consoleView</name></member>
       <member refid="class_t_i_t_view_1af8f381aec67f0ea3d082db823dc2dbd7" prot="private" virt="non-virtual"><scope>TITView</scope><name>editor</name></member>
       <member refid="class_t_i_t_view_1a3b352e5aaee0eec66172c767bfe28fce" prot="private" virt="non-virtual"><scope>TITView</scope><name>events</name></member>
-      <member refid="class_t_i_t_view_1a77e0ee05f64bad34c5c13a4838c2cc52" prot="public" virt="non-virtual"><scope>TITView</scope><name>fileChanged</name></member>
+      <member refid="class_t_i_t_view_1ac1512068175d0ced6965b19234e68e99" prot="public" virt="non-virtual"><scope>TITView</scope><name>fileChanged</name></member>
       <member refid="class_t_i_t_view_1a155931117204fdfc57b732b816c059fb" prot="private" virt="non-virtual"><scope>TITView</scope><name>focusDefaultChild</name></member>
       <member refid="class_t_i_t_view_1ab03444b8189789769b76fb907699dd5f" prot="public" virt="non-virtual"><scope>TITView</scope><name>focusGained</name></member>
       <member refid="class_t_i_t_view_1a693b21d3135f3ea196ad9850f80c5a6f" prot="public" virt="non-virtual"><scope>TITView</scope><name>getAllCommands</name></member>

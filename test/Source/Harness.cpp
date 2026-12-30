@@ -21,17 +21,17 @@ static constexpr std::string_view enterToken { "<enter>" };
 static constexpr std::string_view enterBytes { "\r" };
 static constexpr std::string_view ctrlCBytes { "\x03" };
 
-static constexpr int tickIntervalMs { 50 };
+static constexpr int tickIntervalMilliseconds { 50 };
 static constexpr int stableTicksRequired { 10 };
 static constexpr int keyPauseTicks { 5 };
 static constexpr int maxSettleTicks { 240 };
 static constexpr int maxCliPtyTicks { 200 };
 static constexpr int maxExitWaitTicks { 60 };
-static constexpr int defaultCols { 120 };
+static constexpr int defaultColumns { 120 };
 static constexpr int defaultRows { 40 };
 static constexpr int defaultPixelWidth { 960 };
 static constexpr int defaultPixelHeight { 640 };
-static constexpr int smallCols { 60 };
+static constexpr int smallColumns { 60 };
 static constexpr int smallRows { 15 };
 static constexpr int smallPixelWidth { 480 };
 static constexpr int smallPixelHeight { 240 };
@@ -50,7 +50,7 @@ Harness::Harness (const jam::File& titBinaryFile,
     , consoleTag (jam::Identifier::toType (jam::Identifier { consoleTagName }))
     , ptyModel (consoleTag)
 {
-    ptyModel.addInt64 (consoleTag, Id::winsize, jam::TerminalWinsize { defaultCols, defaultRows, defaultPixelWidth, defaultPixelHeight }.pack());
+    ptyModel.addInt64 (consoleTag, Id::winsize, jam::TerminalWinsize { defaultColumns, defaultRows, defaultPixelWidth, defaultPixelHeight }.pack());
     ptyModel.addInt (consoleTag, Id::shellExited, 0);
     ptyModel.addInt (consoleTag, Id::numShellExits, 0);
     runProcessor = std::make_unique<jam::RunProcessor> (ptyModel, jam::Identifier { consoleTagName });
@@ -83,9 +83,9 @@ void Harness::registerCaseStarters()
 
     caseStarters.add (jam::Identifier { typePtyCli }, [this] (const jam::Identifier&)
     {
-        setWinsize (defaultCols, defaultRows, defaultPixelWidth, defaultPixelHeight);
+        setWinsize (defaultColumns, defaultRows, defaultPixelWidth, defaultPixelHeight);
         runProcessor->clearHistory();
-        launchPty (FixtureStage::getEnvCommandArguments (fixtureStage.getCaseHomeDirectory(), titBinary, currentArgs), fixtureStage.getCaseDirectory());
+        launchPty (FixtureStage::getEnvCommandArguments (fixtureStage.getCaseHomeDirectory(), titBinary, currentArguments), fixtureStage.getCaseDirectory());
         phase = Phase::settleInitial;
     });
 }
@@ -101,7 +101,7 @@ void Harness::start()
     caseIndex = 0;
     passedCount = 0;
     phase = Phase::startCase;
-    startTimer (tickIntervalMs);
+    startTimer (tickIntervalMilliseconds);
 }
 
 void Harness::timerCallback()
@@ -137,7 +137,7 @@ void Harness::stepWaitExit()
     if (hasExited or elapsedTicks >= maxExitWaitTicks)
     {
         runProcessor->close();
-        fixtureStage.collectPostExit (currentType, currentCheck, observedEntries);
+        fixtureStage.addPostExitEntries (currentType, currentCheck, observedEntries);
         phase = Phase::finishCase;
     }
 }
@@ -162,7 +162,7 @@ void Harness::completeInitialSettle (const jam::String& screen)
 {
     if (currentCheck.compare (checkResize) == 0)
     {
-        setWinsize (smallCols, smallRows, smallPixelWidth, smallPixelHeight);
+        setWinsize (smallColumns, smallRows, smallPixelWidth, smallPixelHeight);
         lastScreen.clear();
         stableTickCount = 0;
         elapsedTicks = 0;
@@ -208,7 +208,7 @@ void Harness::stepSettleSmallResize()
     if (isScreenSettled() or elapsedTicks >= maxSettleTicks)
     {
         observedEntries.set (jam::String { screenSmallEntryName }, BaselineStore::getBlock (getNormalizedText (screen)));
-        setWinsize (defaultCols, defaultRows, defaultPixelWidth, defaultPixelHeight);
+        setWinsize (defaultColumns, defaultRows, defaultPixelWidth, defaultPixelHeight);
         lastScreen.clear();
         stableTickCount = 0;
         elapsedTicks = 0;
@@ -218,18 +218,7 @@ void Harness::stepSettleSmallResize()
 
 void Harness::stepSettleRestoredResize()
 {
-    runProcessor->chainEvents.at (Id::terminalInput).get (Id::vBlank);
-    ++elapsedTicks;
-    const auto screen { readLiveScreen (runProcessor->getEndLine()) };
-    setScreenSample (screen);
-
-    if (isScreenSettled() or elapsedTicks >= maxSettleTicks)
-    {
-        observedEntries.set (jam::String { screenEntryName }, BaselineStore::getBlock (getNormalizedText (screen)));
-        sendPtyBytes (ctrlCBytes);
-        elapsedTicks = 0;
-        phase = Phase::waitExit;
-    }
+    stepSettleFinal();
 }
 
 void Harness::stepSendKeys()
@@ -286,7 +275,7 @@ void Harness::readCaseRow()
     currentName = caseDocument->getTableValue (row, Id::name);
     currentType = caseDocument->getTableValue (row, jam::Identifier { typeColumn });
     currentState = caseDocument->getTableValue (row, jam::Identifier { stateColumn });
-    currentArgs = caseDocument->getTableValue (row, jam::Identifier { argsColumn });
+    currentArguments = caseDocument->getTableValue (row, jam::Identifier { argsColumn });
     currentKeys = caseDocument->getTableValue (row, jam::Identifier { keysColumn });
     currentCheck = caseDocument->getTableValue (row, jam::Identifier { checkColumn });
 }
@@ -312,9 +301,9 @@ void Harness::startInteractiveCase()
         keySteps = jam::Strings::fromTokens (currentKeys, commaDelimiter, std::string_view {});
     }
 
-    setWinsize (defaultCols, defaultRows, defaultPixelWidth, defaultPixelHeight);
+    setWinsize (defaultColumns, defaultRows, defaultPixelWidth, defaultPixelHeight);
     runProcessor->clearHistory();
-    launchPty (FixtureStage::getEnvCommandArguments (fixtureStage.getCaseHomeDirectory(), titBinary, currentArgs), fixtureStage.getCaseRepoDirectory());
+    launchPty (FixtureStage::getEnvCommandArguments (fixtureStage.getCaseHomeDirectory(), titBinary, currentArguments), fixtureStage.getCaseRepoDirectory());
     phase = Phase::settleInitial;
 }
 
@@ -344,9 +333,9 @@ void Harness::runCliCase()
     jam::Strings arguments;
     arguments.add (titBinary.getFullPathName());
 
-    if (currentArgs.isNotEmpty())
+    if (currentArguments.isNotEmpty())
     {
-        for (const auto& token : jam::Strings::fromTokens (currentArgs, false))
+        for (const auto& token : jam::Strings::fromTokens (currentArguments, false))
             arguments.add (token);
     }
 
@@ -354,7 +343,8 @@ void Harness::runCliCase()
     [[maybe_unused]] const auto isStarted { process.start (arguments, fixtureStage.getCaseDirectory(), fixtureStage.getIsolatedEnvironment()) };
     EXPECT (isStarted);
     const auto [outputBytes, errorBytes] { process.readAllProcessOutputs (jam::Span<const uint8_t> {}) };
-    process.waitForProcessToFinish (jam::ChildProcess::waitForever);
+    const bool isFinished { process.waitForProcessToFinish (jam::ChildProcess::waitForever) };
+    EXPECT (isFinished);
     const int exitCode { static_cast<int> (process.getExitCode()) };
     const auto outputText { isDebugBannerMode ? TextNormalizer::getWithoutBanners (outputBytes.getView()) : jam::String { outputBytes.getView() } };
     const auto errorText { isDebugBannerMode ? TextNormalizer::getWithoutBanners (errorBytes.getView()) : jam::String { errorBytes.getView() } };

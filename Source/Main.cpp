@@ -3,13 +3,6 @@
 #include "Logo.h"
 #include "TITProcessor.h"
 
-#ifdef _WIN32
-#include <io.h>
-#include <windows.h>
-#else
-#include <unistd.h>
-#endif
-
 static void printError (std::string_view argument, std::string_view message)
 {
     const auto errorLine { jam::String { ProjectInfo::projectName }
@@ -18,7 +11,8 @@ static void printError (std::string_view argument, std::string_view message)
                            + Id::diagnosticSeparator
                            + message
                            + static_cast<char> (Chars::newline) };
-    fwrite (errorLine.data(), sizeof (char), errorLine.size(), stderr);
+    const size_t written { fwrite (errorLine.data(), sizeof (char), errorLine.size(), stderr) };
+    EXPECT (written == errorLine.size());
 }
 
 static constexpr int flagArgIndex { 0 };
@@ -34,7 +28,8 @@ static void writeVersion()
                              + CAST_COMMIT
                              + static_cast<char> (Chars::closeParen)
                              + static_cast<char> (Chars::newline) };
-    fwrite (versionLine.data(), sizeof (char), versionLine.size(), stdout);
+    const size_t written { fwrite (versionLine.data(), sizeof (char), versionLine.size(), stdout) };
+    EXPECT (written == versionLine.size());
 }
 
 static void writeHelp()
@@ -51,8 +46,8 @@ static void writeHelp()
     {
         buffer.prepare (columnWidth, bannerRows, bannerRows);
         jam::TerminalGraphicsContext context { buffer, page.getStyle().getAppearanceColours() };
-        jam::Graphics g { context };
-        jam::Svg::drawBraille (g, { 0, 0, columnWidth, bannerRows }, getLogo());
+        jam::Graphics graphics { context };
+        jam::Svg::drawBraille (graphics, { 0, 0, columnWidth, bannerRows }, getLogo());
     }
 
     buffer.process();
@@ -60,23 +55,24 @@ static void writeHelp()
     frame << static_cast<char> (Chars::newline);
     frame.write (binary.data, static_cast<size_t> (binary.size));
 
-    fwrite (frame.getData(), sizeof (char), frame.getDataSize(), stdout);
+    const size_t written { fwrite (frame.getData(), sizeof (char), frame.getDataSize(), stdout) };
+    EXPECT (written == frame.getDataSize());
 }
 
 
 static const jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, int ()>& getFlags()
 {
-    static const auto flags (
+    static const auto flags {
         []
         {
-            jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, int ()> flags;
+            jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, int ()> table {};
 
-            flags.add (Id::version, [] (const jam::Identifier&) { writeVersion(); return EXIT_SUCCESS; });
-            flags.add (Id::help, [] (const jam::Identifier&) { writeHelp(); return EXIT_SUCCESS; });
+            table.add (Id::version, [] (const jam::Identifier&) { writeVersion(); return EXIT_SUCCESS; });
+            table.add (Id::help, [] (const jam::Identifier&) { writeHelp(); return EXIT_SUCCESS; });
 
-            return flags;
+            return table;
         }()
-    );
+    };
 
     return flags;
 }
@@ -132,26 +128,21 @@ protected:
 
     void prepareEnvironment() override
     {
-#if JAM_WINDOWS
-        _putenv_s (text::Git::terminalPromptVariable, text::Git::terminalPromptValue);
-        _putenv_s (text::Git::editorVariable, text::Git::editorValue);
-#else
-        setenv (text::Git::terminalPromptVariable, text::Git::terminalPromptValue, shouldOverwrite);
-        setenv (text::Git::editorVariable, text::Git::editorValue, shouldOverwrite);
-#endif
+        jam::SystemStats::setEnvironmentVariable (text::Git::terminalPromptVariable, text::Git::terminalPromptValue);
+        jam::SystemStats::setEnvironmentVariable (text::Git::editorVariable, text::Git::editorValue);
     }
 
     void clearScreenOnTerminal() override
     {
         const BinaryData::Raw erase { files::screenErase };
         EXPECT (erase.exists());
-        fwrite (erase.data, sizeof (char), static_cast<size_t> (erase.size), stdout);
+        const size_t expected { static_cast<size_t> (erase.size) };
+        const size_t written { fwrite (erase.data, sizeof (char), expected, stdout) };
+        EXPECT (written == expected);
         fflush (stdout);
     }
 
 private:
-    static constexpr int shouldOverwrite { 1 };
-
     JAM_DECLARE_NON_COPYABLE (Application)
 };
 

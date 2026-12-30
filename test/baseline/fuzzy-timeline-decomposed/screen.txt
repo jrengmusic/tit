@@ -6,7 +6,7 @@
 🔗 In sync
    In sync with remote
 ╭─┐[1] TIMELINE┌───────────────────────────────────────────╮╭─┐[2] FILES (<HASH7>)┌────────────────────────────────────╮
-│                                                          ││<HASH7> feat: add ＡＢＣ fullwidth item (TIT Tester, 12 m…│
+│<HASH7> feat: add résumé decomposed       (<DATE>) ││<HASH7> feat: add ＡＢＣ fullwidth item (TIT Tester, 12 m…│
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -19,7 +19,7 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
-│                    No commit matches                     ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

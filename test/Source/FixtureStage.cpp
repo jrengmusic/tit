@@ -16,12 +16,11 @@ static constexpr std::string_view defaultSearchPath { "/usr/bin:/bin" };
 static constexpr std::string_view envExecutable { "/usr/bin/env" };
 static constexpr std::string_view bashExecutable { "/bin/bash" };
 #else
-static constexpr std::string_view defaultSearchPath { "C:\\Windows\\System32" };
-static constexpr std::string_view envExecutable { "" };
+static constexpr std::string_view envExecutable { "env" };
 static constexpr std::string_view bashExecutable { "bash" };
 #endif
 
-static constexpr std::string_view configDirName { ".config" };
+static constexpr std::string_view configDirectoryName { ".config" };
 static constexpr std::string_view titConfigName { "tit" };
 static constexpr std::string_view settingsFileName { "settings.md" };
 static constexpr std::string_view themeFileName { "theme.md" };
@@ -50,9 +49,9 @@ static jam::String getPresenceLine (std::string_view label, const jam::File& fil
     return jam::String { label } + equalsSign + (file.exists() ? presentWord : absentWord) + static_cast<char> (Chars::newline);
 }
 
-static void writeConfigFixture (const jam::File& homeDir, std::string_view fileName, std::string_view content)
+static void writeConfigFixture (const jam::File& homeDirectory, std::string_view fileName, std::string_view content)
 {
-    const auto targetFile { homeDir.getChildFile (configDirName).getChildFile (titConfigName).getChildFile (fileName) };
+    const auto targetFile { homeDirectory.getChildFile (configDirectoryName).getChildFile (titConfigName).getChildFile (fileName) };
     [[maybe_unused]] const auto created { targetFile.getParentDirectory().createDirectory() };
     EXPECT (created.wasOk());
     [[maybe_unused]] const auto written { targetFile.replaceWithText (content) };
@@ -66,10 +65,16 @@ FixtureStage::FixtureStage (const jam::File& testDirectoryFile)
     sessionDirectory.deleteRecursively();
     [[maybe_unused]] const auto sessionCreated { sessionDirectory.createDirectory() };
     EXPECT (sessionCreated.wasOk());
-    registerChecks();
+    registerPostExitChecks();
+    registerInvalidConfigWriters();
 }
 
-void FixtureStage::registerChecks()
+FixtureStage::~FixtureStage()
+{
+    sessionDirectory.deleteRecursively();
+}
+
+void FixtureStage::registerPostExitChecks()
 {
     postExitChecks.add (jam::Identifier { checkNoIndexLock }, [this] (const jam::Identifier&, BaselineStore::Entries& entries)
     {
@@ -85,12 +90,15 @@ void FixtureStage::registerChecks()
 
     postExitChecks.add (jam::Identifier { checkConfigCreated }, [this] (const jam::Identifier&, BaselineStore::Entries& entries)
     {
-        const auto configRoot { caseHomeDirectory.getChildFile (configDirName).getChildFile (titConfigName) };
+        const auto configRoot { caseHomeDirectory.getChildFile (configDirectoryName).getChildFile (titConfigName) };
         const jam::String checkText { getPresenceLine (settingsFileName, configRoot.getChildFile (settingsFileName))
                                       + getPresenceLine (themeFileName, configRoot.getChildFile (themeFileName)) };
         entries.set (jam::String { checkEntryName }, BaselineStore::getBlock (checkText));
     });
+}
 
+void FixtureStage::registerInvalidConfigWriters()
+{
     invalidConfigWriters.add (jam::Identifier { checkInvalidSettings }, [this] (const jam::Identifier&)
     {
         static constexpr std::string_view invalidSettings { "# Settings\n\n| key | value |\n| --- | --- |\n| bogusKey | notValidValue |\n" };
@@ -104,7 +112,7 @@ void FixtureStage::registerChecks()
     });
 }
 
-void FixtureStage::prepareCase (const jam::String& caseName)
+void FixtureStage::prepareCase (std::string_view caseName)
 {
     longHashes.clear();
     shortHashes.clear();
@@ -116,17 +124,17 @@ void FixtureStage::prepareCase (const jam::String& caseName)
 
 void FixtureStage::createSshKey() const
 {
-    const auto sshDir { caseHomeDirectory.getChildFile (sshDirectoryName) };
-    [[maybe_unused]] const auto sshDirCreated { sshDir.createDirectory() };
-    EXPECT (sshDirCreated.wasOk());
-    [[maybe_unused]] const auto sshKeyWritten { sshDir.getChildFile (sshKeyFileName).replaceWithText (sshKeyContent) };
+    const auto sshDirectory { caseHomeDirectory.getChildFile (sshDirectoryName) };
+    [[maybe_unused]] const auto sshDirectoryCreated { sshDirectory.createDirectory() };
+    EXPECT (sshDirectoryCreated.wasOk());
+    [[maybe_unused]] const auto sshKeyWritten { sshDirectory.getChildFile (sshKeyFileName).replaceWithText (sshKeyContent) };
     EXPECT (sshKeyWritten.wasOk());
 }
 
-void FixtureStage::stageRepository (const jam::String& stateName, const jam::String& checkName)
+void FixtureStage::stageRepository (std::string_view stateName, std::string_view checkName)
 {
     stageSwitchScript (stateName);
-    if (checkName.isNotEmpty())
+    if (not checkName.empty())
     {
         const jam::Identifier checkId { checkName };
 
@@ -137,21 +145,24 @@ void FixtureStage::stageRepository (const jam::String& stateName, const jam::Str
     loadRepoHashes();
 }
 
-void FixtureStage::stageSwitchScript (const jam::String& stateName) const
+void FixtureStage::stageSwitchScript (std::string_view stateName) const
 {
     const auto sourceScript { sourceTestsDirectory.getChildFile (switchStateFileName) };
     const auto targetScript { caseDirectory.getChildFile (switchStateFileName) };
     [[maybe_unused]] const auto copied { sourceScript.copyFileTo (targetScript) };
     EXPECT (copied);
-#if !JAM_WINDOWS
-    [[maybe_unused]] const auto executable { targetScript.setExecutePermission (true) };
+#if ! JAM_WINDOWS
+    const auto executable { targetScript.setExecutePermission (true) };
     EXPECT (executable);
+#else
+    jam::ignoreUnused (targetScript.setExecutePermission (true));
 #endif
-    jam::ChildProcess process;
+    jam::ChildProcess process {};
     [[maybe_unused]] const auto started { process.start (jam::Strings { bashExecutable, targetScript.getFullPathName(), stateName }, caseDirectory, getIsolatedEnvironment()) };
     EXPECT (started);
     [[maybe_unused]] const auto outputs { process.readAllProcessOutputs (jam::Span<const uint8_t> {}) };
-    process.waitForProcessToFinish (jam::ChildProcess::waitForever);
+    const bool isFinished { process.waitForProcessToFinish (jam::ChildProcess::waitForever) };
+    EXPECT (isFinished);
     EXPECT (process.getExitCode() == 0);
 }
 
@@ -163,7 +174,8 @@ void FixtureStage::loadRepoHashes()
         [[maybe_unused]] const auto started { process.start (jam::Strings { gitExecutable, "-C", caseRepoDirectory.getFullPathName(), "log", "--all", "--format=%H%n%h" }, caseDirectory, getIsolatedEnvironment()) };
         EXPECT (started);
         const auto [outputBytes, errorBytes] { process.readAllProcessOutputs (jam::Span<const uint8_t> {}) };
-        process.waitForProcessToFinish (jam::ChildProcess::waitForever);
+        const bool isFinished { process.waitForProcessToFinish (jam::ChildProcess::waitForever) };
+        EXPECT (isFinished);
         jam::ignoreUnused (errorBytes);
 
         if (process.getExitCode() == 0)
@@ -184,15 +196,15 @@ void FixtureStage::loadRepoHashes()
     }
 }
 
-void FixtureStage::collectPostExit (const jam::String& caseType, const jam::String& checkName, BaselineStore::Entries& entries)
+void FixtureStage::addPostExitEntries (std::string_view caseType, std::string_view checkName, BaselineStore::Entries& entries)
 {
     if (caseType.compare (typeState) == 0 and caseRepoDirectory.getChildFile (gitDirectoryName).exists())
     {
-        runGitCapture (jam::String { gitStatusEntryName }, jam::Strings { gitExecutable, "-C", caseRepoDirectory.getFullPathName(), "status", "--porcelain=v2", "--branch" }, entries);
-        runGitCapture (jam::String { gitLogEntryName }, jam::Strings { gitExecutable, "-C", caseRepoDirectory.getFullPathName(), "log", "--format=%H%x09%s" }, entries);
+        addGitCapture (gitStatusEntryName, jam::Strings { gitExecutable, "-C", caseRepoDirectory.getFullPathName(), "status", "--porcelain=v2", "--branch" }, entries);
+        addGitCapture (gitLogEntryName, jam::Strings { gitExecutable, "-C", caseRepoDirectory.getFullPathName(), "log", "--format=%H%x09%s" }, entries);
     }
 
-    if (checkName.isNotEmpty())
+    if (not checkName.empty())
     {
         const jam::Identifier checkId { checkName };
 
@@ -201,15 +213,17 @@ void FixtureStage::collectPostExit (const jam::String& caseType, const jam::Stri
     }
 }
 
-void FixtureStage::runGitCapture (const jam::String& entryName, const jam::Strings& arguments, BaselineStore::Entries& entries) const
+void FixtureStage::addGitCapture (std::string_view entryName, const jam::Strings& arguments, BaselineStore::Entries& entries) const
 {
     jam::ChildProcess process;
     [[maybe_unused]] const auto started { process.start (arguments, caseDirectory, getIsolatedEnvironment()) };
     EXPECT (started);
     const auto [outputBytes, errorBytes] { process.readAllProcessOutputs (jam::Span<const uint8_t> {}) };
-    process.waitForProcessToFinish (jam::ChildProcess::waitForever);
+    const bool isFinished { process.waitForProcessToFinish (jam::ChildProcess::waitForever) };
+    EXPECT (isFinished);
+    EXPECT (process.getExitCode() == 0);
     jam::ignoreUnused (errorBytes);
-    entries.set (entryName, BaselineStore::getBlock (TextNormalizer::getNormalized (outputBytes.getView(), caseHomeDirectory, caseDirectory, longHashes, shortHashes)));
+    entries.set (jam::String { entryName }, BaselineStore::getBlock (TextNormalizer::getNormalized (outputBytes.getView(), caseHomeDirectory, caseDirectory, longHashes, shortHashes)));
 }
 
 void FixtureStage::cleanCase()
@@ -226,7 +240,13 @@ jam::Array<std::pair<jam::String, jam::String>> FixtureStage::getIsolatedEnviron
 {
     jam::Array<std::pair<jam::String, jam::String>> environment;
     environment.add (std::pair<jam::String, jam::String> { jam::String { homeVariable }, caseHomeDirectory.getFullPathName() });
-    environment.add (std::pair<jam::String, jam::String> { jam::String { searchPathVariable }, jam::SystemStats::getEnvironmentVariable (searchPathVariable, defaultSearchPath) });
+#if !JAM_WINDOWS
+    const auto searchPath { jam::SystemStats::getEnvironmentVariable (searchPathVariable, defaultSearchPath) };
+#else
+    const auto searchPath { jam::SystemStats::getEnvironmentVariable (searchPathVariable) };
+    EXPECT (not searchPath.isEmpty());
+#endif
+    environment.add (std::pair<jam::String, jam::String> { jam::String { searchPathVariable }, searchPath });
     return environment;
 }
 
@@ -236,22 +256,22 @@ const jam::File& FixtureStage::getCaseRepoDirectory() const noexcept { return ca
 const jam::Strings& FixtureStage::getLongHashes() const noexcept { return longHashes; }
 const jam::Strings& FixtureStage::getShortHashes() const noexcept { return shortHashes; }
 
-jam::String FixtureStage::getEnvCommandArguments (const jam::File& homeDir, const jam::File& executable, const jam::String& extraArgs)
+jam::String FixtureStage::getEnvCommandArguments (const jam::File& homeDirectory, const jam::File& executable, std::string_view extraArguments)
 {
     static constexpr std::string_view homeAssign { "HOME=" };
-    const jam::String homeAssignment { jam::String { homeAssign } + homeDir.getFullPathName() };
+    const jam::String homeAssignment { jam::String { homeAssign } + homeDirectory.getFullPathName() };
     jam::String command { homeAssignment.quoted() + " " + executable.getFullPathName().quoted() };
 
-    if (extraArgs.isNotEmpty())
-        command += " " + extraArgs;
+    if (not extraArguments.empty())
+    {
+        command.pushBack (static_cast<char> (Chars::space));
+        command += extraArguments;
+    }
 
     return command;
 }
 
 std::string_view FixtureStage::getEnvExecutable() noexcept
 {
-#if JAM_WINDOWS
-    EXPECT (false);
-#endif
     return envExecutable;
 }
